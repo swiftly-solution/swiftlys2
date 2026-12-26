@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemItemTouch()
     {
-        CItemItemTouchHookGuid = CItemItemTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemItemTouchPipeline(a1, () => next()(a1)));
+        CItemItemTouchHookGuid = CItemItemTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemItemTouchPipeline(a1, next));
         return CItemItemTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemItemTouchPipeline(nint a1, Action callOriginal)
+    private static void CItemItemTouchPipeline(nint a1, Func<CItemItemTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CItem>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CItem ?? Helper.AsSchema<CItem>(a1);
 
             var preCtx = new CItemItemTouchPreContext { SchemaObject = schemaObject };
             InvokeCItemItemTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemItemTouchPostContext { SchemaObject = schemaObject };
             InvokeCItemItemTouchPost(ref postCtx);

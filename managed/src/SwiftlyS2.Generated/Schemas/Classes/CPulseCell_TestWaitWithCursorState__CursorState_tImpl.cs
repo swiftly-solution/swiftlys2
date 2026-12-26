@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,57 @@ internal partial class CPulseCell_TestWaitWithCursorState__CursorState_tImpl : S
 {
     public CPulseCell_TestWaitWithCursorState__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _WaitValueOffset = -1;
+    internal static readonly LazySchema _WaitValueOffset = new(0x9C2318A48BB02277);
 
     public ref float WaitValue
     {
         get
         {
-            if (_WaitValueOffset == -1) _WaitValueOffset = Schema.GetOffset(0x9C2318A48BB02277);
-            return ref _Handle.AsRef<float>(_WaitValueOffset);
+            return ref _Handle.AsRef<float>(_WaitValueOffset.Value);
         }
     }
-    private static nint _FailOffset = -1;
+    internal static readonly LazySchema _FailOffset = new(0x9C2318A497AC176D);
 
     public ref bool Fail
     {
         get
         {
-            if (_FailOffset == -1) _FailOffset = Schema.GetOffset(0x9C2318A497AC176D);
-            return ref _Handle.AsRef<bool>(_FailOffset);
+            return ref _Handle.AsRef<bool>(_FailOffset.Value);
         }
     }
-    private static nint _SelfCursorOffset = -1;
+    internal static readonly LazySchema _SelfCursorOffset = new(0x9C2318A405F3C953);
     private SchemaUntypedField? _SelfCursorInstance;
 
     public SchemaUntypedField SelfCursor
     {
         get
         {
-            if (_SelfCursorOffset == -1) _SelfCursorOffset = Schema.GetOffset(0x9C2318A405F3C953);
             var instance = _SelfCursorInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SelfCursorOffset);
+            instance.DangerousSetHandle(_Handle + _SelfCursorOffset.Value);
             return instance;
         }
     }
-    private static nint _SelfCellInstanceUntypedOffset = -1;
+    internal static readonly LazySchema _SelfCellInstanceUntypedOffset = new(0x9C2318A42AA23A43);
     private SchemaUntypedField? _SelfCellInstanceUntypedInstance;
 
     public SchemaUntypedField SelfCellInstanceUntyped
     {
         get
         {
-            if (_SelfCellInstanceUntypedOffset == -1) _SelfCellInstanceUntypedOffset = Schema.GetOffset(0x9C2318A42AA23A43);
             var instance = _SelfCellInstanceUntypedInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SelfCellInstanceUntypedOffset);
+            instance.DangerousSetHandle(_Handle + _SelfCellInstanceUntypedOffset.Value);
             return instance;
         }
     }
-    private static nint _SelfCellInstanceOffset = -1;
+    internal static readonly LazySchema _SelfCellInstanceOffset = new(0x9C2318A4F6CABDEE);
     private SchemaUntypedField? _SelfCellInstanceInstance;
 
     public SchemaUntypedField SelfCellInstance
     {
         get
         {
-            if (_SelfCellInstanceOffset == -1) _SelfCellInstanceOffset = Schema.GetOffset(0x9C2318A4F6CABDEE);
             var instance = _SelfCellInstanceInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SelfCellInstanceOffset);
+            instance.DangerousSetHandle(_Handle + _SelfCellInstanceOffset.Value);
             return instance;
         }
     }

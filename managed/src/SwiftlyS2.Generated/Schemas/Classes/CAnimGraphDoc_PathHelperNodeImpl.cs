@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CAnimGraphDoc_PathHelperNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_PathHelperNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0x4C0F86E11F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0x4C0F86E11F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _StoppingRadiusOffset = -1;
+    internal static readonly LazySchema _StoppingRadiusOffset = new(0x4C0F86E13172E3D9);
 
     public ref float StoppingRadius
     {
         get
         {
-            if (_StoppingRadiusOffset == -1) _StoppingRadiusOffset = Schema.GetOffset(0x4C0F86E13172E3D9);
-            return ref _Handle.AsRef<float>(_StoppingRadiusOffset);
+            return ref _Handle.AsRef<float>(_StoppingRadiusOffset.Value);
         }
     }
-    private static nint _StoppingSpeedScaleOffset = -1;
+    internal static readonly LazySchema _StoppingSpeedScaleOffset = new(0x4C0F86E1A2389D04);
 
     public ref float StoppingSpeedScale
     {
         get
         {
-            if (_StoppingSpeedScaleOffset == -1) _StoppingSpeedScaleOffset = Schema.GetOffset(0x4C0F86E1A2389D04);
-            return ref _Handle.AsRef<float>(_StoppingSpeedScaleOffset);
+            return ref _Handle.AsRef<float>(_StoppingSpeedScaleOffset.Value);
         }
     }
 

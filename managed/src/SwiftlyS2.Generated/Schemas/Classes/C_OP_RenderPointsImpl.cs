@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_RenderPointsImpl : CParticleFunctionRendererImpl, C_
 {
     public C_OP_RenderPointsImpl(nint handle) : base(handle) { }
 
-    private static nint _MaterialOffset = -1;
+    internal static readonly LazySchema _MaterialOffset = new(0x9B246DAE888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
         get
         {
-            if (_MaterialOffset == -1) _MaterialOffset = Schema.GetOffset(0x9B246DAE888CE42E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
 

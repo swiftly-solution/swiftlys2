@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_GC2ClientNotifyXPShopImpl : TypedProtobuf<CMsg
     }
 
     public CSOAccountXpShop Prematch
-    { get => new CSOAccountXpShopImpl(NativeNetMessages.GetNestedMessage(Address, "prematch"), false); }
+    { get => new CSOAccountXpShopImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* prematch */), false); }
     public CSOAccountXpShop Postmatch
-    { get => new CSOAccountXpShopImpl(NativeNetMessages.GetNestedMessage(Address, "postmatch"), false); }
+    { get => new CSOAccountXpShopImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* postmatch */), false); }
     public uint CurrentXp
-    { get => Accessor.GetUInt32("current_xp"); set => Accessor.SetUInt32("current_xp", value); }
+    { get => Accessor.GetUInt32(3 /* current_xp */); set => Accessor.SetUInt32(3 /* current_xp */, value); }
     public uint CurrentLevel
-    { get => Accessor.GetUInt32("current_level"); set => Accessor.SetUInt32("current_level", value); }
-}
+    { get => Accessor.GetUInt32(4 /* current_level */); set => Accessor.SetUInt32(4 /* current_level */, value); }
+}

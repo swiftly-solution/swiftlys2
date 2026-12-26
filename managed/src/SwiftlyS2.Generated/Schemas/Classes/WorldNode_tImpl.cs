@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,172 +17,155 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
 {
     public WorldNode_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SceneObjectsOffset = -1;
+    internal static readonly LazySchema _SceneObjectsOffset = new(0xFC310480332235A1);
 
     public ref CUtlVector<SceneObject_t> SceneObjects
     {
         get
         {
-            if (_SceneObjectsOffset == -1) _SceneObjectsOffset = Schema.GetOffset(0xFC310480332235A1);
-            return ref _Handle.AsRef<CUtlVector<SceneObject_t>>(_SceneObjectsOffset);
+            return ref _Handle.AsRef<CUtlVector<SceneObject_t>>(_SceneObjectsOffset.Value);
         }
     }
-    private static nint _VisClusterMembershipOffset = -1;
+    internal static readonly LazySchema _VisClusterMembershipOffset = new(0xFC310480F2C828CD);
 
     public ref CUtlVector<ushort> VisClusterMembership
     {
         get
         {
-            if (_VisClusterMembershipOffset == -1) _VisClusterMembershipOffset = Schema.GetOffset(0xFC310480F2C828CD);
-            return ref _Handle.AsRef<CUtlVector<ushort>>(_VisClusterMembershipOffset);
+            return ref _Handle.AsRef<CUtlVector<ushort>>(_VisClusterMembershipOffset.Value);
         }
     }
-    private static nint _AggregateSceneObjectsOffset = -1;
+    internal static readonly LazySchema _AggregateSceneObjectsOffset = new(0xFC31048072C832FC);
 
     public ref CUtlVector<AggregateSceneObject_t> AggregateSceneObjects
     {
         get
         {
-            if (_AggregateSceneObjectsOffset == -1) _AggregateSceneObjectsOffset = Schema.GetOffset(0xFC31048072C832FC);
-            return ref _Handle.AsRef<CUtlVector<AggregateSceneObject_t>>(_AggregateSceneObjectsOffset);
+            return ref _Handle.AsRef<CUtlVector<AggregateSceneObject_t>>(_AggregateSceneObjectsOffset.Value);
         }
     }
-    private static nint _ClutterSceneObjectsOffset = -1;
+    internal static readonly LazySchema _ClutterSceneObjectsOffset = new(0xFC310480CB15C9CA);
 
     public ref CUtlVector<ClutterSceneObject_t> ClutterSceneObjects
     {
         get
         {
-            if (_ClutterSceneObjectsOffset == -1) _ClutterSceneObjectsOffset = Schema.GetOffset(0xFC310480CB15C9CA);
-            return ref _Handle.AsRef<CUtlVector<ClutterSceneObject_t>>(_ClutterSceneObjectsOffset);
+            return ref _Handle.AsRef<CUtlVector<ClutterSceneObject_t>>(_ClutterSceneObjectsOffset.Value);
         }
     }
-    private static nint _RtProxiesOffset = -1;
+    internal static readonly LazySchema _RtProxiesOffset = new(0xFC310480EC4824A1);
 
     public ref CUtlVector<AggregateRTProxySceneObject_t> RtProxies
     {
         get
         {
-            if (_RtProxiesOffset == -1) _RtProxiesOffset = Schema.GetOffset(0xFC310480EC4824A1);
-            return ref _Handle.AsRef<CUtlVector<AggregateRTProxySceneObject_t>>(_RtProxiesOffset);
+            return ref _Handle.AsRef<CUtlVector<AggregateRTProxySceneObject_t>>(_RtProxiesOffset.Value);
         }
     }
-    private static nint _ExtraVertexStreamOverridesOffset = -1;
+    internal static readonly LazySchema _ExtraVertexStreamOverridesOffset = new(0xFC310480E2732A38);
 
     public ref CUtlVector<ExtraVertexStreamOverride_t> ExtraVertexStreamOverrides
     {
         get
         {
-            if (_ExtraVertexStreamOverridesOffset == -1) _ExtraVertexStreamOverridesOffset = Schema.GetOffset(0xFC310480E2732A38);
-            return ref _Handle.AsRef<CUtlVector<ExtraVertexStreamOverride_t>>(_ExtraVertexStreamOverridesOffset);
+            return ref _Handle.AsRef<CUtlVector<ExtraVertexStreamOverride_t>>(_ExtraVertexStreamOverridesOffset.Value);
         }
     }
-    private static nint _MaterialOverridesOffset = -1;
+    internal static readonly LazySchema _MaterialOverridesOffset = new(0xFC3104809D810D99);
 
     public ref CUtlVector<MaterialOverride_t> MaterialOverrides
     {
         get
         {
-            if (_MaterialOverridesOffset == -1) _MaterialOverridesOffset = Schema.GetOffset(0xFC3104809D810D99);
-            return ref _Handle.AsRef<CUtlVector<MaterialOverride_t>>(_MaterialOverridesOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialOverride_t>>(_MaterialOverridesOffset.Value);
         }
     }
-    private static nint _ExtraVertexStreamsOffset = -1;
+    internal static readonly LazySchema _ExtraVertexStreamsOffset = new(0xFC310480544F1AA0);
 
     public ref CUtlVector<WorldNodeOnDiskBufferData_t> ExtraVertexStreams
     {
         get
         {
-            if (_ExtraVertexStreamsOffset == -1) _ExtraVertexStreamsOffset = Schema.GetOffset(0xFC310480544F1AA0);
-            return ref _Handle.AsRef<CUtlVector<WorldNodeOnDiskBufferData_t>>(_ExtraVertexStreamsOffset);
+            return ref _Handle.AsRef<CUtlVector<WorldNodeOnDiskBufferData_t>>(_ExtraVertexStreamsOffset.Value);
         }
     }
-    private static nint _AggregateInstanceStreamsOffset = -1;
+    internal static readonly LazySchema _AggregateInstanceStreamsOffset = new(0xFC31048038CAE4B8);
 
     public ref CUtlVector<AggregateInstanceStreamOnDiskData_t> AggregateInstanceStreams
     {
         get
         {
-            if (_AggregateInstanceStreamsOffset == -1) _AggregateInstanceStreamsOffset = Schema.GetOffset(0xFC31048038CAE4B8);
-            return ref _Handle.AsRef<CUtlVector<AggregateInstanceStreamOnDiskData_t>>(_AggregateInstanceStreamsOffset);
+            return ref _Handle.AsRef<CUtlVector<AggregateInstanceStreamOnDiskData_t>>(_AggregateInstanceStreamsOffset.Value);
         }
     }
-    private static nint _VertexAlbedoStreamsOffset = -1;
+    internal static readonly LazySchema _VertexAlbedoStreamsOffset = new(0xFC3104803DD793DB);
 
     public ref CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t> VertexAlbedoStreams
     {
         get
         {
-            if (_VertexAlbedoStreamsOffset == -1) _VertexAlbedoStreamsOffset = Schema.GetOffset(0xFC3104803DD793DB);
-            return ref _Handle.AsRef<CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t>>(_VertexAlbedoStreamsOffset);
+            return ref _Handle.AsRef<CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t>>(_VertexAlbedoStreamsOffset.Value);
         }
     }
-    private static nint _VertexEmissiveStreamsOffset = -1;
+    internal static readonly LazySchema _VertexEmissiveStreamsOffset = new(0xFC31048013723AA5);
 
     public ref CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t> VertexEmissiveStreams
     {
         get
         {
-            if (_VertexEmissiveStreamsOffset == -1) _VertexEmissiveStreamsOffset = Schema.GetOffset(0xFC31048013723AA5);
-            return ref _Handle.AsRef<CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t>>(_VertexEmissiveStreamsOffset);
+            return ref _Handle.AsRef<CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t>>(_VertexEmissiveStreamsOffset.Value);
         }
     }
-    private static nint _LayerNamesOffset = -1;
+    internal static readonly LazySchema _LayerNamesOffset = new(0xFC3104806E877012);
 
     public ref CUtlVector<CUtlString> LayerNames
     {
         get
         {
-            if (_LayerNamesOffset == -1) _LayerNamesOffset = Schema.GetOffset(0xFC3104806E877012);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LayerNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LayerNamesOffset.Value);
         }
     }
-    private static nint _SceneObjectLayerIndicesOffset = -1;
+    internal static readonly LazySchema _SceneObjectLayerIndicesOffset = new(0xFC310480F769C8CA);
 
     public ref CUtlVector<byte> SceneObjectLayerIndices
     {
         get
         {
-            if (_SceneObjectLayerIndicesOffset == -1) _SceneObjectLayerIndicesOffset = Schema.GetOffset(0xFC310480F769C8CA);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_SceneObjectLayerIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_SceneObjectLayerIndicesOffset.Value);
         }
     }
-    private static nint _GrassFileNameOffset = -1;
+    internal static readonly LazySchema _GrassFileNameOffset = new(0xFC310480FDDFCFE0);
 
     public string GrassFileName
     {
         get
         {
-            if (_GrassFileNameOffset == -1) _GrassFileNameOffset = Schema.GetOffset(0xFC310480FDDFCFE0);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GrassFileNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GrassFileNameOffset.Value));
         }
         set
         {
-            if (_GrassFileNameOffset == -1) _GrassFileNameOffset = Schema.GetOffset(0xFC310480FDDFCFE0);
-            Schema.SetCUtlString(_Handle, _GrassFileNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GrassFileNameOffset.Value, value);
         }
     }
-    private static nint _NodeLightingInfoOffset = -1;
+    internal static readonly LazySchema _NodeLightingInfoOffset = new(0xFC3104800E25D839);
     private BakedLightingInfo_tImpl? _NodeLightingInfoInstance;
 
     public BakedLightingInfo_t NodeLightingInfo
     {
         get
         {
-            if (_NodeLightingInfoOffset == -1) _NodeLightingInfoOffset = Schema.GetOffset(0xFC3104800E25D839);
             var instance = _NodeLightingInfoInstance ??= new BakedLightingInfo_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NodeLightingInfoOffset);
+            instance.DangerousSetHandle(_Handle + _NodeLightingInfoOffset.Value);
             return instance;
         }
     }
-    private static nint _HasBakedGeometryFlagOffset = -1;
+    internal static readonly LazySchema _HasBakedGeometryFlagOffset = new(0xFC310480943F4594);
 
     public ref bool HasBakedGeometryFlag
     {
         get
         {
-            if (_HasBakedGeometryFlagOffset == -1) _HasBakedGeometryFlagOffset = Schema.GetOffset(0xFC310480943F4594);
-            return ref _Handle.AsRef<bool>(_HasBakedGeometryFlagOffset);
+            return ref _Handle.AsRef<bool>(_HasBakedGeometryFlagOffset.Value);
         }
     }
 

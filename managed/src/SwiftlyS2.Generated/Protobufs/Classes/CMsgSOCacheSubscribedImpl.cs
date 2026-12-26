@@ -13,9 +13,9 @@ internal class CMsgSOCacheSubscribedImpl : TypedProtobuf<CMsgSOCacheSubscribed>,
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType> Objects
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType>(Accessor, "objects"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType>(Accessor, 2 /* objects */); }
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
+    { get => Accessor.GetUInt64(3 /* version */); set => Accessor.SetUInt64(3 /* version */, value); }
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, "owner_soid"), false); }
-}
+    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* owner_soid */), false); }
+}

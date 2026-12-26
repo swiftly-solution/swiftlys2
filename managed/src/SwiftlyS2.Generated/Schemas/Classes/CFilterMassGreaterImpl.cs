@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CFilterMassGreaterImpl : CBaseFilterImpl, CFilterMassGrea
 {
     public CFilterMassGreaterImpl(nint handle) : base(handle) { }
 
-    private static nint _FilterMassOffset = -1;
+    internal static readonly LazySchema _FilterMassOffset = new(0xBF74FA22FF3F08E7);
 
     public ref float FilterMass
     {
         get
         {
-            if (_FilterMassOffset == -1) _FilterMassOffset = Schema.GetOffset(0xBF74FA22FF3F08E7);
-            return ref _Handle.AsRef<float>(_FilterMassOffset);
+            return ref _Handle.AsRef<float>(_FilterMassOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class CMixSteamAudioPathingImpl : CMixPropertyBaseImpl, CMixSte
 {
     public CMixSteamAudioPathingImpl(nint handle) : base(handle) { }
 
-    private static nint _PathingMixLevelOffset = -1;
+    internal static readonly LazySchema _PathingMixLevelOffset = new(0xAA7DDBDB2209CCF4);
 
     public ref float PathingMixLevel
     {
         get
         {
-            if (_PathingMixLevelOffset == -1) _PathingMixLevelOffset = Schema.GetOffset(0xAA7DDBDB2209CCF4);
-            return ref _Handle.AsRef<float>(_PathingMixLevelOffset);
+            return ref _Handle.AsRef<float>(_PathingMixLevelOffset.Value);
         }
     }
-    private static nint _PathingEQOffset = -1;
+    internal static readonly LazySchema _PathingEQOffset = new(0xAA7DDBDBE08EB9A0);
     private SchemaFixedArray<float>? _PathingEQInstance;
 
     public ISchemaFixedArray<float> PathingEQ
     {
         get
         {
-            if (_PathingEQOffset == -1) _PathingEQOffset = Schema.GetOffset(0xAA7DDBDBE08EB9A0);
-            var instance = _PathingEQInstance ??= new SchemaFixedArray<float>(0, 0xAA7DDBDBE08EB9A0, 3, 4, 4);
-            instance.DangerousSetHandle(_Handle + _PathingEQOffset);
+            var instance = _PathingEQInstance ??= new SchemaFixedArray<float>(0, 3, 4, 4);
+            instance.DangerousSetHandle(_Handle + _PathingEQOffset.Value);
             return instance;
         }
     }
-    private static nint _PathingCoeffsOffset = -1;
+    internal static readonly LazySchema _PathingCoeffsOffset = new(0xAA7DDBDB76224064);
 
     public ref CUtlVector<float> PathingCoeffs
     {
         get
         {
-            if (_PathingCoeffsOffset == -1) _PathingCoeffsOffset = Schema.GetOffset(0xAA7DDBDB76224064);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PathingCoeffsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PathingCoeffsOffset.Value);
         }
     }
-    private static nint _PathingEQ1Offset = -1;
+    internal static readonly LazySchema _PathingEQ1Offset = new(0xAA7DDBDB70049A34);
 
     public ref CUtlVector<float> PathingEQ1
     {
         get
         {
-            if (_PathingEQ1Offset == -1) _PathingEQ1Offset = Schema.GetOffset(0xAA7DDBDB70049A34);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PathingEQ1Offset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PathingEQ1Offset.Value);
         }
     }
 

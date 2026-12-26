@@ -13,29 +13,29 @@ internal class CUserMessageRequestDiagnostic_DiagnosticImpl : TypedProtobuf<CUse
     }
 
     public int Index
-    { get => Accessor.GetInt32("index"); set => Accessor.SetInt32("index", value); }
+    { get => Accessor.GetInt32(1 /* index */); set => Accessor.SetInt32(1 /* index */, value); }
     public long Offset
-    { get => Accessor.GetInt64("offset"); set => Accessor.SetInt64("offset", value); }
+    { get => Accessor.GetInt64(2 /* offset */); set => Accessor.SetInt64(2 /* offset */, value); }
     public int Param
-    { get => Accessor.GetInt32("param"); set => Accessor.SetInt32("param", value); }
+    { get => Accessor.GetInt32(3 /* param */); set => Accessor.SetInt32(3 /* param */, value); }
     public int Length
-    { get => Accessor.GetInt32("length"); set => Accessor.SetInt32("length", value); }
+    { get => Accessor.GetInt32(4 /* length */); set => Accessor.SetInt32(4 /* length */, value); }
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
+    { get => Accessor.GetInt32(5 /* type */); set => Accessor.SetInt32(5 /* type */, value); }
     public long Base
-    { get => Accessor.GetInt64("base"); set => Accessor.SetInt64("base", value); }
+    { get => Accessor.GetInt64(6 /* base */); set => Accessor.SetInt64(6 /* base */, value); }
     public long Range
-    { get => Accessor.GetInt64("range"); set => Accessor.SetInt64("range", value); }
+    { get => Accessor.GetInt64(7 /* range */); set => Accessor.SetInt64(7 /* range */, value); }
     public long Extent
-    { get => Accessor.GetInt64("extent"); set => Accessor.SetInt64("extent", value); }
+    { get => Accessor.GetInt64(8 /* extent */); set => Accessor.SetInt64(8 /* extent */, value); }
     public long Detail
-    { get => Accessor.GetInt64("detail"); set => Accessor.SetInt64("detail", value); }
+    { get => Accessor.GetInt64(9 /* detail */); set => Accessor.SetInt64(9 /* detail */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(10 /* name */); set => Accessor.SetString(10 /* name */, value); }
     public string Alias
-    { get => Accessor.GetString("alias"); set => Accessor.SetString("alias", value); }
+    { get => Accessor.GetString(11 /* alias */); set => Accessor.SetString(11 /* alias */, value); }
     public byte[] Vardetail
-    { get => Accessor.GetBytes("vardetail"); set => Accessor.SetBytes("vardetail", value); }
+    { get => Accessor.GetBytes(12 /* vardetail */); set => Accessor.SetBytes(12 /* vardetail */, value); }
     public int Context
-    { get => Accessor.GetInt32("context"); set => Accessor.SetInt32("context", value); }
-}
+    { get => Accessor.GetInt32(13 /* context */); set => Accessor.SetInt32(13 /* context */, value); }
+}

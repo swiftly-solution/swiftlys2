@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CTriggerDetectBulletFireImpl : CBaseTriggerImpl, CTrigger
 {
     public CTriggerDetectBulletFireImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayerFireOnlyOffset = -1;
+    internal static readonly LazySchema _PlayerFireOnlyOffset = new(0x93930A3D56D51CFE);
 
     public ref bool PlayerFireOnly
     {
         get
         {
-            if (_PlayerFireOnlyOffset == -1) _PlayerFireOnlyOffset = Schema.GetOffset(0x93930A3D56D51CFE);
-            return ref _Handle.AsRef<bool>(_PlayerFireOnlyOffset);
+            return ref _Handle.AsRef<bool>(_PlayerFireOnlyOffset.Value);
         }
     }
-    private static nint _OnDetectedBulletFireOffset = -1;
+    internal static readonly LazySchema _OnDetectedBulletFireOffset = new(0x93930A3D11D6C936);
 
     public ref CEntityIOOutput OnDetectedBulletFire
     {
         get
         {
-            if (_OnDetectedBulletFireOffset == -1) _OnDetectedBulletFireOffset = Schema.GetOffset(0x93930A3D11D6C936);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDetectedBulletFireOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDetectedBulletFireOffset.Value);
         }
     }
 

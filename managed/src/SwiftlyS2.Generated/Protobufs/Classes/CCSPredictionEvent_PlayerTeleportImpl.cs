@@ -13,11 +13,11 @@ internal class CCSPredictionEvent_PlayerTeleportImpl : TypedProtobuf<CCSPredicti
     }
 
     public bool Relative
-    { get => Accessor.GetBool("relative"); set => Accessor.SetBool("relative", value); }
+    { get => Accessor.GetBool(1 /* relative */); set => Accessor.SetBool(1 /* relative */, value); }
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(2 /* origin */); set => Accessor.SetVector(2 /* origin */, value); }
     public QAngle Angles
-    { get => Accessor.GetQAngle("angles"); set => Accessor.SetQAngle("angles", value); }
+    { get => Accessor.GetQAngle(3 /* angles */); set => Accessor.SetQAngle(3 /* angles */, value); }
     public Vector Velocity
-    { get => Accessor.GetVector("velocity"); set => Accessor.SetVector("velocity", value); }
-}
+    { get => Accessor.GetVector(4 /* velocity */); set => Accessor.SetVector(4 /* velocity */, value); }
+}

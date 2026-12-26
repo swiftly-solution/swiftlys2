@@ -13,5 +13,5 @@ internal class CCSUsrMsg_XpUpdateImpl : NetMessage<CCSUsrMsg_XpUpdate>, CCSUsrMs
     }
 
     public CMsgGCCstrike15_v2_GC2ServerNotifyXPRewarded Data
-    { get => new CMsgGCCstrike15_v2_GC2ServerNotifyXPRewardedImpl(NativeNetMessages.GetNestedMessage(Address, "data"), false); }
-}
+    { get => new CMsgGCCstrike15_v2_GC2ServerNotifyXPRewardedImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
+}

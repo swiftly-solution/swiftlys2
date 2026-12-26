@@ -15,10 +15,7 @@ internal static class NativePlayer
 
     public unsafe static void SendMessage(int playerid, int kind, string message, int htmlDuration)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var messageStr = new ScopedCString(message);
         fixed (byte* messageBufferPtr = messageStr)
         {
@@ -41,10 +38,7 @@ internal static class NativePlayer
 
     public unsafe static void Kick(int playerid, string reason, int gamereason)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var reasonStr = new ScopedCString(reason);
         fixed (byte* reasonBufferPtr = reasonStr)
         {
@@ -104,10 +98,7 @@ internal static class NativePlayer
 
     public unsafe static void ExecuteCommand(int playerid, string command)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var commandStr = new ScopedCString(command);
         fixed (byte* commandBufferPtr = commandStr)
         {

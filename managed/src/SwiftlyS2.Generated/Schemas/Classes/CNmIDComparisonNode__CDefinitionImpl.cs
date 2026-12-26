@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CNmIDComparisonNode__CDefinitionImpl : CNmBoolValueNode__
 {
     public CNmIDComparisonNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0xE0D928B595E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0xE0D928B595E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _ComparisonOffset = -1;
+    internal static readonly LazySchema _ComparisonOffset = new(0xE0D928B5897F8DE4);
 
     public ref CNmIDComparisonNode__Comparison_t Comparison
     {
         get
         {
-            if (_ComparisonOffset == -1) _ComparisonOffset = Schema.GetOffset(0xE0D928B5897F8DE4);
-            return ref _Handle.AsRef<CNmIDComparisonNode__Comparison_t>(_ComparisonOffset);
+            return ref _Handle.AsRef<CNmIDComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
-    private static nint _ComparisionIDsOffset = -1;
+    internal static readonly LazySchema _ComparisionIDsOffset = new(0xE0D928B5E68D53FD);
     private SchemaUntypedField? _ComparisionIDsInstance;
 
     public SchemaUntypedField ComparisionIDs
     {
         get
         {
-            if (_ComparisionIDsOffset == -1) _ComparisionIDsOffset = Schema.GetOffset(0xE0D928B5E68D53FD);
             var instance = _ComparisionIDsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ComparisionIDsOffset);
+            instance.DangerousSetHandle(_Handle + _ComparisionIDsOffset.Value);
             return instance;
         }
     }

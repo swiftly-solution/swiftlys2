@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,100 +17,91 @@ internal partial class C_OP_RemapNamedModelElementOnceTimedImpl : CParticleFunct
 {
     public C_OP_RemapNamedModelElementOnceTimedImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelOffset = -1;
+    internal static readonly LazySchema _ModelOffset = new(0xBD6F6D8CE100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
         get
         {
-            if (_ModelOffset == -1) _ModelOffset = Schema.GetOffset(0xBD6F6D8CE100C814);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static nint _InNamesOffset = -1;
+    internal static readonly LazySchema _InNamesOffset = new(0xBD6F6D8CC6BEF30A);
 
     public ref CUtlVector<CUtlString> InNames
     {
         get
         {
-            if (_InNamesOffset == -1) _InNamesOffset = Schema.GetOffset(0xBD6F6D8CC6BEF30A);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InNamesOffset.Value);
         }
     }
-    private static nint _OutNamesOffset = -1;
+    internal static readonly LazySchema _OutNamesOffset = new(0xBD6F6D8C4AEE2CFD);
 
     public ref CUtlVector<CUtlString> OutNames
     {
         get
         {
-            if (_OutNamesOffset == -1) _OutNamesOffset = Schema.GetOffset(0xBD6F6D8C4AEE2CFD);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutNamesOffset.Value);
         }
     }
-    private static nint _FallbackNamesOffset = -1;
+    internal static readonly LazySchema _FallbackNamesOffset = new(0xBD6F6D8C5C686169);
 
     public ref CUtlVector<CUtlString> FallbackNames
     {
         get
         {
-            if (_FallbackNamesOffset == -1) _FallbackNamesOffset = Schema.GetOffset(0xBD6F6D8C5C686169);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_FallbackNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_FallbackNamesOffset.Value);
         }
     }
-    private static nint _ModelFromRendererOffset = -1;
+    internal static readonly LazySchema _ModelFromRendererOffset = new(0xBD6F6D8CAEBA1F25);
 
     public ref bool ModelFromRenderer
     {
         get
         {
-            if (_ModelFromRendererOffset == -1) _ModelFromRendererOffset = Schema.GetOffset(0xBD6F6D8CAEBA1F25);
-            return ref _Handle.AsRef<bool>(_ModelFromRendererOffset);
+            return ref _Handle.AsRef<bool>(_ModelFromRendererOffset.Value);
         }
     }
-    private static nint _ProportionalOffset = -1;
+    internal static readonly LazySchema _ProportionalOffset = new(0xBD6F6D8C891F328A);
 
     public ref bool Proportional
     {
         get
         {
-            if (_ProportionalOffset == -1) _ProportionalOffset = Schema.GetOffset(0xBD6F6D8C891F328A);
-            return ref _Handle.AsRef<bool>(_ProportionalOffset);
+            return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static nint _FieldInputOffset = -1;
+    internal static readonly LazySchema _FieldInputOffset = new(0xBD6F6D8CAE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
     {
         get
         {
-            if (_FieldInputOffset == -1) _FieldInputOffset = Schema.GetOffset(0xBD6F6D8CAE775669);
             var instance = _FieldInputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldInputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldInputOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0xBD6F6D8CE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xBD6F6D8CE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _RemapTimeOffset = -1;
+    internal static readonly LazySchema _RemapTimeOffset = new(0xBD6F6D8CF436AC39);
 
     public ref float RemapTime
     {
         get
         {
-            if (_RemapTimeOffset == -1) _RemapTimeOffset = Schema.GetOffset(0xBD6F6D8CF436AC39);
-            return ref _Handle.AsRef<float>(_RemapTimeOffset);
+            return ref _Handle.AsRef<float>(_RemapTimeOffset.Value);
         }
     }
 

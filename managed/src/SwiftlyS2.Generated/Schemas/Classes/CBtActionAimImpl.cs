@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,143 +17,129 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
 {
     public CBtActionAimImpl(nint handle) : base(handle) { }
 
-    private static nint _SensorInputKeyOffset = -1;
+    internal static readonly LazySchema _SensorInputKeyOffset = new(0x43587513D2B0D4C1);
 
     public string SensorInputKey
     {
         get
         {
-            if (_SensorInputKeyOffset == -1) _SensorInputKeyOffset = Schema.GetOffset(0x43587513D2B0D4C1);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SensorInputKeyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SensorInputKeyOffset.Value));
         }
         set
         {
-            if (_SensorInputKeyOffset == -1) _SensorInputKeyOffset = Schema.GetOffset(0x43587513D2B0D4C1);
-            Schema.SetCUtlString(_Handle, _SensorInputKeyOffset, value);
+            Schema.SetCUtlString(_Handle, _SensorInputKeyOffset.Value, value);
         }
     }
-    private static nint _AimReadyKeyOffset = -1;
+    internal static readonly LazySchema _AimReadyKeyOffset = new(0x435875136718A4C7);
 
     public string AimReadyKey
     {
         get
         {
-            if (_AimReadyKeyOffset == -1) _AimReadyKeyOffset = Schema.GetOffset(0x435875136718A4C7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AimReadyKeyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AimReadyKeyOffset.Value));
         }
         set
         {
-            if (_AimReadyKeyOffset == -1) _AimReadyKeyOffset = Schema.GetOffset(0x435875136718A4C7);
-            Schema.SetCUtlString(_Handle, _AimReadyKeyOffset, value);
+            Schema.SetCUtlString(_Handle, _AimReadyKeyOffset.Value, value);
         }
     }
-    private static nint _ZoomCooldownTimestampOffset = -1;
+    internal static readonly LazySchema _ZoomCooldownTimestampOffset = new(0x43587513F2898D9F);
 
     public ref float ZoomCooldownTimestamp
     {
         get
         {
-            if (_ZoomCooldownTimestampOffset == -1) _ZoomCooldownTimestampOffset = Schema.GetOffset(0x43587513F2898D9F);
-            return ref _Handle.AsRef<float>(_ZoomCooldownTimestampOffset);
+            return ref _Handle.AsRef<float>(_ZoomCooldownTimestampOffset.Value);
         }
     }
-    private static nint _DoneAimingOffset = -1;
+    internal static readonly LazySchema _DoneAimingOffset = new(0x43587513F2C3ADDE);
 
     public ref bool DoneAiming
     {
         get
         {
-            if (_DoneAimingOffset == -1) _DoneAimingOffset = Schema.GetOffset(0x43587513F2C3ADDE);
-            return ref _Handle.AsRef<bool>(_DoneAimingOffset);
+            return ref _Handle.AsRef<bool>(_DoneAimingOffset.Value);
         }
     }
-    private static nint _LerpStartTimeOffset = -1;
+    internal static readonly LazySchema _LerpStartTimeOffset = new(0x43587513B67B575F);
 
     public ref float LerpStartTime
     {
         get
         {
-            if (_LerpStartTimeOffset == -1) _LerpStartTimeOffset = Schema.GetOffset(0x43587513B67B575F);
-            return ref _Handle.AsRef<float>(_LerpStartTimeOffset);
+            return ref _Handle.AsRef<float>(_LerpStartTimeOffset.Value);
         }
     }
-    private static nint _NextLookTargetLerpTimeOffset = -1;
+    internal static readonly LazySchema _NextLookTargetLerpTimeOffset = new(0x43587513768D7F08);
 
     public ref float NextLookTargetLerpTime
     {
         get
         {
-            if (_NextLookTargetLerpTimeOffset == -1) _NextLookTargetLerpTimeOffset = Schema.GetOffset(0x43587513768D7F08);
-            return ref _Handle.AsRef<float>(_NextLookTargetLerpTimeOffset);
+            return ref _Handle.AsRef<float>(_NextLookTargetLerpTimeOffset.Value);
         }
     }
-    private static nint _PenaltyReductionRatioOffset = -1;
+    internal static readonly LazySchema _PenaltyReductionRatioOffset = new(0x43587513BB3B4A10);
 
     public ref float PenaltyReductionRatio
     {
         get
         {
-            if (_PenaltyReductionRatioOffset == -1) _PenaltyReductionRatioOffset = Schema.GetOffset(0x43587513BB3B4A10);
-            return ref _Handle.AsRef<float>(_PenaltyReductionRatioOffset);
+            return ref _Handle.AsRef<float>(_PenaltyReductionRatioOffset.Value);
         }
     }
-    private static nint _NextLookTargetOffset = -1;
+    internal static readonly LazySchema _NextLookTargetOffset = new(0x43587513C1D3F3CE);
 
     public ref QAngle NextLookTarget
     {
         get
         {
-            if (_NextLookTargetOffset == -1) _NextLookTargetOffset = Schema.GetOffset(0x43587513C1D3F3CE);
-            return ref _Handle.AsRef<QAngle>(_NextLookTargetOffset);
+            return ref _Handle.AsRef<QAngle>(_NextLookTargetOffset.Value);
         }
     }
-    private static nint _AimTimerOffset = -1;
+    internal static readonly LazySchema _AimTimerOffset = new(0x4358751330E31F47);
     private CountdownTimerImpl? _AimTimerInstance;
 
     public CountdownTimer AimTimer
     {
         get
         {
-            if (_AimTimerOffset == -1) _AimTimerOffset = Schema.GetOffset(0x4358751330E31F47);
             var instance = _AimTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _AimTimerOffset);
+            instance.DangerousSetHandle(_Handle + _AimTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _SniperHoldTimerOffset = -1;
+    internal static readonly LazySchema _SniperHoldTimerOffset = new(0x43587513B206F2AC);
     private CountdownTimerImpl? _SniperHoldTimerInstance;
 
     public CountdownTimer SniperHoldTimer
     {
         get
         {
-            if (_SniperHoldTimerOffset == -1) _SniperHoldTimerOffset = Schema.GetOffset(0x43587513B206F2AC);
             var instance = _SniperHoldTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _SniperHoldTimerOffset);
+            instance.DangerousSetHandle(_Handle + _SniperHoldTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _FocusIntervalTimerOffset = -1;
+    internal static readonly LazySchema _FocusIntervalTimerOffset = new(0x43587513267063CB);
     private CountdownTimerImpl? _FocusIntervalTimerInstance;
 
     public CountdownTimer FocusIntervalTimer
     {
         get
         {
-            if (_FocusIntervalTimerOffset == -1) _FocusIntervalTimerOffset = Schema.GetOffset(0x43587513267063CB);
             var instance = _FocusIntervalTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _FocusIntervalTimerOffset);
+            instance.DangerousSetHandle(_Handle + _FocusIntervalTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _AcquiredOffset = -1;
+    internal static readonly LazySchema _AcquiredOffset = new(0x435875131D2FE5B5);
 
     public ref bool Acquired
     {
         get
         {
-            if (_AcquiredOffset == -1) _AcquiredOffset = Schema.GetOffset(0x435875131D2FE5B5);
-            return ref _Handle.AsRef<bool>(_AcquiredOffset);
+            return ref _Handle.AsRef<bool>(_AcquiredOffset.Value);
         }
     }
 

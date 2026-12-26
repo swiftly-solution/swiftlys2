@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,119 +17,107 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
 {
     public CLogicAutoImpl(nint handle) : base(handle) { }
 
-    private static nint _OnMapSpawnOffset = -1;
+    internal static readonly LazySchema _OnMapSpawnOffset = new(0x1FA33DC758EC03E5);
 
     public ref CEntityIOOutput OnMapSpawn
     {
         get
         {
-            if (_OnMapSpawnOffset == -1) _OnMapSpawnOffset = Schema.GetOffset(0x1FA33DC758EC03E5);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnMapSpawnOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnMapSpawnOffset.Value);
         }
     }
-    private static nint _OnDemoMapSpawnOffset = -1;
+    internal static readonly LazySchema _OnDemoMapSpawnOffset = new(0x1FA33DC7798F0A72);
 
     public ref CEntityIOOutput OnDemoMapSpawn
     {
         get
         {
-            if (_OnDemoMapSpawnOffset == -1) _OnDemoMapSpawnOffset = Schema.GetOffset(0x1FA33DC7798F0A72);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDemoMapSpawnOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDemoMapSpawnOffset.Value);
         }
     }
-    private static nint _OnNewGameOffset = -1;
+    internal static readonly LazySchema _OnNewGameOffset = new(0x1FA33DC7F77845A4);
 
     public ref CEntityIOOutput OnNewGame
     {
         get
         {
-            if (_OnNewGameOffset == -1) _OnNewGameOffset = Schema.GetOffset(0x1FA33DC7F77845A4);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnNewGameOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnNewGameOffset.Value);
         }
     }
-    private static nint _OnLoadGameOffset = -1;
+    internal static readonly LazySchema _OnLoadGameOffset = new(0x1FA33DC748F2D9A6);
 
     public ref CEntityIOOutput OnLoadGame
     {
         get
         {
-            if (_OnLoadGameOffset == -1) _OnLoadGameOffset = Schema.GetOffset(0x1FA33DC748F2D9A6);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnLoadGameOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnLoadGameOffset.Value);
         }
     }
-    private static nint _OnMapTransitionOffset = -1;
+    internal static readonly LazySchema _OnMapTransitionOffset = new(0x1FA33DC7EEE1CA9D);
 
     public ref CEntityIOOutput OnMapTransition
     {
         get
         {
-            if (_OnMapTransitionOffset == -1) _OnMapTransitionOffset = Schema.GetOffset(0x1FA33DC7EEE1CA9D);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnMapTransitionOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnMapTransitionOffset.Value);
         }
     }
-    private static nint _OnBackgroundMapOffset = -1;
+    internal static readonly LazySchema _OnBackgroundMapOffset = new(0x1FA33DC7FD54329A);
 
     public ref CEntityIOOutput OnBackgroundMap
     {
         get
         {
-            if (_OnBackgroundMapOffset == -1) _OnBackgroundMapOffset = Schema.GetOffset(0x1FA33DC7FD54329A);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBackgroundMapOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBackgroundMapOffset.Value);
         }
     }
-    private static nint _OnMultiNewMapOffset = -1;
+    internal static readonly LazySchema _OnMultiNewMapOffset = new(0x1FA33DC74D5DCA0D);
 
     public ref CEntityIOOutput OnMultiNewMap
     {
         get
         {
-            if (_OnMultiNewMapOffset == -1) _OnMultiNewMapOffset = Schema.GetOffset(0x1FA33DC74D5DCA0D);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnMultiNewMapOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnMultiNewMapOffset.Value);
         }
     }
-    private static nint _OnMultiNewRoundOffset = -1;
+    internal static readonly LazySchema _OnMultiNewRoundOffset = new(0x1FA33DC70D4B293F);
 
     public ref CEntityIOOutput OnMultiNewRound
     {
         get
         {
-            if (_OnMultiNewRoundOffset == -1) _OnMultiNewRoundOffset = Schema.GetOffset(0x1FA33DC70D4B293F);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnMultiNewRoundOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnMultiNewRoundOffset.Value);
         }
     }
-    private static nint _OnVREnabledOffset = -1;
+    internal static readonly LazySchema _OnVREnabledOffset = new(0x1FA33DC79A1AB4C1);
 
     public ref CEntityIOOutput OnVREnabled
     {
         get
         {
-            if (_OnVREnabledOffset == -1) _OnVREnabledOffset = Schema.GetOffset(0x1FA33DC79A1AB4C1);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnVREnabledOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnVREnabledOffset.Value);
         }
     }
-    private static nint _OnVRNotEnabledOffset = -1;
+    internal static readonly LazySchema _OnVRNotEnabledOffset = new(0x1FA33DC745E8A1DA);
 
     public ref CEntityIOOutput OnVRNotEnabled
     {
         get
         {
-            if (_OnVRNotEnabledOffset == -1) _OnVRNotEnabledOffset = Schema.GetOffset(0x1FA33DC745E8A1DA);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnVRNotEnabledOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnVRNotEnabledOffset.Value);
         }
     }
-    private static nint _GlobalstateOffset = -1;
+    internal static readonly LazySchema _GlobalstateOffset = new(0x1FA33DC777A86653);
 
     public string Globalstate
     {
         get
         {
-            if (_GlobalstateOffset == -1) _GlobalstateOffset = Schema.GetOffset(0x1FA33DC777A86653);
-            return Schema.GetString(_Handle.Read<nint>(_GlobalstateOffset));
+            return Schema.GetString(_Handle.Read<nint>(_GlobalstateOffset.Value));
         }
         set
         {
-            if (_GlobalstateOffset == -1) _GlobalstateOffset = Schema.GetOffset(0x1FA33DC777A86653);
-            Schema.SetString(_Handle, _GlobalstateOffset, value);
+            Schema.SetString(_Handle, _GlobalstateOffset.Value, value);
         }
     }
 

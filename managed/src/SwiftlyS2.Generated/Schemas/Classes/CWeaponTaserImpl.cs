@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CWeaponTaserImpl : CCSWeaponBaseGunImpl, CWeaponTaser
 {
     public CWeaponTaserImpl(nint handle) : base(handle) { }
 
-    private static nint _FireTimeOffset = -1;
+    internal static readonly LazySchema _FireTimeOffset = new(0xA91A6CB965DBC00C);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
     {
         get
         {
-            if (_FireTimeOffset == -1) _FireTimeOffset = Schema.GetOffset(0xA91A6CB965DBC00C);
             var instance = _FireTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FireTimeOffset);
+            instance.DangerousSetHandle(_Handle + _FireTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _LastAttackTickOffset = -1;
+    internal static readonly LazySchema _LastAttackTickOffset = new(0xA91A6CB90BCAAD3C);
 
     public ref int LastAttackTick
     {
         get
         {
-            if (_LastAttackTickOffset == -1) _LastAttackTickOffset = Schema.GetOffset(0xA91A6CB90BCAAD3C);
-            return ref _Handle.AsRef<int>(_LastAttackTickOffset);
+            return ref _Handle.AsRef<int>(_LastAttackTickOffset.Value);
         }
     }
 

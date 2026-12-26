@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class audioparams_tImpl : SchemaClass, audioparams_t
 {
     public audioparams_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LocalSoundOffset = -1;
+    internal static readonly LazySchema _LocalSoundOffset = new(0x6D349E3CCE184A47);
     private SchemaFixedArray<Vector>? _LocalSoundInstance;
 
     public ISchemaFixedArray<Vector> LocalSound
     {
         get
         {
-            if (_LocalSoundOffset == -1) _LocalSoundOffset = Schema.GetOffset(0x6D349E3CCE184A47);
-            var instance = _LocalSoundInstance ??= new SchemaFixedArray<Vector>(0, 0x6D349E3CCE184A47, 8, 12, 4);
-            instance.DangerousSetHandle(_Handle + _LocalSoundOffset);
+            var instance = _LocalSoundInstance ??= new SchemaFixedArray<Vector>(0, 8, 12, 4);
+            instance.DangerousSetHandle(_Handle + _LocalSoundOffset.Value);
             return instance;
         }
     }
-    private static nint _SoundscapeIndexOffset = -1;
+    internal static readonly LazySchema _SoundscapeIndexOffset = new(0x6D349E3C046FCFEE);
 
     public ref int SoundscapeIndex
     {
         get
         {
-            if (_SoundscapeIndexOffset == -1) _SoundscapeIndexOffset = Schema.GetOffset(0x6D349E3C046FCFEE);
-            return ref _Handle.AsRef<int>(_SoundscapeIndexOffset);
+            return ref _Handle.AsRef<int>(_SoundscapeIndexOffset.Value);
         }
     }
-    private static nint _LocalBitsOffset = -1;
+    internal static readonly LazySchema _LocalBitsOffset = new(0x6D349E3C1DE85B60);
 
     public ref byte LocalBits
     {
         get
         {
-            if (_LocalBitsOffset == -1) _LocalBitsOffset = Schema.GetOffset(0x6D349E3C1DE85B60);
-            return ref _Handle.AsRef<byte>(_LocalBitsOffset);
+            return ref _Handle.AsRef<byte>(_LocalBitsOffset.Value);
         }
     }
-    private static nint _SoundscapeEntityListIndexOffset = -1;
+    internal static readonly LazySchema _SoundscapeEntityListIndexOffset = new(0x6D349E3CA4E4FB9B);
 
     public ref int SoundscapeEntityListIndex
     {
         get
         {
-            if (_SoundscapeEntityListIndexOffset == -1) _SoundscapeEntityListIndexOffset = Schema.GetOffset(0x6D349E3CA4E4FB9B);
-            return ref _Handle.AsRef<int>(_SoundscapeEntityListIndexOffset);
+            return ref _Handle.AsRef<int>(_SoundscapeEntityListIndexOffset.Value);
         }
     }
-    private static nint _SoundEventHashOffset = -1;
+    internal static readonly LazySchema _SoundEventHashOffset = new(0x6D349E3C335E17CC);
 
     public ref uint SoundEventHash
     {
         get
         {
-            if (_SoundEventHashOffset == -1) _SoundEventHashOffset = Schema.GetOffset(0x6D349E3C335E17CC);
-            return ref _Handle.AsRef<uint>(_SoundEventHashOffset);
+            return ref _Handle.AsRef<uint>(_SoundEventHashOffset.Value);
         }
     }
 

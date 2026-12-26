@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncRotatingRotateMove()
     {
-        CFuncRotatingRotateMoveHookGuid = CFuncRotatingRotateMoveGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingRotateMovePipeline(a1, () => next()(a1)));
+        CFuncRotatingRotateMoveHookGuid = CFuncRotatingRotateMoveGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingRotateMovePipeline(a1, next));
         return CFuncRotatingRotateMoveHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncRotatingRotateMovePipeline(nint a1, Action callOriginal)
+    private static void CFuncRotatingRotateMovePipeline(nint a1, Func<CFuncRotatingRotateMoveDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncRotating>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncRotating ?? Helper.AsSchema<CFuncRotating>(a1);
 
             var preCtx = new CFuncRotatingRotateMovePreContext { SchemaObject = schemaObject };
             InvokeCFuncRotatingRotateMovePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncRotatingRotateMovePostContext { SchemaObject = schemaObject };
             InvokeCFuncRotatingRotateMovePost(ref postCtx);

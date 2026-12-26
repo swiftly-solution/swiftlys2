@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCDecoyProjectileGunfireThink()
     {
-        CDecoyProjectileGunfireThinkHookGuid = CDecoyProjectileGunfireThinkGetUnmanagedFunction().AddHook(next => (a1) => CDecoyProjectileGunfireThinkPipeline(a1, () => next()(a1)));
+        CDecoyProjectileGunfireThinkHookGuid = CDecoyProjectileGunfireThinkGetUnmanagedFunction().AddHook(next => (a1) => CDecoyProjectileGunfireThinkPipeline(a1, next));
         return CDecoyProjectileGunfireThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CDecoyProjectileGunfireThinkPipeline(nint a1, Action callOriginal)
+    private static void CDecoyProjectileGunfireThinkPipeline(nint a1, Func<CDecoyProjectileGunfireThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CDecoyProjectile>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CDecoyProjectile ?? Helper.AsSchema<CDecoyProjectile>(a1);
 
             var preCtx = new CDecoyProjectileGunfireThinkPreContext { SchemaObject = schemaObject };
             InvokeCDecoyProjectileGunfireThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CDecoyProjectileGunfireThinkPostContext { SchemaObject = schemaObject };
             InvokeCDecoyProjectileGunfireThinkPost(ref postCtx);

@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_FantasyImpl : TypedProtobuf<CMsgGCCStrike15_v2
     }
 
     public uint EventId
-    { get => Accessor.GetUInt32("event_id"); set => Accessor.SetUInt32("event_id", value); }
+    { get => Accessor.GetUInt32(1 /* event_id */); set => Accessor.SetUInt32(1 /* event_id */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam> Teams
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam>(Accessor, "teams"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam>(Accessor, 2 /* teams */); }
+}

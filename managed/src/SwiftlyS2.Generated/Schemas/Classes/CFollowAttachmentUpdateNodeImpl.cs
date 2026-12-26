@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CFollowAttachmentUpdateNodeImpl : CUnaryUpdateNodeImpl, C
 {
     public CFollowAttachmentUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OpFixedDataOffset = -1;
+    internal static readonly LazySchema _OpFixedDataOffset = new(0x8E705AE36960AF8C);
     private FollowAttachmentSettings_tImpl? _OpFixedDataInstance;
 
     public FollowAttachmentSettings_t OpFixedData
     {
         get
         {
-            if (_OpFixedDataOffset == -1) _OpFixedDataOffset = Schema.GetOffset(0x8E705AE36960AF8C);
             var instance = _OpFixedDataInstance ??= new FollowAttachmentSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OpFixedDataOffset);
+            instance.DangerousSetHandle(_Handle + _OpFixedDataOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CQuaternionAnimParameterImpl : CConcreteAnimParameterImpl
 {
     public CQuaternionAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0xFAFCCCCABBE0341F);
 
     public ref Quaternion DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xFAFCCCCABBE0341F);
-            return ref _Handle.AsRef<Quaternion>(_DefaultValueOffset);
+            return ref _Handle.AsRef<Quaternion>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _InterpolateOffset = -1;
+    internal static readonly LazySchema _InterpolateOffset = new(0xFAFCCCCAF6607650);
 
     public ref bool Interpolate
     {
         get
         {
-            if (_InterpolateOffset == -1) _InterpolateOffset = Schema.GetOffset(0xFAFCCCCAF6607650);
-            return ref _Handle.AsRef<bool>(_InterpolateOffset);
+            return ref _Handle.AsRef<bool>(_InterpolateOffset.Value);
         }
     }
 

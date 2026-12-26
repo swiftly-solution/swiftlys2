@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,254 +17,229 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
 {
     public dynpitchvol_base_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PresetOffset = -1;
+    internal static readonly LazySchema _PresetOffset = new(0x43D191DAF510291E);
 
     public ref int Preset
     {
         get
         {
-            if (_PresetOffset == -1) _PresetOffset = Schema.GetOffset(0x43D191DAF510291E);
-            return ref _Handle.AsRef<int>(_PresetOffset);
+            return ref _Handle.AsRef<int>(_PresetOffset.Value);
         }
     }
-    private static nint _PitchrunOffset = -1;
+    internal static readonly LazySchema _PitchrunOffset = new(0x43D191DA742593BE);
 
     public ref int Pitchrun
     {
         get
         {
-            if (_PitchrunOffset == -1) _PitchrunOffset = Schema.GetOffset(0x43D191DA742593BE);
-            return ref _Handle.AsRef<int>(_PitchrunOffset);
+            return ref _Handle.AsRef<int>(_PitchrunOffset.Value);
         }
     }
-    private static nint _PitchstartOffset = -1;
+    internal static readonly LazySchema _PitchstartOffset = new(0x43D191DA4CEFD303);
 
     public ref int Pitchstart
     {
         get
         {
-            if (_PitchstartOffset == -1) _PitchstartOffset = Schema.GetOffset(0x43D191DA4CEFD303);
-            return ref _Handle.AsRef<int>(_PitchstartOffset);
+            return ref _Handle.AsRef<int>(_PitchstartOffset.Value);
         }
     }
-    private static nint _SpinupOffset = -1;
+    internal static readonly LazySchema _SpinupOffset = new(0x43D191DAD188EC9C);
 
     public ref int Spinup
     {
         get
         {
-            if (_SpinupOffset == -1) _SpinupOffset = Schema.GetOffset(0x43D191DAD188EC9C);
-            return ref _Handle.AsRef<int>(_SpinupOffset);
+            return ref _Handle.AsRef<int>(_SpinupOffset.Value);
         }
     }
-    private static nint _SpindownOffset = -1;
+    internal static readonly LazySchema _SpindownOffset = new(0x43D191DA2231BF89);
 
     public ref int Spindown
     {
         get
         {
-            if (_SpindownOffset == -1) _SpindownOffset = Schema.GetOffset(0x43D191DA2231BF89);
-            return ref _Handle.AsRef<int>(_SpindownOffset);
+            return ref _Handle.AsRef<int>(_SpindownOffset.Value);
         }
     }
-    private static nint _VolrunOffset = -1;
+    internal static readonly LazySchema _VolrunOffset = new(0x43D191DA3F973C1B);
 
     public ref int Volrun
     {
         get
         {
-            if (_VolrunOffset == -1) _VolrunOffset = Schema.GetOffset(0x43D191DA3F973C1B);
-            return ref _Handle.AsRef<int>(_VolrunOffset);
+            return ref _Handle.AsRef<int>(_VolrunOffset.Value);
         }
     }
-    private static nint _VolstartOffset = -1;
+    internal static readonly LazySchema _VolstartOffset = new(0x43D191DAF69D02A2);
 
     public ref int Volstart
     {
         get
         {
-            if (_VolstartOffset == -1) _VolstartOffset = Schema.GetOffset(0x43D191DAF69D02A2);
-            return ref _Handle.AsRef<int>(_VolstartOffset);
+            return ref _Handle.AsRef<int>(_VolstartOffset.Value);
         }
     }
-    private static nint _FadeinOffset = -1;
+    internal static readonly LazySchema _FadeinOffset = new(0x43D191DAAE01FB20);
 
     public ref int Fadein
     {
         get
         {
-            if (_FadeinOffset == -1) _FadeinOffset = Schema.GetOffset(0x43D191DAAE01FB20);
-            return ref _Handle.AsRef<int>(_FadeinOffset);
+            return ref _Handle.AsRef<int>(_FadeinOffset.Value);
         }
     }
-    private static nint _FadeoutOffset = -1;
+    internal static readonly LazySchema _FadeoutOffset = new(0x43D191DA20407665);
 
     public ref int Fadeout
     {
         get
         {
-            if (_FadeoutOffset == -1) _FadeoutOffset = Schema.GetOffset(0x43D191DA20407665);
-            return ref _Handle.AsRef<int>(_FadeoutOffset);
+            return ref _Handle.AsRef<int>(_FadeoutOffset.Value);
         }
     }
-    private static nint _LfotypeOffset = -1;
+    internal static readonly LazySchema _LfotypeOffset = new(0x43D191DAF7F77640);
 
     public ref int Lfotype
     {
         get
         {
-            if (_LfotypeOffset == -1) _LfotypeOffset = Schema.GetOffset(0x43D191DAF7F77640);
-            return ref _Handle.AsRef<int>(_LfotypeOffset);
+            return ref _Handle.AsRef<int>(_LfotypeOffset.Value);
         }
     }
-    private static nint _LforateOffset = -1;
+    internal static readonly LazySchema _LforateOffset = new(0x43D191DA51C3D86A);
 
     public ref int Lforate
     {
         get
         {
-            if (_LforateOffset == -1) _LforateOffset = Schema.GetOffset(0x43D191DA51C3D86A);
-            return ref _Handle.AsRef<int>(_LforateOffset);
+            return ref _Handle.AsRef<int>(_LforateOffset.Value);
         }
     }
-    private static nint _LfomodpitchOffset = -1;
+    internal static readonly LazySchema _LfomodpitchOffset = new(0x43D191DAA31EEA52);
 
     public ref int Lfomodpitch
     {
         get
         {
-            if (_LfomodpitchOffset == -1) _LfomodpitchOffset = Schema.GetOffset(0x43D191DAA31EEA52);
-            return ref _Handle.AsRef<int>(_LfomodpitchOffset);
+            return ref _Handle.AsRef<int>(_LfomodpitchOffset.Value);
         }
     }
-    private static nint _LfomodvolOffset = -1;
+    internal static readonly LazySchema _LfomodvolOffset = new(0x43D191DA23BDFF5D);
 
     public ref int Lfomodvol
     {
         get
         {
-            if (_LfomodvolOffset == -1) _LfomodvolOffset = Schema.GetOffset(0x43D191DA23BDFF5D);
-            return ref _Handle.AsRef<int>(_LfomodvolOffset);
+            return ref _Handle.AsRef<int>(_LfomodvolOffset.Value);
         }
     }
-    private static nint _CspinupOffset = -1;
+    internal static readonly LazySchema _CspinupOffset = new(0x43D191DAB6785957);
 
     public ref int Cspinup
     {
         get
         {
-            if (_CspinupOffset == -1) _CspinupOffset = Schema.GetOffset(0x43D191DAB6785957);
-            return ref _Handle.AsRef<int>(_CspinupOffset);
+            return ref _Handle.AsRef<int>(_CspinupOffset.Value);
         }
     }
-    private static nint _CspincountOffset = -1;
+    internal static readonly LazySchema _CspincountOffset = new(0x43D191DAEF206411);
 
     public ref int Cspincount
     {
         get
         {
-            if (_CspincountOffset == -1) _CspincountOffset = Schema.GetOffset(0x43D191DAEF206411);
-            return ref _Handle.AsRef<int>(_CspincountOffset);
+            return ref _Handle.AsRef<int>(_CspincountOffset.Value);
         }
     }
-    private static nint _PitchOffset = -1;
+    internal static readonly LazySchema _PitchOffset = new(0x43D191DABD324AB1);
 
     public ref int Pitch
     {
         get
         {
-            if (_PitchOffset == -1) _PitchOffset = Schema.GetOffset(0x43D191DABD324AB1);
-            return ref _Handle.AsRef<int>(_PitchOffset);
+            return ref _Handle.AsRef<int>(_PitchOffset.Value);
         }
     }
-    private static nint _SpinupsavOffset = -1;
+    internal static readonly LazySchema _SpinupsavOffset = new(0x43D191DA49CF0B06);
 
     public ref int Spinupsav
     {
         get
         {
-            if (_SpinupsavOffset == -1) _SpinupsavOffset = Schema.GetOffset(0x43D191DA49CF0B06);
-            return ref _Handle.AsRef<int>(_SpinupsavOffset);
+            return ref _Handle.AsRef<int>(_SpinupsavOffset.Value);
         }
     }
-    private static nint _SpindownsavOffset = -1;
+    internal static readonly LazySchema _SpindownsavOffset = new(0x43D191DA495B8411);
 
     public ref int Spindownsav
     {
         get
         {
-            if (_SpindownsavOffset == -1) _SpindownsavOffset = Schema.GetOffset(0x43D191DA495B8411);
-            return ref _Handle.AsRef<int>(_SpindownsavOffset);
+            return ref _Handle.AsRef<int>(_SpindownsavOffset.Value);
         }
     }
-    private static nint _PitchfracOffset = -1;
+    internal static readonly LazySchema _PitchfracOffset = new(0x43D191DAB47FB19D);
 
     public ref int Pitchfrac
     {
         get
         {
-            if (_PitchfracOffset == -1) _PitchfracOffset = Schema.GetOffset(0x43D191DAB47FB19D);
-            return ref _Handle.AsRef<int>(_PitchfracOffset);
+            return ref _Handle.AsRef<int>(_PitchfracOffset.Value);
         }
     }
-    private static nint _VolOffset = -1;
+    internal static readonly LazySchema _VolOffset = new(0x43D191DA9821809A);
 
     public ref int Vol
     {
         get
         {
-            if (_VolOffset == -1) _VolOffset = Schema.GetOffset(0x43D191DA9821809A);
-            return ref _Handle.AsRef<int>(_VolOffset);
+            return ref _Handle.AsRef<int>(_VolOffset.Value);
         }
     }
-    private static nint _FadeinsavOffset = -1;
+    internal static readonly LazySchema _FadeinsavOffset = new(0x43D191DAB42E3AEA);
 
     public ref int Fadeinsav
     {
         get
         {
-            if (_FadeinsavOffset == -1) _FadeinsavOffset = Schema.GetOffset(0x43D191DAB42E3AEA);
-            return ref _Handle.AsRef<int>(_FadeinsavOffset);
+            return ref _Handle.AsRef<int>(_FadeinsavOffset.Value);
         }
     }
-    private static nint _FadeoutsavOffset = -1;
+    internal static readonly LazySchema _FadeoutsavOffset = new(0x43D191DA6D891B1D);
 
     public ref int Fadeoutsav
     {
         get
         {
-            if (_FadeoutsavOffset == -1) _FadeoutsavOffset = Schema.GetOffset(0x43D191DA6D891B1D);
-            return ref _Handle.AsRef<int>(_FadeoutsavOffset);
+            return ref _Handle.AsRef<int>(_FadeoutsavOffset.Value);
         }
     }
-    private static nint _VolfracOffset = -1;
+    internal static readonly LazySchema _VolfracOffset = new(0x43D191DAB7D22B7E);
 
     public ref int Volfrac
     {
         get
         {
-            if (_VolfracOffset == -1) _VolfracOffset = Schema.GetOffset(0x43D191DAB7D22B7E);
-            return ref _Handle.AsRef<int>(_VolfracOffset);
+            return ref _Handle.AsRef<int>(_VolfracOffset.Value);
         }
     }
-    private static nint _LfofracOffset = -1;
+    internal static readonly LazySchema _LfofracOffset = new(0x43D191DAC4C70DD8);
 
     public ref int Lfofrac
     {
         get
         {
-            if (_LfofracOffset == -1) _LfofracOffset = Schema.GetOffset(0x43D191DAC4C70DD8);
-            return ref _Handle.AsRef<int>(_LfofracOffset);
+            return ref _Handle.AsRef<int>(_LfofracOffset.Value);
         }
     }
-    private static nint _LfomultOffset = -1;
+    internal static readonly LazySchema _LfomultOffset = new(0x43D191DAE90F60A6);
 
     public ref int Lfomult
     {
         get
         {
-            if (_LfomultOffset == -1) _LfomultOffset = Schema.GetOffset(0x43D191DAE90F60A6);
-            return ref _Handle.AsRef<int>(_LfomultOffset);
+            return ref _Handle.AsRef<int>(_LfomultOffset.Value);
         }
     }
 

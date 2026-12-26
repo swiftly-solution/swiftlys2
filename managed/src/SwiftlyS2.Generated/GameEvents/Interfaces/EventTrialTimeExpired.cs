@@ -31,9 +31,12 @@ public interface EventTrialTimeExpired : IGameEvent<EventTrialTimeExpired>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player whose time has expired
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player whose time has expired
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player whose time has expired

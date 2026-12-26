@@ -5,10 +5,6 @@ namespace SwiftlyS2.Core.ConsoleOutput;
 
 internal class ConsoleOutputService : IConsoleOutputService, IDisposable
 {
-    public ConsoleOutputService()
-    {
-    }
-
     public bool IsFilterEnabled()
     {
         return NativeConsoleOutput.IsEnabled();
@@ -24,7 +20,7 @@ internal class ConsoleOutputService : IConsoleOutputService, IDisposable
         NativeConsoleOutput.ReloadFilterConfiguration();
     }
 
-    public bool NeedsFiltering(string message)
+    public bool NeedsFiltering( string message )
     {
         return NativeConsoleOutput.NeedsFiltering(message);
     }
@@ -34,7 +30,7 @@ internal class ConsoleOutputService : IConsoleOutputService, IDisposable
         return NativeConsoleOutput.GetCounterText();
     }
 
-    public void WriteToServerConsole(string message)
+    public void WriteToServerConsole( string message )
     {
         NativeEngineHelpers.SendMessageToConsole(message);
     }

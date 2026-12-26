@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CSoundAreaEntityBaseImpl : CBaseEntityImpl, CSoundAreaEnt
 {
     public CSoundAreaEntityBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0x15C90E163A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x15C90E163A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _SoundAreaTypeOffset = -1;
+    internal static readonly LazySchema _SoundAreaTypeOffset = new(0x15C90E16227612E5);
 
     public string SoundAreaType
     {
         get
         {
-            if (_SoundAreaTypeOffset == -1) _SoundAreaTypeOffset = Schema.GetOffset(0x15C90E16227612E5);
-            return Schema.GetString(_Handle.Read<nint>(_SoundAreaTypeOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SoundAreaTypeOffset.Value));
         }
         set
         {
-            if (_SoundAreaTypeOffset == -1) _SoundAreaTypeOffset = Schema.GetOffset(0x15C90E16227612E5);
-            Schema.SetString(_Handle, _SoundAreaTypeOffset, value);
+            Schema.SetString(_Handle, _SoundAreaTypeOffset.Value, value);
         }
     }
-    private static nint _PosOffset = -1;
+    internal static readonly LazySchema _PosOffset = new(0x15C90E16DE9CFC5D);
 
     public ref Vector Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0x15C90E16DE9CFC5D);
-            return ref _Handle.AsRef<Vector>(_PosOffset);
+            return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
 

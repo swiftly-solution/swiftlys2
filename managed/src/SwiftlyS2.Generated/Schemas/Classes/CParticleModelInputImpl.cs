@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CParticleModelInputImpl : CParticleInputImpl, CParticleMo
 {
     public CParticleModelInputImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0xC8FF4F3F18853D59);
 
     public ref ParticleModelType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xC8FF4F3F18853D59);
-            return ref _Handle.AsRef<ParticleModelType_t>(_TypeOffset);
+            return ref _Handle.AsRef<ParticleModelType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _NamedValueOffset = -1;
+    internal static readonly LazySchema _NamedValueOffset = new(0xC8FF4F3FE0618727);
     private SchemaUntypedField? _NamedValueInstance;
 
     public SchemaUntypedField NamedValue
     {
         get
         {
-            if (_NamedValueOffset == -1) _NamedValueOffset = Schema.GetOffset(0xC8FF4F3FE0618727);
             var instance = _NamedValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NamedValueOffset);
+            instance.DangerousSetHandle(_Handle + _NamedValueOffset.Value);
             return instance;
         }
     }
-    private static nint _ControlPointOffset = -1;
+    internal static readonly LazySchema _ControlPointOffset = new(0xC8FF4F3F0D0DDF8C);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0xC8FF4F3F0D0DDF8C);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
 

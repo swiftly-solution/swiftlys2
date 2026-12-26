@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_GC2ClientTournamentInfoImpl : TypedProtobuf<CM
     }
 
     public uint Eventid
-    { get => Accessor.GetUInt32("eventid"); set => Accessor.SetUInt32("eventid", value); }
+    { get => Accessor.GetUInt32(1 /* eventid */); set => Accessor.SetUInt32(1 /* eventid */, value); }
     public uint Stageid
-    { get => Accessor.GetUInt32("stageid"); set => Accessor.SetUInt32("stageid", value); }
+    { get => Accessor.GetUInt32(2 /* stageid */); set => Accessor.SetUInt32(2 /* stageid */, value); }
     public uint GameType
-    { get => Accessor.GetUInt32("game_type"); set => Accessor.SetUInt32("game_type", value); }
+    { get => Accessor.GetUInt32(3 /* game_type */); set => Accessor.SetUInt32(3 /* game_type */, value); }
     public IProtobufRepeatedFieldValueType<uint> Teamids
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "teamids"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 4 /* teamids */); }
+}

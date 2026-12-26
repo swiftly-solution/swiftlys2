@@ -13,21 +13,21 @@ internal class CMsgGCCStrike15_v2_MatchmakingClient2ServerPingImpl : TypedProtob
     }
 
     public IProtobufRepeatedFieldSubMessageType<GameServerPing> Gameserverpings
-    { get => new ProtobufRepeatedFieldSubMessageType<GameServerPing>(Accessor, "gameserverpings"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<GameServerPing>(Accessor, 1 /* gameserverpings */); }
     public int OffsetIndex
-    { get => Accessor.GetInt32("offset_index"); set => Accessor.SetInt32("offset_index", value); }
+    { get => Accessor.GetInt32(2 /* offset_index */); set => Accessor.SetInt32(2 /* offset_index */, value); }
     public int FinalBatch
-    { get => Accessor.GetInt32("final_batch"); set => Accessor.SetInt32("final_batch", value); }
+    { get => Accessor.GetInt32(3 /* final_batch */); set => Accessor.SetInt32(3 /* final_batch */, value); }
     public IProtobufRepeatedFieldSubMessageType<DataCenterPing> DataCenterPings
-    { get => new ProtobufRepeatedFieldSubMessageType<DataCenterPing>(Accessor, "data_center_pings"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<DataCenterPing>(Accessor, 4 /* data_center_pings */); }
     public uint MaxPing
-    { get => Accessor.GetUInt32("max_ping"); set => Accessor.SetUInt32("max_ping", value); }
+    { get => Accessor.GetUInt32(5 /* max_ping */); set => Accessor.SetUInt32(5 /* max_ping */, value); }
     public uint TestToken
-    { get => Accessor.GetUInt32("test_token"); set => Accessor.SetUInt32("test_token", value); }
+    { get => Accessor.GetUInt32(6 /* test_token */); set => Accessor.SetUInt32(6 /* test_token */, value); }
     public byte[] SearchKey
-    { get => Accessor.GetBytes("search_key"); set => Accessor.SetBytes("search_key", value); }
+    { get => Accessor.GetBytes(7 /* search_key */); set => Accessor.SetBytes(7 /* search_key */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingGC2ClientUpdate_Note> Notes
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingGC2ClientUpdate_Note>(Accessor, "notes"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingGC2ClientUpdate_Note>(Accessor, 8 /* notes */); }
     public string DebugMessage
-    { get => Accessor.GetString("debug_message"); set => Accessor.SetString("debug_message", value); }
-}
+    { get => Accessor.GetString(9 /* debug_message */); set => Accessor.SetString(9 /* debug_message */, value); }
+}

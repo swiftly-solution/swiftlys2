@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmGraphDocGraphEventConditionNodeImpl : CNmGraphDocFlowN
 {
     public CNmGraphDocGraphEventConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OperatorOffset = -1;
+    internal static readonly LazySchema _OperatorOffset = new(0x73369A0E8ABE049D);
 
     public ref NmEventConditionOperator_t Operator
     {
         get
         {
-            if (_OperatorOffset == -1) _OperatorOffset = Schema.GetOffset(0x73369A0E8ABE049D);
-            return ref _Handle.AsRef<NmEventConditionOperator_t>(_OperatorOffset);
+            return ref _Handle.AsRef<NmEventConditionOperator_t>(_OperatorOffset.Value);
         }
     }
-    private static nint _LimitSearchToSourceStateOffset = -1;
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x73369A0E15D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
         get
         {
-            if (_LimitSearchToSourceStateOffset == -1) _LimitSearchToSourceStateOffset = Schema.GetOffset(0x73369A0E15D4BD01);
-            return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset);
+            return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static nint _IgnoreInactiveBranchEventsOffset = -1;
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x73369A0E40B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {
         get
         {
-            if (_IgnoreInactiveBranchEventsOffset == -1) _IgnoreInactiveBranchEventsOffset = Schema.GetOffset(0x73369A0E40B77877);
-            return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset.Value);
         }
     }
-    private static nint _ConditionsOffset = -1;
+    internal static readonly LazySchema _ConditionsOffset = new(0x73369A0EEDDF6757);
 
     public ref CUtlVector<CNmGraphDocGraphEventConditionNode__Condition_t> Conditions
     {
         get
         {
-            if (_ConditionsOffset == -1) _ConditionsOffset = Schema.GetOffset(0x73369A0EEDDF6757);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDocGraphEventConditionNode__Condition_t>>(_ConditionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDocGraphEventConditionNode__Condition_t>>(_ConditionsOffset.Value);
         }
     }
 

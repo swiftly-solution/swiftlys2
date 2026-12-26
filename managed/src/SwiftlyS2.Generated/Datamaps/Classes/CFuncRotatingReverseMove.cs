@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncRotatingReverseMove()
     {
-        CFuncRotatingReverseMoveHookGuid = CFuncRotatingReverseMoveGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingReverseMovePipeline(a1, () => next()(a1)));
+        CFuncRotatingReverseMoveHookGuid = CFuncRotatingReverseMoveGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingReverseMovePipeline(a1, next));
         return CFuncRotatingReverseMoveHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncRotatingReverseMovePipeline(nint a1, Action callOriginal)
+    private static void CFuncRotatingReverseMovePipeline(nint a1, Func<CFuncRotatingReverseMoveDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncRotating>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncRotating ?? Helper.AsSchema<CFuncRotating>(a1);
 
             var preCtx = new CFuncRotatingReverseMovePreContext { SchemaObject = schemaObject };
             InvokeCFuncRotatingReverseMovePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncRotatingReverseMovePostContext { SchemaObject = schemaObject };
             InvokeCFuncRotatingReverseMovePost(ref postCtx);

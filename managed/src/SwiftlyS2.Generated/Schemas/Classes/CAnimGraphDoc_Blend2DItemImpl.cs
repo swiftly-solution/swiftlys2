@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimGraphDoc_Blend2DItemImpl : SchemaClass, CAnimGraphDo
 {
     public CAnimGraphDoc_Blend2DItemImpl(nint handle) : base(handle) { }
 
-    private static nint _BlendValueOffset = -1;
+    internal static readonly LazySchema _BlendValueOffset = new(0x30FB42F0EB055369);
 
     public ref Vector2D BlendValue
     {
         get
         {
-            if (_BlendValueOffset == -1) _BlendValueOffset = Schema.GetOffset(0x30FB42F0EB055369);
-            return ref _Handle.AsRef<Vector2D>(_BlendValueOffset);
+            return ref _Handle.AsRef<Vector2D>(_BlendValueOffset.Value);
         }
     }
-    private static nint _UseCustomDurationOffset = -1;
+    internal static readonly LazySchema _UseCustomDurationOffset = new(0x30FB42F0F9BF05AB);
 
     public ref bool UseCustomDuration
     {
         get
         {
-            if (_UseCustomDurationOffset == -1) _UseCustomDurationOffset = Schema.GetOffset(0x30FB42F0F9BF05AB);
-            return ref _Handle.AsRef<bool>(_UseCustomDurationOffset);
+            return ref _Handle.AsRef<bool>(_UseCustomDurationOffset.Value);
         }
     }
-    private static nint _CustomDurationOffset = -1;
+    internal static readonly LazySchema _CustomDurationOffset = new(0x30FB42F07493C5D4);
 
     public ref float CustomDuration
     {
         get
         {
-            if (_CustomDurationOffset == -1) _CustomDurationOffset = Schema.GetOffset(0x30FB42F07493C5D4);
-            return ref _Handle.AsRef<float>(_CustomDurationOffset);
+            return ref _Handle.AsRef<float>(_CustomDurationOffset.Value);
         }
     }
 

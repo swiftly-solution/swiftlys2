@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
 {
     public CAnimDesc_FlagImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopingOffset = -1;
+    internal static readonly LazySchema _LoopingOffset = new(0xF86D993525449B0D);
 
     public ref bool Looping
     {
         get
         {
-            if (_LoopingOffset == -1) _LoopingOffset = Schema.GetOffset(0xF86D993525449B0D);
-            return ref _Handle.AsRef<bool>(_LoopingOffset);
+            return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static nint _AllZerosOffset = -1;
+    internal static readonly LazySchema _AllZerosOffset = new(0xF86D99350524016F);
 
     public ref bool AllZeros
     {
         get
         {
-            if (_AllZerosOffset == -1) _AllZerosOffset = Schema.GetOffset(0xF86D99350524016F);
-            return ref _Handle.AsRef<bool>(_AllZerosOffset);
+            return ref _Handle.AsRef<bool>(_AllZerosOffset.Value);
         }
     }
-    private static nint _HiddenOffset = -1;
+    internal static readonly LazySchema _HiddenOffset = new(0xF86D993557D2DC99);
 
     public ref bool Hidden
     {
         get
         {
-            if (_HiddenOffset == -1) _HiddenOffset = Schema.GetOffset(0xF86D993557D2DC99);
-            return ref _Handle.AsRef<bool>(_HiddenOffset);
+            return ref _Handle.AsRef<bool>(_HiddenOffset.Value);
         }
     }
-    private static nint _DeltaOffset = -1;
+    internal static readonly LazySchema _DeltaOffset = new(0xF86D99352E4BCA01);
 
     public ref bool Delta
     {
         get
         {
-            if (_DeltaOffset == -1) _DeltaOffset = Schema.GetOffset(0xF86D99352E4BCA01);
-            return ref _Handle.AsRef<bool>(_DeltaOffset);
+            return ref _Handle.AsRef<bool>(_DeltaOffset.Value);
         }
     }
-    private static nint _LegacyWorldspaceOffset = -1;
+    internal static readonly LazySchema _LegacyWorldspaceOffset = new(0xF86D9935E598BF5C);
 
     public ref bool LegacyWorldspace
     {
         get
         {
-            if (_LegacyWorldspaceOffset == -1) _LegacyWorldspaceOffset = Schema.GetOffset(0xF86D9935E598BF5C);
-            return ref _Handle.AsRef<bool>(_LegacyWorldspaceOffset);
+            return ref _Handle.AsRef<bool>(_LegacyWorldspaceOffset.Value);
         }
     }
-    private static nint _ModelDocOffset = -1;
+    internal static readonly LazySchema _ModelDocOffset = new(0xF86D9935815FEAE4);
 
     public ref bool ModelDoc
     {
         get
         {
-            if (_ModelDocOffset == -1) _ModelDocOffset = Schema.GetOffset(0xF86D9935815FEAE4);
-            return ref _Handle.AsRef<bool>(_ModelDocOffset);
+            return ref _Handle.AsRef<bool>(_ModelDocOffset.Value);
         }
     }
-    private static nint _ImplicitSeqIgnoreDeltaOffset = -1;
+    internal static readonly LazySchema _ImplicitSeqIgnoreDeltaOffset = new(0xF86D9935C902252B);
 
     public ref bool ImplicitSeqIgnoreDelta
     {
         get
         {
-            if (_ImplicitSeqIgnoreDeltaOffset == -1) _ImplicitSeqIgnoreDeltaOffset = Schema.GetOffset(0xF86D9935C902252B);
-            return ref _Handle.AsRef<bool>(_ImplicitSeqIgnoreDeltaOffset);
+            return ref _Handle.AsRef<bool>(_ImplicitSeqIgnoreDeltaOffset.Value);
         }
     }
-    private static nint _AnimGraphAdditiveOffset = -1;
+    internal static readonly LazySchema _AnimGraphAdditiveOffset = new(0xF86D9935704DBB70);
 
     public ref bool AnimGraphAdditive
     {
         get
         {
-            if (_AnimGraphAdditiveOffset == -1) _AnimGraphAdditiveOffset = Schema.GetOffset(0xF86D9935704DBB70);
-            return ref _Handle.AsRef<bool>(_AnimGraphAdditiveOffset);
+            return ref _Handle.AsRef<bool>(_AnimGraphAdditiveOffset.Value);
         }
     }
 

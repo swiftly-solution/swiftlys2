@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_CursorQueueImpl : CPulseCell_WaitForCursorsWit
 {
     public CPulseCell_CursorQueueImpl(nint handle) : base(handle) { }
 
-    private static nint _CursorsAllowedToRunParallelOffset = -1;
+    internal static readonly LazySchema _CursorsAllowedToRunParallelOffset = new(0xDAB7EC55AC04AAF9);
 
     public ref int CursorsAllowedToRunParallel
     {
         get
         {
-            if (_CursorsAllowedToRunParallelOffset == -1) _CursorsAllowedToRunParallelOffset = Schema.GetOffset(0xDAB7EC55AC04AAF9);
-            return ref _Handle.AsRef<int>(_CursorsAllowedToRunParallelOffset);
+            return ref _Handle.AsRef<int>(_CursorsAllowedToRunParallelOffset.Value);
         }
     }
 

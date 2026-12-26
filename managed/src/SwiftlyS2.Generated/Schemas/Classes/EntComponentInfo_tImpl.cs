@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,95 +17,84 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
 {
     public EntComponentInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xDEAD526A5B47C92C);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xDEAD526A5B47C92C);
-            return Schema.GetString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xDEAD526A5B47C92C);
-            Schema.SetString(_Handle, _NameOffset, value);
+            Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _CPPClassnameOffset = -1;
+    internal static readonly LazySchema _CPPClassnameOffset = new(0xDEAD526A65BE3EC7);
 
     public string CPPClassname
     {
         get
         {
-            if (_CPPClassnameOffset == -1) _CPPClassnameOffset = Schema.GetOffset(0xDEAD526A65BE3EC7);
-            return Schema.GetString(_Handle.Read<nint>(_CPPClassnameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_CPPClassnameOffset.Value));
         }
         set
         {
-            if (_CPPClassnameOffset == -1) _CPPClassnameOffset = Schema.GetOffset(0xDEAD526A65BE3EC7);
-            Schema.SetString(_Handle, _CPPClassnameOffset, value);
+            Schema.SetString(_Handle, _CPPClassnameOffset.Value, value);
         }
     }
-    private static nint _NetworkDataReferencedDescriptionOffset = -1;
+    internal static readonly LazySchema _NetworkDataReferencedDescriptionOffset = new(0xDEAD526AB84E3342);
 
     public string NetworkDataReferencedDescription
     {
         get
         {
-            if (_NetworkDataReferencedDescriptionOffset == -1) _NetworkDataReferencedDescriptionOffset = Schema.GetOffset(0xDEAD526AB84E3342);
-            return Schema.GetString(_Handle.Read<nint>(_NetworkDataReferencedDescriptionOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NetworkDataReferencedDescriptionOffset.Value));
         }
         set
         {
-            if (_NetworkDataReferencedDescriptionOffset == -1) _NetworkDataReferencedDescriptionOffset = Schema.GetOffset(0xDEAD526AB84E3342);
-            Schema.SetString(_Handle, _NetworkDataReferencedDescriptionOffset, value);
+            Schema.SetString(_Handle, _NetworkDataReferencedDescriptionOffset.Value, value);
         }
     }
-    private static nint _NetworkDataReferencedPtrPropDescriptionOffset = -1;
+    internal static readonly LazySchema _NetworkDataReferencedPtrPropDescriptionOffset = new(0xDEAD526AFDC5489F);
 
     public string NetworkDataReferencedPtrPropDescription
     {
         get
         {
-            if (_NetworkDataReferencedPtrPropDescriptionOffset == -1) _NetworkDataReferencedPtrPropDescriptionOffset = Schema.GetOffset(0xDEAD526AFDC5489F);
-            return Schema.GetString(_Handle.Read<nint>(_NetworkDataReferencedPtrPropDescriptionOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NetworkDataReferencedPtrPropDescriptionOffset.Value));
         }
         set
         {
-            if (_NetworkDataReferencedPtrPropDescriptionOffset == -1) _NetworkDataReferencedPtrPropDescriptionOffset = Schema.GetOffset(0xDEAD526AFDC5489F);
-            Schema.SetString(_Handle, _NetworkDataReferencedPtrPropDescriptionOffset, value);
+            Schema.SetString(_Handle, _NetworkDataReferencedPtrPropDescriptionOffset.Value, value);
         }
     }
-    private static nint _RuntimeIndexOffset = -1;
+    internal static readonly LazySchema _RuntimeIndexOffset = new(0xDEAD526AB53184BD);
 
     public ref int RuntimeIndex
     {
         get
         {
-            if (_RuntimeIndexOffset == -1) _RuntimeIndexOffset = Schema.GetOffset(0xDEAD526AB53184BD);
-            return ref _Handle.AsRef<int>(_RuntimeIndexOffset);
+            return ref _Handle.AsRef<int>(_RuntimeIndexOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0xDEAD526ACE6E9C28);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xDEAD526ACE6E9C28);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _BaseClassComponentHelperOffset = -1;
+    internal static readonly LazySchema _BaseClassComponentHelperOffset = new(0xDEAD526A9799DD51);
     private CEntityComponentHelperImpl? _BaseClassComponentHelperInstance;
 
     public CEntityComponentHelper? BaseClassComponentHelper
     {
         get
         {
-            if (_BaseClassComponentHelperOffset == -1) _BaseClassComponentHelperOffset = Schema.GetOffset(0xDEAD526A9799DD51);
-            var ptr = _Handle.Read<nint>(_BaseClassComponentHelperOffset);
+            var ptr = _Handle.Read<nint>(_BaseClassComponentHelperOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _BaseClassComponentHelperInstance ??= new CEntityComponentHelperImpl(0);
             instance.DangerousSetHandle(ptr);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNetworkVelocityVectorImpl : SchemaClass, CNetworkVelocit
 {
     public CNetworkVelocityVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _XOffset = -1;
+    internal static readonly LazySchema _XOffset = new(0x63CDAFC08FEB7867);
 
     public ref CNetworkedQuantizedFloat X
     {
         get
         {
-            if (_XOffset == -1) _XOffset = Schema.GetOffset(0x63CDAFC08FEB7867);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_XOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_XOffset.Value);
         }
     }
-    private static nint _YOffset = -1;
+    internal static readonly LazySchema _YOffset = new(0x63CDAFC08EEB76D4);
 
     public ref CNetworkedQuantizedFloat Y
     {
         get
         {
-            if (_YOffset == -1) _YOffset = Schema.GetOffset(0x63CDAFC08EEB76D4);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_YOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_YOffset.Value);
         }
     }
-    private static nint _ZOffset = -1;
+    internal static readonly LazySchema _ZOffset = new(0x63CDAFC091EB7B8D);
 
     public ref CNetworkedQuantizedFloat Z
     {
         get
         {
-            if (_ZOffset == -1) _ZOffset = Schema.GetOffset(0x63CDAFC091EB7B8D);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_ZOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_ZOffset.Value);
         }
     }
 

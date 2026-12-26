@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class VMixFreeverbDesc_tImpl : SchemaClass, VMixFreeverbDesc_t
 {
     public VMixFreeverbDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RoomSizeOffset = -1;
+    internal static readonly LazySchema _RoomSizeOffset = new(0xF9EB6BF8DEA95199);
 
     public ref float RoomSize
     {
         get
         {
-            if (_RoomSizeOffset == -1) _RoomSizeOffset = Schema.GetOffset(0xF9EB6BF8DEA95199);
-            return ref _Handle.AsRef<float>(_RoomSizeOffset);
+            return ref _Handle.AsRef<float>(_RoomSizeOffset.Value);
         }
     }
-    private static nint _DampOffset = -1;
+    internal static readonly LazySchema _DampOffset = new(0xF9EB6BF851CA5395);
 
     public ref float Damp
     {
         get
         {
-            if (_DampOffset == -1) _DampOffset = Schema.GetOffset(0xF9EB6BF851CA5395);
-            return ref _Handle.AsRef<float>(_DampOffset);
+            return ref _Handle.AsRef<float>(_DampOffset.Value);
         }
     }
-    private static nint _WidthOffset = -1;
+    internal static readonly LazySchema _WidthOffset = new(0xF9EB6BF8B91935E1);
 
     public ref float Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0xF9EB6BF8B91935E1);
-            return ref _Handle.AsRef<float>(_WidthOffset);
+            return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static nint _LateReflectionsOffset = -1;
+    internal static readonly LazySchema _LateReflectionsOffset = new(0xF9EB6BF830A49ADF);
 
     public ref float LateReflections
     {
         get
         {
-            if (_LateReflectionsOffset == -1) _LateReflectionsOffset = Schema.GetOffset(0xF9EB6BF830A49ADF);
-            return ref _Handle.AsRef<float>(_LateReflectionsOffset);
+            return ref _Handle.AsRef<float>(_LateReflectionsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
 {
     public DecalGroupOption_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MaterialOffset = -1;
+    internal static readonly LazySchema _MaterialOffset = new(0x9F3DB78B888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
         get
         {
-            if (_MaterialOffset == -1) _MaterialOffset = Schema.GetOffset(0x9F3DB78B888CE42E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static nint _SequenceNameOffset = -1;
+    internal static readonly LazySchema _SequenceNameOffset = new(0x9F3DB78B7462AF30);
 
     public ref CGlobalSymbol SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x9F3DB78B7462AF30);
-            return ref _Handle.AsRef<CGlobalSymbol>(_SequenceNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_SequenceNameOffset.Value);
         }
     }
-    private static nint _ProbabilityOffset = -1;
+    internal static readonly LazySchema _ProbabilityOffset = new(0x9F3DB78B9ABB533A);
 
     public ref float Probability
     {
         get
         {
-            if (_ProbabilityOffset == -1) _ProbabilityOffset = Schema.GetOffset(0x9F3DB78B9ABB533A);
-            return ref _Handle.AsRef<float>(_ProbabilityOffset);
+            return ref _Handle.AsRef<float>(_ProbabilityOffset.Value);
         }
     }
-    private static nint _EnableAngleBetweenNormalAndGravityRangeOffset = -1;
+    internal static readonly LazySchema _EnableAngleBetweenNormalAndGravityRangeOffset = new(0x9F3DB78B5C382DAE);
 
     public ref bool EnableAngleBetweenNormalAndGravityRange
     {
         get
         {
-            if (_EnableAngleBetweenNormalAndGravityRangeOffset == -1) _EnableAngleBetweenNormalAndGravityRangeOffset = Schema.GetOffset(0x9F3DB78B5C382DAE);
-            return ref _Handle.AsRef<bool>(_EnableAngleBetweenNormalAndGravityRangeOffset);
+            return ref _Handle.AsRef<bool>(_EnableAngleBetweenNormalAndGravityRangeOffset.Value);
         }
     }
-    private static nint _MinAngleBetweenNormalAndGravityOffset = -1;
+    internal static readonly LazySchema _MinAngleBetweenNormalAndGravityOffset = new(0x9F3DB78B8EB6C526);
 
     public ref float MinAngleBetweenNormalAndGravity
     {
         get
         {
-            if (_MinAngleBetweenNormalAndGravityOffset == -1) _MinAngleBetweenNormalAndGravityOffset = Schema.GetOffset(0x9F3DB78B8EB6C526);
-            return ref _Handle.AsRef<float>(_MinAngleBetweenNormalAndGravityOffset);
+            return ref _Handle.AsRef<float>(_MinAngleBetweenNormalAndGravityOffset.Value);
         }
     }
-    private static nint _MaxAngleBetweenNormalAndGravityOffset = -1;
+    internal static readonly LazySchema _MaxAngleBetweenNormalAndGravityOffset = new(0x9F3DB78B44368314);
 
     public ref float MaxAngleBetweenNormalAndGravity
     {
         get
         {
-            if (_MaxAngleBetweenNormalAndGravityOffset == -1) _MaxAngleBetweenNormalAndGravityOffset = Schema.GetOffset(0x9F3DB78B44368314);
-            return ref _Handle.AsRef<float>(_MaxAngleBetweenNormalAndGravityOffset);
+            return ref _Handle.AsRef<float>(_MaxAngleBetweenNormalAndGravityOffset.Value);
         }
     }
 

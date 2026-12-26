@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPulseCell_ApplyParent__CursorState_tImpl : SchemaClass, 
 {
     public CPulseCell_ApplyParent__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentEntityOffset = -1;
+    internal static readonly LazySchema _ParentEntityOffset = new(0x2708EDCC3EFA0CF0);
 
     public ref CHandle<CBaseEntity> ParentEntity
     {
         get
         {
-            if (_ParentEntityOffset == -1) _ParentEntityOffset = Schema.GetOffset(0x2708EDCC3EFA0CF0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ParentEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ParentEntityOffset.Value);
         }
     }
-    private static nint _ChildEntityOffset = -1;
+    internal static readonly LazySchema _ChildEntityOffset = new(0x2708EDCCE80F9900);
 
     public ref CHandle<CBaseEntity> ChildEntity
     {
         get
         {
-            if (_ChildEntityOffset == -1) _ChildEntityOffset = Schema.GetOffset(0x2708EDCCE80F9900);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ChildEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ChildEntityOffset.Value);
         }
     }
 

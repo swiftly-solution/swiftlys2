@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFootStepTriggerUpdateNodeImpl : CUnaryUpdateNodeImpl, CF
 {
     public CFootStepTriggerUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _TriggersOffset = -1;
+    internal static readonly LazySchema _TriggersOffset = new(0x799A3B55684C6AF0);
 
     public ref CUtlVector<FootStepTrigger> Triggers
     {
         get
         {
-            if (_TriggersOffset == -1) _TriggersOffset = Schema.GetOffset(0x799A3B55684C6AF0);
-            return ref _Handle.AsRef<CUtlVector<FootStepTrigger>>(_TriggersOffset);
+            return ref _Handle.AsRef<CUtlVector<FootStepTrigger>>(_TriggersOffset.Value);
         }
     }
-    private static nint _ToleranceOffset = -1;
+    internal static readonly LazySchema _ToleranceOffset = new(0x799A3B558C29728E);
 
     public ref float Tolerance
     {
         get
         {
-            if (_ToleranceOffset == -1) _ToleranceOffset = Schema.GetOffset(0x799A3B558C29728E);
-            return ref _Handle.AsRef<float>(_ToleranceOffset);
+            return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
 

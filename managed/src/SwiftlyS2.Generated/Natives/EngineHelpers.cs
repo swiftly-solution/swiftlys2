@@ -41,10 +41,7 @@ internal static class NativeEngineHelpers
 
     public unsafe static void ExecuteCommand(string command)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var commandStr = new ScopedCString(command);
         fixed (byte* commandBufferPtr = commandStr)
         {

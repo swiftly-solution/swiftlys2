@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_SnapshotRigidSkinToBonesImpl : CParticleFunctionOper
 {
     public C_OP_SnapshotRigidSkinToBonesImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformNormalsOffset = -1;
+    internal static readonly LazySchema _TransformNormalsOffset = new(0x208C05EB3C6BFD75);
 
     public ref bool TransformNormals
     {
         get
         {
-            if (_TransformNormalsOffset == -1) _TransformNormalsOffset = Schema.GetOffset(0x208C05EB3C6BFD75);
-            return ref _Handle.AsRef<bool>(_TransformNormalsOffset);
+            return ref _Handle.AsRef<bool>(_TransformNormalsOffset.Value);
         }
     }
-    private static nint _TransformRadiiOffset = -1;
+    internal static readonly LazySchema _TransformRadiiOffset = new(0x208C05EB8183F664);
 
     public ref bool TransformRadii
     {
         get
         {
-            if (_TransformRadiiOffset == -1) _TransformRadiiOffset = Schema.GetOffset(0x208C05EB8183F664);
-            return ref _Handle.AsRef<bool>(_TransformRadiiOffset);
+            return ref _Handle.AsRef<bool>(_TransformRadiiOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x208C05EB3F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x208C05EB3F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
 

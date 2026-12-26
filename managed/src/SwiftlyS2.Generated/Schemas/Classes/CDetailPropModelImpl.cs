@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,220 +17,199 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
 {
     public CDetailPropModelImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelNameOffset = -1;
+    internal static readonly LazySchema _ModelNameOffset = new(0x8BE8363BD7A1D881);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x8BE8363BD7A1D881);
             var instance = _ModelNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ModelNameOffset);
+            instance.DangerousSetHandle(_Handle + _ModelNameOffset.Value);
             return instance;
         }
     }
-    private static nint _MaterialGroupOffset = -1;
+    internal static readonly LazySchema _MaterialGroupOffset = new(0x8BE8363B52256223);
     private SchemaUntypedField? _MaterialGroupInstance;
 
     public SchemaUntypedField MaterialGroup
     {
         get
         {
-            if (_MaterialGroupOffset == -1) _MaterialGroupOffset = Schema.GetOffset(0x8BE8363B52256223);
             var instance = _MaterialGroupInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MaterialGroupOffset);
+            instance.DangerousSetHandle(_Handle + _MaterialGroupOffset.Value);
             return instance;
         }
     }
-    private static nint _WeightOffset = -1;
+    internal static readonly LazySchema _WeightOffset = new(0x8BE8363B7B81E7AB);
 
     public ref float Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0x8BE8363B7B81E7AB);
-            return ref _Handle.AsRef<float>(_WeightOffset);
+            return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static nint _StartFadeSizeOffset = -1;
+    internal static readonly LazySchema _StartFadeSizeOffset = new(0x8BE8363BBA251D92);
 
     public ref float StartFadeSize
     {
         get
         {
-            if (_StartFadeSizeOffset == -1) _StartFadeSizeOffset = Schema.GetOffset(0x8BE8363BBA251D92);
-            return ref _Handle.AsRef<float>(_StartFadeSizeOffset);
+            return ref _Handle.AsRef<float>(_StartFadeSizeOffset.Value);
         }
     }
-    private static nint _EndFadeSizeOffset = -1;
+    internal static readonly LazySchema _EndFadeSizeOffset = new(0x8BE8363B2D3FD423);
 
     public ref float EndFadeSize
     {
         get
         {
-            if (_EndFadeSizeOffset == -1) _EndFadeSizeOffset = Schema.GetOffset(0x8BE8363B2D3FD423);
-            return ref _Handle.AsRef<float>(_EndFadeSizeOffset);
+            return ref _Handle.AsRef<float>(_EndFadeSizeOffset.Value);
         }
     }
-    private static nint _WorldSpaceOrientationOffset = -1;
+    internal static readonly LazySchema _WorldSpaceOrientationOffset = new(0x8BE8363B0366A743);
 
     public ref bool WorldSpaceOrientation
     {
         get
         {
-            if (_WorldSpaceOrientationOffset == -1) _WorldSpaceOrientationOffset = Schema.GetOffset(0x8BE8363B0366A743);
-            return ref _Handle.AsRef<bool>(_WorldSpaceOrientationOffset);
+            return ref _Handle.AsRef<bool>(_WorldSpaceOrientationOffset.Value);
         }
     }
-    private static nint _OrientToSurfaceOffset = -1;
+    internal static readonly LazySchema _OrientToSurfaceOffset = new(0x8BE8363B627C4242);
 
     public ref float OrientToSurface
     {
         get
         {
-            if (_OrientToSurfaceOffset == -1) _OrientToSurfaceOffset = Schema.GetOffset(0x8BE8363B627C4242);
-            return ref _Handle.AsRef<float>(_OrientToSurfaceOffset);
+            return ref _Handle.AsRef<float>(_OrientToSurfaceOffset.Value);
         }
     }
-    private static nint _MinSurfaceSlopeOffset = -1;
+    internal static readonly LazySchema _MinSurfaceSlopeOffset = new(0x8BE8363B8E12BB4F);
 
     public ref float MinSurfaceSlope
     {
         get
         {
-            if (_MinSurfaceSlopeOffset == -1) _MinSurfaceSlopeOffset = Schema.GetOffset(0x8BE8363B8E12BB4F);
-            return ref _Handle.AsRef<float>(_MinSurfaceSlopeOffset);
+            return ref _Handle.AsRef<float>(_MinSurfaceSlopeOffset.Value);
         }
     }
-    private static nint _MaxSurfaceSlopeOffset = -1;
+    internal static readonly LazySchema _MaxSurfaceSlopeOffset = new(0x8BE8363B87885A65);
 
     public ref float MaxSurfaceSlope
     {
         get
         {
-            if (_MaxSurfaceSlopeOffset == -1) _MaxSurfaceSlopeOffset = Schema.GetOffset(0x8BE8363B87885A65);
-            return ref _Handle.AsRef<float>(_MaxSurfaceSlopeOffset);
+            return ref _Handle.AsRef<float>(_MaxSurfaceSlopeOffset.Value);
         }
     }
-    private static nint _RandomVerticalOffsetMinOffset = -1;
+    internal static readonly LazySchema _RandomVerticalOffsetMinOffset = new(0x8BE8363BC42FDE0F);
 
     public ref float RandomVerticalOffsetMin
     {
         get
         {
-            if (_RandomVerticalOffsetMinOffset == -1) _RandomVerticalOffsetMinOffset = Schema.GetOffset(0x8BE8363BC42FDE0F);
-            return ref _Handle.AsRef<float>(_RandomVerticalOffsetMinOffset);
+            return ref _Handle.AsRef<float>(_RandomVerticalOffsetMinOffset.Value);
         }
     }
-    private static nint _RandomVerticalOffsetMaxOffset = -1;
+    internal static readonly LazySchema _RandomVerticalOffsetMaxOffset = new(0x8BE8363BB21C3A01);
 
     public ref float RandomVerticalOffsetMax
     {
         get
         {
-            if (_RandomVerticalOffsetMaxOffset == -1) _RandomVerticalOffsetMaxOffset = Schema.GetOffset(0x8BE8363BB21C3A01);
-            return ref _Handle.AsRef<float>(_RandomVerticalOffsetMaxOffset);
+            return ref _Handle.AsRef<float>(_RandomVerticalOffsetMaxOffset.Value);
         }
     }
-    private static nint _RandomRotationMinOffset = -1;
+    internal static readonly LazySchema _RandomRotationMinOffset = new(0x8BE8363B512F0E30);
 
     public ref QAngle RandomRotationMin
     {
         get
         {
-            if (_RandomRotationMinOffset == -1) _RandomRotationMinOffset = Schema.GetOffset(0x8BE8363B512F0E30);
-            return ref _Handle.AsRef<QAngle>(_RandomRotationMinOffset);
+            return ref _Handle.AsRef<QAngle>(_RandomRotationMinOffset.Value);
         }
     }
-    private static nint _RandomRotationMaxOffset = -1;
+    internal static readonly LazySchema _RandomRotationMaxOffset = new(0x8BE8363B471B76BA);
 
     public ref QAngle RandomRotationMax
     {
         get
         {
-            if (_RandomRotationMaxOffset == -1) _RandomRotationMaxOffset = Schema.GetOffset(0x8BE8363B471B76BA);
-            return ref _Handle.AsRef<QAngle>(_RandomRotationMaxOffset);
+            return ref _Handle.AsRef<QAngle>(_RandomRotationMaxOffset.Value);
         }
     }
-    private static nint _RandomScaleMinOffset = -1;
+    internal static readonly LazySchema _RandomScaleMinOffset = new(0x8BE8363B93E90E96);
 
     public ref float RandomScaleMin
     {
         get
         {
-            if (_RandomScaleMinOffset == -1) _RandomScaleMinOffset = Schema.GetOffset(0x8BE8363B93E90E96);
-            return ref _Handle.AsRef<float>(_RandomScaleMinOffset);
+            return ref _Handle.AsRef<float>(_RandomScaleMinOffset.Value);
         }
     }
-    private static nint _RandomScaleMaxOffset = -1;
+    internal static readonly LazySchema _RandomScaleMaxOffset = new(0x8BE8363B85FC8044);
 
     public ref float RandomScaleMax
     {
         get
         {
-            if (_RandomScaleMaxOffset == -1) _RandomScaleMaxOffset = Schema.GetOffset(0x8BE8363B85FC8044);
-            return ref _Handle.AsRef<float>(_RandomScaleMaxOffset);
+            return ref _Handle.AsRef<float>(_RandomScaleMaxOffset.Value);
         }
     }
-    private static nint _DensityMinScaleOffset = -1;
+    internal static readonly LazySchema _DensityMinScaleOffset = new(0x8BE8363B4D415FD3);
 
     public ref float DensityMinScale
     {
         get
         {
-            if (_DensityMinScaleOffset == -1) _DensityMinScaleOffset = Schema.GetOffset(0x8BE8363B4D415FD3);
-            return ref _Handle.AsRef<float>(_DensityMinScaleOffset);
+            return ref _Handle.AsRef<float>(_DensityMinScaleOffset.Value);
         }
     }
-    private static nint _BlendWeightMinScaleOffset = -1;
+    internal static readonly LazySchema _BlendWeightMinScaleOffset = new(0x8BE8363BBEFED0D0);
 
     public ref float BlendWeightMinScale
     {
         get
         {
-            if (_BlendWeightMinScaleOffset == -1) _BlendWeightMinScaleOffset = Schema.GetOffset(0x8BE8363BBEFED0D0);
-            return ref _Handle.AsRef<float>(_BlendWeightMinScaleOffset);
+            return ref _Handle.AsRef<float>(_BlendWeightMinScaleOffset.Value);
         }
     }
-    private static nint _BlendWeightMinOffset = -1;
+    internal static readonly LazySchema _BlendWeightMinOffset = new(0x8BE8363BF78970BA);
 
     public ref float BlendWeightMin
     {
         get
         {
-            if (_BlendWeightMinOffset == -1) _BlendWeightMinOffset = Schema.GetOffset(0x8BE8363BF78970BA);
-            return ref _Handle.AsRef<float>(_BlendWeightMinOffset);
+            return ref _Handle.AsRef<float>(_BlendWeightMinOffset.Value);
         }
     }
-    private static nint _BlendWeightMaxOffset = -1;
+    internal static readonly LazySchema _BlendWeightMaxOffset = new(0x8BE8363BE19E68D0);
 
     public ref float BlendWeightMax
     {
         get
         {
-            if (_BlendWeightMaxOffset == -1) _BlendWeightMaxOffset = Schema.GetOffset(0x8BE8363BE19E68D0);
-            return ref _Handle.AsRef<float>(_BlendWeightMaxOffset);
+            return ref _Handle.AsRef<float>(_BlendWeightMaxOffset.Value);
         }
     }
-    private static nint _BlendWeightFullDenstityOffset = -1;
+    internal static readonly LazySchema _BlendWeightFullDenstityOffset = new(0x8BE8363B3FFB7F4F);
 
     public ref float BlendWeightFullDenstity
     {
         get
         {
-            if (_BlendWeightFullDenstityOffset == -1) _BlendWeightFullDenstityOffset = Schema.GetOffset(0x8BE8363B3FFB7F4F);
-            return ref _Handle.AsRef<float>(_BlendWeightFullDenstityOffset);
+            return ref _Handle.AsRef<float>(_BlendWeightFullDenstityOffset.Value);
         }
     }
-    private static nint _CastStaticShadowsOffset = -1;
+    internal static readonly LazySchema _CastStaticShadowsOffset = new(0x8BE8363BDC124FB1);
 
     public ref bool CastStaticShadows
     {
         get
         {
-            if (_CastStaticShadowsOffset == -1) _CastStaticShadowsOffset = Schema.GetOffset(0x8BE8363BDC124FB1);
-            return ref _Handle.AsRef<bool>(_CastStaticShadowsOffset);
+            return ref _Handle.AsRef<bool>(_CastStaticShadowsOffset.Value);
         }
     }
 

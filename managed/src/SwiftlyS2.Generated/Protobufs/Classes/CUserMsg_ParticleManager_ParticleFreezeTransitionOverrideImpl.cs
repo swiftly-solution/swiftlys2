@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_ParticleFreezeTransitionOverrideImpl : T
     }
 
     public float FreezeTransitionOverride
-    { get => Accessor.GetFloat("freeze_transition_override"); set => Accessor.SetFloat("freeze_transition_override", value); }
-}
+    { get => Accessor.GetFloat(1 /* freeze_transition_override */); set => Accessor.SetFloat(1 /* freeze_transition_override */, value); }
+}

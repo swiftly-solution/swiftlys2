@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class SndBeatEventKeyedSndEvts_tImpl : SndBeatEventKeys_tImpl, 
 {
     public SndBeatEventKeyedSndEvts_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StrSoundEventNameOffset = -1;
+    internal static readonly LazySchema _StrSoundEventNameOffset = new(0x84509DB42522677E);
 
     public string StrSoundEventName
     {
         get
         {
-            if (_StrSoundEventNameOffset == -1) _StrSoundEventNameOffset = Schema.GetOffset(0x84509DB42522677E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrSoundEventNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrSoundEventNameOffset.Value));
         }
         set
         {
-            if (_StrSoundEventNameOffset == -1) _StrSoundEventNameOffset = Schema.GetOffset(0x84509DB42522677E);
-            Schema.SetCUtlString(_Handle, _StrSoundEventNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrSoundEventNameOffset.Value, value);
         }
     }
 

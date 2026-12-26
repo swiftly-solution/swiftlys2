@@ -32,9 +32,12 @@ public interface EventPlayerDisconnect : IGameEvent<EventPlayerDisconnect>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // user ID on server
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// user ID on server
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// user ID on server

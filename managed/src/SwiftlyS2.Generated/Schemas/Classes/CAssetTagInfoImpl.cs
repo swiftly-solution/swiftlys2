@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,146 +17,129 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
 {
     public CAssetTagInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _TagNameOffset = -1;
+    internal static readonly LazySchema _TagNameOffset = new(0x3BADF2B6647DC278);
 
     public string TagName
     {
         get
         {
-            if (_TagNameOffset == -1) _TagNameOffset = Schema.GetOffset(0x3BADF2B6647DC278);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TagNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TagNameOffset.Value));
         }
         set
         {
-            if (_TagNameOffset == -1) _TagNameOffset = Schema.GetOffset(0x3BADF2B6647DC278);
-            Schema.SetCUtlString(_Handle, _TagNameOffset, value);
+            Schema.SetCUtlString(_Handle, _TagNameOffset.Value, value);
         }
     }
-    private static nint _TagDescriptionOffset = -1;
+    internal static readonly LazySchema _TagDescriptionOffset = new(0x3BADF2B66B9EE807);
 
     public string TagDescription
     {
         get
         {
-            if (_TagDescriptionOffset == -1) _TagDescriptionOffset = Schema.GetOffset(0x3BADF2B66B9EE807);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TagDescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TagDescriptionOffset.Value));
         }
         set
         {
-            if (_TagDescriptionOffset == -1) _TagDescriptionOffset = Schema.GetOffset(0x3BADF2B66B9EE807);
-            Schema.SetCUtlString(_Handle, _TagDescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _TagDescriptionOffset.Value, value);
         }
     }
-    private static nint _TagIconOffset = -1;
+    internal static readonly LazySchema _TagIconOffset = new(0x3BADF2B6A372F092);
 
     public string TagIcon
     {
         get
         {
-            if (_TagIconOffset == -1) _TagIconOffset = Schema.GetOffset(0x3BADF2B6A372F092);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TagIconOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TagIconOffset.Value));
         }
         set
         {
-            if (_TagIconOffset == -1) _TagIconOffset = Schema.GetOffset(0x3BADF2B6A372F092);
-            Schema.SetCUtlString(_Handle, _TagIconOffset, value);
+            Schema.SetCUtlString(_Handle, _TagIconOffset.Value, value);
         }
     }
-    private static nint _TagColorOffset = -1;
+    internal static readonly LazySchema _TagColorOffset = new(0x3BADF2B690E85812);
 
     public ref Color TagColor
     {
         get
         {
-            if (_TagColorOffset == -1) _TagColorOffset = Schema.GetOffset(0x3BADF2B690E85812);
-            return ref _Handle.AsRef<Color>(_TagColorOffset);
+            return ref _Handle.AsRef<Color>(_TagColorOffset.Value);
         }
     }
-    private static nint _TagAliasesOffset = -1;
+    internal static readonly LazySchema _TagAliasesOffset = new(0x3BADF2B66FEC6E71);
 
     public ref CUtlVector<CUtlString> TagAliases
     {
         get
         {
-            if (_TagAliasesOffset == -1) _TagAliasesOffset = Schema.GetOffset(0x3BADF2B66FEC6E71);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_TagAliasesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_TagAliasesOffset.Value);
         }
     }
-    private static nint _ThumbnailOverlayImageOffset = -1;
+    internal static readonly LazySchema _ThumbnailOverlayImageOffset = new(0x3BADF2B6F8E94C92);
 
     public string ThumbnailOverlayImage
     {
         get
         {
-            if (_ThumbnailOverlayImageOffset == -1) _ThumbnailOverlayImageOffset = Schema.GetOffset(0x3BADF2B6F8E94C92);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ThumbnailOverlayImageOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ThumbnailOverlayImageOffset.Value));
         }
         set
         {
-            if (_ThumbnailOverlayImageOffset == -1) _ThumbnailOverlayImageOffset = Schema.GetOffset(0x3BADF2B6F8E94C92);
-            Schema.SetCUtlString(_Handle, _ThumbnailOverlayImageOffset, value);
+            Schema.SetCUtlString(_Handle, _ThumbnailOverlayImageOffset.Value, value);
         }
     }
-    private static nint _TagIndicatesRejectedAssetOffset = -1;
+    internal static readonly LazySchema _TagIndicatesRejectedAssetOffset = new(0x3BADF2B633A19099);
 
     public ref bool TagIndicatesRejectedAsset
     {
         get
         {
-            if (_TagIndicatesRejectedAssetOffset == -1) _TagIndicatesRejectedAssetOffset = Schema.GetOffset(0x3BADF2B633A19099);
-            return ref _Handle.AsRef<bool>(_TagIndicatesRejectedAssetOffset);
+            return ref _Handle.AsRef<bool>(_TagIndicatesRejectedAssetOffset.Value);
         }
     }
-    private static nint _TagHidesAssetByDefaultOffset = -1;
+    internal static readonly LazySchema _TagHidesAssetByDefaultOffset = new(0x3BADF2B66CA22606);
 
     public ref bool TagHidesAssetByDefault
     {
         get
         {
-            if (_TagHidesAssetByDefaultOffset == -1) _TagHidesAssetByDefaultOffset = Schema.GetOffset(0x3BADF2B66CA22606);
-            return ref _Handle.AsRef<bool>(_TagHidesAssetByDefaultOffset);
+            return ref _Handle.AsRef<bool>(_TagHidesAssetByDefaultOffset.Value);
         }
     }
-    private static nint _RestrictAutoTagToAssetTypeOffset = -1;
+    internal static readonly LazySchema _RestrictAutoTagToAssetTypeOffset = new(0x3BADF2B6E769CC55);
 
     public string RestrictAutoTagToAssetType
     {
         get
         {
-            if (_RestrictAutoTagToAssetTypeOffset == -1) _RestrictAutoTagToAssetTypeOffset = Schema.GetOffset(0x3BADF2B6E769CC55);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_RestrictAutoTagToAssetTypeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_RestrictAutoTagToAssetTypeOffset.Value));
         }
         set
         {
-            if (_RestrictAutoTagToAssetTypeOffset == -1) _RestrictAutoTagToAssetTypeOffset = Schema.GetOffset(0x3BADF2B6E769CC55);
-            Schema.SetCUtlString(_Handle, _RestrictAutoTagToAssetTypeOffset, value);
+            Schema.SetCUtlString(_Handle, _RestrictAutoTagToAssetTypeOffset.Value, value);
         }
     }
-    private static nint _AutoFilterTagOffset = -1;
+    internal static readonly LazySchema _AutoFilterTagOffset = new(0x3BADF2B6FD3792B0);
 
     public string AutoFilterTag
     {
         get
         {
-            if (_AutoFilterTagOffset == -1) _AutoFilterTagOffset = Schema.GetOffset(0x3BADF2B6FD3792B0);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AutoFilterTagOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AutoFilterTagOffset.Value));
         }
         set
         {
-            if (_AutoFilterTagOffset == -1) _AutoFilterTagOffset = Schema.GetOffset(0x3BADF2B6FD3792B0);
-            Schema.SetCUtlString(_Handle, _AutoFilterTagOffset, value);
+            Schema.SetCUtlString(_Handle, _AutoFilterTagOffset.Value, value);
         }
     }
-    private static nint _AutoDataTagOffset = -1;
+    internal static readonly LazySchema _AutoDataTagOffset = new(0x3BADF2B6848A5886);
     private AutoTagVDataCondition_tImpl? _AutoDataTagInstance;
 
     public AutoTagVDataCondition_t AutoDataTag
     {
         get
         {
-            if (_AutoDataTagOffset == -1) _AutoDataTagOffset = Schema.GetOffset(0x3BADF2B6848A5886);
             var instance = _AutoDataTagInstance ??= new AutoTagVDataCondition_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AutoDataTagOffset);
+            instance.DangerousSetHandle(_Handle + _AutoDataTagOffset.Value);
             return instance;
         }
     }

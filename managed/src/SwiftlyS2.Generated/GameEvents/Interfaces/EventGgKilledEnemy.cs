@@ -31,9 +31,12 @@ public interface EventGgKilledEnemy : IGameEvent<EventGgKilledEnemy>
     /// </summary>
     CCSPlayerPawn VictimIDPawn { get; }
 
-    // user ID who died
-    public IPlayer? VictimIDPlayer
-    { get => Accessor.GetPlayer("victimid"); }
+    /// <summary>
+    /// user ID who died
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? VictimIDPlayer { get; }
 
     /// <summary>
     /// user ID who died
@@ -56,9 +59,12 @@ public interface EventGgKilledEnemy : IGameEvent<EventGgKilledEnemy>
     /// </summary>
     CCSPlayerPawn AttackerIDPawn { get; }
 
-    // user ID who killed
-    public IPlayer? AttackerIDPlayer
-    { get => Accessor.GetPlayer("attackerid"); }
+    /// <summary>
+    /// user ID who killed
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? AttackerIDPlayer { get; }
 
     /// <summary>
     /// user ID who killed

@@ -13,11 +13,11 @@ internal class CGCToGCMsgRoutedImpl : TypedProtobuf<CGCToGCMsgRouted>, CGCToGCMs
     }
 
     public uint MsgType
-    { get => Accessor.GetUInt32("msg_type"); set => Accessor.SetUInt32("msg_type", value); }
+    { get => Accessor.GetUInt32(1 /* msg_type */); set => Accessor.SetUInt32(1 /* msg_type */, value); }
     public ulong SenderId
-    { get => Accessor.GetUInt64("sender_id"); set => Accessor.SetUInt64("sender_id", value); }
+    { get => Accessor.GetUInt64(2 /* sender_id */); set => Accessor.SetUInt64(2 /* sender_id */, value); }
     public byte[] NetMessage
-    { get => Accessor.GetBytes("net_message"); set => Accessor.SetBytes("net_message", value); }
+    { get => Accessor.GetBytes(3 /* net_message */); set => Accessor.SetBytes(3 /* net_message */, value); }
     public uint Ip
-    { get => Accessor.GetUInt32("ip"); set => Accessor.SetUInt32("ip", value); }
-}
+    { get => Accessor.GetUInt32(4 /* ip */); set => Accessor.SetUInt32(4 /* ip */, value); }
+}

@@ -13,9 +13,9 @@ internal class CInButtonStatePBImpl : TypedProtobuf<CInButtonStatePB>, CInButton
     }
 
     public ulong Buttonstate1
-    { get => Accessor.GetUInt64("buttonstate1"); set => Accessor.SetUInt64("buttonstate1", value); }
+    { get => Accessor.GetUInt64(1 /* buttonstate1 */); set => Accessor.SetUInt64(1 /* buttonstate1 */, value); }
     public ulong Buttonstate2
-    { get => Accessor.GetUInt64("buttonstate2"); set => Accessor.SetUInt64("buttonstate2", value); }
+    { get => Accessor.GetUInt64(2 /* buttonstate2 */); set => Accessor.SetUInt64(2 /* buttonstate2 */, value); }
     public ulong Buttonstate3
-    { get => Accessor.GetUInt64("buttonstate3"); set => Accessor.SetUInt64("buttonstate3", value); }
-}
+    { get => Accessor.GetUInt64(3 /* buttonstate3 */); set => Accessor.SetUInt64(3 /* buttonstate3 */, value); }
+}

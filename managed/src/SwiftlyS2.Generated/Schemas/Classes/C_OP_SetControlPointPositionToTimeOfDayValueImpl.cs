@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class C_OP_SetControlPointPositionToTimeOfDayValueImpl : CParti
 {
     public C_OP_SetControlPointPositionToTimeOfDayValueImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x976831CB3F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x976831CB3F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _TimeOfDayParameterOffset = -1;
+    internal static readonly LazySchema _TimeOfDayParameterOffset = new(0x976831CB5B5E9DD3);
 
     public string TimeOfDayParameter
     {
         get
         {
-            if (_TimeOfDayParameterOffset == -1) _TimeOfDayParameterOffset = Schema.GetOffset(0x976831CB5B5E9DD3);
-            return Schema.GetString(_Handle + _TimeOfDayParameterOffset);
+            return Schema.GetString(_Handle + _TimeOfDayParameterOffset.Value);
         }
         set
         {
-            if (_TimeOfDayParameterOffset == -1) _TimeOfDayParameterOffset = Schema.GetOffset(0x976831CB5B5E9DD3);
-            Schema.SetFixedString(_Handle, _TimeOfDayParameterOffset, value, 128);
+            Schema.SetFixedString(_Handle, _TimeOfDayParameterOffset.Value, value, 128);
         }
     }
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0x976831CB0A18BFDF);
 
     public ref Vector DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x976831CB0A18BFDF);
-            return ref _Handle.AsRef<Vector>(_DefaultValueOffset);
+            return ref _Handle.AsRef<Vector>(_DefaultValueOffset.Value);
         }
     }
 

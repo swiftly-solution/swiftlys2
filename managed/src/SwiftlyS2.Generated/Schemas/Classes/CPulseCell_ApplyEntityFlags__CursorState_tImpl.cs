@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPulseCell_ApplyEntityFlags__CursorState_tImpl : SchemaCl
 {
     public CPulseCell_ApplyEntityFlags__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0x9B655DA66EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x9B655DA66EBADCB0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x9B655DA6D3B5D863);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x9B655DA6D3B5D863);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
 

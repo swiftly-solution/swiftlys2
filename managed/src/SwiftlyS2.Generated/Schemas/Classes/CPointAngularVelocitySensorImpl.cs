@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,170 +17,154 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
 {
     public CPointAngularVelocitySensorImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetEntityOffset = -1;
+    internal static readonly LazySchema _TargetEntityOffset = new(0x5B09D8F25D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
         get
         {
-            if (_TargetEntityOffset == -1) _TargetEntityOffset = Schema.GetOffset(0x5B09D8F25D042A9);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static nint _ThresholdOffset = -1;
+    internal static readonly LazySchema _ThresholdOffset = new(0x5B09D8F7872FFEA);
 
     public ref float Threshold
     {
         get
         {
-            if (_ThresholdOffset == -1) _ThresholdOffset = Schema.GetOffset(0x5B09D8F7872FFEA);
-            return ref _Handle.AsRef<float>(_ThresholdOffset);
+            return ref _Handle.AsRef<float>(_ThresholdOffset.Value);
         }
     }
-    private static nint _LastCompareResultOffset = -1;
+    internal static readonly LazySchema _LastCompareResultOffset = new(0x5B09D8F696B400D);
 
     public ref int LastCompareResult
     {
         get
         {
-            if (_LastCompareResultOffset == -1) _LastCompareResultOffset = Schema.GetOffset(0x5B09D8F696B400D);
-            return ref _Handle.AsRef<int>(_LastCompareResultOffset);
+            return ref _Handle.AsRef<int>(_LastCompareResultOffset.Value);
         }
     }
-    private static nint _LastFireResultOffset = -1;
+    internal static readonly LazySchema _LastFireResultOffset = new(0x5B09D8FBC50E238);
 
     public ref int LastFireResult
     {
         get
         {
-            if (_LastFireResultOffset == -1) _LastFireResultOffset = Schema.GetOffset(0x5B09D8FBC50E238);
-            return ref _Handle.AsRef<int>(_LastFireResultOffset);
+            return ref _Handle.AsRef<int>(_LastFireResultOffset.Value);
         }
     }
-    private static nint _FireTimeOffset = -1;
+    internal static readonly LazySchema _FireTimeOffset = new(0x5B09D8F873CD172);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
     {
         get
         {
-            if (_FireTimeOffset == -1) _FireTimeOffset = Schema.GetOffset(0x5B09D8F873CD172);
             var instance = _FireTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FireTimeOffset);
+            instance.DangerousSetHandle(_Handle + _FireTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _FireIntervalOffset = -1;
+    internal static readonly LazySchema _FireIntervalOffset = new(0x5B09D8F1B1AA6D2);
 
     public ref float FireInterval
     {
         get
         {
-            if (_FireIntervalOffset == -1) _FireIntervalOffset = Schema.GetOffset(0x5B09D8F1B1AA6D2);
-            return ref _Handle.AsRef<float>(_FireIntervalOffset);
+            return ref _Handle.AsRef<float>(_FireIntervalOffset.Value);
         }
     }
-    private static nint _LastAngVelocityOffset = -1;
+    internal static readonly LazySchema _LastAngVelocityOffset = new(0x5B09D8F10D82166);
 
     public ref float LastAngVelocity
     {
         get
         {
-            if (_LastAngVelocityOffset == -1) _LastAngVelocityOffset = Schema.GetOffset(0x5B09D8F10D82166);
-            return ref _Handle.AsRef<float>(_LastAngVelocityOffset);
+            return ref _Handle.AsRef<float>(_LastAngVelocityOffset.Value);
         }
     }
-    private static nint _LastOrientationOffset = -1;
+    internal static readonly LazySchema _LastOrientationOffset = new(0x5B09D8FBB4E87E5);
 
     public ref QAngle LastOrientation
     {
         get
         {
-            if (_LastOrientationOffset == -1) _LastOrientationOffset = Schema.GetOffset(0x5B09D8FBB4E87E5);
-            return ref _Handle.AsRef<QAngle>(_LastOrientationOffset);
+            return ref _Handle.AsRef<QAngle>(_LastOrientationOffset.Value);
         }
     }
-    private static nint _AxisOffset = -1;
+    internal static readonly LazySchema _AxisOffset = new(0x5B09D8F0AF9CE54);
 
     public ref Vector Axis
     {
         get
         {
-            if (_AxisOffset == -1) _AxisOffset = Schema.GetOffset(0x5B09D8F0AF9CE54);
-            return ref _Handle.AsRef<Vector>(_AxisOffset);
+            return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
-    private static nint _UseHelperOffset = -1;
+    internal static readonly LazySchema _UseHelperOffset = new(0x5B09D8F7370F54C);
 
     public ref bool UseHelper
     {
         get
         {
-            if (_UseHelperOffset == -1) _UseHelperOffset = Schema.GetOffset(0x5B09D8F7370F54C);
-            return ref _Handle.AsRef<bool>(_UseHelperOffset);
+            return ref _Handle.AsRef<bool>(_UseHelperOffset.Value);
         }
     }
-    private static nint _AngularVelocityOffset = -1;
+    internal static readonly LazySchema _AngularVelocityOffset = new(0x5B09D8FA4D9E2BE);
     private SchemaUntypedField? _AngularVelocityInstance;
 
     public SchemaUntypedField AngularVelocity
     {
         get
         {
-            if (_AngularVelocityOffset == -1) _AngularVelocityOffset = Schema.GetOffset(0x5B09D8FA4D9E2BE);
             var instance = _AngularVelocityInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AngularVelocityOffset);
+            instance.DangerousSetHandle(_Handle + _AngularVelocityOffset.Value);
             return instance;
         }
     }
-    private static nint _OnLessThanOffset = -1;
+    internal static readonly LazySchema _OnLessThanOffset = new(0x5B09D8FB6AC02FE);
 
     public ref CEntityIOOutput OnLessThan
     {
         get
         {
-            if (_OnLessThanOffset == -1) _OnLessThanOffset = Schema.GetOffset(0x5B09D8FB6AC02FE);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnLessThanOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnLessThanOffset.Value);
         }
     }
-    private static nint _OnLessThanOrEqualToOffset = -1;
+    internal static readonly LazySchema _OnLessThanOrEqualToOffset = new(0x5B09D8F28E696D8);
 
     public ref CEntityIOOutput OnLessThanOrEqualTo
     {
         get
         {
-            if (_OnLessThanOrEqualToOffset == -1) _OnLessThanOrEqualToOffset = Schema.GetOffset(0x5B09D8F28E696D8);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnLessThanOrEqualToOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnLessThanOrEqualToOffset.Value);
         }
     }
-    private static nint _OnGreaterThanOffset = -1;
+    internal static readonly LazySchema _OnGreaterThanOffset = new(0x5B09D8F50BD472D);
 
     public ref CEntityIOOutput OnGreaterThan
     {
         get
         {
-            if (_OnGreaterThanOffset == -1) _OnGreaterThanOffset = Schema.GetOffset(0x5B09D8F50BD472D);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnGreaterThanOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnGreaterThanOffset.Value);
         }
     }
-    private static nint _OnGreaterThanOrEqualToOffset = -1;
+    internal static readonly LazySchema _OnGreaterThanOrEqualToOffset = new(0x5B09D8F6483CABD);
 
     public ref CEntityIOOutput OnGreaterThanOrEqualTo
     {
         get
         {
-            if (_OnGreaterThanOrEqualToOffset == -1) _OnGreaterThanOrEqualToOffset = Schema.GetOffset(0x5B09D8F6483CABD);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnGreaterThanOrEqualToOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnGreaterThanOrEqualToOffset.Value);
         }
     }
-    private static nint _OnEqualToOffset = -1;
+    internal static readonly LazySchema _OnEqualToOffset = new(0x5B09D8F87EEC581);
 
     public ref CEntityIOOutput OnEqualTo
     {
         get
         {
-            if (_OnEqualToOffset == -1) _OnEqualToOffset = Schema.GetOffset(0x5B09D8F87EEC581);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnEqualToOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnEqualToOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPhysicsShakeImpl : SchemaClass, CPhysicsShake
 {
     public CPhysicsShakeImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceOffset = -1;
+    internal static readonly LazySchema _ForceOffset = new(0x904CE6CFB9B6AFA4);
 
     public ref Vector Force
     {
         get
         {
-            if (_ForceOffset == -1) _ForceOffset = Schema.GetOffset(0x904CE6CFB9B6AFA4);
-            return ref _Handle.AsRef<Vector>(_ForceOffset);
+            return ref _Handle.AsRef<Vector>(_ForceOffset.Value);
         }
     }
 

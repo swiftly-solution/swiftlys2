@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,166 +17,153 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
 {
     public PGDInstruction_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CodeOffset = -1;
+    internal static readonly LazySchema _CodeOffset = new(0xE64AC70782D034B8);
 
     public ref PulseInstructionCode_t Code
     {
         get
         {
-            if (_CodeOffset == -1) _CodeOffset = Schema.GetOffset(0xE64AC70782D034B8);
-            return ref _Handle.AsRef<PulseInstructionCode_t>(_CodeOffset);
+            return ref _Handle.AsRef<PulseInstructionCode_t>(_CodeOffset.Value);
         }
     }
-    private static nint _VarOffset = -1;
+    internal static readonly LazySchema _VarOffset = new(0xE64AC707FD79AE3A);
     private PulseRuntimeVarIndex_tImpl? _VarInstance;
 
     public PulseRuntimeVarIndex_t Var
     {
         get
         {
-            if (_VarOffset == -1) _VarOffset = Schema.GetOffset(0xE64AC707FD79AE3A);
             var instance = _VarInstance ??= new PulseRuntimeVarIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _VarOffset);
+            instance.DangerousSetHandle(_Handle + _VarOffset.Value);
             return instance;
         }
     }
-    private static nint _Reg0Offset = -1;
+    internal static readonly LazySchema _Reg0Offset = new(0xE64AC707203A137B);
     private PulseRuntimeRegisterIndex_tImpl? _Reg0Instance;
 
     public PulseRuntimeRegisterIndex_t Reg0
     {
         get
         {
-            if (_Reg0Offset == -1) _Reg0Offset = Schema.GetOffset(0xE64AC707203A137B);
             var instance = _Reg0Instance ??= new PulseRuntimeRegisterIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _Reg0Offset);
+            instance.DangerousSetHandle(_Handle + _Reg0Offset.Value);
             return instance;
         }
     }
-    private static nint _Reg1Offset = -1;
+    internal static readonly LazySchema _Reg1Offset = new(0xE64AC7071F3A11E8);
     private PulseRuntimeRegisterIndex_tImpl? _Reg1Instance;
 
     public PulseRuntimeRegisterIndex_t Reg1
     {
         get
         {
-            if (_Reg1Offset == -1) _Reg1Offset = Schema.GetOffset(0xE64AC7071F3A11E8);
             var instance = _Reg1Instance ??= new PulseRuntimeRegisterIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _Reg1Offset);
+            instance.DangerousSetHandle(_Handle + _Reg1Offset.Value);
             return instance;
         }
     }
-    private static nint _Reg2Offset = -1;
+    internal static readonly LazySchema _Reg2Offset = new(0xE64AC707223A16A1);
     private PulseRuntimeRegisterIndex_tImpl? _Reg2Instance;
 
     public PulseRuntimeRegisterIndex_t Reg2
     {
         get
         {
-            if (_Reg2Offset == -1) _Reg2Offset = Schema.GetOffset(0xE64AC707223A16A1);
             var instance = _Reg2Instance ??= new PulseRuntimeRegisterIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _Reg2Offset);
+            instance.DangerousSetHandle(_Handle + _Reg2Offset.Value);
             return instance;
         }
     }
-    private static nint _InvokeBindingIndexOffset = -1;
+    internal static readonly LazySchema _InvokeBindingIndexOffset = new(0xE64AC707758774C2);
     private PulseRuntimeInvokeIndex_tImpl? _InvokeBindingIndexInstance;
 
     public PulseRuntimeInvokeIndex_t InvokeBindingIndex
     {
         get
         {
-            if (_InvokeBindingIndexOffset == -1) _InvokeBindingIndexOffset = Schema.GetOffset(0xE64AC707758774C2);
             var instance = _InvokeBindingIndexInstance ??= new PulseRuntimeInvokeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _InvokeBindingIndexOffset);
+            instance.DangerousSetHandle(_Handle + _InvokeBindingIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _ChunkOffset = -1;
+    internal static readonly LazySchema _ChunkOffset = new(0xE64AC7071B1DB366);
     private PulseRuntimeChunkIndex_tImpl? _ChunkInstance;
 
     public PulseRuntimeChunkIndex_t Chunk
     {
         get
         {
-            if (_ChunkOffset == -1) _ChunkOffset = Schema.GetOffset(0xE64AC7071B1DB366);
             var instance = _ChunkInstance ??= new PulseRuntimeChunkIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ChunkOffset);
+            instance.DangerousSetHandle(_Handle + _ChunkOffset.Value);
             return instance;
         }
     }
-    private static nint _DestInstructionOffset = -1;
+    internal static readonly LazySchema _DestInstructionOffset = new(0xE64AC7071C9BCE7B);
 
     public ref int DestInstruction
     {
         get
         {
-            if (_DestInstructionOffset == -1) _DestInstructionOffset = Schema.GetOffset(0xE64AC7071C9BCE7B);
-            return ref _Handle.AsRef<int>(_DestInstructionOffset);
+            return ref _Handle.AsRef<int>(_DestInstructionOffset.Value);
         }
     }
-    private static nint _CallInfoIndexOffset = -1;
+    internal static readonly LazySchema _CallInfoIndexOffset = new(0xE64AC7075A5CA29B);
     private PulseRuntimeCallInfoIndex_tImpl? _CallInfoIndexInstance;
 
     public PulseRuntimeCallInfoIndex_t CallInfoIndex
     {
         get
         {
-            if (_CallInfoIndexOffset == -1) _CallInfoIndexOffset = Schema.GetOffset(0xE64AC7075A5CA29B);
             var instance = _CallInfoIndexInstance ??= new PulseRuntimeCallInfoIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _CallInfoIndexOffset);
+            instance.DangerousSetHandle(_Handle + _CallInfoIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _ConstIdxOffset = -1;
+    internal static readonly LazySchema _ConstIdxOffset = new(0xE64AC707800942FF);
     private PulseRuntimeConstantIndex_tImpl? _ConstIdxInstance;
 
     public PulseRuntimeConstantIndex_t ConstIdx
     {
         get
         {
-            if (_ConstIdxOffset == -1) _ConstIdxOffset = Schema.GetOffset(0xE64AC707800942FF);
             var instance = _ConstIdxInstance ??= new PulseRuntimeConstantIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ConstIdxOffset);
+            instance.DangerousSetHandle(_Handle + _ConstIdxOffset.Value);
             return instance;
         }
     }
-    private static nint _DomainValueIdxOffset = -1;
+    internal static readonly LazySchema _DomainValueIdxOffset = new(0xE64AC70716115525);
     private PulseRuntimeDomainValueIndex_tImpl? _DomainValueIdxInstance;
 
     public PulseRuntimeDomainValueIndex_t DomainValueIdx
     {
         get
         {
-            if (_DomainValueIdxOffset == -1) _DomainValueIdxOffset = Schema.GetOffset(0xE64AC70716115525);
             var instance = _DomainValueIdxInstance ??= new PulseRuntimeDomainValueIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DomainValueIdxOffset);
+            instance.DangerousSetHandle(_Handle + _DomainValueIdxOffset.Value);
             return instance;
         }
     }
-    private static nint _BlackboardReferenceIdxOffset = -1;
+    internal static readonly LazySchema _BlackboardReferenceIdxOffset = new(0xE64AC70727CB71C0);
     private PulseRuntimeBlackboardReferenceIndex_tImpl? _BlackboardReferenceIdxInstance;
 
     public PulseRuntimeBlackboardReferenceIndex_t BlackboardReferenceIdx
     {
         get
         {
-            if (_BlackboardReferenceIdxOffset == -1) _BlackboardReferenceIdxOffset = Schema.GetOffset(0xE64AC70727CB71C0);
             var instance = _BlackboardReferenceIdxInstance ??= new PulseRuntimeBlackboardReferenceIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlackboardReferenceIdxOffset);
+            instance.DangerousSetHandle(_Handle + _BlackboardReferenceIdxOffset.Value);
             return instance;
         }
     }
-    private static nint _TempVarIdxOffset = -1;
+    internal static readonly LazySchema _TempVarIdxOffset = new(0xE64AC7075C99AEBF);
     private PulseRuntimeTempVarIndex_tImpl? _TempVarIdxInstance;
 
     public PulseRuntimeTempVarIndex_t TempVarIdx
     {
         get
         {
-            if (_TempVarIdxOffset == -1) _TempVarIdxOffset = Schema.GetOffset(0xE64AC7075C99AEBF);
             var instance = _TempVarIdxInstance ??= new PulseRuntimeTempVarIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TempVarIdxOffset);
+            instance.DangerousSetHandle(_Handle + _TempVarIdxOffset.Value);
             return instance;
         }
     }

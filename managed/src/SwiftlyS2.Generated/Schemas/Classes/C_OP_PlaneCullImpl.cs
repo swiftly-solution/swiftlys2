@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class C_OP_PlaneCullImpl : CParticleFunctionOperatorImpl, C_OP_
 {
     public C_OP_PlaneCullImpl(nint handle) : base(handle) { }
 
-    private static nint _PlaneControlPointOffset = -1;
+    internal static readonly LazySchema _PlaneControlPointOffset = new(0x352AAF45E621E9BC);
 
     public ref int PlaneControlPoint
     {
         get
         {
-            if (_PlaneControlPointOffset == -1) _PlaneControlPointOffset = Schema.GetOffset(0x352AAF45E621E9BC);
-            return ref _Handle.AsRef<int>(_PlaneControlPointOffset);
+            return ref _Handle.AsRef<int>(_PlaneControlPointOffset.Value);
         }
     }
-    private static nint _PlaneDirectionOffset = -1;
+    internal static readonly LazySchema _PlaneDirectionOffset = new(0x352AAF45B00A585A);
     private CParticleCollectionVecInputImpl? _PlaneDirectionInstance;
 
     public CParticleCollectionVecInput PlaneDirection
     {
         get
         {
-            if (_PlaneDirectionOffset == -1) _PlaneDirectionOffset = Schema.GetOffset(0x352AAF45B00A585A);
             var instance = _PlaneDirectionInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _PlaneDirectionOffset);
+            instance.DangerousSetHandle(_Handle + _PlaneDirectionOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalSpaceOffset = -1;
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x352AAF4562418E6E);
 
     public ref bool LocalSpace
     {
         get
         {
-            if (_LocalSpaceOffset == -1) _LocalSpaceOffset = Schema.GetOffset(0x352AAF4562418E6E);
-            return ref _Handle.AsRef<bool>(_LocalSpaceOffset);
+            return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static nint _PlaneOffsetOffset = -1;
+    internal static readonly LazySchema _PlaneOffsetOffset = new(0x352AAF45D394676C);
 
     public ref float PlaneOffset
     {
         get
         {
-            if (_PlaneOffsetOffset == -1) _PlaneOffsetOffset = Schema.GetOffset(0x352AAF45D394676C);
-            return ref _Handle.AsRef<float>(_PlaneOffsetOffset);
+            return ref _Handle.AsRef<float>(_PlaneOffsetOffset.Value);
         }
     }
 

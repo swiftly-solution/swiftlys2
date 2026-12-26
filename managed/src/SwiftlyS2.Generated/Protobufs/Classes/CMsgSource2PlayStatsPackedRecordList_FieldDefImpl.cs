@@ -13,7 +13,7 @@ internal class CMsgSource2PlayStatsPackedRecordList_FieldDefImpl : TypedProtobuf
     }
 
     public string FieldName
-    { get => Accessor.GetString("field_name"); set => Accessor.SetString("field_name", value); }
+    { get => Accessor.GetString(1 /* field_name */); set => Accessor.SetString(1 /* field_name */, value); }
     public ESource2PlayStatsFieldType FieldType
-    { get => (ESource2PlayStatsFieldType)Accessor.GetInt32("field_type"); set => Accessor.SetInt32("field_type", (int)value); }
-}
+    { get => (ESource2PlayStatsFieldType)Accessor.GetInt32(2 /* field_type */); set => Accessor.SetInt32(2 /* field_type */, (int)value); }
+}

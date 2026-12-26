@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class PlayerInputMotorInstanceData_tImpl : SchemaClass, PlayerI
 {
     public PlayerInputMotorInstanceData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _InputVectorWSOffset = -1;
+    internal static readonly LazySchema _InputVectorWSOffset = new(0x6A8D4939041B4416);
 
     public ref Vector InputVectorWS
     {
         get
         {
-            if (_InputVectorWSOffset == -1) _InputVectorWSOffset = Schema.GetOffset(0x6A8D4939041B4416);
-            return ref _Handle.AsRef<Vector>(_InputVectorWSOffset);
+            return ref _Handle.AsRef<Vector>(_InputVectorWSOffset.Value);
         }
     }
-    private static nint _VelocityWSOffset = -1;
+    internal static readonly LazySchema _VelocityWSOffset = new(0x6A8D49395D3351C8);
 
     public ref Vector VelocityWS
     {
         get
         {
-            if (_VelocityWSOffset == -1) _VelocityWSOffset = Schema.GetOffset(0x6A8D49395D3351C8);
-            return ref _Handle.AsRef<Vector>(_VelocityWSOffset);
+            return ref _Handle.AsRef<Vector>(_VelocityWSOffset.Value);
         }
     }
-    private static nint _AccelerationWSOffset = -1;
+    internal static readonly LazySchema _AccelerationWSOffset = new(0x6A8D4939AA6DC133);
 
     public ref Vector AccelerationWS
     {
         get
         {
-            if (_AccelerationWSOffset == -1) _AccelerationWSOffset = Schema.GetOffset(0x6A8D4939AA6DC133);
-            return ref _Handle.AsRef<Vector>(_AccelerationWSOffset);
+            return ref _Handle.AsRef<Vector>(_AccelerationWSOffset.Value);
         }
     }
 

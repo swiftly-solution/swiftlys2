@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class NavHull_tImpl : SchemaClass, NavHull_t
 {
     public NavHull_tImpl(nint handle) : base(handle) { }
 
-    private static nint _HullIdxOffset = -1;
+    internal static readonly LazySchema _HullIdxOffset = new(0x2A185DAA595B303D);
 
     public ref int HullIdx
     {
         get
         {
-            if (_HullIdxOffset == -1) _HullIdxOffset = Schema.GetOffset(0x2A185DAA595B303D);
-            return ref _Handle.AsRef<int>(_HullIdxOffset);
+            return ref _Handle.AsRef<int>(_HullIdxOffset.Value);
         }
     }
 

@@ -13,7 +13,7 @@ internal class CMsgDevNewItemRequestImpl : TypedProtobuf<CMsgDevNewItemRequest>,
     }
 
     public ulong Receiver
-    { get => Accessor.GetUInt64("receiver"); set => Accessor.SetUInt64("receiver", value); }
+    { get => Accessor.GetUInt64(1 /* receiver */); set => Accessor.SetUInt64(1 /* receiver */, value); }
     public CSOItemCriteria Criteria
-    { get => new CSOItemCriteriaImpl(NativeNetMessages.GetNestedMessage(Address, "criteria"), false); }
-}
+    { get => new CSOItemCriteriaImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* criteria */), false); }
+}

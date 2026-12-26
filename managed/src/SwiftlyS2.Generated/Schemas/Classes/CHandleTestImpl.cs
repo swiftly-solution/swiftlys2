@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CHandleTestImpl : CBaseEntityImpl, CHandleTest
 {
     public CHandleTestImpl(nint handle) : base(handle) { }
 
-    private static nint _HandleOffset = -1;
+    internal static readonly LazySchema _HandleOffset = new(0xCC5023E89D208453);
 
     public ref CHandle<CBaseEntity> Handle
     {
         get
         {
-            if (_HandleOffset == -1) _HandleOffset = Schema.GetOffset(0xCC5023E89D208453);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_HandleOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_HandleOffset.Value);
         }
     }
-    private static nint _SendHandleOffset = -1;
+    internal static readonly LazySchema _SendHandleOffset = new(0xCC5023E8EACC8501);
 
     public ref bool SendHandle
     {
         get
         {
-            if (_SendHandleOffset == -1) _SendHandleOffset = Schema.GetOffset(0xCC5023E8EACC8501);
-            return ref _Handle.AsRef<bool>(_SendHandleOffset);
+            return ref _Handle.AsRef<bool>(_SendHandleOffset.Value);
         }
     }
 

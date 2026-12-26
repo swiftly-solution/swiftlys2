@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,120 +17,109 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
 {
     public CAnimGraphDoc_AddNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _BaseInputOffset = -1;
+    internal static readonly LazySchema _BaseInputOffset = new(0xDD05C896A7BF36C);
     private CAnimGraphDoc_NodeConnectionImpl? _BaseInputInstance;
 
     public CAnimGraphDoc_NodeConnection BaseInput
     {
         get
         {
-            if (_BaseInputOffset == -1) _BaseInputOffset = Schema.GetOffset(0xDD05C896A7BF36C);
             var instance = _BaseInputInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _BaseInputOffset);
+            instance.DangerousSetHandle(_Handle + _BaseInputOffset.Value);
             return instance;
         }
     }
-    private static nint _AdditiveInputOffset = -1;
+    internal static readonly LazySchema _AdditiveInputOffset = new(0xDD05C895988A09B);
     private CAnimGraphDoc_NodeConnectionImpl? _AdditiveInputInstance;
 
     public CAnimGraphDoc_NodeConnection AdditiveInput
     {
         get
         {
-            if (_AdditiveInputOffset == -1) _AdditiveInputOffset = Schema.GetOffset(0xDD05C895988A09B);
             var instance = _AdditiveInputInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _AdditiveInputOffset);
+            instance.DangerousSetHandle(_Handle + _AdditiveInputOffset.Value);
             return instance;
         }
     }
-    private static nint _TimingBehaviorOffset = -1;
+    internal static readonly LazySchema _TimingBehaviorOffset = new(0xDD05C89F9A9BA01);
 
     public ref BinaryNodeTiming TimingBehavior
     {
         get
         {
-            if (_TimingBehaviorOffset == -1) _TimingBehaviorOffset = Schema.GetOffset(0xDD05C89F9A9BA01);
-            return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset);
+            return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset.Value);
         }
     }
-    private static nint _TimingBlendOffset = -1;
+    internal static readonly LazySchema _TimingBlendOffset = new(0xDD05C89884E1874);
 
     public ref float TimingBlend
     {
         get
         {
-            if (_TimingBlendOffset == -1) _TimingBlendOffset = Schema.GetOffset(0xDD05C89884E1874);
-            return ref _Handle.AsRef<float>(_TimingBlendOffset);
+            return ref _Handle.AsRef<float>(_TimingBlendOffset.Value);
         }
     }
-    private static nint _FootMotionTimingOffset = -1;
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0xDD05C89BB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
         get
         {
-            if (_FootMotionTimingOffset == -1) _FootMotionTimingOffset = Schema.GetOffset(0xDD05C89BB17F13D);
-            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset);
+            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static nint _ApplyToFootMotionOffset = -1;
+    internal static readonly LazySchema _ApplyToFootMotionOffset = new(0xDD05C893D831E94);
 
     public ref bool ApplyToFootMotion
     {
         get
         {
-            if (_ApplyToFootMotionOffset == -1) _ApplyToFootMotionOffset = Schema.GetOffset(0xDD05C893D831E94);
-            return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset);
+            return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset.Value);
         }
     }
-    private static nint _ResetBaseOffset = -1;
+    internal static readonly LazySchema _ResetBaseOffset = new(0xDD05C89E5DBA4C5);
 
     public ref bool ResetBase
     {
         get
         {
-            if (_ResetBaseOffset == -1) _ResetBaseOffset = Schema.GetOffset(0xDD05C89E5DBA4C5);
-            return ref _Handle.AsRef<bool>(_ResetBaseOffset);
+            return ref _Handle.AsRef<bool>(_ResetBaseOffset.Value);
         }
     }
-    private static nint _ResetAdditiveOffset = -1;
+    internal static readonly LazySchema _ResetAdditiveOffset = new(0xDD05C89682230F4);
 
     public ref bool ResetAdditive
     {
         get
         {
-            if (_ResetAdditiveOffset == -1) _ResetAdditiveOffset = Schema.GetOffset(0xDD05C89682230F4);
-            return ref _Handle.AsRef<bool>(_ResetAdditiveOffset);
+            return ref _Handle.AsRef<bool>(_ResetAdditiveOffset.Value);
         }
     }
-    private static nint _ApplyChannelsSeparatelyOffset = -1;
+    internal static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0xDD05C89FF2DBB45);
 
     public ref bool ApplyChannelsSeparately
     {
         get
         {
-            if (_ApplyChannelsSeparatelyOffset == -1) _ApplyChannelsSeparatelyOffset = Schema.GetOffset(0xDD05C89FF2DBB45);
-            return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset);
+            return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset.Value);
         }
     }
-    private static nint _UseModelSpaceOffset = -1;
+    internal static readonly LazySchema _UseModelSpaceOffset = new(0xDD05C8948863521);
 
     public ref bool UseModelSpace
     {
         get
         {
-            if (_UseModelSpaceOffset == -1) _UseModelSpaceOffset = Schema.GetOffset(0xDD05C8948863521);
-            return ref _Handle.AsRef<bool>(_UseModelSpaceOffset);
+            return ref _Handle.AsRef<bool>(_UseModelSpaceOffset.Value);
         }
     }
-    private static nint _ApplyScaleOffset = -1;
+    internal static readonly LazySchema _ApplyScaleOffset = new(0xDD05C8969D11233);
 
     public ref bool ApplyScale
     {
         get
         {
-            if (_ApplyScaleOffset == -1) _ApplyScaleOffset = Schema.GetOffset(0xDD05C8969D11233);
-            return ref _Handle.AsRef<bool>(_ApplyScaleOffset);
+            return ref _Handle.AsRef<bool>(_ApplyScaleOffset.Value);
         }
     }
 

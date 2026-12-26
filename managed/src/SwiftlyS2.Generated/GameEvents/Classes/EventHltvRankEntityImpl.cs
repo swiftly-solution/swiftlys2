@@ -20,37 +20,37 @@ internal class EventHltvRankEntityImpl : GameEvent<EventHltvRankEntity>, EventHl
 
     // player slot
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // player slot
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // player slot
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // player slot
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // ranking, how interesting is this entity to view
     public float Rank
-    { get => Accessor.GetFloat("rank"); set => Accessor.SetFloat("rank", value); }
+    { get => Accessor.GetFloat(0x67ECC54Cu /* rank */); set => Accessor.SetFloat(0x67ECC54Cu /* rank */, value); }
 
     // best/closest target entity
     public CCSPlayerController TargetController
-    { get => Accessor.GetPlayerController("target"); }
+    { get => Accessor.GetPlayerController(0x6096A62Fu /* target */); }
 
     // best/closest target entity
     public CCSPlayerPawn TargetPawn
-    { get => Accessor.GetPlayerPawn("target"); }
+    { get => Accessor.GetPlayerPawn(0x6096A62Fu /* target */); }
 
     // best/closest target entity
     public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer("target"); }
+    { get => Accessor.GetPlayer(0x6096A62Fu /* target */); }
 
     // best/closest target entity
     public int Target
-    { get => Accessor.GetInt32("target"); set => Accessor.SetInt32("target", value); }
+    { get => Accessor.GetInt32(0x6096A62Fu /* target */); set => Accessor.SetInt32(0x6096A62Fu /* target */, value); }
 }

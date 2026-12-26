@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,149 +17,136 @@ internal partial class COrientationWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CO
 {
     public COrientationWarpUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0xD75D3B631050A633);
 
     public ref OrientationWarpMode_t Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0xD75D3B631050A633);
-            return ref _Handle.AsRef<OrientationWarpMode_t>(_ModeOffset);
+            return ref _Handle.AsRef<OrientationWarpMode_t>(_ModeOffset.Value);
         }
     }
-    private static nint _TargetParamOffset = -1;
+    internal static readonly LazySchema _TargetParamOffset = new(0xD75D3B63D85B45EB);
     private CAnimParamHandleImpl? _TargetParamInstance;
 
     public CAnimParamHandle TargetParam
     {
         get
         {
-            if (_TargetParamOffset == -1) _TargetParamOffset = Schema.GetOffset(0xD75D3B63D85B45EB);
             var instance = _TargetParamInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetParamOffset);
+            instance.DangerousSetHandle(_Handle + _TargetParamOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetPositionParamOffset = -1;
+    internal static readonly LazySchema _TargetPositionParamOffset = new(0xD75D3B63550BBF72);
     private CAnimParamHandleImpl? _TargetPositionParamInstance;
 
     public CAnimParamHandle TargetPositionParam
     {
         get
         {
-            if (_TargetPositionParamOffset == -1) _TargetPositionParamOffset = Schema.GetOffset(0xD75D3B63550BBF72);
             var instance = _TargetPositionParamInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetPositionParamOffset);
+            instance.DangerousSetHandle(_Handle + _TargetPositionParamOffset.Value);
             return instance;
         }
     }
-    private static nint _FallbackTargetPositionParamOffset = -1;
+    internal static readonly LazySchema _FallbackTargetPositionParamOffset = new(0xD75D3B63E8F94D78);
     private CAnimParamHandleImpl? _FallbackTargetPositionParamInstance;
 
     public CAnimParamHandle FallbackTargetPositionParam
     {
         get
         {
-            if (_FallbackTargetPositionParamOffset == -1) _FallbackTargetPositionParamOffset = Schema.GetOffset(0xD75D3B63E8F94D78);
             var instance = _FallbackTargetPositionParamInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _FallbackTargetPositionParamOffset);
+            instance.DangerousSetHandle(_Handle + _FallbackTargetPositionParamOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetOffsetModeOffset = -1;
+    internal static readonly LazySchema _TargetOffsetModeOffset = new(0xD75D3B63487B121D);
 
     public ref OrientationWarpTargetOffsetMode_t TargetOffsetMode
     {
         get
         {
-            if (_TargetOffsetModeOffset == -1) _TargetOffsetModeOffset = Schema.GetOffset(0xD75D3B63487B121D);
-            return ref _Handle.AsRef<OrientationWarpTargetOffsetMode_t>(_TargetOffsetModeOffset);
+            return ref _Handle.AsRef<OrientationWarpTargetOffsetMode_t>(_TargetOffsetModeOffset.Value);
         }
     }
-    private static nint _TargetOffsetOffset = -1;
+    internal static readonly LazySchema _TargetOffsetOffset = new(0xD75D3B6354596915);
 
     public ref float TargetOffset
     {
         get
         {
-            if (_TargetOffsetOffset == -1) _TargetOffsetOffset = Schema.GetOffset(0xD75D3B6354596915);
-            return ref _Handle.AsRef<float>(_TargetOffsetOffset);
+            return ref _Handle.AsRef<float>(_TargetOffsetOffset.Value);
         }
     }
-    private static nint _TargetOffsetParamOffset = -1;
+    internal static readonly LazySchema _TargetOffsetParamOffset = new(0xD75D3B63BA3F5E7A);
     private CAnimParamHandleImpl? _TargetOffsetParamInstance;
 
     public CAnimParamHandle TargetOffsetParam
     {
         get
         {
-            if (_TargetOffsetParamOffset == -1) _TargetOffsetParamOffset = Schema.GetOffset(0xD75D3B63BA3F5E7A);
             var instance = _TargetOffsetParamInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetOffsetParamOffset);
+            instance.DangerousSetHandle(_Handle + _TargetOffsetParamOffset.Value);
             return instance;
         }
     }
-    private static nint _DampingOffset = -1;
+    internal static readonly LazySchema _DampingOffset = new(0xD75D3B6315440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0xD75D3B6315440FB5);
             var instance = _DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DampingOffset.Value);
             return instance;
         }
     }
-    private static nint _RootMotionSourceOffset = -1;
+    internal static readonly LazySchema _RootMotionSourceOffset = new(0xD75D3B6398FEE9D7);
 
     public ref OrientationWarpRootMotionSource_t RootMotionSource
     {
         get
         {
-            if (_RootMotionSourceOffset == -1) _RootMotionSourceOffset = Schema.GetOffset(0xD75D3B6398FEE9D7);
-            return ref _Handle.AsRef<OrientationWarpRootMotionSource_t>(_RootMotionSourceOffset);
+            return ref _Handle.AsRef<OrientationWarpRootMotionSource_t>(_RootMotionSourceOffset.Value);
         }
     }
-    private static nint _MaxRootMotionScaleOffset = -1;
+    internal static readonly LazySchema _MaxRootMotionScaleOffset = new(0xD75D3B6342F361DD);
 
     public ref float MaxRootMotionScale
     {
         get
         {
-            if (_MaxRootMotionScaleOffset == -1) _MaxRootMotionScaleOffset = Schema.GetOffset(0xD75D3B6342F361DD);
-            return ref _Handle.AsRef<float>(_MaxRootMotionScaleOffset);
+            return ref _Handle.AsRef<float>(_MaxRootMotionScaleOffset.Value);
         }
     }
-    private static nint _EnablePreferredRotationDirectionOffset = -1;
+    internal static readonly LazySchema _EnablePreferredRotationDirectionOffset = new(0xD75D3B63AA7BFB6E);
 
     public ref bool EnablePreferredRotationDirection
     {
         get
         {
-            if (_EnablePreferredRotationDirectionOffset == -1) _EnablePreferredRotationDirectionOffset = Schema.GetOffset(0xD75D3B63AA7BFB6E);
-            return ref _Handle.AsRef<bool>(_EnablePreferredRotationDirectionOffset);
+            return ref _Handle.AsRef<bool>(_EnablePreferredRotationDirectionOffset.Value);
         }
     }
-    private static nint _PreferredRotationDirectionOffset = -1;
+    internal static readonly LazySchema _PreferredRotationDirectionOffset = new(0xD75D3B633BBCBFE8);
 
     public ref AnimValueSource PreferredRotationDirection
     {
         get
         {
-            if (_PreferredRotationDirectionOffset == -1) _PreferredRotationDirectionOffset = Schema.GetOffset(0xD75D3B633BBCBFE8);
-            return ref _Handle.AsRef<AnimValueSource>(_PreferredRotationDirectionOffset);
+            return ref _Handle.AsRef<AnimValueSource>(_PreferredRotationDirectionOffset.Value);
         }
     }
-    private static nint _PreferredRotationThresholdOffset = -1;
+    internal static readonly LazySchema _PreferredRotationThresholdOffset = new(0xD75D3B6397A825DD);
 
     public ref float PreferredRotationThreshold
     {
         get
         {
-            if (_PreferredRotationThresholdOffset == -1) _PreferredRotationThresholdOffset = Schema.GetOffset(0xD75D3B6397A825DD);
-            return ref _Handle.AsRef<float>(_PreferredRotationThresholdOffset);
+            return ref _Handle.AsRef<float>(_PreferredRotationThresholdOffset.Value);
         }
     }
 

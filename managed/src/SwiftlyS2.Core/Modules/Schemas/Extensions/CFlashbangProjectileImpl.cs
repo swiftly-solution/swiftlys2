@@ -18,6 +18,6 @@ internal partial class CFlashbangProjectileImpl : CFlashbangProjectile
     public static Task<CFlashbangProjectile> EmitGrenadeAsync( Vector pos, QAngle angle, Vector velocity,
         CBasePlayerPawn? owner )
     {
-        return SchedulerManager.QueueOrNow(() => EmitGrenade(pos, angle, velocity, owner));
+        return SchedulerManager.QueueOrNow((pos, angle, velocity, owner), static s => EmitGrenade(s.pos, s.angle, s.velocity, s.owner));
     }
 }

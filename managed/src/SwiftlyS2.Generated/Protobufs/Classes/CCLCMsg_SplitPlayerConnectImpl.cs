@@ -13,5 +13,5 @@ internal class CCLCMsg_SplitPlayerConnectImpl : NetMessage<CCLCMsg_SplitPlayerCo
     }
 
     public string Playername
-    { get => Accessor.GetString("playername"); set => Accessor.SetString("playername", value); }
-}
+    { get => Accessor.GetString(1 /* playername */); set => Accessor.SetString(1 /* playername */, value); }
+}

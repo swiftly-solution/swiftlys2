@@ -13,7 +13,7 @@ internal class CMsgSource2PerfIntervalSample_TagImpl : TypedProtobuf<CMsgSource2
     }
 
     public string Tag
-    { get => Accessor.GetString("tag"); set => Accessor.SetString("tag", value); }
+    { get => Accessor.GetString(1 /* tag */); set => Accessor.SetString(1 /* tag */, value); }
     public uint MaxValue
-    { get => Accessor.GetUInt32("max_value"); set => Accessor.SetUInt32("max_value", value); }
-}
+    { get => Accessor.GetUInt32(2 /* max_value */); set => Accessor.SetUInt32(2 /* max_value */, value); }
+}

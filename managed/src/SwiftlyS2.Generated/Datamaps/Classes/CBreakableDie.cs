@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBreakableDie()
     {
-        CBreakableDieHookGuid = CBreakableDieGetUnmanagedFunction().AddHook(next => (a1) => CBreakableDiePipeline(a1, () => next()(a1)));
+        CBreakableDieHookGuid = CBreakableDieGetUnmanagedFunction().AddHook(next => (a1) => CBreakableDiePipeline(a1, next));
         return CBreakableDieHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBreakableDiePipeline(nint a1, Action callOriginal)
+    private static void CBreakableDiePipeline(nint a1, Func<CBreakableDieDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBreakable>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBreakable ?? Helper.AsSchema<CBreakable>(a1);
 
             var preCtx = new CBreakableDiePreContext { SchemaObject = schemaObject };
             InvokeCBreakableDiePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBreakableDiePostContext { SchemaObject = schemaObject };
             InvokeCBreakableDiePost(ref postCtx);

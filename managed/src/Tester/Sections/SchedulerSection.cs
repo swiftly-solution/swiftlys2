@@ -25,6 +25,17 @@ public sealed class SchedulerSection( ISwiftlyCore core ) : Section(core)
         await t.TestAsync("NextTickAsync<T> returns value", async () =>
             Equal(42, await s.NextTickAsync(() => 42)));
 
+        await t.TestAsync("NextTickAsync with state passes the state", async () =>
+        {
+            Equal(43, await s.NextTickAsync(42, static x => x + 1));
+            var n = 0;
+            _ = await s.NextTickAsync(5, x => n = x);
+            Equal(5, n);
+        });
+
+        await t.TestAsync("QueueOrNow with state runs and returns", async () =>
+            Equal(8, await s.QueueOrNow(7, static x => x + 1)));
+
         await t.TestAsync("Delay fires once after the delay", async () =>
         {
             var n = 0;

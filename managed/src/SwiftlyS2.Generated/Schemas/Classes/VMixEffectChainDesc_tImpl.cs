@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class VMixEffectChainDesc_tImpl : SchemaClass, VMixEffectChainD
 {
     public VMixEffectChainDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EffectNameOffset = -1;
+    internal static readonly LazySchema _EffectNameOffset = new(0x993FEE34DF4F5CF);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x993FEE34DF4F5CF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x993FEE34DF4F5CF);
-            Schema.SetCUtlString(_Handle, _EffectNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EffectNameOffset.Value, value);
         }
     }
 

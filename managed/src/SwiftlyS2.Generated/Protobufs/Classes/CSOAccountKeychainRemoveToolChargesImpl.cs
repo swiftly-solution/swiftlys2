@@ -13,5 +13,5 @@ internal class CSOAccountKeychainRemoveToolChargesImpl : TypedProtobuf<CSOAccoun
     }
 
     public uint Charges
-    { get => Accessor.GetUInt32("charges"); set => Accessor.SetUInt32("charges", value); }
-}
+    { get => Accessor.GetUInt32(1 /* charges */); set => Accessor.SetUInt32(1 /* charges */, value); }
+}

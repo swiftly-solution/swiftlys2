@@ -13,9 +13,9 @@ internal class CCSUsrMsgPreMatchSayTextImpl : TypedProtobuf<CCSUsrMsgPreMatchSay
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(2 /* text */); set => Accessor.SetString(2 /* text */, value); }
     public bool AllChat
-    { get => Accessor.GetBool("all_chat"); set => Accessor.SetBool("all_chat", value); }
-}
+    { get => Accessor.GetBool(3 /* all_chat */); set => Accessor.SetBool(3 /* all_chat */, value); }
+}

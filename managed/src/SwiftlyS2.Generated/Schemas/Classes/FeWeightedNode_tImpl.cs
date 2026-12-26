@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FeWeightedNode_tImpl : SchemaClass, FeWeightedNode_t
 {
     public FeWeightedNode_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    internal static readonly LazySchema _NodeOffset = new(0x7CA6E056CD6694B9);
 
     public ref ushort Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0x7CA6E056CD6694B9);
-            return ref _Handle.AsRef<ushort>(_NodeOffset);
+            return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static nint _WeightOffset = -1;
+    internal static readonly LazySchema _WeightOffset = new(0x7CA6E0564C8D62A5);
 
     public ref ushort Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0x7CA6E0564C8D62A5);
-            return ref _Handle.AsRef<ushort>(_WeightOffset);
+            return ref _Handle.AsRef<ushort>(_WeightOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_RandomLifeTimeImpl : CParticleFunctionInitializerI
 {
     public C_INIT_RandomLifeTimeImpl(nint handle) : base(handle) { }
 
-    private static nint _LifetimeMinOffset = -1;
+    internal static readonly LazySchema _LifetimeMinOffset = new(0xC413CA5E5D0684A6);
 
     public ref float LifetimeMin
     {
         get
         {
-            if (_LifetimeMinOffset == -1) _LifetimeMinOffset = Schema.GetOffset(0xC413CA5E5D0684A6);
-            return ref _Handle.AsRef<float>(_LifetimeMinOffset);
+            return ref _Handle.AsRef<float>(_LifetimeMinOffset.Value);
         }
     }
-    private static nint _LifetimeMaxOffset = -1;
+    internal static readonly LazySchema _LifetimeMaxOffset = new(0xC413CA5E6F1BBBB4);
 
     public ref float LifetimeMax
     {
         get
         {
-            if (_LifetimeMaxOffset == -1) _LifetimeMaxOffset = Schema.GetOffset(0xC413CA5E6F1BBBB4);
-            return ref _Handle.AsRef<float>(_LifetimeMaxOffset);
+            return ref _Handle.AsRef<float>(_LifetimeMaxOffset.Value);
         }
     }
-    private static nint _LifetimeRandExponentOffset = -1;
+    internal static readonly LazySchema _LifetimeRandExponentOffset = new(0xC413CA5E9B83919A);
 
     public ref float LifetimeRandExponent
     {
         get
         {
-            if (_LifetimeRandExponentOffset == -1) _LifetimeRandExponentOffset = Schema.GetOffset(0xC413CA5E9B83919A);
-            return ref _Handle.AsRef<float>(_LifetimeRandExponentOffset);
+            return ref _Handle.AsRef<float>(_LifetimeRandExponentOffset.Value);
         }
     }
 

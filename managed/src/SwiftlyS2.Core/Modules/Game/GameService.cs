@@ -1,6 +1,5 @@
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Core.SchemaDefinitions;
-using SwiftlyS2.Core.Schemas;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Services;
@@ -12,8 +11,7 @@ namespace SwiftlyS2.Core.Services;
 internal class GameService : IGameService
 {
     private readonly IEntitySystemService entitySystemService;
-    // m_bMapHasBombZone (hash: 0x6295CF65D3F4FD4D) + 0x02
-    private static readonly Lazy<nint> MatchStructOffsetLazy = new(() => Schema.GetOffset(0x6295CF65D3F4FD4D) + 0x02, LazyThreadSafetyMode.None);
+    private static readonly Lazy<nint> MatchStructOffsetLazy = new(() => CCSGameRulesImpl._MapHasBombZoneOffset.Value + 0x02, LazyThreadSafetyMode.None);
     private static nint MatchStructOffset => MatchStructOffsetLazy.Value;
 
     public GameService( IEntitySystemService entitySystemService )
@@ -248,8 +246,8 @@ internal class GameService : IGameService
     {
         GetGameRules().TerminateRound(reason, delay);
     }
-    
-    public void GoToIntermission(bool abortedMatch = false)
+
+    public void GoToIntermission( bool abortedMatch = false )
     {
         GetGameRules().GoToIntermission(abortedMatch);
     }

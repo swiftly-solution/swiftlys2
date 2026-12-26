@@ -13,7 +13,7 @@ internal class CSVCMsg_HltvFixupOperatorStatusImpl : NetMessage<CSVCMsg_HltvFixu
     }
 
     public uint Mode
-    { get => Accessor.GetUInt32("mode"); set => Accessor.SetUInt32("mode", value); }
+    { get => Accessor.GetUInt32(1 /* mode */); set => Accessor.SetUInt32(1 /* mode */, value); }
     public string OverrideOperatorName
-    { get => Accessor.GetString("override_operator_name"); set => Accessor.SetString("override_operator_name", value); }
-}
+    { get => Accessor.GetString(2 /* override_operator_name */); set => Accessor.SetString(2 /* override_operator_name */, value); }
+}

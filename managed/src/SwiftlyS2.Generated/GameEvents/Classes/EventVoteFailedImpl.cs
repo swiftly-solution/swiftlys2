@@ -18,5 +18,5 @@ internal class EventVoteFailedImpl : GameEvent<EventVoteFailed>, EventVoteFailed
     }
 
     public byte Team
-    { get => (byte)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (byte)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 }

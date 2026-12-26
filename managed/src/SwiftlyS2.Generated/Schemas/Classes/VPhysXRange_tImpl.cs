@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class VPhysXRange_tImpl : SchemaClass, VPhysXRange_t
 {
     public VPhysXRange_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    internal static readonly LazySchema _MinOffset = new(0x7A251AB33B1A5649);
 
     public ref float Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x7A251AB33B1A5649);
-            return ref _Handle.AsRef<float>(_MinOffset);
+            return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    internal static readonly LazySchema _MaxOffset = new(0x7A251AB32D06B887);
 
     public ref float Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x7A251AB32D06B887);
-            return ref _Handle.AsRef<float>(_MaxOffset);
+            return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
 

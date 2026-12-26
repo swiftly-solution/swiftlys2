@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CSimpleSimTimerImpl : SchemaClass, CSimpleSimTimer
 {
     public CSimpleSimTimerImpl(nint handle) : base(handle) { }
 
-    private static nint _NextOffset = -1;
+    internal static readonly LazySchema _NextOffset = new(0x4169D31C3BE2574E);
     private GameTime_tImpl? _NextInstance;
 
     public GameTime_t Next
     {
         get
         {
-            if (_NextOffset == -1) _NextOffset = Schema.GetOffset(0x4169D31C3BE2574E);
             var instance = _NextInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextOffset);
+            instance.DangerousSetHandle(_Handle + _NextOffset.Value);
             return instance;
         }
     }
-    private static nint _WorldGroupIdOffset = -1;
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x4169D31C7414B193);
 
     public ref uint WorldGroupId
     {
         get
         {
-            if (_WorldGroupIdOffset == -1) _WorldGroupIdOffset = Schema.GetOffset(0x4169D31C7414B193);
-            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset);
+            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset.Value);
         }
     }
 

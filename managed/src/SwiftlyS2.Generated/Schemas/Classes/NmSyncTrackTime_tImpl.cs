@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class NmSyncTrackTime_tImpl : SchemaClass, NmSyncTrackTime_t
 {
     public NmSyncTrackTime_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EventIdxOffset = -1;
+    internal static readonly LazySchema _EventIdxOffset = new(0x12BF3F3C2A6FC8DA);
 
     public ref int EventIdx
     {
         get
         {
-            if (_EventIdxOffset == -1) _EventIdxOffset = Schema.GetOffset(0x12BF3F3C2A6FC8DA);
-            return ref _Handle.AsRef<int>(_EventIdxOffset);
+            return ref _Handle.AsRef<int>(_EventIdxOffset.Value);
         }
     }
-    private static nint _PercentageThroughOffset = -1;
+    internal static readonly LazySchema _PercentageThroughOffset = new(0x12BF3F3C77B731AA);
     private NmPercent_tImpl? _PercentageThroughInstance;
 
     public NmPercent_t PercentageThrough
     {
         get
         {
-            if (_PercentageThroughOffset == -1) _PercentageThroughOffset = Schema.GetOffset(0x12BF3F3C77B731AA);
             var instance = _PercentageThroughInstance ??= new NmPercent_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PercentageThroughOffset);
+            instance.DangerousSetHandle(_Handle + _PercentageThroughOffset.Value);
             return instance;
         }
     }

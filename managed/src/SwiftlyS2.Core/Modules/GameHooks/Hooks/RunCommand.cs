@@ -1,4 +1,3 @@
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Players;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Memory;
@@ -35,16 +34,6 @@ internal static partial class GameHooksPublisher
                         UserCmd = userCmdImpl
                     }
                 };
-
-                if (EventPublisher.ListensToRunCommand)
-                {
-                    using var ev = new OnMovementServicesRunCommandHookEvent {
-                        MovementServices = preCtx.Params.Player.PlayerPawn!.MovementServices!,
-                        ButtonState = preCtx.Params.UserCmd.ButtonState,
-                        UserCmdPB = preCtx.Params.UserCmd.CSGOUserCmd
-                    };
-                    EventPublisher.InvokeOnMovementServicesRunCommandHook(ev);
-                }
 
                 InvokeRunCommandPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal)

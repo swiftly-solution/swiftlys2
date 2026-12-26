@@ -13,11 +13,11 @@ internal class CSVCMsg_FullFrameSplitImpl : NetMessage<CSVCMsg_FullFrameSplit>, 
     }
 
     public int Tick
-    { get => Accessor.GetInt32("tick"); set => Accessor.SetInt32("tick", value); }
+    { get => Accessor.GetInt32(1 /* tick */); set => Accessor.SetInt32(1 /* tick */, value); }
     public int Section
-    { get => Accessor.GetInt32("section"); set => Accessor.SetInt32("section", value); }
+    { get => Accessor.GetInt32(2 /* section */); set => Accessor.SetInt32(2 /* section */, value); }
     public int Total
-    { get => Accessor.GetInt32("total"); set => Accessor.SetInt32("total", value); }
+    { get => Accessor.GetInt32(3 /* total */); set => Accessor.SetInt32(3 /* total */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(4 /* data */); set => Accessor.SetBytes(4 /* data */, value); }
+}

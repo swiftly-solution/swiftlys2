@@ -31,9 +31,12 @@ public interface EventAchievementEarned : IGameEvent<EventAchievementEarned>
     /// </summary>
     CCSPlayerPawn PlayerPawn { get; }
 
-    // entindex of the player
-    public IPlayer? PlayerPlayer
-    { get => Accessor.GetPlayer("player"); }
+    /// <summary>
+    /// entindex of the player
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? PlayerPlayer { get; }
 
     /// <summary>
     /// entindex of the player

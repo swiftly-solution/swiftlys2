@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CSoundStackSaveImpl : CLogicalEntityImpl, CSoundStackSave
 {
     public CSoundStackSaveImpl(nint handle) : base(handle) { }
 
-    private static nint _StackNameOffset = -1;
+    internal static readonly LazySchema _StackNameOffset = new(0xF9E7A22E3B3E9CD4);
 
     public string StackName
     {
         get
         {
-            if (_StackNameOffset == -1) _StackNameOffset = Schema.GetOffset(0xF9E7A22E3B3E9CD4);
-            return Schema.GetString(_Handle.Read<nint>(_StackNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StackNameOffset.Value));
         }
         set
         {
-            if (_StackNameOffset == -1) _StackNameOffset = Schema.GetOffset(0xF9E7A22E3B3E9CD4);
-            Schema.SetString(_Handle, _StackNameOffset, value);
+            Schema.SetString(_Handle, _StackNameOffset.Value, value);
         }
     }
 

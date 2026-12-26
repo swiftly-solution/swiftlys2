@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class World_tImpl : SchemaClass, World_t
 {
     public World_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BuilderParamsOffset = -1;
+    internal static readonly LazySchema _BuilderParamsOffset = new(0x4CBF8350CE4EEF26);
     private WorldBuilderParams_tImpl? _BuilderParamsInstance;
 
     public WorldBuilderParams_t BuilderParams
     {
         get
         {
-            if (_BuilderParamsOffset == -1) _BuilderParamsOffset = Schema.GetOffset(0x4CBF8350CE4EEF26);
             var instance = _BuilderParamsInstance ??= new WorldBuilderParams_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BuilderParamsOffset);
+            instance.DangerousSetHandle(_Handle + _BuilderParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _WorldNodesOffset = -1;
+    internal static readonly LazySchema _WorldNodesOffset = new(0x4CBF835064F33530);
 
     public ref CUtlVector<NodeData_t> WorldNodes
     {
         get
         {
-            if (_WorldNodesOffset == -1) _WorldNodesOffset = Schema.GetOffset(0x4CBF835064F33530);
-            return ref _Handle.AsRef<CUtlVector<NodeData_t>>(_WorldNodesOffset);
+            return ref _Handle.AsRef<CUtlVector<NodeData_t>>(_WorldNodesOffset.Value);
         }
     }
-    private static nint _WorldLightingInfoOffset = -1;
+    internal static readonly LazySchema _WorldLightingInfoOffset = new(0x4CBF83508B843A17);
     private BakedLightingInfo_tImpl? _WorldLightingInfoInstance;
 
     public BakedLightingInfo_t WorldLightingInfo
     {
         get
         {
-            if (_WorldLightingInfoOffset == -1) _WorldLightingInfoOffset = Schema.GetOffset(0x4CBF83508B843A17);
             var instance = _WorldLightingInfoInstance ??= new BakedLightingInfo_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _WorldLightingInfoOffset);
+            instance.DangerousSetHandle(_Handle + _WorldLightingInfoOffset.Value);
             return instance;
         }
     }
-    private static nint _EntityLumpsOffset = -1;
+    internal static readonly LazySchema _EntityLumpsOffset = new(0x4CBF8350E4A85021);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>> EntityLumps
     {
         get
         {
-            if (_EntityLumpsOffset == -1) _EntityLumpsOffset = Schema.GetOffset(0x4CBF8350E4A85021);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>>>(_EntityLumpsOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>>>(_EntityLumpsOffset.Value);
         }
     }
 

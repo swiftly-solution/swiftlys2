@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CSteamAudioBakedPathingDataImpl : SchemaClass, CSteamAudi
 {
     public CSteamAudioBakedPathingDataImpl(nint handle) : base(handle) { }
 
-    private static nint _BandsOffset = -1;
+    internal static readonly LazySchema _BandsOffset = new(0x8B98B2B004C6EFF3);
 
     public ref int Bands
     {
         get
         {
-            if (_BandsOffset == -1) _BandsOffset = Schema.GetOffset(0x8B98B2B004C6EFF3);
-            return ref _Handle.AsRef<int>(_BandsOffset);
+            return ref _Handle.AsRef<int>(_BandsOffset.Value);
         }
     }
-    private static nint _ProbesOffset = -1;
+    internal static readonly LazySchema _ProbesOffset = new(0x8B98B2B049D37E06);
     private CSteamAudioProbeDataImpl? _ProbesInstance;
 
     public CSteamAudioProbeData Probes
     {
         get
         {
-            if (_ProbesOffset == -1) _ProbesOffset = Schema.GetOffset(0x8B98B2B049D37E06);
             var instance = _ProbesInstance ??= new CSteamAudioProbeDataImpl(0);
-            instance.DangerousSetHandle(_Handle + _ProbesOffset);
+            instance.DangerousSetHandle(_Handle + _ProbesOffset.Value);
             return instance;
         }
     }
-    private static nint _MovablesOffset = -1;
+    internal static readonly LazySchema _MovablesOffset = new(0x8B98B2B0D92B2A8E);
     private SchemaUntypedField? _MovablesInstance;
 
     public SchemaUntypedField Movables
     {
         get
         {
-            if (_MovablesOffset == -1) _MovablesOffset = Schema.GetOffset(0x8B98B2B0D92B2A8E);
             var instance = _MovablesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MovablesOffset);
+            instance.DangerousSetHandle(_Handle + _MovablesOffset.Value);
             return instance;
         }
     }

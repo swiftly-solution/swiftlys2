@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CAnimParamHandleMapImpl : SchemaClass, CAnimParamHandleMa
 {
     public CAnimParamHandleMapImpl(nint handle) : base(handle) { }
 
-    private static nint _ListOffset = -1;
+    internal static readonly LazySchema _ListOffset = new(0x82522A78CAD81C21);
     private SchemaUntypedField? _ListInstance;
 
     public SchemaUntypedField List
     {
         get
         {
-            if (_ListOffset == -1) _ListOffset = Schema.GetOffset(0x82522A78CAD81C21);
             var instance = _ListInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ListOffset);
+            instance.DangerousSetHandle(_Handle + _ListOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class RelationshipOverride_tImpl : Relationship_tImpl, Relation
 {
     public RelationshipOverride_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0x2EECEBE0D33FF5DA);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x2EECEBE0D33FF5DA);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _ClassTypeOffset = -1;
+    internal static readonly LazySchema _ClassTypeOffset = new(0x2EECEBE040A47427);
 
     public ref Class_T ClassType
     {
         get
         {
-            if (_ClassTypeOffset == -1) _ClassTypeOffset = Schema.GetOffset(0x2EECEBE040A47427);
-            return ref _Handle.AsRef<Class_T>(_ClassTypeOffset);
+            return ref _Handle.AsRef<Class_T>(_ClassTypeOffset.Value);
         }
     }
 

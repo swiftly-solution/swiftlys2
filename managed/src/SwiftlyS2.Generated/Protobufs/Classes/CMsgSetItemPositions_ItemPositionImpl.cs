@@ -13,9 +13,9 @@ internal class CMsgSetItemPositions_ItemPositionImpl : TypedProtobuf<CMsgSetItem
     }
 
     public uint LegacyItemId
-    { get => Accessor.GetUInt32("legacy_item_id"); set => Accessor.SetUInt32("legacy_item_id", value); }
+    { get => Accessor.GetUInt32(1 /* legacy_item_id */); set => Accessor.SetUInt32(1 /* legacy_item_id */, value); }
     public uint Position
-    { get => Accessor.GetUInt32("position"); set => Accessor.SetUInt32("position", value); }
+    { get => Accessor.GetUInt32(2 /* position */); set => Accessor.SetUInt32(2 /* position */, value); }
     public ulong ItemId
-    { get => Accessor.GetUInt64("item_id"); set => Accessor.SetUInt64("item_id", value); }
-}
+    { get => Accessor.GetUInt64(3 /* item_id */); set => Accessor.SetUInt64(3 /* item_id */, value); }
+}

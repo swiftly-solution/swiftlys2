@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class GeneratedTextureHandle_tImpl : SchemaClass, GeneratedText
 {
     public GeneratedTextureHandle_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StrBitmapNameOffset = -1;
+    internal static readonly LazySchema _StrBitmapNameOffset = new(0x271E6160EA9C7EF0);
 
     public string StrBitmapName
     {
         get
         {
-            if (_StrBitmapNameOffset == -1) _StrBitmapNameOffset = Schema.GetOffset(0x271E6160EA9C7EF0);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrBitmapNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrBitmapNameOffset.Value));
         }
         set
         {
-            if (_StrBitmapNameOffset == -1) _StrBitmapNameOffset = Schema.GetOffset(0x271E6160EA9C7EF0);
-            Schema.SetCUtlString(_Handle, _StrBitmapNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrBitmapNameOffset.Value, value);
         }
     }
 

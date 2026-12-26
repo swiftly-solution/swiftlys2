@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerLerpObjectAttachedEntityThink()
     {
-        CTriggerLerpObjectAttachedEntityThinkHookGuid = CTriggerLerpObjectAttachedEntityThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLerpObjectAttachedEntityThinkPipeline(a1, () => next()(a1)));
+        CTriggerLerpObjectAttachedEntityThinkHookGuid = CTriggerLerpObjectAttachedEntityThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLerpObjectAttachedEntityThinkPipeline(a1, next));
         return CTriggerLerpObjectAttachedEntityThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerLerpObjectAttachedEntityThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerLerpObjectAttachedEntityThinkPipeline(nint a1, Func<CTriggerLerpObjectAttachedEntityThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerLerpObject>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerLerpObject ?? Helper.AsSchema<CTriggerLerpObject>(a1);
 
             var preCtx = new CTriggerLerpObjectAttachedEntityThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerLerpObjectAttachedEntityThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerLerpObjectAttachedEntityThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerLerpObjectAttachedEntityThinkPost(ref postCtx);

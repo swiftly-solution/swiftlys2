@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,137 +17,124 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
 {
     public CCSPlayer_WeaponServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _NextAttackOffset = -1;
+    internal static readonly LazySchema _NextAttackOffset = new(0x13067CB23DFDCDEA);
     private GameTime_tImpl? _NextAttackInstance;
 
     public GameTime_t NextAttack
     {
         get
         {
-            if (_NextAttackOffset == -1) _NextAttackOffset = Schema.GetOffset(0x13067CB23DFDCDEA);
             var instance = _NextAttackInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextAttackOffset);
+            instance.DangerousSetHandle(_Handle + _NextAttackOffset.Value);
             return instance;
         }
     }
-    private static nint _SavedWeaponOffset = -1;
+    internal static readonly LazySchema _SavedWeaponOffset = new(0x13067CB248BC7512);
 
     public ref CHandle<CBasePlayerWeapon> SavedWeapon
     {
         get
         {
-            if (_SavedWeaponOffset == -1) _SavedWeaponOffset = Schema.GetOffset(0x13067CB248BC7512);
-            return ref _Handle.AsRef<CHandle<CBasePlayerWeapon>>(_SavedWeaponOffset);
+            return ref _Handle.AsRef<CHandle<CBasePlayerWeapon>>(_SavedWeaponOffset.Value);
         }
     }
-    private static nint _TimeToMeleeOffset = -1;
+    internal static readonly LazySchema _TimeToMeleeOffset = new(0x13067CB2B21B94A7);
 
     public ref int TimeToMelee
     {
         get
         {
-            if (_TimeToMeleeOffset == -1) _TimeToMeleeOffset = Schema.GetOffset(0x13067CB2B21B94A7);
-            return ref _Handle.AsRef<int>(_TimeToMeleeOffset);
+            return ref _Handle.AsRef<int>(_TimeToMeleeOffset.Value);
         }
     }
-    private static nint _TimeToSecondaryOffset = -1;
+    internal static readonly LazySchema _TimeToSecondaryOffset = new(0x13067CB2CA0FD845);
 
     public ref int TimeToSecondary
     {
         get
         {
-            if (_TimeToSecondaryOffset == -1) _TimeToSecondaryOffset = Schema.GetOffset(0x13067CB2CA0FD845);
-            return ref _Handle.AsRef<int>(_TimeToSecondaryOffset);
+            return ref _Handle.AsRef<int>(_TimeToSecondaryOffset.Value);
         }
     }
-    private static nint _TimeToPrimaryOffset = -1;
+    internal static readonly LazySchema _TimeToPrimaryOffset = new(0x13067CB2B1AFDA45);
 
     public ref int TimeToPrimary
     {
         get
         {
-            if (_TimeToPrimaryOffset == -1) _TimeToPrimaryOffset = Schema.GetOffset(0x13067CB2B1AFDA45);
-            return ref _Handle.AsRef<int>(_TimeToPrimaryOffset);
+            return ref _Handle.AsRef<int>(_TimeToPrimaryOffset.Value);
         }
     }
-    private static nint _TimeToSniperRifleOffset = -1;
+    internal static readonly LazySchema _TimeToSniperRifleOffset = new(0x13067CB2A9FF6B8C);
 
     public ref int TimeToSniperRifle
     {
         get
         {
-            if (_TimeToSniperRifleOffset == -1) _TimeToSniperRifleOffset = Schema.GetOffset(0x13067CB2A9FF6B8C);
-            return ref _Handle.AsRef<int>(_TimeToSniperRifleOffset);
+            return ref _Handle.AsRef<int>(_TimeToSniperRifleOffset.Value);
         }
     }
-    private static nint _IsBeingGivenItemOffset = -1;
+    internal static readonly LazySchema _IsBeingGivenItemOffset = new(0x13067CB2D16DF82E);
 
     public ref bool IsBeingGivenItem
     {
         get
         {
-            if (_IsBeingGivenItemOffset == -1) _IsBeingGivenItemOffset = Schema.GetOffset(0x13067CB2D16DF82E);
-            return ref _Handle.AsRef<bool>(_IsBeingGivenItemOffset);
+            return ref _Handle.AsRef<bool>(_IsBeingGivenItemOffset.Value);
         }
     }
-    private static nint _IsPickingUpItemWithUseOffset = -1;
+    internal static readonly LazySchema _IsPickingUpItemWithUseOffset = new(0x13067CB2833CCD8D);
 
     public ref bool IsPickingUpItemWithUse
     {
         get
         {
-            if (_IsPickingUpItemWithUseOffset == -1) _IsPickingUpItemWithUseOffset = Schema.GetOffset(0x13067CB2833CCD8D);
-            return ref _Handle.AsRef<bool>(_IsPickingUpItemWithUseOffset);
+            return ref _Handle.AsRef<bool>(_IsPickingUpItemWithUseOffset.Value);
         }
     }
-    private static nint _PickedUpWeaponOffset = -1;
+    internal static readonly LazySchema _PickedUpWeaponOffset = new(0x13067CB21EEE10C0);
 
     public ref bool PickedUpWeapon
     {
         get
         {
-            if (_PickedUpWeaponOffset == -1) _PickedUpWeaponOffset = Schema.GetOffset(0x13067CB21EEE10C0);
-            return ref _Handle.AsRef<bool>(_PickedUpWeaponOffset);
+            return ref _Handle.AsRef<bool>(_PickedUpWeaponOffset.Value);
         }
     }
-    private static nint _DisableAutoDeployOffset = -1;
+    internal static readonly LazySchema _DisableAutoDeployOffset = new(0x13067CB2B208C90B);
 
     public ref bool DisableAutoDeploy
     {
         get
         {
-            if (_DisableAutoDeployOffset == -1) _DisableAutoDeployOffset = Schema.GetOffset(0x13067CB2B208C90B);
-            return ref _Handle.AsRef<bool>(_DisableAutoDeployOffset);
+            return ref _Handle.AsRef<bool>(_DisableAutoDeployOffset.Value);
         }
     }
-    private static nint _IsPickingUpGroundWeaponOffset = -1;
+    internal static readonly LazySchema _IsPickingUpGroundWeaponOffset = new(0x13067CB2CA423D76);
 
     public ref bool IsPickingUpGroundWeapon
     {
         get
         {
-            if (_IsPickingUpGroundWeaponOffset == -1) _IsPickingUpGroundWeaponOffset = Schema.GetOffset(0x13067CB2CA423D76);
-            return ref _Handle.AsRef<bool>(_IsPickingUpGroundWeaponOffset);
+            return ref _Handle.AsRef<bool>(_IsPickingUpGroundWeaponOffset.Value);
         }
     }
-    private static nint _NetworkAnimTimingOffset = -1;
+    internal static readonly LazySchema _NetworkAnimTimingOffset = new(0x13067CB253AFB9FA);
 
     public ref CUtlVector<byte> NetworkAnimTiming
     {
         get
         {
-            if (_NetworkAnimTimingOffset == -1) _NetworkAnimTimingOffset = Schema.GetOffset(0x13067CB253AFB9FA);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_NetworkAnimTimingOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_NetworkAnimTimingOffset.Value);
         }
     }
-    private static nint _BlockInspectUntilNextGraphUpdateOffset = -1;
+    internal static readonly LazySchema _BlockInspectUntilNextGraphUpdateOffset = new(0x13067CB2029ABB28);
 
     public ref bool BlockInspectUntilNextGraphUpdate
     {
         get
         {
-            if (_BlockInspectUntilNextGraphUpdateOffset == -1) _BlockInspectUntilNextGraphUpdateOffset = Schema.GetOffset(0x13067CB2029ABB28);
-            return ref _Handle.AsRef<bool>(_BlockInspectUntilNextGraphUpdateOffset);
+            return ref _Handle.AsRef<bool>(_BlockInspectUntilNextGraphUpdateOffset.Value);
         }
     }
 

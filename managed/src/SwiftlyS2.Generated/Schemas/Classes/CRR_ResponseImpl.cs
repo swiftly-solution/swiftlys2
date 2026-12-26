@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,132 +17,118 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
 {
     public CRR_ResponseImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0x7B8008788ED6D5CD);
 
     public ref byte Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x7B8008788ED6D5CD);
-            return ref _Handle.AsRef<byte>(_TypeOffset);
+            return ref _Handle.AsRef<byte>(_TypeOffset.Value);
         }
     }
-    private static nint _ResponseNameOffset = -1;
+    internal static readonly LazySchema _ResponseNameOffset = new(0x7B800878C2716964);
 
     public string ResponseName
     {
         get
         {
-            if (_ResponseNameOffset == -1) _ResponseNameOffset = Schema.GetOffset(0x7B800878C2716964);
-            return Schema.GetString(_Handle + _ResponseNameOffset);
+            return Schema.GetString(_Handle + _ResponseNameOffset.Value);
         }
         set
         {
-            if (_ResponseNameOffset == -1) _ResponseNameOffset = Schema.GetOffset(0x7B800878C2716964);
-            Schema.SetFixedString(_Handle, _ResponseNameOffset, value, 192);
+            Schema.SetFixedString(_Handle, _ResponseNameOffset.Value, value, 192);
         }
     }
-    private static nint _MatchingRuleOffset = -1;
+    internal static readonly LazySchema _MatchingRuleOffset = new(0x7B80087820850239);
 
     public string MatchingRule
     {
         get
         {
-            if (_MatchingRuleOffset == -1) _MatchingRuleOffset = Schema.GetOffset(0x7B80087820850239);
-            return Schema.GetString(_Handle + _MatchingRuleOffset);
+            return Schema.GetString(_Handle + _MatchingRuleOffset.Value);
         }
         set
         {
-            if (_MatchingRuleOffset == -1) _MatchingRuleOffset = Schema.GetOffset(0x7B80087820850239);
-            Schema.SetFixedString(_Handle, _MatchingRuleOffset, value, 128);
+            Schema.SetFixedString(_Handle, _MatchingRuleOffset.Value, value, 128);
         }
     }
-    private static nint _ParamsOffset = -1;
+    internal static readonly LazySchema _ParamsOffset = new(0x7B800878900020D3);
     private ResponseParamsImpl? _ParamsInstance;
 
     public ResponseParams Params
     {
         get
         {
-            if (_ParamsOffset == -1) _ParamsOffset = Schema.GetOffset(0x7B800878900020D3);
             var instance = _ParamsInstance ??= new ResponseParamsImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamsOffset);
+            instance.DangerousSetHandle(_Handle + _ParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _MatchScoreOffset = -1;
+    internal static readonly LazySchema _MatchScoreOffset = new(0x7B80087861BE6F08);
 
     public ref float MatchScore
     {
         get
         {
-            if (_MatchScoreOffset == -1) _MatchScoreOffset = Schema.GetOffset(0x7B80087861BE6F08);
-            return ref _Handle.AsRef<float>(_MatchScoreOffset);
+            return ref _Handle.AsRef<float>(_MatchScoreOffset.Value);
         }
     }
-    private static nint _AnyMatchingRulesInCooldownOffset = -1;
+    internal static readonly LazySchema _AnyMatchingRulesInCooldownOffset = new(0x7B800878579F1BE7);
 
     public ref bool AnyMatchingRulesInCooldown
     {
         get
         {
-            if (_AnyMatchingRulesInCooldownOffset == -1) _AnyMatchingRulesInCooldownOffset = Schema.GetOffset(0x7B800878579F1BE7);
-            return ref _Handle.AsRef<bool>(_AnyMatchingRulesInCooldownOffset);
+            return ref _Handle.AsRef<bool>(_AnyMatchingRulesInCooldownOffset.Value);
         }
     }
-    private static nint _SpeakerContextOffset = -1;
+    internal static readonly LazySchema _SpeakerContextOffset = new(0x7B80087877C70A38);
 
     public string SpeakerContext
     {
         get
         {
-            if (_SpeakerContextOffset == -1) _SpeakerContextOffset = Schema.GetOffset(0x7B80087877C70A38);
-            return Schema.GetString(_Handle.Read<nint>(_SpeakerContextOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SpeakerContextOffset.Value));
         }
         set
         {
-            if (_SpeakerContextOffset == -1) _SpeakerContextOffset = Schema.GetOffset(0x7B80087877C70A38);
-            Schema.SetString(_Handle, _SpeakerContextOffset, value);
+            Schema.SetString(_Handle, _SpeakerContextOffset.Value, value);
         }
     }
-    private static nint _WorldContextOffset = -1;
+    internal static readonly LazySchema _WorldContextOffset = new(0x7B8008781DC998DF);
 
     public string WorldContext
     {
         get
         {
-            if (_WorldContextOffset == -1) _WorldContextOffset = Schema.GetOffset(0x7B8008781DC998DF);
-            return Schema.GetString(_Handle.Read<nint>(_WorldContextOffset));
+            return Schema.GetString(_Handle.Read<nint>(_WorldContextOffset.Value));
         }
         set
         {
-            if (_WorldContextOffset == -1) _WorldContextOffset = Schema.GetOffset(0x7B8008781DC998DF);
-            Schema.SetString(_Handle, _WorldContextOffset, value);
+            Schema.SetString(_Handle, _WorldContextOffset.Value, value);
         }
     }
-    private static nint _FollowupOffset = -1;
+    internal static readonly LazySchema _FollowupOffset = new(0x7B800878B1F72BFD);
     private ResponseFollowupImpl? _FollowupInstance;
 
     public ResponseFollowup Followup
     {
         get
         {
-            if (_FollowupOffset == -1) _FollowupOffset = Schema.GetOffset(0x7B800878B1F72BFD);
             var instance = _FollowupInstance ??= new ResponseFollowupImpl(0);
-            instance.DangerousSetHandle(_Handle + _FollowupOffset);
+            instance.DangerousSetHandle(_Handle + _FollowupOffset.Value);
             return instance;
         }
     }
-    private static nint _RecipientFilterOffset = -1;
+    internal static readonly LazySchema _RecipientFilterOffset = new(0x7B800878CC301E4A);
     private SchemaUntypedField? _RecipientFilterInstance;
 
     public SchemaUntypedField RecipientFilter
     {
         get
         {
-            if (_RecipientFilterOffset == -1) _RecipientFilterOffset = Schema.GetOffset(0x7B800878CC301E4A);
             var instance = _RecipientFilterInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _RecipientFilterOffset);
+            instance.DangerousSetHandle(_Handle + _RecipientFilterOffset.Value);
             return instance;
         }
     }

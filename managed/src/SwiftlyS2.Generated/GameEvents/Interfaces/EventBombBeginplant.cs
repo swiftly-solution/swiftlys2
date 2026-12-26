@@ -31,9 +31,12 @@ public interface EventBombBeginplant : IGameEvent<EventBombBeginplant>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who is planting the bomb
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player who is planting the bomb
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who is planting the bomb

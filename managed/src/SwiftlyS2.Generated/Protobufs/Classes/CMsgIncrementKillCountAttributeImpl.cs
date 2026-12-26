@@ -13,13 +13,13 @@ internal class CMsgIncrementKillCountAttributeImpl : TypedProtobuf<CMsgIncrement
     }
 
     public uint KillerAccountId
-    { get => Accessor.GetUInt32("killer_account_id"); set => Accessor.SetUInt32("killer_account_id", value); }
+    { get => Accessor.GetUInt32(1 /* killer_account_id */); set => Accessor.SetUInt32(1 /* killer_account_id */, value); }
     public uint VictimAccountId
-    { get => Accessor.GetUInt32("victim_account_id"); set => Accessor.SetUInt32("victim_account_id", value); }
+    { get => Accessor.GetUInt32(2 /* victim_account_id */); set => Accessor.SetUInt32(2 /* victim_account_id */, value); }
     public ulong ItemId
-    { get => Accessor.GetUInt64("item_id"); set => Accessor.SetUInt64("item_id", value); }
+    { get => Accessor.GetUInt64(3 /* item_id */); set => Accessor.SetUInt64(3 /* item_id */, value); }
     public uint EventType
-    { get => Accessor.GetUInt32("event_type"); set => Accessor.SetUInt32("event_type", value); }
+    { get => Accessor.GetUInt32(4 /* event_type */); set => Accessor.SetUInt32(4 /* event_type */, value); }
     public uint Amount
-    { get => Accessor.GetUInt32("amount"); set => Accessor.SetUInt32("amount", value); }
-}
+    { get => Accessor.GetUInt32(5 /* amount */); set => Accessor.SetUInt32(5 /* amount */, value); }
+}

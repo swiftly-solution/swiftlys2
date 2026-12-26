@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,109 +17,97 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
 {
     public CLogicMeasureMovementImpl(nint handle) : base(handle) { }
 
-    private static nint _StrMeasureTargetOffset = -1;
+    internal static readonly LazySchema _StrMeasureTargetOffset = new(0x11EA274585646A89);
 
     public string StrMeasureTarget
     {
         get
         {
-            if (_StrMeasureTargetOffset == -1) _StrMeasureTargetOffset = Schema.GetOffset(0x11EA274585646A89);
-            return Schema.GetString(_Handle.Read<nint>(_StrMeasureTargetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrMeasureTargetOffset.Value));
         }
         set
         {
-            if (_StrMeasureTargetOffset == -1) _StrMeasureTargetOffset = Schema.GetOffset(0x11EA274585646A89);
-            Schema.SetString(_Handle, _StrMeasureTargetOffset, value);
+            Schema.SetString(_Handle, _StrMeasureTargetOffset.Value, value);
         }
     }
-    private static nint _StrMeasureReferenceOffset = -1;
+    internal static readonly LazySchema _StrMeasureReferenceOffset = new(0x11EA2745CF4AF1BD);
 
     public string StrMeasureReference
     {
         get
         {
-            if (_StrMeasureReferenceOffset == -1) _StrMeasureReferenceOffset = Schema.GetOffset(0x11EA2745CF4AF1BD);
-            return Schema.GetString(_Handle.Read<nint>(_StrMeasureReferenceOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrMeasureReferenceOffset.Value));
         }
         set
         {
-            if (_StrMeasureReferenceOffset == -1) _StrMeasureReferenceOffset = Schema.GetOffset(0x11EA2745CF4AF1BD);
-            Schema.SetString(_Handle, _StrMeasureReferenceOffset, value);
+            Schema.SetString(_Handle, _StrMeasureReferenceOffset.Value, value);
         }
     }
-    private static nint _StrTargetReferenceOffset = -1;
+    internal static readonly LazySchema _StrTargetReferenceOffset = new(0x11EA27453E928D56);
 
     public string StrTargetReference
     {
         get
         {
-            if (_StrTargetReferenceOffset == -1) _StrTargetReferenceOffset = Schema.GetOffset(0x11EA27453E928D56);
-            return Schema.GetString(_Handle.Read<nint>(_StrTargetReferenceOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrTargetReferenceOffset.Value));
         }
         set
         {
-            if (_StrTargetReferenceOffset == -1) _StrTargetReferenceOffset = Schema.GetOffset(0x11EA27453E928D56);
-            Schema.SetString(_Handle, _StrTargetReferenceOffset, value);
+            Schema.SetString(_Handle, _StrTargetReferenceOffset.Value, value);
         }
     }
-    private static nint _MeasureTargetOffset = -1;
+    internal static readonly LazySchema _MeasureTargetOffset = new(0x11EA2745F81BC1A8);
 
     public ref CHandle<CBaseEntity> MeasureTarget
     {
         get
         {
-            if (_MeasureTargetOffset == -1) _MeasureTargetOffset = Schema.GetOffset(0x11EA2745F81BC1A8);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureTargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureTargetOffset.Value);
         }
     }
-    private static nint _MeasureReferenceOffset = -1;
+    internal static readonly LazySchema _MeasureReferenceOffset = new(0x11EA274567F65D7A);
 
     public ref CHandle<CBaseEntity> MeasureReference
     {
         get
         {
-            if (_MeasureReferenceOffset == -1) _MeasureReferenceOffset = Schema.GetOffset(0x11EA274567F65D7A);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureReferenceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureReferenceOffset.Value);
         }
     }
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0x11EA2745CE35901A);
 
     public ref CHandle<CBaseEntity> Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x11EA2745CE35901A);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static nint _TargetReferenceOffset = -1;
+    internal static readonly LazySchema _TargetReferenceOffset = new(0x11EA2745EB33504F);
 
     public ref CHandle<CBaseEntity> TargetReference
     {
         get
         {
-            if (_TargetReferenceOffset == -1) _TargetReferenceOffset = Schema.GetOffset(0x11EA2745EB33504F);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetReferenceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetReferenceOffset.Value);
         }
     }
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0x11EA2745B731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x11EA2745B731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _MeasureTypeOffset = -1;
+    internal static readonly LazySchema _MeasureTypeOffset = new(0x11EA274593190C1B);
 
     public ref int MeasureType
     {
         get
         {
-            if (_MeasureTypeOffset == -1) _MeasureTypeOffset = Schema.GetOffset(0x11EA274593190C1B);
-            return ref _Handle.AsRef<int>(_MeasureTypeOffset);
+            return ref _Handle.AsRef<int>(_MeasureTypeOffset.Value);
         }
     }
 

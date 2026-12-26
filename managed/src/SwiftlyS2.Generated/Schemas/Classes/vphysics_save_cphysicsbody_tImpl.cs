@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class vphysics_save_cphysicsbody_tImpl : RnBodyDesc_tImpl, vphy
 {
     public vphysics_save_cphysicsbody_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OldPointerOffset = -1;
+    internal static readonly LazySchema _OldPointerOffset = new(0xC6818B0AA60623F3);
 
     public ref ulong OldPointer
     {
         get
         {
-            if (_OldPointerOffset == -1) _OldPointerOffset = Schema.GetOffset(0xC6818B0AA60623F3);
-            return ref _Handle.AsRef<ulong>(_OldPointerOffset);
+            return ref _Handle.AsRef<ulong>(_OldPointerOffset.Value);
         }
     }
 

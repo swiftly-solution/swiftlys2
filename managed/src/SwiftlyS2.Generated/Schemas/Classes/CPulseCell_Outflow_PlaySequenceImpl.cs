@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CPulseCell_Outflow_PlaySequenceImpl : CPulseCell_Outflow_
 {
     public CPulseCell_Outflow_PlaySequenceImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamSequenceNameOffset = -1;
+    internal static readonly LazySchema _ParamSequenceNameOffset = new(0x9E1D42661D9365E0);
 
     public string ParamSequenceName
     {
         get
         {
-            if (_ParamSequenceNameOffset == -1) _ParamSequenceNameOffset = Schema.GetOffset(0x9E1D42661D9365E0);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamSequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamSequenceNameOffset.Value));
         }
         set
         {
-            if (_ParamSequenceNameOffset == -1) _ParamSequenceNameOffset = Schema.GetOffset(0x9E1D42661D9365E0);
-            Schema.SetCUtlString(_Handle, _ParamSequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamSequenceNameOffset.Value, value);
         }
     }
 

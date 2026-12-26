@@ -13,13 +13,13 @@ internal class CMsgGCHAccountPhoneNumberChangeImpl : TypedProtobuf<CMsgGCHAccoun
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(2 /* appid */); set => Accessor.SetUInt32(2 /* appid */, value); }
     public ulong PhoneId
-    { get => Accessor.GetUInt64("phone_id"); set => Accessor.SetUInt64("phone_id", value); }
+    { get => Accessor.GetUInt64(3 /* phone_id */); set => Accessor.SetUInt64(3 /* phone_id */, value); }
     public bool IsVerified
-    { get => Accessor.GetBool("is_verified"); set => Accessor.SetBool("is_verified", value); }
+    { get => Accessor.GetBool(4 /* is_verified */); set => Accessor.SetBool(4 /* is_verified */, value); }
     public bool IsIdentifying
-    { get => Accessor.GetBool("is_identifying"); set => Accessor.SetBool("is_identifying", value); }
-}
+    { get => Accessor.GetBool(5 /* is_identifying */); set => Accessor.SetBool(5 /* is_identifying */, value); }
+}

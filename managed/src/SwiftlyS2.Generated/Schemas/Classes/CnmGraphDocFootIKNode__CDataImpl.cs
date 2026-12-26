@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CnmGraphDocFootIKNode__CDataImpl : CNmGraphDocVariationDa
 {
     public CnmGraphDocFootIKNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _LeftEffectorBoneNameOffset = -1;
+    internal static readonly LazySchema _LeftEffectorBoneNameOffset = new(0xAC57B3927F71AD95);
 
     public string LeftEffectorBoneName
     {
         get
         {
-            if (_LeftEffectorBoneNameOffset == -1) _LeftEffectorBoneNameOffset = Schema.GetOffset(0xAC57B3927F71AD95);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_LeftEffectorBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_LeftEffectorBoneNameOffset.Value));
         }
         set
         {
-            if (_LeftEffectorBoneNameOffset == -1) _LeftEffectorBoneNameOffset = Schema.GetOffset(0xAC57B3927F71AD95);
-            Schema.SetCUtlString(_Handle, _LeftEffectorBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _LeftEffectorBoneNameOffset.Value, value);
         }
     }
-    private static nint _RightEffectorBoneNameOffset = -1;
+    internal static readonly LazySchema _RightEffectorBoneNameOffset = new(0xAC57B392D004B340);
 
     public string RightEffectorBoneName
     {
         get
         {
-            if (_RightEffectorBoneNameOffset == -1) _RightEffectorBoneNameOffset = Schema.GetOffset(0xAC57B392D004B340);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_RightEffectorBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_RightEffectorBoneNameOffset.Value));
         }
         set
         {
-            if (_RightEffectorBoneNameOffset == -1) _RightEffectorBoneNameOffset = Schema.GetOffset(0xAC57B392D004B340);
-            Schema.SetCUtlString(_Handle, _RightEffectorBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _RightEffectorBoneNameOffset.Value, value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xAC57B3926D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0xAC57B3926D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
 

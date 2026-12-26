@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class AI_MotorServices_DebugSnapshotData_tImpl : SchemaClass, A
 {
     public AI_MotorServices_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _Active_motorOffset = -1;
+    internal static readonly LazySchema _Active_motorOffset = new(0x2F154F3E555E08D9);
 
     public ref CGlobalSymbol Active_motor
     {
         get
         {
-            if (_Active_motorOffset == -1) _Active_motorOffset = Schema.GetOffset(0x2F154F3E555E08D9);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Active_motorOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Active_motorOffset.Value);
         }
     }
-    private static nint _Desired_speedOffset = -1;
+    internal static readonly LazySchema _Desired_speedOffset = new(0x2F154F3EA07C2D01);
 
     public ref float Desired_speed
     {
         get
         {
-            if (_Desired_speedOffset == -1) _Desired_speedOffset = Schema.GetOffset(0x2F154F3EA07C2D01);
-            return ref _Handle.AsRef<float>(_Desired_speedOffset);
+            return ref _Handle.AsRef<float>(_Desired_speedOffset.Value);
         }
     }
-    private static nint _Motor_velocityOffset = -1;
+    internal static readonly LazySchema _Motor_velocityOffset = new(0x2F154F3E5078EDD0);
 
     public ref Vector Motor_velocity
     {
         get
         {
-            if (_Motor_velocityOffset == -1) _Motor_velocityOffset = Schema.GetOffset(0x2F154F3E5078EDD0);
-            return ref _Handle.AsRef<Vector>(_Motor_velocityOffset);
+            return ref _Handle.AsRef<Vector>(_Motor_velocityOffset.Value);
         }
     }
-    private static nint _Motor_pathOffset = -1;
+    internal static readonly LazySchema _Motor_pathOffset = new(0x2F154F3E1350FC40);
 
     public ref CUtlVector<AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t> Motor_path
     {
         get
         {
-            if (_Motor_pathOffset == -1) _Motor_pathOffset = Schema.GetOffset(0x2F154F3E1350FC40);
-            return ref _Handle.AsRef<CUtlVector<AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t>>(_Motor_pathOffset);
+            return ref _Handle.AsRef<CUtlVector<AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t>>(_Motor_pathOffset.Value);
         }
     }
-    private static nint _Ground_entity_debug_nameOffset = -1;
+    internal static readonly LazySchema _Ground_entity_debug_nameOffset = new(0x2F154F3E67B759BA);
 
     public string Ground_entity_debug_name
     {
         get
         {
-            if (_Ground_entity_debug_nameOffset == -1) _Ground_entity_debug_nameOffset = Schema.GetOffset(0x2F154F3E67B759BA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_Ground_entity_debug_nameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_Ground_entity_debug_nameOffset.Value));
         }
         set
         {
-            if (_Ground_entity_debug_nameOffset == -1) _Ground_entity_debug_nameOffset = Schema.GetOffset(0x2F154F3E67B759BA);
-            Schema.SetCUtlString(_Handle, _Ground_entity_debug_nameOffset, value);
+            Schema.SetCUtlString(_Handle, _Ground_entity_debug_nameOffset.Value, value);
         }
     }
 

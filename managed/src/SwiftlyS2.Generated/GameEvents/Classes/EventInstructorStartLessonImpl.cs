@@ -19,34 +19,34 @@ internal class EventInstructorStartLessonImpl : GameEvent<EventInstructorStartLe
 
     // The player who this lesson is intended for
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // The player who this lesson is intended for
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // The player who this lesson is intended for
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // The player who this lesson is intended for
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // Name of the lesson to start.  Must match instructor_lesson.txt
     public string HintName
-    { get => Accessor.GetString("hint_name"); set => Accessor.SetString("hint_name", value); }
+    { get => Accessor.GetString(0x6B890399u /* hint_name */); set => Accessor.SetString(0x6B890399u /* hint_name */, value); }
 
     // entity id that the hint should display at. Leave empty if controller target
     public int HintTarget
-    { get => Accessor.GetInt32("hint_target"); set => Accessor.SetInt32("hint_target", value); }
+    { get => Accessor.GetInt32(0x3FA85B8Eu /* hint_target */); set => Accessor.SetInt32(0x3FA85B8Eu /* hint_target */, value); }
 
     public byte VrMovementType
-    { get => (byte)Accessor.GetInt32("vr_movement_type"); set => Accessor.SetInt32("vr_movement_type", value); }
+    { get => (byte)Accessor.GetInt32(0xEF5EFC65u /* vr_movement_type */); set => Accessor.SetInt32(0xEF5EFC65u /* vr_movement_type */, value); }
 
     public bool VrSingleController
-    { get => Accessor.GetBool("vr_single_controller"); set => Accessor.SetBool("vr_single_controller", value); }
+    { get => Accessor.GetBool(0x6550C42Fu /* vr_single_controller */); set => Accessor.SetBool(0x6550C42Fu /* vr_single_controller */, value); }
 
     public byte VrControllerType
-    { get => (byte)Accessor.GetInt32("vr_controller_type"); set => Accessor.SetInt32("vr_controller_type", value); }
+    { get => (byte)Accessor.GetInt32(0x2FAB39E1u /* vr_controller_type */); set => Accessor.SetInt32(0x2FAB39E1u /* vr_controller_type */, value); }
 }

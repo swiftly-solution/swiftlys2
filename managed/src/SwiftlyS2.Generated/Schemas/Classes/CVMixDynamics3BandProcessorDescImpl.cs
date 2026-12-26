@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CVMixDynamics3BandProcessorDescImpl : CVMixBaseProcessorD
 {
     public CVMixDynamics3BandProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0xA8D5869B27917BC0);
     private VMixDynamics3BandDesc_tImpl? _DescInstance;
 
     public VMixDynamics3BandDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0xA8D5869B27917BC0);
             var instance = _DescInstance ??= new VMixDynamics3BandDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }

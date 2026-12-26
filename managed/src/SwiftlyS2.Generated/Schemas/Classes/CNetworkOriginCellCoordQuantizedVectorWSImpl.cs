@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
 {
     public CNetworkOriginCellCoordQuantizedVectorWSImpl(nint handle) : base(handle) { }
 
-    private static nint _CellXOffset = -1;
+    internal static readonly LazySchema _CellXOffset = new(0xFC3E5E8502D23477);
 
     public ref ushort CellX
     {
         get
         {
-            if (_CellXOffset == -1) _CellXOffset = Schema.GetOffset(0xFC3E5E8502D23477);
-            return ref _Handle.AsRef<ushort>(_CellXOffset);
+            return ref _Handle.AsRef<ushort>(_CellXOffset.Value);
         }
     }
-    private static nint _CellYOffset = -1;
+    internal static readonly LazySchema _CellYOffset = new(0xFC3E5E8501D232E4);
 
     public ref ushort CellY
     {
         get
         {
-            if (_CellYOffset == -1) _CellYOffset = Schema.GetOffset(0xFC3E5E8501D232E4);
-            return ref _Handle.AsRef<ushort>(_CellYOffset);
+            return ref _Handle.AsRef<ushort>(_CellYOffset.Value);
         }
     }
-    private static nint _CellZOffset = -1;
+    internal static readonly LazySchema _CellZOffset = new(0xFC3E5E8504D2379D);
 
     public ref ushort CellZ
     {
         get
         {
-            if (_CellZOffset == -1) _CellZOffset = Schema.GetOffset(0xFC3E5E8504D2379D);
-            return ref _Handle.AsRef<ushort>(_CellZOffset);
+            return ref _Handle.AsRef<ushort>(_CellZOffset.Value);
         }
     }
-    private static nint _OutsideWorldOffset = -1;
+    internal static readonly LazySchema _OutsideWorldOffset = new(0xFC3E5E851AFE3ED4);
 
     public ref ushort OutsideWorld
     {
         get
         {
-            if (_OutsideWorldOffset == -1) _OutsideWorldOffset = Schema.GetOffset(0xFC3E5E851AFE3ED4);
-            return ref _Handle.AsRef<ushort>(_OutsideWorldOffset);
+            return ref _Handle.AsRef<ushort>(_OutsideWorldOffset.Value);
         }
     }
-    private static nint _XOffset = -1;
+    internal static readonly LazySchema _XOffset = new(0xFC3E5E858FEB7867);
 
     public ref CNetworkedQuantizedFloat X
     {
         get
         {
-            if (_XOffset == -1) _XOffset = Schema.GetOffset(0xFC3E5E858FEB7867);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_XOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_XOffset.Value);
         }
     }
-    private static nint _YOffset = -1;
+    internal static readonly LazySchema _YOffset = new(0xFC3E5E858EEB76D4);
 
     public ref CNetworkedQuantizedFloat Y
     {
         get
         {
-            if (_YOffset == -1) _YOffset = Schema.GetOffset(0xFC3E5E858EEB76D4);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_YOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_YOffset.Value);
         }
     }
-    private static nint _ZOffset = -1;
+    internal static readonly LazySchema _ZOffset = new(0xFC3E5E8591EB7B8D);
 
     public ref CNetworkedQuantizedFloat Z
     {
         get
         {
-            if (_ZOffset == -1) _ZOffset = Schema.GetOffset(0xFC3E5E8591EB7B8D);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_ZOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_ZOffset.Value);
         }
     }
 

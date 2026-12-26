@@ -13,11 +13,11 @@ internal class CMsgTEGlowSpriteImpl : NetMessage<CMsgTEGlowSprite>, CMsgTEGlowSp
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public float Scale
-    { get => Accessor.GetFloat("scale"); set => Accessor.SetFloat("scale", value); }
+    { get => Accessor.GetFloat(2 /* scale */); set => Accessor.SetFloat(2 /* scale */, value); }
     public float Life
-    { get => Accessor.GetFloat("life"); set => Accessor.SetFloat("life", value); }
+    { get => Accessor.GetFloat(3 /* life */); set => Accessor.SetFloat(3 /* life */, value); }
     public uint Brightness
-    { get => Accessor.GetUInt32("brightness"); set => Accessor.SetUInt32("brightness", value); }
-}
+    { get => Accessor.GetUInt32(4 /* brightness */); set => Accessor.SetUInt32(4 /* brightness */, value); }
+}

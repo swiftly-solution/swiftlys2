@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,137 +17,124 @@ internal partial class C_OP_RemapCPtoVectorImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_RemapCPtoVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _CPInputOffset = -1;
+    internal static readonly LazySchema _CPInputOffset = new(0xA5B6B7CBFB805736);
 
     public ref int CPInput
     {
         get
         {
-            if (_CPInputOffset == -1) _CPInputOffset = Schema.GetOffset(0xA5B6B7CBFB805736);
-            return ref _Handle.AsRef<int>(_CPInputOffset);
+            return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0xA5B6B7CBE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xA5B6B7CBE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalSpaceCPOffset = -1;
+    internal static readonly LazySchema _LocalSpaceCPOffset = new(0xA5B6B7CBC8E9CB31);
 
     public ref int LocalSpaceCP
     {
         get
         {
-            if (_LocalSpaceCPOffset == -1) _LocalSpaceCPOffset = Schema.GetOffset(0xA5B6B7CBC8E9CB31);
-            return ref _Handle.AsRef<int>(_LocalSpaceCPOffset);
+            return ref _Handle.AsRef<int>(_LocalSpaceCPOffset.Value);
         }
     }
-    private static nint _InputMinOffset = -1;
+    internal static readonly LazySchema _InputMinOffset = new(0xA5B6B7CB367FBCC9);
 
     public ref Vector InputMin
     {
         get
         {
-            if (_InputMinOffset == -1) _InputMinOffset = Schema.GetOffset(0xA5B6B7CB367FBCC9);
-            return ref _Handle.AsRef<Vector>(_InputMinOffset);
+            return ref _Handle.AsRef<Vector>(_InputMinOffset.Value);
         }
     }
-    private static nint _InputMaxOffset = -1;
+    internal static readonly LazySchema _InputMaxOffset = new(0xA5B6B7CB286C1F07);
 
     public ref Vector InputMax
     {
         get
         {
-            if (_InputMaxOffset == -1) _InputMaxOffset = Schema.GetOffset(0xA5B6B7CB286C1F07);
-            return ref _Handle.AsRef<Vector>(_InputMaxOffset);
+            return ref _Handle.AsRef<Vector>(_InputMaxOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    internal static readonly LazySchema _OutputMinOffset = new(0xA5B6B7CBA04D6C7C);
 
     public ref Vector OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0xA5B6B7CBA04D6C7C);
-            return ref _Handle.AsRef<Vector>(_OutputMinOffset);
+            return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    internal static readonly LazySchema _OutputMaxOffset = new(0xA5B6B7CB8E39C86E);
 
     public ref Vector OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0xA5B6B7CB8E39C86E);
-            return ref _Handle.AsRef<Vector>(_OutputMaxOffset);
+            return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0xA5B6B7CB67FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xA5B6B7CB67FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _EndTimeOffset = -1;
+    internal static readonly LazySchema _EndTimeOffset = new(0xA5B6B7CB2041DF9D);
 
     public ref float EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0xA5B6B7CB2041DF9D);
-            return ref _Handle.AsRef<float>(_EndTimeOffset);
+            return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static nint _InterpRateOffset = -1;
+    internal static readonly LazySchema _InterpRateOffset = new(0xA5B6B7CBD3B705A7);
 
     public ref float InterpRate
     {
         get
         {
-            if (_InterpRateOffset == -1) _InterpRateOffset = Schema.GetOffset(0xA5B6B7CBD3B705A7);
-            return ref _Handle.AsRef<float>(_InterpRateOffset);
+            return ref _Handle.AsRef<float>(_InterpRateOffset.Value);
         }
     }
-    private static nint _SetMethodOffset = -1;
+    internal static readonly LazySchema _SetMethodOffset = new(0xA5B6B7CBFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
         get
         {
-            if (_SetMethodOffset == -1) _SetMethodOffset = Schema.GetOffset(0xA5B6B7CBFB53C31E);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0xA5B6B7CB17412B2A);
 
     public ref bool Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xA5B6B7CB17412B2A);
-            return ref _Handle.AsRef<bool>(_OffsetOffset);
+            return ref _Handle.AsRef<bool>(_OffsetOffset.Value);
         }
     }
-    private static nint _AccelerateOffset = -1;
+    internal static readonly LazySchema _AccelerateOffset = new(0xA5B6B7CBA9BEFF50);
 
     public ref bool Accelerate
     {
         get
         {
-            if (_AccelerateOffset == -1) _AccelerateOffset = Schema.GetOffset(0xA5B6B7CBA9BEFF50);
-            return ref _Handle.AsRef<bool>(_AccelerateOffset);
+            return ref _Handle.AsRef<bool>(_AccelerateOffset.Value);
         }
     }
 

@@ -11,57 +11,41 @@ namespace SwiftlyS2.Core.Natives;
 internal static class NativeGameEvents
 {
 
-    private unsafe static delegate* unmanaged<nint, byte*, int, nint, byte> _GetValue;
+    private unsafe static delegate* unmanaged<nint, uint, int, nint, byte> _GetValue;
 
-    public unsafe static bool GetValue(nint _event, string key, int kind, nint value)
+    public unsafe static bool GetValue(nint _event, uint key, int kind, nint value)
     {
-        using var keyStr = new ScopedCString(key);
-        fixed (byte* keyBufferPtr = keyStr)
-        {
-            var ret = _GetValue(_event, keyBufferPtr, kind, value);
-            return ret == 1;
-        }
+        var ret = _GetValue(_event, key, kind, value);
+        return ret == 1;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, int, nint, byte> _SetValue;
+    private unsafe static delegate* unmanaged<nint, uint, int, nint, byte> _SetValue;
 
-    public unsafe static bool SetValue(nint _event, string key, int kind, nint value)
+    public unsafe static bool SetValue(nint _event, uint key, int kind, nint value)
     {
-        using var keyStr = new ScopedCString(key);
-        fixed (byte* keyBufferPtr = keyStr)
-        {
-            var ret = _SetValue(_event, keyBufferPtr, kind, value);
-            return ret == 1;
-        }
+        var ret = _SetValue(_event, key, kind, value);
+        return ret == 1;
     }
 
-    private unsafe static delegate* unmanaged<int*, nint, byte*, byte*> _GetString;
+    private unsafe static delegate* unmanaged<int*, nint, uint, byte*> _GetString;
 
-    public unsafe static string GetString(nint _event, string key)
+    public unsafe static string GetString(nint _event, uint key)
     {
-        using var keyStr = new ScopedCString(key);
-        fixed (byte* keyBufferPtr = keyStr)
-        {
-            var length = 0;
-            var returnedPtr = _GetString(&length, _event, keyBufferPtr);
-            var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
-            NativeAllocator.Free((nint)returnedPtr);
-            return outString;
-        }
+        var length = 0;
+        var returnedPtr = _GetString(&length, _event, key);
+        var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
+        NativeAllocator.Free((nint)returnedPtr);
+        return outString;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, byte*, void> _SetString;
+    private unsafe static delegate* unmanaged<nint, uint, byte*, void> _SetString;
 
-    public unsafe static void SetString(nint _event, string key, string value)
+    public unsafe static void SetString(nint _event, uint key, string value)
     {
-        using var keyStr = new ScopedCString(key);
         using var valueStr = new ScopedCString(value);
-        fixed (byte* keyBufferPtr = keyStr)
+        fixed (byte* valueBufferPtr = valueStr)
         {
-            fixed (byte* valueBufferPtr = valueStr)
-            {
-                _SetString(_event, keyBufferPtr, valueBufferPtr);
-            }
+            _SetString(_event, key, valueBufferPtr);
         }
     }
 
@@ -153,10 +137,7 @@ internal static class NativeGameEvents
 
     public unsafe static void FireEvent(nint _event, bool dontBroadcast)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _FireEvent(_event, dontBroadcast ? (byte)1 : (byte)0);
     }
 
@@ -164,10 +145,7 @@ internal static class NativeGameEvents
 
     public unsafe static void FireEventToClient(nint _event, int playerid)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _FireEventToClient(_event, playerid);
     }
 
@@ -175,10 +153,7 @@ internal static class NativeGameEvents
 
     public unsafe static void FireEventToClients(nint _event, ulong playerMask)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _FireEventToClients(_event, playerMask);
     }
 
@@ -193,4 +168,4 @@ internal static class NativeGameEvents
             return ret == 1;
         }
     }
-}
+}

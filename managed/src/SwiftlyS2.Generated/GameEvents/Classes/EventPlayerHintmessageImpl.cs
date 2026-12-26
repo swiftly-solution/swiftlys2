@@ -19,5 +19,5 @@ internal class EventPlayerHintmessageImpl : GameEvent<EventPlayerHintmessage>, E
 
     // localizable string of a hint
     public string HintMessage
-    { get => Accessor.GetString("hintmessage"); set => Accessor.SetString("hintmessage", value); }
+    { get => Accessor.GetString(0xD295978Au /* hintmessage */); set => Accessor.SetString(0xD295978Au /* hintmessage */, value); }
 }

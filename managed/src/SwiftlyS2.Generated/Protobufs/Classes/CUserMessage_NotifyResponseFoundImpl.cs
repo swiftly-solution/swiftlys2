@@ -13,27 +13,27 @@ internal class CUserMessage_NotifyResponseFoundImpl : NetMessage<CUserMessage_No
     }
 
     public int EntIndex
-    { get => Accessor.GetInt32("ent_index"); set => Accessor.SetInt32("ent_index", value); }
+    { get => Accessor.GetInt32(1 /* ent_index */); set => Accessor.SetInt32(1 /* ent_index */, value); }
     public string RuleName
-    { get => Accessor.GetString("rule_name"); set => Accessor.SetString("rule_name", value); }
+    { get => Accessor.GetString(2 /* rule_name */); set => Accessor.SetString(2 /* rule_name */, value); }
     public string ResponseValue
-    { get => Accessor.GetString("response_value"); set => Accessor.SetString("response_value", value); }
+    { get => Accessor.GetString(3 /* response_value */); set => Accessor.SetString(3 /* response_value */, value); }
     public string ResponseConcept
-    { get => Accessor.GetString("response_concept"); set => Accessor.SetString("response_concept", value); }
+    { get => Accessor.GetString(4 /* response_concept */); set => Accessor.SetString(4 /* response_concept */, value); }
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_NotifyResponseFound_Criteria> Criteria
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_NotifyResponseFound_Criteria>(Accessor, "criteria"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_NotifyResponseFound_Criteria>(Accessor, 5 /* criteria */); }
     public IProtobufRepeatedFieldValueType<uint> IntCriteriaNames
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "int_criteria_names"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 6 /* int_criteria_names */); }
     public IProtobufRepeatedFieldValueType<int> IntCriteriaValues
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "int_criteria_values"); }
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 7 /* int_criteria_values */); }
     public IProtobufRepeatedFieldValueType<uint> FloatCriteriaNames
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "float_criteria_names"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 8 /* float_criteria_names */); }
     public IProtobufRepeatedFieldValueType<float> FloatCriteriaValues
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, "float_criteria_values"); }
+    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 9 /* float_criteria_values */); }
     public IProtobufRepeatedFieldValueType<uint> SymbolCriteriaNames
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "symbol_criteria_names"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 10 /* symbol_criteria_names */); }
     public IProtobufRepeatedFieldValueType<uint> SymbolCriteriaValues
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "symbol_criteria_values"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 11 /* symbol_criteria_values */); }
     public int SpeakResult
-    { get => Accessor.GetInt32("speak_result"); set => Accessor.SetInt32("speak_result", value); }
-}
+    { get => Accessor.GetInt32(12 /* speak_result */); set => Accessor.SetInt32(12 /* speak_result */, value); }
+}

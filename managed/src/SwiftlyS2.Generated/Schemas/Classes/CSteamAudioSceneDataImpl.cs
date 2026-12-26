@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CSteamAudioSceneDataImpl : SchemaClass, CSteamAudioSceneD
 {
     public CSteamAudioSceneDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SceneOffset = -1;
+    internal static readonly LazySchema _SceneOffset = new(0xC15D1E54DE1CF16D);
     private SchemaUntypedField? _SceneInstance;
 
     public SchemaUntypedField Scene
     {
         get
         {
-            if (_SceneOffset == -1) _SceneOffset = Schema.GetOffset(0xC15D1E54DE1CF16D);
             var instance = _SceneInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SceneOffset);
+            instance.DangerousSetHandle(_Handle + _SceneOffset.Value);
             return instance;
         }
     }
-    private static nint _StaticMeshOffset = -1;
+    internal static readonly LazySchema _StaticMeshOffset = new(0xC15D1E54CF2DDB5C);
     private SchemaUntypedField? _StaticMeshInstance;
 
     public SchemaUntypedField StaticMesh
     {
         get
         {
-            if (_StaticMeshOffset == -1) _StaticMeshOffset = Schema.GetOffset(0xC15D1E54CF2DDB5C);
             var instance = _StaticMeshInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _StaticMeshOffset);
+            instance.DangerousSetHandle(_Handle + _StaticMeshOffset.Value);
             return instance;
         }
     }

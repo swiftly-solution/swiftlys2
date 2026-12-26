@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocIsExternalGraphSlotFilledNodeImpl : CNmGraphDo
 {
     public CNmGraphDocIsExternalGraphSlotFilledNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SlotIDOffset = -1;
+    internal static readonly LazySchema _SlotIDOffset = new(0xA3AC4D3AEA2BB724);
 
     public ref CGlobalSymbol SlotID
     {
         get
         {
-            if (_SlotIDOffset == -1) _SlotIDOffset = Schema.GetOffset(0xA3AC4D3AEA2BB724);
-            return ref _Handle.AsRef<CGlobalSymbol>(_SlotIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_SlotIDOffset.Value);
         }
     }
 

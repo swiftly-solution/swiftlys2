@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CItemGenericTriggerHelperImpl : CBaseModelEntityImpl, CIt
 {
     public CItemGenericTriggerHelperImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentItemOffset = -1;
+    internal static readonly LazySchema _ParentItemOffset = new(0x9E59EC5AEA0B7250);
 
     public ref CHandle<CItemGeneric> ParentItem
     {
         get
         {
-            if (_ParentItemOffset == -1) _ParentItemOffset = Schema.GetOffset(0x9E59EC5AEA0B7250);
-            return ref _Handle.AsRef<CHandle<CItemGeneric>>(_ParentItemOffset);
+            return ref _Handle.AsRef<CHandle<CItemGeneric>>(_ParentItemOffset.Value);
         }
     }
 

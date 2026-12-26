@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CParamSpanUpdaterImpl : SchemaClass, CParamSpanUpdater
 {
     public CParamSpanUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _SpansOffset = -1;
+    internal static readonly LazySchema _SpansOffset = new(0xA35886AC66213056);
 
     public ref CUtlVector<ParamSpan_t> Spans
     {
         get
         {
-            if (_SpansOffset == -1) _SpansOffset = Schema.GetOffset(0xA35886AC66213056);
-            return ref _Handle.AsRef<CUtlVector<ParamSpan_t>>(_SpansOffset);
+            return ref _Handle.AsRef<CUtlVector<ParamSpan_t>>(_SpansOffset.Value);
         }
     }
 

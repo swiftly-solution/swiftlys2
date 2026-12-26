@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CSosGroupActionSetSoundeventParameterSchemaImpl : CSosGro
 {
     public CSosGroupActionSetSoundeventParameterSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxCountOffset = -1;
+    internal static readonly LazySchema _MaxCountOffset = new(0x40D29D8964BED864);
 
     public ref int MaxCount
     {
         get
         {
-            if (_MaxCountOffset == -1) _MaxCountOffset = Schema.GetOffset(0x40D29D8964BED864);
-            return ref _Handle.AsRef<int>(_MaxCountOffset);
+            return ref _Handle.AsRef<int>(_MaxCountOffset.Value);
         }
     }
-    private static nint _MinValueOffset = -1;
+    internal static readonly LazySchema _MinValueOffset = new(0x40D29D897C31AC56);
 
     public ref float MinValue
     {
         get
         {
-            if (_MinValueOffset == -1) _MinValueOffset = Schema.GetOffset(0x40D29D897C31AC56);
-            return ref _Handle.AsRef<float>(_MinValueOffset);
+            return ref _Handle.AsRef<float>(_MinValueOffset.Value);
         }
     }
-    private static nint _MaxValueOffset = -1;
+    internal static readonly LazySchema _MaxValueOffset = new(0x40D29D89D0A5C87C);
 
     public ref float MaxValue
     {
         get
         {
-            if (_MaxValueOffset == -1) _MaxValueOffset = Schema.GetOffset(0x40D29D89D0A5C87C);
-            return ref _Handle.AsRef<float>(_MaxValueOffset);
+            return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static nint _OpvarNameOffset = -1;
+    internal static readonly LazySchema _OpvarNameOffset = new(0x40D29D894ECBF7E4);
 
     public string OpvarName
     {
         get
         {
-            if (_OpvarNameOffset == -1) _OpvarNameOffset = Schema.GetOffset(0x40D29D894ECBF7E4);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OpvarNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OpvarNameOffset.Value));
         }
         set
         {
-            if (_OpvarNameOffset == -1) _OpvarNameOffset = Schema.GetOffset(0x40D29D894ECBF7E4);
-            Schema.SetCUtlString(_Handle, _OpvarNameOffset, value);
+            Schema.SetCUtlString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static nint _SortTypeOffset = -1;
+    internal static readonly LazySchema _SortTypeOffset = new(0x40D29D892E0E44B5);
 
     public ref SosActionSetParamSortType_t SortType
     {
         get
         {
-            if (_SortTypeOffset == -1) _SortTypeOffset = Schema.GetOffset(0x40D29D892E0E44B5);
-            return ref _Handle.AsRef<SosActionSetParamSortType_t>(_SortTypeOffset);
+            return ref _Handle.AsRef<SosActionSetParamSortType_t>(_SortTypeOffset.Value);
         }
     }
 

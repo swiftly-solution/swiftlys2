@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CBaseFilterImpl : CLogicalEntityImpl, CBaseFilter
 {
     public CBaseFilterImpl(nint handle) : base(handle) { }
 
-    private static nint _NegatedOffset = -1;
+    internal static readonly LazySchema _NegatedOffset = new(0x2D59B2893803BF0D);
 
     public ref bool Negated
     {
         get
         {
-            if (_NegatedOffset == -1) _NegatedOffset = Schema.GetOffset(0x2D59B2893803BF0D);
-            return ref _Handle.AsRef<bool>(_NegatedOffset);
+            return ref _Handle.AsRef<bool>(_NegatedOffset.Value);
         }
     }
-    private static nint _OnPassOffset = -1;
+    internal static readonly LazySchema _OnPassOffset = new(0x2D59B2899B527249);
 
     public ref CEntityIOOutput OnPass
     {
         get
         {
-            if (_OnPassOffset == -1) _OnPassOffset = Schema.GetOffset(0x2D59B2899B527249);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPassOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPassOffset.Value);
         }
     }
-    private static nint _OnFailOffset = -1;
+    internal static readonly LazySchema _OnFailOffset = new(0x2D59B289794EF854);
 
     public ref CEntityIOOutput OnFail
     {
         get
         {
-            if (_OnFailOffset == -1) _OnFailOffset = Schema.GetOffset(0x2D59B289794EF854);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnFailOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnFailOffset.Value);
         }
     }
 

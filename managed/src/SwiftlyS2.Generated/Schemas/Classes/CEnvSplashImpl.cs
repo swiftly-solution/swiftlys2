@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CEnvSplashImpl : CPointEntityImpl, CEnvSplash
 {
     public CEnvSplashImpl(nint handle) : base(handle) { }
 
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0x7DD98956B731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x7DD98956B731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
 

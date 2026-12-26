@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CNmFootIKNode__CDefinitionImpl : CNmPassthroughNode__CDef
 {
     public CNmFootIKNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _LeftEffectorBoneIDOffset = -1;
+    internal static readonly LazySchema _LeftEffectorBoneIDOffset = new(0xFDCD093DC1B4D76B);
 
     public ref CGlobalSymbol LeftEffectorBoneID
     {
         get
         {
-            if (_LeftEffectorBoneIDOffset == -1) _LeftEffectorBoneIDOffset = Schema.GetOffset(0xFDCD093DC1B4D76B);
-            return ref _Handle.AsRef<CGlobalSymbol>(_LeftEffectorBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_LeftEffectorBoneIDOffset.Value);
         }
     }
-    private static nint _RightEffectorBoneIDOffset = -1;
+    internal static readonly LazySchema _RightEffectorBoneIDOffset = new(0xFDCD093D3AB67C76);
 
     public ref CGlobalSymbol RightEffectorBoneID
     {
         get
         {
-            if (_RightEffectorBoneIDOffset == -1) _RightEffectorBoneIDOffset = Schema.GetOffset(0xFDCD093D3AB67C76);
-            return ref _Handle.AsRef<CGlobalSymbol>(_RightEffectorBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_RightEffectorBoneIDOffset.Value);
         }
     }
-    private static nint _LeftTargetNodeIdxOffset = -1;
+    internal static readonly LazySchema _LeftTargetNodeIdxOffset = new(0xFDCD093D20236F00);
 
     public ref short LeftTargetNodeIdx
     {
         get
         {
-            if (_LeftTargetNodeIdxOffset == -1) _LeftTargetNodeIdxOffset = Schema.GetOffset(0xFDCD093D20236F00);
-            return ref _Handle.AsRef<short>(_LeftTargetNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_LeftTargetNodeIdxOffset.Value);
         }
     }
-    private static nint _RightTargetNodeIdxOffset = -1;
+    internal static readonly LazySchema _RightTargetNodeIdxOffset = new(0xFDCD093D66AE7DE7);
 
     public ref short RightTargetNodeIdx
     {
         get
         {
-            if (_RightTargetNodeIdxOffset == -1) _RightTargetNodeIdxOffset = Schema.GetOffset(0xFDCD093D66AE7DE7);
-            return ref _Handle.AsRef<short>(_RightTargetNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_RightTargetNodeIdxOffset.Value);
         }
     }
-    private static nint _EnabledNodeIdxOffset = -1;
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0xFDCD093DF7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
         get
         {
-            if (_EnabledNodeIdxOffset == -1) _EnabledNodeIdxOffset = Schema.GetOffset(0xFDCD093DF7CDF5E9);
-            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xFDCD093D6D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0xFDCD093D6D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _BlendModeOffset = -1;
+    internal static readonly LazySchema _BlendModeOffset = new(0xFDCD093D8D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0xFDCD093D8D5006AB);
-            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset);
+            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static nint _IsTargetInWorldSpaceOffset = -1;
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0xFDCD093D5F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
         get
         {
-            if (_IsTargetInWorldSpaceOffset == -1) _IsTargetInWorldSpaceOffset = Schema.GetOffset(0xFDCD093D5F56E0C5);
-            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
 

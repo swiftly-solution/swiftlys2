@@ -13,11 +13,11 @@ internal class CMsgGCStorePurchaseInitResponseImpl : TypedProtobuf<CMsgGCStorePu
     }
 
     public int Result
-    { get => Accessor.GetInt32("result"); set => Accessor.SetInt32("result", value); }
+    { get => Accessor.GetInt32(1 /* result */); set => Accessor.SetInt32(1 /* result */, value); }
     public ulong TxnId
-    { get => Accessor.GetUInt64("txn_id"); set => Accessor.SetUInt64("txn_id", value); }
+    { get => Accessor.GetUInt64(2 /* txn_id */); set => Accessor.SetUInt64(2 /* txn_id */, value); }
     public string Url
-    { get => Accessor.GetString("url"); set => Accessor.SetString("url", value); }
+    { get => Accessor.GetString(3 /* url */); set => Accessor.SetString(3 /* url */, value); }
     public IProtobufRepeatedFieldValueType<ulong> ItemIds
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "item_ids"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 4 /* item_ids */); }
+}

@@ -1,5 +1,4 @@
 using SwiftlyS2.Core.EntitySystem;
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
@@ -40,22 +39,6 @@ internal static partial class GameHooksPublisher
                         Delay = flDelay
                     }
                 };
-
-                if (EventPublisher.ListensToFireOutput)
-                {
-                    var ev = new OnEntityFireOutputHookEvent {
-                        _entityIO = preCtx.Params._entityIO,
-                        _variant = preCtx.Params._variant,
-                        DesignerName = preCtx.Params.DesignerName,
-                        OutputName = preCtx.Params.OutputName,
-                        Activator = preCtx.Params.Activator,
-                        Caller = preCtx.Params.Caller,
-                        Delay = preCtx.Params.Delay,
-                        Result = HookResult.Continue
-                    };
-                    EventPublisher.InvokeEntityFireOutputHook(ev);
-                    if (ev.Result == HookResult.Stop || ev.Result == HookResult.CancelOriginal) return;
-                }
 
                 InvokeFireOutputPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return;

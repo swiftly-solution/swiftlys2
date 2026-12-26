@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class C_EnvDecalImpl : C_BaseModelEntityImpl, C_EnvDecal
 {
     public C_EnvDecalImpl(nint handle) : base(handle) { }
 
-    private static nint _DecalMaterialOffset = -1;
+    internal static readonly LazySchema _DecalMaterialOffset = new(0x38BDE927D892BA39);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> DecalMaterial
     {
         get
         {
-            if (_DecalMaterialOffset == -1) _DecalMaterialOffset = Schema.GetOffset(0x38BDE927D892BA39);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_DecalMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_DecalMaterialOffset.Value);
         }
     }
-    private static nint _WidthOffset = -1;
+    internal static readonly LazySchema _WidthOffset = new(0x38BDE927B91935E1);
 
     public ref float Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0x38BDE927B91935E1);
-            return ref _Handle.AsRef<float>(_WidthOffset);
+            return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static nint _HeightOffset = -1;
+    internal static readonly LazySchema _HeightOffset = new(0x38BDE927EADD7FB0);
 
     public ref float Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0x38BDE927EADD7FB0);
-            return ref _Handle.AsRef<float>(_HeightOffset);
+            return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static nint _DepthOffset = -1;
+    internal static readonly LazySchema _DepthOffset = new(0x38BDE927D3AD54E8);
 
     public ref float Depth
     {
         get
         {
-            if (_DepthOffset == -1) _DepthOffset = Schema.GetOffset(0x38BDE927D3AD54E8);
-            return ref _Handle.AsRef<float>(_DepthOffset);
+            return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static nint _RenderOrderOffset = -1;
+    internal static readonly LazySchema _RenderOrderOffset = new(0x38BDE927554E763B);
 
     public ref uint RenderOrder
     {
         get
         {
-            if (_RenderOrderOffset == -1) _RenderOrderOffset = Schema.GetOffset(0x38BDE927554E763B);
-            return ref _Handle.AsRef<uint>(_RenderOrderOffset);
+            return ref _Handle.AsRef<uint>(_RenderOrderOffset.Value);
         }
     }
-    private static nint _ProjectOnWorldOffset = -1;
+    internal static readonly LazySchema _ProjectOnWorldOffset = new(0x38BDE927213B0285);
 
     public ref bool ProjectOnWorld
     {
         get
         {
-            if (_ProjectOnWorldOffset == -1) _ProjectOnWorldOffset = Schema.GetOffset(0x38BDE927213B0285);
-            return ref _Handle.AsRef<bool>(_ProjectOnWorldOffset);
+            return ref _Handle.AsRef<bool>(_ProjectOnWorldOffset.Value);
         }
     }
-    private static nint _ProjectOnCharactersOffset = -1;
+    internal static readonly LazySchema _ProjectOnCharactersOffset = new(0x38BDE927E0371FB7);
 
     public ref bool ProjectOnCharacters
     {
         get
         {
-            if (_ProjectOnCharactersOffset == -1) _ProjectOnCharactersOffset = Schema.GetOffset(0x38BDE927E0371FB7);
-            return ref _Handle.AsRef<bool>(_ProjectOnCharactersOffset);
+            return ref _Handle.AsRef<bool>(_ProjectOnCharactersOffset.Value);
         }
     }
-    private static nint _ProjectOnWaterOffset = -1;
+    internal static readonly LazySchema _ProjectOnWaterOffset = new(0x38BDE927D4AF2E96);
 
     public ref bool ProjectOnWater
     {
         get
         {
-            if (_ProjectOnWaterOffset == -1) _ProjectOnWaterOffset = Schema.GetOffset(0x38BDE927D4AF2E96);
-            return ref _Handle.AsRef<bool>(_ProjectOnWaterOffset);
+            return ref _Handle.AsRef<bool>(_ProjectOnWaterOffset.Value);
         }
     }
-    private static nint _DepthSortBiasOffset = -1;
+    internal static readonly LazySchema _DepthSortBiasOffset = new(0x38BDE927D8EE79D9);
 
     public ref float DepthSortBias
     {
         get
         {
-            if (_DepthSortBiasOffset == -1) _DepthSortBiasOffset = Schema.GetOffset(0x38BDE927D8EE79D9);
-            return ref _Handle.AsRef<float>(_DepthSortBiasOffset);
+            return ref _Handle.AsRef<float>(_DepthSortBiasOffset.Value);
         }
     }
 

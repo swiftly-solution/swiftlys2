@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class ServerAuthoritativeWeaponSlot_tImpl : SchemaClass, Server
 {
     public ServerAuthoritativeWeaponSlot_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ClassOffset = -1;
+    internal static readonly LazySchema _ClassOffset = new(0x8AF3F5CAECD2A54A);
 
     public ref ushort Class
     {
         get
         {
-            if (_ClassOffset == -1) _ClassOffset = Schema.GetOffset(0x8AF3F5CAECD2A54A);
-            return ref _Handle.AsRef<ushort>(_ClassOffset);
+            return ref _Handle.AsRef<ushort>(_ClassOffset.Value);
         }
     }
-    private static nint _SlotOffset = -1;
+    internal static readonly LazySchema _SlotOffset = new(0x8AF3F5CAF5443C5E);
 
     public ref ushort Slot
     {
         get
         {
-            if (_SlotOffset == -1) _SlotOffset = Schema.GetOffset(0x8AF3F5CAF5443C5E);
-            return ref _Handle.AsRef<ushort>(_SlotOffset);
+            return ref _Handle.AsRef<ushort>(_SlotOffset.Value);
         }
     }
-    private static nint _ItemDefIdxOffset = -1;
+    internal static readonly LazySchema _ItemDefIdxOffset = new(0x8AF3F5CA7BE26777);
 
     public ref ushort ItemDefIdx
     {
         get
         {
-            if (_ItemDefIdxOffset == -1) _ItemDefIdxOffset = Schema.GetOffset(0x8AF3F5CA7BE26777);
-            return ref _Handle.AsRef<ushort>(_ItemDefIdxOffset);
+            return ref _Handle.AsRef<ushort>(_ItemDefIdxOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntitySUB_DoNothing()
     {
-        CBaseEntitySUB_DoNothingHookGuid = CBaseEntitySUB_DoNothingGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_DoNothingPipeline(a1, () => next()(a1)));
+        CBaseEntitySUB_DoNothingHookGuid = CBaseEntitySUB_DoNothingGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_DoNothingPipeline(a1, next));
         return CBaseEntitySUB_DoNothingHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntitySUB_DoNothingPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntitySUB_DoNothingPipeline(nint a1, Func<CBaseEntitySUB_DoNothingDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseEntity ?? Helper.AsSchema<CBaseEntity>(a1);
 
             var preCtx = new CBaseEntitySUB_DoNothingPreContext { SchemaObject = schemaObject };
             InvokeCBaseEntitySUB_DoNothingPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntitySUB_DoNothingPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntitySUB_DoNothingPost(ref postCtx);

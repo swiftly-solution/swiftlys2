@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,134 +17,121 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
 {
     public shard_model_desc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelIDOffset = -1;
+    internal static readonly LazySchema _ModelIDOffset = new(0x89B25B20B2007E9B);
 
     public ref int ModelID
     {
         get
         {
-            if (_ModelIDOffset == -1) _ModelIDOffset = Schema.GetOffset(0x89B25B20B2007E9B);
-            return ref _Handle.AsRef<int>(_ModelIDOffset);
+            return ref _Handle.AsRef<int>(_ModelIDOffset.Value);
         }
     }
-    private static nint _MaterialBaseOffset = -1;
+    internal static readonly LazySchema _MaterialBaseOffset = new(0x89B25B201F6E1593);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> MaterialBase
     {
         get
         {
-            if (_MaterialBaseOffset == -1) _MaterialBaseOffset = Schema.GetOffset(0x89B25B201F6E1593);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialBaseOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialBaseOffset.Value);
         }
     }
-    private static nint _MaterialDamageOverlayOffset = -1;
+    internal static readonly LazySchema _MaterialDamageOverlayOffset = new(0x89B25B200B167839);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> MaterialDamageOverlay
     {
         get
         {
-            if (_MaterialDamageOverlayOffset == -1) _MaterialDamageOverlayOffset = Schema.GetOffset(0x89B25B200B167839);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialDamageOverlayOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialDamageOverlayOffset.Value);
         }
     }
-    private static nint _SolidOffset = -1;
+    internal static readonly LazySchema _SolidOffset = new(0x89B25B20F14DA214);
 
     public ref ShardSolid_t Solid
     {
         get
         {
-            if (_SolidOffset == -1) _SolidOffset = Schema.GetOffset(0x89B25B20F14DA214);
-            return ref _Handle.AsRef<ShardSolid_t>(_SolidOffset);
+            return ref _Handle.AsRef<ShardSolid_t>(_SolidOffset.Value);
         }
     }
-    private static nint _PanelSizeOffset = -1;
+    internal static readonly LazySchema _PanelSizeOffset = new(0x89B25B20E61D2D9C);
 
     public ref Vector2D PanelSize
     {
         get
         {
-            if (_PanelSizeOffset == -1) _PanelSizeOffset = Schema.GetOffset(0x89B25B20E61D2D9C);
-            return ref _Handle.AsRef<Vector2D>(_PanelSizeOffset);
+            return ref _Handle.AsRef<Vector2D>(_PanelSizeOffset.Value);
         }
     }
-    private static nint _StressPositionAOffset = -1;
+    internal static readonly LazySchema _StressPositionAOffset = new(0x89B25B20107A2271);
 
     public ref Vector2D StressPositionA
     {
         get
         {
-            if (_StressPositionAOffset == -1) _StressPositionAOffset = Schema.GetOffset(0x89B25B20107A2271);
-            return ref _Handle.AsRef<Vector2D>(_StressPositionAOffset);
+            return ref _Handle.AsRef<Vector2D>(_StressPositionAOffset.Value);
         }
     }
-    private static nint _StressPositionBOffset = -1;
+    internal static readonly LazySchema _StressPositionBOffset = new(0x89B25B200D7A1DB8);
 
     public ref Vector2D StressPositionB
     {
         get
         {
-            if (_StressPositionBOffset == -1) _StressPositionBOffset = Schema.GetOffset(0x89B25B200D7A1DB8);
-            return ref _Handle.AsRef<Vector2D>(_StressPositionBOffset);
+            return ref _Handle.AsRef<Vector2D>(_StressPositionBOffset.Value);
         }
     }
-    private static nint _PanelVerticesOffset = -1;
+    internal static readonly LazySchema _PanelVerticesOffset = new(0x89B25B2049BB3ECE);
 
     public ref CUtlVector<Vector2D> PanelVertices
     {
         get
         {
-            if (_PanelVerticesOffset == -1) _PanelVerticesOffset = Schema.GetOffset(0x89B25B2049BB3ECE);
-            return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PanelVerticesOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PanelVerticesOffset.Value);
         }
     }
-    private static nint _InitialPanelVerticesOffset = -1;
+    internal static readonly LazySchema _InitialPanelVerticesOffset = new(0x89B25B2039117F58);
 
     public ref CUtlVector<Vector4D> InitialPanelVertices
     {
         get
         {
-            if (_InitialPanelVerticesOffset == -1) _InitialPanelVerticesOffset = Schema.GetOffset(0x89B25B2039117F58);
-            return ref _Handle.AsRef<CUtlVector<Vector4D>>(_InitialPanelVerticesOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector4D>>(_InitialPanelVerticesOffset.Value);
         }
     }
-    private static nint _GlassHalfThicknessOffset = -1;
+    internal static readonly LazySchema _GlassHalfThicknessOffset = new(0x89B25B20359D8B9E);
 
     public ref float GlassHalfThickness
     {
         get
         {
-            if (_GlassHalfThicknessOffset == -1) _GlassHalfThicknessOffset = Schema.GetOffset(0x89B25B20359D8B9E);
-            return ref _Handle.AsRef<float>(_GlassHalfThicknessOffset);
+            return ref _Handle.AsRef<float>(_GlassHalfThicknessOffset.Value);
         }
     }
-    private static nint _HasParentOffset = -1;
+    internal static readonly LazySchema _HasParentOffset = new(0x89B25B20A613E04B);
 
     public ref bool HasParent
     {
         get
         {
-            if (_HasParentOffset == -1) _HasParentOffset = Schema.GetOffset(0x89B25B20A613E04B);
-            return ref _Handle.AsRef<bool>(_HasParentOffset);
+            return ref _Handle.AsRef<bool>(_HasParentOffset.Value);
         }
     }
-    private static nint _ParentFrozenOffset = -1;
+    internal static readonly LazySchema _ParentFrozenOffset = new(0x89B25B206FE526AB);
 
     public ref bool ParentFrozen
     {
         get
         {
-            if (_ParentFrozenOffset == -1) _ParentFrozenOffset = Schema.GetOffset(0x89B25B206FE526AB);
-            return ref _Handle.AsRef<bool>(_ParentFrozenOffset);
+            return ref _Handle.AsRef<bool>(_ParentFrozenOffset.Value);
         }
     }
-    private static nint _SurfacePropStringTokenOffset = -1;
+    internal static readonly LazySchema _SurfacePropStringTokenOffset = new(0x89B25B2055336E6D);
 
     public ref CUtlStringToken SurfacePropStringToken
     {
         get
         {
-            if (_SurfacePropStringTokenOffset == -1) _SurfacePropStringTokenOffset = Schema.GetOffset(0x89B25B2055336E6D);
-            return ref _Handle.AsRef<CUtlStringToken>(_SurfacePropStringTokenOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_SurfacePropStringTokenOffset.Value);
         }
     }
 

@@ -13,9 +13,9 @@ internal class CMsgGCBannedWordImpl : TypedProtobuf<CMsgGCBannedWord>, CMsgGCBan
     }
 
     public uint WordId
-    { get => Accessor.GetUInt32("word_id"); set => Accessor.SetUInt32("word_id", value); }
+    { get => Accessor.GetUInt32(1 /* word_id */); set => Accessor.SetUInt32(1 /* word_id */, value); }
     public GC_BannedWordType WordType
-    { get => (GC_BannedWordType)Accessor.GetInt32("word_type"); set => Accessor.SetInt32("word_type", (int)value); }
+    { get => (GC_BannedWordType)Accessor.GetInt32(2 /* word_type */); set => Accessor.SetInt32(2 /* word_type */, (int)value); }
     public string Word
-    { get => Accessor.GetString("word"); set => Accessor.SetString("word", value); }
-}
+    { get => Accessor.GetString(3 /* word */); set => Accessor.SetString(3 /* word */, value); }
+}

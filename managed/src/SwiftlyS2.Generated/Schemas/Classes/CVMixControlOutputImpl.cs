@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CVMixControlOutputImpl : CVMixInputBaseImpl, CVMixControl
 {
     public CVMixControlOutputImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0xE8E5B0DA700AB429);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xE8E5B0DA700AB429);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
 

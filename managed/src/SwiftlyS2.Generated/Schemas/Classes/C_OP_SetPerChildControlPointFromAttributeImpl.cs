@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class C_OP_SetPerChildControlPointFromAttributeImpl : CParticle
 {
     public C_OP_SetPerChildControlPointFromAttributeImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildGroupIDOffset = -1;
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x4217F56BE3F3C965);
 
     public ref int ChildGroupID
     {
         get
         {
-            if (_ChildGroupIDOffset == -1) _ChildGroupIDOffset = Schema.GetOffset(0x4217F56BE3F3C965);
-            return ref _Handle.AsRef<int>(_ChildGroupIDOffset);
+            return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static nint _FirstControlPointOffset = -1;
+    internal static readonly LazySchema _FirstControlPointOffset = new(0x4217F56B72117650);
 
     public ref int FirstControlPoint
     {
         get
         {
-            if (_FirstControlPointOffset == -1) _FirstControlPointOffset = Schema.GetOffset(0x4217F56B72117650);
-            return ref _Handle.AsRef<int>(_FirstControlPointOffset);
+            return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static nint _NumControlPointsOffset = -1;
+    internal static readonly LazySchema _NumControlPointsOffset = new(0x4217F56B551EBC4F);
 
     public ref int NumControlPoints
     {
         get
         {
-            if (_NumControlPointsOffset == -1) _NumControlPointsOffset = Schema.GetOffset(0x4217F56B551EBC4F);
-            return ref _Handle.AsRef<int>(_NumControlPointsOffset);
+            return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static nint _ParticleIncrementOffset = -1;
+    internal static readonly LazySchema _ParticleIncrementOffset = new(0x4217F56B73AF63D0);
 
     public ref int ParticleIncrement
     {
         get
         {
-            if (_ParticleIncrementOffset == -1) _ParticleIncrementOffset = Schema.GetOffset(0x4217F56B73AF63D0);
-            return ref _Handle.AsRef<int>(_ParticleIncrementOffset);
+            return ref _Handle.AsRef<int>(_ParticleIncrementOffset.Value);
         }
     }
-    private static nint _FirstSourcePointOffset = -1;
+    internal static readonly LazySchema _FirstSourcePointOffset = new(0x4217F56B9D7DC18E);
 
     public ref int FirstSourcePoint
     {
         get
         {
-            if (_FirstSourcePointOffset == -1) _FirstSourcePointOffset = Schema.GetOffset(0x4217F56B9D7DC18E);
-            return ref _Handle.AsRef<int>(_FirstSourcePointOffset);
+            return ref _Handle.AsRef<int>(_FirstSourcePointOffset.Value);
         }
     }
-    private static nint _NumBasedOnParticleCountOffset = -1;
+    internal static readonly LazySchema _NumBasedOnParticleCountOffset = new(0x4217F56B401CC5D0);
 
     public ref bool NumBasedOnParticleCount
     {
         get
         {
-            if (_NumBasedOnParticleCountOffset == -1) _NumBasedOnParticleCountOffset = Schema.GetOffset(0x4217F56B401CC5D0);
-            return ref _Handle.AsRef<bool>(_NumBasedOnParticleCountOffset);
+            return ref _Handle.AsRef<bool>(_NumBasedOnParticleCountOffset.Value);
         }
     }
-    private static nint _AttributeToReadOffset = -1;
+    internal static readonly LazySchema _AttributeToReadOffset = new(0x4217F56BE0F61F9E);
     private ParticleAttributeIndex_tImpl? _AttributeToReadInstance;
 
     public ParticleAttributeIndex_t AttributeToRead
     {
         get
         {
-            if (_AttributeToReadOffset == -1) _AttributeToReadOffset = Schema.GetOffset(0x4217F56BE0F61F9E);
             var instance = _AttributeToReadInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttributeToReadOffset);
+            instance.DangerousSetHandle(_Handle + _AttributeToReadOffset.Value);
             return instance;
         }
     }
-    private static nint _CPFieldOffset = -1;
+    internal static readonly LazySchema _CPFieldOffset = new(0x4217F56B50B79876);
 
     public ref int CPField
     {
         get
         {
-            if (_CPFieldOffset == -1) _CPFieldOffset = Schema.GetOffset(0x4217F56B50B79876);
-            return ref _Handle.AsRef<int>(_CPFieldOffset);
+            return ref _Handle.AsRef<int>(_CPFieldOffset.Value);
         }
     }
 

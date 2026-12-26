@@ -13,7 +13,7 @@ internal class CMsgTELargeFunnelImpl : NetMessage<CMsgTELargeFunnel>, CMsgTELarg
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public uint Reversed
-    { get => Accessor.GetUInt32("reversed"); set => Accessor.SetUInt32("reversed", value); }
-}
+    { get => Accessor.GetUInt32(2 /* reversed */); set => Accessor.SetUInt32(2 /* reversed */, value); }
+}

@@ -1,10 +1,11 @@
-using System.Runtime.CompilerServices;
-
 namespace SwiftlyS2.Shared.Scheduler;
 
 public abstract record TimerStep
 {
     private TimerStep() { }
+
+    private static readonly TimerStep spin = new SpinStep();
+    private static readonly TimerStep stop = new StopStep();
 
     internal sealed record SpinStep : TimerStep;
 
@@ -22,11 +23,11 @@ public abstract record TimerStep
 
     /// <summary>
     /// Spin the timer.
-    /// 
+    ///
     /// The timer will be executed immediately on next tick.
     /// </summary>
     /// <returns>The timer step.</returns>
-    public static TimerStep Spin() => new SpinStep();
+    public static TimerStep Spin() => spin;
 
     /// <summary>
     /// Wait for a number of ticks.
@@ -53,5 +54,5 @@ public abstract record TimerStep
     /// Stop the timer.
     /// </summary>
     /// <returns>The timer step.</returns>
-    public static TimerStep Stop() => new StopStep();
+    public static TimerStep Stop() => stop;
 }

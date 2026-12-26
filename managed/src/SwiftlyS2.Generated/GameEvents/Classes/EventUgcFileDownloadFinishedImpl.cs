@@ -19,5 +19,5 @@ internal class EventUgcFileDownloadFinishedImpl : GameEvent<EventUgcFileDownload
 
     // id of this specific content (may be image or map)
     public ulong HContent
-    { get => Accessor.GetUInt64("hcontent"); set => Accessor.SetUInt64("hcontent", value); }
+    { get => Accessor.GetUInt64(0x70917229u /* hcontent */); set => Accessor.SetUInt64(0x70917229u /* hcontent */, value); }
 }

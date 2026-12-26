@@ -18,35 +18,35 @@ internal class EventBotTakeoverImpl : GameEvent<EventBotTakeover>, EventBotTakeo
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public CCSPlayerController BotIDController
-    { get => Accessor.GetPlayerController("botid"); }
+    { get => Accessor.GetPlayerController(0x404E08ABu /* botid */); }
 
     public CCSPlayerPawn BotIDPawn
-    { get => Accessor.GetPlayerPawn("botid"); }
+    { get => Accessor.GetPlayerPawn(0x404E08ABu /* botid */); }
 
     public IPlayer? BotIDPlayer
-    { get => Accessor.GetPlayer("botid"); }
+    { get => Accessor.GetPlayer(0x404E08ABu /* botid */); }
 
     public int BotID
-    { get => Accessor.GetInt32("botid"); set => Accessor.SetInt32("botid", value); }
+    { get => Accessor.GetInt32(0x404E08ABu /* botid */); set => Accessor.SetInt32(0x404E08ABu /* botid */, value); }
 
     public float P
-    { get => Accessor.GetFloat("p"); set => Accessor.SetFloat("p", value); }
+    { get => Accessor.GetFloat(0xE15F93F6u /* p */); set => Accessor.SetFloat(0xE15F93F6u /* p */, value); }
 
     public float Y
-    { get => Accessor.GetFloat("y"); set => Accessor.SetFloat("y", value); }
+    { get => Accessor.GetFloat(0x3225AF29u /* y */); set => Accessor.SetFloat(0x3225AF29u /* y */, value); }
 
     public float R
-    { get => Accessor.GetFloat("r"); set => Accessor.SetFloat("r", value); }
+    { get => Accessor.GetFloat(0x817591DEu /* r */); set => Accessor.SetFloat(0x817591DEu /* r */, value); }
 }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,377 +17,332 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
 {
     public CompMatPropertyMutator_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0xEB12CF7E6154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0xEB12CF7E6154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _MutatorCommandTypeOffset = -1;
+    internal static readonly LazySchema _MutatorCommandTypeOffset = new(0xEB12CF7E628BEC12);
 
     public ref CompMatPropertyMutatorType_t MutatorCommandType
     {
         get
         {
-            if (_MutatorCommandTypeOffset == -1) _MutatorCommandTypeOffset = Schema.GetOffset(0xEB12CF7E628BEC12);
-            return ref _Handle.AsRef<CompMatPropertyMutatorType_t>(_MutatorCommandTypeOffset);
+            return ref _Handle.AsRef<CompMatPropertyMutatorType_t>(_MutatorCommandTypeOffset.Value);
         }
     }
-    private static nint _StrInitWith_ContainerOffset = -1;
+    internal static readonly LazySchema _StrInitWith_ContainerOffset = new(0xEB12CF7EE0E4DD7E);
 
     public string StrInitWith_Container
     {
         get
         {
-            if (_StrInitWith_ContainerOffset == -1) _StrInitWith_ContainerOffset = Schema.GetOffset(0xEB12CF7EE0E4DD7E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrInitWith_ContainerOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrInitWith_ContainerOffset.Value));
         }
         set
         {
-            if (_StrInitWith_ContainerOffset == -1) _StrInitWith_ContainerOffset = Schema.GetOffset(0xEB12CF7EE0E4DD7E);
-            Schema.SetCUtlString(_Handle, _StrInitWith_ContainerOffset, value);
+            Schema.SetCUtlString(_Handle, _StrInitWith_ContainerOffset.Value, value);
         }
     }
-    private static nint _StrCopyProperty_InputContainerSrcOffset = -1;
+    internal static readonly LazySchema _StrCopyProperty_InputContainerSrcOffset = new(0xEB12CF7E97FFC2E4);
 
     public string StrCopyProperty_InputContainerSrc
     {
         get
         {
-            if (_StrCopyProperty_InputContainerSrcOffset == -1) _StrCopyProperty_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7E97FFC2E4);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyProperty_InputContainerSrcOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyProperty_InputContainerSrcOffset.Value));
         }
         set
         {
-            if (_StrCopyProperty_InputContainerSrcOffset == -1) _StrCopyProperty_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7E97FFC2E4);
-            Schema.SetCUtlString(_Handle, _StrCopyProperty_InputContainerSrcOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyProperty_InputContainerSrcOffset.Value, value);
         }
     }
-    private static nint _StrCopyProperty_InputContainerPropertyOffset = -1;
+    internal static readonly LazySchema _StrCopyProperty_InputContainerPropertyOffset = new(0xEB12CF7EAF6A02BB);
 
     public string StrCopyProperty_InputContainerProperty
     {
         get
         {
-            if (_StrCopyProperty_InputContainerPropertyOffset == -1) _StrCopyProperty_InputContainerPropertyOffset = Schema.GetOffset(0xEB12CF7EAF6A02BB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyProperty_InputContainerPropertyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyProperty_InputContainerPropertyOffset.Value));
         }
         set
         {
-            if (_StrCopyProperty_InputContainerPropertyOffset == -1) _StrCopyProperty_InputContainerPropertyOffset = Schema.GetOffset(0xEB12CF7EAF6A02BB);
-            Schema.SetCUtlString(_Handle, _StrCopyProperty_InputContainerPropertyOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyProperty_InputContainerPropertyOffset.Value, value);
         }
     }
-    private static nint _StrCopyProperty_TargetPropertyOffset = -1;
+    internal static readonly LazySchema _StrCopyProperty_TargetPropertyOffset = new(0xEB12CF7E50528D89);
 
     public string StrCopyProperty_TargetProperty
     {
         get
         {
-            if (_StrCopyProperty_TargetPropertyOffset == -1) _StrCopyProperty_TargetPropertyOffset = Schema.GetOffset(0xEB12CF7E50528D89);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyProperty_TargetPropertyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyProperty_TargetPropertyOffset.Value));
         }
         set
         {
-            if (_StrCopyProperty_TargetPropertyOffset == -1) _StrCopyProperty_TargetPropertyOffset = Schema.GetOffset(0xEB12CF7E50528D89);
-            Schema.SetCUtlString(_Handle, _StrCopyProperty_TargetPropertyOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyProperty_TargetPropertyOffset.Value, value);
         }
     }
-    private static nint _StrRandomRollInputVars_SeedInputVarOffset = -1;
+    internal static readonly LazySchema _StrRandomRollInputVars_SeedInputVarOffset = new(0xEB12CF7E24701F53);
 
     public string StrRandomRollInputVars_SeedInputVar
     {
         get
         {
-            if (_StrRandomRollInputVars_SeedInputVarOffset == -1) _StrRandomRollInputVars_SeedInputVarOffset = Schema.GetOffset(0xEB12CF7E24701F53);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrRandomRollInputVars_SeedInputVarOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrRandomRollInputVars_SeedInputVarOffset.Value));
         }
         set
         {
-            if (_StrRandomRollInputVars_SeedInputVarOffset == -1) _StrRandomRollInputVars_SeedInputVarOffset = Schema.GetOffset(0xEB12CF7E24701F53);
-            Schema.SetCUtlString(_Handle, _StrRandomRollInputVars_SeedInputVarOffset, value);
+            Schema.SetCUtlString(_Handle, _StrRandomRollInputVars_SeedInputVarOffset.Value, value);
         }
     }
-    private static nint _RandomRollInputVars_InputVarsToRollOffset = -1;
+    internal static readonly LazySchema _RandomRollInputVars_InputVarsToRollOffset = new(0xEB12CF7E8F96A462);
 
     public ref CUtlVector<CUtlString> RandomRollInputVars_InputVarsToRoll
     {
         get
         {
-            if (_RandomRollInputVars_InputVarsToRollOffset == -1) _RandomRollInputVars_InputVarsToRollOffset = Schema.GetOffset(0xEB12CF7E8F96A462);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_RandomRollInputVars_InputVarsToRollOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_RandomRollInputVars_InputVarsToRollOffset.Value);
         }
     }
-    private static nint _StrCopyMatchingKeys_InputContainerSrcOffset = -1;
+    internal static readonly LazySchema _StrCopyMatchingKeys_InputContainerSrcOffset = new(0xEB12CF7E758E1692);
 
     public string StrCopyMatchingKeys_InputContainerSrc
     {
         get
         {
-            if (_StrCopyMatchingKeys_InputContainerSrcOffset == -1) _StrCopyMatchingKeys_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7E758E1692);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyMatchingKeys_InputContainerSrcOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyMatchingKeys_InputContainerSrcOffset.Value));
         }
         set
         {
-            if (_StrCopyMatchingKeys_InputContainerSrcOffset == -1) _StrCopyMatchingKeys_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7E758E1692);
-            Schema.SetCUtlString(_Handle, _StrCopyMatchingKeys_InputContainerSrcOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyMatchingKeys_InputContainerSrcOffset.Value, value);
         }
     }
-    private static nint _StrCopyKeysWithSuffix_InputContainerSrcOffset = -1;
+    internal static readonly LazySchema _StrCopyKeysWithSuffix_InputContainerSrcOffset = new(0xEB12CF7ED1F25E0C);
 
     public string StrCopyKeysWithSuffix_InputContainerSrc
     {
         get
         {
-            if (_StrCopyKeysWithSuffix_InputContainerSrcOffset == -1) _StrCopyKeysWithSuffix_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7ED1F25E0C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyKeysWithSuffix_InputContainerSrcOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyKeysWithSuffix_InputContainerSrcOffset.Value));
         }
         set
         {
-            if (_StrCopyKeysWithSuffix_InputContainerSrcOffset == -1) _StrCopyKeysWithSuffix_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7ED1F25E0C);
-            Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_InputContainerSrcOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_InputContainerSrcOffset.Value, value);
         }
     }
-    private static nint _StrCopyKeysWithSuffix_FindSuffixOffset = -1;
+    internal static readonly LazySchema _StrCopyKeysWithSuffix_FindSuffixOffset = new(0xEB12CF7E5C3A67DF);
 
     public string StrCopyKeysWithSuffix_FindSuffix
     {
         get
         {
-            if (_StrCopyKeysWithSuffix_FindSuffixOffset == -1) _StrCopyKeysWithSuffix_FindSuffixOffset = Schema.GetOffset(0xEB12CF7E5C3A67DF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyKeysWithSuffix_FindSuffixOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyKeysWithSuffix_FindSuffixOffset.Value));
         }
         set
         {
-            if (_StrCopyKeysWithSuffix_FindSuffixOffset == -1) _StrCopyKeysWithSuffix_FindSuffixOffset = Schema.GetOffset(0xEB12CF7E5C3A67DF);
-            Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_FindSuffixOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_FindSuffixOffset.Value, value);
         }
     }
-    private static nint _StrCopyKeysWithSuffix_ReplaceSuffixOffset = -1;
+    internal static readonly LazySchema _StrCopyKeysWithSuffix_ReplaceSuffixOffset = new(0xEB12CF7EE5133506);
 
     public string StrCopyKeysWithSuffix_ReplaceSuffix
     {
         get
         {
-            if (_StrCopyKeysWithSuffix_ReplaceSuffixOffset == -1) _StrCopyKeysWithSuffix_ReplaceSuffixOffset = Schema.GetOffset(0xEB12CF7EE5133506);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyKeysWithSuffix_ReplaceSuffixOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCopyKeysWithSuffix_ReplaceSuffixOffset.Value));
         }
         set
         {
-            if (_StrCopyKeysWithSuffix_ReplaceSuffixOffset == -1) _StrCopyKeysWithSuffix_ReplaceSuffixOffset = Schema.GetOffset(0xEB12CF7EE5133506);
-            Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_ReplaceSuffixOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_ReplaceSuffixOffset.Value, value);
         }
     }
-    private static nint _SetValue_ValueOffset = -1;
+    internal static readonly LazySchema _SetValue_ValueOffset = new(0xEB12CF7E28DF3C36);
     private CompositeMaterialInputLooseVariable_tImpl? _SetValue_ValueInstance;
 
     public CompositeMaterialInputLooseVariable_t SetValue_Value
     {
         get
         {
-            if (_SetValue_ValueOffset == -1) _SetValue_ValueOffset = Schema.GetOffset(0xEB12CF7E28DF3C36);
             var instance = _SetValue_ValueInstance ??= new CompositeMaterialInputLooseVariable_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SetValue_ValueOffset);
+            instance.DangerousSetHandle(_Handle + _SetValue_ValueOffset.Value);
             return instance;
         }
     }
-    private static nint _StrGenerateTexture_TargetParamOffset = -1;
+    internal static readonly LazySchema _StrGenerateTexture_TargetParamOffset = new(0xEB12CF7E13621927);
 
     public string StrGenerateTexture_TargetParam
     {
         get
         {
-            if (_StrGenerateTexture_TargetParamOffset == -1) _StrGenerateTexture_TargetParamOffset = Schema.GetOffset(0xEB12CF7E13621927);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrGenerateTexture_TargetParamOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrGenerateTexture_TargetParamOffset.Value));
         }
         set
         {
-            if (_StrGenerateTexture_TargetParamOffset == -1) _StrGenerateTexture_TargetParamOffset = Schema.GetOffset(0xEB12CF7E13621927);
-            Schema.SetCUtlString(_Handle, _StrGenerateTexture_TargetParamOffset, value);
+            Schema.SetCUtlString(_Handle, _StrGenerateTexture_TargetParamOffset.Value, value);
         }
     }
-    private static nint _StrGenerateTexture_InitialContainerOffset = -1;
+    internal static readonly LazySchema _StrGenerateTexture_InitialContainerOffset = new(0xEB12CF7EDF864C94);
 
     public string StrGenerateTexture_InitialContainer
     {
         get
         {
-            if (_StrGenerateTexture_InitialContainerOffset == -1) _StrGenerateTexture_InitialContainerOffset = Schema.GetOffset(0xEB12CF7EDF864C94);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrGenerateTexture_InitialContainerOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrGenerateTexture_InitialContainerOffset.Value));
         }
         set
         {
-            if (_StrGenerateTexture_InitialContainerOffset == -1) _StrGenerateTexture_InitialContainerOffset = Schema.GetOffset(0xEB12CF7EDF864C94);
-            Schema.SetCUtlString(_Handle, _StrGenerateTexture_InitialContainerOffset, value);
+            Schema.SetCUtlString(_Handle, _StrGenerateTexture_InitialContainerOffset.Value, value);
         }
     }
-    private static nint _ResolutionOffset = -1;
+    internal static readonly LazySchema _ResolutionOffset = new(0xEB12CF7EC1FCE953);
 
     public ref int Resolution
     {
         get
         {
-            if (_ResolutionOffset == -1) _ResolutionOffset = Schema.GetOffset(0xEB12CF7EC1FCE953);
-            return ref _Handle.AsRef<int>(_ResolutionOffset);
+            return ref _Handle.AsRef<int>(_ResolutionOffset.Value);
         }
     }
-    private static nint _IsScratchTargetOffset = -1;
+    internal static readonly LazySchema _IsScratchTargetOffset = new(0xEB12CF7EE1E462C8);
 
     public ref bool IsScratchTarget
     {
         get
         {
-            if (_IsScratchTargetOffset == -1) _IsScratchTargetOffset = Schema.GetOffset(0xEB12CF7EE1E462C8);
-            return ref _Handle.AsRef<bool>(_IsScratchTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsScratchTargetOffset.Value);
         }
     }
-    private static nint _StrCompressionFormatOffset = -1;
+    internal static readonly LazySchema _StrCompressionFormatOffset = new(0xEB12CF7E548D5E59);
 
     public string StrCompressionFormat
     {
         get
         {
-            if (_StrCompressionFormatOffset == -1) _StrCompressionFormatOffset = Schema.GetOffset(0xEB12CF7E548D5E59);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCompressionFormatOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCompressionFormatOffset.Value));
         }
         set
         {
-            if (_StrCompressionFormatOffset == -1) _StrCompressionFormatOffset = Schema.GetOffset(0xEB12CF7E548D5E59);
-            Schema.SetCUtlString(_Handle, _StrCompressionFormatOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCompressionFormatOffset.Value, value);
         }
     }
-    private static nint _SplatDebugInfoOffset = -1;
+    internal static readonly LazySchema _SplatDebugInfoOffset = new(0xEB12CF7E722647BA);
 
     public ref bool SplatDebugInfo
     {
         get
         {
-            if (_SplatDebugInfoOffset == -1) _SplatDebugInfoOffset = Schema.GetOffset(0xEB12CF7E722647BA);
-            return ref _Handle.AsRef<bool>(_SplatDebugInfoOffset);
+            return ref _Handle.AsRef<bool>(_SplatDebugInfoOffset.Value);
         }
     }
-    private static nint _CaptureInRenderDocOffset = -1;
+    internal static readonly LazySchema _CaptureInRenderDocOffset = new(0xEB12CF7E230CDE58);
 
     public ref bool CaptureInRenderDoc
     {
         get
         {
-            if (_CaptureInRenderDocOffset == -1) _CaptureInRenderDocOffset = Schema.GetOffset(0xEB12CF7E230CDE58);
-            return ref _Handle.AsRef<bool>(_CaptureInRenderDocOffset);
+            return ref _Handle.AsRef<bool>(_CaptureInRenderDocOffset.Value);
         }
     }
-    private static nint _TexGenInstructionsOffset = -1;
+    internal static readonly LazySchema _TexGenInstructionsOffset = new(0xEB12CF7E72FC83A5);
 
     public ref CUtlVector<CompMatPropertyMutator_t> TexGenInstructions
     {
         get
         {
-            if (_TexGenInstructionsOffset == -1) _TexGenInstructionsOffset = Schema.GetOffset(0xEB12CF7E72FC83A5);
-            return ref _Handle.AsRef<CUtlVector<CompMatPropertyMutator_t>>(_TexGenInstructionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CompMatPropertyMutator_t>>(_TexGenInstructionsOffset.Value);
         }
     }
-    private static nint _ConditionalMutatorsOffset = -1;
+    internal static readonly LazySchema _ConditionalMutatorsOffset = new(0xEB12CF7E924F46D0);
 
     public ref CUtlVector<CompMatPropertyMutator_t> ConditionalMutators
     {
         get
         {
-            if (_ConditionalMutatorsOffset == -1) _ConditionalMutatorsOffset = Schema.GetOffset(0xEB12CF7E924F46D0);
-            return ref _Handle.AsRef<CUtlVector<CompMatPropertyMutator_t>>(_ConditionalMutatorsOffset);
+            return ref _Handle.AsRef<CUtlVector<CompMatPropertyMutator_t>>(_ConditionalMutatorsOffset.Value);
         }
     }
-    private static nint _StrPopInputQueue_ContainerOffset = -1;
+    internal static readonly LazySchema _StrPopInputQueue_ContainerOffset = new(0xEB12CF7E185AB388);
 
     public string StrPopInputQueue_Container
     {
         get
         {
-            if (_StrPopInputQueue_ContainerOffset == -1) _StrPopInputQueue_ContainerOffset = Schema.GetOffset(0xEB12CF7E185AB388);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrPopInputQueue_ContainerOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrPopInputQueue_ContainerOffset.Value));
         }
         set
         {
-            if (_StrPopInputQueue_ContainerOffset == -1) _StrPopInputQueue_ContainerOffset = Schema.GetOffset(0xEB12CF7E185AB388);
-            Schema.SetCUtlString(_Handle, _StrPopInputQueue_ContainerOffset, value);
+            Schema.SetCUtlString(_Handle, _StrPopInputQueue_ContainerOffset.Value, value);
         }
     }
-    private static nint _StrDrawText_InputContainerSrcOffset = -1;
+    internal static readonly LazySchema _StrDrawText_InputContainerSrcOffset = new(0xEB12CF7E6BDEAC79);
 
     public string StrDrawText_InputContainerSrc
     {
         get
         {
-            if (_StrDrawText_InputContainerSrcOffset == -1) _StrDrawText_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7E6BDEAC79);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDrawText_InputContainerSrcOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDrawText_InputContainerSrcOffset.Value));
         }
         set
         {
-            if (_StrDrawText_InputContainerSrcOffset == -1) _StrDrawText_InputContainerSrcOffset = Schema.GetOffset(0xEB12CF7E6BDEAC79);
-            Schema.SetCUtlString(_Handle, _StrDrawText_InputContainerSrcOffset, value);
+            Schema.SetCUtlString(_Handle, _StrDrawText_InputContainerSrcOffset.Value, value);
         }
     }
-    private static nint _StrDrawText_InputContainerPropertyOffset = -1;
+    internal static readonly LazySchema _StrDrawText_InputContainerPropertyOffset = new(0xEB12CF7E409D0898);
 
     public string StrDrawText_InputContainerProperty
     {
         get
         {
-            if (_StrDrawText_InputContainerPropertyOffset == -1) _StrDrawText_InputContainerPropertyOffset = Schema.GetOffset(0xEB12CF7E409D0898);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDrawText_InputContainerPropertyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDrawText_InputContainerPropertyOffset.Value));
         }
         set
         {
-            if (_StrDrawText_InputContainerPropertyOffset == -1) _StrDrawText_InputContainerPropertyOffset = Schema.GetOffset(0xEB12CF7E409D0898);
-            Schema.SetCUtlString(_Handle, _StrDrawText_InputContainerPropertyOffset, value);
+            Schema.SetCUtlString(_Handle, _StrDrawText_InputContainerPropertyOffset.Value, value);
         }
     }
-    private static nint _DrawText_PositionOffset = -1;
+    internal static readonly LazySchema _DrawText_PositionOffset = new(0xEB12CF7E81ED9616);
 
     public ref Vector2D DrawText_Position
     {
         get
         {
-            if (_DrawText_PositionOffset == -1) _DrawText_PositionOffset = Schema.GetOffset(0xEB12CF7E81ED9616);
-            return ref _Handle.AsRef<Vector2D>(_DrawText_PositionOffset);
+            return ref _Handle.AsRef<Vector2D>(_DrawText_PositionOffset.Value);
         }
     }
-    private static nint _ColDrawText_ColorOffset = -1;
+    internal static readonly LazySchema _ColDrawText_ColorOffset = new(0xEB12CF7E685D5088);
 
     public ref Color ColDrawText_Color
     {
         get
         {
-            if (_ColDrawText_ColorOffset == -1) _ColDrawText_ColorOffset = Schema.GetOffset(0xEB12CF7E685D5088);
-            return ref _Handle.AsRef<Color>(_ColDrawText_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColDrawText_ColorOffset.Value);
         }
     }
-    private static nint _StrDrawText_FontOffset = -1;
+    internal static readonly LazySchema _StrDrawText_FontOffset = new(0xEB12CF7E2467A823);
 
     public string StrDrawText_Font
     {
         get
         {
-            if (_StrDrawText_FontOffset == -1) _StrDrawText_FontOffset = Schema.GetOffset(0xEB12CF7E2467A823);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDrawText_FontOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDrawText_FontOffset.Value));
         }
         set
         {
-            if (_StrDrawText_FontOffset == -1) _StrDrawText_FontOffset = Schema.GetOffset(0xEB12CF7E2467A823);
-            Schema.SetCUtlString(_Handle, _StrDrawText_FontOffset, value);
+            Schema.SetCUtlString(_Handle, _StrDrawText_FontOffset.Value, value);
         }
     }
-    private static nint _ConditionsOffset = -1;
+    internal static readonly LazySchema _ConditionsOffset = new(0xEB12CF7ED6884117);
 
     public ref CUtlVector<CompMatMutatorCondition_t> Conditions
     {
         get
         {
-            if (_ConditionsOffset == -1) _ConditionsOffset = Schema.GetOffset(0xEB12CF7ED6884117);
-            return ref _Handle.AsRef<CUtlVector<CompMatMutatorCondition_t>>(_ConditionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CompMatMutatorCondition_t>>(_ConditionsOffset.Value);
         }
     }
 

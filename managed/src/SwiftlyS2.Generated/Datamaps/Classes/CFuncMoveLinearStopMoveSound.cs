@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncMoveLinearStopMoveSound()
     {
-        CFuncMoveLinearStopMoveSoundHookGuid = CFuncMoveLinearStopMoveSoundGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearStopMoveSoundPipeline(a1, () => next()(a1)));
+        CFuncMoveLinearStopMoveSoundHookGuid = CFuncMoveLinearStopMoveSoundGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearStopMoveSoundPipeline(a1, next));
         return CFuncMoveLinearStopMoveSoundHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncMoveLinearStopMoveSoundPipeline(nint a1, Action callOriginal)
+    private static void CFuncMoveLinearStopMoveSoundPipeline(nint a1, Func<CFuncMoveLinearStopMoveSoundDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncMoveLinear>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncMoveLinear ?? Helper.AsSchema<CFuncMoveLinear>(a1);
 
             var preCtx = new CFuncMoveLinearStopMoveSoundPreContext { SchemaObject = schemaObject };
             InvokeCFuncMoveLinearStopMoveSoundPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncMoveLinearStopMoveSoundPostContext { SchemaObject = schemaObject };
             InvokeCFuncMoveLinearStopMoveSoundPost(ref postCtx);

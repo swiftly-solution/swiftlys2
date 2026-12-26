@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CBodyComponentImpl : CEntityComponentImpl, CBodyComponent
 {
     public CBodyComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _SceneNodeOffset = -1;
+    internal static readonly LazySchema _SceneNodeOffset = new(0x4EF2C865D7D13495);
     private CGameSceneNodeImpl? _SceneNodeInstance;
 
     public CGameSceneNode? SceneNode
     {
         get
         {
-            if (_SceneNodeOffset == -1) _SceneNodeOffset = Schema.GetOffset(0x4EF2C865D7D13495);
-            var ptr = _Handle.Read<nint>(_SceneNodeOffset);
+            var ptr = _Handle.Read<nint>(_SceneNodeOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _SceneNodeInstance ??= new CGameSceneNodeImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint ___m_pChainEntityOffset = -1;
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x4EF2C865F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
         get
         {
-            if (___m_pChainEntityOffset == -1) ___m_pChainEntityOffset = Schema.GetOffset(0x4EF2C865F63F0E7D);
-            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset);
+            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
 

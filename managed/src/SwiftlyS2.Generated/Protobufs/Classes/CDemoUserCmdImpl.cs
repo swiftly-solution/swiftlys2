@@ -13,7 +13,7 @@ internal class CDemoUserCmdImpl : TypedProtobuf<CDemoUserCmd>, CDemoUserCmd
     }
 
     public int CmdNumber
-    { get => Accessor.GetInt32("cmd_number"); set => Accessor.SetInt32("cmd_number", value); }
+    { get => Accessor.GetInt32(1 /* cmd_number */); set => Accessor.SetInt32(1 /* cmd_number */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(2 /* data */); set => Accessor.SetBytes(2 /* data */, value); }
+}

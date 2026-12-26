@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCDynamicPropAnimThink()
     {
-        CDynamicPropAnimThinkHookGuid = CDynamicPropAnimThinkGetUnmanagedFunction().AddHook(next => (a1) => CDynamicPropAnimThinkPipeline(a1, () => next()(a1)));
+        CDynamicPropAnimThinkHookGuid = CDynamicPropAnimThinkGetUnmanagedFunction().AddHook(next => (a1) => CDynamicPropAnimThinkPipeline(a1, next));
         return CDynamicPropAnimThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CDynamicPropAnimThinkPipeline(nint a1, Action callOriginal)
+    private static void CDynamicPropAnimThinkPipeline(nint a1, Func<CDynamicPropAnimThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CDynamicProp>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CDynamicProp ?? Helper.AsSchema<CDynamicProp>(a1);
 
             var preCtx = new CDynamicPropAnimThinkPreContext { SchemaObject = schemaObject };
             InvokeCDynamicPropAnimThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CDynamicPropAnimThinkPostContext { SchemaObject = schemaObject };
             InvokeCDynamicPropAnimThinkPost(ref postCtx);

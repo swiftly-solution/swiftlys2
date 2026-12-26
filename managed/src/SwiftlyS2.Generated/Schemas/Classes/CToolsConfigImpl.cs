@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CToolsConfigImpl : SchemaClass, CToolsConfig
 {
     public CToolsConfigImpl(nint handle) : base(handle) { }
 
-    private static nint _EngineToolsOffset = -1;
+    internal static readonly LazySchema _EngineToolsOffset = new(0xF03B672FC9DC7B32);
 
     public ref CUtlVector<CEngineToolInfo> EngineTools
     {
         get
         {
-            if (_EngineToolsOffset == -1) _EngineToolsOffset = Schema.GetOffset(0xF03B672FC9DC7B32);
-            return ref _Handle.AsRef<CUtlVector<CEngineToolInfo>>(_EngineToolsOffset);
+            return ref _Handle.AsRef<CUtlVector<CEngineToolInfo>>(_EngineToolsOffset.Value);
         }
     }
-    private static nint _ExternalToolsOffset = -1;
+    internal static readonly LazySchema _ExternalToolsOffset = new(0xF03B672F8905AFF5);
 
     public ref CUtlVector<CExternalToolInfo> ExternalTools
     {
         get
         {
-            if (_ExternalToolsOffset == -1) _ExternalToolsOffset = Schema.GetOffset(0xF03B672F8905AFF5);
-            return ref _Handle.AsRef<CUtlVector<CExternalToolInfo>>(_ExternalToolsOffset);
+            return ref _Handle.AsRef<CUtlVector<CExternalToolInfo>>(_ExternalToolsOffset.Value);
         }
     }
-    private static nint _EngineModulesThatReferenceAssetsOffset = -1;
+    internal static readonly LazySchema _EngineModulesThatReferenceAssetsOffset = new(0xF03B672F329F14A7);
 
     public ref CUtlVector<CUtlString> EngineModulesThatReferenceAssets
     {
         get
         {
-            if (_EngineModulesThatReferenceAssetsOffset == -1) _EngineModulesThatReferenceAssetsOffset = Schema.GetOffset(0xF03B672F329F14A7);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_EngineModulesThatReferenceAssetsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_EngineModulesThatReferenceAssetsOffset.Value);
         }
     }
 

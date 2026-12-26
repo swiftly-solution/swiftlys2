@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CKnifeImpl : CCSWeaponBaseImpl, CKnife
 {
     public CKnifeImpl(nint handle) : base(handle) { }
 
-    private static nint _FirstAttackOffset = -1;
+    internal static readonly LazySchema _FirstAttackOffset = new(0x2551A83B441D83D9);
 
     public ref bool FirstAttack
     {
         get
         {
-            if (_FirstAttackOffset == -1) _FirstAttackOffset = Schema.GetOffset(0x2551A83B441D83D9);
-            return ref _Handle.AsRef<bool>(_FirstAttackOffset);
+            return ref _Handle.AsRef<bool>(_FirstAttackOffset.Value);
         }
     }
 

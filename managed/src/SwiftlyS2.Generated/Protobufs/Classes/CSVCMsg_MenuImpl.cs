@@ -13,7 +13,7 @@ internal class CSVCMsg_MenuImpl : NetMessage<CSVCMsg_Menu>, CSVCMsg_Menu
     }
 
     public int DialogType
-    { get => Accessor.GetInt32("dialog_type"); set => Accessor.SetInt32("dialog_type", value); }
+    { get => Accessor.GetInt32(1 /* dialog_type */); set => Accessor.SetInt32(1 /* dialog_type */, value); }
     public byte[] MenuKeyValues
-    { get => Accessor.GetBytes("menu_key_values"); set => Accessor.SetBytes("menu_key_values", value); }
-}
+    { get => Accessor.GetBytes(2 /* menu_key_values */); set => Accessor.SetBytes(2 /* menu_key_values */, value); }
+}

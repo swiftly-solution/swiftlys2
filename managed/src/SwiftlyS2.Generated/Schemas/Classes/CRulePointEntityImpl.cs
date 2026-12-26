@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CRulePointEntityImpl : CRuleEntityImpl, CRulePointEntity
 {
     public CRulePointEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _ScoreOffset = -1;
+    internal static readonly LazySchema _ScoreOffset = new(0x9E2258396C814615);
 
     public ref int Score
     {
         get
         {
-            if (_ScoreOffset == -1) _ScoreOffset = Schema.GetOffset(0x9E2258396C814615);
-            return ref _Handle.AsRef<int>(_ScoreOffset);
+            return ref _Handle.AsRef<int>(_ScoreOffset.Value);
         }
     }
 

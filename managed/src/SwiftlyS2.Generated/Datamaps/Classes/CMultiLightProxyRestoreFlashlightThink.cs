@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMultiLightProxyRestoreFlashlightThink()
     {
-        CMultiLightProxyRestoreFlashlightThinkHookGuid = CMultiLightProxyRestoreFlashlightThinkGetUnmanagedFunction().AddHook(next => (a1) => CMultiLightProxyRestoreFlashlightThinkPipeline(a1, () => next()(a1)));
+        CMultiLightProxyRestoreFlashlightThinkHookGuid = CMultiLightProxyRestoreFlashlightThinkGetUnmanagedFunction().AddHook(next => (a1) => CMultiLightProxyRestoreFlashlightThinkPipeline(a1, next));
         return CMultiLightProxyRestoreFlashlightThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMultiLightProxyRestoreFlashlightThinkPipeline(nint a1, Action callOriginal)
+    private static void CMultiLightProxyRestoreFlashlightThinkPipeline(nint a1, Func<CMultiLightProxyRestoreFlashlightThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CMultiLightProxy>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CMultiLightProxy ?? Helper.AsSchema<CMultiLightProxy>(a1);
 
             var preCtx = new CMultiLightProxyRestoreFlashlightThinkPreContext { SchemaObject = schemaObject };
             InvokeCMultiLightProxyRestoreFlashlightThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMultiLightProxyRestoreFlashlightThinkPostContext { SchemaObject = schemaObject };
             InvokeCMultiLightProxyRestoreFlashlightThinkPost(ref postCtx);

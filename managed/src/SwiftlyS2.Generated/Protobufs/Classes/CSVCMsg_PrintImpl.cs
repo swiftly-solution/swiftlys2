@@ -13,5 +13,5 @@ internal class CSVCMsg_PrintImpl : NetMessage<CSVCMsg_Print>, CSVCMsg_Print
     }
 
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
-}
+    { get => Accessor.GetString(1 /* text */); set => Accessor.SetString(1 /* text */, value); }
+}

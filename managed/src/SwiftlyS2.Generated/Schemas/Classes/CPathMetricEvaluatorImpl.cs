@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPathMetricEvaluatorImpl : CMotionMetricEvaluatorImpl, CP
 {
     public CPathMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _PathTimeSamplesOffset = -1;
+    internal static readonly LazySchema _PathTimeSamplesOffset = new(0x6BF20F3A94DC552A);
 
     public ref CUtlVector<float> PathTimeSamples
     {
         get
         {
-            if (_PathTimeSamplesOffset == -1) _PathTimeSamplesOffset = Schema.GetOffset(0x6BF20F3A94DC552A);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PathTimeSamplesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PathTimeSamplesOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    internal static readonly LazySchema _DistanceOffset = new(0x6BF20F3A00DC4A68);
 
     public ref float Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x6BF20F3A00DC4A68);
-            return ref _Handle.AsRef<float>(_DistanceOffset);
+            return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static nint _ExtrapolateMovementOffset = -1;
+    internal static readonly LazySchema _ExtrapolateMovementOffset = new(0x6BF20F3ACBEE3025);
 
     public ref bool ExtrapolateMovement
     {
         get
         {
-            if (_ExtrapolateMovementOffset == -1) _ExtrapolateMovementOffset = Schema.GetOffset(0x6BF20F3ACBEE3025);
-            return ref _Handle.AsRef<bool>(_ExtrapolateMovementOffset);
+            return ref _Handle.AsRef<bool>(_ExtrapolateMovementOffset.Value);
         }
     }
-    private static nint _MinExtrapolationSpeedOffset = -1;
+    internal static readonly LazySchema _MinExtrapolationSpeedOffset = new(0x6BF20F3A9F6FB95C);
 
     public ref float MinExtrapolationSpeed
     {
         get
         {
-            if (_MinExtrapolationSpeedOffset == -1) _MinExtrapolationSpeedOffset = Schema.GetOffset(0x6BF20F3A9F6FB95C);
-            return ref _Handle.AsRef<float>(_MinExtrapolationSpeedOffset);
+            return ref _Handle.AsRef<float>(_MinExtrapolationSpeedOffset.Value);
         }
     }
 

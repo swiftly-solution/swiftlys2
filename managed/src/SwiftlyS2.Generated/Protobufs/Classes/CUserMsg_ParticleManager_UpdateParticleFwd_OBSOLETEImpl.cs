@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_UpdateParticleFwd_OBSOLETEImpl : TypedPr
     }
 
     public int ControlPoint
-    { get => Accessor.GetInt32("control_point"); set => Accessor.SetInt32("control_point", value); }
+    { get => Accessor.GetInt32(1 /* control_point */); set => Accessor.SetInt32(1 /* control_point */, value); }
     public Vector Forward
-    { get => Accessor.GetVector("forward"); set => Accessor.SetVector("forward", value); }
-}
+    { get => Accessor.GetVector(2 /* forward */); set => Accessor.SetVector(2 /* forward */, value); }
+}

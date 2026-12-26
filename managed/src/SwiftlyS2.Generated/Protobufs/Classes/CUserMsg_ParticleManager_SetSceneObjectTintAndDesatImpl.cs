@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetSceneObjectTintAndDesatImpl : TypedPr
     }
 
     public uint Tint
-    { get => Accessor.GetUInt32("tint"); set => Accessor.SetUInt32("tint", value); }
+    { get => Accessor.GetUInt32(1 /* tint */); set => Accessor.SetUInt32(1 /* tint */, value); }
     public float Desat
-    { get => Accessor.GetFloat("desat"); set => Accessor.SetFloat("desat", value); }
-}
+    { get => Accessor.GetFloat(2 /* desat */); set => Accessor.SetFloat(2 /* desat */, value); }
+}

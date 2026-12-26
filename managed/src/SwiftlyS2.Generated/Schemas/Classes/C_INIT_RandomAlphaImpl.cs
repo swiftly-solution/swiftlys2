@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class C_INIT_RandomAlphaImpl : CParticleFunctionInitializerImpl
 {
     public C_INIT_RandomAlphaImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0x3D7FD5BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x3D7FD5BE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _AlphaMinOffset = -1;
+    internal static readonly LazySchema _AlphaMinOffset = new(0x3D7FD5BD7670531);
 
     public ref int AlphaMin
     {
         get
         {
-            if (_AlphaMinOffset == -1) _AlphaMinOffset = Schema.GetOffset(0x3D7FD5BD7670531);
-            return ref _Handle.AsRef<int>(_AlphaMinOffset);
+            return ref _Handle.AsRef<int>(_AlphaMinOffset.Value);
         }
     }
-    private static nint _AlphaMaxOffset = -1;
+    internal static readonly LazySchema _AlphaMaxOffset = new(0x3D7FD5BE97AA93F);
 
     public ref int AlphaMax
     {
         get
         {
-            if (_AlphaMaxOffset == -1) _AlphaMaxOffset = Schema.GetOffset(0x3D7FD5BE97AA93F);
-            return ref _Handle.AsRef<int>(_AlphaMaxOffset);
+            return ref _Handle.AsRef<int>(_AlphaMaxOffset.Value);
         }
     }
-    private static nint _AlphaRandExponentOffset = -1;
+    internal static readonly LazySchema _AlphaRandExponentOffset = new(0x3D7FD5BA2C243B5);
 
     public ref float AlphaRandExponent
     {
         get
         {
-            if (_AlphaRandExponentOffset == -1) _AlphaRandExponentOffset = Schema.GetOffset(0x3D7FD5BA2C243B5);
-            return ref _Handle.AsRef<float>(_AlphaRandExponentOffset);
+            return ref _Handle.AsRef<float>(_AlphaRandExponentOffset.Value);
         }
     }
 

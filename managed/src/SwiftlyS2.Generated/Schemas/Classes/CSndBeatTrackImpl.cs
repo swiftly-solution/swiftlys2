@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CSndBeatTrackImpl : SchemaClass, CSndBeatTrack
 {
     public CSndBeatTrackImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x3ADADD704D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x3ADADD704D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x3ADADD704D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _PlaybackTypeOffset = -1;
+    internal static readonly LazySchema _PlaybackTypeOffset = new(0x3ADADD702FA779E4);
 
     public ref SndBeatTrackPlaybackType_t PlaybackType
     {
         get
         {
-            if (_PlaybackTypeOffset == -1) _PlaybackTypeOffset = Schema.GetOffset(0x3ADADD702FA779E4);
-            return ref _Handle.AsRef<SndBeatTrackPlaybackType_t>(_PlaybackTypeOffset);
+            return ref _Handle.AsRef<SndBeatTrackPlaybackType_t>(_PlaybackTypeOffset.Value);
         }
     }
-    private static nint _TransposeOffset = -1;
+    internal static readonly LazySchema _TransposeOffset = new(0x3ADADD7041B577D4);
 
     public ref int Transpose
     {
         get
         {
-            if (_TransposeOffset == -1) _TransposeOffset = Schema.GetOffset(0x3ADADD7041B577D4);
-            return ref _Handle.AsRef<int>(_TransposeOffset);
+            return ref _Handle.AsRef<int>(_TransposeOffset.Value);
         }
     }
-    private static nint _SyncToVoiceOffset = -1;
+    internal static readonly LazySchema _SyncToVoiceOffset = new(0x3ADADD70E5542463);
 
     public ref bool SyncToVoice
     {
         get
         {
-            if (_SyncToVoiceOffset == -1) _SyncToVoiceOffset = Schema.GetOffset(0x3ADADD70E5542463);
-            return ref _Handle.AsRef<bool>(_SyncToVoiceOffset);
+            return ref _Handle.AsRef<bool>(_SyncToVoiceOffset.Value);
         }
     }
-    private static nint _BPMOffset = -1;
+    internal static readonly LazySchema _BPMOffset = new(0x3ADADD70E4D810F8);
 
     public ref float BPM
     {
         get
         {
-            if (_BPMOffset == -1) _BPMOffset = Schema.GetOffset(0x3ADADD70E4D810F8);
-            return ref _Handle.AsRef<float>(_BPMOffset);
+            return ref _Handle.AsRef<float>(_BPMOffset.Value);
         }
     }
 

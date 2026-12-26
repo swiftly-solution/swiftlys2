@@ -13,7 +13,7 @@ internal class CDemoStringTables_items_tImpl : TypedProtobuf<CDemoStringTables_i
     }
 
     public string Str
-    { get => Accessor.GetString("str"); set => Accessor.SetString("str", value); }
+    { get => Accessor.GetString(1 /* str */); set => Accessor.SetString(1 /* str */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(2 /* data */); set => Accessor.SetBytes(2 /* data */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,162 +17,146 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
 {
     public CDebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TextOffset = -1;
+    internal static readonly LazySchema _TextOffset = new(0x9C6DA567BC311DE);
 
     public string Text
     {
         get
         {
-            if (_TextOffset == -1) _TextOffset = Schema.GetOffset(0x9C6DA567BC311DE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TextOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TextOffset.Value));
         }
         set
         {
-            if (_TextOffset == -1) _TextOffset = Schema.GetOffset(0x9C6DA567BC311DE);
-            Schema.SetCUtlString(_Handle, _TextOffset, value);
+            Schema.SetCUtlString(_Handle, _TextOffset.Value, value);
         }
     }
-    private static nint _DataTypeOffset = -1;
+    internal static readonly LazySchema _DataTypeOffset = new(0x9C6DA56ECE618ED);
 
     public ref uint DataType
     {
         get
         {
-            if (_DataTypeOffset == -1) _DataTypeOffset = Schema.GetOffset(0x9C6DA56ECE618ED);
-            return ref _Handle.AsRef<uint>(_DataTypeOffset);
+            return ref _Handle.AsRef<uint>(_DataTypeOffset.Value);
         }
     }
-    private static nint _UserFlagsOffset = -1;
+    internal static readonly LazySchema _UserFlagsOffset = new(0x9C6DA56EC5A358D);
 
     public ref uint UserFlags
     {
         get
         {
-            if (_UserFlagsOffset == -1) _UserFlagsOffset = Schema.GetOffset(0x9C6DA56EC5A358D);
-            return ref _Handle.AsRef<uint>(_UserFlagsOffset);
+            return ref _Handle.AsRef<uint>(_UserFlagsOffset.Value);
         }
     }
-    private static nint _UserDataOffset = -1;
+    internal static readonly LazySchema _UserDataOffset = new(0x9C6DA5693973262);
 
     public ref uint UserData
     {
         get
         {
-            if (_UserDataOffset == -1) _UserDataOffset = Schema.GetOffset(0x9C6DA5693973262);
-            return ref _Handle.AsRef<uint>(_UserDataOffset);
+            return ref _Handle.AsRef<uint>(_UserDataOffset.Value);
         }
     }
-    private static nint _UserVectorOffset = -1;
+    internal static readonly LazySchema _UserVectorOffset = new(0x9C6DA56E6F5E499);
 
     public ref Vector UserVector
     {
         get
         {
-            if (_UserVectorOffset == -1) _UserVectorOffset = Schema.GetOffset(0x9C6DA56E6F5E499);
-            return ref _Handle.AsRef<Vector>(_UserVectorOffset);
+            return ref _Handle.AsRef<Vector>(_UserVectorOffset.Value);
         }
     }
-    private static nint _UserTransformOffset = -1;
+    internal static readonly LazySchema _UserTransformOffset = new(0x9C6DA56ACEA073A);
 
     public ref CTransform UserTransform
     {
         get
         {
-            if (_UserTransformOffset == -1) _UserTransformOffset = Schema.GetOffset(0x9C6DA56ACEA073A);
-            return ref _Handle.AsRef<CTransform>(_UserTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_UserTransformOffset.Value);
         }
     }
-    private static nint _UserShapeOffset = -1;
+    internal static readonly LazySchema _UserShapeOffset = new(0x9C6DA5655E98A6F);
     private CGenericShapeProxyImpl? _UserShapeInstance;
 
     public CGenericShapeProxy UserShape
     {
         get
         {
-            if (_UserShapeOffset == -1) _UserShapeOffset = Schema.GetOffset(0x9C6DA5655E98A6F);
             var instance = _UserShapeInstance ??= new CGenericShapeProxyImpl(0);
-            instance.DangerousSetHandle(_Handle + _UserShapeOffset);
+            instance.DangerousSetHandle(_Handle + _UserShapeOffset.Value);
             return instance;
         }
     }
-    private static nint _DrawColorOffset = -1;
+    internal static readonly LazySchema _DrawColorOffset = new(0x9C6DA56CA92F1F2);
 
     public ref Color DrawColor
     {
         get
         {
-            if (_DrawColorOffset == -1) _DrawColorOffset = Schema.GetOffset(0x9C6DA56CA92F1F2);
-            return ref _Handle.AsRef<Color>(_DrawColorOffset);
+            return ref _Handle.AsRef<Color>(_DrawColorOffset.Value);
         }
     }
-    private static nint _DebugOverlayDataOffset = -1;
+    internal static readonly LazySchema _DebugOverlayDataOffset = new(0x9C6DA563966F410);
 
     public ref CUtlVector<PointerTo<CDebugDrawHistoryData>> DebugOverlayData
     {
         get
         {
-            if (_DebugOverlayDataOffset == -1) _DebugOverlayDataOffset = Schema.GetOffset(0x9C6DA563966F410);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CDebugDrawHistoryData>>>(_DebugOverlayDataOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CDebugDrawHistoryData>>>(_DebugOverlayDataOffset.Value);
         }
     }
-    private static nint _StructuredDataOffset = -1;
+    internal static readonly LazySchema _StructuredDataOffset = new(0x9C6DA5642C5A5E8);
     private DebugSnapshotBaseStructuredData_tImpl? _StructuredDataInstance;
 
     public DebugSnapshotBaseStructuredData_t? StructuredData
     {
         get
         {
-            if (_StructuredDataOffset == -1) _StructuredDataOffset = Schema.GetOffset(0x9C6DA5642C5A5E8);
-            var ptr = _Handle.Read<nint>(_StructuredDataOffset);
+            var ptr = _Handle.Read<nint>(_StructuredDataOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _StructuredDataInstance ??= new DebugSnapshotBaseStructuredData_tImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0x9C6DA566EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x9C6DA566EBADCB0);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _EntityNameOffset = -1;
+    internal static readonly LazySchema _EntityNameOffset = new(0x9C6DA56D1F0769A);
 
     public string EntityName
     {
         get
         {
-            if (_EntityNameOffset == -1) _EntityNameOffset = Schema.GetOffset(0x9C6DA56D1F0769A);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EntityNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EntityNameOffset.Value));
         }
         set
         {
-            if (_EntityNameOffset == -1) _EntityNameOffset = Schema.GetOffset(0x9C6DA56D1F0769A);
-            Schema.SetCUtlString(_Handle, _EntityNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EntityNameOffset.Value, value);
         }
     }
-    private static nint _EntityIndexOffset = -1;
+    internal static readonly LazySchema _EntityIndexOffset = new(0x9C6DA56BDB9BC5A);
 
     public ref uint EntityIndex
     {
         get
         {
-            if (_EntityIndexOffset == -1) _EntityIndexOffset = Schema.GetOffset(0x9C6DA56BDB9BC5A);
-            return ref _Handle.AsRef<uint>(_EntityIndexOffset);
+            return ref _Handle.AsRef<uint>(_EntityIndexOffset.Value);
         }
     }
-    private static nint _ChildrenOffset = -1;
+    internal static readonly LazySchema _ChildrenOffset = new(0x9C6DA567415FA72);
 
     public ref CUtlLeanVector<CDebugSnapshotData_t, int> Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0x9C6DA567415FA72);
-            return ref _Handle.AsRef<CUtlLeanVector<CDebugSnapshotData_t, int>>(_ChildrenOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CDebugSnapshotData_t, int>>(_ChildrenOffset.Value);
         }
     }
 

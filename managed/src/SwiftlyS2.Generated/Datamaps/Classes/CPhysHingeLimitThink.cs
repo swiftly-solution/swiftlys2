@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysHingeLimitThink()
     {
-        CPhysHingeLimitThinkHookGuid = CPhysHingeLimitThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeLimitThinkPipeline(a1, () => next()(a1)));
+        CPhysHingeLimitThinkHookGuid = CPhysHingeLimitThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeLimitThinkPipeline(a1, next));
         return CPhysHingeLimitThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysHingeLimitThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysHingeLimitThinkPipeline(nint a1, Func<CPhysHingeLimitThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPhysHinge>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPhysHinge ?? Helper.AsSchema<CPhysHinge>(a1);
 
             var preCtx = new CPhysHingeLimitThinkPreContext { SchemaObject = schemaObject };
             InvokeCPhysHingeLimitThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysHingeLimitThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysHingeLimitThinkPost(ref postCtx);

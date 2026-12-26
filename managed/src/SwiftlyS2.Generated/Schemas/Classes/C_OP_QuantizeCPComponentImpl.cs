@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class C_OP_QuantizeCPComponentImpl : CParticleFunctionPreEmissi
 {
     public C_OP_QuantizeCPComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueOffset = -1;
+    internal static readonly LazySchema _InputValueOffset = new(0xDE980890EEDF8362);
     private CParticleCollectionFloatInputImpl? _InputValueInstance;
 
     public CParticleCollectionFloatInput InputValue
     {
         get
         {
-            if (_InputValueOffset == -1) _InputValueOffset = Schema.GetOffset(0xDE980890EEDF8362);
             var instance = _InputValueInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputValueOffset);
+            instance.DangerousSetHandle(_Handle + _InputValueOffset.Value);
             return instance;
         }
     }
-    private static nint _CPOutputOffset = -1;
+    internal static readonly LazySchema _CPOutputOffset = new(0xDE9808902077C953);
 
     public ref int CPOutput
     {
         get
         {
-            if (_CPOutputOffset == -1) _CPOutputOffset = Schema.GetOffset(0xDE9808902077C953);
-            return ref _Handle.AsRef<int>(_CPOutputOffset);
+            return ref _Handle.AsRef<int>(_CPOutputOffset.Value);
         }
     }
-    private static nint _OutVectorFieldOffset = -1;
+    internal static readonly LazySchema _OutVectorFieldOffset = new(0xDE980890F9041E74);
 
     public ref int OutVectorField
     {
         get
         {
-            if (_OutVectorFieldOffset == -1) _OutVectorFieldOffset = Schema.GetOffset(0xDE980890F9041E74);
-            return ref _Handle.AsRef<int>(_OutVectorFieldOffset);
+            return ref _Handle.AsRef<int>(_OutVectorFieldOffset.Value);
         }
     }
-    private static nint _QuantizeValueOffset = -1;
+    internal static readonly LazySchema _QuantizeValueOffset = new(0xDE98089065E1A349);
     private CParticleCollectionFloatInputImpl? _QuantizeValueInstance;
 
     public CParticleCollectionFloatInput QuantizeValue
     {
         get
         {
-            if (_QuantizeValueOffset == -1) _QuantizeValueOffset = Schema.GetOffset(0xDE98089065E1A349);
             var instance = _QuantizeValueInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _QuantizeValueOffset);
+            instance.DangerousSetHandle(_Handle + _QuantizeValueOffset.Value);
             return instance;
         }
     }

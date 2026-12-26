@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,60 +17,55 @@ internal partial class C_INIT_InitVecImpl : CParticleFunctionInitializerImpl, C_
 {
     public C_INIT_InitVecImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueOffset = -1;
+    internal static readonly LazySchema _InputValueOffset = new(0x60C95B0234445438);
     private CPerParticleVecInputImpl? _InputValueInstance;
 
     public CPerParticleVecInput InputValue
     {
         get
         {
-            if (_InputValueOffset == -1) _InputValueOffset = Schema.GetOffset(0x60C95B0234445438);
             var instance = _InputValueInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputValueOffset);
+            instance.DangerousSetHandle(_Handle + _InputValueOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputFieldOffset = -1;
+    internal static readonly LazySchema _OutputFieldOffset = new(0x60C95B02324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
     {
         get
         {
-            if (_OutputFieldOffset == -1) _OutputFieldOffset = Schema.GetOffset(0x60C95B02324F6F74);
             var instance = _OutputFieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputFieldOffset);
+            instance.DangerousSetHandle(_Handle + _OutputFieldOffset.Value);
             return instance;
         }
     }
-    private static nint _SetMethodOffset = -1;
+    internal static readonly LazySchema _SetMethodOffset = new(0x60C95B02FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
         get
         {
-            if (_SetMethodOffset == -1) _SetMethodOffset = Schema.GetOffset(0x60C95B02FB53C31E);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static nint _NormalizedOutputOffset = -1;
+    internal static readonly LazySchema _NormalizedOutputOffset = new(0x60C95B020AA98C55);
 
     public ref bool NormalizedOutput
     {
         get
         {
-            if (_NormalizedOutputOffset == -1) _NormalizedOutputOffset = Schema.GetOffset(0x60C95B020AA98C55);
-            return ref _Handle.AsRef<bool>(_NormalizedOutputOffset);
+            return ref _Handle.AsRef<bool>(_NormalizedOutputOffset.Value);
         }
     }
-    private static nint _WritePreviousPositionOffset = -1;
+    internal static readonly LazySchema _WritePreviousPositionOffset = new(0x60C95B02EA635776);
 
     public ref bool WritePreviousPosition
     {
         get
         {
-            if (_WritePreviousPositionOffset == -1) _WritePreviousPositionOffset = Schema.GetOffset(0x60C95B02EA635776);
-            return ref _Handle.AsRef<bool>(_WritePreviousPositionOffset);
+            return ref _Handle.AsRef<bool>(_WritePreviousPositionOffset.Value);
         }
     }
 

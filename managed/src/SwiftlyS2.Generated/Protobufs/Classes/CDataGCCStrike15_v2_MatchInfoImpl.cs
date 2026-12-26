@@ -13,13 +13,13 @@ internal class CDataGCCStrike15_v2_MatchInfoImpl : TypedProtobuf<CDataGCCStrike1
     }
 
     public ulong Matchid
-    { get => Accessor.GetUInt64("matchid"); set => Accessor.SetUInt64("matchid", value); }
+    { get => Accessor.GetUInt64(1 /* matchid */); set => Accessor.SetUInt64(1 /* matchid */, value); }
     public uint Matchtime
-    { get => Accessor.GetUInt32("matchtime"); set => Accessor.SetUInt32("matchtime", value); }
+    { get => Accessor.GetUInt32(2 /* matchtime */); set => Accessor.SetUInt32(2 /* matchtime */, value); }
     public WatchableMatchInfo Watchablematchinfo
-    { get => new WatchableMatchInfoImpl(NativeNetMessages.GetNestedMessage(Address, "watchablematchinfo"), false); }
+    { get => new WatchableMatchInfoImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* watchablematchinfo */), false); }
     public CMsgGCCStrike15_v2_MatchmakingServerRoundStats RoundstatsLegacy
-    { get => new CMsgGCCStrike15_v2_MatchmakingServerRoundStatsImpl(NativeNetMessages.GetNestedMessage(Address, "roundstats_legacy"), false); }
+    { get => new CMsgGCCStrike15_v2_MatchmakingServerRoundStatsImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* roundstats_legacy */), false); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats> Roundstatsall
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats>(Accessor, "roundstatsall"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats>(Accessor, 5 /* roundstatsall */); }
+}

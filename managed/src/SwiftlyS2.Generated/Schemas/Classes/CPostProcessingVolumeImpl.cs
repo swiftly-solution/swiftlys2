@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
 {
     public CPostProcessingVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _PostSettingsOffset = -1;
+    internal static readonly LazySchema _PostSettingsOffset = new(0x5DBC28C1D2EB75A4);
 
     public ref CStrongHandle<InfoForResourceTypeCPostProcessingResource> PostSettings
     {
         get
         {
-            if (_PostSettingsOffset == -1) _PostSettingsOffset = Schema.GetOffset(0x5DBC28C1D2EB75A4);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCPostProcessingResource>>(_PostSettingsOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCPostProcessingResource>>(_PostSettingsOffset.Value);
         }
     }
-    private static nint _FadeDurationOffset = -1;
+    internal static readonly LazySchema _FadeDurationOffset = new(0x5DBC28C1C4E6DEE1);
 
     public ref float FadeDuration
     {
         get
         {
-            if (_FadeDurationOffset == -1) _FadeDurationOffset = Schema.GetOffset(0x5DBC28C1C4E6DEE1);
-            return ref _Handle.AsRef<float>(_FadeDurationOffset);
+            return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static nint _MinLogExposureOffset = -1;
+    internal static readonly LazySchema _MinLogExposureOffset = new(0x5DBC28C17457F7D0);
 
     public ref float MinLogExposure
     {
         get
         {
-            if (_MinLogExposureOffset == -1) _MinLogExposureOffset = Schema.GetOffset(0x5DBC28C17457F7D0);
-            return ref _Handle.AsRef<float>(_MinLogExposureOffset);
+            return ref _Handle.AsRef<float>(_MinLogExposureOffset.Value);
         }
     }
-    private static nint _MaxLogExposureOffset = -1;
+    internal static readonly LazySchema _MaxLogExposureOffset = new(0x5DBC28C1DC5D3ED6);
 
     public ref float MaxLogExposure
     {
         get
         {
-            if (_MaxLogExposureOffset == -1) _MaxLogExposureOffset = Schema.GetOffset(0x5DBC28C1DC5D3ED6);
-            return ref _Handle.AsRef<float>(_MaxLogExposureOffset);
+            return ref _Handle.AsRef<float>(_MaxLogExposureOffset.Value);
         }
     }
-    private static nint _MinExposureOffset = -1;
+    internal static readonly LazySchema _MinExposureOffset = new(0x5DBC28C122FAB634);
 
     public ref float MinExposure
     {
         get
         {
-            if (_MinExposureOffset == -1) _MinExposureOffset = Schema.GetOffset(0x5DBC28C122FAB634);
-            return ref _Handle.AsRef<float>(_MinExposureOffset);
+            return ref _Handle.AsRef<float>(_MinExposureOffset.Value);
         }
     }
-    private static nint _MaxExposureOffset = -1;
+    internal static readonly LazySchema _MaxExposureOffset = new(0x5DBC28C15D4951D6);
 
     public ref float MaxExposure
     {
         get
         {
-            if (_MaxExposureOffset == -1) _MaxExposureOffset = Schema.GetOffset(0x5DBC28C15D4951D6);
-            return ref _Handle.AsRef<float>(_MaxExposureOffset);
+            return ref _Handle.AsRef<float>(_MaxExposureOffset.Value);
         }
     }
-    private static nint _ExposureCompensationOffset = -1;
+    internal static readonly LazySchema _ExposureCompensationOffset = new(0x5DBC28C16EC15498);
 
     public ref float ExposureCompensation
     {
         get
         {
-            if (_ExposureCompensationOffset == -1) _ExposureCompensationOffset = Schema.GetOffset(0x5DBC28C16EC15498);
-            return ref _Handle.AsRef<float>(_ExposureCompensationOffset);
+            return ref _Handle.AsRef<float>(_ExposureCompensationOffset.Value);
         }
     }
-    private static nint _ExposureFadeSpeedUpOffset = -1;
+    internal static readonly LazySchema _ExposureFadeSpeedUpOffset = new(0x5DBC28C19789BBB6);
 
     public ref float ExposureFadeSpeedUp
     {
         get
         {
-            if (_ExposureFadeSpeedUpOffset == -1) _ExposureFadeSpeedUpOffset = Schema.GetOffset(0x5DBC28C19789BBB6);
-            return ref _Handle.AsRef<float>(_ExposureFadeSpeedUpOffset);
+            return ref _Handle.AsRef<float>(_ExposureFadeSpeedUpOffset.Value);
         }
     }
-    private static nint _ExposureFadeSpeedDownOffset = -1;
+    internal static readonly LazySchema _ExposureFadeSpeedDownOffset = new(0x5DBC28C154685D1F);
 
     public ref float ExposureFadeSpeedDown
     {
         get
         {
-            if (_ExposureFadeSpeedDownOffset == -1) _ExposureFadeSpeedDownOffset = Schema.GetOffset(0x5DBC28C154685D1F);
-            return ref _Handle.AsRef<float>(_ExposureFadeSpeedDownOffset);
+            return ref _Handle.AsRef<float>(_ExposureFadeSpeedDownOffset.Value);
         }
     }
-    private static nint _TonemapEVSmoothingRangeOffset = -1;
+    internal static readonly LazySchema _TonemapEVSmoothingRangeOffset = new(0x5DBC28C19C2546CB);
 
     public ref float TonemapEVSmoothingRange
     {
         get
         {
-            if (_TonemapEVSmoothingRangeOffset == -1) _TonemapEVSmoothingRangeOffset = Schema.GetOffset(0x5DBC28C19C2546CB);
-            return ref _Handle.AsRef<float>(_TonemapEVSmoothingRangeOffset);
+            return ref _Handle.AsRef<float>(_TonemapEVSmoothingRangeOffset.Value);
         }
     }
-    private static nint _MasterOffset = -1;
+    internal static readonly LazySchema _MasterOffset = new(0x5DBC28C15AFF9193);
 
     public ref bool Master
     {
         get
         {
-            if (_MasterOffset == -1) _MasterOffset = Schema.GetOffset(0x5DBC28C15AFF9193);
-            return ref _Handle.AsRef<bool>(_MasterOffset);
+            return ref _Handle.AsRef<bool>(_MasterOffset.Value);
         }
     }
-    private static nint _ExposureControlOffset = -1;
+    internal static readonly LazySchema _ExposureControlOffset = new(0x5DBC28C12C195925);
 
     public ref bool ExposureControl
     {
         get
         {
-            if (_ExposureControlOffset == -1) _ExposureControlOffset = Schema.GetOffset(0x5DBC28C12C195925);
-            return ref _Handle.AsRef<bool>(_ExposureControlOffset);
+            return ref _Handle.AsRef<bool>(_ExposureControlOffset.Value);
         }
     }
 

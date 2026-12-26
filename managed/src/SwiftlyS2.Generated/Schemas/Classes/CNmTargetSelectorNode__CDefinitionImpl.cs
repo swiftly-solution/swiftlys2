@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
 {
     public CNmTargetSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionNodeIndicesOffset = -1;
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0xFEF535E9DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
     {
         get
         {
-            if (_OptionNodeIndicesOffset == -1) _OptionNodeIndicesOffset = Schema.GetOffset(0xFEF535E9DA97B15D);
             var instance = _OptionNodeIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OptionNodeIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _OptionNodeIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _OrientationScoreWeightOffset = -1;
+    internal static readonly LazySchema _OrientationScoreWeightOffset = new(0xFEF535E984AD2F6B);
 
     public ref float OrientationScoreWeight
     {
         get
         {
-            if (_OrientationScoreWeightOffset == -1) _OrientationScoreWeightOffset = Schema.GetOffset(0xFEF535E984AD2F6B);
-            return ref _Handle.AsRef<float>(_OrientationScoreWeightOffset);
+            return ref _Handle.AsRef<float>(_OrientationScoreWeightOffset.Value);
         }
     }
-    private static nint _PositionScoreWeightOffset = -1;
+    internal static readonly LazySchema _PositionScoreWeightOffset = new(0xFEF535E9DD432F1E);
 
     public ref float PositionScoreWeight
     {
         get
         {
-            if (_PositionScoreWeightOffset == -1) _PositionScoreWeightOffset = Schema.GetOffset(0xFEF535E9DD432F1E);
-            return ref _Handle.AsRef<float>(_PositionScoreWeightOffset);
+            return ref _Handle.AsRef<float>(_PositionScoreWeightOffset.Value);
         }
     }
-    private static nint _ParameterNodeIdxOffset = -1;
+    internal static readonly LazySchema _ParameterNodeIdxOffset = new(0xFEF535E966C6F2AB);
 
     public ref short ParameterNodeIdx
     {
         get
         {
-            if (_ParameterNodeIdxOffset == -1) _ParameterNodeIdxOffset = Schema.GetOffset(0xFEF535E966C6F2AB);
-            return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset.Value);
         }
     }
-    private static nint _IgnoreInvalidOptionsOffset = -1;
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xFEF535E9507C679C);
 
     public ref bool IgnoreInvalidOptions
     {
         get
         {
-            if (_IgnoreInvalidOptionsOffset == -1) _IgnoreInvalidOptionsOffset = Schema.GetOffset(0xFEF535E9507C679C);
-            return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset.Value);
         }
     }
-    private static nint _IsWorldSpaceTargetOffset = -1;
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xFEF535E9B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {
         get
         {
-            if (_IsWorldSpaceTargetOffset == -1) _IsWorldSpaceTargetOffset = Schema.GetOffset(0xFEF535E9B81D53F2);
-            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset.Value);
         }
     }
-    private static nint _AlignmentBoneIDOffset = -1;
+    internal static readonly LazySchema _AlignmentBoneIDOffset = new(0xFEF535E9491318B5);
 
     public ref CGlobalSymbol AlignmentBoneID
     {
         get
         {
-            if (_AlignmentBoneIDOffset == -1) _AlignmentBoneIDOffset = Schema.GetOffset(0xFEF535E9491318B5);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AlignmentBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AlignmentBoneIDOffset.Value);
         }
     }
 

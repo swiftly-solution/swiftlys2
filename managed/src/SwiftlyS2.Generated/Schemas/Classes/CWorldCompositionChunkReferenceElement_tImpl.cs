@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class CWorldCompositionChunkReferenceElement_tImpl : SchemaClas
 {
     public CWorldCompositionChunkReferenceElement_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StrMapToLoadOffset = -1;
+    internal static readonly LazySchema _StrMapToLoadOffset = new(0x9B80004DE87F0C1B);
 
     public string StrMapToLoad
     {
         get
         {
-            if (_StrMapToLoadOffset == -1) _StrMapToLoadOffset = Schema.GetOffset(0x9B80004DE87F0C1B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMapToLoadOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMapToLoadOffset.Value));
         }
         set
         {
-            if (_StrMapToLoadOffset == -1) _StrMapToLoadOffset = Schema.GetOffset(0x9B80004DE87F0C1B);
-            Schema.SetCUtlString(_Handle, _StrMapToLoadOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMapToLoadOffset.Value, value);
         }
     }
-    private static nint _StrLandmarkNameOffset = -1;
+    internal static readonly LazySchema _StrLandmarkNameOffset = new(0x9B80004DE0BB30D3);
 
     public string StrLandmarkName
     {
         get
         {
-            if (_StrLandmarkNameOffset == -1) _StrLandmarkNameOffset = Schema.GetOffset(0x9B80004DE0BB30D3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrLandmarkNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrLandmarkNameOffset.Value));
         }
         set
         {
-            if (_StrLandmarkNameOffset == -1) _StrLandmarkNameOffset = Schema.GetOffset(0x9B80004DE0BB30D3);
-            Schema.SetCUtlString(_Handle, _StrLandmarkNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrLandmarkNameOffset.Value, value);
         }
     }
 

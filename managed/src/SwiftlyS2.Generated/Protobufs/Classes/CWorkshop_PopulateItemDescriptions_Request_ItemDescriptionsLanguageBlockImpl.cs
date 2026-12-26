@@ -13,7 +13,7 @@ internal class CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLangua
     }
 
     public string Language
-    { get => Accessor.GetString("language"); set => Accessor.SetString("language", value); }
+    { get => Accessor.GetString(1 /* language */); set => Accessor.SetString(1 /* language */, value); }
     public IProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription> Descriptions
-    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription>(Accessor, "descriptions"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription>(Accessor, 2 /* descriptions */); }
+}

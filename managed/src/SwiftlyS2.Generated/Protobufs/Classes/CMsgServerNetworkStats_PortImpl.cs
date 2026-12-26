@@ -13,7 +13,7 @@ internal class CMsgServerNetworkStats_PortImpl : TypedProtobuf<CMsgServerNetwork
     }
 
     public int Port
-    { get => Accessor.GetInt32("port"); set => Accessor.SetInt32("port", value); }
+    { get => Accessor.GetInt32(1 /* port */); set => Accessor.SetInt32(1 /* port */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
-}
+    { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
+}

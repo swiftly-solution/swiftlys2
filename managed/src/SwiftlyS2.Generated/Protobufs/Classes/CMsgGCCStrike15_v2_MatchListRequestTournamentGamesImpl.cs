@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_MatchListRequestTournamentGamesImpl : TypedPro
     }
 
     public int Eventid
-    { get => Accessor.GetInt32("eventid"); set => Accessor.SetInt32("eventid", value); }
-}
+    { get => Accessor.GetInt32(1 /* eventid */); set => Accessor.SetInt32(1 /* eventid */, value); }
+}

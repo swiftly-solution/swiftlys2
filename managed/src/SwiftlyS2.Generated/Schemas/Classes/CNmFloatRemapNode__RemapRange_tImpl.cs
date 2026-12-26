@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmFloatRemapNode__RemapRange_tImpl : SchemaClass, CNmFlo
 {
     public CNmFloatRemapNode__RemapRange_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BeginOffset = -1;
+    internal static readonly LazySchema _BeginOffset = new(0x35C6A3517504C130);
 
     public ref float Begin
     {
         get
         {
-            if (_BeginOffset == -1) _BeginOffset = Schema.GetOffset(0x35C6A3517504C130);
-            return ref _Handle.AsRef<float>(_BeginOffset);
+            return ref _Handle.AsRef<float>(_BeginOffset.Value);
         }
     }
-    private static nint _EndOffset = -1;
+    internal static readonly LazySchema _EndOffset = new(0x35C6A3519616A27C);
 
     public ref float End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0x35C6A3519616A27C);
-            return ref _Handle.AsRef<float>(_EndOffset);
+            return ref _Handle.AsRef<float>(_EndOffset.Value);
         }
     }
 

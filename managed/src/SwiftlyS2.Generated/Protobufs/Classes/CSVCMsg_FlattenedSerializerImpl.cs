@@ -13,11 +13,11 @@ internal class CSVCMsg_FlattenedSerializerImpl : NetMessage<CSVCMsg_FlattenedSer
     }
 
     public IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t> Serializers
-    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t>(Accessor, "serializers"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t>(Accessor, 1 /* serializers */); }
     public IProtobufRepeatedFieldValueType<string> Symbols
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "symbols"); }
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* symbols */); }
     public IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t> Fields
-    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t>(Accessor, "fields"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t>(Accessor, 3 /* fields */); }
     public ProtoCoordSizeParams_t CoordSizeParams
-    { get => new ProtoCoordSizeParams_tImpl(NativeNetMessages.GetNestedMessage(Address, "coord_size_params"), false); }
-}
+    { get => new ProtoCoordSizeParams_tImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* coord_size_params */), false); }
+}

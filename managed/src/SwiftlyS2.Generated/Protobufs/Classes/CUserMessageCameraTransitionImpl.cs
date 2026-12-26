@@ -13,9 +13,9 @@ internal class CUserMessageCameraTransitionImpl : NetMessage<CUserMessageCameraT
     }
 
     public uint CameraType
-    { get => Accessor.GetUInt32("camera_type"); set => Accessor.SetUInt32("camera_type", value); }
+    { get => Accessor.GetUInt32(1 /* camera_type */); set => Accessor.SetUInt32(1 /* camera_type */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(2 /* duration */); set => Accessor.SetFloat(2 /* duration */, value); }
     public CUserMessageCameraTransition_Transition_DataDriven ParamsDataDriven
-    { get => new CUserMessageCameraTransition_Transition_DataDrivenImpl(NativeNetMessages.GetNestedMessage(Address, "params_data_driven"), false); }
-}
+    { get => new CUserMessageCameraTransition_Transition_DataDrivenImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* params_data_driven */), false); }
+}

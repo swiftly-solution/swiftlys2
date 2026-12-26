@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocTargetWarpNode__CDataImpl : CNmGraphDocVariati
 {
     public CNmGraphDocTargetWarpNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _StrAlignmentBoneNameOffset = -1;
+    internal static readonly LazySchema _StrAlignmentBoneNameOffset = new(0x740A9913788CAA2C);
 
     public ref CGlobalSymbol StrAlignmentBoneName
     {
         get
         {
-            if (_StrAlignmentBoneNameOffset == -1) _StrAlignmentBoneNameOffset = Schema.GetOffset(0x740A9913788CAA2C);
-            return ref _Handle.AsRef<CGlobalSymbol>(_StrAlignmentBoneNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_StrAlignmentBoneNameOffset.Value);
         }
     }
 

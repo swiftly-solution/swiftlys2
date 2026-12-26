@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetMaterialOverrideImpl : TypedProtobuf<
     }
 
     public string MaterialName
-    { get => Accessor.GetString("material_name"); set => Accessor.SetString("material_name", value); }
+    { get => Accessor.GetString(1 /* material_name */); set => Accessor.SetString(1 /* material_name */, value); }
     public bool IncludeChildren
-    { get => Accessor.GetBool("include_children"); set => Accessor.SetBool("include_children", value); }
-}
+    { get => Accessor.GetBool(2 /* include_children */); set => Accessor.SetBool(2 /* include_children */, value); }
+}

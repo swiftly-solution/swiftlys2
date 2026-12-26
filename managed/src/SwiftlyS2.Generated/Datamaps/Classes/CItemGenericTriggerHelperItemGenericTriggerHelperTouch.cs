@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemGenericTriggerHelperItemGenericTriggerHelperTouch()
     {
-        CItemGenericTriggerHelperItemGenericTriggerHelperTouchHookGuid = CItemGenericTriggerHelperItemGenericTriggerHelperTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(a1, () => next()(a1)));
+        CItemGenericTriggerHelperItemGenericTriggerHelperTouchHookGuid = CItemGenericTriggerHelperItemGenericTriggerHelperTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(a1, next));
         return CItemGenericTriggerHelperItemGenericTriggerHelperTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(nint a1, Action callOriginal)
+    private static void CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(nint a1, Func<CItemGenericTriggerHelperItemGenericTriggerHelperTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CItemGenericTriggerHelper>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CItemGenericTriggerHelper ?? Helper.AsSchema<CItemGenericTriggerHelper>(a1);
 
             var preCtx = new CItemGenericTriggerHelperItemGenericTriggerHelperTouchPreContext { SchemaObject = schemaObject };
             InvokeCItemGenericTriggerHelperItemGenericTriggerHelperTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemGenericTriggerHelperItemGenericTriggerHelperTouchPostContext { SchemaObject = schemaObject };
             InvokeCItemGenericTriggerHelperItemGenericTriggerHelperTouchPost(ref postCtx);

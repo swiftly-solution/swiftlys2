@@ -13,7 +13,7 @@ internal class CGameServers_AggregationQuery_RequestImpl : TypedProtobuf<CGameSe
     }
 
     public string Filter
-    { get => Accessor.GetString("filter"); set => Accessor.SetString("filter", value); }
+    { get => Accessor.GetString(1 /* filter */); set => Accessor.SetString(1 /* filter */, value); }
     public IProtobufRepeatedFieldValueType<string> GroupFields
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "group_fields"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 3 /* group_fields */); }
+}

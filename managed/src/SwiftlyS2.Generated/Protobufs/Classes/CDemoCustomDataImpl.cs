@@ -13,7 +13,7 @@ internal class CDemoCustomDataImpl : TypedProtobuf<CDemoCustomData>, CDemoCustom
     }
 
     public int CallbackIndex
-    { get => Accessor.GetInt32("callback_index"); set => Accessor.SetInt32("callback_index", value); }
+    { get => Accessor.GetInt32(1 /* callback_index */); set => Accessor.SetInt32(1 /* callback_index */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(2 /* data */); set => Accessor.SetBytes(2 /* data */, value); }
+}

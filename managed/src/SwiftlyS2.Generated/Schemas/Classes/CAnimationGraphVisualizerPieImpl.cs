@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CAnimationGraphVisualizerPieImpl : CAnimationGraphVisuali
 {
     public CAnimationGraphVisualizerPieImpl(nint handle) : base(handle) { }
 
-    private static nint _WsCenterOffset = -1;
+    internal static readonly LazySchema _WsCenterOffset = new(0x152844C290A3905E);
 
     public ref Vector WsCenter
     {
         get
         {
-            if (_WsCenterOffset == -1) _WsCenterOffset = Schema.GetOffset(0x152844C290A3905E);
-            return ref _Handle.AsRef<Vector>(_WsCenterOffset);
+            return ref _Handle.AsRef<Vector>(_WsCenterOffset.Value);
         }
     }
-    private static nint _WsStartOffset = -1;
+    internal static readonly LazySchema _WsStartOffset = new(0x152844C2EFF42149);
 
     public ref Vector WsStart
     {
         get
         {
-            if (_WsStartOffset == -1) _WsStartOffset = Schema.GetOffset(0x152844C2EFF42149);
-            return ref _Handle.AsRef<Vector>(_WsStartOffset);
+            return ref _Handle.AsRef<Vector>(_WsStartOffset.Value);
         }
     }
-    private static nint _WsEndOffset = -1;
+    internal static readonly LazySchema _WsEndOffset = new(0x152844C280C1EC98);
 
     public ref Vector WsEnd
     {
         get
         {
-            if (_WsEndOffset == -1) _WsEndOffset = Schema.GetOffset(0x152844C280C1EC98);
-            return ref _Handle.AsRef<Vector>(_WsEndOffset);
+            return ref _Handle.AsRef<Vector>(_WsEndOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0x152844C2D7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x152844C2D7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
 

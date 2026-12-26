@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CLogicAutosaveImpl : CLogicalEntityImpl, CLogicAutosave
 {
     public CLogicAutosaveImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceNewLevelUnitOffset = -1;
+    internal static readonly LazySchema _ForceNewLevelUnitOffset = new(0xE30CCBF21473BFDE);
 
     public ref bool ForceNewLevelUnit
     {
         get
         {
-            if (_ForceNewLevelUnitOffset == -1) _ForceNewLevelUnitOffset = Schema.GetOffset(0xE30CCBF21473BFDE);
-            return ref _Handle.AsRef<bool>(_ForceNewLevelUnitOffset);
+            return ref _Handle.AsRef<bool>(_ForceNewLevelUnitOffset.Value);
         }
     }
-    private static nint _MinHitPointsOffset = -1;
+    internal static readonly LazySchema _MinHitPointsOffset = new(0xE30CCBF22C7E0C57);
 
     public ref int MinHitPoints
     {
         get
         {
-            if (_MinHitPointsOffset == -1) _MinHitPointsOffset = Schema.GetOffset(0xE30CCBF22C7E0C57);
-            return ref _Handle.AsRef<int>(_MinHitPointsOffset);
+            return ref _Handle.AsRef<int>(_MinHitPointsOffset.Value);
         }
     }
-    private static nint _MinHitPointsToCommitOffset = -1;
+    internal static readonly LazySchema _MinHitPointsToCommitOffset = new(0xE30CCBF23AAC1C7F);
 
     public ref int MinHitPointsToCommit
     {
         get
         {
-            if (_MinHitPointsToCommitOffset == -1) _MinHitPointsToCommitOffset = Schema.GetOffset(0xE30CCBF23AAC1C7F);
-            return ref _Handle.AsRef<int>(_MinHitPointsToCommitOffset);
+            return ref _Handle.AsRef<int>(_MinHitPointsToCommitOffset.Value);
         }
     }
 

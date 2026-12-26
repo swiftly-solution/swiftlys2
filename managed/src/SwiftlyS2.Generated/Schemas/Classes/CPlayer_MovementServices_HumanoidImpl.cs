@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
 {
     public CPlayer_MovementServices_HumanoidImpl(nint handle) : base(handle) { }
 
-    private static nint _StepSoundTimeOffset = -1;
+    internal static readonly LazySchema _StepSoundTimeOffset = new(0xB65FEA796DEC5F7D);
 
     public ref float StepSoundTime
     {
         get
         {
-            if (_StepSoundTimeOffset == -1) _StepSoundTimeOffset = Schema.GetOffset(0xB65FEA796DEC5F7D);
-            return ref _Handle.AsRef<float>(_StepSoundTimeOffset);
+            return ref _Handle.AsRef<float>(_StepSoundTimeOffset.Value);
         }
     }
-    private static nint _FallVelocityOffset = -1;
+    internal static readonly LazySchema _FallVelocityOffset = new(0xB65FEA796D8D7D9D);
 
     public ref float FallVelocity
     {
         get
         {
-            if (_FallVelocityOffset == -1) _FallVelocityOffset = Schema.GetOffset(0xB65FEA796D8D7D9D);
-            return ref _Handle.AsRef<float>(_FallVelocityOffset);
+            return ref _Handle.AsRef<float>(_FallVelocityOffset.Value);
         }
     }
-    private static nint _GroundNormalOffset = -1;
+    internal static readonly LazySchema _GroundNormalOffset = new(0xB65FEA79ED2C77CD);
 
     public ref Vector GroundNormal
     {
         get
         {
-            if (_GroundNormalOffset == -1) _GroundNormalOffset = Schema.GetOffset(0xB65FEA79ED2C77CD);
-            return ref _Handle.AsRef<Vector>(_GroundNormalOffset);
+            return ref _Handle.AsRef<Vector>(_GroundNormalOffset.Value);
         }
     }
-    private static nint _SurfaceFrictionOffset = -1;
+    internal static readonly LazySchema _SurfaceFrictionOffset = new(0xB65FEA792BCEE768);
 
     public ref float SurfaceFriction
     {
         get
         {
-            if (_SurfaceFrictionOffset == -1) _SurfaceFrictionOffset = Schema.GetOffset(0xB65FEA792BCEE768);
-            return ref _Handle.AsRef<float>(_SurfaceFrictionOffset);
+            return ref _Handle.AsRef<float>(_SurfaceFrictionOffset.Value);
         }
     }
-    private static nint _SurfacePropsOffset = -1;
+    internal static readonly LazySchema _SurfacePropsOffset = new(0xB65FEA7974007B42);
 
     public ref CUtlStringToken SurfaceProps
     {
         get
         {
-            if (_SurfacePropsOffset == -1) _SurfacePropsOffset = Schema.GetOffset(0xB65FEA7974007B42);
-            return ref _Handle.AsRef<CUtlStringToken>(_SurfacePropsOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_SurfacePropsOffset.Value);
         }
     }
-    private static nint _StepsideOffset = -1;
+    internal static readonly LazySchema _StepsideOffset = new(0xB65FEA7919FC0520);
 
     public ref int Stepside
     {
         get
         {
-            if (_StepsideOffset == -1) _StepsideOffset = Schema.GetOffset(0xB65FEA7919FC0520);
-            return ref _Handle.AsRef<int>(_StepsideOffset);
+            return ref _Handle.AsRef<int>(_StepsideOffset.Value);
         }
     }
-    private static nint _SmoothedVelocityOffset = -1;
+    internal static readonly LazySchema _SmoothedVelocityOffset = new(0xB65FEA7999186E1D);
 
     public ref Vector SmoothedVelocity
     {
         get
         {
-            if (_SmoothedVelocityOffset == -1) _SmoothedVelocityOffset = Schema.GetOffset(0xB65FEA7999186E1D);
-            return ref _Handle.AsRef<Vector>(_SmoothedVelocityOffset);
+            return ref _Handle.AsRef<Vector>(_SmoothedVelocityOffset.Value);
         }
     }
 

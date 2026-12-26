@@ -12,4 +12,4 @@ internal class NetMessagePacketEndImpl : TypedProtobuf<NetMessagePacketEnd>, Net
     {
     }
 
-}
+}

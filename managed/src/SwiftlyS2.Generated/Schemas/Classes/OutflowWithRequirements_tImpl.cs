@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class OutflowWithRequirements_tImpl : SchemaClass, OutflowWithR
 {
     public OutflowWithRequirements_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ConnectionOffset = -1;
+    internal static readonly LazySchema _ConnectionOffset = new(0x5BFC4DD4D4CD5F59);
     private CPulse_OutflowConnectionImpl? _ConnectionInstance;
 
     public CPulse_OutflowConnection Connection
     {
         get
         {
-            if (_ConnectionOffset == -1) _ConnectionOffset = Schema.GetOffset(0x5BFC4DD4D4CD5F59);
             var instance = _ConnectionInstance ??= new CPulse_OutflowConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _ConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _ConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _DestinationFlowNodeIDOffset = -1;
+    internal static readonly LazySchema _DestinationFlowNodeIDOffset = new(0x5BFC4DD4C986A186);
     private PulseDocNodeID_tImpl? _DestinationFlowNodeIDInstance;
 
     public PulseDocNodeID_t DestinationFlowNodeID
     {
         get
         {
-            if (_DestinationFlowNodeIDOffset == -1) _DestinationFlowNodeIDOffset = Schema.GetOffset(0x5BFC4DD4C986A186);
             var instance = _DestinationFlowNodeIDInstance ??= new PulseDocNodeID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DestinationFlowNodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _DestinationFlowNodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _RequirementNodeIDsOffset = -1;
+    internal static readonly LazySchema _RequirementNodeIDsOffset = new(0x5BFC4DD47DAC9EFE);
 
     public ref CUtlVector<PulseDocNodeID_t> RequirementNodeIDs
     {
         get
         {
-            if (_RequirementNodeIDsOffset == -1) _RequirementNodeIDsOffset = Schema.GetOffset(0x5BFC4DD47DAC9EFE);
-            return ref _Handle.AsRef<CUtlVector<PulseDocNodeID_t>>(_RequirementNodeIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<PulseDocNodeID_t>>(_RequirementNodeIDsOffset.Value);
         }
     }
-    private static nint _CursorStateBlockIndexOffset = -1;
+    internal static readonly LazySchema _CursorStateBlockIndexOffset = new(0x5BFC4DD46CECC07B);
 
     public ref CUtlVector<int> CursorStateBlockIndex
     {
         get
         {
-            if (_CursorStateBlockIndexOffset == -1) _CursorStateBlockIndexOffset = Schema.GetOffset(0x5BFC4DD46CECC07B);
-            return ref _Handle.AsRef<CUtlVector<int>>(_CursorStateBlockIndexOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_CursorStateBlockIndexOffset.Value);
         }
     }
 

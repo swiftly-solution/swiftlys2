@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class RnNode_tImpl : SchemaClass, RnNode_t
 {
     public RnNode_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    internal static readonly LazySchema _MinOffset = new(0x7C7D54E2F4B0AA63);
 
     public ref Vector Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x7C7D54E2F4B0AA63);
-            return ref _Handle.AsRef<Vector>(_MinOffset);
+            return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static nint _ChildrenOffset = -1;
+    internal static readonly LazySchema _ChildrenOffset = new(0x7C7D54E2D0F4635E);
 
     public ref uint Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0x7C7D54E2D0F4635E);
-            return ref _Handle.AsRef<uint>(_ChildrenOffset);
+            return ref _Handle.AsRef<uint>(_ChildrenOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    internal static readonly LazySchema _MaxOffset = new(0x7C7D54E2EAC4225D);
 
     public ref Vector Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x7C7D54E2EAC4225D);
-            return ref _Handle.AsRef<Vector>(_MaxOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static nint _TriangleOffsetOffset = -1;
+    internal static readonly LazySchema _TriangleOffsetOffset = new(0x7C7D54E2AFE22CE6);
 
     public ref uint TriangleOffset
     {
         get
         {
-            if (_TriangleOffsetOffset == -1) _TriangleOffsetOffset = Schema.GetOffset(0x7C7D54E2AFE22CE6);
-            return ref _Handle.AsRef<uint>(_TriangleOffsetOffset);
+            return ref _Handle.AsRef<uint>(_TriangleOffsetOffset.Value);
         }
     }
 

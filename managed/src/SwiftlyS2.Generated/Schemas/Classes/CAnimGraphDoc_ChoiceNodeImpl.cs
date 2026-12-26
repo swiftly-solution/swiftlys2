@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
 {
     public CAnimGraphDoc_ChoiceNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildrenOffset = -1;
+    internal static readonly LazySchema _ChildrenOffset = new(0xC9A59E617415FA72);
 
     public ref CUtlVector<CChoiceNodeChild> Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0xC9A59E617415FA72);
-            return ref _Handle.AsRef<CUtlVector<CChoiceNodeChild>>(_ChildrenOffset);
+            return ref _Handle.AsRef<CUtlVector<CChoiceNodeChild>>(_ChildrenOffset.Value);
         }
     }
-    private static nint _SeedOffset = -1;
+    internal static readonly LazySchema _SeedOffset = new(0xC9A59E610E20ED4C);
 
     public ref int Seed
     {
         get
         {
-            if (_SeedOffset == -1) _SeedOffset = Schema.GetOffset(0xC9A59E610E20ED4C);
-            return ref _Handle.AsRef<int>(_SeedOffset);
+            return ref _Handle.AsRef<int>(_SeedOffset.Value);
         }
     }
-    private static nint _ChoiceMethodOffset = -1;
+    internal static readonly LazySchema _ChoiceMethodOffset = new(0xC9A59E614E106F5B);
 
     public ref ChoiceMethod ChoiceMethod
     {
         get
         {
-            if (_ChoiceMethodOffset == -1) _ChoiceMethodOffset = Schema.GetOffset(0xC9A59E614E106F5B);
-            return ref _Handle.AsRef<ChoiceMethod>(_ChoiceMethodOffset);
+            return ref _Handle.AsRef<ChoiceMethod>(_ChoiceMethodOffset.Value);
         }
     }
-    private static nint _ChoiceChangeMethodOffset = -1;
+    internal static readonly LazySchema _ChoiceChangeMethodOffset = new(0xC9A59E61265F1E7F);
 
     public ref ChoiceChangeMethod ChoiceChangeMethod
     {
         get
         {
-            if (_ChoiceChangeMethodOffset == -1) _ChoiceChangeMethodOffset = Schema.GetOffset(0xC9A59E61265F1E7F);
-            return ref _Handle.AsRef<ChoiceChangeMethod>(_ChoiceChangeMethodOffset);
+            return ref _Handle.AsRef<ChoiceChangeMethod>(_ChoiceChangeMethodOffset.Value);
         }
     }
-    private static nint _BlendMethodOffset = -1;
+    internal static readonly LazySchema _BlendMethodOffset = new(0xC9A59E61FF929529);
 
     public ref ChoiceBlendMethod BlendMethod
     {
         get
         {
-            if (_BlendMethodOffset == -1) _BlendMethodOffset = Schema.GetOffset(0xC9A59E61FF929529);
-            return ref _Handle.AsRef<ChoiceBlendMethod>(_BlendMethodOffset);
+            return ref _Handle.AsRef<ChoiceBlendMethod>(_BlendMethodOffset.Value);
         }
     }
-    private static nint _BlendTimeOffset = -1;
+    internal static readonly LazySchema _BlendTimeOffset = new(0xC9A59E6173D026B1);
 
     public ref float BlendTime
     {
         get
         {
-            if (_BlendTimeOffset == -1) _BlendTimeOffset = Schema.GetOffset(0xC9A59E6173D026B1);
-            return ref _Handle.AsRef<float>(_BlendTimeOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static nint _CrossFadeOffset = -1;
+    internal static readonly LazySchema _CrossFadeOffset = new(0xC9A59E6164BEC665);
 
     public ref bool CrossFade
     {
         get
         {
-            if (_CrossFadeOffset == -1) _CrossFadeOffset = Schema.GetOffset(0xC9A59E6164BEC665);
-            return ref _Handle.AsRef<bool>(_CrossFadeOffset);
+            return ref _Handle.AsRef<bool>(_CrossFadeOffset.Value);
         }
     }
-    private static nint _ResetChosenOffset = -1;
+    internal static readonly LazySchema _ResetChosenOffset = new(0xC9A59E612FFC43FA);
 
     public ref bool ResetChosen
     {
         get
         {
-            if (_ResetChosenOffset == -1) _ResetChosenOffset = Schema.GetOffset(0xC9A59E612FFC43FA);
-            return ref _Handle.AsRef<bool>(_ResetChosenOffset);
+            return ref _Handle.AsRef<bool>(_ResetChosenOffset.Value);
         }
     }
-    private static nint _DontResetSameSelectionOffset = -1;
+    internal static readonly LazySchema _DontResetSameSelectionOffset = new(0xC9A59E61B9EC0773);
 
     public ref bool DontResetSameSelection
     {
         get
         {
-            if (_DontResetSameSelectionOffset == -1) _DontResetSameSelectionOffset = Schema.GetOffset(0xC9A59E61B9EC0773);
-            return ref _Handle.AsRef<bool>(_DontResetSameSelectionOffset);
+            return ref _Handle.AsRef<bool>(_DontResetSameSelectionOffset.Value);
         }
     }
 

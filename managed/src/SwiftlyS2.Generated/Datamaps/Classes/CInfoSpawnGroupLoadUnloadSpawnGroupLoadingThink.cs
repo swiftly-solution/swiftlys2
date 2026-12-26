@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCInfoSpawnGroupLoadUnloadSpawnGroupLoadingThink()
     {
-        CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkHookGuid = CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkGetUnmanagedFunction().AddHook(next => (a1) => CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(a1, () => next()(a1)));
+        CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkHookGuid = CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkGetUnmanagedFunction().AddHook(next => (a1) => CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(a1, next));
         return CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(nint a1, Action callOriginal)
+    private static void CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(nint a1, Func<CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CInfoSpawnGroupLoadUnload>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CInfoSpawnGroupLoadUnload ?? Helper.AsSchema<CInfoSpawnGroupLoadUnload>(a1);
 
             var preCtx = new CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPreContext { SchemaObject = schemaObject };
             InvokeCInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPostContext { SchemaObject = schemaObject };
             InvokeCInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPost(ref postCtx);

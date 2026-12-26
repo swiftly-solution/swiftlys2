@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_CommandContextImpl : SchemaClass, C_CommandContext
 {
     public C_CommandContextImpl(nint handle) : base(handle) { }
 
-    private static nint _NeedsprocessingOffset = -1;
+    internal static readonly LazySchema _NeedsprocessingOffset = new(0x3A6A8A875B2C2AD1);
 
     public ref bool Needsprocessing
     {
         get
         {
-            if (_NeedsprocessingOffset == -1) _NeedsprocessingOffset = Schema.GetOffset(0x3A6A8A875B2C2AD1);
-            return ref _Handle.AsRef<bool>(_NeedsprocessingOffset);
+            return ref _Handle.AsRef<bool>(_NeedsprocessingOffset.Value);
         }
     }
-    private static nint _Command_numberOffset = -1;
+    internal static readonly LazySchema _Command_numberOffset = new(0x3A6A8A87C6348ED6);
 
     public ref int Command_number
     {
         get
         {
-            if (_Command_numberOffset == -1) _Command_numberOffset = Schema.GetOffset(0x3A6A8A87C6348ED6);
-            return ref _Handle.AsRef<int>(_Command_numberOffset);
+            return ref _Handle.AsRef<int>(_Command_numberOffset.Value);
         }
     }
 

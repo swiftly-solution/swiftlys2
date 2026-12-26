@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,106 +17,97 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
 {
     public C_OP_RenderScreenShakeImpl(nint handle) : base(handle) { }
 
-    private static nint _DurationScaleOffset = -1;
+    internal static readonly LazySchema _DurationScaleOffset = new(0x37508849776D4203);
 
     public ref float DurationScale
     {
         get
         {
-            if (_DurationScaleOffset == -1) _DurationScaleOffset = Schema.GetOffset(0x37508849776D4203);
-            return ref _Handle.AsRef<float>(_DurationScaleOffset);
+            return ref _Handle.AsRef<float>(_DurationScaleOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x37508849A7A20159);
 
     public ref float RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x37508849A7A20159);
-            return ref _Handle.AsRef<float>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static nint _FrequencyScaleOffset = -1;
+    internal static readonly LazySchema _FrequencyScaleOffset = new(0x375088494B5C34F7);
 
     public ref float FrequencyScale
     {
         get
         {
-            if (_FrequencyScaleOffset == -1) _FrequencyScaleOffset = Schema.GetOffset(0x375088494B5C34F7);
-            return ref _Handle.AsRef<float>(_FrequencyScaleOffset);
+            return ref _Handle.AsRef<float>(_FrequencyScaleOffset.Value);
         }
     }
-    private static nint _AmplitudeScaleOffset = -1;
+    internal static readonly LazySchema _AmplitudeScaleOffset = new(0x37508849BF90DF5A);
 
     public ref float AmplitudeScale
     {
         get
         {
-            if (_AmplitudeScaleOffset == -1) _AmplitudeScaleOffset = Schema.GetOffset(0x37508849BF90DF5A);
-            return ref _Handle.AsRef<float>(_AmplitudeScaleOffset);
+            return ref _Handle.AsRef<float>(_AmplitudeScaleOffset.Value);
         }
     }
-    private static nint _RadiusFieldOffset = -1;
+    internal static readonly LazySchema _RadiusFieldOffset = new(0x375088494B15FC11);
     private ParticleAttributeIndex_tImpl? _RadiusFieldInstance;
 
     public ParticleAttributeIndex_t RadiusField
     {
         get
         {
-            if (_RadiusFieldOffset == -1) _RadiusFieldOffset = Schema.GetOffset(0x375088494B15FC11);
             var instance = _RadiusFieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusFieldOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusFieldOffset.Value);
             return instance;
         }
     }
-    private static nint _DurationFieldOffset = -1;
+    internal static readonly LazySchema _DurationFieldOffset = new(0x37508849B21EDAAB);
     private ParticleAttributeIndex_tImpl? _DurationFieldInstance;
 
     public ParticleAttributeIndex_t DurationField
     {
         get
         {
-            if (_DurationFieldOffset == -1) _DurationFieldOffset = Schema.GetOffset(0x37508849B21EDAAB);
             var instance = _DurationFieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DurationFieldOffset);
+            instance.DangerousSetHandle(_Handle + _DurationFieldOffset.Value);
             return instance;
         }
     }
-    private static nint _FrequencyFieldOffset = -1;
+    internal static readonly LazySchema _FrequencyFieldOffset = new(0x37508849DDA055AF);
     private ParticleAttributeIndex_tImpl? _FrequencyFieldInstance;
 
     public ParticleAttributeIndex_t FrequencyField
     {
         get
         {
-            if (_FrequencyFieldOffset == -1) _FrequencyFieldOffset = Schema.GetOffset(0x37508849DDA055AF);
             var instance = _FrequencyFieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FrequencyFieldOffset);
+            instance.DangerousSetHandle(_Handle + _FrequencyFieldOffset.Value);
             return instance;
         }
     }
-    private static nint _AmplitudeFieldOffset = -1;
+    internal static readonly LazySchema _AmplitudeFieldOffset = new(0x37508849F8F54FD2);
     private ParticleAttributeIndex_tImpl? _AmplitudeFieldInstance;
 
     public ParticleAttributeIndex_t AmplitudeField
     {
         get
         {
-            if (_AmplitudeFieldOffset == -1) _AmplitudeFieldOffset = Schema.GetOffset(0x37508849F8F54FD2);
             var instance = _AmplitudeFieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AmplitudeFieldOffset);
+            instance.DangerousSetHandle(_Handle + _AmplitudeFieldOffset.Value);
             return instance;
         }
     }
-    private static nint _FilterCPOffset = -1;
+    internal static readonly LazySchema _FilterCPOffset = new(0x375088499304E130);
 
     public ref int FilterCP
     {
         get
         {
-            if (_FilterCPOffset == -1) _FilterCPOffset = Schema.GetOffset(0x375088499304E130);
-            return ref _Handle.AsRef<int>(_FilterCPOffset);
+            return ref _Handle.AsRef<int>(_FilterCPOffset.Value);
         }
     }
 

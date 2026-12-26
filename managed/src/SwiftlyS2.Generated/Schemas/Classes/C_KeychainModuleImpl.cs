@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_KeychainModuleImpl : C_CS2WeaponModuleBaseImpl, C_Keych
 {
     public C_KeychainModuleImpl(nint handle) : base(handle) { }
 
-    private static nint _KeychainDefIDOffset = -1;
+    internal static readonly LazySchema _KeychainDefIDOffset = new(0xF3D135D74987A005);
 
     public ref uint KeychainDefID
     {
         get
         {
-            if (_KeychainDefIDOffset == -1) _KeychainDefIDOffset = Schema.GetOffset(0xF3D135D74987A005);
-            return ref _Handle.AsRef<uint>(_KeychainDefIDOffset);
+            return ref _Handle.AsRef<uint>(_KeychainDefIDOffset.Value);
         }
     }
-    private static nint _KeychainSeedOffset = -1;
+    internal static readonly LazySchema _KeychainSeedOffset = new(0xF3D135D760CEBB40);
 
     public ref uint KeychainSeed
     {
         get
         {
-            if (_KeychainSeedOffset == -1) _KeychainSeedOffset = Schema.GetOffset(0xF3D135D760CEBB40);
-            return ref _Handle.AsRef<uint>(_KeychainSeedOffset);
+            return ref _Handle.AsRef<uint>(_KeychainSeedOffset.Value);
         }
     }
 

@@ -13,7 +13,7 @@ internal class CMsgVector2DImpl : TypedProtobuf<CMsgVector2D>, CMsgVector2D
     }
 
     public float X
-    { get => Accessor.GetFloat("x"); set => Accessor.SetFloat("x", value); }
+    { get => Accessor.GetFloat(1 /* x */); set => Accessor.SetFloat(1 /* x */, value); }
     public float Y
-    { get => Accessor.GetFloat("y"); set => Accessor.SetFloat("y", value); }
-}
+    { get => Accessor.GetFloat(2 /* y */); set => Accessor.SetFloat(2 /* y */, value); }
+}

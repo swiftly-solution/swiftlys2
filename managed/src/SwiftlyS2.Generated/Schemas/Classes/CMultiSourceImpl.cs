@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,65 +17,59 @@ internal partial class CMultiSourceImpl : CLogicalEntityImpl, CMultiSource
 {
     public CMultiSourceImpl(nint handle) : base(handle) { }
 
-    private static nint _RgEntitiesOffset = -1;
+    internal static readonly LazySchema _RgEntitiesOffset = new(0x87DC5C660CB2E479);
     private SchemaFixedArray<CHandle<CBaseEntity>>? _RgEntitiesInstance;
 
     public ISchemaFixedArray<CHandle<CBaseEntity>> RgEntities
     {
         get
         {
-            if (_RgEntitiesOffset == -1) _RgEntitiesOffset = Schema.GetOffset(0x87DC5C660CB2E479);
-            var instance = _RgEntitiesInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 0x87DC5C660CB2E479, 32, 4, 4);
-            instance.DangerousSetHandle(_Handle + _RgEntitiesOffset);
+            var instance = _RgEntitiesInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 32, 4, 4);
+            instance.DangerousSetHandle(_Handle + _RgEntitiesOffset.Value);
             return instance;
         }
     }
-    private static nint _RgTriggeredOffset = -1;
+    internal static readonly LazySchema _RgTriggeredOffset = new(0x87DC5C664616C37F);
     private SchemaFixedArray<int>? _RgTriggeredInstance;
 
     public ISchemaFixedArray<int> RgTriggered
     {
         get
         {
-            if (_RgTriggeredOffset == -1) _RgTriggeredOffset = Schema.GetOffset(0x87DC5C664616C37F);
-            var instance = _RgTriggeredInstance ??= new SchemaFixedArray<int>(0, 0x87DC5C664616C37F, 32, 4, 4);
-            instance.DangerousSetHandle(_Handle + _RgTriggeredOffset);
+            var instance = _RgTriggeredInstance ??= new SchemaFixedArray<int>(0, 32, 4, 4);
+            instance.DangerousSetHandle(_Handle + _RgTriggeredOffset.Value);
             return instance;
         }
     }
-    private static nint _OnTriggerOffset = -1;
+    internal static readonly LazySchema _OnTriggerOffset = new(0x87DC5C6681E0BFEC);
 
     public ref CEntityIOOutput OnTrigger
     {
         get
         {
-            if (_OnTriggerOffset == -1) _OnTriggerOffset = Schema.GetOffset(0x87DC5C6681E0BFEC);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset.Value);
         }
     }
-    private static nint _TotalOffset = -1;
+    internal static readonly LazySchema _TotalOffset = new(0x87DC5C667223ED06);
 
     public ref int Total
     {
         get
         {
-            if (_TotalOffset == -1) _TotalOffset = Schema.GetOffset(0x87DC5C667223ED06);
-            return ref _Handle.AsRef<int>(_TotalOffset);
+            return ref _Handle.AsRef<int>(_TotalOffset.Value);
         }
     }
-    private static nint _GlobalstateOffset = -1;
+    internal static readonly LazySchema _GlobalstateOffset = new(0x87DC5C6677A86653);
 
     public string Globalstate
     {
         get
         {
-            if (_GlobalstateOffset == -1) _GlobalstateOffset = Schema.GetOffset(0x87DC5C6677A86653);
-            return Schema.GetString(_Handle.Read<nint>(_GlobalstateOffset));
+            return Schema.GetString(_Handle.Read<nint>(_GlobalstateOffset.Value));
         }
         set
         {
-            if (_GlobalstateOffset == -1) _GlobalstateOffset = Schema.GetOffset(0x87DC5C6677A86653);
-            Schema.SetString(_Handle, _GlobalstateOffset, value);
+            Schema.SetString(_Handle, _GlobalstateOffset.Value, value);
         }
     }
 

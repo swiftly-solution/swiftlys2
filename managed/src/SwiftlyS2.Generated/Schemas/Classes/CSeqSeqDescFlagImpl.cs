@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,103 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
 {
     public CSeqSeqDescFlagImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopingOffset = -1;
+    internal static readonly LazySchema _LoopingOffset = new(0xAEF7A80B25449B0D);
 
     public ref bool Looping
     {
         get
         {
-            if (_LoopingOffset == -1) _LoopingOffset = Schema.GetOffset(0xAEF7A80B25449B0D);
-            return ref _Handle.AsRef<bool>(_LoopingOffset);
+            return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static nint _SnapOffset = -1;
+    internal static readonly LazySchema _SnapOffset = new(0xAEF7A80B817324FD);
 
     public ref bool Snap
     {
         get
         {
-            if (_SnapOffset == -1) _SnapOffset = Schema.GetOffset(0xAEF7A80B817324FD);
-            return ref _Handle.AsRef<bool>(_SnapOffset);
+            return ref _Handle.AsRef<bool>(_SnapOffset.Value);
         }
     }
-    private static nint _AutoplayOffset = -1;
+    internal static readonly LazySchema _AutoplayOffset = new(0xAEF7A80BB136D8A8);
 
     public ref bool Autoplay
     {
         get
         {
-            if (_AutoplayOffset == -1) _AutoplayOffset = Schema.GetOffset(0xAEF7A80BB136D8A8);
-            return ref _Handle.AsRef<bool>(_AutoplayOffset);
+            return ref _Handle.AsRef<bool>(_AutoplayOffset.Value);
         }
     }
-    private static nint _PostOffset = -1;
+    internal static readonly LazySchema _PostOffset = new(0xAEF7A80B5698A5A7);
 
     public ref bool Post
     {
         get
         {
-            if (_PostOffset == -1) _PostOffset = Schema.GetOffset(0xAEF7A80B5698A5A7);
-            return ref _Handle.AsRef<bool>(_PostOffset);
+            return ref _Handle.AsRef<bool>(_PostOffset.Value);
         }
     }
-    private static nint _HiddenOffset = -1;
+    internal static readonly LazySchema _HiddenOffset = new(0xAEF7A80B57D2DC99);
 
     public ref bool Hidden
     {
         get
         {
-            if (_HiddenOffset == -1) _HiddenOffset = Schema.GetOffset(0xAEF7A80B57D2DC99);
-            return ref _Handle.AsRef<bool>(_HiddenOffset);
+            return ref _Handle.AsRef<bool>(_HiddenOffset.Value);
         }
     }
-    private static nint _MultiOffset = -1;
+    internal static readonly LazySchema _MultiOffset = new(0xAEF7A80B04A7F792);
 
     public ref bool Multi
     {
         get
         {
-            if (_MultiOffset == -1) _MultiOffset = Schema.GetOffset(0xAEF7A80B04A7F792);
-            return ref _Handle.AsRef<bool>(_MultiOffset);
+            return ref _Handle.AsRef<bool>(_MultiOffset.Value);
         }
     }
-    private static nint _LegacyDeltaOffset = -1;
+    internal static readonly LazySchema _LegacyDeltaOffset = new(0xAEF7A80BADC37FD8);
 
     public ref bool LegacyDelta
     {
         get
         {
-            if (_LegacyDeltaOffset == -1) _LegacyDeltaOffset = Schema.GetOffset(0xAEF7A80BADC37FD8);
-            return ref _Handle.AsRef<bool>(_LegacyDeltaOffset);
+            return ref _Handle.AsRef<bool>(_LegacyDeltaOffset.Value);
         }
     }
-    private static nint _LegacyWorldspaceOffset = -1;
+    internal static readonly LazySchema _LegacyWorldspaceOffset = new(0xAEF7A80BE598BF5C);
 
     public ref bool LegacyWorldspace
     {
         get
         {
-            if (_LegacyWorldspaceOffset == -1) _LegacyWorldspaceOffset = Schema.GetOffset(0xAEF7A80BE598BF5C);
-            return ref _Handle.AsRef<bool>(_LegacyWorldspaceOffset);
+            return ref _Handle.AsRef<bool>(_LegacyWorldspaceOffset.Value);
         }
     }
-    private static nint _LegacyCycleposeOffset = -1;
+    internal static readonly LazySchema _LegacyCycleposeOffset = new(0xAEF7A80B792D85FD);
 
     public ref bool LegacyCyclepose
     {
         get
         {
-            if (_LegacyCycleposeOffset == -1) _LegacyCycleposeOffset = Schema.GetOffset(0xAEF7A80B792D85FD);
-            return ref _Handle.AsRef<bool>(_LegacyCycleposeOffset);
+            return ref _Handle.AsRef<bool>(_LegacyCycleposeOffset.Value);
         }
     }
-    private static nint _LegacyRealtimeOffset = -1;
+    internal static readonly LazySchema _LegacyRealtimeOffset = new(0xAEF7A80B8D773F07);
 
     public ref bool LegacyRealtime
     {
         get
         {
-            if (_LegacyRealtimeOffset == -1) _LegacyRealtimeOffset = Schema.GetOffset(0xAEF7A80B8D773F07);
-            return ref _Handle.AsRef<bool>(_LegacyRealtimeOffset);
+            return ref _Handle.AsRef<bool>(_LegacyRealtimeOffset.Value);
         }
     }
-    private static nint _ModelDocOffset = -1;
+    internal static readonly LazySchema _ModelDocOffset = new(0xAEF7A80B815FEAE4);
 
     public ref bool ModelDoc
     {
         get
         {
-            if (_ModelDocOffset == -1) _ModelDocOffset = Schema.GetOffset(0xAEF7A80B815FEAE4);
-            return ref _Handle.AsRef<bool>(_ModelDocOffset);
+            return ref _Handle.AsRef<bool>(_ModelDocOffset.Value);
         }
     }
 

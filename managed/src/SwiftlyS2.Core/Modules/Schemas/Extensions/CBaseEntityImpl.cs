@@ -1,3 +1,4 @@
+using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Natives;
@@ -13,8 +14,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
     public CEntitySubclassVDataBase VData {
         get {
             if (!IsValidEntity) throw new InvalidOperationException("Entity is invalid.");
-            var vDataPtr = NativeSchema.GetVData(_Handle);
-            _vData.DangerousSetHandle(vDataPtr);
+            _vData.DangerousSetHandle(_Handle.Read<nint>(_SubclassIDOffset.Value + 4));
             return _vData;
         }
     }
@@ -26,10 +26,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
             if (!bodyComponent.IsValid) return null;
 
             var sceneNode = bodyComponent.SceneNode;
-            if (sceneNode == null) return null;
-            if (!sceneNode.IsValid) return null;
-
-            return sceneNode.AbsOrigin;
+            return sceneNode == null || !sceneNode.IsValid ? null : sceneNode.AbsOrigin;
         }
     }
 
@@ -40,10 +37,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
             if (!bodyComponent.IsValid) return null;
 
             var sceneNode = bodyComponent.SceneNode;
-            if (sceneNode == null) return null;
-            if (!sceneNode.IsValid) return null;
-
-            return sceneNode.AbsRotation;
+            return sceneNode == null || !sceneNode.IsValid ? null : sceneNode.AbsRotation;
         }
     }
 
@@ -91,7 +85,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
 
     public Task TakeDamageAsync( CTakeDamageInfo dmgInfo )
     {
-        return SchedulerManager.QueueOrNow(() => TakeDamage(dmgInfo));
+        return SchedulerManager.QueueOrNow((self: this, dmgInfo), static s => s.self.TakeDamage(s.dmgInfo));
     }
 
     public void TakeDamage( float damage, DamageTypes_t damageType, CBaseEntity? inflictor = null, CBaseEntity? attacker = null, CBaseEntity? ability = null )
@@ -106,7 +100,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
 
     public Task TakeDamageAsync( float damage, DamageTypes_t damageType, CBaseEntity? inflictor = null, CBaseEntity? attacker = null, CBaseEntity? ability = null )
     {
-        return SchedulerManager.QueueOrNow(() => TakeDamage(damage, damageType, inflictor, attacker, ability));
+        return SchedulerManager.QueueOrNow((self: this, damage, damageType, inflictor, attacker, ability), static s => s.self.TakeDamage(s.damage, s.damageType, s.inflictor, s.attacker, s.ability));
     }
 
     public void CollisionRulesChanged()

@@ -13,5 +13,5 @@ internal class CMsgGCToGCUpdateSQLKeyValueImpl : TypedProtobuf<CMsgGCToGCUpdateS
     }
 
     public string KeyName
-    { get => Accessor.GetString("key_name"); set => Accessor.SetString("key_name", value); }
-}
+    { get => Accessor.GetString(1 /* key_name */); set => Accessor.SetString(1 /* key_name */, value); }
+}

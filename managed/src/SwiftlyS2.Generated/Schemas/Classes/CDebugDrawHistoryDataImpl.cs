@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
 {
     public CDebugDrawHistoryDataImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0xC0AC823D6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xC0AC823D6EBADCB0);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _EtypeOffset = -1;
+    internal static readonly LazySchema _EtypeOffset = new(0xC0AC823D9F0CE368);
 
     public ref ESceneViewDebugOverlaysListenerDataType_t Etype
     {
         get
         {
-            if (_EtypeOffset == -1) _EtypeOffset = Schema.GetOffset(0xC0AC823D9F0CE368);
-            return ref _Handle.AsRef<ESceneViewDebugOverlaysListenerDataType_t>(_EtypeOffset);
+            return ref _Handle.AsRef<ESceneViewDebugOverlaysListenerDataType_t>(_EtypeOffset.Value);
         }
     }
-    private static nint _VectorsOffset = -1;
+    internal static readonly LazySchema _VectorsOffset = new(0xC0AC823D6B034803);
 
     public ref CUtlLeanVector<Vector4D, int> Vectors
     {
         get
         {
-            if (_VectorsOffset == -1) _VectorsOffset = Schema.GetOffset(0xC0AC823D6B034803);
-            return ref _Handle.AsRef<CUtlLeanVector<Vector4D, int>>(_VectorsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<Vector4D, int>>(_VectorsOffset.Value);
         }
     }
-    private static nint _ColorsOffset = -1;
+    internal static readonly LazySchema _ColorsOffset = new(0xC0AC823D945C0751);
 
     public ref CUtlLeanVector<Color, int> Colors
     {
         get
         {
-            if (_ColorsOffset == -1) _ColorsOffset = Schema.GetOffset(0xC0AC823D945C0751);
-            return ref _Handle.AsRef<CUtlLeanVector<Color, int>>(_ColorsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<Color, int>>(_ColorsOffset.Value);
         }
     }
-    private static nint _DimensionsOffset = -1;
+    internal static readonly LazySchema _DimensionsOffset = new(0xC0AC823DF7AB8E50);
 
     public ref CUtlLeanVector<float, int> Dimensions
     {
         get
         {
-            if (_DimensionsOffset == -1) _DimensionsOffset = Schema.GetOffset(0xC0AC823DF7AB8E50);
-            return ref _Handle.AsRef<CUtlLeanVector<float, int>>(_DimensionsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<float, int>>(_DimensionsOffset.Value);
         }
     }
-    private static nint _TimesOffset = -1;
+    internal static readonly LazySchema _TimesOffset = new(0xC0AC823D86A55CD5);
 
     public ref CUtlLeanVector<double, int> Times
     {
         get
         {
-            if (_TimesOffset == -1) _TimesOffset = Schema.GetOffset(0xC0AC823D86A55CD5);
-            return ref _Handle.AsRef<CUtlLeanVector<double, int>>(_TimesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<double, int>>(_TimesOffset.Value);
         }
     }
-    private static nint _Uint64sOffset = -1;
+    internal static readonly LazySchema _Uint64sOffset = new(0xC0AC823D39771940);
 
     public ref CUtlLeanVector<ulong, int> Uint64s
     {
         get
         {
-            if (_Uint64sOffset == -1) _Uint64sOffset = Schema.GetOffset(0xC0AC823D39771940);
-            return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_Uint64sOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_Uint64sOffset.Value);
         }
     }
-    private static nint _BoolsOffset = -1;
+    internal static readonly LazySchema _BoolsOffset = new(0xC0AC823D7C3341EA);
 
     public ref CUtlLeanVector<bool, int> Bools
     {
         get
         {
-            if (_BoolsOffset == -1) _BoolsOffset = Schema.GetOffset(0xC0AC823D7C3341EA);
-            return ref _Handle.AsRef<CUtlLeanVector<bool, int>>(_BoolsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<bool, int>>(_BoolsOffset.Value);
         }
     }
-    private static nint _StringsOffset = -1;
+    internal static readonly LazySchema _StringsOffset = new(0xC0AC823D6ED10D31);
 
     public ref CUtlLeanVector<CUtlString, int> Strings
     {
         get
         {
-            if (_StringsOffset == -1) _StringsOffset = Schema.GetOffset(0xC0AC823D6ED10D31);
-            return ref _Handle.AsRef<CUtlLeanVector<CUtlString, int>>(_StringsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CUtlString, int>>(_StringsOffset.Value);
         }
     }
 

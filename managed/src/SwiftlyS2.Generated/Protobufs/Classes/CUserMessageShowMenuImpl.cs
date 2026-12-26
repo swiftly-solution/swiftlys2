@@ -13,11 +13,11 @@ internal class CUserMessageShowMenuImpl : NetMessage<CUserMessageShowMenu>, CUse
     }
 
     public uint Validslots
-    { get => Accessor.GetUInt32("validslots"); set => Accessor.SetUInt32("validslots", value); }
+    { get => Accessor.GetUInt32(1 /* validslots */); set => Accessor.SetUInt32(1 /* validslots */, value); }
     public uint Displaytime
-    { get => Accessor.GetUInt32("displaytime"); set => Accessor.SetUInt32("displaytime", value); }
+    { get => Accessor.GetUInt32(2 /* displaytime */); set => Accessor.SetUInt32(2 /* displaytime */, value); }
     public bool Needmore
-    { get => Accessor.GetBool("needmore"); set => Accessor.SetBool("needmore", value); }
+    { get => Accessor.GetBool(3 /* needmore */); set => Accessor.SetBool(3 /* needmore */, value); }
     public string Menustring
-    { get => Accessor.GetString("menustring"); set => Accessor.SetString("menustring", value); }
-}
+    { get => Accessor.GetString(4 /* menustring */); set => Accessor.SetString(4 /* menustring */, value); }
+}

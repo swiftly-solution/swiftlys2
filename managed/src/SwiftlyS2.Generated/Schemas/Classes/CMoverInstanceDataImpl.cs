@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class CMoverInstanceDataImpl : SchemaClass, CMoverInstanceData
 {
     public CMoverInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _DampedValueOffset = -1;
+    internal static readonly LazySchema _DampedValueOffset = new(0x4E0C5C3C3BD4B675);
 
     public ref float DampedValue
     {
         get
         {
-            if (_DampedValueOffset == -1) _DampedValueOffset = Schema.GetOffset(0x4E0C5C3C3BD4B675);
-            return ref _Handle.AsRef<float>(_DampedValueOffset);
+            return ref _Handle.AsRef<float>(_DampedValueOffset.Value);
         }
     }
-    private static nint _MovementOffset = -1;
+    internal static readonly LazySchema _MovementOffset = new(0x4E0C5C3CC72B27FC);
 
     public ref Vector Movement
     {
         get
         {
-            if (_MovementOffset == -1) _MovementOffset = Schema.GetOffset(0x4E0C5C3CC72B27FC);
-            return ref _Handle.AsRef<Vector>(_MovementOffset);
+            return ref _Handle.AsRef<Vector>(_MovementOffset.Value);
         }
     }
-    private static nint _RotationOffset = -1;
+    internal static readonly LazySchema _RotationOffset = new(0x4E0C5C3C8A84EDDF);
     private SchemaUntypedField? _RotationInstance;
 
     public SchemaUntypedField Rotation
     {
         get
         {
-            if (_RotationOffset == -1) _RotationOffset = Schema.GetOffset(0x4E0C5C3C8A84EDDF);
             var instance = _RotationInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _RotationOffset);
+            instance.DangerousSetHandle(_Handle + _RotationOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetOrientationOffset = -1;
+    internal static readonly LazySchema _TargetOrientationOffset = new(0x4E0C5C3CEA8C11A2);
     private SchemaUntypedField? _TargetOrientationInstance;
 
     public SchemaUntypedField TargetOrientation
     {
         get
         {
-            if (_TargetOrientationOffset == -1) _TargetOrientationOffset = Schema.GetOffset(0x4E0C5C3CEA8C11A2);
             var instance = _TargetOrientationInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TargetOrientationOffset);
+            instance.DangerousSetHandle(_Handle + _TargetOrientationOffset.Value);
             return instance;
         }
     }

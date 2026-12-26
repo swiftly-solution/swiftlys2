@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,71 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
 {
     public CFeMorphLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xB30F1160CAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xB30F1160CAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xB30F1160CAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _NameHashOffset = -1;
+    internal static readonly LazySchema _NameHashOffset = new(0xB30F1160DE15EEFE);
 
     public ref uint NameHash
     {
         get
         {
-            if (_NameHashOffset == -1) _NameHashOffset = Schema.GetOffset(0xB30F1160DE15EEFE);
-            return ref _Handle.AsRef<uint>(_NameHashOffset);
+            return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static nint _NodesOffset = -1;
+    internal static readonly LazySchema _NodesOffset = new(0xB30F1160EBA045DA);
 
     public ref CUtlVector<ushort> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0xB30F1160EBA045DA);
-            return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset.Value);
         }
     }
-    private static nint _InitPosOffset = -1;
+    internal static readonly LazySchema _InitPosOffset = new(0xB30F11608D152323);
 
     public ref CUtlVector<Vector> InitPos
     {
         get
         {
-            if (_InitPosOffset == -1) _InitPosOffset = Schema.GetOffset(0xB30F11608D152323);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_InitPosOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_InitPosOffset.Value);
         }
     }
-    private static nint _GravityOffset = -1;
+    internal static readonly LazySchema _GravityOffset = new(0xB30F1160790C70C5);
 
     public ref CUtlVector<float> Gravity
     {
         get
         {
-            if (_GravityOffset == -1) _GravityOffset = Schema.GetOffset(0xB30F1160790C70C5);
-            return ref _Handle.AsRef<CUtlVector<float>>(_GravityOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_GravityOffset.Value);
         }
     }
-    private static nint _GoalStrengthOffset = -1;
+    internal static readonly LazySchema _GoalStrengthOffset = new(0xB30F1160686343FF);
 
     public ref CUtlVector<float> GoalStrength
     {
         get
         {
-            if (_GoalStrengthOffset == -1) _GoalStrengthOffset = Schema.GetOffset(0xB30F1160686343FF);
-            return ref _Handle.AsRef<CUtlVector<float>>(_GoalStrengthOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_GoalStrengthOffset.Value);
         }
     }
-    private static nint _GoalDampingOffset = -1;
+    internal static readonly LazySchema _GoalDampingOffset = new(0xB30F11600F3CA820);
 
     public ref CUtlVector<float> GoalDamping
     {
         get
         {
-            if (_GoalDampingOffset == -1) _GoalDampingOffset = Schema.GetOffset(0xB30F11600F3CA820);
-            return ref _Handle.AsRef<CUtlVector<float>>(_GoalDampingOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_GoalDampingOffset.Value);
         }
     }
 

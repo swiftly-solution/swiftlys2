@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDocBoneMaskSwitchNodeImpl : CNmGraphDocFlowNodeIm
 {
     public CNmGraphDocBoneMaskSwitchNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SwitchDynamicallyOffset = -1;
+    internal static readonly LazySchema _SwitchDynamicallyOffset = new(0x1C0387D746047CB8);
 
     public ref bool SwitchDynamically
     {
         get
         {
-            if (_SwitchDynamicallyOffset == -1) _SwitchDynamicallyOffset = Schema.GetOffset(0x1C0387D746047CB8);
-            return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset);
+            return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset.Value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0x1C0387D76D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0x1C0387D76D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
 

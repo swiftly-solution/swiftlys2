@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class CPulseGameBlackboardImpl : CBaseEntityImpl, CPulseGameBla
 {
     public CPulseGameBlackboardImpl(nint handle) : base(handle) { }
 
-    private static nint _StrGraphNameOffset = -1;
+    internal static readonly LazySchema _StrGraphNameOffset = new(0xF9A17A20C99E48AF);
 
     public string StrGraphName
     {
         get
         {
-            if (_StrGraphNameOffset == -1) _StrGraphNameOffset = Schema.GetOffset(0xF9A17A20C99E48AF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrGraphNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrGraphNameOffset.Value));
         }
         set
         {
-            if (_StrGraphNameOffset == -1) _StrGraphNameOffset = Schema.GetOffset(0xF9A17A20C99E48AF);
-            Schema.SetCUtlString(_Handle, _StrGraphNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrGraphNameOffset.Value, value);
         }
     }
-    private static nint _StrStateBlobOffset = -1;
+    internal static readonly LazySchema _StrStateBlobOffset = new(0xF9A17A2046708C2A);
 
     public string StrStateBlob
     {
         get
         {
-            if (_StrStateBlobOffset == -1) _StrStateBlobOffset = Schema.GetOffset(0xF9A17A2046708C2A);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrStateBlobOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrStateBlobOffset.Value));
         }
         set
         {
-            if (_StrStateBlobOffset == -1) _StrStateBlobOffset = Schema.GetOffset(0xF9A17A2046708C2A);
-            Schema.SetCUtlString(_Handle, _StrStateBlobOffset, value);
+            Schema.SetCUtlString(_Handle, _StrStateBlobOffset.Value, value);
         }
     }
 

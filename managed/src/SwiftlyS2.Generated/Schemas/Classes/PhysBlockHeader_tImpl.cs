@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class PhysBlockHeader_tImpl : SchemaClass, PhysBlockHeader_t
 {
     public PhysBlockHeader_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SavedOffset = -1;
+    internal static readonly LazySchema _SavedOffset = new(0x92435DA85698EE00);
 
     public ref int Saved
     {
         get
         {
-            if (_SavedOffset == -1) _SavedOffset = Schema.GetOffset(0x92435DA85698EE00);
-            return ref _Handle.AsRef<int>(_SavedOffset);
+            return ref _Handle.AsRef<int>(_SavedOffset.Value);
         }
     }
-    private static nint _WorldObjectOffset = -1;
+    internal static readonly LazySchema _WorldObjectOffset = new(0x92435DA8DFF44742);
 
     public ref ulong WorldObject
     {
         get
         {
-            if (_WorldObjectOffset == -1) _WorldObjectOffset = Schema.GetOffset(0x92435DA8DFF44742);
-            return ref _Handle.AsRef<ulong>(_WorldObjectOffset);
+            return ref _Handle.AsRef<ulong>(_WorldObjectOffset.Value);
         }
     }
 

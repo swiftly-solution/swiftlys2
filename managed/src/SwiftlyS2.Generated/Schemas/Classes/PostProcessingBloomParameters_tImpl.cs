@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,169 +17,153 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
 {
     public PostProcessingBloomParameters_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BlendModeOffset = -1;
+    internal static readonly LazySchema _BlendModeOffset = new(0x30F41F3C8D5006AB);
 
     public ref BloomBlendMode_t BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0x30F41F3C8D5006AB);
-            return ref _Handle.AsRef<BloomBlendMode_t>(_BlendModeOffset);
+            return ref _Handle.AsRef<BloomBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static nint _BloomStrengthOffset = -1;
+    internal static readonly LazySchema _BloomStrengthOffset = new(0x30F41F3C398A137F);
 
     public ref float BloomStrength
     {
         get
         {
-            if (_BloomStrengthOffset == -1) _BloomStrengthOffset = Schema.GetOffset(0x30F41F3C398A137F);
-            return ref _Handle.AsRef<float>(_BloomStrengthOffset);
+            return ref _Handle.AsRef<float>(_BloomStrengthOffset.Value);
         }
     }
-    private static nint _ScreenBloomStrengthOffset = -1;
+    internal static readonly LazySchema _ScreenBloomStrengthOffset = new(0x30F41F3CE8A0AA33);
 
     public ref float ScreenBloomStrength
     {
         get
         {
-            if (_ScreenBloomStrengthOffset == -1) _ScreenBloomStrengthOffset = Schema.GetOffset(0x30F41F3CE8A0AA33);
-            return ref _Handle.AsRef<float>(_ScreenBloomStrengthOffset);
+            return ref _Handle.AsRef<float>(_ScreenBloomStrengthOffset.Value);
         }
     }
-    private static nint _BlurBloomStrengthOffset = -1;
+    internal static readonly LazySchema _BlurBloomStrengthOffset = new(0x30F41F3CF8D07238);
 
     public ref float BlurBloomStrength
     {
         get
         {
-            if (_BlurBloomStrengthOffset == -1) _BlurBloomStrengthOffset = Schema.GetOffset(0x30F41F3CF8D07238);
-            return ref _Handle.AsRef<float>(_BlurBloomStrengthOffset);
+            return ref _Handle.AsRef<float>(_BlurBloomStrengthOffset.Value);
         }
     }
-    private static nint _BloomThresholdOffset = -1;
+    internal static readonly LazySchema _BloomThresholdOffset = new(0x30F41F3C06FD7D91);
 
     public ref float BloomThreshold
     {
         get
         {
-            if (_BloomThresholdOffset == -1) _BloomThresholdOffset = Schema.GetOffset(0x30F41F3C06FD7D91);
-            return ref _Handle.AsRef<float>(_BloomThresholdOffset);
+            return ref _Handle.AsRef<float>(_BloomThresholdOffset.Value);
         }
     }
-    private static nint _BloomThresholdWidthOffset = -1;
+    internal static readonly LazySchema _BloomThresholdWidthOffset = new(0x30F41F3CF71B95FB);
 
     public ref float BloomThresholdWidth
     {
         get
         {
-            if (_BloomThresholdWidthOffset == -1) _BloomThresholdWidthOffset = Schema.GetOffset(0x30F41F3CF71B95FB);
-            return ref _Handle.AsRef<float>(_BloomThresholdWidthOffset);
+            return ref _Handle.AsRef<float>(_BloomThresholdWidthOffset.Value);
         }
     }
-    private static nint _SkyboxBloomStrengthOffset = -1;
+    internal static readonly LazySchema _SkyboxBloomStrengthOffset = new(0x30F41F3C99229415);
 
     public ref float SkyboxBloomStrength
     {
         get
         {
-            if (_SkyboxBloomStrengthOffset == -1) _SkyboxBloomStrengthOffset = Schema.GetOffset(0x30F41F3C99229415);
-            return ref _Handle.AsRef<float>(_SkyboxBloomStrengthOffset);
+            return ref _Handle.AsRef<float>(_SkyboxBloomStrengthOffset.Value);
         }
     }
-    private static nint _BloomStartValueOffset = -1;
+    internal static readonly LazySchema _BloomStartValueOffset = new(0x30F41F3C214727D7);
 
     public ref float BloomStartValue
     {
         get
         {
-            if (_BloomStartValueOffset == -1) _BloomStartValueOffset = Schema.GetOffset(0x30F41F3C214727D7);
-            return ref _Handle.AsRef<float>(_BloomStartValueOffset);
+            return ref _Handle.AsRef<float>(_BloomStartValueOffset.Value);
         }
     }
-    private static nint _ComputeBloomStrengthOffset = -1;
+    internal static readonly LazySchema _ComputeBloomStrengthOffset = new(0x30F41F3C347885E6);
 
     public ref float ComputeBloomStrength
     {
         get
         {
-            if (_ComputeBloomStrengthOffset == -1) _ComputeBloomStrengthOffset = Schema.GetOffset(0x30F41F3C347885E6);
-            return ref _Handle.AsRef<float>(_ComputeBloomStrengthOffset);
+            return ref _Handle.AsRef<float>(_ComputeBloomStrengthOffset.Value);
         }
     }
-    private static nint _ComputeBloomThresholdOffset = -1;
+    internal static readonly LazySchema _ComputeBloomThresholdOffset = new(0x30F41F3C37939E0E);
 
     public ref float ComputeBloomThreshold
     {
         get
         {
-            if (_ComputeBloomThresholdOffset == -1) _ComputeBloomThresholdOffset = Schema.GetOffset(0x30F41F3C37939E0E);
-            return ref _Handle.AsRef<float>(_ComputeBloomThresholdOffset);
+            return ref _Handle.AsRef<float>(_ComputeBloomThresholdOffset.Value);
         }
     }
-    private static nint _ComputeBloomRadiusOffset = -1;
+    internal static readonly LazySchema _ComputeBloomRadiusOffset = new(0x30F41F3C6AD33551);
 
     public ref float ComputeBloomRadius
     {
         get
         {
-            if (_ComputeBloomRadiusOffset == -1) _ComputeBloomRadiusOffset = Schema.GetOffset(0x30F41F3C6AD33551);
-            return ref _Handle.AsRef<float>(_ComputeBloomRadiusOffset);
+            return ref _Handle.AsRef<float>(_ComputeBloomRadiusOffset.Value);
         }
     }
-    private static nint _ComputeBloomEffectsScaleOffset = -1;
+    internal static readonly LazySchema _ComputeBloomEffectsScaleOffset = new(0x30F41F3C7863A30F);
 
     public ref float ComputeBloomEffectsScale
     {
         get
         {
-            if (_ComputeBloomEffectsScaleOffset == -1) _ComputeBloomEffectsScaleOffset = Schema.GetOffset(0x30F41F3C7863A30F);
-            return ref _Handle.AsRef<float>(_ComputeBloomEffectsScaleOffset);
+            return ref _Handle.AsRef<float>(_ComputeBloomEffectsScaleOffset.Value);
         }
     }
-    private static nint _ComputeBloomLensDirtStrengthOffset = -1;
+    internal static readonly LazySchema _ComputeBloomLensDirtStrengthOffset = new(0x30F41F3C7236C0F3);
 
     public ref float ComputeBloomLensDirtStrength
     {
         get
         {
-            if (_ComputeBloomLensDirtStrengthOffset == -1) _ComputeBloomLensDirtStrengthOffset = Schema.GetOffset(0x30F41F3C7236C0F3);
-            return ref _Handle.AsRef<float>(_ComputeBloomLensDirtStrengthOffset);
+            return ref _Handle.AsRef<float>(_ComputeBloomLensDirtStrengthOffset.Value);
         }
     }
-    private static nint _ComputeBloomLensDirtBlackLevelOffset = -1;
+    internal static readonly LazySchema _ComputeBloomLensDirtBlackLevelOffset = new(0x30F41F3CB4FB5025);
 
     public ref float ComputeBloomLensDirtBlackLevel
     {
         get
         {
-            if (_ComputeBloomLensDirtBlackLevelOffset == -1) _ComputeBloomLensDirtBlackLevelOffset = Schema.GetOffset(0x30F41F3CB4FB5025);
-            return ref _Handle.AsRef<float>(_ComputeBloomLensDirtBlackLevelOffset);
+            return ref _Handle.AsRef<float>(_ComputeBloomLensDirtBlackLevelOffset.Value);
         }
     }
-    private static nint _BlurWeightOffset = -1;
+    internal static readonly LazySchema _BlurWeightOffset = new(0x30F41F3CAF5FB432);
     private SchemaFixedArray<float>? _BlurWeightInstance;
 
     public ISchemaFixedArray<float> BlurWeight
     {
         get
         {
-            if (_BlurWeightOffset == -1) _BlurWeightOffset = Schema.GetOffset(0x30F41F3CAF5FB432);
-            var instance = _BlurWeightInstance ??= new SchemaFixedArray<float>(0, 0x30F41F3CAF5FB432, 5, 4, 4);
-            instance.DangerousSetHandle(_Handle + _BlurWeightOffset);
+            var instance = _BlurWeightInstance ??= new SchemaFixedArray<float>(0, 5, 4, 4);
+            instance.DangerousSetHandle(_Handle + _BlurWeightOffset.Value);
             return instance;
         }
     }
-    private static nint _BlurTintOffset = -1;
+    internal static readonly LazySchema _BlurTintOffset = new(0x30F41F3CC8FE1D49);
     private SchemaFixedArray<Vector>? _BlurTintInstance;
 
     public ISchemaFixedArray<Vector> BlurTint
     {
         get
         {
-            if (_BlurTintOffset == -1) _BlurTintOffset = Schema.GetOffset(0x30F41F3CC8FE1D49);
-            var instance = _BlurTintInstance ??= new SchemaFixedArray<Vector>(0, 0x30F41F3CC8FE1D49, 5, 12, 4);
-            instance.DangerousSetHandle(_Handle + _BlurTintOffset);
+            var instance = _BlurTintInstance ??= new SchemaFixedArray<Vector>(0, 5, 12, 4);
+            instance.DangerousSetHandle(_Handle + _BlurTintOffset.Value);
             return instance;
         }
     }

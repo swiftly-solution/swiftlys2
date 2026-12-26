@@ -20,40 +20,40 @@ internal class EventHltvFixedImpl : GameEvent<EventHltvFixed>, EventHltvFixed
 
     // camera position in world
     public int PosX
-    { get => Accessor.GetInt32("posx"); set => Accessor.SetInt32("posx", value); }
+    { get => Accessor.GetInt32(0x28518DBEu /* posx */); set => Accessor.SetInt32(0x28518DBEu /* posx */, value); }
 
     public int Posy
-    { get => Accessor.GetInt32("posy"); set => Accessor.SetInt32("posy", value); }
+    { get => Accessor.GetInt32(0x59775372u /* posy */); set => Accessor.SetInt32(0x59775372u /* posy */, value); }
 
     public int PosZ
-    { get => Accessor.GetInt32("posz"); set => Accessor.SetInt32("posz", value); }
+    { get => Accessor.GetInt32(0xFDF352FBu /* posz */); set => Accessor.SetInt32(0xFDF352FBu /* posz */, value); }
 
     // camera angles
     public short Theta
-    { get => (short)Accessor.GetInt32("theta"); set => Accessor.SetInt32("theta", value); }
+    { get => (short)Accessor.GetInt32(0x92D535BEu /* theta */); set => Accessor.SetInt32(0x92D535BEu /* theta */, value); }
 
     public short Phi
-    { get => (short)Accessor.GetInt32("phi"); set => Accessor.SetInt32("phi", value); }
+    { get => (short)Accessor.GetInt32(0x5E9632C0u /* phi */); set => Accessor.SetInt32(0x5E9632C0u /* phi */, value); }
 
     public short Offset
-    { get => (short)Accessor.GetInt32("offset"); set => Accessor.SetInt32("offset", value); }
+    { get => (short)Accessor.GetInt32(0xC6FF55D1u /* offset */); set => Accessor.SetInt32(0xC6FF55D1u /* offset */, value); }
 
     public float FOv
-    { get => Accessor.GetFloat("fov"); set => Accessor.SetFloat("fov", value); }
+    { get => Accessor.GetFloat(0xFFD7DCFBu /* fov */); set => Accessor.SetFloat(0xFFD7DCFBu /* fov */, value); }
 
     // follow this player
     public CCSPlayerController TargetController
-    { get => Accessor.GetPlayerController("target"); }
+    { get => Accessor.GetPlayerController(0x6096A62Fu /* target */); }
 
     // follow this player
     public CCSPlayerPawn TargetPawn
-    { get => Accessor.GetPlayerPawn("target"); }
+    { get => Accessor.GetPlayerPawn(0x6096A62Fu /* target */); }
 
     // follow this player
     public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer("target"); }
+    { get => Accessor.GetPlayer(0x6096A62Fu /* target */); }
 
     // follow this player
     public int Target
-    { get => Accessor.GetInt32("target"); set => Accessor.SetInt32("target", value); }
+    { get => Accessor.GetInt32(0x6096A62Fu /* target */); set => Accessor.SetInt32(0x6096A62Fu /* target */, value); }
 }

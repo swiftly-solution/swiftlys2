@@ -13,5 +13,5 @@ internal class CSVCMsg_CrosshairAngleImpl : TypedProtobuf<CSVCMsg_CrosshairAngle
     }
 
     public QAngle Angle
-    { get => Accessor.GetQAngle("angle"); set => Accessor.SetQAngle("angle", value); }
-}
+    { get => Accessor.GetQAngle(1 /* angle */); set => Accessor.SetQAngle(1 /* angle */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CVMixVocoderProcessorDescImpl : CVMixBaseProcessorDescImp
 {
     public CVMixVocoderProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x2E168DB27917BC0);
     private VMixVocoderDesc_tImpl? _DescInstance;
 
     public VMixVocoderDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x2E168DB27917BC0);
             var instance = _DescInstance ??= new VMixVocoderDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamBandwidthOffset = -1;
+    internal static readonly LazySchema _ParamBandwidthOffset = new(0x2E168DBA1994663);
     private CVMixParameterFloatImpl? _ParamBandwidthInstance;
 
     public CVMixParameterFloat ParamBandwidth
     {
         get
         {
-            if (_ParamBandwidthOffset == -1) _ParamBandwidthOffset = Schema.GetOffset(0x2E168DBA1994663);
             var instance = _ParamBandwidthInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamBandwidthOffset);
+            instance.DangerousSetHandle(_Handle + _ParamBandwidthOffset.Value);
             return instance;
         }
     }

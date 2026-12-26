@@ -31,9 +31,12 @@ public interface EventPlayerHurt : IGameEvent<EventPlayerHurt>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who was hurt
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player who was hurt
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who was hurt
@@ -56,9 +59,12 @@ public interface EventPlayerHurt : IGameEvent<EventPlayerHurt>
     /// </summary>
     CCSPlayerPawn AttackerPawn { get; }
 
-    // player who attacked
-    public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    /// <summary>
+    /// player who attacked
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? AttackerPlayer { get; }
 
     /// <summary>
     /// player who attacked

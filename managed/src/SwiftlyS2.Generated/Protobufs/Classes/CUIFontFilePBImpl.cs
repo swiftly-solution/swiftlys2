@@ -13,7 +13,7 @@ internal class CUIFontFilePBImpl : TypedProtobuf<CUIFontFilePB>, CUIFontFilePB
     }
 
     public string FontFileName
-    { get => Accessor.GetString("font_file_name"); set => Accessor.SetString("font_file_name", value); }
+    { get => Accessor.GetString(1 /* font_file_name */); set => Accessor.SetString(1 /* font_file_name */, value); }
     public byte[] OpentypeFontData
-    { get => Accessor.GetBytes("opentype_font_data"); set => Accessor.SetBytes("opentype_font_data", value); }
-}
+    { get => Accessor.GetBytes(2 /* opentype_font_data */); set => Accessor.SetBytes(2 /* opentype_font_data */, value); }
+}

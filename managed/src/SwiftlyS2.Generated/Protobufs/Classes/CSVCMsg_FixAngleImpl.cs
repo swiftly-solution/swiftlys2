@@ -13,7 +13,7 @@ internal class CSVCMsg_FixAngleImpl : TypedProtobuf<CSVCMsg_FixAngle>, CSVCMsg_F
     }
 
     public bool Relative
-    { get => Accessor.GetBool("relative"); set => Accessor.SetBool("relative", value); }
+    { get => Accessor.GetBool(1 /* relative */); set => Accessor.SetBool(1 /* relative */, value); }
     public QAngle Angle
-    { get => Accessor.GetQAngle("angle"); set => Accessor.SetQAngle("angle", value); }
-}
+    { get => Accessor.GetQAngle(2 /* angle */); set => Accessor.SetQAngle(2 /* angle */, value); }
+}

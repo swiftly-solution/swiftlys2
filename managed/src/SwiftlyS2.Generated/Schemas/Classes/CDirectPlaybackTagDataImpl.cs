@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CDirectPlaybackTagDataImpl : SchemaClass, CDirectPlayback
 {
     public CDirectPlaybackTagDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceNameOffset = -1;
+    internal static readonly LazySchema _SequenceNameOffset = new(0xAADCE162B4A24CB);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0xAADCE162B4A24CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset.Value));
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0xAADCE162B4A24CB);
-            Schema.SetCUtlString(_Handle, _SequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static nint _TagsOffset = -1;
+    internal static readonly LazySchema _TagsOffset = new(0xAADCE16B46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {
         get
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0xAADCE16B46C8540);
-            return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset);
+            return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset.Value);
         }
     }
 

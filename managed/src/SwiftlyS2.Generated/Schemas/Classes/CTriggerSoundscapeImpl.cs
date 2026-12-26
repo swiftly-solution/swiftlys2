@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CTriggerSoundscapeImpl : CBaseTriggerImpl, CTriggerSounds
 {
     public CTriggerSoundscapeImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundscapeOffset = -1;
+    internal static readonly LazySchema _SoundscapeOffset = new(0xA8ED7219EF1F0180);
 
     public ref CHandle<CEnvSoundscapeTriggerable> Soundscape
     {
         get
         {
-            if (_SoundscapeOffset == -1) _SoundscapeOffset = Schema.GetOffset(0xA8ED7219EF1F0180);
-            return ref _Handle.AsRef<CHandle<CEnvSoundscapeTriggerable>>(_SoundscapeOffset);
+            return ref _Handle.AsRef<CHandle<CEnvSoundscapeTriggerable>>(_SoundscapeOffset.Value);
         }
     }
-    private static nint _SoundscapeNameOffset = -1;
+    internal static readonly LazySchema _SoundscapeNameOffset = new(0xA8ED7219BDF7AA81);
 
     public string SoundscapeName
     {
         get
         {
-            if (_SoundscapeNameOffset == -1) _SoundscapeNameOffset = Schema.GetOffset(0xA8ED7219BDF7AA81);
-            return Schema.GetString(_Handle.Read<nint>(_SoundscapeNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SoundscapeNameOffset.Value));
         }
         set
         {
-            if (_SoundscapeNameOffset == -1) _SoundscapeNameOffset = Schema.GetOffset(0xA8ED7219BDF7AA81);
-            Schema.SetString(_Handle, _SoundscapeNameOffset, value);
+            Schema.SetString(_Handle, _SoundscapeNameOffset.Value, value);
         }
     }
-    private static nint _SpectatorsOffset = -1;
+    internal static readonly LazySchema _SpectatorsOffset = new(0xA8ED7219149EB35B);
 
     public ref CUtlVector<CHandle<CBasePlayerPawn>> Spectators
     {
         get
         {
-            if (_SpectatorsOffset == -1) _SpectatorsOffset = Schema.GetOffset(0xA8ED7219149EB35B);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerPawn>>>(_SpectatorsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerPawn>>>(_SpectatorsOffset.Value);
         }
     }
 

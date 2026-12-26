@@ -13,11 +13,11 @@ internal class CPredictionEvent_DiagnosticImpl : TypedProtobuf<CPredictionEvent_
     }
 
     public uint Id
-    { get => Accessor.GetUInt32("id"); set => Accessor.SetUInt32("id", value); }
+    { get => Accessor.GetUInt32(1 /* id */); set => Accessor.SetUInt32(1 /* id */, value); }
     public uint RequestedSync
-    { get => Accessor.GetUInt32("requested_sync"); set => Accessor.SetUInt32("requested_sync", value); }
+    { get => Accessor.GetUInt32(2 /* requested_sync */); set => Accessor.SetUInt32(2 /* requested_sync */, value); }
     public uint RequestedPlayerIndex
-    { get => Accessor.GetUInt32("requested_player_index"); set => Accessor.SetUInt32("requested_player_index", value); }
+    { get => Accessor.GetUInt32(3 /* requested_player_index */); set => Accessor.SetUInt32(3 /* requested_player_index */, value); }
     public IProtobufRepeatedFieldValueType<uint> ExecutionSync
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "execution_sync"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 4 /* execution_sync */); }
+}

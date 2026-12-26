@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,48 @@ internal partial class CompositeMaterialMatchFilter_tImpl : SchemaClass, Composi
 {
     public CompositeMaterialMatchFilter_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CompositeMaterialMatchFilterTypeOffset = -1;
+    internal static readonly LazySchema _CompositeMaterialMatchFilterTypeOffset = new(0xD0E160C3AED812E4);
 
     public ref CompositeMaterialMatchFilterType_t CompositeMaterialMatchFilterType
     {
         get
         {
-            if (_CompositeMaterialMatchFilterTypeOffset == -1) _CompositeMaterialMatchFilterTypeOffset = Schema.GetOffset(0xD0E160C3AED812E4);
-            return ref _Handle.AsRef<CompositeMaterialMatchFilterType_t>(_CompositeMaterialMatchFilterTypeOffset);
+            return ref _Handle.AsRef<CompositeMaterialMatchFilterType_t>(_CompositeMaterialMatchFilterTypeOffset.Value);
         }
     }
-    private static nint _StrMatchFilterOffset = -1;
+    internal static readonly LazySchema _StrMatchFilterOffset = new(0xD0E160C32AFA3143);
 
     public string StrMatchFilter
     {
         get
         {
-            if (_StrMatchFilterOffset == -1) _StrMatchFilterOffset = Schema.GetOffset(0xD0E160C32AFA3143);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMatchFilterOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMatchFilterOffset.Value));
         }
         set
         {
-            if (_StrMatchFilterOffset == -1) _StrMatchFilterOffset = Schema.GetOffset(0xD0E160C32AFA3143);
-            Schema.SetCUtlString(_Handle, _StrMatchFilterOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMatchFilterOffset.Value, value);
         }
     }
-    private static nint _StrMatchValueOffset = -1;
+    internal static readonly LazySchema _StrMatchValueOffset = new(0xD0E160C3BA26CB3E);
 
     public string StrMatchValue
     {
         get
         {
-            if (_StrMatchValueOffset == -1) _StrMatchValueOffset = Schema.GetOffset(0xD0E160C3BA26CB3E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMatchValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMatchValueOffset.Value));
         }
         set
         {
-            if (_StrMatchValueOffset == -1) _StrMatchValueOffset = Schema.GetOffset(0xD0E160C3BA26CB3E);
-            Schema.SetCUtlString(_Handle, _StrMatchValueOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMatchValueOffset.Value, value);
         }
     }
-    private static nint _PassWhenTrueOffset = -1;
+    internal static readonly LazySchema _PassWhenTrueOffset = new(0xD0E160C35B723AC8);
 
     public ref bool PassWhenTrue
     {
         get
         {
-            if (_PassWhenTrueOffset == -1) _PassWhenTrueOffset = Schema.GetOffset(0xD0E160C35B723AC8);
-            return ref _Handle.AsRef<bool>(_PassWhenTrueOffset);
+            return ref _Handle.AsRef<bool>(_PassWhenTrueOffset.Value);
         }
     }
 

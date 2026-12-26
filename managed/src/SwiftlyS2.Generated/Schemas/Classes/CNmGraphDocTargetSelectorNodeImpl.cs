@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmGraphDocTargetSelectorNodeImpl : CNmGraphDocVariationD
 {
     public CNmGraphDocTargetSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionLabelsOffset = -1;
+    internal static readonly LazySchema _OptionLabelsOffset = new(0xF34A1909D071C433);
 
     public ref CUtlVector<CUtlString> OptionLabels
     {
         get
         {
-            if (_OptionLabelsOffset == -1) _OptionLabelsOffset = Schema.GetOffset(0xF34A1909D071C433);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OptionLabelsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OptionLabelsOffset.Value);
         }
     }
-    private static nint _OrientationScoreWeightOffset = -1;
+    internal static readonly LazySchema _OrientationScoreWeightOffset = new(0xF34A190984AD2F6B);
 
     public ref float OrientationScoreWeight
     {
         get
         {
-            if (_OrientationScoreWeightOffset == -1) _OrientationScoreWeightOffset = Schema.GetOffset(0xF34A190984AD2F6B);
-            return ref _Handle.AsRef<float>(_OrientationScoreWeightOffset);
+            return ref _Handle.AsRef<float>(_OrientationScoreWeightOffset.Value);
         }
     }
-    private static nint _PositionScoreWeightOffset = -1;
+    internal static readonly LazySchema _PositionScoreWeightOffset = new(0xF34A1909DD432F1E);
 
     public ref float PositionScoreWeight
     {
         get
         {
-            if (_PositionScoreWeightOffset == -1) _PositionScoreWeightOffset = Schema.GetOffset(0xF34A1909DD432F1E);
-            return ref _Handle.AsRef<float>(_PositionScoreWeightOffset);
+            return ref _Handle.AsRef<float>(_PositionScoreWeightOffset.Value);
         }
     }
-    private static nint _IsWorldSpaceTargetOffset = -1;
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xF34A1909B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {
         get
         {
-            if (_IsWorldSpaceTargetOffset == -1) _IsWorldSpaceTargetOffset = Schema.GetOffset(0xF34A1909B81D53F2);
-            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset.Value);
         }
     }
-    private static nint _IgnoreInvalidOptionsOffset = -1;
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xF34A1909507C679C);
 
     public ref bool IgnoreInvalidOptions
     {
         get
         {
-            if (_IgnoreInvalidOptionsOffset == -1) _IgnoreInvalidOptionsOffset = Schema.GetOffset(0xF34A1909507C679C);
-            return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset.Value);
         }
     }
 

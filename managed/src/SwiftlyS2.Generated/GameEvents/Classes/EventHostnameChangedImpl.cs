@@ -18,5 +18,5 @@ internal class EventHostnameChangedImpl : GameEvent<EventHostnameChanged>, Event
     }
 
     public string Hostname
-    { get => Accessor.GetString("hostname"); set => Accessor.SetString("hostname", value); }
+    { get => Accessor.GetString(0x0A474267u /* hostname */); set => Accessor.SetString(0x0A474267u /* hostname */, value); }
 }

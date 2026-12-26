@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_PhysMagnetImpl : CBaseAnimGraphImpl, C_PhysMagnet
 {
     public C_PhysMagnetImpl(nint handle) : base(handle) { }
 
-    private static nint _AttachedObjectsFromServerOffset = -1;
+    internal static readonly LazySchema _AttachedObjectsFromServerOffset = new(0x6F22787DDABD68BF);
 
     public ref CUtlVector<int> AttachedObjectsFromServer
     {
         get
         {
-            if (_AttachedObjectsFromServerOffset == -1) _AttachedObjectsFromServerOffset = Schema.GetOffset(0x6F22787DDABD68BF);
-            return ref _Handle.AsRef<CUtlVector<int>>(_AttachedObjectsFromServerOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_AttachedObjectsFromServerOffset.Value);
         }
     }
-    private static nint _AttachedObjectsOffset = -1;
+    internal static readonly LazySchema _AttachedObjectsOffset = new(0x6F22787D7ECAEAF4);
 
     public ref CUtlVector<CHandle<C_BaseEntity>> AttachedObjects
     {
         get
         {
-            if (_AttachedObjectsOffset == -1) _AttachedObjectsOffset = Schema.GetOffset(0x6F22787D7ECAEAF4);
-            return ref _Handle.AsRef<CUtlVector<CHandle<C_BaseEntity>>>(_AttachedObjectsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<C_BaseEntity>>>(_AttachedObjectsOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCColorCorrectionFadeInThink()
     {
-        CColorCorrectionFadeInThinkHookGuid = CColorCorrectionFadeInThinkGetUnmanagedFunction().AddHook(next => (a1) => CColorCorrectionFadeInThinkPipeline(a1, () => next()(a1)));
+        CColorCorrectionFadeInThinkHookGuid = CColorCorrectionFadeInThinkGetUnmanagedFunction().AddHook(next => (a1) => CColorCorrectionFadeInThinkPipeline(a1, next));
         return CColorCorrectionFadeInThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CColorCorrectionFadeInThinkPipeline(nint a1, Action callOriginal)
+    private static void CColorCorrectionFadeInThinkPipeline(nint a1, Func<CColorCorrectionFadeInThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CColorCorrection>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CColorCorrection ?? Helper.AsSchema<CColorCorrection>(a1);
 
             var preCtx = new CColorCorrectionFadeInThinkPreContext { SchemaObject = schemaObject };
             InvokeCColorCorrectionFadeInThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CColorCorrectionFadeInThinkPostContext { SchemaObject = schemaObject };
             InvokeCColorCorrectionFadeInThinkPost(ref postCtx);

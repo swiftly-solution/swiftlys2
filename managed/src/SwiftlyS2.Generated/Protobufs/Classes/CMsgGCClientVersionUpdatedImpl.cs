@@ -13,5 +13,5 @@ internal class CMsgGCClientVersionUpdatedImpl : TypedProtobuf<CMsgGCClientVersio
     }
 
     public uint ClientVersion
-    { get => Accessor.GetUInt32("client_version"); set => Accessor.SetUInt32("client_version", value); }
-}
+    { get => Accessor.GetUInt32(1 /* client_version */); set => Accessor.SetUInt32(1 /* client_version */, value); }
+}

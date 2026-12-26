@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_MatchmakingStopImpl : TypedProtobuf<CMsgGCCStr
     }
 
     public int Abandon
-    { get => Accessor.GetInt32("abandon"); set => Accessor.SetInt32("abandon", value); }
-}
+    { get => Accessor.GetInt32(1 /* abandon */); set => Accessor.SetInt32(1 /* abandon */, value); }
+}

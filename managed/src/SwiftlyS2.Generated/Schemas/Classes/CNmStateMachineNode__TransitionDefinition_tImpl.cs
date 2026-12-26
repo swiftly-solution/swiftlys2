@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmStateMachineNode__TransitionDefinition_tImpl : SchemaC
 {
     public CNmStateMachineNode__TransitionDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetStateIdxOffset = -1;
+    internal static readonly LazySchema _TargetStateIdxOffset = new(0x9404D2C4E5C0218C);
 
     public ref short TargetStateIdx
     {
         get
         {
-            if (_TargetStateIdxOffset == -1) _TargetStateIdxOffset = Schema.GetOffset(0x9404D2C4E5C0218C);
-            return ref _Handle.AsRef<short>(_TargetStateIdxOffset);
+            return ref _Handle.AsRef<short>(_TargetStateIdxOffset.Value);
         }
     }
-    private static nint _ConditionNodeIdxOffset = -1;
+    internal static readonly LazySchema _ConditionNodeIdxOffset = new(0x9404D2C4773FE641);
 
     public ref short ConditionNodeIdx
     {
         get
         {
-            if (_ConditionNodeIdxOffset == -1) _ConditionNodeIdxOffset = Schema.GetOffset(0x9404D2C4773FE641);
-            return ref _Handle.AsRef<short>(_ConditionNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ConditionNodeIdxOffset.Value);
         }
     }
-    private static nint _TransitionNodeIdxOffset = -1;
+    internal static readonly LazySchema _TransitionNodeIdxOffset = new(0x9404D2C40D5CDE45);
 
     public ref short TransitionNodeIdx
     {
         get
         {
-            if (_TransitionNodeIdxOffset == -1) _TransitionNodeIdxOffset = Schema.GetOffset(0x9404D2C40D5CDE45);
-            return ref _Handle.AsRef<short>(_TransitionNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TransitionNodeIdxOffset.Value);
         }
     }
-    private static nint _CanBeForcedOffset = -1;
+    internal static readonly LazySchema _CanBeForcedOffset = new(0x9404D2C4B6EB0555);
 
     public ref bool CanBeForced
     {
         get
         {
-            if (_CanBeForcedOffset == -1) _CanBeForcedOffset = Schema.GetOffset(0x9404D2C4B6EB0555);
-            return ref _Handle.AsRef<bool>(_CanBeForcedOffset);
+            return ref _Handle.AsRef<bool>(_CanBeForcedOffset.Value);
         }
     }
 

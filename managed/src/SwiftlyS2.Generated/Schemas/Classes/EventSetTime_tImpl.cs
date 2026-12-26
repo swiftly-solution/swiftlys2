@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
 {
     public EventSetTime_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopStateOffset = -1;
+    internal static readonly LazySchema _LoopStateOffset = new(0x260F6EEFF928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
     {
         get
         {
-            if (_LoopStateOffset == -1) _LoopStateOffset = Schema.GetOffset(0x260F6EEFF928A2EC);
             var instance = _LoopStateInstance ??= new EngineLoopState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LoopStateOffset);
+            instance.DangerousSetHandle(_Handle + _LoopStateOffset.Value);
             return instance;
         }
     }
-    private static nint _ClientOutputFramesOffset = -1;
+    internal static readonly LazySchema _ClientOutputFramesOffset = new(0x260F6EEF19578919);
 
     public ref int ClientOutputFrames
     {
         get
         {
-            if (_ClientOutputFramesOffset == -1) _ClientOutputFramesOffset = Schema.GetOffset(0x260F6EEF19578919);
-            return ref _Handle.AsRef<int>(_ClientOutputFramesOffset);
+            return ref _Handle.AsRef<int>(_ClientOutputFramesOffset.Value);
         }
     }
-    private static nint _RealTimeOffset = -1;
+    internal static readonly LazySchema _RealTimeOffset = new(0x260F6EEF1168EC02);
 
     public ref double RealTime
     {
         get
         {
-            if (_RealTimeOffset == -1) _RealTimeOffset = Schema.GetOffset(0x260F6EEF1168EC02);
-            return ref _Handle.AsRef<double>(_RealTimeOffset);
+            return ref _Handle.AsRef<double>(_RealTimeOffset.Value);
         }
     }
-    private static nint _RenderTimeOffset = -1;
+    internal static readonly LazySchema _RenderTimeOffset = new(0x260F6EEF3C2AE65A);
 
     public ref double RenderTime
     {
         get
         {
-            if (_RenderTimeOffset == -1) _RenderTimeOffset = Schema.GetOffset(0x260F6EEF3C2AE65A);
-            return ref _Handle.AsRef<double>(_RenderTimeOffset);
+            return ref _Handle.AsRef<double>(_RenderTimeOffset.Value);
         }
     }
-    private static nint _RenderFrameTimeOffset = -1;
+    internal static readonly LazySchema _RenderFrameTimeOffset = new(0x260F6EEFF2FB2D81);
 
     public ref double RenderFrameTime
     {
         get
         {
-            if (_RenderFrameTimeOffset == -1) _RenderFrameTimeOffset = Schema.GetOffset(0x260F6EEFF2FB2D81);
-            return ref _Handle.AsRef<double>(_RenderFrameTimeOffset);
+            return ref _Handle.AsRef<double>(_RenderFrameTimeOffset.Value);
         }
     }
-    private static nint _RenderFrameTimeUnboundedOffset = -1;
+    internal static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0x260F6EEF735692FF);
 
     public ref double RenderFrameTimeUnbounded
     {
         get
         {
-            if (_RenderFrameTimeUnboundedOffset == -1) _RenderFrameTimeUnboundedOffset = Schema.GetOffset(0x260F6EEF735692FF);
-            return ref _Handle.AsRef<double>(_RenderFrameTimeUnboundedOffset);
+            return ref _Handle.AsRef<double>(_RenderFrameTimeUnboundedOffset.Value);
         }
     }
-    private static nint _RenderFrameTimeUnscaledOffset = -1;
+    internal static readonly LazySchema _RenderFrameTimeUnscaledOffset = new(0x260F6EEFCCC75750);
 
     public ref double RenderFrameTimeUnscaled
     {
         get
         {
-            if (_RenderFrameTimeUnscaledOffset == -1) _RenderFrameTimeUnscaledOffset = Schema.GetOffset(0x260F6EEFCCC75750);
-            return ref _Handle.AsRef<double>(_RenderFrameTimeUnscaledOffset);
+            return ref _Handle.AsRef<double>(_RenderFrameTimeUnscaledOffset.Value);
         }
     }
-    private static nint _TickRemainderOffset = -1;
+    internal static readonly LazySchema _TickRemainderOffset = new(0x260F6EEF330ED365);
 
     public ref double TickRemainder
     {
         get
         {
-            if (_TickRemainderOffset == -1) _TickRemainderOffset = Schema.GetOffset(0x260F6EEF330ED365);
-            return ref _Handle.AsRef<double>(_TickRemainderOffset);
+            return ref _Handle.AsRef<double>(_TickRemainderOffset.Value);
         }
     }
 

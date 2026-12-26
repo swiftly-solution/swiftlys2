@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_OP_RemapDistanceToLineSegmentToVectorImpl : C_OP_RemapD
 {
     public C_OP_RemapDistanceToLineSegmentToVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0xF88068A9E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xF88068A9E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _MinOutputValueOffset = -1;
+    internal static readonly LazySchema _MinOutputValueOffset = new(0xF88068A94BF7BCBF);
 
     public ref Vector MinOutputValue
     {
         get
         {
-            if (_MinOutputValueOffset == -1) _MinOutputValueOffset = Schema.GetOffset(0xF88068A94BF7BCBF);
-            return ref _Handle.AsRef<Vector>(_MinOutputValueOffset);
+            return ref _Handle.AsRef<Vector>(_MinOutputValueOffset.Value);
         }
     }
-    private static nint _MaxOutputValueOffset = -1;
+    internal static readonly LazySchema _MaxOutputValueOffset = new(0xF88068A9A7A69BC5);
 
     public ref Vector MaxOutputValue
     {
         get
         {
-            if (_MaxOutputValueOffset == -1) _MaxOutputValueOffset = Schema.GetOffset(0xF88068A9A7A69BC5);
-            return ref _Handle.AsRef<Vector>(_MaxOutputValueOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOutputValueOffset.Value);
         }
     }
 

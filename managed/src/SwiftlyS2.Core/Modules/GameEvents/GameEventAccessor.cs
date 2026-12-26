@@ -66,117 +66,117 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
         if (Address == 0) throw new InvalidOperationException("The event is invalid.");
     }
 
-    public void SetBool( string key, bool value )
+    public void SetBool( uint key, bool value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.Bool, value);
     }
 
-    public bool GetBool( string key )
+    public bool GetBool( uint key )
     {
         CheckIsValid();
         return Read<bool>(key, GameEventValueKind.Bool);
     }
 
-    public void SetInt32( string key, int value )
+    public void SetInt32( uint key, int value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.Int32, value);
     }
 
-    public int GetInt32( string key )
+    public int GetInt32( uint key )
     {
         CheckIsValid();
         return Read<int>(key, GameEventValueKind.Int32);
     }
 
-    public void SetUInt64( string key, ulong value )
+    public void SetUInt64( uint key, ulong value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.UInt64, value);
     }
 
-    public ulong GetUInt64( string key )
+    public ulong GetUInt64( uint key )
     {
         CheckIsValid();
         return Read<ulong>(key, GameEventValueKind.UInt64);
     }
 
-    public void SetFloat( string key, float value )
+    public void SetFloat( uint key, float value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.Float, value);
     }
 
-    public float GetFloat( string key )
+    public float GetFloat( uint key )
     {
         CheckIsValid();
         return Read<float>(key, GameEventValueKind.Float);
     }
 
-    public void SetString( string key, string value )
+    public void SetString( uint key, string value )
     {
         CheckIsValid();
         NativeGameEvents.SetString(Address, key, value);
     }
 
-    public string GetString( string key )
+    public string GetString( uint key )
     {
         CheckIsValid();
         return NativeGameEvents.GetString(Address, key);
     }
 
-    public void SetEntity<K>( string key, K value ) where K : CEntityInstance
+    public void SetEntity<K>( uint key, K value ) where K : CEntityInstance
     {
         CheckIsValid();
         Write(key, GameEventValueKind.Entity, value.Address);
     }
 
-    public K GetEntity<K>( string key ) where K : CEntityInstance
+    public K GetEntity<K>( uint key ) where K : CEntityInstance
     {
         CheckIsValid();
         return (K)K.From(Read<nint>(key, GameEventValueKind.Entity));
     }
 
-    public void SetEntityIndex( string key, int value )
+    public void SetEntityIndex( uint key, int value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.EntityIndex, value);
     }
 
-    public int GetEntityIndex( string key )
+    public int GetEntityIndex( uint key )
     {
         CheckIsValid();
         return Read<int>(key, GameEventValueKind.EntityIndex);
     }
 
-    public void SetPlayerSlot( string key, int value )
+    public void SetPlayerSlot( uint key, int value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.PlayerSlot, value);
     }
 
-    public int GetPlayerSlot( string key )
+    public int GetPlayerSlot( uint key )
     {
         CheckIsValid();
         return Read<int>(key, GameEventValueKind.PlayerSlot);
     }
 
-    public CCSPlayerController GetPlayerController( string key )
+    public CCSPlayerController GetPlayerController( uint key )
     {
         CheckIsValid();
         var controllerPtr = Read<nint>(key, GameEventValueKind.PlayerController);
         return EntityManager.GetEntityByAddress(controllerPtr) as CCSPlayerControllerImpl ?? new CCSPlayerControllerImpl(controllerPtr);
     }
 
-    public CCSPlayerPawn GetPlayerPawn( string key )
+    public CCSPlayerPawn GetPlayerPawn( uint key )
     {
         CheckIsValid();
         var pawnPtr = Read<nint>(key, GameEventValueKind.PlayerPawn);
         return EntityManager.GetEntityByAddress(pawnPtr) as CCSPlayerPawnImpl ?? new CCSPlayerPawnImpl(pawnPtr);
     }
 
-    public IPlayer? GetPlayer( string key )
+    public IPlayer? GetPlayer( uint key )
     {
         CheckIsValid();
 
@@ -184,35 +184,58 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
         return PlayerManagerService.GetPlayerObject(playerid);
     }
 
-    public void SetPtr( string key, nint value )
+    public void SetPtr( uint key, nint value )
     {
         CheckIsValid();
         Write(key, GameEventValueKind.Ptr, value);
     }
 
-    public nint GetPtr( string key )
+    public nint GetPtr( uint key )
     {
         CheckIsValid();
         return Read<nint>(key, GameEventValueKind.Ptr);
     }
 
-    public int GetPawnEntityIndex( string key )
+    public int GetPawnEntityIndex( uint key )
     {
         CheckIsValid();
         return Read<int>(key, GameEventValueKind.PawnEntityIndex);
     }
 
-    private unsafe T Read<T>( string key, GameEventValueKind kind ) where T : unmanaged
+    private unsafe T Read<T>( uint key, GameEventValueKind kind ) where T : unmanaged
     {
         T value = default;
         _ = NativeGameEvents.GetValue(Address, key, (int)kind, (nint)(&value));
         return value;
     }
 
-    private unsafe void Write<T>( string key, GameEventValueKind kind, T value ) where T : unmanaged
+    private unsafe void Write<T>( uint key, GameEventValueKind kind, T value ) where T : unmanaged
     {
         _ = NativeGameEvents.SetValue(Address, key, (int)kind, (nint)(&value));
     }
+
+    public void SetBool( string key, bool value ) => SetBool(IGameEventAccessor.CreateKey(key), value);
+    public bool GetBool( string key ) => GetBool(IGameEventAccessor.CreateKey(key));
+    public void SetInt32( string key, int value ) => SetInt32(IGameEventAccessor.CreateKey(key), value);
+    public int GetInt32( string key ) => GetInt32(IGameEventAccessor.CreateKey(key));
+    public void SetUInt64( string key, ulong value ) => SetUInt64(IGameEventAccessor.CreateKey(key), value);
+    public ulong GetUInt64( string key ) => GetUInt64(IGameEventAccessor.CreateKey(key));
+    public void SetFloat( string key, float value ) => SetFloat(IGameEventAccessor.CreateKey(key), value);
+    public float GetFloat( string key ) => GetFloat(IGameEventAccessor.CreateKey(key));
+    public void SetString( string key, string value ) => SetString(IGameEventAccessor.CreateKey(key), value);
+    public string GetString( string key ) => GetString(IGameEventAccessor.CreateKey(key));
+    public void SetEntity<K>( string key, K value ) where K : CEntityInstance => SetEntity(IGameEventAccessor.CreateKey(key), value);
+    public K GetEntity<K>( string key ) where K : CEntityInstance => GetEntity<K>(IGameEventAccessor.CreateKey(key));
+    public void SetEntityIndex( string key, int value ) => SetEntityIndex(IGameEventAccessor.CreateKey(key), value);
+    public int GetEntityIndex( string key ) => GetEntityIndex(IGameEventAccessor.CreateKey(key));
+    public void SetPlayerSlot( string key, int value ) => SetPlayerSlot(IGameEventAccessor.CreateKey(key), value);
+    public int GetPlayerSlot( string key ) => GetPlayerSlot(IGameEventAccessor.CreateKey(key));
+    public CCSPlayerController GetPlayerController( string key ) => GetPlayerController(IGameEventAccessor.CreateKey(key));
+    public CCSPlayerPawn GetPlayerPawn( string key ) => GetPlayerPawn(IGameEventAccessor.CreateKey(key));
+    public IPlayer? GetPlayer( string key ) => GetPlayer(IGameEventAccessor.CreateKey(key));
+    public void SetPtr( string key, nint value ) => SetPtr(IGameEventAccessor.CreateKey(key), value);
+    public nint GetPtr( string key ) => GetPtr(IGameEventAccessor.CreateKey(key));
+    public int GetPawnEntityIndex( string key ) => GetPawnEntityIndex(IGameEventAccessor.CreateKey(key));
 
     public bool IsReliable()
     {
@@ -225,6 +248,4 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
         CheckIsValid();
         return NativeGameEvents.IsLocal(Address);
     }
-
-
 }

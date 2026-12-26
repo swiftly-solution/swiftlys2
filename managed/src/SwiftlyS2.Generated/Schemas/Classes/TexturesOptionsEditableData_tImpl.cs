@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class TexturesOptionsEditableData_tImpl : SchemaClass, Textures
 {
     public TexturesOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultMaterialNameOffset = -1;
+    internal static readonly LazySchema _DefaultMaterialNameOffset = new(0x2F343A4A268F7B28);
 
     public string DefaultMaterialName
     {
         get
         {
-            if (_DefaultMaterialNameOffset == -1) _DefaultMaterialNameOffset = Schema.GetOffset(0x2F343A4A268F7B28);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultMaterialNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultMaterialNameOffset.Value));
         }
         set
         {
-            if (_DefaultMaterialNameOffset == -1) _DefaultMaterialNameOffset = Schema.GetOffset(0x2F343A4A268F7B28);
-            Schema.SetCUtlString(_Handle, _DefaultMaterialNameOffset, value);
+            Schema.SetCUtlString(_Handle, _DefaultMaterialNameOffset.Value, value);
         }
     }
 

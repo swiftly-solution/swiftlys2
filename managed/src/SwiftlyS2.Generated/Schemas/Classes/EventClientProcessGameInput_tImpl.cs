@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class EventClientProcessGameInput_tImpl : SchemaClass, EventCli
 {
     public EventClientProcessGameInput_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopStateOffset = -1;
+    internal static readonly LazySchema _LoopStateOffset = new(0x705D7E06F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
     {
         get
         {
-            if (_LoopStateOffset == -1) _LoopStateOffset = Schema.GetOffset(0x705D7E06F928A2EC);
             var instance = _LoopStateInstance ??= new EngineLoopState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LoopStateOffset);
+            instance.DangerousSetHandle(_Handle + _LoopStateOffset.Value);
             return instance;
         }
     }
-    private static nint _RealTimeOffset = -1;
+    internal static readonly LazySchema _RealTimeOffset = new(0x705D7E061168EC02);
 
     public ref float RealTime
     {
         get
         {
-            if (_RealTimeOffset == -1) _RealTimeOffset = Schema.GetOffset(0x705D7E061168EC02);
-            return ref _Handle.AsRef<float>(_RealTimeOffset);
+            return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static nint _FrameTimeOffset = -1;
+    internal static readonly LazySchema _FrameTimeOffset = new(0x705D7E06659DF875);
 
     public ref float FrameTime
     {
         get
         {
-            if (_FrameTimeOffset == -1) _FrameTimeOffset = Schema.GetOffset(0x705D7E06659DF875);
-            return ref _Handle.AsRef<float>(_FrameTimeOffset);
+            return ref _Handle.AsRef<float>(_FrameTimeOffset.Value);
         }
     }
 

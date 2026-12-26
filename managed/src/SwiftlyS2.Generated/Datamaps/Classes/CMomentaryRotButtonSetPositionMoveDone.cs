@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMomentaryRotButtonSetPositionMoveDone()
     {
-        CMomentaryRotButtonSetPositionMoveDoneHookGuid = CMomentaryRotButtonSetPositionMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CMomentaryRotButtonSetPositionMoveDonePipeline(a1, () => next()(a1)));
+        CMomentaryRotButtonSetPositionMoveDoneHookGuid = CMomentaryRotButtonSetPositionMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CMomentaryRotButtonSetPositionMoveDonePipeline(a1, next));
         return CMomentaryRotButtonSetPositionMoveDoneHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMomentaryRotButtonSetPositionMoveDonePipeline(nint a1, Action callOriginal)
+    private static void CMomentaryRotButtonSetPositionMoveDonePipeline(nint a1, Func<CMomentaryRotButtonSetPositionMoveDoneDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CMomentaryRotButton>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CMomentaryRotButton ?? Helper.AsSchema<CMomentaryRotButton>(a1);
 
             var preCtx = new CMomentaryRotButtonSetPositionMoveDonePreContext { SchemaObject = schemaObject };
             InvokeCMomentaryRotButtonSetPositionMoveDonePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMomentaryRotButtonSetPositionMoveDonePostContext { SchemaObject = schemaObject };
             InvokeCMomentaryRotButtonSetPositionMoveDonePost(ref postCtx);

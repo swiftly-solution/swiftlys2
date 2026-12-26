@@ -13,9 +13,9 @@ internal class CMsgClientWelcome_LocationImpl : TypedProtobuf<CMsgClientWelcome_
     }
 
     public float Latitude
-    { get => Accessor.GetFloat("latitude"); set => Accessor.SetFloat("latitude", value); }
+    { get => Accessor.GetFloat(1 /* latitude */); set => Accessor.SetFloat(1 /* latitude */, value); }
     public float Longitude
-    { get => Accessor.GetFloat("longitude"); set => Accessor.SetFloat("longitude", value); }
+    { get => Accessor.GetFloat(2 /* longitude */); set => Accessor.SetFloat(2 /* longitude */, value); }
     public string Country
-    { get => Accessor.GetString("country"); set => Accessor.SetString("country", value); }
-}
+    { get => Accessor.GetString(3 /* country */); set => Accessor.SetString(3 /* country */, value); }
+}

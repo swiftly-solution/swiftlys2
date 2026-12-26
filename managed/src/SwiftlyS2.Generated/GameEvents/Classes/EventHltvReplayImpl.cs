@@ -19,9 +19,9 @@ internal class EventHltvReplayImpl : GameEvent<EventHltvReplay>, EventHltvReplay
 
     // number of seconds in killer replay delay
     public int Delay
-    { get => Accessor.GetInt32("delay"); set => Accessor.SetInt32("delay", value); }
+    { get => Accessor.GetInt32(0xDD3D75DFu /* delay */); set => Accessor.SetInt32(0xDD3D75DFu /* delay */, value); }
 
     // reason for replay	(ReplayEventType_t)
     public int Reason
-    { get => Accessor.GetInt32("reason"); set => Accessor.SetInt32("reason", value); }
+    { get => Accessor.GetInt32(0x41FE9153u /* reason */); set => Accessor.SetInt32(0x41FE9153u /* reason */, value); }
 }

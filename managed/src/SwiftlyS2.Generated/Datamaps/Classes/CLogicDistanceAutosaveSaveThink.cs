@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCLogicDistanceAutosaveSaveThink()
     {
-        CLogicDistanceAutosaveSaveThinkHookGuid = CLogicDistanceAutosaveSaveThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicDistanceAutosaveSaveThinkPipeline(a1, () => next()(a1)));
+        CLogicDistanceAutosaveSaveThinkHookGuid = CLogicDistanceAutosaveSaveThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicDistanceAutosaveSaveThinkPipeline(a1, next));
         return CLogicDistanceAutosaveSaveThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CLogicDistanceAutosaveSaveThinkPipeline(nint a1, Action callOriginal)
+    private static void CLogicDistanceAutosaveSaveThinkPipeline(nint a1, Func<CLogicDistanceAutosaveSaveThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CLogicDistanceAutosave>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CLogicDistanceAutosave ?? Helper.AsSchema<CLogicDistanceAutosave>(a1);
 
             var preCtx = new CLogicDistanceAutosaveSaveThinkPreContext { SchemaObject = schemaObject };
             InvokeCLogicDistanceAutosaveSaveThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CLogicDistanceAutosaveSaveThinkPostContext { SchemaObject = schemaObject };
             InvokeCLogicDistanceAutosaveSaveThinkPost(ref postCtx);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_LimitCount__Criteria_tImpl : SchemaClass, CPul
 {
     public CPulseCell_LimitCount__Criteria_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LimitCountPassesOffset = -1;
+    internal static readonly LazySchema _LimitCountPassesOffset = new(0x3B47B1B460A35826);
 
     public ref bool LimitCountPasses
     {
         get
         {
-            if (_LimitCountPassesOffset == -1) _LimitCountPassesOffset = Schema.GetOffset(0x3B47B1B460A35826);
-            return ref _Handle.AsRef<bool>(_LimitCountPassesOffset);
+            return ref _Handle.AsRef<bool>(_LimitCountPassesOffset.Value);
         }
     }
 

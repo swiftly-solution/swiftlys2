@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,68 +17,63 @@ internal partial class CVMixModDelayProcessorDescImpl : CVMixBaseProcessorDescIm
 {
     public CVMixModDelayProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x95A0CCB627917BC0);
     private VMixModDelayDesc_tImpl? _DescInstance;
 
     public VMixModDelayDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x95A0CCB627917BC0);
             var instance = _DescInstance ??= new VMixModDelayDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamCutoffFrequencyOffset = -1;
+    internal static readonly LazySchema _ParamCutoffFrequencyOffset = new(0x95A0CCB612AFDCC7);
     private CVMixParameterFloatImpl? _ParamCutoffFrequencyInstance;
 
     public CVMixParameterFloat ParamCutoffFrequency
     {
         get
         {
-            if (_ParamCutoffFrequencyOffset == -1) _ParamCutoffFrequencyOffset = Schema.GetOffset(0x95A0CCB612AFDCC7);
             var instance = _ParamCutoffFrequencyInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamCutoffFrequencyOffset);
+            instance.DangerousSetHandle(_Handle + _ParamCutoffFrequencyOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamDelayOffset = -1;
+    internal static readonly LazySchema _ParamDelayOffset = new(0x95A0CCB6CA358765);
     private CVMixParameterFloatImpl? _ParamDelayInstance;
 
     public CVMixParameterFloat ParamDelay
     {
         get
         {
-            if (_ParamDelayOffset == -1) _ParamDelayOffset = Schema.GetOffset(0x95A0CCB6CA358765);
             var instance = _ParamDelayInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamDelayOffset);
+            instance.DangerousSetHandle(_Handle + _ParamDelayOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamModRateOffset = -1;
+    internal static readonly LazySchema _ParamModRateOffset = new(0x95A0CCB6082299A4);
     private CVMixParameterFloatImpl? _ParamModRateInstance;
 
     public CVMixParameterFloat ParamModRate
     {
         get
         {
-            if (_ParamModRateOffset == -1) _ParamModRateOffset = Schema.GetOffset(0x95A0CCB6082299A4);
             var instance = _ParamModRateInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamModRateOffset);
+            instance.DangerousSetHandle(_Handle + _ParamModRateOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamModDepthOffset = -1;
+    internal static readonly LazySchema _ParamModDepthOffset = new(0x95A0CCB6D9B8C77F);
     private CVMixParameterFloatImpl? _ParamModDepthInstance;
 
     public CVMixParameterFloat ParamModDepth
     {
         get
         {
-            if (_ParamModDepthOffset == -1) _ParamModDepthOffset = Schema.GetOffset(0x95A0CCB6D9B8C77F);
             var instance = _ParamModDepthInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamModDepthOffset);
+            instance.DangerousSetHandle(_Handle + _ParamModDepthOffset.Value);
             return instance;
         }
     }

@@ -13,15 +13,15 @@ internal class CMsgSource2PerfIntervalSampleImpl : TypedProtobuf<CMsgSource2Perf
     }
 
     public float FrameTimeMaxMs
-    { get => Accessor.GetFloat("frame_time_max_ms"); set => Accessor.SetFloat("frame_time_max_ms", value); }
+    { get => Accessor.GetFloat(1 /* frame_time_max_ms */); set => Accessor.SetFloat(1 /* frame_time_max_ms */, value); }
     public float FrameTimeAvgMs
-    { get => Accessor.GetFloat("frame_time_avg_ms"); set => Accessor.SetFloat("frame_time_avg_ms", value); }
+    { get => Accessor.GetFloat(2 /* frame_time_avg_ms */); set => Accessor.SetFloat(2 /* frame_time_avg_ms */, value); }
     public float FrameTimeMinMs
-    { get => Accessor.GetFloat("frame_time_min_ms"); set => Accessor.SetFloat("frame_time_min_ms", value); }
+    { get => Accessor.GetFloat(3 /* frame_time_min_ms */); set => Accessor.SetFloat(3 /* frame_time_min_ms */, value); }
     public int FrameCount
-    { get => Accessor.GetInt32("frame_count"); set => Accessor.SetInt32("frame_count", value); }
+    { get => Accessor.GetInt32(4 /* frame_count */); set => Accessor.SetInt32(4 /* frame_count */, value); }
     public float FrameTimeTotalMs
-    { get => Accessor.GetFloat("frame_time_total_ms"); set => Accessor.SetFloat("frame_time_total_ms", value); }
+    { get => Accessor.GetFloat(5 /* frame_time_total_ms */); set => Accessor.SetFloat(5 /* frame_time_total_ms */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag> Tags
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag>(Accessor, "tags"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag>(Accessor, 6 /* tags */); }
+}

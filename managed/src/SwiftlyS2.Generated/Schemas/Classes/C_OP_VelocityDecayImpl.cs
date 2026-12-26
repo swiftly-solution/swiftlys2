@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_VelocityDecayImpl : CParticleFunctionOperatorImpl, C
 {
     public C_OP_VelocityDecayImpl(nint handle) : base(handle) { }
 
-    private static nint _MinVelocityOffset = -1;
+    internal static readonly LazySchema _MinVelocityOffset = new(0xF59EE920AE8F0ADE);
 
     public ref float MinVelocity
     {
         get
         {
-            if (_MinVelocityOffset == -1) _MinVelocityOffset = Schema.GetOffset(0xF59EE920AE8F0ADE);
-            return ref _Handle.AsRef<float>(_MinVelocityOffset);
+            return ref _Handle.AsRef<float>(_MinVelocityOffset.Value);
         }
     }
 

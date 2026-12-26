@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPointCameraVFOVImpl : CPointCameraImpl, CPointCameraVFOV
 {
     public CPointCameraVFOVImpl(nint handle) : base(handle) { }
 
-    private static nint _VerticalFOVOffset = -1;
+    internal static readonly LazySchema _VerticalFOVOffset = new(0xBDB1254E910A1908);
 
     public ref float VerticalFOV
     {
         get
         {
-            if (_VerticalFOVOffset == -1) _VerticalFOVOffset = Schema.GetOffset(0xBDB1254E910A1908);
-            return ref _Handle.AsRef<float>(_VerticalFOVOffset);
+            return ref _Handle.AsRef<float>(_VerticalFOVOffset.Value);
         }
     }
 

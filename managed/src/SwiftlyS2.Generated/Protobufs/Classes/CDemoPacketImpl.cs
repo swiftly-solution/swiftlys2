@@ -13,5 +13,5 @@ internal class CDemoPacketImpl : TypedProtobuf<CDemoPacket>, CDemoPacket
     }
 
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(3 /* data */); set => Accessor.SetBytes(3 /* data */, value); }
+}

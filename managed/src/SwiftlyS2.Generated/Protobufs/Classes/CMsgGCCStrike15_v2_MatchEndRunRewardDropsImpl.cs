@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_MatchEndRunRewardDropsImpl : TypedProtobuf<CMs
     }
 
     public CMsgGCCStrike15_v2_MatchmakingServerReservationResponse Serverinfo
-    { get => new CMsgGCCStrike15_v2_MatchmakingServerReservationResponseImpl(NativeNetMessages.GetNestedMessage(Address, "serverinfo"), false); }
+    { get => new CMsgGCCStrike15_v2_MatchmakingServerReservationResponseImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* serverinfo */), false); }
     public CMsgGC_ServerQuestUpdateData MatchEndQuestData
-    { get => new CMsgGC_ServerQuestUpdateDataImpl(NativeNetMessages.GetNestedMessage(Address, "match_end_quest_data"), false); }
-}
+    { get => new CMsgGC_ServerQuestUpdateDataImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* match_end_quest_data */), false); }
+}

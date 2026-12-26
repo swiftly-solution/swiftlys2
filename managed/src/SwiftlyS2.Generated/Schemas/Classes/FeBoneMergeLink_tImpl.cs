@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FeBoneMergeLink_tImpl : SchemaClass, FeBoneMergeLink_t
 {
     public FeBoneMergeLink_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentHashOffset = -1;
+    internal static readonly LazySchema _ParentHashOffset = new(0x340733717479603D);
 
     public ref uint ParentHash
     {
         get
         {
-            if (_ParentHashOffset == -1) _ParentHashOffset = Schema.GetOffset(0x340733717479603D);
-            return ref _Handle.AsRef<uint>(_ParentHashOffset);
+            return ref _Handle.AsRef<uint>(_ParentHashOffset.Value);
         }
     }
-    private static nint _ChildNodeOffset = -1;
+    internal static readonly LazySchema _ChildNodeOffset = new(0x3407337184D14B09);
 
     public ref ushort ChildNode
     {
         get
         {
-            if (_ChildNodeOffset == -1) _ChildNodeOffset = Schema.GetOffset(0x3407337184D14B09);
-            return ref _Handle.AsRef<ushort>(_ChildNodeOffset);
+            return ref _Handle.AsRef<ushort>(_ChildNodeOffset.Value);
         }
     }
 

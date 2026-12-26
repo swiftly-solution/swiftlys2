@@ -46,6 +46,42 @@ extern "C"
     /// @return true to stop searching, false to continue searching for more matches
     typedef bool (*PatternScanCallback)(size_t index, void* address, void* user_data);
 
+    /// What a reference in S2FuncRef points to
+    enum S2FuncRefKind
+    {
+        S2FuncRef_String = 0,     ///< Exact string
+        S2FuncRef_ConVar = 1,     ///< Convar by name
+        S2FuncRef_ConCommand = 2, ///< Handler of a concommand by name
+        S2FuncRef_VTable = 3,     ///< Vtable by class name, "Outer::Inner" for nested classes
+        S2FuncRef_VFunc = 4,      ///< Virtual function of a class, "Class@Base" for the vtable of one base
+    };
+
+    typedef struct S2FuncRef
+    {
+        int32_t kind; ///< S2FuncRefKind
+        const char* value;
+    } S2FuncRef;
+
+    /// Describes a function, which has to satisfy every condition
+    typedef struct S2FuncSearch
+    {
+        /// Referenced inside the function. For S2FuncRef_ConCommand the function is the handler itself
+        const S2FuncRef* refs;
+        size_t ref_count;
+        /// Passed to the function by a caller
+        const S2FuncRef* arguments;
+        size_t argument_count;
+        /// Optional, limits `arguments` to calls made by the first of these that matches anything
+        const struct S2FuncSearch* callers;
+        size_t caller_count;
+        /// Optional, the function is the first one these call that satisfies `refs` and `arguments`
+        const struct S2FuncSearch* call_bases;
+        size_t call_base_count;
+        /// Optional, only calls that follow the first use of these in `call_bases` count
+        const S2FuncRef* after;
+        size_t after_count;
+    } S2FuncSearch;
+
     /// Create a new S2BinLib004 instance
     /// @param interface_name Interface name to create
     /// @return Pointer to the created instance, or nullptr on failure
@@ -207,6 +243,12 @@ public:
     /// Dump vtables and cache metadata
     virtual int DumpVtables(const char* binary_name) = 0;
 
+    /// Find function start RVA that contains the given RVA
+    virtual int FindFuncStartRva(const char* binary_name, uint64_t include_rva, uint64_t* result) = 0;
+
+    /// Find function start memory address that contains the given RVA
+    virtual int FindFuncStart(const char* binary_name, uint64_t include_rva, void** result) = 0;
+
     /// Find the virtual function start that contains the given RVA (returns name/index/RVA)
     virtual int FindVfuncStartRva(const char* binary_name, uint64_t include_rva, char* vtable_name_out, size_t vtable_name_out_size, size_t* vfunc_index_out, uint64_t* vfunc_rva_out) = 0;
 
@@ -221,12 +263,6 @@ public:
 
     /// Find function start memory address via a unique string reference (xref-based)
     virtual int FindXrefFuncWithString(const char* binary_name, const char* string, void** result) = 0;
-
-    /// Find function start RVA that contains the given RVA
-    virtual int FindFuncStartRva(const char* binary_name, uint64_t include_rva, uint64_t* result) = 0;
-
-    /// Find function start memory address that contains the given RVA
-    virtual int FindFuncStart(const char* binary_name, uint64_t include_rva, void** result) = 0;
 
     /// Find function start RVA by a referenced string
     virtual int FindXrefFuncWithStringRva(const char* binary_name, const char* string, uint64_t* result) = 0;
@@ -266,6 +302,12 @@ public:
 
     /// Find the call inside a function (by pointer) whose argument loads a given string, return the called function's memory address
     virtual int FindCallWithStringArg(const char* binary_name, void* func_start, const char* string, void** result) = 0;
+
+    /// Find a function by what it references or is called with
+    /// The searches are alternatives, the first one that matches exactly one function is used
+    /// Caches the cross-references of the binary on the first use
+    /// @return 0 on success, -2 on an invalid search, -4 if nothing matched, -5 if only several functions matched
+    virtual int FindFuncBySearch(const char* binary_name, const S2FuncSearch* searches, size_t search_count, void** result) = 0;
 };
 
 #endif // __cplusplus

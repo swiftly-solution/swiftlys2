@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class CMixSubgraphImpl : CMixPropertyBaseImpl, CMixSubgraph
 {
     public CMixSubgraphImpl(nint handle) : base(handle) { }
 
-    private static nint _SubgraphFileOffset = -1;
+    internal static readonly LazySchema _SubgraphFileOffset = new(0xCCFBA5B69B1474C9);
 
     public string SubgraphFile
     {
         get
         {
-            if (_SubgraphFileOffset == -1) _SubgraphFileOffset = Schema.GetOffset(0xCCFBA5B69B1474C9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SubgraphFileOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SubgraphFileOffset.Value));
         }
         set
         {
-            if (_SubgraphFileOffset == -1) _SubgraphFileOffset = Schema.GetOffset(0xCCFBA5B69B1474C9);
-            Schema.SetCUtlString(_Handle, _SubgraphFileOffset, value);
+            Schema.SetCUtlString(_Handle, _SubgraphFileOffset.Value, value);
         }
     }
-    private static nint _SubgraphNameOffset = -1;
+    internal static readonly LazySchema _SubgraphNameOffset = new(0xCCFBA5B612802694);
 
     public string SubgraphName
     {
         get
         {
-            if (_SubgraphNameOffset == -1) _SubgraphNameOffset = Schema.GetOffset(0xCCFBA5B612802694);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SubgraphNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SubgraphNameOffset.Value));
         }
         set
         {
-            if (_SubgraphNameOffset == -1) _SubgraphNameOffset = Schema.GetOffset(0xCCFBA5B612802694);
-            Schema.SetCUtlString(_Handle, _SubgraphNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SubgraphNameOffset.Value, value);
         }
     }
 

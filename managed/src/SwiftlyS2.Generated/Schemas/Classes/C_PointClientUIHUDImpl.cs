@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,136 +17,123 @@ internal partial class C_PointClientUIHUDImpl : C_BaseClientUIEntityImpl, C_Poin
 {
     public C_PointClientUIHUDImpl(nint handle) : base(handle) { }
 
-    private static nint _CheckCSSClassesOffset = -1;
+    internal static readonly LazySchema _CheckCSSClassesOffset = new(0x72F5CBFFFCBA3F8A);
 
     public ref bool CheckCSSClasses
     {
         get
         {
-            if (_CheckCSSClassesOffset == -1) _CheckCSSClassesOffset = Schema.GetOffset(0x72F5CBFFFCBA3F8A);
-            return ref _Handle.AsRef<bool>(_CheckCSSClassesOffset);
+            return ref _Handle.AsRef<bool>(_CheckCSSClassesOffset.Value);
         }
     }
-    private static nint _IgnoreInputOffset = -1;
+    internal static readonly LazySchema _IgnoreInputOffset = new(0x72F5CBFF946EC6E1);
 
     public ref bool IgnoreInput
     {
         get
         {
-            if (_IgnoreInputOffset == -1) _IgnoreInputOffset = Schema.GetOffset(0x72F5CBFF946EC6E1);
-            return ref _Handle.AsRef<bool>(_IgnoreInputOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInputOffset.Value);
         }
     }
-    private static nint _WidthOffset = -1;
+    internal static readonly LazySchema _WidthOffset = new(0x72F5CBFFB91935E1);
 
     public ref float Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0x72F5CBFFB91935E1);
-            return ref _Handle.AsRef<float>(_WidthOffset);
+            return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static nint _HeightOffset = -1;
+    internal static readonly LazySchema _HeightOffset = new(0x72F5CBFFEADD7FB0);
 
     public ref float Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0x72F5CBFFEADD7FB0);
-            return ref _Handle.AsRef<float>(_HeightOffset);
+            return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static nint _DPIOffset = -1;
+    internal static readonly LazySchema _DPIOffset = new(0x72F5CBFFEB0B7A2E);
 
     public ref float DPI
     {
         get
         {
-            if (_DPIOffset == -1) _DPIOffset = Schema.GetOffset(0x72F5CBFFEB0B7A2E);
-            return ref _Handle.AsRef<float>(_DPIOffset);
+            return ref _Handle.AsRef<float>(_DPIOffset.Value);
         }
     }
-    private static nint _InteractDistanceOffset = -1;
+    internal static readonly LazySchema _InteractDistanceOffset = new(0x72F5CBFF47FBB4C2);
 
     public ref float InteractDistance
     {
         get
         {
-            if (_InteractDistanceOffset == -1) _InteractDistanceOffset = Schema.GetOffset(0x72F5CBFF47FBB4C2);
-            return ref _Handle.AsRef<float>(_InteractDistanceOffset);
+            return ref _Handle.AsRef<float>(_InteractDistanceOffset.Value);
         }
     }
-    private static nint _DepthOffsetOffset = -1;
+    internal static readonly LazySchema _DepthOffsetOffset = new(0x72F5CBFF67D1DB9B);
 
     public ref float DepthOffset
     {
         get
         {
-            if (_DepthOffsetOffset == -1) _DepthOffsetOffset = Schema.GetOffset(0x72F5CBFF67D1DB9B);
-            return ref _Handle.AsRef<float>(_DepthOffsetOffset);
+            return ref _Handle.AsRef<float>(_DepthOffsetOffset.Value);
         }
     }
-    private static nint _OwnerContextOffset = -1;
+    internal static readonly LazySchema _OwnerContextOffset = new(0x72F5CBFFB5F5A8BC);
 
     public ref uint OwnerContext
     {
         get
         {
-            if (_OwnerContextOffset == -1) _OwnerContextOffset = Schema.GetOffset(0x72F5CBFFB5F5A8BC);
-            return ref _Handle.AsRef<uint>(_OwnerContextOffset);
+            return ref _Handle.AsRef<uint>(_OwnerContextOffset.Value);
         }
     }
-    private static nint _HorizontalAlignOffset = -1;
+    internal static readonly LazySchema _HorizontalAlignOffset = new(0x72F5CBFFF2F27A57);
 
     public ref uint HorizontalAlign
     {
         get
         {
-            if (_HorizontalAlignOffset == -1) _HorizontalAlignOffset = Schema.GetOffset(0x72F5CBFFF2F27A57);
-            return ref _Handle.AsRef<uint>(_HorizontalAlignOffset);
+            return ref _Handle.AsRef<uint>(_HorizontalAlignOffset.Value);
         }
     }
-    private static nint _VerticalAlignOffset = -1;
+    internal static readonly LazySchema _VerticalAlignOffset = new(0x72F5CBFFC263FE8D);
 
     public ref uint VerticalAlign
     {
         get
         {
-            if (_VerticalAlignOffset == -1) _VerticalAlignOffset = Schema.GetOffset(0x72F5CBFFC263FE8D);
-            return ref _Handle.AsRef<uint>(_VerticalAlignOffset);
+            return ref _Handle.AsRef<uint>(_VerticalAlignOffset.Value);
         }
     }
-    private static nint _OrientationOffset = -1;
+    internal static readonly LazySchema _OrientationOffset = new(0x72F5CBFFB9A99B4C);
 
     public ref uint Orientation
     {
         get
         {
-            if (_OrientationOffset == -1) _OrientationOffset = Schema.GetOffset(0x72F5CBFFB9A99B4C);
-            return ref _Handle.AsRef<uint>(_OrientationOffset);
+            return ref _Handle.AsRef<uint>(_OrientationOffset.Value);
         }
     }
-    private static nint _AllowInteractionFromAllSceneWorldsOffset = -1;
+    internal static readonly LazySchema _AllowInteractionFromAllSceneWorldsOffset = new(0x72F5CBFFB50077AE);
 
     public ref bool AllowInteractionFromAllSceneWorlds
     {
         get
         {
-            if (_AllowInteractionFromAllSceneWorldsOffset == -1) _AllowInteractionFromAllSceneWorldsOffset = Schema.GetOffset(0x72F5CBFFB50077AE);
-            return ref _Handle.AsRef<bool>(_AllowInteractionFromAllSceneWorldsOffset);
+            return ref _Handle.AsRef<bool>(_AllowInteractionFromAllSceneWorldsOffset.Value);
         }
     }
-    private static nint _CSSClassesOffset = -1;
+    internal static readonly LazySchema _CSSClassesOffset = new(0x72F5CBFFCB74D1DC);
     private SchemaUntypedField? _CSSClassesInstance;
 
     public SchemaUntypedField CSSClasses
     {
         get
         {
-            if (_CSSClassesOffset == -1) _CSSClassesOffset = Schema.GetOffset(0x72F5CBFFCB74D1DC);
             var instance = _CSSClassesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CSSClassesOffset);
+            instance.DangerousSetHandle(_Handle + _CSSClassesOffset.Value);
             return instance;
         }
     }

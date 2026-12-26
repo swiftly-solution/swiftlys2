@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,15 +17,14 @@ internal partial class CAnimGraphControllerPtrImpl : SchemaClass, CAnimGraphCont
 {
     public CAnimGraphControllerPtrImpl(nint handle) : base(handle) { }
 
-    private static nint _ControllerOffset = -1;
+    internal static readonly LazySchema _ControllerOffset = new(0xCC326F418F2DD553);
     private CAnimGraphControllerBaseImpl? _ControllerInstance;
 
     public CAnimGraphControllerBase? Controller
     {
         get
         {
-            if (_ControllerOffset == -1) _ControllerOffset = Schema.GetOffset(0xCC326F418F2DD553);
-            var ptr = _Handle.Read<nint>(_ControllerOffset);
+            var ptr = _Handle.Read<nint>(_ControllerOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _ControllerInstance ??= new CAnimGraphControllerBaseImpl(0);
             instance.DangerousSetHandle(ptr);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class BakedLightingInfo_t__BakedShadowAssignment_tImpl : Schema
 {
     public BakedLightingInfo_t__BakedShadowAssignment_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LightHashOffset = -1;
+    internal static readonly LazySchema _LightHashOffset = new(0x1A17A94C74E0509B);
 
     public ref uint LightHash
     {
         get
         {
-            if (_LightHashOffset == -1) _LightHashOffset = Schema.GetOffset(0x1A17A94C74E0509B);
-            return ref _Handle.AsRef<uint>(_LightHashOffset);
+            return ref _Handle.AsRef<uint>(_LightHashOffset.Value);
         }
     }
-    private static nint _MapHashOffset = -1;
+    internal static readonly LazySchema _MapHashOffset = new(0x1A17A94CD5C02B59);
 
     public ref uint MapHash
     {
         get
         {
-            if (_MapHashOffset == -1) _MapHashOffset = Schema.GetOffset(0x1A17A94CD5C02B59);
-            return ref _Handle.AsRef<uint>(_MapHashOffset);
+            return ref _Handle.AsRef<uint>(_MapHashOffset.Value);
         }
     }
-    private static nint _ShadowChannelOffset = -1;
+    internal static readonly LazySchema _ShadowChannelOffset = new(0x1A17A94C10A02654);
 
     public ref byte ShadowChannel
     {
         get
         {
-            if (_ShadowChannelOffset == -1) _ShadowChannelOffset = Schema.GetOffset(0x1A17A94C10A02654);
-            return ref _Handle.AsRef<byte>(_ShadowChannelOffset);
+            return ref _Handle.AsRef<byte>(_ShadowChannelOffset.Value);
         }
     }
 

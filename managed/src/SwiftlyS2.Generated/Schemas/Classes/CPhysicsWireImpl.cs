@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPhysicsWireImpl : CBaseEntityImpl, CPhysicsWire
 {
     public CPhysicsWireImpl(nint handle) : base(handle) { }
 
-    private static nint _DensityOffset = -1;
+    internal static readonly LazySchema _DensityOffset = new(0x455AFD76A65E630F);
 
     public ref int Density
     {
         get
         {
-            if (_DensityOffset == -1) _DensityOffset = Schema.GetOffset(0x455AFD76A65E630F);
-            return ref _Handle.AsRef<int>(_DensityOffset);
+            return ref _Handle.AsRef<int>(_DensityOffset.Value);
         }
     }
 

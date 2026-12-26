@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
 {
     public CPhysWheelConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _SuspensionFrequencyOffset = -1;
+    internal static readonly LazySchema _SuspensionFrequencyOffset = new(0x597D72C29D467E68);
 
     public ref float SuspensionFrequency
     {
         get
         {
-            if (_SuspensionFrequencyOffset == -1) _SuspensionFrequencyOffset = Schema.GetOffset(0x597D72C29D467E68);
-            return ref _Handle.AsRef<float>(_SuspensionFrequencyOffset);
+            return ref _Handle.AsRef<float>(_SuspensionFrequencyOffset.Value);
         }
     }
-    private static nint _SuspensionDampingRatioOffset = -1;
+    internal static readonly LazySchema _SuspensionDampingRatioOffset = new(0x597D72C2C2F8EAE3);
 
     public ref float SuspensionDampingRatio
     {
         get
         {
-            if (_SuspensionDampingRatioOffset == -1) _SuspensionDampingRatioOffset = Schema.GetOffset(0x597D72C2C2F8EAE3);
-            return ref _Handle.AsRef<float>(_SuspensionDampingRatioOffset);
+            return ref _Handle.AsRef<float>(_SuspensionDampingRatioOffset.Value);
         }
     }
-    private static nint _SuspensionHeightOffsetOffset = -1;
+    internal static readonly LazySchema _SuspensionHeightOffsetOffset = new(0x597D72C2B6CA3042);
 
     public ref float SuspensionHeightOffset
     {
         get
         {
-            if (_SuspensionHeightOffsetOffset == -1) _SuspensionHeightOffsetOffset = Schema.GetOffset(0x597D72C2B6CA3042);
-            return ref _Handle.AsRef<float>(_SuspensionHeightOffsetOffset);
+            return ref _Handle.AsRef<float>(_SuspensionHeightOffsetOffset.Value);
         }
     }
-    private static nint _EnableSuspensionLimitOffset = -1;
+    internal static readonly LazySchema _EnableSuspensionLimitOffset = new(0x597D72C2B8A9BDC2);
 
     public ref bool EnableSuspensionLimit
     {
         get
         {
-            if (_EnableSuspensionLimitOffset == -1) _EnableSuspensionLimitOffset = Schema.GetOffset(0x597D72C2B8A9BDC2);
-            return ref _Handle.AsRef<bool>(_EnableSuspensionLimitOffset);
+            return ref _Handle.AsRef<bool>(_EnableSuspensionLimitOffset.Value);
         }
     }
-    private static nint _MinSuspensionOffsetOffset = -1;
+    internal static readonly LazySchema _MinSuspensionOffsetOffset = new(0x597D72C2B94341AB);
 
     public ref float MinSuspensionOffset
     {
         get
         {
-            if (_MinSuspensionOffsetOffset == -1) _MinSuspensionOffsetOffset = Schema.GetOffset(0x597D72C2B94341AB);
-            return ref _Handle.AsRef<float>(_MinSuspensionOffsetOffset);
+            return ref _Handle.AsRef<float>(_MinSuspensionOffsetOffset.Value);
         }
     }
-    private static nint _MaxSuspensionOffsetOffset = -1;
+    internal static readonly LazySchema _MaxSuspensionOffsetOffset = new(0x597D72C22EABFDE9);
 
     public ref float MaxSuspensionOffset
     {
         get
         {
-            if (_MaxSuspensionOffsetOffset == -1) _MaxSuspensionOffsetOffset = Schema.GetOffset(0x597D72C22EABFDE9);
-            return ref _Handle.AsRef<float>(_MaxSuspensionOffsetOffset);
+            return ref _Handle.AsRef<float>(_MaxSuspensionOffsetOffset.Value);
         }
     }
-    private static nint _EnableSteeringLimitOffset = -1;
+    internal static readonly LazySchema _EnableSteeringLimitOffset = new(0x597D72C25B75B454);
 
     public ref bool EnableSteeringLimit
     {
         get
         {
-            if (_EnableSteeringLimitOffset == -1) _EnableSteeringLimitOffset = Schema.GetOffset(0x597D72C25B75B454);
-            return ref _Handle.AsRef<bool>(_EnableSteeringLimitOffset);
+            return ref _Handle.AsRef<bool>(_EnableSteeringLimitOffset.Value);
         }
     }
-    private static nint _MinSteeringAngleOffset = -1;
+    internal static readonly LazySchema _MinSteeringAngleOffset = new(0x597D72C230EFC46D);
 
     public ref float MinSteeringAngle
     {
         get
         {
-            if (_MinSteeringAngleOffset == -1) _MinSteeringAngleOffset = Schema.GetOffset(0x597D72C230EFC46D);
-            return ref _Handle.AsRef<float>(_MinSteeringAngleOffset);
+            return ref _Handle.AsRef<float>(_MinSteeringAngleOffset.Value);
         }
     }
-    private static nint _MaxSteeringAngleOffset = -1;
+    internal static readonly LazySchema _MaxSteeringAngleOffset = new(0x597D72C2BA43F487);
 
     public ref float MaxSteeringAngle
     {
         get
         {
-            if (_MaxSteeringAngleOffset == -1) _MaxSteeringAngleOffset = Schema.GetOffset(0x597D72C2BA43F487);
-            return ref _Handle.AsRef<float>(_MaxSteeringAngleOffset);
+            return ref _Handle.AsRef<float>(_MaxSteeringAngleOffset.Value);
         }
     }
-    private static nint _SteeringAxisFrictionOffset = -1;
+    internal static readonly LazySchema _SteeringAxisFrictionOffset = new(0x597D72C24D13EF6B);
 
     public ref float SteeringAxisFriction
     {
         get
         {
-            if (_SteeringAxisFrictionOffset == -1) _SteeringAxisFrictionOffset = Schema.GetOffset(0x597D72C24D13EF6B);
-            return ref _Handle.AsRef<float>(_SteeringAxisFrictionOffset);
+            return ref _Handle.AsRef<float>(_SteeringAxisFrictionOffset.Value);
         }
     }
-    private static nint _SpinAxisFrictionOffset = -1;
+    internal static readonly LazySchema _SpinAxisFrictionOffset = new(0x597D72C266B468FC);
 
     public ref float SpinAxisFriction
     {
         get
         {
-            if (_SpinAxisFrictionOffset == -1) _SpinAxisFrictionOffset = Schema.GetOffset(0x597D72C266B468FC);
-            return ref _Handle.AsRef<float>(_SpinAxisFrictionOffset);
+            return ref _Handle.AsRef<float>(_SpinAxisFrictionOffset.Value);
         }
     }
-    private static nint _SteeringMimicsEntityOffset = -1;
+    internal static readonly LazySchema _SteeringMimicsEntityOffset = new(0x597D72C2CD5E886D);
 
     public ref CHandle<CBaseEntity> SteeringMimicsEntity
     {
         get
         {
-            if (_SteeringMimicsEntityOffset == -1) _SteeringMimicsEntityOffset = Schema.GetOffset(0x597D72C2CD5E886D);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SteeringMimicsEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SteeringMimicsEntityOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,75 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
 {
     public CAudioAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipNameOffset = -1;
+    internal static readonly LazySchema _ClipNameOffset = new(0x785914777D84420);
 
     public string ClipName
     {
         get
         {
-            if (_ClipNameOffset == -1) _ClipNameOffset = Schema.GetOffset(0x785914777D84420);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipNameOffset.Value));
         }
         set
         {
-            if (_ClipNameOffset == -1) _ClipNameOffset = Schema.GetOffset(0x785914777D84420);
-            Schema.SetCUtlString(_Handle, _ClipNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ClipNameOffset.Value, value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x7859147295DA9CB);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x7859147295DA9CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x7859147295DA9CB);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _VolumeOffset = -1;
+    internal static readonly LazySchema _VolumeOffset = new(0x78591477647E0C9);
 
     public ref float Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0x78591477647E0C9);
-            return ref _Handle.AsRef<float>(_VolumeOffset);
+            return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static nint _StopWhenTagEndsOffset = -1;
+    internal static readonly LazySchema _StopWhenTagEndsOffset = new(0x7859147878BB46D);
 
     public ref bool StopWhenTagEnds
     {
         get
         {
-            if (_StopWhenTagEndsOffset == -1) _StopWhenTagEndsOffset = Schema.GetOffset(0x7859147878BB46D);
-            return ref _Handle.AsRef<bool>(_StopWhenTagEndsOffset);
+            return ref _Handle.AsRef<bool>(_StopWhenTagEndsOffset.Value);
         }
     }
-    private static nint _StopWhenGraphEndsOffset = -1;
+    internal static readonly LazySchema _StopWhenGraphEndsOffset = new(0x785914705444061);
 
     public ref bool StopWhenGraphEnds
     {
         get
         {
-            if (_StopWhenGraphEndsOffset == -1) _StopWhenGraphEndsOffset = Schema.GetOffset(0x785914705444061);
-            return ref _Handle.AsRef<bool>(_StopWhenGraphEndsOffset);
+            return ref _Handle.AsRef<bool>(_StopWhenGraphEndsOffset.Value);
         }
     }
-    private static nint _PlayOnServerOffset = -1;
+    internal static readonly LazySchema _PlayOnServerOffset = new(0x7859147BAA179F9);
 
     public ref bool PlayOnServer
     {
         get
         {
-            if (_PlayOnServerOffset == -1) _PlayOnServerOffset = Schema.GetOffset(0x7859147BAA179F9);
-            return ref _Handle.AsRef<bool>(_PlayOnServerOffset);
+            return ref _Handle.AsRef<bool>(_PlayOnServerOffset.Value);
         }
     }
-    private static nint _PlayOnClientOffset = -1;
+    internal static readonly LazySchema _PlayOnClientOffset = new(0x78591471136791D);
 
     public ref bool PlayOnClient
     {
         get
         {
-            if (_PlayOnClientOffset == -1) _PlayOnClientOffset = Schema.GetOffset(0x78591471136791D);
-            return ref _Handle.AsRef<bool>(_PlayOnClientOffset);
+            return ref _Handle.AsRef<bool>(_PlayOnClientOffset.Value);
         }
     }
 

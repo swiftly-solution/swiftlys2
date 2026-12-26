@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvLaserStrikeThink()
     {
-        CEnvLaserStrikeThinkHookGuid = CEnvLaserStrikeThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvLaserStrikeThinkPipeline(a1, () => next()(a1)));
+        CEnvLaserStrikeThinkHookGuid = CEnvLaserStrikeThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvLaserStrikeThinkPipeline(a1, next));
         return CEnvLaserStrikeThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvLaserStrikeThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvLaserStrikeThinkPipeline(nint a1, Func<CEnvLaserStrikeThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CEnvLaser>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CEnvLaser ?? Helper.AsSchema<CEnvLaser>(a1);
 
             var preCtx = new CEnvLaserStrikeThinkPreContext { SchemaObject = schemaObject };
             InvokeCEnvLaserStrikeThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvLaserStrikeThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvLaserStrikeThinkPost(ref postCtx);

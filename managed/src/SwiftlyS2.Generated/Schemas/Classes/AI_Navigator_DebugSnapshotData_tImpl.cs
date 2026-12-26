@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,71 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
 {
     public AI_Navigator_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _S_movement_idOffset = -1;
+    internal static readonly LazySchema _S_movement_idOffset = new(0x48159FC62DEAD6BE);
 
     public ref CGlobalSymbol S_movement_id
     {
         get
         {
-            if (_S_movement_idOffset == -1) _S_movement_idOffset = Schema.GetOffset(0x48159FC62DEAD6BE);
-            return ref _Handle.AsRef<CGlobalSymbol>(_S_movement_idOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_S_movement_idOffset.Value);
         }
     }
-    private static nint _S_movement_serial_numberOffset = -1;
+    internal static readonly LazySchema _S_movement_serial_numberOffset = new(0x48159FC6B552A149);
 
     public ref uint S_movement_serial_number
     {
         get
         {
-            if (_S_movement_serial_numberOffset == -1) _S_movement_serial_numberOffset = Schema.GetOffset(0x48159FC6B552A149);
-            return ref _Handle.AsRef<uint>(_S_movement_serial_numberOffset);
+            return ref _Handle.AsRef<uint>(_S_movement_serial_numberOffset.Value);
         }
     }
-    private static nint _S_goal_source_locationOffset = -1;
+    internal static readonly LazySchema _S_goal_source_locationOffset = new(0x48159FC660679B76);
 
     public string S_goal_source_location
     {
         get
         {
-            if (_S_goal_source_locationOffset == -1) _S_goal_source_locationOffset = Schema.GetOffset(0x48159FC660679B76);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_S_goal_source_locationOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_S_goal_source_locationOffset.Value));
         }
         set
         {
-            if (_S_goal_source_locationOffset == -1) _S_goal_source_locationOffset = Schema.GetOffset(0x48159FC660679B76);
-            Schema.SetCUtlString(_Handle, _S_goal_source_locationOffset, value);
+            Schema.SetCUtlString(_Handle, _S_goal_source_locationOffset.Value, value);
         }
     }
-    private static nint _Last_waypoint_posOffset = -1;
+    internal static readonly LazySchema _Last_waypoint_posOffset = new(0x48159FC621F16944);
 
     public ref Vector Last_waypoint_pos
     {
         get
         {
-            if (_Last_waypoint_posOffset == -1) _Last_waypoint_posOffset = Schema.GetOffset(0x48159FC621F16944);
-            return ref _Handle.AsRef<Vector>(_Last_waypoint_posOffset);
+            return ref _Handle.AsRef<Vector>(_Last_waypoint_posOffset.Value);
         }
     }
-    private static nint _Goal_locationOffset = -1;
+    internal static readonly LazySchema _Goal_locationOffset = new(0x48159FC69DA1E84C);
 
     public ref Vector Goal_location
     {
         get
         {
-            if (_Goal_locationOffset == -1) _Goal_locationOffset = Schema.GetOffset(0x48159FC69DA1E84C);
-            return ref _Handle.AsRef<Vector>(_Goal_locationOffset);
+            return ref _Handle.AsRef<Vector>(_Goal_locationOffset.Value);
         }
     }
-    private static nint _WaypointsOffset = -1;
+    internal static readonly LazySchema _WaypointsOffset = new(0x48159FC67A0ABB2B);
 
     public ref CUtlVector<AI_Navigator_DebugSnapshotData_t__Waypoint_t> Waypoints
     {
         get
         {
-            if (_WaypointsOffset == -1) _WaypointsOffset = Schema.GetOffset(0x48159FC67A0ABB2B);
-            return ref _Handle.AsRef<CUtlVector<AI_Navigator_DebugSnapshotData_t__Waypoint_t>>(_WaypointsOffset);
+            return ref _Handle.AsRef<CUtlVector<AI_Navigator_DebugSnapshotData_t__Waypoint_t>>(_WaypointsOffset.Value);
         }
     }
-    private static nint _S_arrival_movement_gait_setOffset = -1;
+    internal static readonly LazySchema _S_arrival_movement_gait_setOffset = new(0x48159FC6F533C81F);
 
     public ref CGlobalSymbol S_arrival_movement_gait_set
     {
         get
         {
-            if (_S_arrival_movement_gait_setOffset == -1) _S_arrival_movement_gait_setOffset = Schema.GetOffset(0x48159FC6F533C81F);
-            return ref _Handle.AsRef<CGlobalSymbol>(_S_arrival_movement_gait_setOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_S_arrival_movement_gait_setOffset.Value);
         }
     }
 

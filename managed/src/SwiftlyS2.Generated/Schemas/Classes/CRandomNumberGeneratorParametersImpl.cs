@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CRandomNumberGeneratorParametersImpl : SchemaClass, CRand
 {
     public CRandomNumberGeneratorParametersImpl(nint handle) : base(handle) { }
 
-    private static nint _DistributeEvenlyOffset = -1;
+    internal static readonly LazySchema _DistributeEvenlyOffset = new(0x60FDB8F9BED90721);
 
     public ref bool DistributeEvenly
     {
         get
         {
-            if (_DistributeEvenlyOffset == -1) _DistributeEvenlyOffset = Schema.GetOffset(0x60FDB8F9BED90721);
-            return ref _Handle.AsRef<bool>(_DistributeEvenlyOffset);
+            return ref _Handle.AsRef<bool>(_DistributeEvenlyOffset.Value);
         }
     }
-    private static nint _SeedOffset = -1;
+    internal static readonly LazySchema _SeedOffset = new(0x60FDB8F99A113550);
 
     public ref int Seed
     {
         get
         {
-            if (_SeedOffset == -1) _SeedOffset = Schema.GetOffset(0x60FDB8F99A113550);
-            return ref _Handle.AsRef<int>(_SeedOffset);
+            return ref _Handle.AsRef<int>(_SeedOffset.Value);
         }
     }
 

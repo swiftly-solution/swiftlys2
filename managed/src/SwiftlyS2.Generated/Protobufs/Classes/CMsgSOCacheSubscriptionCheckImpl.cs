@@ -13,7 +13,7 @@ internal class CMsgSOCacheSubscriptionCheckImpl : TypedProtobuf<CMsgSOCacheSubsc
     }
 
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
+    { get => Accessor.GetUInt64(2 /* version */); set => Accessor.SetUInt64(2 /* version */, value); }
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, "owner_soid"), false); }
-}
+    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* owner_soid */), false); }
+}

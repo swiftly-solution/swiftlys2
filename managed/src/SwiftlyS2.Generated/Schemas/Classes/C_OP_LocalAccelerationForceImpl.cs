@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class C_OP_LocalAccelerationForceImpl : CParticleFunctionForceI
 {
     public C_OP_LocalAccelerationForceImpl(nint handle) : base(handle) { }
 
-    private static nint _CPOffset = -1;
+    internal static readonly LazySchema _CPOffset = new(0x3A562A9FEB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x3A562A9FEB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _ScaleCPOffset = -1;
+    internal static readonly LazySchema _ScaleCPOffset = new(0x3A562A9FDE3CC5E6);
 
     public ref int ScaleCP
     {
         get
         {
-            if (_ScaleCPOffset == -1) _ScaleCPOffset = Schema.GetOffset(0x3A562A9FDE3CC5E6);
-            return ref _Handle.AsRef<int>(_ScaleCPOffset);
+            return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static nint _AccelOffset = -1;
+    internal static readonly LazySchema _AccelOffset = new(0x3A562A9FEA9A0D73);
     private CParticleCollectionVecInputImpl? _AccelInstance;
 
     public CParticleCollectionVecInput Accel
     {
         get
         {
-            if (_AccelOffset == -1) _AccelOffset = Schema.GetOffset(0x3A562A9FEA9A0D73);
             var instance = _AccelInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _AccelOffset);
+            instance.DangerousSetHandle(_Handle + _AccelOffset.Value);
             return instance;
         }
     }

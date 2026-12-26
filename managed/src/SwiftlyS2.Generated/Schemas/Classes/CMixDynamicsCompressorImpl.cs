@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class CMixDynamicsCompressorImpl : CMixPropertyBaseImpl, CMixDy
 {
     public CMixDynamicsCompressorImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    internal static readonly LazySchema _ChannelsOffset = new(0x717CEE075A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0x717CEE075A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x717CEE0727917BC0);
     private VMixDynamicsCompressorDesc_tImpl? _DescInstance;
 
     public VMixDynamicsCompressorDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x717CEE0727917BC0);
             var instance = _DescInstance ??= new VMixDynamicsCompressorDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _UIPageOffset = -1;
+    internal static readonly LazySchema _UIPageOffset = new(0x717CEE079AAB3D24);
 
     public ref int UIPage
     {
         get
         {
-            if (_UIPageOffset == -1) _UIPageOffset = Schema.GetOffset(0x717CEE079AAB3D24);
-            return ref _Handle.AsRef<int>(_UIPageOffset);
+            return ref _Handle.AsRef<int>(_UIPageOffset.Value);
         }
     }
-    private static nint _IsLimiterOffset = -1;
+    internal static readonly LazySchema _IsLimiterOffset = new(0x717CEE074B88DE13);
 
     public ref bool IsLimiter
     {
         get
         {
-            if (_IsLimiterOffset == -1) _IsLimiterOffset = Schema.GetOffset(0x717CEE074B88DE13);
-            return ref _Handle.AsRef<bool>(_IsLimiterOffset);
+            return ref _Handle.AsRef<bool>(_IsLimiterOffset.Value);
         }
     }
 

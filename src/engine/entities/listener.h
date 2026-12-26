@@ -19,7 +19,9 @@
 #ifndef src_engine_entities_listener_h
 #define src_engine_entities_listener_h
 
+#include <public/const.h>
 #include <public/game/gameentitysystem.h>
+#include <utils/bitvec.h>
 
 class CEntityListener : public IEntityListener
 {

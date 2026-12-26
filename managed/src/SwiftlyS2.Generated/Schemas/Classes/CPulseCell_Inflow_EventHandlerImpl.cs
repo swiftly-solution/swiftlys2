@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPulseCell_Inflow_EventHandlerImpl : CPulseCell_Inflow_Ba
 {
     public CPulseCell_Inflow_EventHandlerImpl(nint handle) : base(handle) { }
 
-    private static nint _EventNameOffset = -1;
+    internal static readonly LazySchema _EventNameOffset = new(0x9BAF9AD81DFEB13C);
     private SchemaUntypedField? _EventNameInstance;
 
     public SchemaUntypedField EventName
     {
         get
         {
-            if (_EventNameOffset == -1) _EventNameOffset = Schema.GetOffset(0x9BAF9AD81DFEB13C);
             var instance = _EventNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _EventNameOffset);
+            instance.DangerousSetHandle(_Handle + _EventNameOffset.Value);
             return instance;
         }
     }

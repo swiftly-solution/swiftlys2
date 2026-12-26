@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvBeamUpdateThink()
     {
-        CEnvBeamUpdateThinkHookGuid = CEnvBeamUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvBeamUpdateThinkPipeline(a1, () => next()(a1)));
+        CEnvBeamUpdateThinkHookGuid = CEnvBeamUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvBeamUpdateThinkPipeline(a1, next));
         return CEnvBeamUpdateThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvBeamUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvBeamUpdateThinkPipeline(nint a1, Func<CEnvBeamUpdateThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CEnvBeam>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CEnvBeam ?? Helper.AsSchema<CEnvBeam>(a1);
 
             var preCtx = new CEnvBeamUpdateThinkPreContext { SchemaObject = schemaObject };
             InvokeCEnvBeamUpdateThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvBeamUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvBeamUpdateThinkPost(ref postCtx);

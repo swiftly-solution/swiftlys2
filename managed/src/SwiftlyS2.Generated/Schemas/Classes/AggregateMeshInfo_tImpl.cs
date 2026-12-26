@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,144 +17,130 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
 {
     public AggregateMeshInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _VisClusterMemberOffsetOffset = -1;
+    internal static readonly LazySchema _VisClusterMemberOffsetOffset = new(0x609E946C6C3F158);
 
     public ref uint VisClusterMemberOffset
     {
         get
         {
-            if (_VisClusterMemberOffsetOffset == -1) _VisClusterMemberOffsetOffset = Schema.GetOffset(0x609E946C6C3F158);
-            return ref _Handle.AsRef<uint>(_VisClusterMemberOffsetOffset);
+            return ref _Handle.AsRef<uint>(_VisClusterMemberOffsetOffset.Value);
         }
     }
-    private static nint _VisClusterMemberCountOffset = -1;
+    internal static readonly LazySchema _VisClusterMemberCountOffset = new(0x609E946C42DC1CA);
 
     public ref byte VisClusterMemberCount
     {
         get
         {
-            if (_VisClusterMemberCountOffset == -1) _VisClusterMemberCountOffset = Schema.GetOffset(0x609E946C42DC1CA);
-            return ref _Handle.AsRef<byte>(_VisClusterMemberCountOffset);
+            return ref _Handle.AsRef<byte>(_VisClusterMemberCountOffset.Value);
         }
     }
-    private static nint _HasTransformOffset = -1;
+    internal static readonly LazySchema _HasTransformOffset = new(0x609E9467D1E0F35);
 
     public ref bool HasTransform
     {
         get
         {
-            if (_HasTransformOffset == -1) _HasTransformOffset = Schema.GetOffset(0x609E9467D1E0F35);
-            return ref _Handle.AsRef<bool>(_HasTransformOffset);
+            return ref _Handle.AsRef<bool>(_HasTransformOffset.Value);
         }
     }
-    private static nint _LODGroupMaskOffset = -1;
+    internal static readonly LazySchema _LODGroupMaskOffset = new(0x609E94672482103);
 
     public ref byte LODGroupMask
     {
         get
         {
-            if (_LODGroupMaskOffset == -1) _LODGroupMaskOffset = Schema.GetOffset(0x609E94672482103);
-            return ref _Handle.AsRef<byte>(_LODGroupMaskOffset);
+            return ref _Handle.AsRef<byte>(_LODGroupMaskOffset.Value);
         }
     }
-    private static nint _DrawCallIndexOffset = -1;
+    internal static readonly LazySchema _DrawCallIndexOffset = new(0x609E946FA5614D5);
 
     public ref short DrawCallIndex
     {
         get
         {
-            if (_DrawCallIndexOffset == -1) _DrawCallIndexOffset = Schema.GetOffset(0x609E946FA5614D5);
-            return ref _Handle.AsRef<short>(_DrawCallIndexOffset);
+            return ref _Handle.AsRef<short>(_DrawCallIndexOffset.Value);
         }
     }
-    private static nint _LODSetupIndexOffset = -1;
+    internal static readonly LazySchema _LODSetupIndexOffset = new(0x609E946FDC9C6B7);
 
     public ref short LODSetupIndex
     {
         get
         {
-            if (_LODSetupIndexOffset == -1) _LODSetupIndexOffset = Schema.GetOffset(0x609E946FDC9C6B7);
-            return ref _Handle.AsRef<short>(_LODSetupIndexOffset);
+            return ref _Handle.AsRef<short>(_LODSetupIndexOffset.Value);
         }
     }
-    private static nint _TintColorOffset = -1;
+    internal static readonly LazySchema _TintColorOffset = new(0x609E94650AFF21F);
 
     public ref Color TintColor
     {
         get
         {
-            if (_TintColorOffset == -1) _TintColorOffset = Schema.GetOffset(0x609E94650AFF21F);
-            return ref _Handle.AsRef<Color>(_TintColorOffset);
+            return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static nint _ObjectFlagsOffset = -1;
+    internal static readonly LazySchema _ObjectFlagsOffset = new(0x609E946E93821F5);
 
     public ref ObjectTypeFlags_t ObjectFlags
     {
         get
         {
-            if (_ObjectFlagsOffset == -1) _ObjectFlagsOffset = Schema.GetOffset(0x609E946E93821F5);
-            return ref _Handle.AsRef<ObjectTypeFlags_t>(_ObjectFlagsOffset);
+            return ref _Handle.AsRef<ObjectTypeFlags_t>(_ObjectFlagsOffset.Value);
         }
     }
-    private static nint _LightProbeVolumePrecomputedHandshakeOffset = -1;
+    internal static readonly LazySchema _LightProbeVolumePrecomputedHandshakeOffset = new(0x609E946C6233022);
 
     public ref int LightProbeVolumePrecomputedHandshake
     {
         get
         {
-            if (_LightProbeVolumePrecomputedHandshakeOffset == -1) _LightProbeVolumePrecomputedHandshakeOffset = Schema.GetOffset(0x609E946C6233022);
-            return ref _Handle.AsRef<int>(_LightProbeVolumePrecomputedHandshakeOffset);
+            return ref _Handle.AsRef<int>(_LightProbeVolumePrecomputedHandshakeOffset.Value);
         }
     }
-    private static nint _InstanceStreamOffsetOffset = -1;
+    internal static readonly LazySchema _InstanceStreamOffsetOffset = new(0x609E946DD604379);
 
     public ref uint InstanceStreamOffset
     {
         get
         {
-            if (_InstanceStreamOffsetOffset == -1) _InstanceStreamOffsetOffset = Schema.GetOffset(0x609E946DD604379);
-            return ref _Handle.AsRef<uint>(_InstanceStreamOffsetOffset);
+            return ref _Handle.AsRef<uint>(_InstanceStreamOffsetOffset.Value);
         }
     }
-    private static nint _VertexAlbedoStreamOffsetOffset = -1;
+    internal static readonly LazySchema _VertexAlbedoStreamOffsetOffset = new(0x609E94644E636B9);
 
     public ref uint VertexAlbedoStreamOffset
     {
         get
         {
-            if (_VertexAlbedoStreamOffsetOffset == -1) _VertexAlbedoStreamOffsetOffset = Schema.GetOffset(0x609E94644E636B9);
-            return ref _Handle.AsRef<uint>(_VertexAlbedoStreamOffsetOffset);
+            return ref _Handle.AsRef<uint>(_VertexAlbedoStreamOffsetOffset.Value);
         }
     }
-    private static nint _VertexEmissiveStreamOffsetOffset = -1;
+    internal static readonly LazySchema _VertexEmissiveStreamOffsetOffset = new(0x609E946033DA9CB);
 
     public ref uint VertexEmissiveStreamOffset
     {
         get
         {
-            if (_VertexEmissiveStreamOffsetOffset == -1) _VertexEmissiveStreamOffsetOffset = Schema.GetOffset(0x609E946033DA9CB);
-            return ref _Handle.AsRef<uint>(_VertexEmissiveStreamOffsetOffset);
+            return ref _Handle.AsRef<uint>(_VertexEmissiveStreamOffsetOffset.Value);
         }
     }
-    private static nint _InstanceStreamsOffset = -1;
+    internal static readonly LazySchema _InstanceStreamsOffset = new(0x609E94630D081BB);
 
     public ref AggregateInstanceStream_t InstanceStreams
     {
         get
         {
-            if (_InstanceStreamsOffset == -1) _InstanceStreamsOffset = Schema.GetOffset(0x609E94630D081BB);
-            return ref _Handle.AsRef<AggregateInstanceStream_t>(_InstanceStreamsOffset);
+            return ref _Handle.AsRef<AggregateInstanceStream_t>(_InstanceStreamsOffset.Value);
         }
     }
-    private static nint _EmissiveFactorOffset = -1;
+    internal static readonly LazySchema _EmissiveFactorOffset = new(0x609E94639C67965);
 
     public ref float EmissiveFactor
     {
         get
         {
-            if (_EmissiveFactorOffset == -1) _EmissiveFactorOffset = Schema.GetOffset(0x609E94639C67965);
-            return ref _Handle.AsRef<float>(_EmissiveFactorOffset);
+            return ref _Handle.AsRef<float>(_EmissiveFactorOffset.Value);
         }
     }
 

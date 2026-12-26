@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CPointGamestatsCounterImpl : CPointEntityImpl, CPointGame
 {
     public CPointGamestatsCounterImpl(nint handle) : base(handle) { }
 
-    private static nint _StrStatisticNameOffset = -1;
+    internal static readonly LazySchema _StrStatisticNameOffset = new(0xDB27C27354212AB1);
 
     public string StrStatisticName
     {
         get
         {
-            if (_StrStatisticNameOffset == -1) _StrStatisticNameOffset = Schema.GetOffset(0xDB27C27354212AB1);
-            return Schema.GetString(_Handle.Read<nint>(_StrStatisticNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrStatisticNameOffset.Value));
         }
         set
         {
-            if (_StrStatisticNameOffset == -1) _StrStatisticNameOffset = Schema.GetOffset(0xDB27C27354212AB1);
-            Schema.SetString(_Handle, _StrStatisticNameOffset, value);
+            Schema.SetString(_Handle, _StrStatisticNameOffset.Value, value);
         }
     }
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0xDB27C2733A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xDB27C2733A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
 

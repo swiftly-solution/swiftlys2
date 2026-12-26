@@ -47,6 +47,25 @@ public sealed class GameDataSection( ISwiftlyCore core ) : Section(core)
             catch (Exception) { }
         });
 
+        foreach (var (search, known) in new[]
+        {
+            ("Tester::SearchString", KnownSignature),
+            ("Tester::SearchArgument", "CEntityInstance::AcceptInput"),
+            ("Tester::SearchConVar", "CCSPlayer_MovementServices::MoveInit"),
+            ("Tester::SearchVTable", "CCSPlayer_MovementServices::CanUnduck"),
+        })
+        {
+            t.Test($"{search} finds {known}", () =>
+            {
+                Expect(gd.TryGetSignature(search, out var addr), "not found");
+                Equal(gd.GetSignature(known), addr, "address");
+            });
+        }
+
+        t.Test("Tester::SearchConCommand finds a handler", () => Expect(gd.HasSignature("Tester::SearchConCommand"), "not found"));
+        t.Test("Signatures with a failed or invalid search are missing", () =>
+            Expect(!gd.HasSignature("Tester::SearchMissing") && !gd.HasSignature("Tester::SearchInvalid"), "signature exists"));
+
         t.Test("HasOffset(known) is true", () => Expect(gd.HasOffset(KnownOffset), $"{KnownOffset} missing from gamedata"));
         t.Test("HasOffset(bogus) is false", () => Expect(!gd.HasOffset(Bogus), "bogus offset exists"));
 

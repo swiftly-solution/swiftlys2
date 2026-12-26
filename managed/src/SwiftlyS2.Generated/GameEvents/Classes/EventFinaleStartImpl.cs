@@ -18,5 +18,5 @@ internal class EventFinaleStartImpl : GameEvent<EventFinaleStart>, EventFinaleSt
     }
 
     public short Rushes
-    { get => (short)Accessor.GetInt32("rushes"); set => Accessor.SetInt32("rushes", value); }
+    { get => (short)Accessor.GetInt32(0x47907E0Eu /* rushes */); set => Accessor.SetInt32(0x47907E0Eu /* rushes */, value); }
 }

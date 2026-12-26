@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocTargetPointNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CNmGraphDocTargetPointNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _IsWorldSpaceTargetOffset = -1;
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xE32455D6B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {
         get
         {
-            if (_IsWorldSpaceTargetOffset == -1) _IsWorldSpaceTargetOffset = Schema.GetOffset(0xE32455D6B81D53F2);
-            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset.Value);
         }
     }
 

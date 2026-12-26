@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,61 @@ internal partial class CompMatMutatorCondition_tImpl : SchemaClass, CompMatMutat
 {
     public CompMatMutatorCondition_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MutatorConditionOffset = -1;
+    internal static readonly LazySchema _MutatorConditionOffset = new(0xF34FC6BC15498DCE);
 
     public ref CompMatPropertyMutatorConditionType_t MutatorCondition
     {
         get
         {
-            if (_MutatorConditionOffset == -1) _MutatorConditionOffset = Schema.GetOffset(0xF34FC6BC15498DCE);
-            return ref _Handle.AsRef<CompMatPropertyMutatorConditionType_t>(_MutatorConditionOffset);
+            return ref _Handle.AsRef<CompMatPropertyMutatorConditionType_t>(_MutatorConditionOffset.Value);
         }
     }
-    private static nint _StrMutatorConditionContainerNameOffset = -1;
+    internal static readonly LazySchema _StrMutatorConditionContainerNameOffset = new(0xF34FC6BC0DEE1B79);
 
     public string StrMutatorConditionContainerName
     {
         get
         {
-            if (_StrMutatorConditionContainerNameOffset == -1) _StrMutatorConditionContainerNameOffset = Schema.GetOffset(0xF34FC6BC0DEE1B79);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMutatorConditionContainerNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMutatorConditionContainerNameOffset.Value));
         }
         set
         {
-            if (_StrMutatorConditionContainerNameOffset == -1) _StrMutatorConditionContainerNameOffset = Schema.GetOffset(0xF34FC6BC0DEE1B79);
-            Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerNameOffset.Value, value);
         }
     }
-    private static nint _StrMutatorConditionContainerVarNameOffset = -1;
+    internal static readonly LazySchema _StrMutatorConditionContainerVarNameOffset = new(0xF34FC6BCE96A00DC);
 
     public string StrMutatorConditionContainerVarName
     {
         get
         {
-            if (_StrMutatorConditionContainerVarNameOffset == -1) _StrMutatorConditionContainerVarNameOffset = Schema.GetOffset(0xF34FC6BCE96A00DC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMutatorConditionContainerVarNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMutatorConditionContainerVarNameOffset.Value));
         }
         set
         {
-            if (_StrMutatorConditionContainerVarNameOffset == -1) _StrMutatorConditionContainerVarNameOffset = Schema.GetOffset(0xF34FC6BCE96A00DC);
-            Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerVarNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerVarNameOffset.Value, value);
         }
     }
-    private static nint _StrMutatorConditionContainerVarValueOffset = -1;
+    internal static readonly LazySchema _StrMutatorConditionContainerVarValueOffset = new(0xF34FC6BC8F774E14);
 
     public string StrMutatorConditionContainerVarValue
     {
         get
         {
-            if (_StrMutatorConditionContainerVarValueOffset == -1) _StrMutatorConditionContainerVarValueOffset = Schema.GetOffset(0xF34FC6BC8F774E14);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMutatorConditionContainerVarValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMutatorConditionContainerVarValueOffset.Value));
         }
         set
         {
-            if (_StrMutatorConditionContainerVarValueOffset == -1) _StrMutatorConditionContainerVarValueOffset = Schema.GetOffset(0xF34FC6BC8F774E14);
-            Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerVarValueOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerVarValueOffset.Value, value);
         }
     }
-    private static nint _PassWhenTrueOffset = -1;
+    internal static readonly LazySchema _PassWhenTrueOffset = new(0xF34FC6BC5B723AC8);
 
     public ref bool PassWhenTrue
     {
         get
         {
-            if (_PassWhenTrueOffset == -1) _PassWhenTrueOffset = Schema.GetOffset(0xF34FC6BC5B723AC8);
-            return ref _Handle.AsRef<bool>(_PassWhenTrueOffset);
+            return ref _Handle.AsRef<bool>(_PassWhenTrueOffset.Value);
         }
     }
 

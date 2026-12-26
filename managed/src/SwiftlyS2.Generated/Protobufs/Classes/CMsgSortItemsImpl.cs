@@ -13,5 +13,5 @@ internal class CMsgSortItemsImpl : TypedProtobuf<CMsgSortItems>, CMsgSortItems
     }
 
     public uint SortType
-    { get => Accessor.GetUInt32("sort_type"); set => Accessor.SetUInt32("sort_type", value); }
-}
+    { get => Accessor.GetUInt32(1 /* sort_type */); set => Accessor.SetUInt32(1 /* sort_type */, value); }
+}

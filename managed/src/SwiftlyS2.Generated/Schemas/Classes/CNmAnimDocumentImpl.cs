@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmAnimDocumentImpl : SchemaClass, CNmAnimDocument
 {
     public CNmAnimDocumentImpl(nint handle) : base(handle) { }
 
-    private static nint _VersionOffset = -1;
+    internal static readonly LazySchema _VersionOffset = new(0x501F08EFB0AB8B1B);
 
     public ref int Version
     {
         get
         {
-            if (_VersionOffset == -1) _VersionOffset = Schema.GetOffset(0x501F08EFB0AB8B1B);
-            return ref _Handle.AsRef<int>(_VersionOffset);
+            return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
 

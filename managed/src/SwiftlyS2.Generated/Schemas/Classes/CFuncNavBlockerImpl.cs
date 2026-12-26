@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFuncNavBlockerImpl : CBaseModelEntityImpl, CFuncNavBlock
 {
     public CFuncNavBlockerImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0x3F066D113A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x3F066D113A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _BlockedTeamNumberOffset = -1;
+    internal static readonly LazySchema _BlockedTeamNumberOffset = new(0x3F066D11B33D3543);
 
     public ref int BlockedTeamNumber
     {
         get
         {
-            if (_BlockedTeamNumberOffset == -1) _BlockedTeamNumberOffset = Schema.GetOffset(0x3F066D11B33D3543);
-            return ref _Handle.AsRef<int>(_BlockedTeamNumberOffset);
+            return ref _Handle.AsRef<int>(_BlockedTeamNumberOffset.Value);
         }
     }
 

@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using SwiftlyS2.Core.Natives;
 
@@ -5,6 +7,16 @@ namespace SwiftlyS2.Shared.SteamAPI;
 
 internal static unsafe partial class NativeMethods
 {
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static void ThrowIfMissing(nint function, string entry)
+	{
+		if (function == 0) ThrowMissing(entry);
+	}
+
+	[DoesNotReturn]
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void ThrowMissing(string entry) => throw new EntryPointNotFoundException($"'{entry}' is not available.");
+
 	internal static delegate* unmanaged[Cdecl]<byte> _SteamAPI_Init;
 	internal static delegate* unmanaged[Cdecl]<void> _SteamAPI_Shutdown;
 	internal static delegate* unmanaged[Cdecl]<AppId_t, byte> _SteamAPI_RestartAppIfNecessary;
@@ -449,79 +461,79 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_Init()
 	{
-		if ((nint)_SteamAPI_Init == 0) throw new EntryPointNotFoundException("'SteamAPI_Init' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_Init, "SteamAPI_Init");
 		return _SteamAPI_Init() != 0;
 	}
 
 	internal static void SteamAPI_Shutdown()
 	{
-		if ((nint)_SteamAPI_Shutdown == 0) throw new EntryPointNotFoundException("'SteamAPI_Shutdown' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_Shutdown, "SteamAPI_Shutdown");
 		_SteamAPI_Shutdown();
 	}
 
 	internal static bool SteamAPI_RestartAppIfNecessary(AppId_t unOwnAppID)
 	{
-		if ((nint)_SteamAPI_RestartAppIfNecessary == 0) throw new EntryPointNotFoundException("'SteamAPI_RestartAppIfNecessary' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_RestartAppIfNecessary, "SteamAPI_RestartAppIfNecessary");
 		return _SteamAPI_RestartAppIfNecessary(unOwnAppID) != 0;
 	}
 
 	internal static void SteamAPI_ReleaseCurrentThreadMemory()
 	{
-		if ((nint)_SteamAPI_ReleaseCurrentThreadMemory == 0) throw new EntryPointNotFoundException("'SteamAPI_ReleaseCurrentThreadMemory' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_ReleaseCurrentThreadMemory, "SteamAPI_ReleaseCurrentThreadMemory");
 		_SteamAPI_ReleaseCurrentThreadMemory();
 	}
 
 	internal static void SteamAPI_RunCallbacks()
 	{
-		if ((nint)_SteamAPI_RunCallbacks == 0) throw new EntryPointNotFoundException("'SteamAPI_RunCallbacks' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_RunCallbacks, "SteamAPI_RunCallbacks");
 		_SteamAPI_RunCallbacks();
 	}
 
 	internal static void SteamAPI_RegisterCallback(IntPtr pCallback, int iCallback)
 	{
-		if ((nint)_SteamAPI_RegisterCallback == 0) throw new EntryPointNotFoundException("'SteamAPI_RegisterCallback' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_RegisterCallback, "SteamAPI_RegisterCallback");
 		_SteamAPI_RegisterCallback(pCallback, iCallback);
 	}
 
 	internal static void SteamAPI_UnregisterCallback(IntPtr pCallback)
 	{
-		if ((nint)_SteamAPI_UnregisterCallback == 0) throw new EntryPointNotFoundException("'SteamAPI_UnregisterCallback' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_UnregisterCallback, "SteamAPI_UnregisterCallback");
 		_SteamAPI_UnregisterCallback(pCallback);
 	}
 
 	internal static void SteamAPI_RegisterCallResult(IntPtr pCallback, ulong hAPICall)
 	{
-		if ((nint)_SteamAPI_RegisterCallResult == 0) throw new EntryPointNotFoundException("'SteamAPI_RegisterCallResult' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_RegisterCallResult, "SteamAPI_RegisterCallResult");
 		_SteamAPI_RegisterCallResult(pCallback, hAPICall);
 	}
 
 	internal static void SteamAPI_UnregisterCallResult(IntPtr pCallback, ulong hAPICall)
 	{
-		if ((nint)_SteamAPI_UnregisterCallResult == 0) throw new EntryPointNotFoundException("'SteamAPI_UnregisterCallResult' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_UnregisterCallResult, "SteamAPI_UnregisterCallResult");
 		_SteamAPI_UnregisterCallResult(pCallback, hAPICall);
 	}
 
 	internal static bool SteamAPI_IsSteamRunning()
 	{
-		if ((nint)_SteamAPI_IsSteamRunning == 0) throw new EntryPointNotFoundException("'SteamAPI_IsSteamRunning' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_IsSteamRunning, "SteamAPI_IsSteamRunning");
 		return _SteamAPI_IsSteamRunning() != 0;
 	}
 
 	internal static int SteamAPI_GetHSteamPipe()
 	{
-		if ((nint)_SteamAPI_GetHSteamPipe == 0) throw new EntryPointNotFoundException("'SteamAPI_GetHSteamPipe' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_GetHSteamPipe, "SteamAPI_GetHSteamPipe");
 		return _SteamAPI_GetHSteamPipe();
 	}
 
 	internal static int SteamAPI_GetHSteamUser()
 	{
-		if ((nint)_SteamAPI_GetHSteamUser == 0) throw new EntryPointNotFoundException("'SteamAPI_GetHSteamUser' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_GetHSteamUser, "SteamAPI_GetHSteamUser");
 		return _SteamAPI_GetHSteamUser();
 	}
 
 	internal static IntPtr SteamInternal_CreateInterface(string ver)
 	{
-		if ((nint)_SteamInternal_CreateInterface == 0) throw new EntryPointNotFoundException("'SteamInternal_CreateInterface' is not available.");
+		ThrowIfMissing((nint)_SteamInternal_CreateInterface, "SteamInternal_CreateInterface");
 		using var verStr = new ScopedCString(ver ?? string.Empty);
 		nint ret;
 		fixed (byte* verBufferPtr = verStr)
@@ -533,7 +545,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamInternal_FindOrCreateUserInterface(HSteamUser hSteamUser, string pszVersion)
 	{
-		if ((nint)_SteamInternal_FindOrCreateUserInterface == 0) throw new EntryPointNotFoundException("'SteamInternal_FindOrCreateUserInterface' is not available.");
+		ThrowIfMissing((nint)_SteamInternal_FindOrCreateUserInterface, "SteamInternal_FindOrCreateUserInterface");
 		using var pszVersionStr = new ScopedCString(pszVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pszVersionBufferPtr = pszVersionStr)
@@ -545,7 +557,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamInternal_FindOrCreateGameServerInterface(HSteamUser hSteamUser, string pszVersion)
 	{
-		if ((nint)_SteamInternal_FindOrCreateGameServerInterface == 0) throw new EntryPointNotFoundException("'SteamInternal_FindOrCreateGameServerInterface' is not available.");
+		ThrowIfMissing((nint)_SteamInternal_FindOrCreateGameServerInterface, "SteamInternal_FindOrCreateGameServerInterface");
 		using var pszVersionStr = new ScopedCString(pszVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pszVersionBufferPtr = pszVersionStr)
@@ -557,49 +569,49 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamGameServer_Shutdown()
 	{
-		if ((nint)_SteamGameServer_Shutdown == 0) throw new EntryPointNotFoundException("'SteamGameServer_Shutdown' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_Shutdown, "SteamGameServer_Shutdown");
 		_SteamGameServer_Shutdown();
 	}
 
 	internal static void SteamGameServer_RunCallbacks()
 	{
-		if ((nint)_SteamGameServer_RunCallbacks == 0) throw new EntryPointNotFoundException("'SteamGameServer_RunCallbacks' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_RunCallbacks, "SteamGameServer_RunCallbacks");
 		_SteamGameServer_RunCallbacks();
 	}
 
 	internal static void SteamGameServer_ReleaseCurrentThreadMemory()
 	{
-		if ((nint)_SteamGameServer_ReleaseCurrentThreadMemory == 0) throw new EntryPointNotFoundException("'SteamGameServer_ReleaseCurrentThreadMemory' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_ReleaseCurrentThreadMemory, "SteamGameServer_ReleaseCurrentThreadMemory");
 		_SteamGameServer_ReleaseCurrentThreadMemory();
 	}
 
 	internal static bool SteamGameServer_BSecure()
 	{
-		if ((nint)_SteamGameServer_BSecure == 0) throw new EntryPointNotFoundException("'SteamGameServer_BSecure' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_BSecure, "SteamGameServer_BSecure");
 		return _SteamGameServer_BSecure() != 0;
 	}
 
 	internal static ulong SteamGameServer_GetSteamID()
 	{
-		if ((nint)_SteamGameServer_GetSteamID == 0) throw new EntryPointNotFoundException("'SteamGameServer_GetSteamID' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_GetSteamID, "SteamGameServer_GetSteamID");
 		return _SteamGameServer_GetSteamID();
 	}
 
 	internal static int SteamGameServer_GetHSteamPipe()
 	{
-		if ((nint)_SteamGameServer_GetHSteamPipe == 0) throw new EntryPointNotFoundException("'SteamGameServer_GetHSteamPipe' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_GetHSteamPipe, "SteamGameServer_GetHSteamPipe");
 		return _SteamGameServer_GetHSteamPipe();
 	}
 
 	internal static int SteamGameServer_GetHSteamUser()
 	{
-		if ((nint)_SteamGameServer_GetHSteamUser == 0) throw new EntryPointNotFoundException("'SteamGameServer_GetHSteamUser' is not available.");
+		ThrowIfMissing((nint)_SteamGameServer_GetHSteamUser, "SteamGameServer_GetHSteamUser");
 		return _SteamGameServer_GetHSteamUser();
 	}
 
 	internal static void SteamAPI_SteamNetworkingIPAddr_Clear(ref SteamNetworkingIPAddr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_Clear == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_Clear' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_Clear, "SteamAPI_SteamNetworkingIPAddr_Clear");
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIPAddr_Clear(selfPtr);
@@ -608,7 +620,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIPAddr_IsIPv6AllZeros(ref SteamNetworkingIPAddr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_IsIPv6AllZeros == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_IsIPv6AllZeros' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_IsIPv6AllZeros, "SteamAPI_SteamNetworkingIPAddr_IsIPv6AllZeros");
 		byte ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
@@ -619,7 +631,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIPAddr_SetIPv6(ref SteamNetworkingIPAddr self, byte[] ipv6, ushort nPort)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_SetIPv6 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_SetIPv6' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_SetIPv6, "SteamAPI_SteamNetworkingIPAddr_SetIPv6");
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
 			fixed (byte* ipv6Ptr = ipv6)
@@ -631,7 +643,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIPAddr_SetIPv4(ref SteamNetworkingIPAddr self, uint nIP, ushort nPort)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_SetIPv4 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_SetIPv4' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_SetIPv4, "SteamAPI_SteamNetworkingIPAddr_SetIPv4");
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIPAddr_SetIPv4(selfPtr, nIP, nPort);
@@ -640,7 +652,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIPAddr_IsIPv4(ref SteamNetworkingIPAddr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_IsIPv4 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_IsIPv4' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_IsIPv4, "SteamAPI_SteamNetworkingIPAddr_IsIPv4");
 		byte ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
@@ -651,7 +663,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint SteamAPI_SteamNetworkingIPAddr_GetIPv4(ref SteamNetworkingIPAddr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_GetIPv4 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_GetIPv4' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_GetIPv4, "SteamAPI_SteamNetworkingIPAddr_GetIPv4");
 		uint ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
@@ -662,7 +674,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIPAddr_SetIPv6LocalHost(ref SteamNetworkingIPAddr self, ushort nPort)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_SetIPv6LocalHost == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_SetIPv6LocalHost' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_SetIPv6LocalHost, "SteamAPI_SteamNetworkingIPAddr_SetIPv6LocalHost");
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIPAddr_SetIPv6LocalHost(selfPtr, nPort);
@@ -671,7 +683,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIPAddr_IsLocalHost(ref SteamNetworkingIPAddr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_IsLocalHost == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_IsLocalHost' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_IsLocalHost, "SteamAPI_SteamNetworkingIPAddr_IsLocalHost");
 		byte ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
@@ -682,7 +694,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIPAddr_ToString(ref SteamNetworkingIPAddr self, IntPtr buf, uint cbBuf, bool bWithPort)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_ToString == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_ToString' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_ToString, "SteamAPI_SteamNetworkingIPAddr_ToString");
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIPAddr_ToString(selfPtr, buf, cbBuf, (byte)(bWithPort ? 1 : 0));
@@ -691,7 +703,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIPAddr_ParseString(ref SteamNetworkingIPAddr self, string pszStr)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_ParseString == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_ParseString' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_ParseString, "SteamAPI_SteamNetworkingIPAddr_ParseString");
 		using var pszStrStr = new ScopedCString(pszStr ?? string.Empty);
 		byte ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
@@ -706,7 +718,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIPAddr_IsEqualTo(ref SteamNetworkingIPAddr self, ref SteamNetworkingIPAddr x)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_IsEqualTo == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_IsEqualTo' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_IsEqualTo, "SteamAPI_SteamNetworkingIPAddr_IsEqualTo");
 		byte ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
@@ -720,7 +732,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamNetworkingFakeIPType SteamAPI_SteamNetworkingIPAddr_GetFakeIPType(ref SteamNetworkingIPAddr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIPAddr_GetFakeIPType == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIPAddr_GetFakeIPType' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIPAddr_GetFakeIPType, "SteamAPI_SteamNetworkingIPAddr_GetFakeIPType");
 		ESteamNetworkingFakeIPType ret;
 		fixed (SteamNetworkingIPAddr* selfPtr = &self)
 		{
@@ -731,7 +743,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_Clear(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_Clear == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_Clear' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_Clear, "SteamAPI_SteamNetworkingIdentity_Clear");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_Clear(selfPtr);
@@ -740,7 +752,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_IsInvalid(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_IsInvalid == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_IsInvalid' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_IsInvalid, "SteamAPI_SteamNetworkingIdentity_IsInvalid");
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -751,7 +763,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_SetSteamID(ref SteamNetworkingIdentity self, ulong steamID)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetSteamID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetSteamID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetSteamID, "SteamAPI_SteamNetworkingIdentity_SetSteamID");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_SetSteamID(selfPtr, steamID);
@@ -760,7 +772,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong SteamAPI_SteamNetworkingIdentity_GetSteamID(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetSteamID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetSteamID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetSteamID, "SteamAPI_SteamNetworkingIdentity_GetSteamID");
 		ulong ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -771,7 +783,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_SetSteamID64(ref SteamNetworkingIdentity self, ulong steamID)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetSteamID64 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetSteamID64' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetSteamID64, "SteamAPI_SteamNetworkingIdentity_SetSteamID64");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_SetSteamID64(selfPtr, steamID);
@@ -780,7 +792,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong SteamAPI_SteamNetworkingIdentity_GetSteamID64(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetSteamID64 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetSteamID64' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetSteamID64, "SteamAPI_SteamNetworkingIdentity_GetSteamID64");
 		ulong ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -791,7 +803,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_SetXboxPairwiseID(ref SteamNetworkingIdentity self, string pszString)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetXboxPairwiseID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetXboxPairwiseID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetXboxPairwiseID, "SteamAPI_SteamNetworkingIdentity_SetXboxPairwiseID");
 		using var pszStringStr = new ScopedCString(pszString ?? string.Empty);
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
@@ -806,7 +818,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamAPI_SteamNetworkingIdentity_GetXboxPairwiseID(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetXboxPairwiseID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetXboxPairwiseID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetXboxPairwiseID, "SteamAPI_SteamNetworkingIdentity_GetXboxPairwiseID");
 		nint ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -817,7 +829,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_SetPSNID(ref SteamNetworkingIdentity self, ulong id)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetPSNID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetPSNID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetPSNID, "SteamAPI_SteamNetworkingIdentity_SetPSNID");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_SetPSNID(selfPtr, id);
@@ -826,7 +838,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong SteamAPI_SteamNetworkingIdentity_GetPSNID(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetPSNID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetPSNID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetPSNID, "SteamAPI_SteamNetworkingIdentity_GetPSNID");
 		ulong ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -837,7 +849,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_SetStadiaID(ref SteamNetworkingIdentity self, ulong id)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetStadiaID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetStadiaID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetStadiaID, "SteamAPI_SteamNetworkingIdentity_SetStadiaID");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_SetStadiaID(selfPtr, id);
@@ -846,7 +858,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong SteamAPI_SteamNetworkingIdentity_GetStadiaID(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetStadiaID == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetStadiaID' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetStadiaID, "SteamAPI_SteamNetworkingIdentity_GetStadiaID");
 		ulong ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -857,7 +869,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamAPI_SteamNetworkingIdentity_SetIPAddr(ref SteamNetworkingIdentity self, ref SteamNetworkingIPAddr addr)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetIPAddr == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetIPAddr' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetIPAddr, "SteamAPI_SteamNetworkingIdentity_SetIPAddr");
 		nint ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -871,7 +883,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamAPI_SteamNetworkingIdentity_GetIPAddr(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetIPAddr == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetIPAddr' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetIPAddr, "SteamAPI_SteamNetworkingIdentity_GetIPAddr");
 		nint ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -882,7 +894,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_SetIPv4Addr(ref SteamNetworkingIdentity self, uint nIPv4, ushort nPort)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetIPv4Addr == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetIPv4Addr' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetIPv4Addr, "SteamAPI_SteamNetworkingIdentity_SetIPv4Addr");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_SetIPv4Addr(selfPtr, nIPv4, nPort);
@@ -891,7 +903,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint SteamAPI_SteamNetworkingIdentity_GetIPv4(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetIPv4 == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetIPv4' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetIPv4, "SteamAPI_SteamNetworkingIdentity_GetIPv4");
 		uint ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -902,7 +914,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamNetworkingFakeIPType SteamAPI_SteamNetworkingIdentity_GetFakeIPType(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetFakeIPType == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetFakeIPType' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetFakeIPType, "SteamAPI_SteamNetworkingIdentity_GetFakeIPType");
 		ESteamNetworkingFakeIPType ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -913,7 +925,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_SetLocalHost(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetLocalHost == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetLocalHost' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetLocalHost, "SteamAPI_SteamNetworkingIdentity_SetLocalHost");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_SetLocalHost(selfPtr);
@@ -922,7 +934,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_IsLocalHost(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_IsLocalHost == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_IsLocalHost' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_IsLocalHost, "SteamAPI_SteamNetworkingIdentity_IsLocalHost");
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -933,7 +945,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_SetGenericString(ref SteamNetworkingIdentity self, string pszString)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetGenericString == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetGenericString' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetGenericString, "SteamAPI_SteamNetworkingIdentity_SetGenericString");
 		using var pszStringStr = new ScopedCString(pszString ?? string.Empty);
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
@@ -948,7 +960,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamAPI_SteamNetworkingIdentity_GetGenericString(ref SteamNetworkingIdentity self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetGenericString == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetGenericString' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetGenericString, "SteamAPI_SteamNetworkingIdentity_GetGenericString");
 		nint ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -959,7 +971,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_SetGenericBytes(ref SteamNetworkingIdentity self, byte[] data, uint cbLen)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_SetGenericBytes == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_SetGenericBytes' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_SetGenericBytes, "SteamAPI_SteamNetworkingIdentity_SetGenericBytes");
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -973,7 +985,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamAPI_SteamNetworkingIdentity_GetGenericBytes(ref SteamNetworkingIdentity self, out int cbLen)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_GetGenericBytes == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_GetGenericBytes' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_GetGenericBytes, "SteamAPI_SteamNetworkingIdentity_GetGenericBytes");
 		cbLen = default;
 		nint ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
@@ -988,7 +1000,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_IsEqualTo(ref SteamNetworkingIdentity self, ref SteamNetworkingIdentity x)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_IsEqualTo == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_IsEqualTo' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_IsEqualTo, "SteamAPI_SteamNetworkingIdentity_IsEqualTo");
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
@@ -1002,7 +1014,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingIdentity_ToString(ref SteamNetworkingIdentity self, IntPtr buf, uint cbBuf)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_ToString == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_ToString' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_ToString, "SteamAPI_SteamNetworkingIdentity_ToString");
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
 		{
 			_SteamAPI_SteamNetworkingIdentity_ToString(selfPtr, buf, cbBuf);
@@ -1011,7 +1023,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool SteamAPI_SteamNetworkingIdentity_ParseString(ref SteamNetworkingIdentity self, string pszStr)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingIdentity_ParseString == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingIdentity_ParseString' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingIdentity_ParseString, "SteamAPI_SteamNetworkingIdentity_ParseString");
 		using var pszStrStr = new ScopedCString(pszStr ?? string.Empty);
 		byte ret;
 		fixed (SteamNetworkingIdentity* selfPtr = &self)
@@ -1026,13 +1038,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_SteamNetworkingMessage_t_Release(IntPtr self)
 	{
-		if ((nint)_SteamAPI_SteamNetworkingMessage_t_Release == 0) throw new EntryPointNotFoundException("'SteamAPI_SteamNetworkingMessage_t_Release' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_SteamNetworkingMessage_t_Release, "SteamAPI_SteamNetworkingMessage_t_Release");
 		_SteamAPI_SteamNetworkingMessage_t_Release(self);
 	}
 
 	internal static bool SteamAPI_ISteamNetworkingConnectionSignaling_SendSignal(ref ISteamNetworkingConnectionSignaling self, HSteamNetConnection hConn, ref SteamNetConnectionInfo_t info, IntPtr pMsg, int cbMsg)
 	{
-		if ((nint)_SteamAPI_ISteamNetworkingConnectionSignaling_SendSignal == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingConnectionSignaling_SendSignal' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_ISteamNetworkingConnectionSignaling_SendSignal, "SteamAPI_ISteamNetworkingConnectionSignaling_SendSignal");
 		byte ret;
 		fixed (ISteamNetworkingConnectionSignaling* selfPtr = &self)
 		{
@@ -1046,7 +1058,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_ISteamNetworkingConnectionSignaling_Release(ref ISteamNetworkingConnectionSignaling self)
 	{
-		if ((nint)_SteamAPI_ISteamNetworkingConnectionSignaling_Release == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingConnectionSignaling_Release' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_ISteamNetworkingConnectionSignaling_Release, "SteamAPI_ISteamNetworkingConnectionSignaling_Release");
 		fixed (ISteamNetworkingConnectionSignaling* selfPtr = &self)
 		{
 			_SteamAPI_ISteamNetworkingConnectionSignaling_Release(selfPtr);
@@ -1055,7 +1067,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr SteamAPI_ISteamNetworkingSignalingRecvContext_OnConnectRequest(ref ISteamNetworkingSignalingRecvContext self, HSteamNetConnection hConn, ref SteamNetworkingIdentity identityPeer, int nLocalVirtualPort)
 	{
-		if ((nint)_SteamAPI_ISteamNetworkingSignalingRecvContext_OnConnectRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSignalingRecvContext_OnConnectRequest' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_ISteamNetworkingSignalingRecvContext_OnConnectRequest, "SteamAPI_ISteamNetworkingSignalingRecvContext_OnConnectRequest");
 		nint ret;
 		fixed (ISteamNetworkingSignalingRecvContext* selfPtr = &self)
 		{
@@ -1069,7 +1081,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void SteamAPI_ISteamNetworkingSignalingRecvContext_SendRejectionSignal(ref ISteamNetworkingSignalingRecvContext self, ref SteamNetworkingIdentity identityPeer, IntPtr pMsg, int cbMsg)
 	{
-		if ((nint)_SteamAPI_ISteamNetworkingSignalingRecvContext_SendRejectionSignal == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSignalingRecvContext_SendRejectionSignal' is not available.");
+		ThrowIfMissing((nint)_SteamAPI_ISteamNetworkingSignalingRecvContext_SendRejectionSignal, "SteamAPI_ISteamNetworkingSignalingRecvContext_SendRejectionSignal");
 		fixed (ISteamNetworkingSignalingRecvContext* selfPtr = &self)
 		{
 			fixed (SteamNetworkingIdentity* identityPeerPtr = &identityPeer)
@@ -1081,25 +1093,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamClient_CreateSteamPipe(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamClient_CreateSteamPipe == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_CreateSteamPipe' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_CreateSteamPipe, "SteamAPI_ISteamClient_CreateSteamPipe");
 		return _ISteamClient_CreateSteamPipe(instancePtr);
 	}
 
 	internal static bool ISteamClient_BReleaseSteamPipe(IntPtr instancePtr, HSteamPipe hSteamPipe)
 	{
-		if ((nint)_ISteamClient_BReleaseSteamPipe == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_BReleaseSteamPipe' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_BReleaseSteamPipe, "SteamAPI_ISteamClient_BReleaseSteamPipe");
 		return _ISteamClient_BReleaseSteamPipe(instancePtr, hSteamPipe) != 0;
 	}
 
 	internal static int ISteamClient_ConnectToGlobalUser(IntPtr instancePtr, HSteamPipe hSteamPipe)
 	{
-		if ((nint)_ISteamClient_ConnectToGlobalUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_ConnectToGlobalUser' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_ConnectToGlobalUser, "SteamAPI_ISteamClient_ConnectToGlobalUser");
 		return _ISteamClient_ConnectToGlobalUser(instancePtr, hSteamPipe);
 	}
 
 	internal static int ISteamClient_CreateLocalUser(IntPtr instancePtr, out HSteamPipe phSteamPipe, EAccountType eAccountType)
 	{
-		if ((nint)_ISteamClient_CreateLocalUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_CreateLocalUser' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_CreateLocalUser, "SteamAPI_ISteamClient_CreateLocalUser");
 		phSteamPipe = default;
 		int ret;
 		fixed (HSteamPipe* phSteamPipePtr = &phSteamPipe)
@@ -1111,13 +1123,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamClient_ReleaseUser(IntPtr instancePtr, HSteamPipe hSteamPipe, HSteamUser hUser)
 	{
-		if ((nint)_ISteamClient_ReleaseUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_ReleaseUser' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_ReleaseUser, "SteamAPI_ISteamClient_ReleaseUser");
 		_ISteamClient_ReleaseUser(instancePtr, hSteamPipe, hUser);
 	}
 
 	internal static IntPtr ISteamClient_GetISteamUser(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamUser' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamUser, "SteamAPI_ISteamClient_GetISteamUser");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1129,7 +1141,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamGameServer(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamGameServer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamGameServer' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamGameServer, "SteamAPI_ISteamClient_GetISteamGameServer");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1141,7 +1153,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamClient_SetLocalIPBinding(IntPtr instancePtr, ref SteamIPAddress_t unIP, ushort usPort)
 	{
-		if ((nint)_ISteamClient_SetLocalIPBinding == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_SetLocalIPBinding' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_SetLocalIPBinding, "SteamAPI_ISteamClient_SetLocalIPBinding");
 		fixed (SteamIPAddress_t* unIPPtr = &unIP)
 		{
 			_ISteamClient_SetLocalIPBinding(instancePtr, unIPPtr, usPort);
@@ -1150,7 +1162,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamFriends(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamFriends == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamFriends' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamFriends, "SteamAPI_ISteamClient_GetISteamFriends");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1162,7 +1174,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamUtils(IntPtr instancePtr, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamUtils == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamUtils' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamUtils, "SteamAPI_ISteamClient_GetISteamUtils");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1174,7 +1186,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamGenericInterface(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamGenericInterface == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamGenericInterface' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamGenericInterface, "SteamAPI_ISteamClient_GetISteamGenericInterface");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1186,7 +1198,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamUserStats(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamUserStats == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamUserStats' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamUserStats, "SteamAPI_ISteamClient_GetISteamUserStats");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1198,7 +1210,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamGameServerStats(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamGameServerStats == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamGameServerStats' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamGameServerStats, "SteamAPI_ISteamClient_GetISteamGameServerStats");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1210,7 +1222,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamApps(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamApps == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamApps' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamApps, "SteamAPI_ISteamClient_GetISteamApps");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1222,7 +1234,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamNetworking(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamNetworking == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamNetworking' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamNetworking, "SteamAPI_ISteamClient_GetISteamNetworking");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1234,7 +1246,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamRemoteStorage(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamRemoteStorage == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamRemoteStorage' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamRemoteStorage, "SteamAPI_ISteamClient_GetISteamRemoteStorage");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1246,7 +1258,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamScreenshots(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamScreenshots == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamScreenshots' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamScreenshots, "SteamAPI_ISteamClient_GetISteamScreenshots");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1258,7 +1270,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamGameSearch(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamGameSearch == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamGameSearch' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamGameSearch, "SteamAPI_ISteamClient_GetISteamGameSearch");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1270,25 +1282,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamClient_GetIPCCallCount(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamClient_GetIPCCallCount == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetIPCCallCount' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetIPCCallCount, "SteamAPI_ISteamClient_GetIPCCallCount");
 		return _ISteamClient_GetIPCCallCount(instancePtr);
 	}
 
 	internal static void ISteamClient_SetWarningMessageHook(IntPtr instancePtr, SteamAPIWarningMessageHook_t pFunction)
 	{
-		if ((nint)_ISteamClient_SetWarningMessageHook == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_SetWarningMessageHook' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_SetWarningMessageHook, "SteamAPI_ISteamClient_SetWarningMessageHook");
 		_ISteamClient_SetWarningMessageHook(instancePtr, pFunction is null ? 0 : Marshal.GetFunctionPointerForDelegate(pFunction));
 	}
 
 	internal static bool ISteamClient_BShutdownIfAllPipesClosed(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamClient_BShutdownIfAllPipesClosed == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_BShutdownIfAllPipesClosed' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_BShutdownIfAllPipesClosed, "SteamAPI_ISteamClient_BShutdownIfAllPipesClosed");
 		return _ISteamClient_BShutdownIfAllPipesClosed(instancePtr) != 0;
 	}
 
 	internal static IntPtr ISteamClient_GetISteamHTTP(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamHTTP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamHTTP' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamHTTP, "SteamAPI_ISteamClient_GetISteamHTTP");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1300,7 +1312,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamController(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamController == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamController' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamController, "SteamAPI_ISteamClient_GetISteamController");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1312,7 +1324,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamUGC(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamUGC == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamUGC' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamUGC, "SteamAPI_ISteamClient_GetISteamUGC");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1324,7 +1336,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamMusic(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamMusic == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamMusic' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamMusic, "SteamAPI_ISteamClient_GetISteamMusic");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1336,7 +1348,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamMusicRemote(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamMusicRemote == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamMusicRemote' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamMusicRemote, "SteamAPI_ISteamClient_GetISteamMusicRemote");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1348,7 +1360,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamHTMLSurface(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamHTMLSurface == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamHTMLSurface' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamHTMLSurface, "SteamAPI_ISteamClient_GetISteamHTMLSurface");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1360,7 +1372,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamInventory(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamInventory == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamInventory' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamInventory, "SteamAPI_ISteamClient_GetISteamInventory");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1372,7 +1384,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamVideo(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamVideo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamVideo' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamVideo, "SteamAPI_ISteamClient_GetISteamVideo");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1384,7 +1396,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamParentalSettings(IntPtr instancePtr, HSteamUser hSteamuser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamParentalSettings == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamParentalSettings' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamParentalSettings, "SteamAPI_ISteamClient_GetISteamParentalSettings");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1396,7 +1408,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamInput(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamInput == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamInput' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamInput, "SteamAPI_ISteamClient_GetISteamInput");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1408,7 +1420,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamParties(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamParties == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamParties' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamParties, "SteamAPI_ISteamClient_GetISteamParties");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1420,7 +1432,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamClient_GetISteamRemotePlay(IntPtr instancePtr, HSteamUser hSteamUser, HSteamPipe hSteamPipe, string? pchVersion)
 	{
-		if ((nint)_ISteamClient_GetISteamRemotePlay == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamClient_GetISteamRemotePlay' is not available.");
+		ThrowIfMissing((nint)_ISteamClient_GetISteamRemotePlay, "SteamAPI_ISteamClient_GetISteamRemotePlay");
 		using var pchVersionStr = new ScopedCString(pchVersion ?? string.Empty);
 		nint ret;
 		fixed (byte* pchVersionBufferPtr = pchVersionStr)
@@ -1432,7 +1444,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetProduct(IntPtr instancePtr, string? pszProduct)
 	{
-		if ((nint)_ISteamGameServer_SetProduct == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetProduct' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetProduct, "SteamAPI_ISteamGameServer_SetProduct");
 		using var pszProductStr = new ScopedCString(pszProduct ?? string.Empty);
 		fixed (byte* pszProductBufferPtr = pszProductStr)
 		{
@@ -1442,7 +1454,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetGameDescription(IntPtr instancePtr, string? pszGameDescription)
 	{
-		if ((nint)_ISteamGameServer_SetGameDescription == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetGameDescription' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetGameDescription, "SteamAPI_ISteamGameServer_SetGameDescription");
 		using var pszGameDescriptionStr = new ScopedCString(pszGameDescription ?? string.Empty);
 		fixed (byte* pszGameDescriptionBufferPtr = pszGameDescriptionStr)
 		{
@@ -1452,7 +1464,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetModDir(IntPtr instancePtr, string? pszModDir)
 	{
-		if ((nint)_ISteamGameServer_SetModDir == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetModDir' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetModDir, "SteamAPI_ISteamGameServer_SetModDir");
 		using var pszModDirStr = new ScopedCString(pszModDir ?? string.Empty);
 		fixed (byte* pszModDirBufferPtr = pszModDirStr)
 		{
@@ -1462,13 +1474,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetDedicatedServer(IntPtr instancePtr, bool bDedicated)
 	{
-		if ((nint)_ISteamGameServer_SetDedicatedServer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetDedicatedServer' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetDedicatedServer, "SteamAPI_ISteamGameServer_SetDedicatedServer");
 		_ISteamGameServer_SetDedicatedServer(instancePtr, (byte)(bDedicated ? 1 : 0));
 	}
 
 	internal static void ISteamGameServer_LogOn(IntPtr instancePtr, string? pszToken)
 	{
-		if ((nint)_ISteamGameServer_LogOn == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_LogOn' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_LogOn, "SteamAPI_ISteamGameServer_LogOn");
 		using var pszTokenStr = new ScopedCString(pszToken ?? string.Empty);
 		fixed (byte* pszTokenBufferPtr = pszTokenStr)
 		{
@@ -1478,55 +1490,55 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_LogOnAnonymous(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_LogOnAnonymous == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_LogOnAnonymous' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_LogOnAnonymous, "SteamAPI_ISteamGameServer_LogOnAnonymous");
 		_ISteamGameServer_LogOnAnonymous(instancePtr);
 	}
 
 	internal static void ISteamGameServer_LogOff(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_LogOff == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_LogOff' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_LogOff, "SteamAPI_ISteamGameServer_LogOff");
 		_ISteamGameServer_LogOff(instancePtr);
 	}
 
 	internal static bool ISteamGameServer_BLoggedOn(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_BLoggedOn == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_BLoggedOn' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_BLoggedOn, "SteamAPI_ISteamGameServer_BLoggedOn");
 		return _ISteamGameServer_BLoggedOn(instancePtr) != 0;
 	}
 
 	internal static bool ISteamGameServer_BSecure(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_BSecure == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_BSecure' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_BSecure, "SteamAPI_ISteamGameServer_BSecure");
 		return _ISteamGameServer_BSecure(instancePtr) != 0;
 	}
 
 	internal static ulong ISteamGameServer_GetSteamID(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_GetSteamID == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_GetSteamID' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_GetSteamID, "SteamAPI_ISteamGameServer_GetSteamID");
 		return _ISteamGameServer_GetSteamID(instancePtr);
 	}
 
 	internal static bool ISteamGameServer_WasRestartRequested(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_WasRestartRequested == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_WasRestartRequested' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_WasRestartRequested, "SteamAPI_ISteamGameServer_WasRestartRequested");
 		return _ISteamGameServer_WasRestartRequested(instancePtr) != 0;
 	}
 
 	internal static void ISteamGameServer_SetMaxPlayerCount(IntPtr instancePtr, int cPlayersMax)
 	{
-		if ((nint)_ISteamGameServer_SetMaxPlayerCount == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetMaxPlayerCount' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetMaxPlayerCount, "SteamAPI_ISteamGameServer_SetMaxPlayerCount");
 		_ISteamGameServer_SetMaxPlayerCount(instancePtr, cPlayersMax);
 	}
 
 	internal static void ISteamGameServer_SetBotPlayerCount(IntPtr instancePtr, int cBotplayers)
 	{
-		if ((nint)_ISteamGameServer_SetBotPlayerCount == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetBotPlayerCount' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetBotPlayerCount, "SteamAPI_ISteamGameServer_SetBotPlayerCount");
 		_ISteamGameServer_SetBotPlayerCount(instancePtr, cBotplayers);
 	}
 
 	internal static void ISteamGameServer_SetServerName(IntPtr instancePtr, string? pszServerName)
 	{
-		if ((nint)_ISteamGameServer_SetServerName == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetServerName' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetServerName, "SteamAPI_ISteamGameServer_SetServerName");
 		using var pszServerNameStr = new ScopedCString(pszServerName ?? string.Empty);
 		fixed (byte* pszServerNameBufferPtr = pszServerNameStr)
 		{
@@ -1536,7 +1548,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetMapName(IntPtr instancePtr, string? pszMapName)
 	{
-		if ((nint)_ISteamGameServer_SetMapName == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetMapName' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetMapName, "SteamAPI_ISteamGameServer_SetMapName");
 		using var pszMapNameStr = new ScopedCString(pszMapName ?? string.Empty);
 		fixed (byte* pszMapNameBufferPtr = pszMapNameStr)
 		{
@@ -1546,19 +1558,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetPasswordProtected(IntPtr instancePtr, bool bPasswordProtected)
 	{
-		if ((nint)_ISteamGameServer_SetPasswordProtected == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetPasswordProtected' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetPasswordProtected, "SteamAPI_ISteamGameServer_SetPasswordProtected");
 		_ISteamGameServer_SetPasswordProtected(instancePtr, (byte)(bPasswordProtected ? 1 : 0));
 	}
 
 	internal static void ISteamGameServer_SetSpectatorPort(IntPtr instancePtr, ushort unSpectatorPort)
 	{
-		if ((nint)_ISteamGameServer_SetSpectatorPort == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetSpectatorPort' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetSpectatorPort, "SteamAPI_ISteamGameServer_SetSpectatorPort");
 		_ISteamGameServer_SetSpectatorPort(instancePtr, unSpectatorPort);
 	}
 
 	internal static void ISteamGameServer_SetSpectatorServerName(IntPtr instancePtr, string? pszSpectatorServerName)
 	{
-		if ((nint)_ISteamGameServer_SetSpectatorServerName == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetSpectatorServerName' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetSpectatorServerName, "SteamAPI_ISteamGameServer_SetSpectatorServerName");
 		using var pszSpectatorServerNameStr = new ScopedCString(pszSpectatorServerName ?? string.Empty);
 		fixed (byte* pszSpectatorServerNameBufferPtr = pszSpectatorServerNameStr)
 		{
@@ -1568,13 +1580,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_ClearAllKeyValues(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_ClearAllKeyValues == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_ClearAllKeyValues' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_ClearAllKeyValues, "SteamAPI_ISteamGameServer_ClearAllKeyValues");
 		_ISteamGameServer_ClearAllKeyValues(instancePtr);
 	}
 
 	internal static void ISteamGameServer_SetKeyValue(IntPtr instancePtr, string? pKey, string? pValue)
 	{
-		if ((nint)_ISteamGameServer_SetKeyValue == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetKeyValue' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetKeyValue, "SteamAPI_ISteamGameServer_SetKeyValue");
 		using var pKeyStr = new ScopedCString(pKey ?? string.Empty);
 		using var pValueStr = new ScopedCString(pValue ?? string.Empty);
 		fixed (byte* pKeyBufferPtr = pKeyStr)
@@ -1588,7 +1600,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetGameTags(IntPtr instancePtr, string? pchGameTags)
 	{
-		if ((nint)_ISteamGameServer_SetGameTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetGameTags' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetGameTags, "SteamAPI_ISteamGameServer_SetGameTags");
 		using var pchGameTagsStr = new ScopedCString(pchGameTags ?? string.Empty);
 		fixed (byte* pchGameTagsBufferPtr = pchGameTagsStr)
 		{
@@ -1598,7 +1610,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetGameData(IntPtr instancePtr, string? pchGameData)
 	{
-		if ((nint)_ISteamGameServer_SetGameData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetGameData' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetGameData, "SteamAPI_ISteamGameServer_SetGameData");
 		using var pchGameDataStr = new ScopedCString(pchGameData ?? string.Empty);
 		fixed (byte* pchGameDataBufferPtr = pchGameDataStr)
 		{
@@ -1608,7 +1620,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetRegion(IntPtr instancePtr, string? pszRegion)
 	{
-		if ((nint)_ISteamGameServer_SetRegion == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetRegion' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetRegion, "SteamAPI_ISteamGameServer_SetRegion");
 		using var pszRegionStr = new ScopedCString(pszRegion ?? string.Empty);
 		fixed (byte* pszRegionBufferPtr = pszRegionStr)
 		{
@@ -1618,13 +1630,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_SetAdvertiseServerActive(IntPtr instancePtr, bool bActive)
 	{
-		if ((nint)_ISteamGameServer_SetAdvertiseServerActive == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SetAdvertiseServerActive' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SetAdvertiseServerActive, "SteamAPI_ISteamGameServer_SetAdvertiseServerActive");
 		_ISteamGameServer_SetAdvertiseServerActive(instancePtr, (byte)(bActive ? 1 : 0));
 	}
 
 	internal static uint ISteamGameServer_GetAuthSessionTicket(IntPtr instancePtr, byte[]? pTicket, int cbMaxTicket, out uint pcbTicket, ref SteamNetworkingIdentity pSnid)
 	{
-		if ((nint)_ISteamGameServer_GetAuthSessionTicket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_GetAuthSessionTicket' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_GetAuthSessionTicket, "SteamAPI_ISteamGameServer_GetAuthSessionTicket");
 		pcbTicket = default;
 		uint ret;
 		fixed (byte* pTicketPtr = pTicket)
@@ -1642,7 +1654,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static EBeginAuthSessionResult ISteamGameServer_BeginAuthSession(IntPtr instancePtr, byte[]? pAuthTicket, int cbAuthTicket, CSteamID steamID)
 	{
-		if ((nint)_ISteamGameServer_BeginAuthSession == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_BeginAuthSession' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_BeginAuthSession, "SteamAPI_ISteamGameServer_BeginAuthSession");
 		EBeginAuthSessionResult ret;
 		fixed (byte* pAuthTicketPtr = pAuthTicket)
 		{
@@ -1653,49 +1665,49 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamGameServer_EndAuthSession(IntPtr instancePtr, CSteamID steamID)
 	{
-		if ((nint)_ISteamGameServer_EndAuthSession == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_EndAuthSession' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_EndAuthSession, "SteamAPI_ISteamGameServer_EndAuthSession");
 		_ISteamGameServer_EndAuthSession(instancePtr, steamID);
 	}
 
 	internal static void ISteamGameServer_CancelAuthTicket(IntPtr instancePtr, HAuthTicket hAuthTicket)
 	{
-		if ((nint)_ISteamGameServer_CancelAuthTicket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_CancelAuthTicket' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_CancelAuthTicket, "SteamAPI_ISteamGameServer_CancelAuthTicket");
 		_ISteamGameServer_CancelAuthTicket(instancePtr, hAuthTicket);
 	}
 
 	internal static EUserHasLicenseForAppResult ISteamGameServer_UserHasLicenseForApp(IntPtr instancePtr, CSteamID steamID, AppId_t appID)
 	{
-		if ((nint)_ISteamGameServer_UserHasLicenseForApp == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_UserHasLicenseForApp' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_UserHasLicenseForApp, "SteamAPI_ISteamGameServer_UserHasLicenseForApp");
 		return _ISteamGameServer_UserHasLicenseForApp(instancePtr, steamID, appID);
 	}
 
 	internal static bool ISteamGameServer_RequestUserGroupStatus(IntPtr instancePtr, CSteamID steamIDUser, CSteamID steamIDGroup)
 	{
-		if ((nint)_ISteamGameServer_RequestUserGroupStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_RequestUserGroupStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_RequestUserGroupStatus, "SteamAPI_ISteamGameServer_RequestUserGroupStatus");
 		return _ISteamGameServer_RequestUserGroupStatus(instancePtr, steamIDUser, steamIDGroup) != 0;
 	}
 
 	internal static void ISteamGameServer_GetGameplayStats(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_GetGameplayStats == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_GetGameplayStats' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_GetGameplayStats, "SteamAPI_ISteamGameServer_GetGameplayStats");
 		_ISteamGameServer_GetGameplayStats(instancePtr);
 	}
 
 	internal static ulong ISteamGameServer_GetServerReputation(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_GetServerReputation == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_GetServerReputation' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_GetServerReputation, "SteamAPI_ISteamGameServer_GetServerReputation");
 		return _ISteamGameServer_GetServerReputation(instancePtr);
 	}
 
 	internal static SteamIPAddress_t ISteamGameServer_GetPublicIP(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_GetPublicIP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_GetPublicIP' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_GetPublicIP, "SteamAPI_ISteamGameServer_GetPublicIP");
 		return _ISteamGameServer_GetPublicIP(instancePtr);
 	}
 
 	internal static bool ISteamGameServer_HandleIncomingPacket(IntPtr instancePtr, byte[]? pData, int cbData, uint srcIP, ushort srcPort)
 	{
-		if ((nint)_ISteamGameServer_HandleIncomingPacket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_HandleIncomingPacket' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_HandleIncomingPacket, "SteamAPI_ISteamGameServer_HandleIncomingPacket");
 		byte ret;
 		fixed (byte* pDataPtr = pData)
 		{
@@ -1706,7 +1718,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamGameServer_GetNextOutgoingPacket(IntPtr instancePtr, byte[]? pOut, int cbMaxOut, out uint pNetAdr, out ushort pPort)
 	{
-		if ((nint)_ISteamGameServer_GetNextOutgoingPacket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_GetNextOutgoingPacket' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_GetNextOutgoingPacket, "SteamAPI_ISteamGameServer_GetNextOutgoingPacket");
 		pNetAdr = default;
 		pPort = default;
 		int ret;
@@ -1725,19 +1737,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamGameServer_AssociateWithClan(IntPtr instancePtr, CSteamID steamIDClan)
 	{
-		if ((nint)_ISteamGameServer_AssociateWithClan == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_AssociateWithClan' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_AssociateWithClan, "SteamAPI_ISteamGameServer_AssociateWithClan");
 		return _ISteamGameServer_AssociateWithClan(instancePtr, steamIDClan);
 	}
 
 	internal static ulong ISteamGameServer_ComputeNewPlayerCompatibility(IntPtr instancePtr, CSteamID steamIDNewPlayer)
 	{
-		if ((nint)_ISteamGameServer_ComputeNewPlayerCompatibility == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_ComputeNewPlayerCompatibility' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_ComputeNewPlayerCompatibility, "SteamAPI_ISteamGameServer_ComputeNewPlayerCompatibility");
 		return _ISteamGameServer_ComputeNewPlayerCompatibility(instancePtr, steamIDNewPlayer);
 	}
 
 	internal static bool ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED(IntPtr instancePtr, uint unIPClient, byte[]? pvAuthBlob, uint cubAuthBlobSize, out CSteamID pSteamIDUser)
 	{
-		if ((nint)_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED, "SteamAPI_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED");
 		pSteamIDUser = default;
 		byte ret;
 		fixed (byte* pvAuthBlobPtr = pvAuthBlob)
@@ -1752,19 +1764,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamGameServer_CreateUnauthenticatedUserConnection(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamGameServer_CreateUnauthenticatedUserConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_CreateUnauthenticatedUserConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_CreateUnauthenticatedUserConnection, "SteamAPI_ISteamGameServer_CreateUnauthenticatedUserConnection");
 		return _ISteamGameServer_CreateUnauthenticatedUserConnection(instancePtr);
 	}
 
 	internal static void ISteamGameServer_SendUserDisconnect_DEPRECATED(IntPtr instancePtr, CSteamID steamIDUser)
 	{
-		if ((nint)_ISteamGameServer_SendUserDisconnect_DEPRECATED == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_SendUserDisconnect_DEPRECATED' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_SendUserDisconnect_DEPRECATED, "SteamAPI_ISteamGameServer_SendUserDisconnect_DEPRECATED");
 		_ISteamGameServer_SendUserDisconnect_DEPRECATED(instancePtr, steamIDUser);
 	}
 
 	internal static bool ISteamGameServer_BUpdateUserData(IntPtr instancePtr, CSteamID steamIDUser, string? pchPlayerName, uint uScore)
 	{
-		if ((nint)_ISteamGameServer_BUpdateUserData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServer_BUpdateUserData' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServer_BUpdateUserData, "SteamAPI_ISteamGameServer_BUpdateUserData");
 		using var pchPlayerNameStr = new ScopedCString(pchPlayerName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPlayerNameBufferPtr = pchPlayerNameStr)
@@ -1776,13 +1788,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamGameServerStats_RequestUserStats(IntPtr instancePtr, CSteamID steamIDUser)
 	{
-		if ((nint)_ISteamGameServerStats_RequestUserStats == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_RequestUserStats' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_RequestUserStats, "SteamAPI_ISteamGameServerStats_RequestUserStats");
 		return _ISteamGameServerStats_RequestUserStats(instancePtr, steamIDUser);
 	}
 
 	internal static bool ISteamGameServerStats_GetUserStatInt32(IntPtr instancePtr, CSteamID steamIDUser, string? pchName, out int pData)
 	{
-		if ((nint)_ISteamGameServerStats_GetUserStatInt32 == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_GetUserStatInt32' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_GetUserStatInt32, "SteamAPI_ISteamGameServerStats_GetUserStatInt32");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		pData = default;
 		byte ret;
@@ -1798,7 +1810,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_GetUserStatFloat(IntPtr instancePtr, CSteamID steamIDUser, string? pchName, out float pData)
 	{
-		if ((nint)_ISteamGameServerStats_GetUserStatFloat == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_GetUserStatFloat' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_GetUserStatFloat, "SteamAPI_ISteamGameServerStats_GetUserStatFloat");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		pData = default;
 		byte ret;
@@ -1814,7 +1826,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_GetUserAchievement(IntPtr instancePtr, CSteamID steamIDUser, string? pchName, out bool pbAchieved)
 	{
-		if ((nint)_ISteamGameServerStats_GetUserAchievement == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_GetUserAchievement' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_GetUserAchievement, "SteamAPI_ISteamGameServerStats_GetUserAchievement");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		byte pbAchievedVal = 0;
 		byte ret;
@@ -1828,7 +1840,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_SetUserStatInt32(IntPtr instancePtr, CSteamID steamIDUser, string? pchName, int nData)
 	{
-		if ((nint)_ISteamGameServerStats_SetUserStatInt32 == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_SetUserStatInt32' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_SetUserStatInt32, "SteamAPI_ISteamGameServerStats_SetUserStatInt32");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchNameBufferPtr = pchNameStr)
@@ -1840,7 +1852,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_SetUserStatFloat(IntPtr instancePtr, CSteamID steamIDUser, string? pchName, float fData)
 	{
-		if ((nint)_ISteamGameServerStats_SetUserStatFloat == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_SetUserStatFloat' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_SetUserStatFloat, "SteamAPI_ISteamGameServerStats_SetUserStatFloat");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchNameBufferPtr = pchNameStr)
@@ -1852,7 +1864,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_UpdateUserAvgRateStat(IntPtr instancePtr, CSteamID steamIDUser, string? pchName, float flCountThisSession, double dSessionLength)
 	{
-		if ((nint)_ISteamGameServerStats_UpdateUserAvgRateStat == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_UpdateUserAvgRateStat' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_UpdateUserAvgRateStat, "SteamAPI_ISteamGameServerStats_UpdateUserAvgRateStat");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchNameBufferPtr = pchNameStr)
@@ -1864,7 +1876,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_SetUserAchievement(IntPtr instancePtr, CSteamID steamIDUser, string? pchName)
 	{
-		if ((nint)_ISteamGameServerStats_SetUserAchievement == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_SetUserAchievement' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_SetUserAchievement, "SteamAPI_ISteamGameServerStats_SetUserAchievement");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchNameBufferPtr = pchNameStr)
@@ -1876,7 +1888,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamGameServerStats_ClearUserAchievement(IntPtr instancePtr, CSteamID steamIDUser, string? pchName)
 	{
-		if ((nint)_ISteamGameServerStats_ClearUserAchievement == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_ClearUserAchievement' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_ClearUserAchievement, "SteamAPI_ISteamGameServerStats_ClearUserAchievement");
 		using var pchNameStr = new ScopedCString(pchName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchNameBufferPtr = pchNameStr)
@@ -1888,13 +1900,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamGameServerStats_StoreUserStats(IntPtr instancePtr, CSteamID steamIDUser)
 	{
-		if ((nint)_ISteamGameServerStats_StoreUserStats == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamGameServerStats_StoreUserStats' is not available.");
+		ThrowIfMissing((nint)_ISteamGameServerStats_StoreUserStats, "SteamAPI_ISteamGameServerStats_StoreUserStats");
 		return _ISteamGameServerStats_StoreUserStats(instancePtr, steamIDUser);
 	}
 
 	internal static uint ISteamHTTP_CreateHTTPRequest(IntPtr instancePtr, EHTTPMethod eHTTPRequestMethod, string? pchAbsoluteURL)
 	{
-		if ((nint)_ISteamHTTP_CreateHTTPRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_CreateHTTPRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_CreateHTTPRequest, "SteamAPI_ISteamHTTP_CreateHTTPRequest");
 		using var pchAbsoluteURLStr = new ScopedCString(pchAbsoluteURL ?? string.Empty);
 		uint ret;
 		fixed (byte* pchAbsoluteURLBufferPtr = pchAbsoluteURLStr)
@@ -1906,19 +1918,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SetHTTPRequestContextValue(IntPtr instancePtr, HTTPRequestHandle hRequest, ulong ulContextValue)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestContextValue == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestContextValue' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestContextValue, "SteamAPI_ISteamHTTP_SetHTTPRequestContextValue");
 		return _ISteamHTTP_SetHTTPRequestContextValue(instancePtr, hRequest, ulContextValue) != 0;
 	}
 
 	internal static bool ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(IntPtr instancePtr, HTTPRequestHandle hRequest, uint unTimeoutSeconds)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout, "SteamAPI_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout");
 		return _ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(instancePtr, hRequest, unTimeoutSeconds) != 0;
 	}
 
 	internal static bool ISteamHTTP_SetHTTPRequestHeaderValue(IntPtr instancePtr, HTTPRequestHandle hRequest, string? pchHeaderName, string? pchHeaderValue)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestHeaderValue == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestHeaderValue' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestHeaderValue, "SteamAPI_ISteamHTTP_SetHTTPRequestHeaderValue");
 		using var pchHeaderNameStr = new ScopedCString(pchHeaderName ?? string.Empty);
 		using var pchHeaderValueStr = new ScopedCString(pchHeaderValue ?? string.Empty);
 		byte ret;
@@ -1934,7 +1946,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SetHTTPRequestGetOrPostParameter(IntPtr instancePtr, HTTPRequestHandle hRequest, string? pchParamName, string? pchParamValue)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestGetOrPostParameter == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestGetOrPostParameter' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestGetOrPostParameter, "SteamAPI_ISteamHTTP_SetHTTPRequestGetOrPostParameter");
 		using var pchParamNameStr = new ScopedCString(pchParamName ?? string.Empty);
 		using var pchParamValueStr = new ScopedCString(pchParamValue ?? string.Empty);
 		byte ret;
@@ -1950,7 +1962,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SendHTTPRequest(IntPtr instancePtr, HTTPRequestHandle hRequest, out SteamAPICall_t pCallHandle)
 	{
-		if ((nint)_ISteamHTTP_SendHTTPRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SendHTTPRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SendHTTPRequest, "SteamAPI_ISteamHTTP_SendHTTPRequest");
 		pCallHandle = default;
 		byte ret;
 		fixed (SteamAPICall_t* pCallHandlePtr = &pCallHandle)
@@ -1962,7 +1974,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SendHTTPRequestAndStreamResponse(IntPtr instancePtr, HTTPRequestHandle hRequest, out SteamAPICall_t pCallHandle)
 	{
-		if ((nint)_ISteamHTTP_SendHTTPRequestAndStreamResponse == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SendHTTPRequestAndStreamResponse' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SendHTTPRequestAndStreamResponse, "SteamAPI_ISteamHTTP_SendHTTPRequestAndStreamResponse");
 		pCallHandle = default;
 		byte ret;
 		fixed (SteamAPICall_t* pCallHandlePtr = &pCallHandle)
@@ -1974,19 +1986,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_DeferHTTPRequest(IntPtr instancePtr, HTTPRequestHandle hRequest)
 	{
-		if ((nint)_ISteamHTTP_DeferHTTPRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_DeferHTTPRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_DeferHTTPRequest, "SteamAPI_ISteamHTTP_DeferHTTPRequest");
 		return _ISteamHTTP_DeferHTTPRequest(instancePtr, hRequest) != 0;
 	}
 
 	internal static bool ISteamHTTP_PrioritizeHTTPRequest(IntPtr instancePtr, HTTPRequestHandle hRequest)
 	{
-		if ((nint)_ISteamHTTP_PrioritizeHTTPRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_PrioritizeHTTPRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_PrioritizeHTTPRequest, "SteamAPI_ISteamHTTP_PrioritizeHTTPRequest");
 		return _ISteamHTTP_PrioritizeHTTPRequest(instancePtr, hRequest) != 0;
 	}
 
 	internal static bool ISteamHTTP_GetHTTPResponseHeaderSize(IntPtr instancePtr, HTTPRequestHandle hRequest, string? pchHeaderName, out uint unResponseHeaderSize)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPResponseHeaderSize == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPResponseHeaderSize' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPResponseHeaderSize, "SteamAPI_ISteamHTTP_GetHTTPResponseHeaderSize");
 		using var pchHeaderNameStr = new ScopedCString(pchHeaderName ?? string.Empty);
 		unResponseHeaderSize = default;
 		byte ret;
@@ -2002,7 +2014,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_GetHTTPResponseHeaderValue(IntPtr instancePtr, HTTPRequestHandle hRequest, string? pchHeaderName, byte[]? pHeaderValueBuffer, uint unBufferSize)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPResponseHeaderValue == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPResponseHeaderValue' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPResponseHeaderValue, "SteamAPI_ISteamHTTP_GetHTTPResponseHeaderValue");
 		using var pchHeaderNameStr = new ScopedCString(pchHeaderName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchHeaderNameBufferPtr = pchHeaderNameStr)
@@ -2017,7 +2029,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_GetHTTPResponseBodySize(IntPtr instancePtr, HTTPRequestHandle hRequest, out uint unBodySize)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPResponseBodySize == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPResponseBodySize' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPResponseBodySize, "SteamAPI_ISteamHTTP_GetHTTPResponseBodySize");
 		unBodySize = default;
 		byte ret;
 		fixed (uint* unBodySizePtr = &unBodySize)
@@ -2029,7 +2041,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_GetHTTPResponseBodyData(IntPtr instancePtr, HTTPRequestHandle hRequest, byte[]? pBodyDataBuffer, uint unBufferSize)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPResponseBodyData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPResponseBodyData' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPResponseBodyData, "SteamAPI_ISteamHTTP_GetHTTPResponseBodyData");
 		byte ret;
 		fixed (byte* pBodyDataBufferPtr = pBodyDataBuffer)
 		{
@@ -2040,7 +2052,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_GetHTTPStreamingResponseBodyData(IntPtr instancePtr, HTTPRequestHandle hRequest, uint cOffset, byte[]? pBodyDataBuffer, uint unBufferSize)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPStreamingResponseBodyData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPStreamingResponseBodyData' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPStreamingResponseBodyData, "SteamAPI_ISteamHTTP_GetHTTPStreamingResponseBodyData");
 		byte ret;
 		fixed (byte* pBodyDataBufferPtr = pBodyDataBuffer)
 		{
@@ -2051,13 +2063,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_ReleaseHTTPRequest(IntPtr instancePtr, HTTPRequestHandle hRequest)
 	{
-		if ((nint)_ISteamHTTP_ReleaseHTTPRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_ReleaseHTTPRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_ReleaseHTTPRequest, "SteamAPI_ISteamHTTP_ReleaseHTTPRequest");
 		return _ISteamHTTP_ReleaseHTTPRequest(instancePtr, hRequest) != 0;
 	}
 
 	internal static bool ISteamHTTP_GetHTTPDownloadProgressPct(IntPtr instancePtr, HTTPRequestHandle hRequest, out float pflPercentOut)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPDownloadProgressPct == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPDownloadProgressPct' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPDownloadProgressPct, "SteamAPI_ISteamHTTP_GetHTTPDownloadProgressPct");
 		pflPercentOut = default;
 		byte ret;
 		fixed (float* pflPercentOutPtr = &pflPercentOut)
@@ -2069,7 +2081,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SetHTTPRequestRawPostBody(IntPtr instancePtr, HTTPRequestHandle hRequest, string? pchContentType, byte[]? pubBody, uint unBodyLen)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestRawPostBody == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestRawPostBody' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestRawPostBody, "SteamAPI_ISteamHTTP_SetHTTPRequestRawPostBody");
 		using var pchContentTypeStr = new ScopedCString(pchContentType ?? string.Empty);
 		byte ret;
 		fixed (byte* pchContentTypeBufferPtr = pchContentTypeStr)
@@ -2084,19 +2096,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamHTTP_CreateCookieContainer(IntPtr instancePtr, bool bAllowResponsesToModify)
 	{
-		if ((nint)_ISteamHTTP_CreateCookieContainer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_CreateCookieContainer' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_CreateCookieContainer, "SteamAPI_ISteamHTTP_CreateCookieContainer");
 		return _ISteamHTTP_CreateCookieContainer(instancePtr, (byte)(bAllowResponsesToModify ? 1 : 0));
 	}
 
 	internal static bool ISteamHTTP_ReleaseCookieContainer(IntPtr instancePtr, HTTPCookieContainerHandle hCookieContainer)
 	{
-		if ((nint)_ISteamHTTP_ReleaseCookieContainer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_ReleaseCookieContainer' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_ReleaseCookieContainer, "SteamAPI_ISteamHTTP_ReleaseCookieContainer");
 		return _ISteamHTTP_ReleaseCookieContainer(instancePtr, hCookieContainer) != 0;
 	}
 
 	internal static bool ISteamHTTP_SetCookie(IntPtr instancePtr, HTTPCookieContainerHandle hCookieContainer, string? pchHost, string? pchUrl, string? pchCookie)
 	{
-		if ((nint)_ISteamHTTP_SetCookie == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetCookie' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetCookie, "SteamAPI_ISteamHTTP_SetCookie");
 		using var pchHostStr = new ScopedCString(pchHost ?? string.Empty);
 		using var pchUrlStr = new ScopedCString(pchUrl ?? string.Empty);
 		using var pchCookieStr = new ScopedCString(pchCookie ?? string.Empty);
@@ -2116,13 +2128,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SetHTTPRequestCookieContainer(IntPtr instancePtr, HTTPRequestHandle hRequest, HTTPCookieContainerHandle hCookieContainer)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestCookieContainer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestCookieContainer' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestCookieContainer, "SteamAPI_ISteamHTTP_SetHTTPRequestCookieContainer");
 		return _ISteamHTTP_SetHTTPRequestCookieContainer(instancePtr, hRequest, hCookieContainer) != 0;
 	}
 
 	internal static bool ISteamHTTP_SetHTTPRequestUserAgentInfo(IntPtr instancePtr, HTTPRequestHandle hRequest, string? pchUserAgentInfo)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestUserAgentInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestUserAgentInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestUserAgentInfo, "SteamAPI_ISteamHTTP_SetHTTPRequestUserAgentInfo");
 		using var pchUserAgentInfoStr = new ScopedCString(pchUserAgentInfo ?? string.Empty);
 		byte ret;
 		fixed (byte* pchUserAgentInfoBufferPtr = pchUserAgentInfoStr)
@@ -2134,19 +2146,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(IntPtr instancePtr, HTTPRequestHandle hRequest, bool bRequireVerifiedCertificate)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate, "SteamAPI_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate");
 		return _ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(instancePtr, hRequest, (byte)(bRequireVerifiedCertificate ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(IntPtr instancePtr, HTTPRequestHandle hRequest, uint unMilliseconds)
 	{
-		if ((nint)_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS, "SteamAPI_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS");
 		return _ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(instancePtr, hRequest, unMilliseconds) != 0;
 	}
 
 	internal static bool ISteamHTTP_GetHTTPRequestWasTimedOut(IntPtr instancePtr, HTTPRequestHandle hRequest, out bool pbWasTimedOut)
 	{
-		if ((nint)_ISteamHTTP_GetHTTPRequestWasTimedOut == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamHTTP_GetHTTPRequestWasTimedOut' is not available.");
+		ThrowIfMissing((nint)_ISteamHTTP_GetHTTPRequestWasTimedOut, "SteamAPI_ISteamHTTP_GetHTTPRequestWasTimedOut");
 		byte pbWasTimedOutVal = 0;
 		byte ret;
 		ret = _ISteamHTTP_GetHTTPRequestWasTimedOut(instancePtr, hRequest, &pbWasTimedOutVal);
@@ -2156,13 +2168,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamInventory_GetResultStatus(IntPtr instancePtr, SteamInventoryResult_t resultHandle)
 	{
-		if ((nint)_ISteamInventory_GetResultStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetResultStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetResultStatus, "SteamAPI_ISteamInventory_GetResultStatus");
 		return _ISteamInventory_GetResultStatus(instancePtr, resultHandle);
 	}
 
 	internal static bool ISteamInventory_GetResultItems(IntPtr instancePtr, SteamInventoryResult_t resultHandle, SteamItemDetails_t[]? pOutItemsArray, ref uint punOutItemsArraySize)
 	{
-		if ((nint)_ISteamInventory_GetResultItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetResultItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetResultItems, "SteamAPI_ISteamInventory_GetResultItems");
 		byte ret;
 		fixed (SteamItemDetails_t* pOutItemsArrayPtr = pOutItemsArray)
 		{
@@ -2176,7 +2188,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_GetResultItemProperty(IntPtr instancePtr, SteamInventoryResult_t resultHandle, uint unItemIndex, string? pchPropertyName, IntPtr pchValueBuffer, ref uint punValueBufferSizeOut)
 	{
-		if ((nint)_ISteamInventory_GetResultItemProperty == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetResultItemProperty' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetResultItemProperty, "SteamAPI_ISteamInventory_GetResultItemProperty");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPropertyNameBufferPtr = pchPropertyNameStr)
@@ -2191,25 +2203,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamInventory_GetResultTimestamp(IntPtr instancePtr, SteamInventoryResult_t resultHandle)
 	{
-		if ((nint)_ISteamInventory_GetResultTimestamp == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetResultTimestamp' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetResultTimestamp, "SteamAPI_ISteamInventory_GetResultTimestamp");
 		return _ISteamInventory_GetResultTimestamp(instancePtr, resultHandle);
 	}
 
 	internal static bool ISteamInventory_CheckResultSteamID(IntPtr instancePtr, SteamInventoryResult_t resultHandle, CSteamID steamIDExpected)
 	{
-		if ((nint)_ISteamInventory_CheckResultSteamID == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_CheckResultSteamID' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_CheckResultSteamID, "SteamAPI_ISteamInventory_CheckResultSteamID");
 		return _ISteamInventory_CheckResultSteamID(instancePtr, resultHandle, steamIDExpected) != 0;
 	}
 
 	internal static void ISteamInventory_DestroyResult(IntPtr instancePtr, SteamInventoryResult_t resultHandle)
 	{
-		if ((nint)_ISteamInventory_DestroyResult == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_DestroyResult' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_DestroyResult, "SteamAPI_ISteamInventory_DestroyResult");
 		_ISteamInventory_DestroyResult(instancePtr, resultHandle);
 	}
 
 	internal static bool ISteamInventory_GetAllItems(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle)
 	{
-		if ((nint)_ISteamInventory_GetAllItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetAllItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetAllItems, "SteamAPI_ISteamInventory_GetAllItems");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2221,7 +2233,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_GetItemsByID(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemInstanceID_t[]? pInstanceIDs, uint unCountInstanceIDs)
 	{
-		if ((nint)_ISteamInventory_GetItemsByID == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetItemsByID' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetItemsByID, "SteamAPI_ISteamInventory_GetItemsByID");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2236,7 +2248,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_SerializeResult(IntPtr instancePtr, SteamInventoryResult_t resultHandle, byte[]? pOutBuffer, out uint punOutBufferSize)
 	{
-		if ((nint)_ISteamInventory_SerializeResult == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SerializeResult' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SerializeResult, "SteamAPI_ISteamInventory_SerializeResult");
 		punOutBufferSize = default;
 		byte ret;
 		fixed (byte* pOutBufferPtr = pOutBuffer)
@@ -2251,7 +2263,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_DeserializeResult(IntPtr instancePtr, out SteamInventoryResult_t pOutResultHandle, byte[]? pBuffer, uint unBufferSize, bool bRESERVED_MUST_BE_FALSE)
 	{
-		if ((nint)_ISteamInventory_DeserializeResult == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_DeserializeResult' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_DeserializeResult, "SteamAPI_ISteamInventory_DeserializeResult");
 		pOutResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pOutResultHandlePtr = &pOutResultHandle)
@@ -2266,7 +2278,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_GenerateItems(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemDef_t[]? pArrayItemDefs, uint[]? punArrayQuantity, uint unArrayLength)
 	{
-		if ((nint)_ISteamInventory_GenerateItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GenerateItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GenerateItems, "SteamAPI_ISteamInventory_GenerateItems");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2284,7 +2296,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_GrantPromoItems(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle)
 	{
-		if ((nint)_ISteamInventory_GrantPromoItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GrantPromoItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GrantPromoItems, "SteamAPI_ISteamInventory_GrantPromoItems");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2296,7 +2308,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_AddPromoItem(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemDef_t itemDef)
 	{
-		if ((nint)_ISteamInventory_AddPromoItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_AddPromoItem' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_AddPromoItem, "SteamAPI_ISteamInventory_AddPromoItem");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2308,7 +2320,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_AddPromoItems(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemDef_t[]? pArrayItemDefs, uint unArrayLength)
 	{
-		if ((nint)_ISteamInventory_AddPromoItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_AddPromoItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_AddPromoItems, "SteamAPI_ISteamInventory_AddPromoItems");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2323,7 +2335,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_ConsumeItem(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemInstanceID_t itemConsume, uint unQuantity)
 	{
-		if ((nint)_ISteamInventory_ConsumeItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_ConsumeItem' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_ConsumeItem, "SteamAPI_ISteamInventory_ConsumeItem");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2335,7 +2347,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_ExchangeItems(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemDef_t[]? pArrayGenerate, uint[]? punArrayGenerateQuantity, uint unArrayGenerateLength, SteamItemInstanceID_t[]? pArrayDestroy, uint[]? punArrayDestroyQuantity, uint unArrayDestroyLength)
 	{
-		if ((nint)_ISteamInventory_ExchangeItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_ExchangeItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_ExchangeItems, "SteamAPI_ISteamInventory_ExchangeItems");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2359,7 +2371,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_TransferItemQuantity(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemInstanceID_t itemIdSource, uint unQuantity, SteamItemInstanceID_t itemIdDest)
 	{
-		if ((nint)_ISteamInventory_TransferItemQuantity == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_TransferItemQuantity' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_TransferItemQuantity, "SteamAPI_ISteamInventory_TransferItemQuantity");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2371,13 +2383,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamInventory_SendItemDropHeartbeat(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamInventory_SendItemDropHeartbeat == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SendItemDropHeartbeat' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SendItemDropHeartbeat, "SteamAPI_ISteamInventory_SendItemDropHeartbeat");
 		_ISteamInventory_SendItemDropHeartbeat(instancePtr);
 	}
 
 	internal static bool ISteamInventory_TriggerItemDrop(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, SteamItemDef_t dropListDefinition)
 	{
-		if ((nint)_ISteamInventory_TriggerItemDrop == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_TriggerItemDrop' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_TriggerItemDrop, "SteamAPI_ISteamInventory_TriggerItemDrop");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2389,7 +2401,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_TradeItems(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, CSteamID steamIDTradePartner, SteamItemInstanceID_t[]? pArrayGive, uint[]? pArrayGiveQuantity, uint nArrayGiveLength, SteamItemInstanceID_t[]? pArrayGet, uint[]? pArrayGetQuantity, uint nArrayGetLength)
 	{
-		if ((nint)_ISteamInventory_TradeItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_TradeItems' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_TradeItems, "SteamAPI_ISteamInventory_TradeItems");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2413,13 +2425,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_LoadItemDefinitions(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamInventory_LoadItemDefinitions == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_LoadItemDefinitions' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_LoadItemDefinitions, "SteamAPI_ISteamInventory_LoadItemDefinitions");
 		return _ISteamInventory_LoadItemDefinitions(instancePtr) != 0;
 	}
 
 	internal static bool ISteamInventory_GetItemDefinitionIDs(IntPtr instancePtr, SteamItemDef_t[]? pItemDefIDs, ref uint punItemDefIDsArraySize)
 	{
-		if ((nint)_ISteamInventory_GetItemDefinitionIDs == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetItemDefinitionIDs' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetItemDefinitionIDs, "SteamAPI_ISteamInventory_GetItemDefinitionIDs");
 		byte ret;
 		fixed (SteamItemDef_t* pItemDefIDsPtr = pItemDefIDs)
 		{
@@ -2433,7 +2445,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_GetItemDefinitionProperty(IntPtr instancePtr, SteamItemDef_t iDefinition, string? pchPropertyName, IntPtr pchValueBuffer, ref uint punValueBufferSizeOut)
 	{
-		if ((nint)_ISteamInventory_GetItemDefinitionProperty == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetItemDefinitionProperty' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetItemDefinitionProperty, "SteamAPI_ISteamInventory_GetItemDefinitionProperty");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPropertyNameBufferPtr = pchPropertyNameStr)
@@ -2448,13 +2460,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(IntPtr instancePtr, CSteamID steamID)
 	{
-		if ((nint)_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs, "SteamAPI_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs");
 		return _ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(instancePtr, steamID);
 	}
 
 	internal static bool ISteamInventory_GetEligiblePromoItemDefinitionIDs(IntPtr instancePtr, CSteamID steamID, SteamItemDef_t[]? pItemDefIDs, ref uint punItemDefIDsArraySize)
 	{
-		if ((nint)_ISteamInventory_GetEligiblePromoItemDefinitionIDs == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetEligiblePromoItemDefinitionIDs' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetEligiblePromoItemDefinitionIDs, "SteamAPI_ISteamInventory_GetEligiblePromoItemDefinitionIDs");
 		byte ret;
 		fixed (SteamItemDef_t* pItemDefIDsPtr = pItemDefIDs)
 		{
@@ -2468,7 +2480,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamInventory_StartPurchase(IntPtr instancePtr, SteamItemDef_t[]? pArrayItemDefs, uint[]? punArrayQuantity, uint unArrayLength)
 	{
-		if ((nint)_ISteamInventory_StartPurchase == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_StartPurchase' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_StartPurchase, "SteamAPI_ISteamInventory_StartPurchase");
 		ulong ret;
 		fixed (SteamItemDef_t* pArrayItemDefsPtr = pArrayItemDefs)
 		{
@@ -2482,19 +2494,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamInventory_RequestPrices(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamInventory_RequestPrices == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_RequestPrices' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_RequestPrices, "SteamAPI_ISteamInventory_RequestPrices");
 		return _ISteamInventory_RequestPrices(instancePtr);
 	}
 
 	internal static uint ISteamInventory_GetNumItemsWithPrices(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamInventory_GetNumItemsWithPrices == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetNumItemsWithPrices' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetNumItemsWithPrices, "SteamAPI_ISteamInventory_GetNumItemsWithPrices");
 		return _ISteamInventory_GetNumItemsWithPrices(instancePtr);
 	}
 
 	internal static bool ISteamInventory_GetItemsWithPrices(IntPtr instancePtr, SteamItemDef_t[]? pArrayItemDefs, ulong[]? pCurrentPrices, ulong[]? pBasePrices, uint unArrayLength)
 	{
-		if ((nint)_ISteamInventory_GetItemsWithPrices == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetItemsWithPrices' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetItemsWithPrices, "SteamAPI_ISteamInventory_GetItemsWithPrices");
 		byte ret;
 		fixed (SteamItemDef_t* pArrayItemDefsPtr = pArrayItemDefs)
 		{
@@ -2511,7 +2523,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_GetItemPrice(IntPtr instancePtr, SteamItemDef_t iDefinition, out ulong pCurrentPrice, out ulong pBasePrice)
 	{
-		if ((nint)_ISteamInventory_GetItemPrice == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_GetItemPrice' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_GetItemPrice, "SteamAPI_ISteamInventory_GetItemPrice");
 		pCurrentPrice = default;
 		pBasePrice = default;
 		byte ret;
@@ -2527,13 +2539,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamInventory_StartUpdateProperties(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamInventory_StartUpdateProperties == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_StartUpdateProperties' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_StartUpdateProperties, "SteamAPI_ISteamInventory_StartUpdateProperties");
 		return _ISteamInventory_StartUpdateProperties(instancePtr);
 	}
 
 	internal static bool ISteamInventory_RemoveProperty(IntPtr instancePtr, SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, string? pchPropertyName)
 	{
-		if ((nint)_ISteamInventory_RemoveProperty == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_RemoveProperty' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_RemoveProperty, "SteamAPI_ISteamInventory_RemoveProperty");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPropertyNameBufferPtr = pchPropertyNameStr)
@@ -2545,7 +2557,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_SetPropertyString(IntPtr instancePtr, SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, string? pchPropertyName, string? pchPropertyValue)
 	{
-		if ((nint)_ISteamInventory_SetPropertyString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SetPropertyString' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SetPropertyString, "SteamAPI_ISteamInventory_SetPropertyString");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		using var pchPropertyValueStr = new ScopedCString(pchPropertyValue ?? string.Empty);
 		byte ret;
@@ -2561,7 +2573,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_SetPropertyBool(IntPtr instancePtr, SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, string? pchPropertyName, bool bValue)
 	{
-		if ((nint)_ISteamInventory_SetPropertyBool == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SetPropertyBool' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SetPropertyBool, "SteamAPI_ISteamInventory_SetPropertyBool");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPropertyNameBufferPtr = pchPropertyNameStr)
@@ -2573,7 +2585,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_SetPropertyInt64(IntPtr instancePtr, SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, string? pchPropertyName, long nValue)
 	{
-		if ((nint)_ISteamInventory_SetPropertyInt64 == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SetPropertyInt64' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SetPropertyInt64, "SteamAPI_ISteamInventory_SetPropertyInt64");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPropertyNameBufferPtr = pchPropertyNameStr)
@@ -2585,7 +2597,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_SetPropertyFloat(IntPtr instancePtr, SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, string? pchPropertyName, float flValue)
 	{
-		if ((nint)_ISteamInventory_SetPropertyFloat == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SetPropertyFloat' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SetPropertyFloat, "SteamAPI_ISteamInventory_SetPropertyFloat");
 		using var pchPropertyNameStr = new ScopedCString(pchPropertyName ?? string.Empty);
 		byte ret;
 		fixed (byte* pchPropertyNameBufferPtr = pchPropertyNameStr)
@@ -2597,7 +2609,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_SubmitUpdateProperties(IntPtr instancePtr, SteamInventoryUpdateHandle_t handle, out SteamInventoryResult_t pResultHandle)
 	{
-		if ((nint)_ISteamInventory_SubmitUpdateProperties == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_SubmitUpdateProperties' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_SubmitUpdateProperties, "SteamAPI_ISteamInventory_SubmitUpdateProperties");
 		pResultHandle = default;
 		byte ret;
 		fixed (SteamInventoryResult_t* pResultHandlePtr = &pResultHandle)
@@ -2609,7 +2621,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamInventory_InspectItem(IntPtr instancePtr, out SteamInventoryResult_t pResultHandle, string? pchItemToken)
 	{
-		if ((nint)_ISteamInventory_InspectItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamInventory_InspectItem' is not available.");
+		ThrowIfMissing((nint)_ISteamInventory_InspectItem, "SteamAPI_ISteamInventory_InspectItem");
 		pResultHandle = default;
 		using var pchItemTokenStr = new ScopedCString(pchItemToken ?? string.Empty);
 		byte ret;
@@ -2625,7 +2637,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_SendP2PPacket(IntPtr instancePtr, CSteamID steamIDRemote, byte[]? pubData, uint cubData, EP2PSend eP2PSendType, int nChannel)
 	{
-		if ((nint)_ISteamNetworking_SendP2PPacket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_SendP2PPacket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_SendP2PPacket, "SteamAPI_ISteamNetworking_SendP2PPacket");
 		byte ret;
 		fixed (byte* pubDataPtr = pubData)
 		{
@@ -2636,7 +2648,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_IsP2PPacketAvailable(IntPtr instancePtr, out uint pcubMsgSize, int nChannel)
 	{
-		if ((nint)_ISteamNetworking_IsP2PPacketAvailable == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_IsP2PPacketAvailable' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_IsP2PPacketAvailable, "SteamAPI_ISteamNetworking_IsP2PPacketAvailable");
 		pcubMsgSize = default;
 		byte ret;
 		fixed (uint* pcubMsgSizePtr = &pcubMsgSize)
@@ -2648,7 +2660,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_ReadP2PPacket(IntPtr instancePtr, byte[]? pubDest, uint cubDest, out uint pcubMsgSize, out CSteamID psteamIDRemote, int nChannel)
 	{
-		if ((nint)_ISteamNetworking_ReadP2PPacket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_ReadP2PPacket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_ReadP2PPacket, "SteamAPI_ISteamNetworking_ReadP2PPacket");
 		pcubMsgSize = default;
 		psteamIDRemote = default;
 		byte ret;
@@ -2667,25 +2679,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_AcceptP2PSessionWithUser(IntPtr instancePtr, CSteamID steamIDRemote)
 	{
-		if ((nint)_ISteamNetworking_AcceptP2PSessionWithUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_AcceptP2PSessionWithUser' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_AcceptP2PSessionWithUser, "SteamAPI_ISteamNetworking_AcceptP2PSessionWithUser");
 		return _ISteamNetworking_AcceptP2PSessionWithUser(instancePtr, steamIDRemote) != 0;
 	}
 
 	internal static bool ISteamNetworking_CloseP2PSessionWithUser(IntPtr instancePtr, CSteamID steamIDRemote)
 	{
-		if ((nint)_ISteamNetworking_CloseP2PSessionWithUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_CloseP2PSessionWithUser' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_CloseP2PSessionWithUser, "SteamAPI_ISteamNetworking_CloseP2PSessionWithUser");
 		return _ISteamNetworking_CloseP2PSessionWithUser(instancePtr, steamIDRemote) != 0;
 	}
 
 	internal static bool ISteamNetworking_CloseP2PChannelWithUser(IntPtr instancePtr, CSteamID steamIDRemote, int nChannel)
 	{
-		if ((nint)_ISteamNetworking_CloseP2PChannelWithUser == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_CloseP2PChannelWithUser' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_CloseP2PChannelWithUser, "SteamAPI_ISteamNetworking_CloseP2PChannelWithUser");
 		return _ISteamNetworking_CloseP2PChannelWithUser(instancePtr, steamIDRemote, nChannel) != 0;
 	}
 
 	internal static bool ISteamNetworking_GetP2PSessionState(IntPtr instancePtr, CSteamID steamIDRemote, out P2PSessionState_t pConnectionState)
 	{
-		if ((nint)_ISteamNetworking_GetP2PSessionState == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_GetP2PSessionState' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_GetP2PSessionState, "SteamAPI_ISteamNetworking_GetP2PSessionState");
 		pConnectionState = default;
 		byte ret;
 		fixed (P2PSessionState_t* pConnectionStatePtr = &pConnectionState)
@@ -2697,43 +2709,43 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_AllowP2PPacketRelay(IntPtr instancePtr, bool bAllow)
 	{
-		if ((nint)_ISteamNetworking_AllowP2PPacketRelay == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_AllowP2PPacketRelay' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_AllowP2PPacketRelay, "SteamAPI_ISteamNetworking_AllowP2PPacketRelay");
 		return _ISteamNetworking_AllowP2PPacketRelay(instancePtr, (byte)(bAllow ? 1 : 0)) != 0;
 	}
 
 	internal static uint ISteamNetworking_CreateListenSocket(IntPtr instancePtr, int nVirtualP2PPort, SteamIPAddress_t nIP, ushort nPort, bool bAllowUseOfPacketRelay)
 	{
-		if ((nint)_ISteamNetworking_CreateListenSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_CreateListenSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_CreateListenSocket, "SteamAPI_ISteamNetworking_CreateListenSocket");
 		return _ISteamNetworking_CreateListenSocket(instancePtr, nVirtualP2PPort, nIP, nPort, (byte)(bAllowUseOfPacketRelay ? 1 : 0));
 	}
 
 	internal static uint ISteamNetworking_CreateP2PConnectionSocket(IntPtr instancePtr, CSteamID steamIDTarget, int nVirtualPort, int nTimeoutSec, bool bAllowUseOfPacketRelay)
 	{
-		if ((nint)_ISteamNetworking_CreateP2PConnectionSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_CreateP2PConnectionSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_CreateP2PConnectionSocket, "SteamAPI_ISteamNetworking_CreateP2PConnectionSocket");
 		return _ISteamNetworking_CreateP2PConnectionSocket(instancePtr, steamIDTarget, nVirtualPort, nTimeoutSec, (byte)(bAllowUseOfPacketRelay ? 1 : 0));
 	}
 
 	internal static uint ISteamNetworking_CreateConnectionSocket(IntPtr instancePtr, SteamIPAddress_t nIP, ushort nPort, int nTimeoutSec)
 	{
-		if ((nint)_ISteamNetworking_CreateConnectionSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_CreateConnectionSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_CreateConnectionSocket, "SteamAPI_ISteamNetworking_CreateConnectionSocket");
 		return _ISteamNetworking_CreateConnectionSocket(instancePtr, nIP, nPort, nTimeoutSec);
 	}
 
 	internal static bool ISteamNetworking_DestroySocket(IntPtr instancePtr, SNetSocket_t hSocket, bool bNotifyRemoteEnd)
 	{
-		if ((nint)_ISteamNetworking_DestroySocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_DestroySocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_DestroySocket, "SteamAPI_ISteamNetworking_DestroySocket");
 		return _ISteamNetworking_DestroySocket(instancePtr, hSocket, (byte)(bNotifyRemoteEnd ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamNetworking_DestroyListenSocket(IntPtr instancePtr, SNetListenSocket_t hSocket, bool bNotifyRemoteEnd)
 	{
-		if ((nint)_ISteamNetworking_DestroyListenSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_DestroyListenSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_DestroyListenSocket, "SteamAPI_ISteamNetworking_DestroyListenSocket");
 		return _ISteamNetworking_DestroyListenSocket(instancePtr, hSocket, (byte)(bNotifyRemoteEnd ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamNetworking_SendDataOnSocket(IntPtr instancePtr, SNetSocket_t hSocket, byte[]? pubData, uint cubData, bool bReliable)
 	{
-		if ((nint)_ISteamNetworking_SendDataOnSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_SendDataOnSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_SendDataOnSocket, "SteamAPI_ISteamNetworking_SendDataOnSocket");
 		byte ret;
 		fixed (byte* pubDataPtr = pubData)
 		{
@@ -2744,7 +2756,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_IsDataAvailableOnSocket(IntPtr instancePtr, SNetSocket_t hSocket, out uint pcubMsgSize)
 	{
-		if ((nint)_ISteamNetworking_IsDataAvailableOnSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_IsDataAvailableOnSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_IsDataAvailableOnSocket, "SteamAPI_ISteamNetworking_IsDataAvailableOnSocket");
 		pcubMsgSize = default;
 		byte ret;
 		fixed (uint* pcubMsgSizePtr = &pcubMsgSize)
@@ -2756,7 +2768,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_RetrieveDataFromSocket(IntPtr instancePtr, SNetSocket_t hSocket, byte[]? pubDest, uint cubDest, out uint pcubMsgSize)
 	{
-		if ((nint)_ISteamNetworking_RetrieveDataFromSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_RetrieveDataFromSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_RetrieveDataFromSocket, "SteamAPI_ISteamNetworking_RetrieveDataFromSocket");
 		pcubMsgSize = default;
 		byte ret;
 		fixed (byte* pubDestPtr = pubDest)
@@ -2771,7 +2783,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_IsDataAvailable(IntPtr instancePtr, SNetListenSocket_t hListenSocket, out uint pcubMsgSize, out SNetSocket_t phSocket)
 	{
-		if ((nint)_ISteamNetworking_IsDataAvailable == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_IsDataAvailable' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_IsDataAvailable, "SteamAPI_ISteamNetworking_IsDataAvailable");
 		pcubMsgSize = default;
 		phSocket = default;
 		byte ret;
@@ -2787,7 +2799,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_RetrieveData(IntPtr instancePtr, SNetListenSocket_t hListenSocket, byte[]? pubDest, uint cubDest, out uint pcubMsgSize, out SNetSocket_t phSocket)
 	{
-		if ((nint)_ISteamNetworking_RetrieveData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_RetrieveData' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_RetrieveData, "SteamAPI_ISteamNetworking_RetrieveData");
 		pcubMsgSize = default;
 		phSocket = default;
 		byte ret;
@@ -2806,7 +2818,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_GetSocketInfo(IntPtr instancePtr, SNetSocket_t hSocket, out CSteamID pSteamIDRemote, out int peSocketStatus, out SteamIPAddress_t punIPRemote, out ushort punPortRemote)
 	{
-		if ((nint)_ISteamNetworking_GetSocketInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_GetSocketInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_GetSocketInfo, "SteamAPI_ISteamNetworking_GetSocketInfo");
 		pSteamIDRemote = default;
 		peSocketStatus = default;
 		punIPRemote = default;
@@ -2830,7 +2842,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworking_GetListenSocketInfo(IntPtr instancePtr, SNetListenSocket_t hListenSocket, out SteamIPAddress_t pnIP, out ushort pnPort)
 	{
-		if ((nint)_ISteamNetworking_GetListenSocketInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_GetListenSocketInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_GetListenSocketInfo, "SteamAPI_ISteamNetworking_GetListenSocketInfo");
 		pnIP = default;
 		pnPort = default;
 		byte ret;
@@ -2846,19 +2858,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESNetSocketConnectionType ISteamNetworking_GetSocketConnectionType(IntPtr instancePtr, SNetSocket_t hSocket)
 	{
-		if ((nint)_ISteamNetworking_GetSocketConnectionType == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_GetSocketConnectionType' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_GetSocketConnectionType, "SteamAPI_ISteamNetworking_GetSocketConnectionType");
 		return _ISteamNetworking_GetSocketConnectionType(instancePtr, hSocket);
 	}
 
 	internal static int ISteamNetworking_GetMaxPacketSize(IntPtr instancePtr, SNetSocket_t hSocket)
 	{
-		if ((nint)_ISteamNetworking_GetMaxPacketSize == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworking_GetMaxPacketSize' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworking_GetMaxPacketSize, "SteamAPI_ISteamNetworking_GetMaxPacketSize");
 		return _ISteamNetworking_GetMaxPacketSize(instancePtr, hSocket);
 	}
 
 	internal static uint ISteamNetworkingSockets_CreateListenSocketIP(IntPtr instancePtr, ref SteamNetworkingIPAddr localAddress, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreateListenSocketIP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreateListenSocketIP' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreateListenSocketIP, "SteamAPI_ISteamNetworkingSockets_CreateListenSocketIP");
 		uint ret;
 		fixed (SteamNetworkingIPAddr* localAddressPtr = &localAddress)
 		{
@@ -2872,7 +2884,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_ConnectByIPAddress(IntPtr instancePtr, ref SteamNetworkingIPAddr address, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_ConnectByIPAddress == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ConnectByIPAddress' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ConnectByIPAddress, "SteamAPI_ISteamNetworkingSockets_ConnectByIPAddress");
 		uint ret;
 		fixed (SteamNetworkingIPAddr* addressPtr = &address)
 		{
@@ -2886,7 +2898,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_CreateListenSocketP2P(IntPtr instancePtr, int nLocalVirtualPort, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreateListenSocketP2P == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreateListenSocketP2P' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreateListenSocketP2P, "SteamAPI_ISteamNetworkingSockets_CreateListenSocketP2P");
 		uint ret;
 		fixed (SteamNetworkingConfigValue_t* pOptionsPtr = pOptions)
 		{
@@ -2897,7 +2909,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_ConnectP2P(IntPtr instancePtr, ref SteamNetworkingIdentity identityRemote, int nRemoteVirtualPort, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_ConnectP2P == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ConnectP2P' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ConnectP2P, "SteamAPI_ISteamNetworkingSockets_ConnectP2P");
 		uint ret;
 		fixed (SteamNetworkingIdentity* identityRemotePtr = &identityRemote)
 		{
@@ -2911,13 +2923,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamNetworkingSockets_AcceptConnection(IntPtr instancePtr, HSteamNetConnection hConn)
 	{
-		if ((nint)_ISteamNetworkingSockets_AcceptConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_AcceptConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_AcceptConnection, "SteamAPI_ISteamNetworkingSockets_AcceptConnection");
 		return _ISteamNetworkingSockets_AcceptConnection(instancePtr, hConn);
 	}
 
 	internal static bool ISteamNetworkingSockets_CloseConnection(IntPtr instancePtr, HSteamNetConnection hPeer, int nReason, string? pszDebug, bool bEnableLinger)
 	{
-		if ((nint)_ISteamNetworkingSockets_CloseConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CloseConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CloseConnection, "SteamAPI_ISteamNetworkingSockets_CloseConnection");
 		using var pszDebugStr = new ScopedCString(pszDebug ?? string.Empty);
 		byte ret;
 		fixed (byte* pszDebugBufferPtr = pszDebugStr)
@@ -2929,25 +2941,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_CloseListenSocket(IntPtr instancePtr, HSteamListenSocket hSocket)
 	{
-		if ((nint)_ISteamNetworkingSockets_CloseListenSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CloseListenSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CloseListenSocket, "SteamAPI_ISteamNetworkingSockets_CloseListenSocket");
 		return _ISteamNetworkingSockets_CloseListenSocket(instancePtr, hSocket) != 0;
 	}
 
 	internal static bool ISteamNetworkingSockets_SetConnectionUserData(IntPtr instancePtr, HSteamNetConnection hPeer, long nUserData)
 	{
-		if ((nint)_ISteamNetworkingSockets_SetConnectionUserData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_SetConnectionUserData' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_SetConnectionUserData, "SteamAPI_ISteamNetworkingSockets_SetConnectionUserData");
 		return _ISteamNetworkingSockets_SetConnectionUserData(instancePtr, hPeer, nUserData) != 0;
 	}
 
 	internal static long ISteamNetworkingSockets_GetConnectionUserData(IntPtr instancePtr, HSteamNetConnection hPeer)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetConnectionUserData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetConnectionUserData' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetConnectionUserData, "SteamAPI_ISteamNetworkingSockets_GetConnectionUserData");
 		return _ISteamNetworkingSockets_GetConnectionUserData(instancePtr, hPeer);
 	}
 
 	internal static void ISteamNetworkingSockets_SetConnectionName(IntPtr instancePtr, HSteamNetConnection hPeer, string? pszName)
 	{
-		if ((nint)_ISteamNetworkingSockets_SetConnectionName == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_SetConnectionName' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_SetConnectionName, "SteamAPI_ISteamNetworkingSockets_SetConnectionName");
 		using var pszNameStr = new ScopedCString(pszName ?? string.Empty);
 		fixed (byte* pszNameBufferPtr = pszNameStr)
 		{
@@ -2957,13 +2969,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_GetConnectionName(IntPtr instancePtr, HSteamNetConnection hPeer, IntPtr pszName, int nMaxLen)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetConnectionName == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetConnectionName' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetConnectionName, "SteamAPI_ISteamNetworkingSockets_GetConnectionName");
 		return _ISteamNetworkingSockets_GetConnectionName(instancePtr, hPeer, pszName, nMaxLen) != 0;
 	}
 
 	internal static EResult ISteamNetworkingSockets_SendMessageToConnection(IntPtr instancePtr, HSteamNetConnection hConn, IntPtr pData, uint cbData, int nSendFlags, out long pOutMessageNumber)
 	{
-		if ((nint)_ISteamNetworkingSockets_SendMessageToConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_SendMessageToConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_SendMessageToConnection, "SteamAPI_ISteamNetworkingSockets_SendMessageToConnection");
 		pOutMessageNumber = default;
 		EResult ret;
 		fixed (long* pOutMessageNumberPtr = &pOutMessageNumber)
@@ -2975,7 +2987,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamNetworkingSockets_SendMessages(IntPtr instancePtr, int nMessages, SteamNetworkingMessage_t[]? pMessages, long[]? pOutMessageNumberOrResult)
 	{
-		if ((nint)_ISteamNetworkingSockets_SendMessages == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_SendMessages' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_SendMessages, "SteamAPI_ISteamNetworkingSockets_SendMessages");
 		fixed (SteamNetworkingMessage_t* pMessagesPtr = pMessages)
 		{
 			fixed (long* pOutMessageNumberOrResultPtr = pOutMessageNumberOrResult)
@@ -2987,13 +2999,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamNetworkingSockets_FlushMessagesOnConnection(IntPtr instancePtr, HSteamNetConnection hConn)
 	{
-		if ((nint)_ISteamNetworkingSockets_FlushMessagesOnConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_FlushMessagesOnConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_FlushMessagesOnConnection, "SteamAPI_ISteamNetworkingSockets_FlushMessagesOnConnection");
 		return _ISteamNetworkingSockets_FlushMessagesOnConnection(instancePtr, hConn);
 	}
 
 	internal static int ISteamNetworkingSockets_ReceiveMessagesOnConnection(IntPtr instancePtr, HSteamNetConnection hConn, IntPtr[]? ppOutMessages, int nMaxMessages)
 	{
-		if ((nint)_ISteamNetworkingSockets_ReceiveMessagesOnConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ReceiveMessagesOnConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ReceiveMessagesOnConnection, "SteamAPI_ISteamNetworkingSockets_ReceiveMessagesOnConnection");
 		int ret;
 		fixed (nint* ppOutMessagesPtr = ppOutMessages)
 		{
@@ -3004,7 +3016,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_GetConnectionInfo(IntPtr instancePtr, HSteamNetConnection hConn, out SteamNetConnectionInfo_t pInfo)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetConnectionInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetConnectionInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetConnectionInfo, "SteamAPI_ISteamNetworkingSockets_GetConnectionInfo");
 		pInfo = default;
 		byte ret;
 		fixed (SteamNetConnectionInfo_t* pInfoPtr = &pInfo)
@@ -3016,7 +3028,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamNetworkingSockets_GetConnectionRealTimeStatus(IntPtr instancePtr, HSteamNetConnection hConn, ref SteamNetConnectionRealTimeStatus_t pStatus, int nLanes, ref SteamNetConnectionRealTimeLaneStatus_t pLanes)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetConnectionRealTimeStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetConnectionRealTimeStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetConnectionRealTimeStatus, "SteamAPI_ISteamNetworkingSockets_GetConnectionRealTimeStatus");
 		EResult ret;
 		fixed (SteamNetConnectionRealTimeStatus_t* pStatusPtr = &pStatus)
 		{
@@ -3030,13 +3042,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamNetworkingSockets_GetDetailedConnectionStatus(IntPtr instancePtr, HSteamNetConnection hConn, IntPtr pszBuf, int cbBuf)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetDetailedConnectionStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetDetailedConnectionStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetDetailedConnectionStatus, "SteamAPI_ISteamNetworkingSockets_GetDetailedConnectionStatus");
 		return _ISteamNetworkingSockets_GetDetailedConnectionStatus(instancePtr, hConn, pszBuf, cbBuf);
 	}
 
 	internal static bool ISteamNetworkingSockets_GetListenSocketAddress(IntPtr instancePtr, HSteamListenSocket hSocket, out SteamNetworkingIPAddr address)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetListenSocketAddress == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetListenSocketAddress' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetListenSocketAddress, "SteamAPI_ISteamNetworkingSockets_GetListenSocketAddress");
 		address = default;
 		byte ret;
 		fixed (SteamNetworkingIPAddr* addressPtr = &address)
@@ -3048,7 +3060,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_CreateSocketPair(IntPtr instancePtr, out HSteamNetConnection pOutConnection1, out HSteamNetConnection pOutConnection2, bool bUseNetworkLoopback, ref SteamNetworkingIdentity pIdentity1, ref SteamNetworkingIdentity pIdentity2)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreateSocketPair == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreateSocketPair' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreateSocketPair, "SteamAPI_ISteamNetworkingSockets_CreateSocketPair");
 		pOutConnection1 = default;
 		pOutConnection2 = default;
 		byte ret;
@@ -3070,7 +3082,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamNetworkingSockets_ConfigureConnectionLanes(IntPtr instancePtr, HSteamNetConnection hConn, int nNumLanes, out int pLanePriorities, out ushort pLaneWeights)
 	{
-		if ((nint)_ISteamNetworkingSockets_ConfigureConnectionLanes == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ConfigureConnectionLanes' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ConfigureConnectionLanes, "SteamAPI_ISteamNetworkingSockets_ConfigureConnectionLanes");
 		pLanePriorities = default;
 		pLaneWeights = default;
 		EResult ret;
@@ -3086,7 +3098,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_GetIdentity(IntPtr instancePtr, out SteamNetworkingIdentity pIdentity)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetIdentity == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetIdentity' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetIdentity, "SteamAPI_ISteamNetworkingSockets_GetIdentity");
 		pIdentity = default;
 		byte ret;
 		fixed (SteamNetworkingIdentity* pIdentityPtr = &pIdentity)
@@ -3098,13 +3110,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamNetworkingAvailability ISteamNetworkingSockets_InitAuthentication(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingSockets_InitAuthentication == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_InitAuthentication' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_InitAuthentication, "SteamAPI_ISteamNetworkingSockets_InitAuthentication");
 		return _ISteamNetworkingSockets_InitAuthentication(instancePtr);
 	}
 
 	internal static ESteamNetworkingAvailability ISteamNetworkingSockets_GetAuthenticationStatus(IntPtr instancePtr, out SteamNetAuthenticationStatus_t pDetails)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetAuthenticationStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetAuthenticationStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetAuthenticationStatus, "SteamAPI_ISteamNetworkingSockets_GetAuthenticationStatus");
 		pDetails = default;
 		ESteamNetworkingAvailability ret;
 		fixed (SteamNetAuthenticationStatus_t* pDetailsPtr = &pDetails)
@@ -3116,25 +3128,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_CreatePollGroup(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreatePollGroup == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreatePollGroup' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreatePollGroup, "SteamAPI_ISteamNetworkingSockets_CreatePollGroup");
 		return _ISteamNetworkingSockets_CreatePollGroup(instancePtr);
 	}
 
 	internal static bool ISteamNetworkingSockets_DestroyPollGroup(IntPtr instancePtr, HSteamNetPollGroup hPollGroup)
 	{
-		if ((nint)_ISteamNetworkingSockets_DestroyPollGroup == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_DestroyPollGroup' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_DestroyPollGroup, "SteamAPI_ISteamNetworkingSockets_DestroyPollGroup");
 		return _ISteamNetworkingSockets_DestroyPollGroup(instancePtr, hPollGroup) != 0;
 	}
 
 	internal static bool ISteamNetworkingSockets_SetConnectionPollGroup(IntPtr instancePtr, HSteamNetConnection hConn, HSteamNetPollGroup hPollGroup)
 	{
-		if ((nint)_ISteamNetworkingSockets_SetConnectionPollGroup == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_SetConnectionPollGroup' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_SetConnectionPollGroup, "SteamAPI_ISteamNetworkingSockets_SetConnectionPollGroup");
 		return _ISteamNetworkingSockets_SetConnectionPollGroup(instancePtr, hConn, hPollGroup) != 0;
 	}
 
 	internal static int ISteamNetworkingSockets_ReceiveMessagesOnPollGroup(IntPtr instancePtr, HSteamNetPollGroup hPollGroup, IntPtr[]? ppOutMessages, int nMaxMessages)
 	{
-		if ((nint)_ISteamNetworkingSockets_ReceiveMessagesOnPollGroup == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ReceiveMessagesOnPollGroup' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ReceiveMessagesOnPollGroup, "SteamAPI_ISteamNetworkingSockets_ReceiveMessagesOnPollGroup");
 		int ret;
 		fixed (nint* ppOutMessagesPtr = ppOutMessages)
 		{
@@ -3145,7 +3157,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_ReceivedRelayAuthTicket(IntPtr instancePtr, IntPtr pvTicket, int cbTicket, out SteamDatagramRelayAuthTicket pOutParsedTicket)
 	{
-		if ((nint)_ISteamNetworkingSockets_ReceivedRelayAuthTicket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ReceivedRelayAuthTicket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ReceivedRelayAuthTicket, "SteamAPI_ISteamNetworkingSockets_ReceivedRelayAuthTicket");
 		pOutParsedTicket = default;
 		byte ret;
 		fixed (SteamDatagramRelayAuthTicket* pOutParsedTicketPtr = &pOutParsedTicket)
@@ -3157,7 +3169,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamNetworkingSockets_FindRelayAuthTicketForServer(IntPtr instancePtr, ref SteamNetworkingIdentity identityGameServer, int nRemoteVirtualPort, out SteamDatagramRelayAuthTicket pOutParsedTicket)
 	{
-		if ((nint)_ISteamNetworkingSockets_FindRelayAuthTicketForServer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_FindRelayAuthTicketForServer' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_FindRelayAuthTicketForServer, "SteamAPI_ISteamNetworkingSockets_FindRelayAuthTicketForServer");
 		pOutParsedTicket = default;
 		int ret;
 		fixed (SteamNetworkingIdentity* identityGameServerPtr = &identityGameServer)
@@ -3172,7 +3184,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_ConnectToHostedDedicatedServer(IntPtr instancePtr, ref SteamNetworkingIdentity identityTarget, int nRemoteVirtualPort, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_ConnectToHostedDedicatedServer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ConnectToHostedDedicatedServer' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ConnectToHostedDedicatedServer, "SteamAPI_ISteamNetworkingSockets_ConnectToHostedDedicatedServer");
 		uint ret;
 		fixed (SteamNetworkingIdentity* identityTargetPtr = &identityTarget)
 		{
@@ -3186,19 +3198,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static ushort ISteamNetworkingSockets_GetHostedDedicatedServerPort(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetHostedDedicatedServerPort == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetHostedDedicatedServerPort' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetHostedDedicatedServerPort, "SteamAPI_ISteamNetworkingSockets_GetHostedDedicatedServerPort");
 		return _ISteamNetworkingSockets_GetHostedDedicatedServerPort(instancePtr);
 	}
 
 	internal static uint ISteamNetworkingSockets_GetHostedDedicatedServerPOPID(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetHostedDedicatedServerPOPID == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetHostedDedicatedServerPOPID' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetHostedDedicatedServerPOPID, "SteamAPI_ISteamNetworkingSockets_GetHostedDedicatedServerPOPID");
 		return _ISteamNetworkingSockets_GetHostedDedicatedServerPOPID(instancePtr);
 	}
 
 	internal static EResult ISteamNetworkingSockets_GetHostedDedicatedServerAddress(IntPtr instancePtr, out SteamDatagramHostedAddress pRouting)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetHostedDedicatedServerAddress == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetHostedDedicatedServerAddress' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetHostedDedicatedServerAddress, "SteamAPI_ISteamNetworkingSockets_GetHostedDedicatedServerAddress");
 		pRouting = default;
 		EResult ret;
 		fixed (SteamDatagramHostedAddress* pRoutingPtr = &pRouting)
@@ -3210,7 +3222,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket(IntPtr instancePtr, int nLocalVirtualPort, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket, "SteamAPI_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket");
 		uint ret;
 		fixed (SteamNetworkingConfigValue_t* pOptionsPtr = pOptions)
 		{
@@ -3221,7 +3233,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamNetworkingSockets_GetGameCoordinatorServerLogin(IntPtr instancePtr, IntPtr pLoginInfo, out int pcbSignedBlob, IntPtr pBlob)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetGameCoordinatorServerLogin == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetGameCoordinatorServerLogin' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetGameCoordinatorServerLogin, "SteamAPI_ISteamNetworkingSockets_GetGameCoordinatorServerLogin");
 		pcbSignedBlob = default;
 		EResult ret;
 		fixed (int* pcbSignedBlobPtr = &pcbSignedBlob)
@@ -3233,7 +3245,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_ConnectP2PCustomSignaling(IntPtr instancePtr, out ISteamNetworkingConnectionSignaling pSignaling, ref SteamNetworkingIdentity pPeerIdentity, int nRemoteVirtualPort, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_ConnectP2PCustomSignaling == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ConnectP2PCustomSignaling' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ConnectP2PCustomSignaling, "SteamAPI_ISteamNetworkingSockets_ConnectP2PCustomSignaling");
 		pSignaling = default;
 		uint ret;
 		fixed (ISteamNetworkingConnectionSignaling* pSignalingPtr = &pSignaling)
@@ -3251,7 +3263,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_ReceivedP2PCustomSignal(IntPtr instancePtr, IntPtr pMsg, int cbMsg, out ISteamNetworkingSignalingRecvContext pContext)
 	{
-		if ((nint)_ISteamNetworkingSockets_ReceivedP2PCustomSignal == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ReceivedP2PCustomSignal' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ReceivedP2PCustomSignal, "SteamAPI_ISteamNetworkingSockets_ReceivedP2PCustomSignal");
 		pContext = default;
 		byte ret;
 		fixed (ISteamNetworkingSignalingRecvContext* pContextPtr = &pContext)
@@ -3263,7 +3275,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_GetCertificateRequest(IntPtr instancePtr, out int pcbBlob, IntPtr pBlob, out SteamNetworkingErrMsg errMsg)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetCertificateRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetCertificateRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetCertificateRequest, "SteamAPI_ISteamNetworkingSockets_GetCertificateRequest");
 		pcbBlob = default;
 		errMsg = default;
 		byte ret;
@@ -3279,7 +3291,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingSockets_SetCertificate(IntPtr instancePtr, IntPtr pCertificate, int cbCertificate, out SteamNetworkingErrMsg errMsg)
 	{
-		if ((nint)_ISteamNetworkingSockets_SetCertificate == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_SetCertificate' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_SetCertificate, "SteamAPI_ISteamNetworkingSockets_SetCertificate");
 		errMsg = default;
 		byte ret;
 		fixed (SteamNetworkingErrMsg* errMsgPtr = &errMsg)
@@ -3291,7 +3303,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamNetworkingSockets_ResetIdentity(IntPtr instancePtr, ref SteamNetworkingIdentity pIdentity)
 	{
-		if ((nint)_ISteamNetworkingSockets_ResetIdentity == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_ResetIdentity' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_ResetIdentity, "SteamAPI_ISteamNetworkingSockets_ResetIdentity");
 		fixed (SteamNetworkingIdentity* pIdentityPtr = &pIdentity)
 		{
 			_ISteamNetworkingSockets_ResetIdentity(instancePtr, pIdentityPtr);
@@ -3300,19 +3312,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamNetworkingSockets_RunCallbacks(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingSockets_RunCallbacks == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_RunCallbacks' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_RunCallbacks, "SteamAPI_ISteamNetworkingSockets_RunCallbacks");
 		_ISteamNetworkingSockets_RunCallbacks(instancePtr);
 	}
 
 	internal static bool ISteamNetworkingSockets_BeginAsyncRequestFakeIP(IntPtr instancePtr, int nNumPorts)
 	{
-		if ((nint)_ISteamNetworkingSockets_BeginAsyncRequestFakeIP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_BeginAsyncRequestFakeIP' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_BeginAsyncRequestFakeIP, "SteamAPI_ISteamNetworkingSockets_BeginAsyncRequestFakeIP");
 		return _ISteamNetworkingSockets_BeginAsyncRequestFakeIP(instancePtr, nNumPorts) != 0;
 	}
 
 	internal static void ISteamNetworkingSockets_GetFakeIP(IntPtr instancePtr, int idxFirstPort, out SteamNetworkingFakeIPResult_t pInfo)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetFakeIP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetFakeIP' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetFakeIP, "SteamAPI_ISteamNetworkingSockets_GetFakeIP");
 		pInfo = default;
 		fixed (SteamNetworkingFakeIPResult_t* pInfoPtr = &pInfo)
 		{
@@ -3322,7 +3334,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(IntPtr instancePtr, int idxFakePort, int nOptions, SteamNetworkingConfigValue_t[]? pOptions)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP, "SteamAPI_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP");
 		uint ret;
 		fixed (SteamNetworkingConfigValue_t* pOptionsPtr = pOptions)
 		{
@@ -3333,7 +3345,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static EResult ISteamNetworkingSockets_GetRemoteFakeIPForConnection(IntPtr instancePtr, HSteamNetConnection hConn, out SteamNetworkingIPAddr pOutAddr)
 	{
-		if ((nint)_ISteamNetworkingSockets_GetRemoteFakeIPForConnection == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_GetRemoteFakeIPForConnection' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_GetRemoteFakeIPForConnection, "SteamAPI_ISteamNetworkingSockets_GetRemoteFakeIPForConnection");
 		pOutAddr = default;
 		EResult ret;
 		fixed (SteamNetworkingIPAddr* pOutAddrPtr = &pOutAddr)
@@ -3345,25 +3357,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamNetworkingSockets_CreateFakeUDPPort(IntPtr instancePtr, int idxFakeServerPort)
 	{
-		if ((nint)_ISteamNetworkingSockets_CreateFakeUDPPort == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingSockets_CreateFakeUDPPort' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingSockets_CreateFakeUDPPort, "SteamAPI_ISteamNetworkingSockets_CreateFakeUDPPort");
 		return _ISteamNetworkingSockets_CreateFakeUDPPort(instancePtr, idxFakeServerPort);
 	}
 
 	internal static IntPtr ISteamNetworkingUtils_AllocateMessage(IntPtr instancePtr, int cbAllocateBuffer)
 	{
-		if ((nint)_ISteamNetworkingUtils_AllocateMessage == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_AllocateMessage' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_AllocateMessage, "SteamAPI_ISteamNetworkingUtils_AllocateMessage");
 		return _ISteamNetworkingUtils_AllocateMessage(instancePtr, cbAllocateBuffer);
 	}
 
 	internal static void ISteamNetworkingUtils_InitRelayNetworkAccess(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingUtils_InitRelayNetworkAccess == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_InitRelayNetworkAccess' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_InitRelayNetworkAccess, "SteamAPI_ISteamNetworkingUtils_InitRelayNetworkAccess");
 		_ISteamNetworkingUtils_InitRelayNetworkAccess(instancePtr);
 	}
 
 	internal static ESteamNetworkingAvailability ISteamNetworkingUtils_GetRelayNetworkStatus(IntPtr instancePtr, out SteamRelayNetworkStatus_t pDetails)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetRelayNetworkStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetRelayNetworkStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetRelayNetworkStatus, "SteamAPI_ISteamNetworkingUtils_GetRelayNetworkStatus");
 		pDetails = default;
 		ESteamNetworkingAvailability ret;
 		fixed (SteamRelayNetworkStatus_t* pDetailsPtr = &pDetails)
@@ -3375,7 +3387,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static float ISteamNetworkingUtils_GetLocalPingLocation(IntPtr instancePtr, out SteamNetworkPingLocation_t result)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetLocalPingLocation == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetLocalPingLocation' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetLocalPingLocation, "SteamAPI_ISteamNetworkingUtils_GetLocalPingLocation");
 		result = default;
 		float ret;
 		fixed (SteamNetworkPingLocation_t* resultPtr = &result)
@@ -3387,7 +3399,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations(IntPtr instancePtr, ref SteamNetworkPingLocation_t location1, ref SteamNetworkPingLocation_t location2)
 	{
-		if ((nint)_ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations, "SteamAPI_ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations");
 		int ret;
 		fixed (SteamNetworkPingLocation_t* location1Ptr = &location1)
 		{
@@ -3401,7 +3413,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamNetworkingUtils_EstimatePingTimeFromLocalHost(IntPtr instancePtr, ref SteamNetworkPingLocation_t remoteLocation)
 	{
-		if ((nint)_ISteamNetworkingUtils_EstimatePingTimeFromLocalHost == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_EstimatePingTimeFromLocalHost' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_EstimatePingTimeFromLocalHost, "SteamAPI_ISteamNetworkingUtils_EstimatePingTimeFromLocalHost");
 		int ret;
 		fixed (SteamNetworkPingLocation_t* remoteLocationPtr = &remoteLocation)
 		{
@@ -3412,7 +3424,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamNetworkingUtils_ConvertPingLocationToString(IntPtr instancePtr, ref SteamNetworkPingLocation_t location, IntPtr pszBuf, int cchBufSize)
 	{
-		if ((nint)_ISteamNetworkingUtils_ConvertPingLocationToString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_ConvertPingLocationToString' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_ConvertPingLocationToString, "SteamAPI_ISteamNetworkingUtils_ConvertPingLocationToString");
 		fixed (SteamNetworkPingLocation_t* locationPtr = &location)
 		{
 			_ISteamNetworkingUtils_ConvertPingLocationToString(instancePtr, locationPtr, pszBuf, cchBufSize);
@@ -3421,7 +3433,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingUtils_ParsePingLocationString(IntPtr instancePtr, string? pszString, out SteamNetworkPingLocation_t result)
 	{
-		if ((nint)_ISteamNetworkingUtils_ParsePingLocationString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_ParsePingLocationString' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_ParsePingLocationString, "SteamAPI_ISteamNetworkingUtils_ParsePingLocationString");
 		using var pszStringStr = new ScopedCString(pszString ?? string.Empty);
 		result = default;
 		byte ret;
@@ -3437,13 +3449,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingUtils_CheckPingDataUpToDate(IntPtr instancePtr, float flMaxAgeSeconds)
 	{
-		if ((nint)_ISteamNetworkingUtils_CheckPingDataUpToDate == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_CheckPingDataUpToDate' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_CheckPingDataUpToDate, "SteamAPI_ISteamNetworkingUtils_CheckPingDataUpToDate");
 		return _ISteamNetworkingUtils_CheckPingDataUpToDate(instancePtr, flMaxAgeSeconds) != 0;
 	}
 
 	internal static int ISteamNetworkingUtils_GetPingToDataCenter(IntPtr instancePtr, SteamNetworkingPOPID popID, out SteamNetworkingPOPID pViaRelayPoP)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetPingToDataCenter == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetPingToDataCenter' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetPingToDataCenter, "SteamAPI_ISteamNetworkingUtils_GetPingToDataCenter");
 		pViaRelayPoP = default;
 		int ret;
 		fixed (SteamNetworkingPOPID* pViaRelayPoPPtr = &pViaRelayPoP)
@@ -3455,19 +3467,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static int ISteamNetworkingUtils_GetDirectPingToPOP(IntPtr instancePtr, SteamNetworkingPOPID popID)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetDirectPingToPOP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetDirectPingToPOP' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetDirectPingToPOP, "SteamAPI_ISteamNetworkingUtils_GetDirectPingToPOP");
 		return _ISteamNetworkingUtils_GetDirectPingToPOP(instancePtr, popID);
 	}
 
 	internal static int ISteamNetworkingUtils_GetPOPCount(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetPOPCount == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetPOPCount' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetPOPCount, "SteamAPI_ISteamNetworkingUtils_GetPOPCount");
 		return _ISteamNetworkingUtils_GetPOPCount(instancePtr);
 	}
 
 	internal static int ISteamNetworkingUtils_GetPOPList(IntPtr instancePtr, out SteamNetworkingPOPID list, int nListSz)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetPOPList == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetPOPList' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetPOPList, "SteamAPI_ISteamNetworkingUtils_GetPOPList");
 		list = default;
 		int ret;
 		fixed (SteamNetworkingPOPID* listPtr = &list)
@@ -3479,31 +3491,31 @@ internal static unsafe partial class NativeMethods
 
 	internal static long ISteamNetworkingUtils_GetLocalTimestamp(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetLocalTimestamp == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetLocalTimestamp' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetLocalTimestamp, "SteamAPI_ISteamNetworkingUtils_GetLocalTimestamp");
 		return _ISteamNetworkingUtils_GetLocalTimestamp(instancePtr);
 	}
 
 	internal static void ISteamNetworkingUtils_SetDebugOutputFunction(IntPtr instancePtr, ESteamNetworkingSocketsDebugOutputType eDetailLevel, FSteamNetworkingSocketsDebugOutput pfnFunc)
 	{
-		if ((nint)_ISteamNetworkingUtils_SetDebugOutputFunction == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SetDebugOutputFunction' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SetDebugOutputFunction, "SteamAPI_ISteamNetworkingUtils_SetDebugOutputFunction");
 		_ISteamNetworkingUtils_SetDebugOutputFunction(instancePtr, eDetailLevel, pfnFunc is null ? 0 : Marshal.GetFunctionPointerForDelegate(pfnFunc));
 	}
 
 	internal static bool ISteamNetworkingUtils_IsFakeIPv4(IntPtr instancePtr, uint nIPv4)
 	{
-		if ((nint)_ISteamNetworkingUtils_IsFakeIPv4 == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_IsFakeIPv4' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_IsFakeIPv4, "SteamAPI_ISteamNetworkingUtils_IsFakeIPv4");
 		return _ISteamNetworkingUtils_IsFakeIPv4(instancePtr, nIPv4) != 0;
 	}
 
 	internal static ESteamNetworkingFakeIPType ISteamNetworkingUtils_GetIPv4FakeIPType(IntPtr instancePtr, uint nIPv4)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetIPv4FakeIPType == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetIPv4FakeIPType' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetIPv4FakeIPType, "SteamAPI_ISteamNetworkingUtils_GetIPv4FakeIPType");
 		return _ISteamNetworkingUtils_GetIPv4FakeIPType(instancePtr, nIPv4);
 	}
 
 	internal static EResult ISteamNetworkingUtils_GetRealIdentityForFakeIP(IntPtr instancePtr, ref SteamNetworkingIPAddr fakeIP, out SteamNetworkingIdentity pOutRealIdentity)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetRealIdentityForFakeIP == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetRealIdentityForFakeIP' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetRealIdentityForFakeIP, "SteamAPI_ISteamNetworkingUtils_GetRealIdentityForFakeIP");
 		pOutRealIdentity = default;
 		EResult ret;
 		fixed (SteamNetworkingIPAddr* fakeIPPtr = &fakeIP)
@@ -3518,13 +3530,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingUtils_SetConfigValue(IntPtr instancePtr, ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigScope eScopeType, IntPtr scopeObj, ESteamNetworkingConfigDataType eDataType, IntPtr pArg)
 	{
-		if ((nint)_ISteamNetworkingUtils_SetConfigValue == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SetConfigValue' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SetConfigValue, "SteamAPI_ISteamNetworkingUtils_SetConfigValue");
 		return _ISteamNetworkingUtils_SetConfigValue(instancePtr, eValue, eScopeType, scopeObj, eDataType, pArg) != 0;
 	}
 
 	internal static ESteamNetworkingGetConfigValueResult ISteamNetworkingUtils_GetConfigValue(IntPtr instancePtr, ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigScope eScopeType, IntPtr scopeObj, out ESteamNetworkingConfigDataType pOutDataType, IntPtr pResult, ref ulong cbResult)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetConfigValue == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetConfigValue' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetConfigValue, "SteamAPI_ISteamNetworkingUtils_GetConfigValue");
 		pOutDataType = default;
 		ESteamNetworkingGetConfigValueResult ret;
 		fixed (ESteamNetworkingConfigDataType* pOutDataTypePtr = &pOutDataType)
@@ -3539,7 +3551,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static IntPtr ISteamNetworkingUtils_GetConfigValueInfo(IntPtr instancePtr, ESteamNetworkingConfigValue eValue, out ESteamNetworkingConfigDataType pOutDataType, out ESteamNetworkingConfigScope pOutScope)
 	{
-		if ((nint)_ISteamNetworkingUtils_GetConfigValueInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_GetConfigValueInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_GetConfigValueInfo, "SteamAPI_ISteamNetworkingUtils_GetConfigValueInfo");
 		pOutDataType = default;
 		pOutScope = default;
 		nint ret;
@@ -3555,13 +3567,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamNetworkingConfigValue ISteamNetworkingUtils_IterateGenericEditableConfigValues(IntPtr instancePtr, ESteamNetworkingConfigValue eCurrent, bool bEnumerateDevVars)
 	{
-		if ((nint)_ISteamNetworkingUtils_IterateGenericEditableConfigValues == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_IterateGenericEditableConfigValues' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_IterateGenericEditableConfigValues, "SteamAPI_ISteamNetworkingUtils_IterateGenericEditableConfigValues");
 		return _ISteamNetworkingUtils_IterateGenericEditableConfigValues(instancePtr, eCurrent, (byte)(bEnumerateDevVars ? 1 : 0));
 	}
 
 	internal static void ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(IntPtr instancePtr, ref SteamNetworkingIPAddr addr, IntPtr buf, uint cbBuf, bool bWithPort)
 	{
-		if ((nint)_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString, "SteamAPI_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString");
 		fixed (SteamNetworkingIPAddr* addrPtr = &addr)
 		{
 			_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(instancePtr, addrPtr, buf, cbBuf, (byte)(bWithPort ? 1 : 0));
@@ -3570,7 +3582,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString(IntPtr instancePtr, out SteamNetworkingIPAddr pAddr, string? pszStr)
 	{
-		if ((nint)_ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString, "SteamAPI_ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString");
 		pAddr = default;
 		using var pszStrStr = new ScopedCString(pszStr ?? string.Empty);
 		byte ret;
@@ -3586,7 +3598,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamNetworkingFakeIPType ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType(IntPtr instancePtr, ref SteamNetworkingIPAddr addr)
 	{
-		if ((nint)_ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType, "SteamAPI_ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType");
 		ESteamNetworkingFakeIPType ret;
 		fixed (SteamNetworkingIPAddr* addrPtr = &addr)
 		{
@@ -3597,7 +3609,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(IntPtr instancePtr, ref SteamNetworkingIdentity identity, IntPtr buf, uint cbBuf)
 	{
-		if ((nint)_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString, "SteamAPI_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString");
 		fixed (SteamNetworkingIdentity* identityPtr = &identity)
 		{
 			_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(instancePtr, identityPtr, buf, cbBuf);
@@ -3606,7 +3618,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString(IntPtr instancePtr, out SteamNetworkingIdentity pIdentity, string? pszStr)
 	{
-		if ((nint)_ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString' is not available.");
+		ThrowIfMissing((nint)_ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString, "SteamAPI_ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString");
 		pIdentity = default;
 		using var pszStrStr = new ScopedCString(pszStr ?? string.Empty);
 		byte ret;
@@ -3622,19 +3634,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_CreateQueryUserUGCRequest(IntPtr instancePtr, AccountID_t unAccountID, EUserUGCList eListType, EUGCMatchingUGCType eMatchingUGCType, EUserUGCListSortOrder eSortOrder, AppId_t nCreatorAppID, AppId_t nConsumerAppID, uint unPage)
 	{
-		if ((nint)_ISteamUGC_CreateQueryUserUGCRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_CreateQueryUserUGCRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_CreateQueryUserUGCRequest, "SteamAPI_ISteamUGC_CreateQueryUserUGCRequest");
 		return _ISteamUGC_CreateQueryUserUGCRequest(instancePtr, unAccountID, eListType, eMatchingUGCType, eSortOrder, nCreatorAppID, nConsumerAppID, unPage);
 	}
 
 	internal static ulong ISteamUGC_CreateQueryAllUGCRequestPage(IntPtr instancePtr, EUGCQuery eQueryType, EUGCMatchingUGCType eMatchingeMatchingUGCTypeFileType, AppId_t nCreatorAppID, AppId_t nConsumerAppID, uint unPage)
 	{
-		if ((nint)_ISteamUGC_CreateQueryAllUGCRequestPage == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_CreateQueryAllUGCRequestPage' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_CreateQueryAllUGCRequestPage, "SteamAPI_ISteamUGC_CreateQueryAllUGCRequestPage");
 		return _ISteamUGC_CreateQueryAllUGCRequestPage(instancePtr, eQueryType, eMatchingeMatchingUGCTypeFileType, nCreatorAppID, nConsumerAppID, unPage);
 	}
 
 	internal static ulong ISteamUGC_CreateQueryAllUGCRequestCursor(IntPtr instancePtr, EUGCQuery eQueryType, EUGCMatchingUGCType eMatchingeMatchingUGCTypeFileType, AppId_t nCreatorAppID, AppId_t nConsumerAppID, string? pchCursor)
 	{
-		if ((nint)_ISteamUGC_CreateQueryAllUGCRequestCursor == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_CreateQueryAllUGCRequestCursor' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_CreateQueryAllUGCRequestCursor, "SteamAPI_ISteamUGC_CreateQueryAllUGCRequestCursor");
 		using var pchCursorStr = new ScopedCString(pchCursor ?? string.Empty);
 		ulong ret;
 		fixed (byte* pchCursorBufferPtr = pchCursorStr)
@@ -3646,7 +3658,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_CreateQueryUGCDetailsRequest(IntPtr instancePtr, PublishedFileId_t[]? pvecPublishedFileID, uint unNumPublishedFileIDs)
 	{
-		if ((nint)_ISteamUGC_CreateQueryUGCDetailsRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_CreateQueryUGCDetailsRequest, "SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest");
 		ulong ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDPtr = pvecPublishedFileID)
 		{
@@ -3657,13 +3669,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_SendQueryUGCRequest(IntPtr instancePtr, UGCQueryHandle_t handle)
 	{
-		if ((nint)_ISteamUGC_SendQueryUGCRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SendQueryUGCRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SendQueryUGCRequest, "SteamAPI_ISteamUGC_SendQueryUGCRequest");
 		return _ISteamUGC_SendQueryUGCRequest(instancePtr, handle);
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCResult(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, out SteamUGCDetails_t pDetails)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCResult == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCResult' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCResult, "SteamAPI_ISteamUGC_GetQueryUGCResult");
 		pDetails = default;
 		byte ret;
 		fixed (SteamUGCDetails_t* pDetailsPtr = &pDetails)
@@ -3675,37 +3687,37 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUGC_GetQueryUGCNumTags(IntPtr instancePtr, UGCQueryHandle_t handle, uint index)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCNumTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCNumTags' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCNumTags, "SteamAPI_ISteamUGC_GetQueryUGCNumTags");
 		return _ISteamUGC_GetQueryUGCNumTags(instancePtr, handle, index);
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCTag(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, uint indexTag, IntPtr pchValue, uint cchValueSize)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCTag, "SteamAPI_ISteamUGC_GetQueryUGCTag");
 		return _ISteamUGC_GetQueryUGCTag(instancePtr, handle, index, indexTag, pchValue, cchValueSize) != 0;
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCTagDisplayName(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, uint indexTag, IntPtr pchValue, uint cchValueSize)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCTagDisplayName == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCTagDisplayName' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCTagDisplayName, "SteamAPI_ISteamUGC_GetQueryUGCTagDisplayName");
 		return _ISteamUGC_GetQueryUGCTagDisplayName(instancePtr, handle, index, indexTag, pchValue, cchValueSize) != 0;
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCPreviewURL(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, IntPtr pchURL, uint cchURLSize)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCPreviewURL == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCPreviewURL' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCPreviewURL, "SteamAPI_ISteamUGC_GetQueryUGCPreviewURL");
 		return _ISteamUGC_GetQueryUGCPreviewURL(instancePtr, handle, index, pchURL, cchURLSize) != 0;
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCMetadata(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, IntPtr pchMetadata, uint cchMetadatasize)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCMetadata == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCMetadata' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCMetadata, "SteamAPI_ISteamUGC_GetQueryUGCMetadata");
 		return _ISteamUGC_GetQueryUGCMetadata(instancePtr, handle, index, pchMetadata, cchMetadatasize) != 0;
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCChildren(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, PublishedFileId_t[]? pvecPublishedFileID, uint cMaxEntries)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCChildren == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCChildren' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCChildren, "SteamAPI_ISteamUGC_GetQueryUGCChildren");
 		byte ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDPtr = pvecPublishedFileID)
 		{
@@ -3716,7 +3728,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_GetQueryUGCStatistic(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, EItemStatistic eStatType, out ulong pStatValue)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCStatistic == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCStatistic' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCStatistic, "SteamAPI_ISteamUGC_GetQueryUGCStatistic");
 		pStatValue = default;
 		byte ret;
 		fixed (ulong* pStatValuePtr = &pStatValue)
@@ -3728,13 +3740,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUGC_GetQueryUGCNumAdditionalPreviews(IntPtr instancePtr, UGCQueryHandle_t handle, uint index)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCNumAdditionalPreviews == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCNumAdditionalPreviews, "SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews");
 		return _ISteamUGC_GetQueryUGCNumAdditionalPreviews(instancePtr, handle, index);
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCAdditionalPreview(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, uint previewIndex, IntPtr pchURLOrVideoID, uint cchURLSize, IntPtr pchOriginalFileName, uint cchOriginalFileNameSize, out EItemPreviewType pPreviewType)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCAdditionalPreview == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCAdditionalPreview' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCAdditionalPreview, "SteamAPI_ISteamUGC_GetQueryUGCAdditionalPreview");
 		pPreviewType = default;
 		byte ret;
 		fixed (EItemPreviewType* pPreviewTypePtr = &pPreviewType)
@@ -3746,19 +3758,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUGC_GetQueryUGCNumKeyValueTags(IntPtr instancePtr, UGCQueryHandle_t handle, uint index)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCNumKeyValueTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCNumKeyValueTags' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCNumKeyValueTags, "SteamAPI_ISteamUGC_GetQueryUGCNumKeyValueTags");
 		return _ISteamUGC_GetQueryUGCNumKeyValueTags(instancePtr, handle, index);
 	}
 
 	internal static bool ISteamUGC_GetQueryUGCKeyValueTag(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, uint keyValueTagIndex, IntPtr pchKey, uint cchKeySize, IntPtr pchValue, uint cchValueSize)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCKeyValueTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCKeyValueTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCKeyValueTag, "SteamAPI_ISteamUGC_GetQueryUGCKeyValueTag");
 		return _ISteamUGC_GetQueryUGCKeyValueTag(instancePtr, handle, index, keyValueTagIndex, pchKey, cchKeySize, pchValue, cchValueSize) != 0;
 	}
 
 	internal static bool ISteamUGC_GetQueryFirstUGCKeyValueTag(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, string? pchKey, IntPtr pchValue, uint cchValueSize)
 	{
-		if ((nint)_ISteamUGC_GetQueryFirstUGCKeyValueTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryFirstUGCKeyValueTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryFirstUGCKeyValueTag, "SteamAPI_ISteamUGC_GetQueryFirstUGCKeyValueTag");
 		using var pchKeyStr = new ScopedCString(pchKey ?? string.Empty);
 		byte ret;
 		fixed (byte* pchKeyBufferPtr = pchKeyStr)
@@ -3770,19 +3782,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUGC_GetNumSupportedGameVersions(IntPtr instancePtr, UGCQueryHandle_t handle, uint index)
 	{
-		if ((nint)_ISteamUGC_GetNumSupportedGameVersions == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetNumSupportedGameVersions' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetNumSupportedGameVersions, "SteamAPI_ISteamUGC_GetNumSupportedGameVersions");
 		return _ISteamUGC_GetNumSupportedGameVersions(instancePtr, handle, index);
 	}
 
 	internal static bool ISteamUGC_GetSupportedGameVersionData(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, uint versionIndex, IntPtr pchGameBranchMin, IntPtr pchGameBranchMax, uint cchGameBranchSize)
 	{
-		if ((nint)_ISteamUGC_GetSupportedGameVersionData == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetSupportedGameVersionData' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetSupportedGameVersionData, "SteamAPI_ISteamUGC_GetSupportedGameVersionData");
 		return _ISteamUGC_GetSupportedGameVersionData(instancePtr, handle, index, versionIndex, pchGameBranchMin, pchGameBranchMax, cchGameBranchSize) != 0;
 	}
 
 	internal static uint ISteamUGC_GetQueryUGCContentDescriptors(IntPtr instancePtr, UGCQueryHandle_t handle, uint index, out EUGCContentDescriptorID pvecDescriptors, uint cMaxEntries)
 	{
-		if ((nint)_ISteamUGC_GetQueryUGCContentDescriptors == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetQueryUGCContentDescriptors' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetQueryUGCContentDescriptors, "SteamAPI_ISteamUGC_GetQueryUGCContentDescriptors");
 		pvecDescriptors = default;
 		uint ret;
 		fixed (EUGCContentDescriptorID* pvecDescriptorsPtr = &pvecDescriptors)
@@ -3794,13 +3806,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_ReleaseQueryUGCRequest(IntPtr instancePtr, UGCQueryHandle_t handle)
 	{
-		if ((nint)_ISteamUGC_ReleaseQueryUGCRequest == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_ReleaseQueryUGCRequest' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_ReleaseQueryUGCRequest, "SteamAPI_ISteamUGC_ReleaseQueryUGCRequest");
 		return _ISteamUGC_ReleaseQueryUGCRequest(instancePtr, handle) != 0;
 	}
 
 	internal static bool ISteamUGC_AddRequiredTag(IntPtr instancePtr, UGCQueryHandle_t handle, string? pTagName)
 	{
-		if ((nint)_ISteamUGC_AddRequiredTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddRequiredTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddRequiredTag, "SteamAPI_ISteamUGC_AddRequiredTag");
 		using var pTagNameStr = new ScopedCString(pTagName ?? string.Empty);
 		byte ret;
 		fixed (byte* pTagNameBufferPtr = pTagNameStr)
@@ -3812,13 +3824,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_AddRequiredTagGroup(IntPtr instancePtr, UGCQueryHandle_t handle, IntPtr pTagGroups)
 	{
-		if ((nint)_ISteamUGC_AddRequiredTagGroup == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddRequiredTagGroup' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddRequiredTagGroup, "SteamAPI_ISteamUGC_AddRequiredTagGroup");
 		return _ISteamUGC_AddRequiredTagGroup(instancePtr, handle, pTagGroups) != 0;
 	}
 
 	internal static bool ISteamUGC_AddExcludedTag(IntPtr instancePtr, UGCQueryHandle_t handle, string? pTagName)
 	{
-		if ((nint)_ISteamUGC_AddExcludedTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddExcludedTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddExcludedTag, "SteamAPI_ISteamUGC_AddExcludedTag");
 		using var pTagNameStr = new ScopedCString(pTagName ?? string.Empty);
 		byte ret;
 		fixed (byte* pTagNameBufferPtr = pTagNameStr)
@@ -3830,55 +3842,55 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetReturnOnlyIDs(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnOnlyIDs)
 	{
-		if ((nint)_ISteamUGC_SetReturnOnlyIDs == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnOnlyIDs' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnOnlyIDs, "SteamAPI_ISteamUGC_SetReturnOnlyIDs");
 		return _ISteamUGC_SetReturnOnlyIDs(instancePtr, handle, (byte)(bReturnOnlyIDs ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnKeyValueTags(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnKeyValueTags)
 	{
-		if ((nint)_ISteamUGC_SetReturnKeyValueTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnKeyValueTags' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnKeyValueTags, "SteamAPI_ISteamUGC_SetReturnKeyValueTags");
 		return _ISteamUGC_SetReturnKeyValueTags(instancePtr, handle, (byte)(bReturnKeyValueTags ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnLongDescription(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnLongDescription)
 	{
-		if ((nint)_ISteamUGC_SetReturnLongDescription == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnLongDescription' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnLongDescription, "SteamAPI_ISteamUGC_SetReturnLongDescription");
 		return _ISteamUGC_SetReturnLongDescription(instancePtr, handle, (byte)(bReturnLongDescription ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnMetadata(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnMetadata)
 	{
-		if ((nint)_ISteamUGC_SetReturnMetadata == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnMetadata' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnMetadata, "SteamAPI_ISteamUGC_SetReturnMetadata");
 		return _ISteamUGC_SetReturnMetadata(instancePtr, handle, (byte)(bReturnMetadata ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnChildren(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnChildren)
 	{
-		if ((nint)_ISteamUGC_SetReturnChildren == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnChildren' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnChildren, "SteamAPI_ISteamUGC_SetReturnChildren");
 		return _ISteamUGC_SetReturnChildren(instancePtr, handle, (byte)(bReturnChildren ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnAdditionalPreviews(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnAdditionalPreviews)
 	{
-		if ((nint)_ISteamUGC_SetReturnAdditionalPreviews == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnAdditionalPreviews' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnAdditionalPreviews, "SteamAPI_ISteamUGC_SetReturnAdditionalPreviews");
 		return _ISteamUGC_SetReturnAdditionalPreviews(instancePtr, handle, (byte)(bReturnAdditionalPreviews ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnTotalOnly(IntPtr instancePtr, UGCQueryHandle_t handle, bool bReturnTotalOnly)
 	{
-		if ((nint)_ISteamUGC_SetReturnTotalOnly == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnTotalOnly' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnTotalOnly, "SteamAPI_ISteamUGC_SetReturnTotalOnly");
 		return _ISteamUGC_SetReturnTotalOnly(instancePtr, handle, (byte)(bReturnTotalOnly ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetReturnPlaytimeStats(IntPtr instancePtr, UGCQueryHandle_t handle, uint unDays)
 	{
-		if ((nint)_ISteamUGC_SetReturnPlaytimeStats == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetReturnPlaytimeStats' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetReturnPlaytimeStats, "SteamAPI_ISteamUGC_SetReturnPlaytimeStats");
 		return _ISteamUGC_SetReturnPlaytimeStats(instancePtr, handle, unDays) != 0;
 	}
 
 	internal static bool ISteamUGC_SetLanguage(IntPtr instancePtr, UGCQueryHandle_t handle, string? pchLanguage)
 	{
-		if ((nint)_ISteamUGC_SetLanguage == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetLanguage' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetLanguage, "SteamAPI_ISteamUGC_SetLanguage");
 		using var pchLanguageStr = new ScopedCString(pchLanguage ?? string.Empty);
 		byte ret;
 		fixed (byte* pchLanguageBufferPtr = pchLanguageStr)
@@ -3890,19 +3902,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetAllowCachedResponse(IntPtr instancePtr, UGCQueryHandle_t handle, uint unMaxAgeSeconds)
 	{
-		if ((nint)_ISteamUGC_SetAllowCachedResponse == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetAllowCachedResponse' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetAllowCachedResponse, "SteamAPI_ISteamUGC_SetAllowCachedResponse");
 		return _ISteamUGC_SetAllowCachedResponse(instancePtr, handle, unMaxAgeSeconds) != 0;
 	}
 
 	internal static bool ISteamUGC_SetAdminQuery(IntPtr instancePtr, UGCUpdateHandle_t handle, bool bAdminQuery)
 	{
-		if ((nint)_ISteamUGC_SetAdminQuery == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetAdminQuery' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetAdminQuery, "SteamAPI_ISteamUGC_SetAdminQuery");
 		return _ISteamUGC_SetAdminQuery(instancePtr, handle, (byte)(bAdminQuery ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetCloudFileNameFilter(IntPtr instancePtr, UGCQueryHandle_t handle, string? pMatchCloudFileName)
 	{
-		if ((nint)_ISteamUGC_SetCloudFileNameFilter == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetCloudFileNameFilter' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetCloudFileNameFilter, "SteamAPI_ISteamUGC_SetCloudFileNameFilter");
 		using var pMatchCloudFileNameStr = new ScopedCString(pMatchCloudFileName ?? string.Empty);
 		byte ret;
 		fixed (byte* pMatchCloudFileNameBufferPtr = pMatchCloudFileNameStr)
@@ -3914,13 +3926,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetMatchAnyTag(IntPtr instancePtr, UGCQueryHandle_t handle, bool bMatchAnyTag)
 	{
-		if ((nint)_ISteamUGC_SetMatchAnyTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetMatchAnyTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetMatchAnyTag, "SteamAPI_ISteamUGC_SetMatchAnyTag");
 		return _ISteamUGC_SetMatchAnyTag(instancePtr, handle, (byte)(bMatchAnyTag ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetSearchText(IntPtr instancePtr, UGCQueryHandle_t handle, string? pSearchText)
 	{
-		if ((nint)_ISteamUGC_SetSearchText == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetSearchText' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetSearchText, "SteamAPI_ISteamUGC_SetSearchText");
 		using var pSearchTextStr = new ScopedCString(pSearchText ?? string.Empty);
 		byte ret;
 		fixed (byte* pSearchTextBufferPtr = pSearchTextStr)
@@ -3932,25 +3944,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetRankedByTrendDays(IntPtr instancePtr, UGCQueryHandle_t handle, uint unDays)
 	{
-		if ((nint)_ISteamUGC_SetRankedByTrendDays == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetRankedByTrendDays' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetRankedByTrendDays, "SteamAPI_ISteamUGC_SetRankedByTrendDays");
 		return _ISteamUGC_SetRankedByTrendDays(instancePtr, handle, unDays) != 0;
 	}
 
 	internal static bool ISteamUGC_SetTimeCreatedDateRange(IntPtr instancePtr, UGCQueryHandle_t handle, uint rtStart, uint rtEnd)
 	{
-		if ((nint)_ISteamUGC_SetTimeCreatedDateRange == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetTimeCreatedDateRange' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetTimeCreatedDateRange, "SteamAPI_ISteamUGC_SetTimeCreatedDateRange");
 		return _ISteamUGC_SetTimeCreatedDateRange(instancePtr, handle, rtStart, rtEnd) != 0;
 	}
 
 	internal static bool ISteamUGC_SetTimeUpdatedDateRange(IntPtr instancePtr, UGCQueryHandle_t handle, uint rtStart, uint rtEnd)
 	{
-		if ((nint)_ISteamUGC_SetTimeUpdatedDateRange == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetTimeUpdatedDateRange' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetTimeUpdatedDateRange, "SteamAPI_ISteamUGC_SetTimeUpdatedDateRange");
 		return _ISteamUGC_SetTimeUpdatedDateRange(instancePtr, handle, rtStart, rtEnd) != 0;
 	}
 
 	internal static bool ISteamUGC_AddRequiredKeyValueTag(IntPtr instancePtr, UGCQueryHandle_t handle, string? pKey, string? pValue)
 	{
-		if ((nint)_ISteamUGC_AddRequiredKeyValueTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddRequiredKeyValueTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddRequiredKeyValueTag, "SteamAPI_ISteamUGC_AddRequiredKeyValueTag");
 		using var pKeyStr = new ScopedCString(pKey ?? string.Empty);
 		using var pValueStr = new ScopedCString(pValue ?? string.Empty);
 		byte ret;
@@ -3966,25 +3978,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_RequestUGCDetails(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, uint unMaxAgeSeconds)
 	{
-		if ((nint)_ISteamUGC_RequestUGCDetails == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RequestUGCDetails' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RequestUGCDetails, "SteamAPI_ISteamUGC_RequestUGCDetails");
 		return _ISteamUGC_RequestUGCDetails(instancePtr, nPublishedFileID, unMaxAgeSeconds);
 	}
 
 	internal static ulong ISteamUGC_CreateItem(IntPtr instancePtr, AppId_t nConsumerAppId, EWorkshopFileType eFileType)
 	{
-		if ((nint)_ISteamUGC_CreateItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_CreateItem' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_CreateItem, "SteamAPI_ISteamUGC_CreateItem");
 		return _ISteamUGC_CreateItem(instancePtr, nConsumerAppId, eFileType);
 	}
 
 	internal static ulong ISteamUGC_StartItemUpdate(IntPtr instancePtr, AppId_t nConsumerAppId, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_StartItemUpdate == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_StartItemUpdate' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_StartItemUpdate, "SteamAPI_ISteamUGC_StartItemUpdate");
 		return _ISteamUGC_StartItemUpdate(instancePtr, nConsumerAppId, nPublishedFileID);
 	}
 
 	internal static bool ISteamUGC_SetItemTitle(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchTitle)
 	{
-		if ((nint)_ISteamUGC_SetItemTitle == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemTitle' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemTitle, "SteamAPI_ISteamUGC_SetItemTitle");
 		using var pchTitleStr = new ScopedCString(pchTitle ?? string.Empty);
 		byte ret;
 		fixed (byte* pchTitleBufferPtr = pchTitleStr)
@@ -3996,7 +4008,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetItemDescription(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchDescription)
 	{
-		if ((nint)_ISteamUGC_SetItemDescription == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemDescription' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemDescription, "SteamAPI_ISteamUGC_SetItemDescription");
 		using var pchDescriptionStr = new ScopedCString(pchDescription ?? string.Empty);
 		byte ret;
 		fixed (byte* pchDescriptionBufferPtr = pchDescriptionStr)
@@ -4008,7 +4020,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetItemUpdateLanguage(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchLanguage)
 	{
-		if ((nint)_ISteamUGC_SetItemUpdateLanguage == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemUpdateLanguage' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemUpdateLanguage, "SteamAPI_ISteamUGC_SetItemUpdateLanguage");
 		using var pchLanguageStr = new ScopedCString(pchLanguage ?? string.Empty);
 		byte ret;
 		fixed (byte* pchLanguageBufferPtr = pchLanguageStr)
@@ -4020,7 +4032,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetItemMetadata(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchMetaData)
 	{
-		if ((nint)_ISteamUGC_SetItemMetadata == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemMetadata' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemMetadata, "SteamAPI_ISteamUGC_SetItemMetadata");
 		using var pchMetaDataStr = new ScopedCString(pchMetaData ?? string.Empty);
 		byte ret;
 		fixed (byte* pchMetaDataBufferPtr = pchMetaDataStr)
@@ -4032,19 +4044,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetItemVisibility(IntPtr instancePtr, UGCUpdateHandle_t handle, ERemoteStoragePublishedFileVisibility eVisibility)
 	{
-		if ((nint)_ISteamUGC_SetItemVisibility == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemVisibility' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemVisibility, "SteamAPI_ISteamUGC_SetItemVisibility");
 		return _ISteamUGC_SetItemVisibility(instancePtr, handle, eVisibility) != 0;
 	}
 
 	internal static bool ISteamUGC_SetItemTags(IntPtr instancePtr, UGCUpdateHandle_t updateHandle, IntPtr pTags, bool bAllowAdminTags)
 	{
-		if ((nint)_ISteamUGC_SetItemTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemTags' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemTags, "SteamAPI_ISteamUGC_SetItemTags");
 		return _ISteamUGC_SetItemTags(instancePtr, updateHandle, pTags, (byte)(bAllowAdminTags ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_SetItemContent(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pszContentFolder)
 	{
-		if ((nint)_ISteamUGC_SetItemContent == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemContent' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemContent, "SteamAPI_ISteamUGC_SetItemContent");
 		using var pszContentFolderStr = new ScopedCString(pszContentFolder ?? string.Empty);
 		byte ret;
 		fixed (byte* pszContentFolderBufferPtr = pszContentFolderStr)
@@ -4056,7 +4068,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetItemPreview(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pszPreviewFile)
 	{
-		if ((nint)_ISteamUGC_SetItemPreview == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemPreview' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemPreview, "SteamAPI_ISteamUGC_SetItemPreview");
 		using var pszPreviewFileStr = new ScopedCString(pszPreviewFile ?? string.Empty);
 		byte ret;
 		fixed (byte* pszPreviewFileBufferPtr = pszPreviewFileStr)
@@ -4068,19 +4080,19 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetAllowLegacyUpload(IntPtr instancePtr, UGCUpdateHandle_t handle, bool bAllowLegacyUpload)
 	{
-		if ((nint)_ISteamUGC_SetAllowLegacyUpload == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetAllowLegacyUpload' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetAllowLegacyUpload, "SteamAPI_ISteamUGC_SetAllowLegacyUpload");
 		return _ISteamUGC_SetAllowLegacyUpload(instancePtr, handle, (byte)(bAllowLegacyUpload ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_RemoveAllItemKeyValueTags(IntPtr instancePtr, UGCUpdateHandle_t handle)
 	{
-		if ((nint)_ISteamUGC_RemoveAllItemKeyValueTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveAllItemKeyValueTags' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveAllItemKeyValueTags, "SteamAPI_ISteamUGC_RemoveAllItemKeyValueTags");
 		return _ISteamUGC_RemoveAllItemKeyValueTags(instancePtr, handle) != 0;
 	}
 
 	internal static bool ISteamUGC_RemoveItemKeyValueTags(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchKey)
 	{
-		if ((nint)_ISteamUGC_RemoveItemKeyValueTags == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveItemKeyValueTags' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveItemKeyValueTags, "SteamAPI_ISteamUGC_RemoveItemKeyValueTags");
 		using var pchKeyStr = new ScopedCString(pchKey ?? string.Empty);
 		byte ret;
 		fixed (byte* pchKeyBufferPtr = pchKeyStr)
@@ -4092,7 +4104,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_AddItemKeyValueTag(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchKey, string? pchValue)
 	{
-		if ((nint)_ISteamUGC_AddItemKeyValueTag == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddItemKeyValueTag' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddItemKeyValueTag, "SteamAPI_ISteamUGC_AddItemKeyValueTag");
 		using var pchKeyStr = new ScopedCString(pchKey ?? string.Empty);
 		using var pchValueStr = new ScopedCString(pchValue ?? string.Empty);
 		byte ret;
@@ -4108,7 +4120,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_AddItemPreviewFile(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pszPreviewFile, EItemPreviewType type)
 	{
-		if ((nint)_ISteamUGC_AddItemPreviewFile == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddItemPreviewFile' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddItemPreviewFile, "SteamAPI_ISteamUGC_AddItemPreviewFile");
 		using var pszPreviewFileStr = new ScopedCString(pszPreviewFile ?? string.Empty);
 		byte ret;
 		fixed (byte* pszPreviewFileBufferPtr = pszPreviewFileStr)
@@ -4120,7 +4132,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_AddItemPreviewVideo(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pszVideoID)
 	{
-		if ((nint)_ISteamUGC_AddItemPreviewVideo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddItemPreviewVideo' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddItemPreviewVideo, "SteamAPI_ISteamUGC_AddItemPreviewVideo");
 		using var pszVideoIDStr = new ScopedCString(pszVideoID ?? string.Empty);
 		byte ret;
 		fixed (byte* pszVideoIDBufferPtr = pszVideoIDStr)
@@ -4132,7 +4144,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_UpdateItemPreviewFile(IntPtr instancePtr, UGCUpdateHandle_t handle, uint index, string? pszPreviewFile)
 	{
-		if ((nint)_ISteamUGC_UpdateItemPreviewFile == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_UpdateItemPreviewFile' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_UpdateItemPreviewFile, "SteamAPI_ISteamUGC_UpdateItemPreviewFile");
 		using var pszPreviewFileStr = new ScopedCString(pszPreviewFile ?? string.Empty);
 		byte ret;
 		fixed (byte* pszPreviewFileBufferPtr = pszPreviewFileStr)
@@ -4144,7 +4156,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_UpdateItemPreviewVideo(IntPtr instancePtr, UGCUpdateHandle_t handle, uint index, string? pszVideoID)
 	{
-		if ((nint)_ISteamUGC_UpdateItemPreviewVideo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_UpdateItemPreviewVideo' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_UpdateItemPreviewVideo, "SteamAPI_ISteamUGC_UpdateItemPreviewVideo");
 		using var pszVideoIDStr = new ScopedCString(pszVideoID ?? string.Empty);
 		byte ret;
 		fixed (byte* pszVideoIDBufferPtr = pszVideoIDStr)
@@ -4156,25 +4168,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_RemoveItemPreview(IntPtr instancePtr, UGCUpdateHandle_t handle, uint index)
 	{
-		if ((nint)_ISteamUGC_RemoveItemPreview == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveItemPreview' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveItemPreview, "SteamAPI_ISteamUGC_RemoveItemPreview");
 		return _ISteamUGC_RemoveItemPreview(instancePtr, handle, index) != 0;
 	}
 
 	internal static bool ISteamUGC_AddContentDescriptor(IntPtr instancePtr, UGCUpdateHandle_t handle, EUGCContentDescriptorID descid)
 	{
-		if ((nint)_ISteamUGC_AddContentDescriptor == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddContentDescriptor' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddContentDescriptor, "SteamAPI_ISteamUGC_AddContentDescriptor");
 		return _ISteamUGC_AddContentDescriptor(instancePtr, handle, descid) != 0;
 	}
 
 	internal static bool ISteamUGC_RemoveContentDescriptor(IntPtr instancePtr, UGCUpdateHandle_t handle, EUGCContentDescriptorID descid)
 	{
-		if ((nint)_ISteamUGC_RemoveContentDescriptor == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveContentDescriptor' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveContentDescriptor, "SteamAPI_ISteamUGC_RemoveContentDescriptor");
 		return _ISteamUGC_RemoveContentDescriptor(instancePtr, handle, descid) != 0;
 	}
 
 	internal static bool ISteamUGC_SetRequiredGameVersions(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pszGameBranchMin, string? pszGameBranchMax)
 	{
-		if ((nint)_ISteamUGC_SetRequiredGameVersions == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetRequiredGameVersions' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetRequiredGameVersions, "SteamAPI_ISteamUGC_SetRequiredGameVersions");
 		using var pszGameBranchMinStr = new ScopedCString(pszGameBranchMin ?? string.Empty);
 		using var pszGameBranchMaxStr = new ScopedCString(pszGameBranchMax ?? string.Empty);
 		byte ret;
@@ -4190,7 +4202,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_SubmitItemUpdate(IntPtr instancePtr, UGCUpdateHandle_t handle, string? pchChangeNote)
 	{
-		if ((nint)_ISteamUGC_SubmitItemUpdate == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SubmitItemUpdate' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SubmitItemUpdate, "SteamAPI_ISteamUGC_SubmitItemUpdate");
 		using var pchChangeNoteStr = new ScopedCString(pchChangeNote ?? string.Empty);
 		ulong ret;
 		fixed (byte* pchChangeNoteBufferPtr = pchChangeNoteStr)
@@ -4202,7 +4214,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static EItemUpdateStatus ISteamUGC_GetItemUpdateProgress(IntPtr instancePtr, UGCUpdateHandle_t handle, out ulong punBytesProcessed, out ulong punBytesTotal)
 	{
-		if ((nint)_ISteamUGC_GetItemUpdateProgress == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetItemUpdateProgress' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetItemUpdateProgress, "SteamAPI_ISteamUGC_GetItemUpdateProgress");
 		punBytesProcessed = default;
 		punBytesTotal = default;
 		EItemUpdateStatus ret;
@@ -4218,49 +4230,49 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_SetUserItemVote(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, bool bVoteUp)
 	{
-		if ((nint)_ISteamUGC_SetUserItemVote == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetUserItemVote' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetUserItemVote, "SteamAPI_ISteamUGC_SetUserItemVote");
 		return _ISteamUGC_SetUserItemVote(instancePtr, nPublishedFileID, (byte)(bVoteUp ? 1 : 0));
 	}
 
 	internal static ulong ISteamUGC_GetUserItemVote(IntPtr instancePtr, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_GetUserItemVote == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetUserItemVote' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetUserItemVote, "SteamAPI_ISteamUGC_GetUserItemVote");
 		return _ISteamUGC_GetUserItemVote(instancePtr, nPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_AddItemToFavorites(IntPtr instancePtr, AppId_t nAppId, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_AddItemToFavorites == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddItemToFavorites' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddItemToFavorites, "SteamAPI_ISteamUGC_AddItemToFavorites");
 		return _ISteamUGC_AddItemToFavorites(instancePtr, nAppId, nPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_RemoveItemFromFavorites(IntPtr instancePtr, AppId_t nAppId, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_RemoveItemFromFavorites == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveItemFromFavorites' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveItemFromFavorites, "SteamAPI_ISteamUGC_RemoveItemFromFavorites");
 		return _ISteamUGC_RemoveItemFromFavorites(instancePtr, nAppId, nPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_SubscribeItem(IntPtr instancePtr, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_SubscribeItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SubscribeItem' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SubscribeItem, "SteamAPI_ISteamUGC_SubscribeItem");
 		return _ISteamUGC_SubscribeItem(instancePtr, nPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_UnsubscribeItem(IntPtr instancePtr, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_UnsubscribeItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_UnsubscribeItem' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_UnsubscribeItem, "SteamAPI_ISteamUGC_UnsubscribeItem");
 		return _ISteamUGC_UnsubscribeItem(instancePtr, nPublishedFileID);
 	}
 
 	internal static uint ISteamUGC_GetNumSubscribedItems(IntPtr instancePtr, bool bIncludeLocallyDisabled)
 	{
-		if ((nint)_ISteamUGC_GetNumSubscribedItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetNumSubscribedItems' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetNumSubscribedItems, "SteamAPI_ISteamUGC_GetNumSubscribedItems");
 		return _ISteamUGC_GetNumSubscribedItems(instancePtr, (byte)(bIncludeLocallyDisabled ? 1 : 0));
 	}
 
 	internal static uint ISteamUGC_GetSubscribedItems(IntPtr instancePtr, PublishedFileId_t[]? pvecPublishedFileID, uint cMaxEntries, bool bIncludeLocallyDisabled)
 	{
-		if ((nint)_ISteamUGC_GetSubscribedItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetSubscribedItems' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetSubscribedItems, "SteamAPI_ISteamUGC_GetSubscribedItems");
 		uint ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDPtr = pvecPublishedFileID)
 		{
@@ -4271,13 +4283,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUGC_GetItemState(IntPtr instancePtr, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_GetItemState == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetItemState' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetItemState, "SteamAPI_ISteamUGC_GetItemState");
 		return _ISteamUGC_GetItemState(instancePtr, nPublishedFileID);
 	}
 
 	internal static bool ISteamUGC_GetItemInstallInfo(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, out ulong punSizeOnDisk, IntPtr pchFolder, uint cchFolderSize, out uint punTimeStamp)
 	{
-		if ((nint)_ISteamUGC_GetItemInstallInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetItemInstallInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetItemInstallInfo, "SteamAPI_ISteamUGC_GetItemInstallInfo");
 		punSizeOnDisk = default;
 		punTimeStamp = default;
 		byte ret;
@@ -4293,7 +4305,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_GetItemDownloadInfo(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, out ulong punBytesDownloaded, out ulong punBytesTotal)
 	{
-		if ((nint)_ISteamUGC_GetItemDownloadInfo == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetItemDownloadInfo' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetItemDownloadInfo, "SteamAPI_ISteamUGC_GetItemDownloadInfo");
 		punBytesDownloaded = default;
 		punBytesTotal = default;
 		byte ret;
@@ -4309,13 +4321,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_DownloadItem(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, bool bHighPriority)
 	{
-		if ((nint)_ISteamUGC_DownloadItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_DownloadItem' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_DownloadItem, "SteamAPI_ISteamUGC_DownloadItem");
 		return _ISteamUGC_DownloadItem(instancePtr, nPublishedFileID, (byte)(bHighPriority ? 1 : 0)) != 0;
 	}
 
 	internal static bool ISteamUGC_BInitWorkshopForGameServer(IntPtr instancePtr, DepotId_t unWorkshopDepotID, string? pszFolder)
 	{
-		if ((nint)_ISteamUGC_BInitWorkshopForGameServer == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_BInitWorkshopForGameServer' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_BInitWorkshopForGameServer, "SteamAPI_ISteamUGC_BInitWorkshopForGameServer");
 		using var pszFolderStr = new ScopedCString(pszFolder ?? string.Empty);
 		byte ret;
 		fixed (byte* pszFolderBufferPtr = pszFolderStr)
@@ -4327,13 +4339,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static void ISteamUGC_SuspendDownloads(IntPtr instancePtr, bool bSuspend)
 	{
-		if ((nint)_ISteamUGC_SuspendDownloads == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SuspendDownloads' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SuspendDownloads, "SteamAPI_ISteamUGC_SuspendDownloads");
 		_ISteamUGC_SuspendDownloads(instancePtr, (byte)(bSuspend ? 1 : 0));
 	}
 
 	internal static ulong ISteamUGC_StartPlaytimeTracking(IntPtr instancePtr, PublishedFileId_t[]? pvecPublishedFileID, uint unNumPublishedFileIDs)
 	{
-		if ((nint)_ISteamUGC_StartPlaytimeTracking == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_StartPlaytimeTracking' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_StartPlaytimeTracking, "SteamAPI_ISteamUGC_StartPlaytimeTracking");
 		ulong ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDPtr = pvecPublishedFileID)
 		{
@@ -4344,7 +4356,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_StopPlaytimeTracking(IntPtr instancePtr, PublishedFileId_t[]? pvecPublishedFileID, uint unNumPublishedFileIDs)
 	{
-		if ((nint)_ISteamUGC_StopPlaytimeTracking == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_StopPlaytimeTracking' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_StopPlaytimeTracking, "SteamAPI_ISteamUGC_StopPlaytimeTracking");
 		ulong ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDPtr = pvecPublishedFileID)
 		{
@@ -4355,61 +4367,61 @@ internal static unsafe partial class NativeMethods
 
 	internal static ulong ISteamUGC_StopPlaytimeTrackingForAllItems(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUGC_StopPlaytimeTrackingForAllItems == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_StopPlaytimeTrackingForAllItems' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_StopPlaytimeTrackingForAllItems, "SteamAPI_ISteamUGC_StopPlaytimeTrackingForAllItems");
 		return _ISteamUGC_StopPlaytimeTrackingForAllItems(instancePtr);
 	}
 
 	internal static ulong ISteamUGC_AddDependency(IntPtr instancePtr, PublishedFileId_t nParentPublishedFileID, PublishedFileId_t nChildPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_AddDependency == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddDependency' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddDependency, "SteamAPI_ISteamUGC_AddDependency");
 		return _ISteamUGC_AddDependency(instancePtr, nParentPublishedFileID, nChildPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_RemoveDependency(IntPtr instancePtr, PublishedFileId_t nParentPublishedFileID, PublishedFileId_t nChildPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_RemoveDependency == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveDependency' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveDependency, "SteamAPI_ISteamUGC_RemoveDependency");
 		return _ISteamUGC_RemoveDependency(instancePtr, nParentPublishedFileID, nChildPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_AddAppDependency(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, AppId_t nAppID)
 	{
-		if ((nint)_ISteamUGC_AddAppDependency == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_AddAppDependency' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_AddAppDependency, "SteamAPI_ISteamUGC_AddAppDependency");
 		return _ISteamUGC_AddAppDependency(instancePtr, nPublishedFileID, nAppID);
 	}
 
 	internal static ulong ISteamUGC_RemoveAppDependency(IntPtr instancePtr, PublishedFileId_t nPublishedFileID, AppId_t nAppID)
 	{
-		if ((nint)_ISteamUGC_RemoveAppDependency == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_RemoveAppDependency' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_RemoveAppDependency, "SteamAPI_ISteamUGC_RemoveAppDependency");
 		return _ISteamUGC_RemoveAppDependency(instancePtr, nPublishedFileID, nAppID);
 	}
 
 	internal static ulong ISteamUGC_GetAppDependencies(IntPtr instancePtr, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_GetAppDependencies == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetAppDependencies' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetAppDependencies, "SteamAPI_ISteamUGC_GetAppDependencies");
 		return _ISteamUGC_GetAppDependencies(instancePtr, nPublishedFileID);
 	}
 
 	internal static ulong ISteamUGC_DeleteItem(IntPtr instancePtr, PublishedFileId_t nPublishedFileID)
 	{
-		if ((nint)_ISteamUGC_DeleteItem == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_DeleteItem' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_DeleteItem, "SteamAPI_ISteamUGC_DeleteItem");
 		return _ISteamUGC_DeleteItem(instancePtr, nPublishedFileID);
 	}
 
 	internal static bool ISteamUGC_ShowWorkshopEULA(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUGC_ShowWorkshopEULA == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_ShowWorkshopEULA' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_ShowWorkshopEULA, "SteamAPI_ISteamUGC_ShowWorkshopEULA");
 		return _ISteamUGC_ShowWorkshopEULA(instancePtr) != 0;
 	}
 
 	internal static ulong ISteamUGC_GetWorkshopEULAStatus(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUGC_GetWorkshopEULAStatus == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetWorkshopEULAStatus' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetWorkshopEULAStatus, "SteamAPI_ISteamUGC_GetWorkshopEULAStatus");
 		return _ISteamUGC_GetWorkshopEULAStatus(instancePtr);
 	}
 
 	internal static uint ISteamUGC_GetUserContentDescriptorPreferences(IntPtr instancePtr, out EUGCContentDescriptorID pvecDescriptors, uint cMaxEntries)
 	{
-		if ((nint)_ISteamUGC_GetUserContentDescriptorPreferences == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_GetUserContentDescriptorPreferences' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_GetUserContentDescriptorPreferences, "SteamAPI_ISteamUGC_GetUserContentDescriptorPreferences");
 		pvecDescriptors = default;
 		uint ret;
 		fixed (EUGCContentDescriptorID* pvecDescriptorsPtr = &pvecDescriptors)
@@ -4421,7 +4433,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetItemsDisabledLocally(IntPtr instancePtr, out PublishedFileId_t pvecPublishedFileIDs, uint unNumPublishedFileIDs, bool bDisabledLocally)
 	{
-		if ((nint)_ISteamUGC_SetItemsDisabledLocally == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetItemsDisabledLocally' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetItemsDisabledLocally, "SteamAPI_ISteamUGC_SetItemsDisabledLocally");
 		pvecPublishedFileIDs = default;
 		byte ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDsPtr = &pvecPublishedFileIDs)
@@ -4433,7 +4445,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUGC_SetSubscriptionsLoadOrder(IntPtr instancePtr, out PublishedFileId_t pvecPublishedFileIDs, uint unNumPublishedFileIDs)
 	{
-		if ((nint)_ISteamUGC_SetSubscriptionsLoadOrder == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUGC_SetSubscriptionsLoadOrder' is not available.");
+		ThrowIfMissing((nint)_ISteamUGC_SetSubscriptionsLoadOrder, "SteamAPI_ISteamUGC_SetSubscriptionsLoadOrder");
 		pvecPublishedFileIDs = default;
 		byte ret;
 		fixed (PublishedFileId_t* pvecPublishedFileIDsPtr = &pvecPublishedFileIDs)
@@ -4445,37 +4457,37 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUtils_GetSecondsSinceAppActive(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetSecondsSinceAppActive == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetSecondsSinceAppActive' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetSecondsSinceAppActive, "SteamAPI_ISteamUtils_GetSecondsSinceAppActive");
 		return _ISteamUtils_GetSecondsSinceAppActive(instancePtr);
 	}
 
 	internal static uint ISteamUtils_GetSecondsSinceComputerActive(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetSecondsSinceComputerActive == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetSecondsSinceComputerActive' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetSecondsSinceComputerActive, "SteamAPI_ISteamUtils_GetSecondsSinceComputerActive");
 		return _ISteamUtils_GetSecondsSinceComputerActive(instancePtr);
 	}
 
 	internal static EUniverse ISteamUtils_GetConnectedUniverse(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetConnectedUniverse == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetConnectedUniverse' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetConnectedUniverse, "SteamAPI_ISteamUtils_GetConnectedUniverse");
 		return _ISteamUtils_GetConnectedUniverse(instancePtr);
 	}
 
 	internal static uint ISteamUtils_GetServerRealTime(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetServerRealTime == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetServerRealTime' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetServerRealTime, "SteamAPI_ISteamUtils_GetServerRealTime");
 		return _ISteamUtils_GetServerRealTime(instancePtr);
 	}
 
 	internal static IntPtr ISteamUtils_GetIPCountry(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetIPCountry == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetIPCountry' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetIPCountry, "SteamAPI_ISteamUtils_GetIPCountry");
 		return _ISteamUtils_GetIPCountry(instancePtr);
 	}
 
 	internal static bool ISteamUtils_GetImageSize(IntPtr instancePtr, int iImage, out uint pnWidth, out uint pnHeight)
 	{
-		if ((nint)_ISteamUtils_GetImageSize == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetImageSize' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetImageSize, "SteamAPI_ISteamUtils_GetImageSize");
 		pnWidth = default;
 		pnHeight = default;
 		byte ret;
@@ -4491,7 +4503,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUtils_GetImageRGBA(IntPtr instancePtr, int iImage, byte[]? pubDest, int nDestBufferSize)
 	{
-		if ((nint)_ISteamUtils_GetImageRGBA == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetImageRGBA' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetImageRGBA, "SteamAPI_ISteamUtils_GetImageRGBA");
 		byte ret;
 		fixed (byte* pubDestPtr = pubDest)
 		{
@@ -4502,25 +4514,25 @@ internal static unsafe partial class NativeMethods
 
 	internal static byte ISteamUtils_GetCurrentBatteryPower(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetCurrentBatteryPower == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetCurrentBatteryPower' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetCurrentBatteryPower, "SteamAPI_ISteamUtils_GetCurrentBatteryPower");
 		return _ISteamUtils_GetCurrentBatteryPower(instancePtr);
 	}
 
 	internal static uint ISteamUtils_GetAppID(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetAppID == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetAppID' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetAppID, "SteamAPI_ISteamUtils_GetAppID");
 		return _ISteamUtils_GetAppID(instancePtr);
 	}
 
 	internal static void ISteamUtils_SetOverlayNotificationPosition(IntPtr instancePtr, ENotificationPosition eNotificationPosition)
 	{
-		if ((nint)_ISteamUtils_SetOverlayNotificationPosition == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_SetOverlayNotificationPosition' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_SetOverlayNotificationPosition, "SteamAPI_ISteamUtils_SetOverlayNotificationPosition");
 		_ISteamUtils_SetOverlayNotificationPosition(instancePtr, eNotificationPosition);
 	}
 
 	internal static bool ISteamUtils_IsAPICallCompleted(IntPtr instancePtr, SteamAPICall_t hSteamAPICall, out bool pbFailed)
 	{
-		if ((nint)_ISteamUtils_IsAPICallCompleted == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsAPICallCompleted' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsAPICallCompleted, "SteamAPI_ISteamUtils_IsAPICallCompleted");
 		byte pbFailedVal = 0;
 		byte ret;
 		ret = _ISteamUtils_IsAPICallCompleted(instancePtr, hSteamAPICall, &pbFailedVal);
@@ -4530,13 +4542,13 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamAPICallFailure ISteamUtils_GetAPICallFailureReason(IntPtr instancePtr, SteamAPICall_t hSteamAPICall)
 	{
-		if ((nint)_ISteamUtils_GetAPICallFailureReason == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetAPICallFailureReason' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetAPICallFailureReason, "SteamAPI_ISteamUtils_GetAPICallFailureReason");
 		return _ISteamUtils_GetAPICallFailureReason(instancePtr, hSteamAPICall);
 	}
 
 	internal static bool ISteamUtils_GetAPICallResult(IntPtr instancePtr, SteamAPICall_t hSteamAPICall, IntPtr pCallback, int cubCallback, int iCallbackExpected, out bool pbFailed)
 	{
-		if ((nint)_ISteamUtils_GetAPICallResult == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetAPICallResult' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetAPICallResult, "SteamAPI_ISteamUtils_GetAPICallResult");
 		byte pbFailedVal = 0;
 		byte ret;
 		ret = _ISteamUtils_GetAPICallResult(instancePtr, hSteamAPICall, pCallback, cubCallback, iCallbackExpected, &pbFailedVal);
@@ -4546,31 +4558,31 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUtils_GetIPCCallCount(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetIPCCallCount == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetIPCCallCount' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetIPCCallCount, "SteamAPI_ISteamUtils_GetIPCCallCount");
 		return _ISteamUtils_GetIPCCallCount(instancePtr);
 	}
 
 	internal static void ISteamUtils_SetWarningMessageHook(IntPtr instancePtr, SteamAPIWarningMessageHook_t pFunction)
 	{
-		if ((nint)_ISteamUtils_SetWarningMessageHook == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_SetWarningMessageHook' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_SetWarningMessageHook, "SteamAPI_ISteamUtils_SetWarningMessageHook");
 		_ISteamUtils_SetWarningMessageHook(instancePtr, pFunction is null ? 0 : Marshal.GetFunctionPointerForDelegate(pFunction));
 	}
 
 	internal static bool ISteamUtils_IsOverlayEnabled(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_IsOverlayEnabled == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsOverlayEnabled' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsOverlayEnabled, "SteamAPI_ISteamUtils_IsOverlayEnabled");
 		return _ISteamUtils_IsOverlayEnabled(instancePtr) != 0;
 	}
 
 	internal static bool ISteamUtils_BOverlayNeedsPresent(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_BOverlayNeedsPresent == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_BOverlayNeedsPresent' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_BOverlayNeedsPresent, "SteamAPI_ISteamUtils_BOverlayNeedsPresent");
 		return _ISteamUtils_BOverlayNeedsPresent(instancePtr) != 0;
 	}
 
 	internal static ulong ISteamUtils_CheckFileSignature(IntPtr instancePtr, string? szFileName)
 	{
-		if ((nint)_ISteamUtils_CheckFileSignature == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_CheckFileSignature' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_CheckFileSignature, "SteamAPI_ISteamUtils_CheckFileSignature");
 		using var szFileNameStr = new ScopedCString(szFileName ?? string.Empty);
 		ulong ret;
 		fixed (byte* szFileNameBufferPtr = szFileNameStr)
@@ -4582,7 +4594,7 @@ internal static unsafe partial class NativeMethods
 
 	internal static bool ISteamUtils_ShowGamepadTextInput(IntPtr instancePtr, EGamepadTextInputMode eInputMode, EGamepadTextInputLineMode eLineInputMode, string? pchDescription, uint unCharMax, string? pchExistingText)
 	{
-		if ((nint)_ISteamUtils_ShowGamepadTextInput == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_ShowGamepadTextInput' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_ShowGamepadTextInput, "SteamAPI_ISteamUtils_ShowGamepadTextInput");
 		using var pchDescriptionStr = new ScopedCString(pchDescription ?? string.Empty);
 		using var pchExistingTextStr = new ScopedCString(pchExistingText ?? string.Empty);
 		byte ret;
@@ -4598,73 +4610,73 @@ internal static unsafe partial class NativeMethods
 
 	internal static uint ISteamUtils_GetEnteredGamepadTextLength(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetEnteredGamepadTextLength == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetEnteredGamepadTextLength' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetEnteredGamepadTextLength, "SteamAPI_ISteamUtils_GetEnteredGamepadTextLength");
 		return _ISteamUtils_GetEnteredGamepadTextLength(instancePtr);
 	}
 
 	internal static bool ISteamUtils_GetEnteredGamepadTextInput(IntPtr instancePtr, IntPtr pchText, uint cchText)
 	{
-		if ((nint)_ISteamUtils_GetEnteredGamepadTextInput == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetEnteredGamepadTextInput' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetEnteredGamepadTextInput, "SteamAPI_ISteamUtils_GetEnteredGamepadTextInput");
 		return _ISteamUtils_GetEnteredGamepadTextInput(instancePtr, pchText, cchText) != 0;
 	}
 
 	internal static IntPtr ISteamUtils_GetSteamUILanguage(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_GetSteamUILanguage == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetSteamUILanguage' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetSteamUILanguage, "SteamAPI_ISteamUtils_GetSteamUILanguage");
 		return _ISteamUtils_GetSteamUILanguage(instancePtr);
 	}
 
 	internal static bool ISteamUtils_IsSteamRunningInVR(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_IsSteamRunningInVR == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsSteamRunningInVR' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsSteamRunningInVR, "SteamAPI_ISteamUtils_IsSteamRunningInVR");
 		return _ISteamUtils_IsSteamRunningInVR(instancePtr) != 0;
 	}
 
 	internal static void ISteamUtils_SetOverlayNotificationInset(IntPtr instancePtr, int nHorizontalInset, int nVerticalInset)
 	{
-		if ((nint)_ISteamUtils_SetOverlayNotificationInset == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_SetOverlayNotificationInset' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_SetOverlayNotificationInset, "SteamAPI_ISteamUtils_SetOverlayNotificationInset");
 		_ISteamUtils_SetOverlayNotificationInset(instancePtr, nHorizontalInset, nVerticalInset);
 	}
 
 	internal static bool ISteamUtils_IsSteamInBigPictureMode(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_IsSteamInBigPictureMode == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsSteamInBigPictureMode' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsSteamInBigPictureMode, "SteamAPI_ISteamUtils_IsSteamInBigPictureMode");
 		return _ISteamUtils_IsSteamInBigPictureMode(instancePtr) != 0;
 	}
 
 	internal static void ISteamUtils_StartVRDashboard(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_StartVRDashboard == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_StartVRDashboard' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_StartVRDashboard, "SteamAPI_ISteamUtils_StartVRDashboard");
 		_ISteamUtils_StartVRDashboard(instancePtr);
 	}
 
 	internal static bool ISteamUtils_IsVRHeadsetStreamingEnabled(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_IsVRHeadsetStreamingEnabled == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsVRHeadsetStreamingEnabled' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsVRHeadsetStreamingEnabled, "SteamAPI_ISteamUtils_IsVRHeadsetStreamingEnabled");
 		return _ISteamUtils_IsVRHeadsetStreamingEnabled(instancePtr) != 0;
 	}
 
 	internal static void ISteamUtils_SetVRHeadsetStreamingEnabled(IntPtr instancePtr, bool bEnabled)
 	{
-		if ((nint)_ISteamUtils_SetVRHeadsetStreamingEnabled == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_SetVRHeadsetStreamingEnabled' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_SetVRHeadsetStreamingEnabled, "SteamAPI_ISteamUtils_SetVRHeadsetStreamingEnabled");
 		_ISteamUtils_SetVRHeadsetStreamingEnabled(instancePtr, (byte)(bEnabled ? 1 : 0));
 	}
 
 	internal static bool ISteamUtils_IsSteamChinaLauncher(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_IsSteamChinaLauncher == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsSteamChinaLauncher' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsSteamChinaLauncher, "SteamAPI_ISteamUtils_IsSteamChinaLauncher");
 		return _ISteamUtils_IsSteamChinaLauncher(instancePtr) != 0;
 	}
 
 	internal static bool ISteamUtils_InitFilterText(IntPtr instancePtr, uint unFilterOptions)
 	{
-		if ((nint)_ISteamUtils_InitFilterText == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_InitFilterText' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_InitFilterText, "SteamAPI_ISteamUtils_InitFilterText");
 		return _ISteamUtils_InitFilterText(instancePtr, unFilterOptions) != 0;
 	}
 
 	internal static int ISteamUtils_FilterText(IntPtr instancePtr, ETextFilteringContext eContext, CSteamID sourceSteamID, string? pchInputMessage, IntPtr pchOutFilteredText, uint nByteSizeOutFilteredText)
 	{
-		if ((nint)_ISteamUtils_FilterText == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_FilterText' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_FilterText, "SteamAPI_ISteamUtils_FilterText");
 		using var pchInputMessageStr = new ScopedCString(pchInputMessage ?? string.Empty);
 		int ret;
 		fixed (byte* pchInputMessageBufferPtr = pchInputMessageStr)
@@ -4676,37 +4688,37 @@ internal static unsafe partial class NativeMethods
 
 	internal static ESteamIPv6ConnectivityState ISteamUtils_GetIPv6ConnectivityState(IntPtr instancePtr, ESteamIPv6ConnectivityProtocol eProtocol)
 	{
-		if ((nint)_ISteamUtils_GetIPv6ConnectivityState == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_GetIPv6ConnectivityState' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_GetIPv6ConnectivityState, "SteamAPI_ISteamUtils_GetIPv6ConnectivityState");
 		return _ISteamUtils_GetIPv6ConnectivityState(instancePtr, eProtocol);
 	}
 
 	internal static bool ISteamUtils_IsSteamRunningOnSteamDeck(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_IsSteamRunningOnSteamDeck == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_IsSteamRunningOnSteamDeck' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_IsSteamRunningOnSteamDeck, "SteamAPI_ISteamUtils_IsSteamRunningOnSteamDeck");
 		return _ISteamUtils_IsSteamRunningOnSteamDeck(instancePtr) != 0;
 	}
 
 	internal static bool ISteamUtils_ShowFloatingGamepadTextInput(IntPtr instancePtr, EFloatingGamepadTextInputMode eKeyboardMode, int nTextFieldXPosition, int nTextFieldYPosition, int nTextFieldWidth, int nTextFieldHeight)
 	{
-		if ((nint)_ISteamUtils_ShowFloatingGamepadTextInput == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_ShowFloatingGamepadTextInput' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_ShowFloatingGamepadTextInput, "SteamAPI_ISteamUtils_ShowFloatingGamepadTextInput");
 		return _ISteamUtils_ShowFloatingGamepadTextInput(instancePtr, eKeyboardMode, nTextFieldXPosition, nTextFieldYPosition, nTextFieldWidth, nTextFieldHeight) != 0;
 	}
 
 	internal static void ISteamUtils_SetGameLauncherMode(IntPtr instancePtr, bool bLauncherMode)
 	{
-		if ((nint)_ISteamUtils_SetGameLauncherMode == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_SetGameLauncherMode' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_SetGameLauncherMode, "SteamAPI_ISteamUtils_SetGameLauncherMode");
 		_ISteamUtils_SetGameLauncherMode(instancePtr, (byte)(bLauncherMode ? 1 : 0));
 	}
 
 	internal static bool ISteamUtils_DismissFloatingGamepadTextInput(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_DismissFloatingGamepadTextInput == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_DismissFloatingGamepadTextInput' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_DismissFloatingGamepadTextInput, "SteamAPI_ISteamUtils_DismissFloatingGamepadTextInput");
 		return _ISteamUtils_DismissFloatingGamepadTextInput(instancePtr) != 0;
 	}
 
 	internal static bool ISteamUtils_DismissGamepadTextInput(IntPtr instancePtr)
 	{
-		if ((nint)_ISteamUtils_DismissGamepadTextInput == 0) throw new EntryPointNotFoundException("'SteamAPI_ISteamUtils_DismissGamepadTextInput' is not available.");
+		ThrowIfMissing((nint)_ISteamUtils_DismissGamepadTextInput, "SteamAPI_ISteamUtils_DismissGamepadTextInput");
 		return _ISteamUtils_DismissGamepadTextInput(instancePtr) != 0;
 	}
 

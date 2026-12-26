@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CNmGraphDocParameterBaseNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocParameterBaseNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupNameOffset = -1;
+    internal static readonly LazySchema _GroupNameOffset = new(0xD59AD5E9025FB2C7);
 
     public string GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xD59AD5E9025FB2C7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset.Value));
         }
         set
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xD59AD5E9025FB2C7);
-            Schema.SetCUtlString(_Handle, _GroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
 

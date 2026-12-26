@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CNmGraphDocAnimationPoseNodeImpl : CNmGraphDocVariationDa
 {
     public CNmGraphDocAnimationPoseNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputTimeRemapRangeOffset = -1;
+    internal static readonly LazySchema _InputTimeRemapRangeOffset = new(0xEEA67144E53BDBD4);
     private SchemaUntypedField? _InputTimeRemapRangeInstance;
 
     public SchemaUntypedField InputTimeRemapRange
     {
         get
         {
-            if (_InputTimeRemapRangeOffset == -1) _InputTimeRemapRangeOffset = Schema.GetOffset(0xEEA67144E53BDBD4);
             var instance = _InputTimeRemapRangeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _InputTimeRemapRangeOffset);
+            instance.DangerousSetHandle(_Handle + _InputTimeRemapRangeOffset.Value);
             return instance;
         }
     }
-    private static nint _FixedTimeValueOffset = -1;
+    internal static readonly LazySchema _FixedTimeValueOffset = new(0xEEA67144EB4CCC01);
 
     public ref float FixedTimeValue
     {
         get
         {
-            if (_FixedTimeValueOffset == -1) _FixedTimeValueOffset = Schema.GetOffset(0xEEA67144EB4CCC01);
-            return ref _Handle.AsRef<float>(_FixedTimeValueOffset);
+            return ref _Handle.AsRef<float>(_FixedTimeValueOffset.Value);
         }
     }
-    private static nint _UseFramesAsInputOffset = -1;
+    internal static readonly LazySchema _UseFramesAsInputOffset = new(0xEEA67144C9210EC6);
 
     public ref bool UseFramesAsInput
     {
         get
         {
-            if (_UseFramesAsInputOffset == -1) _UseFramesAsInputOffset = Schema.GetOffset(0xEEA67144C9210EC6);
-            return ref _Handle.AsRef<bool>(_UseFramesAsInputOffset);
+            return ref _Handle.AsRef<bool>(_UseFramesAsInputOffset.Value);
         }
     }
 

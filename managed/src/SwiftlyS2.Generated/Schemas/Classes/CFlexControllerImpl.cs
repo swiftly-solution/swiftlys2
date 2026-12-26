@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,48 @@ internal partial class CFlexControllerImpl : SchemaClass, CFlexController
 {
     public CFlexControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x5265FDF16750BACB);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x5265FDF16750BACB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x5265FDF16750BACB);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0x5265FDF1B580AB00);
 
     public string Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x5265FDF1B580AB00);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TypeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TypeOffset.Value));
         }
         set
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x5265FDF1B580AB00);
-            Schema.SetCUtlString(_Handle, _TypeOffset, value);
+            Schema.SetCUtlString(_Handle, _TypeOffset.Value, value);
         }
     }
-    private static nint _MinOffset = -1;
+    internal static readonly LazySchema _MinOffset = new(0x5265FDF1C98F4557);
 
     public ref float Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x5265FDF1C98F4557);
-            return ref _Handle.AsRef<float>(_MinOffset);
+            return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    internal static readonly LazySchema _MaxOffset = new(0x5265FDF1D7A2E319);
 
     public ref float Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x5265FDF1D7A2E319);
-            return ref _Handle.AsRef<float>(_MaxOffset);
+            return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
 

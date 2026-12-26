@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class PARTICLE_EHANDLE__Impl : SchemaClass, PARTICLE_EHANDLE__
 {
     public PARTICLE_EHANDLE__Impl(nint handle) : base(handle) { }
 
-    private static nint _UnusedOffset = -1;
+    internal static readonly LazySchema _UnusedOffset = new(0x7E4CC5CF85CF281B);
 
     public ref int Unused
     {
         get
         {
-            if (_UnusedOffset == -1) _UnusedOffset = Schema.GetOffset(0x7E4CC5CF85CF281B);
-            return ref _Handle.AsRef<int>(_UnusedOffset);
+            return ref _Handle.AsRef<int>(_UnusedOffset.Value);
         }
     }
 

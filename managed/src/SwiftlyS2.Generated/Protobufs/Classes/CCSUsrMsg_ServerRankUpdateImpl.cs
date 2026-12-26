@@ -13,5 +13,5 @@ internal class CCSUsrMsg_ServerRankUpdateImpl : NetMessage<CCSUsrMsg_ServerRankU
     }
 
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ServerRankUpdate_RankUpdate> RankUpdate
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ServerRankUpdate_RankUpdate>(Accessor, "rank_update"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ServerRankUpdate_RankUpdate>(Accessor, 1 /* rank_update */); }
+}

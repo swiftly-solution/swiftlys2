@@ -31,9 +31,12 @@ public interface EventLootCrateVisible : IGameEvent<EventLootCrateVisible>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player entindex
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player entindex
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player entindex

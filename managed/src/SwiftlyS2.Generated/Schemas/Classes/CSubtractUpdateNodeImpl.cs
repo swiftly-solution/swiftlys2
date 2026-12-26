@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CSubtractUpdateNodeImpl : CBinaryUpdateNodeImpl, CSubtrac
 {
     public CSubtractUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _FootMotionTimingOffset = -1;
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0x108B5B3FBB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
         get
         {
-            if (_FootMotionTimingOffset == -1) _FootMotionTimingOffset = Schema.GetOffset(0x108B5B3FBB17F13D);
-            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset);
+            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static nint _ApplyToFootMotionOffset = -1;
+    internal static readonly LazySchema _ApplyToFootMotionOffset = new(0x108B5B3F3D831E94);
 
     public ref bool ApplyToFootMotion
     {
         get
         {
-            if (_ApplyToFootMotionOffset == -1) _ApplyToFootMotionOffset = Schema.GetOffset(0x108B5B3F3D831E94);
-            return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset);
+            return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset.Value);
         }
     }
-    private static nint _ApplyChannelsSeparatelyOffset = -1;
+    internal static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0x108B5B3FFF2DBB45);
 
     public ref bool ApplyChannelsSeparately
     {
         get
         {
-            if (_ApplyChannelsSeparatelyOffset == -1) _ApplyChannelsSeparatelyOffset = Schema.GetOffset(0x108B5B3FFF2DBB45);
-            return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset);
+            return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset.Value);
         }
     }
-    private static nint _UseModelSpaceOffset = -1;
+    internal static readonly LazySchema _UseModelSpaceOffset = new(0x108B5B3F48863521);
 
     public ref bool UseModelSpace
     {
         get
         {
-            if (_UseModelSpaceOffset == -1) _UseModelSpaceOffset = Schema.GetOffset(0x108B5B3F48863521);
-            return ref _Handle.AsRef<bool>(_UseModelSpaceOffset);
+            return ref _Handle.AsRef<bool>(_UseModelSpaceOffset.Value);
         }
     }
 

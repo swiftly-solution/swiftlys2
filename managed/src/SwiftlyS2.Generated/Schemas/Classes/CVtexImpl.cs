@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,174 +17,156 @@ internal partial class CVtexImpl : SchemaClass, CVtex
 {
     public CVtexImpl(nint handle) : base(handle) { }
 
-    private static nint _InputTextureArrayOffset = -1;
+    internal static readonly LazySchema _InputTextureArrayOffset = new(0x680C96BDD7C534AB);
 
     public ref CUtlVector<CInputTexture> InputTextureArray
     {
         get
         {
-            if (_InputTextureArrayOffset == -1) _InputTextureArrayOffset = Schema.GetOffset(0x680C96BDD7C534AB);
-            return ref _Handle.AsRef<CUtlVector<CInputTexture>>(_InputTextureArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CInputTexture>>(_InputTextureArrayOffset.Value);
         }
     }
-    private static nint _OutputTypeStringOffset = -1;
+    internal static readonly LazySchema _OutputTypeStringOffset = new(0x680C96BD2F9844ED);
 
     public string OutputTypeString
     {
         get
         {
-            if (_OutputTypeStringOffset == -1) _OutputTypeStringOffset = Schema.GetOffset(0x680C96BD2F9844ED);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputTypeStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputTypeStringOffset.Value));
         }
         set
         {
-            if (_OutputTypeStringOffset == -1) _OutputTypeStringOffset = Schema.GetOffset(0x680C96BD2F9844ED);
-            Schema.SetCUtlString(_Handle, _OutputTypeStringOffset, value);
+            Schema.SetCUtlString(_Handle, _OutputTypeStringOffset.Value, value);
         }
     }
-    private static nint _OutputFormatOffset = -1;
+    internal static readonly LazySchema _OutputFormatOffset = new(0x680C96BDEDC865F7);
 
     public string OutputFormat
     {
         get
         {
-            if (_OutputFormatOffset == -1) _OutputFormatOffset = Schema.GetOffset(0x680C96BDEDC865F7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputFormatOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputFormatOffset.Value));
         }
         set
         {
-            if (_OutputFormatOffset == -1) _OutputFormatOffset = Schema.GetOffset(0x680C96BDEDC865F7);
-            Schema.SetCUtlString(_Handle, _OutputFormatOffset, value);
+            Schema.SetCUtlString(_Handle, _OutputFormatOffset.Value, value);
         }
     }
-    private static nint _OutputClearColorOffset = -1;
+    internal static readonly LazySchema _OutputClearColorOffset = new(0x680C96BD93A1865C);
 
     public ref Vector4D OutputClearColor
     {
         get
         {
-            if (_OutputClearColorOffset == -1) _OutputClearColorOffset = Schema.GetOffset(0x680C96BD93A1865C);
-            return ref _Handle.AsRef<Vector4D>(_OutputClearColorOffset);
+            return ref _Handle.AsRef<Vector4D>(_OutputClearColorOffset.Value);
         }
     }
-    private static nint _OutputMinDimensionOffset = -1;
+    internal static readonly LazySchema _OutputMinDimensionOffset = new(0x680C96BD682E9C08);
 
     public ref int OutputMinDimension
     {
         get
         {
-            if (_OutputMinDimensionOffset == -1) _OutputMinDimensionOffset = Schema.GetOffset(0x680C96BD682E9C08);
-            return ref _Handle.AsRef<int>(_OutputMinDimensionOffset);
+            return ref _Handle.AsRef<int>(_OutputMinDimensionOffset.Value);
         }
     }
-    private static nint _OutputMaxDimensionOffset = -1;
+    internal static readonly LazySchema _OutputMaxDimensionOffset = new(0x680C96BD80FDB256);
 
     public ref int OutputMaxDimension
     {
         get
         {
-            if (_OutputMaxDimensionOffset == -1) _OutputMaxDimensionOffset = Schema.GetOffset(0x680C96BD80FDB256);
-            return ref _Handle.AsRef<int>(_OutputMaxDimensionOffset);
+            return ref _Handle.AsRef<int>(_OutputMaxDimensionOffset.Value);
         }
     }
-    private static nint _OutputDimensionReduceOffset = -1;
+    internal static readonly LazySchema _OutputDimensionReduceOffset = new(0x680C96BD582AEFB2);
 
     public ref int OutputDimensionReduce
     {
         get
         {
-            if (_OutputDimensionReduceOffset == -1) _OutputDimensionReduceOffset = Schema.GetOffset(0x680C96BD582AEFB2);
-            return ref _Handle.AsRef<int>(_OutputDimensionReduceOffset);
+            return ref _Handle.AsRef<int>(_OutputDimensionReduceOffset.Value);
         }
     }
-    private static nint _TextureOutputChannelArrayOffset = -1;
+    internal static readonly LazySchema _TextureOutputChannelArrayOffset = new(0x680C96BD1B5A08CD);
 
     public ref CUtlVector<CTextureOutputChannel> TextureOutputChannelArray
     {
         get
         {
-            if (_TextureOutputChannelArrayOffset == -1) _TextureOutputChannelArrayOffset = Schema.GetOffset(0x680C96BD1B5A08CD);
-            return ref _Handle.AsRef<CUtlVector<CTextureOutputChannel>>(_TextureOutputChannelArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CTextureOutputChannel>>(_TextureOutputChannelArrayOffset.Value);
         }
     }
-    private static nint _ClampOffset = -1;
+    internal static readonly LazySchema _ClampOffset = new(0x680C96BDDB62BDE8);
 
     public ref Vector Clamp
     {
         get
         {
-            if (_ClampOffset == -1) _ClampOffset = Schema.GetOffset(0x680C96BDDB62BDE8);
-            return ref _Handle.AsRef<Vector>(_ClampOffset);
+            return ref _Handle.AsRef<Vector>(_ClampOffset.Value);
         }
     }
-    private static nint _NoLodOffset = -1;
+    internal static readonly LazySchema _NoLodOffset = new(0x680C96BD0EFDC729);
 
     public ref bool NoLod
     {
         get
         {
-            if (_NoLodOffset == -1) _NoLodOffset = Schema.GetOffset(0x680C96BD0EFDC729);
-            return ref _Handle.AsRef<bool>(_NoLodOffset);
+            return ref _Handle.AsRef<bool>(_NoLodOffset.Value);
         }
     }
-    private static nint _HiddenAssetFlagOffset = -1;
+    internal static readonly LazySchema _HiddenAssetFlagOffset = new(0x680C96BDF2EF2D39);
 
     public ref bool HiddenAssetFlag
     {
         get
         {
-            if (_HiddenAssetFlagOffset == -1) _HiddenAssetFlagOffset = Schema.GetOffset(0x680C96BDF2EF2D39);
-            return ref _Handle.AsRef<bool>(_HiddenAssetFlagOffset);
+            return ref _Handle.AsRef<bool>(_HiddenAssetFlagOffset.Value);
         }
     }
-    private static nint _NormalizeRangeOffset = -1;
+    internal static readonly LazySchema _NormalizeRangeOffset = new(0x680C96BDC6D44251);
 
     public ref bool NormalizeRange
     {
         get
         {
-            if (_NormalizeRangeOffset == -1) _NormalizeRangeOffset = Schema.GetOffset(0x680C96BDC6D44251);
-            return ref _Handle.AsRef<bool>(_NormalizeRangeOffset);
+            return ref _Handle.AsRef<bool>(_NormalizeRangeOffset.Value);
         }
     }
-    private static nint _VirtualTextureOffset = -1;
+    internal static readonly LazySchema _VirtualTextureOffset = new(0x680C96BD3A63B157);
 
     public ref bool VirtualTexture
     {
         get
         {
-            if (_VirtualTextureOffset == -1) _VirtualTextureOffset = Schema.GetOffset(0x680C96BD3A63B157);
-            return ref _Handle.AsRef<bool>(_VirtualTextureOffset);
+            return ref _Handle.AsRef<bool>(_VirtualTextureOffset.Value);
         }
     }
-    private static nint _DisplayRectWidthOffset = -1;
+    internal static readonly LazySchema _DisplayRectWidthOffset = new(0x680C96BD9FCA954D);
 
     public ref int DisplayRectWidth
     {
         get
         {
-            if (_DisplayRectWidthOffset == -1) _DisplayRectWidthOffset = Schema.GetOffset(0x680C96BD9FCA954D);
-            return ref _Handle.AsRef<int>(_DisplayRectWidthOffset);
+            return ref _Handle.AsRef<int>(_DisplayRectWidthOffset.Value);
         }
     }
-    private static nint _DisplayRectHeightOffset = -1;
+    internal static readonly LazySchema _DisplayRectHeightOffset = new(0x680C96BD6CAA9724);
 
     public ref int DisplayRectHeight
     {
         get
         {
-            if (_DisplayRectHeightOffset == -1) _DisplayRectHeightOffset = Schema.GetOffset(0x680C96BD6CAA9724);
-            return ref _Handle.AsRef<int>(_DisplayRectHeightOffset);
+            return ref _Handle.AsRef<int>(_DisplayRectHeightOffset.Value);
         }
     }
-    private static nint _MotionVectorsMaxDistanceInPixelsOffset = -1;
+    internal static readonly LazySchema _MotionVectorsMaxDistanceInPixelsOffset = new(0x680C96BDA5EF3C54);
 
     public ref int MotionVectorsMaxDistanceInPixels
     {
         get
         {
-            if (_MotionVectorsMaxDistanceInPixelsOffset == -1) _MotionVectorsMaxDistanceInPixelsOffset = Schema.GetOffset(0x680C96BDA5EF3C54);
-            return ref _Handle.AsRef<int>(_MotionVectorsMaxDistanceInPixelsOffset);
+            return ref _Handle.AsRef<int>(_MotionVectorsMaxDistanceInPixelsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,76 +17,69 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
 {
     public CFishPoolImpl(nint handle) : base(handle) { }
 
-    private static nint _FishCountOffset = -1;
+    internal static readonly LazySchema _FishCountOffset = new(0x1B71368A31165D02);
 
     public ref int FishCount
     {
         get
         {
-            if (_FishCountOffset == -1) _FishCountOffset = Schema.GetOffset(0x1B71368A31165D02);
-            return ref _Handle.AsRef<int>(_FishCountOffset);
+            return ref _Handle.AsRef<int>(_FishCountOffset.Value);
         }
     }
-    private static nint _MaxRangeOffset = -1;
+    internal static readonly LazySchema _MaxRangeOffset = new(0x1B71368A560879E6);
 
     public ref float MaxRange
     {
         get
         {
-            if (_MaxRangeOffset == -1) _MaxRangeOffset = Schema.GetOffset(0x1B71368A560879E6);
-            return ref _Handle.AsRef<float>(_MaxRangeOffset);
+            return ref _Handle.AsRef<float>(_MaxRangeOffset.Value);
         }
     }
-    private static nint _SwimDepthOffset = -1;
+    internal static readonly LazySchema _SwimDepthOffset = new(0x1B71368AA94321F2);
 
     public ref float SwimDepth
     {
         get
         {
-            if (_SwimDepthOffset == -1) _SwimDepthOffset = Schema.GetOffset(0x1B71368AA94321F2);
-            return ref _Handle.AsRef<float>(_SwimDepthOffset);
+            return ref _Handle.AsRef<float>(_SwimDepthOffset.Value);
         }
     }
-    private static nint _WaterLevelOffset = -1;
+    internal static readonly LazySchema _WaterLevelOffset = new(0x1B71368AE63A21D6);
 
     public ref float WaterLevel
     {
         get
         {
-            if (_WaterLevelOffset == -1) _WaterLevelOffset = Schema.GetOffset(0x1B71368AE63A21D6);
-            return ref _Handle.AsRef<float>(_WaterLevelOffset);
+            return ref _Handle.AsRef<float>(_WaterLevelOffset.Value);
         }
     }
-    private static nint _IsDormantOffset = -1;
+    internal static readonly LazySchema _IsDormantOffset = new(0x1B71368A1D7D906E);
 
     public ref bool IsDormant
     {
         get
         {
-            if (_IsDormantOffset == -1) _IsDormantOffset = Schema.GetOffset(0x1B71368A1D7D906E);
-            return ref _Handle.AsRef<bool>(_IsDormantOffset);
+            return ref _Handle.AsRef<bool>(_IsDormantOffset.Value);
         }
     }
-    private static nint _FishesOffset = -1;
+    internal static readonly LazySchema _FishesOffset = new(0x1B71368AFDB58C33);
 
     public ref CUtlVector<CHandle<CFish>> Fishes
     {
         get
         {
-            if (_FishesOffset == -1) _FishesOffset = Schema.GetOffset(0x1B71368AFDB58C33);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CFish>>>(_FishesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CFish>>>(_FishesOffset.Value);
         }
     }
-    private static nint _VisTimerOffset = -1;
+    internal static readonly LazySchema _VisTimerOffset = new(0x1B71368AC8E45FB6);
     private CountdownTimerImpl? _VisTimerInstance;
 
     public CountdownTimer VisTimer
     {
         get
         {
-            if (_VisTimerOffset == -1) _VisTimerOffset = Schema.GetOffset(0x1B71368AC8E45FB6);
             var instance = _VisTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _VisTimerOffset);
+            instance.DangerousSetHandle(_Handle + _VisTimerOffset.Value);
             return instance;
         }
     }

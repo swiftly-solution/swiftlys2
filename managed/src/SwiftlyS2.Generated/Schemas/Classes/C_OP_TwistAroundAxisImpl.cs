@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class C_OP_TwistAroundAxisImpl : CParticleFunctionForceImpl, C_
 {
     public C_OP_TwistAroundAxisImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceAmountOffset = -1;
+    internal static readonly LazySchema _ForceAmountOffset = new(0xE1FA036870831A84);
 
     public ref float ForceAmount
     {
         get
         {
-            if (_ForceAmountOffset == -1) _ForceAmountOffset = Schema.GetOffset(0xE1FA036870831A84);
-            return ref _Handle.AsRef<float>(_ForceAmountOffset);
+            return ref _Handle.AsRef<float>(_ForceAmountOffset.Value);
         }
     }
-    private static nint _TwistAxisOffset = -1;
+    internal static readonly LazySchema _TwistAxisOffset = new(0xE1FA0368BEAAB521);
 
     public ref Vector TwistAxis
     {
         get
         {
-            if (_TwistAxisOffset == -1) _TwistAxisOffset = Schema.GetOffset(0xE1FA0368BEAAB521);
-            return ref _Handle.AsRef<Vector>(_TwistAxisOffset);
+            return ref _Handle.AsRef<Vector>(_TwistAxisOffset.Value);
         }
     }
-    private static nint _LocalSpaceOffset = -1;
+    internal static readonly LazySchema _LocalSpaceOffset = new(0xE1FA036862418E6E);
 
     public ref bool LocalSpace
     {
         get
         {
-            if (_LocalSpaceOffset == -1) _LocalSpaceOffset = Schema.GetOffset(0xE1FA036862418E6E);
-            return ref _Handle.AsRef<bool>(_LocalSpaceOffset);
+            return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xE1FA03683F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xE1FA03683F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
 

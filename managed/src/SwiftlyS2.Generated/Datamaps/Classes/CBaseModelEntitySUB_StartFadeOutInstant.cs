@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseModelEntitySUB_StartFadeOutInstant()
     {
-        CBaseModelEntitySUB_StartFadeOutInstantHookGuid = CBaseModelEntitySUB_StartFadeOutInstantGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_StartFadeOutInstantPipeline(a1, () => next()(a1)));
+        CBaseModelEntitySUB_StartFadeOutInstantHookGuid = CBaseModelEntitySUB_StartFadeOutInstantGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_StartFadeOutInstantPipeline(a1, next));
         return CBaseModelEntitySUB_StartFadeOutInstantHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseModelEntitySUB_StartFadeOutInstantPipeline(nint a1, Action callOriginal)
+    private static void CBaseModelEntitySUB_StartFadeOutInstantPipeline(nint a1, Func<CBaseModelEntitySUB_StartFadeOutInstantDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseModelEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseModelEntity ?? Helper.AsSchema<CBaseModelEntity>(a1);
 
             var preCtx = new CBaseModelEntitySUB_StartFadeOutInstantPreContext { SchemaObject = schemaObject };
             InvokeCBaseModelEntitySUB_StartFadeOutInstantPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseModelEntitySUB_StartFadeOutInstantPostContext { SchemaObject = schemaObject };
             InvokeCBaseModelEntitySUB_StartFadeOutInstantPost(ref postCtx);

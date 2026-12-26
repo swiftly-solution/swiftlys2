@@ -26,219 +26,170 @@ internal static class NativeNetMessages
         _DeallocateNetMessage(netmsg);
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, byte> _HasField;
+    private unsafe static delegate* unmanaged<nint, byte*, int> _FindFieldIndexByName;
 
-    public unsafe static bool HasField(nint netmsg, string fieldName)
+    /// <summary>
+    /// returns the protobuf field number for the name, -1 if unknown; every other field native takes that number
+    /// </summary>
+    public unsafe static int FindFieldIndexByName(nint netmsg, string fieldName)
     {
         using var fieldNameStr = new ScopedCString(fieldName);
         fixed (byte* fieldNameBufferPtr = fieldNameStr)
         {
-            var ret = _HasField(netmsg, fieldNameBufferPtr);
-            return ret == 1;
-        }
-    }
-
-    private unsafe static delegate* unmanaged<nint, byte*, int, int, nint, byte> _GetValue;
-
-    public unsafe static bool GetValue(nint netmsg, string fieldName, int index, int kind, nint value)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _GetValue(netmsg, fieldNameBufferPtr, index, kind, value);
-            return ret == 1;
-        }
-    }
-
-    private unsafe static delegate* unmanaged<nint, byte*, int, int, nint, byte> _SetValue;
-
-    public unsafe static bool SetValue(nint netmsg, string fieldName, int index, int kind, nint value)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _SetValue(netmsg, fieldNameBufferPtr, index, kind, value);
-            return ret == 1;
-        }
-    }
-
-    private unsafe static delegate* unmanaged<nint, byte*, int, nint, byte> _AddValue;
-
-    public unsafe static bool AddValue(nint netmsg, string fieldName, int kind, nint value)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _AddValue(netmsg, fieldNameBufferPtr, kind, value);
-            return ret == 1;
-        }
-    }
-
-    private unsafe static delegate* unmanaged<int*, nint, byte*, int, byte*> _GetString;
-
-    public unsafe static string GetString(nint netmsg, string fieldName, int index)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var length = 0;
-            var returnedPtr = _GetString(&length, netmsg, fieldNameBufferPtr, index);
-            var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
-            NativeAllocator.Free((nint)returnedPtr);
-            return outString;
-        }
-    }
-
-    private unsafe static delegate* unmanaged<nint, byte*, int, byte*, void> _SetString;
-
-    public unsafe static void SetString(nint netmsg, string fieldName, int index, string value)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        using var valueStr = new ScopedCString(value);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            fixed (byte* valueBufferPtr = valueStr)
-            {
-                _SetString(netmsg, fieldNameBufferPtr, index, valueBufferPtr);
-            }
-        }
-    }
-
-    private unsafe static delegate* unmanaged<nint, byte*, byte*, void> _AddString;
-
-    public unsafe static void AddString(nint netmsg, string fieldName, string value)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        using var valueStr = new ScopedCString(value);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            fixed (byte* valueBufferPtr = valueStr)
-            {
-                _AddString(netmsg, fieldNameBufferPtr, valueBufferPtr);
-            }
-        }
-    }
-
-    private unsafe static delegate* unmanaged<byte*, nint, byte*, int, int> _GetBytes;
-
-    public unsafe static byte[] GetBytes(nint netmsg, string fieldName, int index)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _GetBytes(null, netmsg, fieldNameBufferPtr, index);
-            var pool = ArrayPool<byte>.Shared;
-            var retBuffer = pool.Rent(ret + 1);
-            fixed (byte* retBufferPtr = retBuffer)
-            {
-                ret = _GetBytes(retBufferPtr, netmsg, fieldNameBufferPtr, index);
-                var retBytes = new byte[ret];
-                for (int i = 0; i < ret; i++) retBytes[i] = retBufferPtr[i];
-                pool.Return(retBuffer);
-                return retBytes;
-            }
-        }
-    }
-
-    private unsafe static delegate* unmanaged<nint, int, nint, byte*, int, int> _GetBytesFast;
-
-    public unsafe static int GetBytesFast(nint outBuffer, int capacity, nint netmsg, string fieldName, int index)
-    {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _GetBytesFast(outBuffer, capacity, netmsg, fieldNameBufferPtr, index);
+            var ret = _FindFieldIndexByName(netmsg, fieldNameBufferPtr);
             return ret;
         }
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, int, byte*, int, void> _SetBytes;
+    private unsafe static delegate* unmanaged<nint, int, byte> _HasField;
 
-    public unsafe static void SetBytes(nint netmsg, string fieldName, int index, byte[] value)
+    public unsafe static bool HasField(nint netmsg, int fieldNumber)
+    {
+        var ret = _HasField(netmsg, fieldNumber);
+        return ret == 1;
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, int, int, nint, byte> _GetValue;
+
+    public unsafe static bool GetValue(nint netmsg, int fieldNumber, int index, int kind, nint value)
+    {
+        var ret = _GetValue(netmsg, fieldNumber, index, kind, value);
+        return ret == 1;
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, int, int, nint, byte> _SetValue;
+
+    public unsafe static bool SetValue(nint netmsg, int fieldNumber, int index, int kind, nint value)
+    {
+        var ret = _SetValue(netmsg, fieldNumber, index, kind, value);
+        return ret == 1;
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, int, nint, byte> _AddValue;
+
+    public unsafe static bool AddValue(nint netmsg, int fieldNumber, int kind, nint value)
+    {
+        var ret = _AddValue(netmsg, fieldNumber, kind, value);
+        return ret == 1;
+    }
+
+    private unsafe static delegate* unmanaged<int*, nint, int, int, byte*> _GetString;
+
+    public unsafe static string GetString(nint netmsg, int fieldNumber, int index)
+    {
+        var length = 0;
+        var returnedPtr = _GetString(&length, netmsg, fieldNumber, index);
+        var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
+        NativeAllocator.Free((nint)returnedPtr);
+        return outString;
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, int, byte*, void> _SetString;
+
+    public unsafe static void SetString(nint netmsg, int fieldNumber, int index, string value)
+    {
+        using var valueStr = new ScopedCString(value);
+        fixed (byte* valueBufferPtr = valueStr)
+        {
+            _SetString(netmsg, fieldNumber, index, valueBufferPtr);
+        }
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, byte*, void> _AddString;
+
+    public unsafe static void AddString(nint netmsg, int fieldNumber, string value)
+    {
+        using var valueStr = new ScopedCString(value);
+        fixed (byte* valueBufferPtr = valueStr)
+        {
+            _AddString(netmsg, fieldNumber, valueBufferPtr);
+        }
+    }
+
+    private unsafe static delegate* unmanaged<byte*, nint, int, int, int> _GetBytes;
+
+    public unsafe static byte[] GetBytes(nint netmsg, int fieldNumber, int index)
+    {
+        var ret = _GetBytes(null, netmsg, fieldNumber, index);
+        var pool = ArrayPool<byte>.Shared;
+        var retBuffer = pool.Rent(ret + 1);
+        fixed (byte* retBufferPtr = retBuffer)
+        {
+            ret = _GetBytes(retBufferPtr, netmsg, fieldNumber, index);
+            var retBytes = new byte[ret];
+            for (int i = 0; i < ret; i++) retBytes[i] = retBufferPtr[i];
+            pool.Return(retBuffer);
+            return retBytes;
+        }
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, nint, int, int, int> _GetBytesFast;
+
+    public unsafe static int GetBytesFast(nint outBuffer, int capacity, nint netmsg, int fieldNumber, int index)
+    {
+        var ret = _GetBytesFast(outBuffer, capacity, netmsg, fieldNumber, index);
+        return ret;
+    }
+
+    private unsafe static delegate* unmanaged<nint, int, int, byte*, int, void> _SetBytes;
+
+    public unsafe static void SetBytes(nint netmsg, int fieldNumber, int index, byte[] value)
     {
         var valueLength = value.Length;
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
+        fixed (byte* valueBufferPtr = value)
         {
-            fixed (byte* valueBufferPtr = value)
-            {
-                _SetBytes(netmsg, fieldNameBufferPtr, index, valueBufferPtr, valueLength);
-            }
+            _SetBytes(netmsg, fieldNumber, index, valueBufferPtr, valueLength);
         }
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, byte*, int, void> _AddBytes;
+    private unsafe static delegate* unmanaged<nint, int, byte*, int, void> _AddBytes;
 
-    public unsafe static void AddBytes(nint netmsg, string fieldName, byte[] value)
+    public unsafe static void AddBytes(nint netmsg, int fieldNumber, byte[] value)
     {
         var valueLength = value.Length;
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
+        fixed (byte* valueBufferPtr = value)
         {
-            fixed (byte* valueBufferPtr = value)
-            {
-                _AddBytes(netmsg, fieldNameBufferPtr, valueBufferPtr, valueLength);
-            }
+            _AddBytes(netmsg, fieldNumber, valueBufferPtr, valueLength);
         }
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, nint> _GetNestedMessage;
+    private unsafe static delegate* unmanaged<nint, int, nint> _GetNestedMessage;
 
-    public unsafe static nint GetNestedMessage(nint netmsg, string fieldName)
+    public unsafe static nint GetNestedMessage(nint netmsg, int fieldNumber)
     {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _GetNestedMessage(netmsg, fieldNameBufferPtr);
-            return ret;
-        }
+        var ret = _GetNestedMessage(netmsg, fieldNumber);
+        return ret;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, int, nint> _GetRepeatedNestedMessage;
+    private unsafe static delegate* unmanaged<nint, int, int, nint> _GetRepeatedNestedMessage;
 
-    public unsafe static nint GetRepeatedNestedMessage(nint netmsg, string fieldName, int index)
+    public unsafe static nint GetRepeatedNestedMessage(nint netmsg, int fieldNumber, int index)
     {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _GetRepeatedNestedMessage(netmsg, fieldNameBufferPtr, index);
-            return ret;
-        }
+        var ret = _GetRepeatedNestedMessage(netmsg, fieldNumber, index);
+        return ret;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, nint> _AddNestedMessage;
+    private unsafe static delegate* unmanaged<nint, int, nint> _AddNestedMessage;
 
-    public unsafe static nint AddNestedMessage(nint netmsg, string fieldName)
+    public unsafe static nint AddNestedMessage(nint netmsg, int fieldNumber)
     {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _AddNestedMessage(netmsg, fieldNameBufferPtr);
-            return ret;
-        }
+        var ret = _AddNestedMessage(netmsg, fieldNumber);
+        return ret;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, int> _GetRepeatedFieldSize;
+    private unsafe static delegate* unmanaged<nint, int, int> _GetRepeatedFieldSize;
 
-    public unsafe static int GetRepeatedFieldSize(nint netmsg, string fieldName)
+    public unsafe static int GetRepeatedFieldSize(nint netmsg, int fieldNumber)
     {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            var ret = _GetRepeatedFieldSize(netmsg, fieldNameBufferPtr);
-            return ret;
-        }
+        var ret = _GetRepeatedFieldSize(netmsg, fieldNumber);
+        return ret;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, void> _ClearRepeatedField;
+    private unsafe static delegate* unmanaged<nint, int, void> _ClearRepeatedField;
 
-    public unsafe static void ClearRepeatedField(nint netmsg, string fieldName)
+    public unsafe static void ClearRepeatedField(nint netmsg, int fieldNumber)
     {
-        using var fieldNameStr = new ScopedCString(fieldName);
-        fixed (byte* fieldNameBufferPtr = fieldNameStr)
-        {
-            _ClearRepeatedField(netmsg, fieldNameBufferPtr);
-        }
+        _ClearRepeatedField(netmsg, fieldNumber);
     }
 
     private unsafe static delegate* unmanaged<nint, void> _Clear;
@@ -255,10 +206,7 @@ internal static class NativeNetMessages
     /// </summary>
     public unsafe static void SendMessageToPlayers(nint netmsg, int msgid, ulong playermask)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _SendMessageToPlayers(netmsg, msgid, playermask);
     }
 
@@ -308,4 +256,4 @@ internal static class NativeNetMessages
     {
         _SetNetMessageServerHookInternal(callback);
     }
-}
+}

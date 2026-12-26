@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class FeNodeWindBase_tImpl : SchemaClass, FeNodeWindBase_t
 {
     public FeNodeWindBase_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeX0Offset = -1;
+    internal static readonly LazySchema _NodeX0Offset = new(0x3892EC5081C7FEB9);
 
     public ref ushort NodeX0
     {
         get
         {
-            if (_NodeX0Offset == -1) _NodeX0Offset = Schema.GetOffset(0x3892EC5081C7FEB9);
-            return ref _Handle.AsRef<ushort>(_NodeX0Offset);
+            return ref _Handle.AsRef<ushort>(_NodeX0Offset.Value);
         }
     }
-    private static nint _NodeX1Offset = -1;
+    internal static readonly LazySchema _NodeX1Offset = new(0x3892EC5080C7FD26);
 
     public ref ushort NodeX1
     {
         get
         {
-            if (_NodeX1Offset == -1) _NodeX1Offset = Schema.GetOffset(0x3892EC5080C7FD26);
-            return ref _Handle.AsRef<ushort>(_NodeX1Offset);
+            return ref _Handle.AsRef<ushort>(_NodeX1Offset.Value);
         }
     }
-    private static nint _NodeY0Offset = -1;
+    internal static readonly LazySchema _NodeY0Offset = new(0x3892EC507BC5B6B0);
 
     public ref ushort NodeY0
     {
         get
         {
-            if (_NodeY0Offset == -1) _NodeY0Offset = Schema.GetOffset(0x3892EC507BC5B6B0);
-            return ref _Handle.AsRef<ushort>(_NodeY0Offset);
+            return ref _Handle.AsRef<ushort>(_NodeY0Offset.Value);
         }
     }
-    private static nint _NodeY1Offset = -1;
+    internal static readonly LazySchema _NodeY1Offset = new(0x3892EC507CC5B843);
 
     public ref ushort NodeY1
     {
         get
         {
-            if (_NodeY1Offset == -1) _NodeY1Offset = Schema.GetOffset(0x3892EC507CC5B843);
-            return ref _Handle.AsRef<ushort>(_NodeY1Offset);
+            return ref _Handle.AsRef<ushort>(_NodeY1Offset.Value);
         }
     }
 

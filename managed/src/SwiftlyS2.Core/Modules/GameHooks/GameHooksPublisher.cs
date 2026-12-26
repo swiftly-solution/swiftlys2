@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Core.Services;
 
@@ -57,8 +56,6 @@ internal static partial class GameHooksPublisher
     }
 
     private static readonly Dictionary<HookListener, Guid> hookIds = [];
-    private static readonly bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-
     private static readonly SubscriberRouter<HookListener, GameHooksService> router = new(
         onFirst: hookName => hookIds[hookName] = HookFunction(hookName),
         onLast: hookName =>
@@ -72,10 +69,6 @@ internal static partial class GameHooksPublisher
     internal static void AddHookListener( HookListener hookName, GameHooksService owner ) => router.Add(hookName, owner);
 
     internal static void RemoveHookListener( HookListener hookName, GameHooksService owner ) => router.Remove(hookName, owner);
-
-    internal static void AddHookListener( HookListener hookName ) => router.AddExternal(hookName);
-
-    internal static void RemoveHookListener( HookListener hookName ) => router.RemoveExternal(hookName);
 
     internal static Guid HookFunction( HookListener hookName )
     {

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class CAnimGraphDoc_MotionItemImpl : SchemaClass, CAnimGraphDoc
 {
     public CAnimGraphDoc_MotionItemImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamManagerOffset = -1;
+    internal static readonly LazySchema _ParamManagerOffset = new(0x8D5A8D3FF50B25C9);
     private CAnimGraphDoc_MotionParameterManagerImpl? _ParamManagerInstance;
 
     public CAnimGraphDoc_MotionParameterManager ParamManager
     {
         get
         {
-            if (_ParamManagerOffset == -1) _ParamManagerOffset = Schema.GetOffset(0x8D5A8D3FF50B25C9);
             var instance = _ParamManagerInstance ??= new CAnimGraphDoc_MotionParameterManagerImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamManagerOffset);
+            instance.DangerousSetHandle(_Handle + _ParamManagerOffset.Value);
             return instance;
         }
     }
-    private static nint _BlockSpansOffset = -1;
+    internal static readonly LazySchema _BlockSpansOffset = new(0x8D5A8D3F44892E43);
 
     public ref CUtlVector<SchemaUntypedField> BlockSpans
     {
         get
         {
-            if (_BlockSpansOffset == -1) _BlockSpansOffset = Schema.GetOffset(0x8D5A8D3F44892E43);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_BlockSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_BlockSpansOffset.Value);
         }
     }
-    private static nint _TagSpansOffset = -1;
+    internal static readonly LazySchema _TagSpansOffset = new(0x8D5A8D3FA56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
         get
         {
-            if (_TagSpansOffset == -1) _TagSpansOffset = Schema.GetOffset(0x8D5A8D3FA56106AC);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static nint _ParamSpansOffset = -1;
+    internal static readonly LazySchema _ParamSpansOffset = new(0x8D5A8D3FDAC91553);
 
     public ref CUtlVector<SchemaUntypedField> ParamSpans
     {
         get
         {
-            if (_ParamSpansOffset == -1) _ParamSpansOffset = Schema.GetOffset(0x8D5A8D3FDAC91553);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParamSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParamSpansOffset.Value);
         }
     }
-    private static nint _LoopOffset = -1;
+    internal static readonly LazySchema _LoopOffset = new(0x8D5A8D3FC668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0x8D5A8D3FC668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
 

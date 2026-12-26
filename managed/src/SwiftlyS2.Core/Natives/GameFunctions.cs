@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
-using Spectre.Console;
 using SwiftlyS2.Core.Memory;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.SchemaDefinitions;
@@ -11,7 +11,6 @@ internal static class GameFunctions
 {
     private static nint entitySystemPtr = 0;
     private static nint soundSystemPtr = 0;
-    private static readonly bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
 
     public static unsafe delegate* unmanaged< CTakeDamageInfo*, nint, nint, nint, Vector*, Vector*, float, int, int, void*, void > pCTakeDamageInfo_Constructor;
     public static unsafe delegate* unmanaged< nint, CTakeDamageInfo*, CTakeDamageResult*, void > pTakeDamage;
@@ -33,6 +32,7 @@ internal static class GameFunctions
     public static unsafe delegate* unmanaged< nint, nint, void > pCBaseEntityDispatchSpawn;
     public static unsafe delegate* unmanaged< nint, void > pUtilRemove;
     public static unsafe delegate* unmanaged< nint, nint, nint, nint, nint, void > pCEntityInstaceAcceptInput;
+    public static unsafe delegate* unmanaged< nint, int, void > pChangeTeam;
     public static unsafe delegate* unmanaged< nint, int, void > pSwitchTeam;
     public static unsafe delegate* unmanaged< nint, int, nint*, nint*, nint*, void > pCCSCustomHudLayoutSetDialogVariableStringForPlayer;
     public static unsafe delegate* unmanaged< nint, int, nint*, nint*, void > pCCSCustomHudLayoutRemoveDialogVariableStringForPlayer;
@@ -54,7 +54,6 @@ internal static class GameFunctions
     public static int RespawnOffset { get; private set; }
     public static int GetViewVectorsOffset { get; private set; }
     public static int GoToIntermissionOffset { get; private set; }
-    public static int ChangeTeamOffset { get; private set; }
     public static int TakeGuidOffset { get; private set; }
     public static int TraceShapeOffset { get; private set; }
 
@@ -89,7 +88,6 @@ internal static class GameFunctions
             RespawnOffset = NativeOffsets.Fetch("CCSPlayerController::Respawn");
             GetViewVectorsOffset = NativeOffsets.Fetch("CGameRules::GetViewVectors");
             GoToIntermissionOffset = NativeOffsets.Fetch("CGameRules::GoToIntermission");
-            ChangeTeamOffset = NativeOffsets.Fetch("CCSPlayerController::ChangeTeam");
             TakeGuidOffset = NativeOffsets.Fetch("CSoundSystem::TakeGuid");
             TraceShapeOffset = NativeOffsets.Fetch("CNavPhysicsInterface::TraceShape");
 
@@ -106,6 +104,7 @@ internal static class GameFunctions
             pCHEGrenadeProjectileEmitGrenade = (delegate* unmanaged< Vector*, QAngle*, Vector*, Vector*, nint, uint, nint >)NativeSignatures.Fetch("CHEGrenadeProjectile::EmitGrenade");
             pCDecoyProjectileEmitGrenade = (delegate* unmanaged< Vector*, QAngle*, Vector*, Vector*, nint, uint, nint >)NativeSignatures.Fetch("CDecoyProjectile::EmitGrenade");
             pCMolotovProjectileEmitGrenade = (delegate* unmanaged< Vector*, QAngle*, Vector*, Vector*, nint, uint, nint >)NativeSignatures.Fetch("CMolotovProjectile::EmitGrenade");
+            pChangeTeam = (delegate* unmanaged< nint, int, void >)NativeSignatures.Fetch("CCSPlayerController::ChangeTeam");
             pSwitchTeam = (delegate* unmanaged< nint, int, void >)NativeSignatures.Fetch("CCSPlayerController::SwitchTeam");
 
             pCEntitySystemAddEntityIOEvent = (delegate* unmanaged< nint, nint, nint, nint, nint, nint, float, nint, nint, void >)NativeSignatures.Fetch("CEntitySystem::AddEntityIOEvent");
@@ -121,7 +120,7 @@ internal static class GameFunctions
             pCCSCustomHudLayoutSetHasClass = (delegate* unmanaged< nint, nint*, nint*, uint, void >)NativeSignatures.Fetch("CCSCustomHudLayout::SetHasClass");
             pCCSCustomHudLayoutSetInputCaptureEnabled = (delegate* unmanaged< nint, int, byte, void >)NativeSignatures.Fetch("CCSCustomHudLayout::SetInputCaptureEnabled");
 
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 pTerminateRoundWindows = (delegate* unmanaged< nint, float, uint, nint, void >)NativeSignatures.Fetch("CGameRules::TerminateRound");
             }
@@ -186,7 +185,7 @@ internal static class GameFunctions
         CheckPtr(gameRules, nameof(gameRules));
         unsafe
         {
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 pTerminateRoundWindows(gameRules, delay, reason, teamId > 0 ? (nint)(&teamId) : 0);
             }
@@ -302,7 +301,7 @@ internal static class GameFunctions
         {
             CheckPtr(pTrace, nameof(pTrace));
             // FUCK YOU WINDOWS
-            if (IsWindows || Is16Aligned(pTrace))
+            if (RuntimeInfo.IsWindows || Is16Aligned(pTrace))
             {
                 pTraceShape(0, ray, &vecStart, &vecEnd, pFilter, pTrace);
             }
@@ -344,7 +343,6 @@ internal static class GameFunctions
         unsafe
         {
             CheckPtr(controller, nameof(controller));
-            var pChangeTeam = (delegate* unmanaged< nint, int, void >)GetVirtualFunction(controller, ChangeTeamOffset);
             pChangeTeam(controller, (int)team);
         }
     }
@@ -688,7 +686,7 @@ internal static class GameFunctions
         CheckPtr(soundSystemPtr, nameof(soundSystemPtr));
 
         uint guid;
-        if (IsWindows)
+        if (RuntimeInfo.IsWindows)
         {
             var pTakeGuid = (delegate* unmanaged< nint, uint*, void >)GetVirtualFunction(soundSystemPtr, TakeGuidOffset);
             pTakeGuid(soundSystemPtr, &guid);

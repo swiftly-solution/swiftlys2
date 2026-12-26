@@ -13,29 +13,29 @@ internal class ProtoFlattenedSerializerField_tImpl : TypedProtobuf<ProtoFlattene
     }
 
     public int VarTypeSym
-    { get => Accessor.GetInt32("var_type_sym"); set => Accessor.SetInt32("var_type_sym", value); }
+    { get => Accessor.GetInt32(1 /* var_type_sym */); set => Accessor.SetInt32(1 /* var_type_sym */, value); }
     public int VarNameSym
-    { get => Accessor.GetInt32("var_name_sym"); set => Accessor.SetInt32("var_name_sym", value); }
+    { get => Accessor.GetInt32(2 /* var_name_sym */); set => Accessor.SetInt32(2 /* var_name_sym */, value); }
     public int BitCount
-    { get => Accessor.GetInt32("bit_count"); set => Accessor.SetInt32("bit_count", value); }
+    { get => Accessor.GetInt32(3 /* bit_count */); set => Accessor.SetInt32(3 /* bit_count */, value); }
     public float LowValue
-    { get => Accessor.GetFloat("low_value"); set => Accessor.SetFloat("low_value", value); }
+    { get => Accessor.GetFloat(4 /* low_value */); set => Accessor.SetFloat(4 /* low_value */, value); }
     public float HighValue
-    { get => Accessor.GetFloat("high_value"); set => Accessor.SetFloat("high_value", value); }
+    { get => Accessor.GetFloat(5 /* high_value */); set => Accessor.SetFloat(5 /* high_value */, value); }
     public int EncodeFlags
-    { get => Accessor.GetInt32("encode_flags"); set => Accessor.SetInt32("encode_flags", value); }
+    { get => Accessor.GetInt32(6 /* encode_flags */); set => Accessor.SetInt32(6 /* encode_flags */, value); }
     public int FieldSerializerNameSym
-    { get => Accessor.GetInt32("field_serializer_name_sym"); set => Accessor.SetInt32("field_serializer_name_sym", value); }
+    { get => Accessor.GetInt32(7 /* field_serializer_name_sym */); set => Accessor.SetInt32(7 /* field_serializer_name_sym */, value); }
     public int FieldSerializerVersion
-    { get => Accessor.GetInt32("field_serializer_version"); set => Accessor.SetInt32("field_serializer_version", value); }
+    { get => Accessor.GetInt32(8 /* field_serializer_version */); set => Accessor.SetInt32(8 /* field_serializer_version */, value); }
     public int SendNodeSym
-    { get => Accessor.GetInt32("send_node_sym"); set => Accessor.SetInt32("send_node_sym", value); }
+    { get => Accessor.GetInt32(9 /* send_node_sym */); set => Accessor.SetInt32(9 /* send_node_sym */, value); }
     public int VarEncoderSym
-    { get => Accessor.GetInt32("var_encoder_sym"); set => Accessor.SetInt32("var_encoder_sym", value); }
+    { get => Accessor.GetInt32(10 /* var_encoder_sym */); set => Accessor.SetInt32(10 /* var_encoder_sym */, value); }
     public IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t_polymorphic_field_t> PolymorphicTypes
-    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t_polymorphic_field_t>(Accessor, "polymorphic_types"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t_polymorphic_field_t>(Accessor, 11 /* polymorphic_types */); }
     public int VarSerializerSym
-    { get => Accessor.GetInt32("var_serializer_sym"); set => Accessor.SetInt32("var_serializer_sym", value); }
+    { get => Accessor.GetInt32(12 /* var_serializer_sym */); set => Accessor.SetInt32(12 /* var_serializer_sym */, value); }
     public ProtoFlattenedSerializerField_t_proto_enum_info_t VarEnumInfo
-    { get => new ProtoFlattenedSerializerField_t_proto_enum_info_tImpl(NativeNetMessages.GetNestedMessage(Address, "var_enum_info"), false); }
-}
+    { get => new ProtoFlattenedSerializerField_t_proto_enum_info_tImpl(NativeNetMessages.GetNestedMessage(Address, 13 /* var_enum_info */), false); }
+}

@@ -19,9 +19,9 @@ internal class EventDemoSkipImpl : GameEvent<EventDemoSkip>, EventDemoSkip
 
     // current playback tick
     public int PlaybackTick
-    { get => Accessor.GetInt32("playback_tick"); set => Accessor.SetInt32("playback_tick", value); }
+    { get => Accessor.GetInt32(0xFF1C082Eu /* playback_tick */); set => Accessor.SetInt32(0xFF1C082Eu /* playback_tick */, value); }
 
     // tick we're going to
     public int SkiptoTick
-    { get => Accessor.GetInt32("skipto_tick"); set => Accessor.SetInt32("skipto_tick", value); }
+    { get => Accessor.GetInt32(0xEA3D9FE6u /* skipto_tick */); set => Accessor.SetInt32(0xEA3D9FE6u /* skipto_tick */, value); }
 }

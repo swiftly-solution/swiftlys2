@@ -13,9 +13,9 @@ internal class CCLCMsg_VoiceDataImpl : NetMessage<CCLCMsg_VoiceData>, CCLCMsg_Vo
     }
 
     public CMsgVoiceAudio Audio
-    { get => new CMsgVoiceAudioImpl(NativeNetMessages.GetNestedMessage(Address, "audio"), false); }
+    { get => new CMsgVoiceAudioImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* audio */), false); }
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(2 /* xuid */); set => Accessor.SetUInt64(2 /* xuid */, value); }
     public uint Tick
-    { get => Accessor.GetUInt32("tick"); set => Accessor.SetUInt32("tick", value); }
-}
+    { get => Accessor.GetUInt32(3 /* tick */); set => Accessor.SetUInt32(3 /* tick */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_RandomAlphaWindowThresholdImpl : CParticleFunction
 {
     public C_INIT_RandomAlphaWindowThresholdImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    internal static readonly LazySchema _MinOffset = new(0x68DB6A2E3B1A5649);
 
     public ref float Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x68DB6A2E3B1A5649);
-            return ref _Handle.AsRef<float>(_MinOffset);
+            return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    internal static readonly LazySchema _MaxOffset = new(0x68DB6A2E2D06B887);
 
     public ref float Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x68DB6A2E2D06B887);
-            return ref _Handle.AsRef<float>(_MaxOffset);
+            return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
-    private static nint _ExponentOffset = -1;
+    internal static readonly LazySchema _ExponentOffset = new(0x68DB6A2E20A7BCBC);
 
     public ref float Exponent
     {
         get
         {
-            if (_ExponentOffset == -1) _ExponentOffset = Schema.GetOffset(0x68DB6A2E20A7BCBC);
-            return ref _Handle.AsRef<float>(_ExponentOffset);
+            return ref _Handle.AsRef<float>(_ExponentOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemDefuserActivateThink()
     {
-        CItemDefuserActivateThinkHookGuid = CItemDefuserActivateThinkGetUnmanagedFunction().AddHook(next => (a1) => CItemDefuserActivateThinkPipeline(a1, () => next()(a1)));
+        CItemDefuserActivateThinkHookGuid = CItemDefuserActivateThinkGetUnmanagedFunction().AddHook(next => (a1) => CItemDefuserActivateThinkPipeline(a1, next));
         return CItemDefuserActivateThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemDefuserActivateThinkPipeline(nint a1, Action callOriginal)
+    private static void CItemDefuserActivateThinkPipeline(nint a1, Func<CItemDefuserActivateThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CItemDefuser>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CItemDefuser ?? Helper.AsSchema<CItemDefuser>(a1);
 
             var preCtx = new CItemDefuserActivateThinkPreContext { SchemaObject = schemaObject };
             InvokeCItemDefuserActivateThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemDefuserActivateThinkPostContext { SchemaObject = schemaObject };
             InvokeCItemDefuserActivateThinkPost(ref postCtx);

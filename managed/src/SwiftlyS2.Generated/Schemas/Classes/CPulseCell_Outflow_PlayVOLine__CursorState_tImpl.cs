@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_Outflow_PlayVOLine__CursorState_tImpl : Schema
 {
     public CPulseCell_Outflow_PlayVOLine__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SceneInstanceOffset = -1;
+    internal static readonly LazySchema _SceneInstanceOffset = new(0x9C2DCC0EC967C210);
 
     public ref CHandle<CBaseEntity> SceneInstance
     {
         get
         {
-            if (_SceneInstanceOffset == -1) _SceneInstanceOffset = Schema.GetOffset(0x9C2DCC0EC967C210);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SceneInstanceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SceneInstanceOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,35 +17,32 @@ internal partial class CHintMessageQueueImpl : SchemaClass, CHintMessageQueue
 {
     public CHintMessageQueueImpl(nint handle) : base(handle) { }
 
-    private static nint _TmMessageEndOffset = -1;
+    internal static readonly LazySchema _TmMessageEndOffset = new(0xBE13489745AC0F6);
 
     public ref float TmMessageEnd
     {
         get
         {
-            if (_TmMessageEndOffset == -1) _TmMessageEndOffset = Schema.GetOffset(0xBE13489745AC0F6);
-            return ref _Handle.AsRef<float>(_TmMessageEndOffset);
+            return ref _Handle.AsRef<float>(_TmMessageEndOffset.Value);
         }
     }
-    private static nint _MessagesOffset = -1;
+    internal static readonly LazySchema _MessagesOffset = new(0xBE134896139CC55);
 
     public ref CUtlVector<PointerTo<CHintMessage>> Messages
     {
         get
         {
-            if (_MessagesOffset == -1) _MessagesOffset = Schema.GetOffset(0xBE134896139CC55);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CHintMessage>>>(_MessagesOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CHintMessage>>>(_MessagesOffset.Value);
         }
     }
-    private static nint _PlayerControllerOffset = -1;
+    internal static readonly LazySchema _PlayerControllerOffset = new(0xBE13489DCE6762E);
     private CBasePlayerControllerImpl? _PlayerControllerInstance;
 
     public CBasePlayerController? PlayerController
     {
         get
         {
-            if (_PlayerControllerOffset == -1) _PlayerControllerOffset = Schema.GetOffset(0xBE13489DCE6762E);
-            var ptr = _Handle.Read<nint>(_PlayerControllerOffset);
+            var ptr = _Handle.Read<nint>(_PlayerControllerOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _PlayerControllerInstance ??= new CBasePlayerControllerImpl(0);
             instance.DangerousSetHandle(ptr);

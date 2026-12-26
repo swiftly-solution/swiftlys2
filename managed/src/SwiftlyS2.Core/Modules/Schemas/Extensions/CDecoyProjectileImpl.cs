@@ -19,6 +19,6 @@ internal partial class CDecoyProjectileImpl : CDecoyProjectile
         CBasePlayerPawn? owner )
     {
         NativeBinding.ThrowIfNonMainThread();
-        return SchedulerManager.QueueOrNow(() => EmitGrenade(pos, angle, velocity, owner));
+        return SchedulerManager.QueueOrNow((pos, angle, velocity, owner), static s => EmitGrenade(s.pos, s.angle, s.velocity, s.owner));
     }
 }

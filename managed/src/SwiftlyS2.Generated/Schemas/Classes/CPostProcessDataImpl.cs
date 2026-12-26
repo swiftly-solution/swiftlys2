@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPostProcessDataImpl : SchemaClass, CPostProcessData
 {
     public CPostProcessDataImpl(nint handle) : base(handle) { }
 
-    private static nint _LayersOffset = -1;
+    internal static readonly LazySchema _LayersOffset = new(0x22D07D192B20A1FF);
 
     public ref CUtlVector<PointerTo<CColorCorrectionLayer>> Layers
     {
         get
         {
-            if (_LayersOffset == -1) _LayersOffset = Schema.GetOffset(0x22D07D192B20A1FF);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CColorCorrectionLayer>>>(_LayersOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CColorCorrectionLayer>>>(_LayersOffset.Value);
         }
     }
 

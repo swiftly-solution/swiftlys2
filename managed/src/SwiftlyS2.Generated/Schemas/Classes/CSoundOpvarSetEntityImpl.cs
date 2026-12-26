@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,104 +17,92 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
 {
     public CSoundOpvarSetEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _StackNameOffset = -1;
+    internal static readonly LazySchema _StackNameOffset = new(0xAF468F963B3E9CD4);
 
     public string StackName
     {
         get
         {
-            if (_StackNameOffset == -1) _StackNameOffset = Schema.GetOffset(0xAF468F963B3E9CD4);
-            return Schema.GetString(_Handle.Read<nint>(_StackNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StackNameOffset.Value));
         }
         set
         {
-            if (_StackNameOffset == -1) _StackNameOffset = Schema.GetOffset(0xAF468F963B3E9CD4);
-            Schema.SetString(_Handle, _StackNameOffset, value);
+            Schema.SetString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static nint _OperatorNameOffset = -1;
+    internal static readonly LazySchema _OperatorNameOffset = new(0xAF468F96F6140996);
 
     public string OperatorName
     {
         get
         {
-            if (_OperatorNameOffset == -1) _OperatorNameOffset = Schema.GetOffset(0xAF468F96F6140996);
-            return Schema.GetString(_Handle.Read<nint>(_OperatorNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_OperatorNameOffset.Value));
         }
         set
         {
-            if (_OperatorNameOffset == -1) _OperatorNameOffset = Schema.GetOffset(0xAF468F96F6140996);
-            Schema.SetString(_Handle, _OperatorNameOffset, value);
+            Schema.SetString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static nint _OpvarNameOffset = -1;
+    internal static readonly LazySchema _OpvarNameOffset = new(0xAF468F962CAEFF3C);
 
     public string OpvarName
     {
         get
         {
-            if (_OpvarNameOffset == -1) _OpvarNameOffset = Schema.GetOffset(0xAF468F962CAEFF3C);
-            return Schema.GetString(_Handle.Read<nint>(_OpvarNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_OpvarNameOffset.Value));
         }
         set
         {
-            if (_OpvarNameOffset == -1) _OpvarNameOffset = Schema.GetOffset(0xAF468F962CAEFF3C);
-            Schema.SetString(_Handle, _OpvarNameOffset, value);
+            Schema.SetString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static nint _OpvarTypeOffset = -1;
+    internal static readonly LazySchema _OpvarTypeOffset = new(0xAF468F96752C1313);
 
     public ref int OpvarType
     {
         get
         {
-            if (_OpvarTypeOffset == -1) _OpvarTypeOffset = Schema.GetOffset(0xAF468F96752C1313);
-            return ref _Handle.AsRef<int>(_OpvarTypeOffset);
+            return ref _Handle.AsRef<int>(_OpvarTypeOffset.Value);
         }
     }
-    private static nint _OpvarIndexOffset = -1;
+    internal static readonly LazySchema _OpvarIndexOffset = new(0xAF468F962482CE01);
 
     public ref int OpvarIndex
     {
         get
         {
-            if (_OpvarIndexOffset == -1) _OpvarIndexOffset = Schema.GetOffset(0xAF468F962482CE01);
-            return ref _Handle.AsRef<int>(_OpvarIndexOffset);
+            return ref _Handle.AsRef<int>(_OpvarIndexOffset.Value);
         }
     }
-    private static nint _OpvarValueOffset = -1;
+    internal static readonly LazySchema _OpvarValueOffset = new(0xAF468F96D0681AAE);
 
     public ref float OpvarValue
     {
         get
         {
-            if (_OpvarValueOffset == -1) _OpvarValueOffset = Schema.GetOffset(0xAF468F96D0681AAE);
-            return ref _Handle.AsRef<float>(_OpvarValueOffset);
+            return ref _Handle.AsRef<float>(_OpvarValueOffset.Value);
         }
     }
-    private static nint _OpvarValueStringOffset = -1;
+    internal static readonly LazySchema _OpvarValueStringOffset = new(0xAF468F96D2422B1D);
 
     public string OpvarValueString
     {
         get
         {
-            if (_OpvarValueStringOffset == -1) _OpvarValueStringOffset = Schema.GetOffset(0xAF468F96D2422B1D);
-            return Schema.GetString(_Handle.Read<nint>(_OpvarValueStringOffset));
+            return Schema.GetString(_Handle.Read<nint>(_OpvarValueStringOffset.Value));
         }
         set
         {
-            if (_OpvarValueStringOffset == -1) _OpvarValueStringOffset = Schema.GetOffset(0xAF468F96D2422B1D);
-            Schema.SetString(_Handle, _OpvarValueStringOffset, value);
+            Schema.SetString(_Handle, _OpvarValueStringOffset.Value, value);
         }
     }
-    private static nint _SetOnSpawnOffset = -1;
+    internal static readonly LazySchema _SetOnSpawnOffset = new(0xAF468F96749B637D);
 
     public ref bool SetOnSpawn
     {
         get
         {
-            if (_SetOnSpawnOffset == -1) _SetOnSpawnOffset = Schema.GetOffset(0xAF468F96749B637D);
-            return ref _Handle.AsRef<bool>(_SetOnSpawnOffset);
+            return ref _Handle.AsRef<bool>(_SetOnSpawnOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CFloatAnimParameterImpl : CConcreteAnimParameterImpl, CFl
 {
     public CFloatAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0x6CE7934089D370B3);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x6CE7934089D370B3);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _MinValueOffset = -1;
+    internal static readonly LazySchema _MinValueOffset = new(0x6CE79340AD86BD50);
 
     public ref float MinValue
     {
         get
         {
-            if (_MinValueOffset == -1) _MinValueOffset = Schema.GetOffset(0x6CE79340AD86BD50);
-            return ref _Handle.AsRef<float>(_MinValueOffset);
+            return ref _Handle.AsRef<float>(_MinValueOffset.Value);
         }
     }
-    private static nint _MaxValueOffset = -1;
+    internal static readonly LazySchema _MaxValueOffset = new(0x6CE79340DB7358B2);
 
     public ref float MaxValue
     {
         get
         {
-            if (_MaxValueOffset == -1) _MaxValueOffset = Schema.GetOffset(0x6CE79340DB7358B2);
-            return ref _Handle.AsRef<float>(_MaxValueOffset);
+            return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static nint _InterpolateOffset = -1;
+    internal static readonly LazySchema _InterpolateOffset = new(0x6CE79340F6607650);
 
     public ref bool Interpolate
     {
         get
         {
-            if (_InterpolateOffset == -1) _InterpolateOffset = Schema.GetOffset(0x6CE79340F6607650);
-            return ref _Handle.AsRef<bool>(_InterpolateOffset);
+            return ref _Handle.AsRef<bool>(_InterpolateOffset.Value);
         }
     }
 

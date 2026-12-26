@@ -13,17 +13,17 @@ internal class CSOPersonaDataPublicImpl : TypedProtobuf<CSOPersonaDataPublic>, C
     }
 
     public int PlayerLevel
-    { get => Accessor.GetInt32("player_level"); set => Accessor.SetInt32("player_level", value); }
+    { get => Accessor.GetInt32(1 /* player_level */); set => Accessor.SetInt32(1 /* player_level */, value); }
     public PlayerCommendationInfo Commendation
-    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, "commendation"), false); }
+    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* commendation */), false); }
     public bool ElevatedState
-    { get => Accessor.GetBool("elevated_state"); set => Accessor.SetBool("elevated_state", value); }
+    { get => Accessor.GetBool(3 /* elevated_state */); set => Accessor.SetBool(3 /* elevated_state */, value); }
     public uint XpTrailTimestampRefresh
-    { get => Accessor.GetUInt32("xp_trail_timestamp_refresh"); set => Accessor.SetUInt32("xp_trail_timestamp_refresh", value); }
+    { get => Accessor.GetUInt32(4 /* xp_trail_timestamp_refresh */); set => Accessor.SetUInt32(4 /* xp_trail_timestamp_refresh */, value); }
     public uint XpTrailLevel
-    { get => Accessor.GetUInt32("xp_trail_level"); set => Accessor.SetUInt32("xp_trail_level", value); }
+    { get => Accessor.GetUInt32(5 /* xp_trail_level */); set => Accessor.SetUInt32(5 /* xp_trail_level */, value); }
     public uint ClanId
-    { get => Accessor.GetUInt32("clan_id"); set => Accessor.SetUInt32("clan_id", value); }
+    { get => Accessor.GetUInt32(6 /* clan_id */); set => Accessor.SetUInt32(6 /* clan_id */, value); }
     public string ClanTag
-    { get => Accessor.GetString("clan_tag"); set => Accessor.SetString("clan_tag", value); }
-}
+    { get => Accessor.GetString(7 /* clan_tag */); set => Accessor.SetString(7 /* clan_tag */, value); }
+}

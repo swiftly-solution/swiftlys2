@@ -18,17 +18,17 @@ internal class EventTeamchangePendingImpl : GameEvent<EventTeamchangePending>, E
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public byte ToTeam
-    { get => (byte)Accessor.GetInt32("toteam"); set => Accessor.SetInt32("toteam", value); }
+    { get => (byte)Accessor.GetInt32(0x957C565Eu /* toteam */); set => Accessor.SetInt32(0x957C565Eu /* toteam */, value); }
 }

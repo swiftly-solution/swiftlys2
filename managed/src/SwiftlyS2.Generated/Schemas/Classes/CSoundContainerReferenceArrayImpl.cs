@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CSoundContainerReferenceArrayImpl : SchemaClass, CSoundCo
 {
     public CSoundContainerReferenceArrayImpl(nint handle) : base(handle) { }
 
-    private static nint _UseReferenceOffset = -1;
+    internal static readonly LazySchema _UseReferenceOffset = new(0x80FA0E8A45BCD5C9);
 
     public ref bool UseReference
     {
         get
         {
-            if (_UseReferenceOffset == -1) _UseReferenceOffset = Schema.GetOffset(0x80FA0E8A45BCD5C9);
-            return ref _Handle.AsRef<bool>(_UseReferenceOffset);
+            return ref _Handle.AsRef<bool>(_UseReferenceOffset.Value);
         }
     }
-    private static nint _SoundsOffset = -1;
+    internal static readonly LazySchema _SoundsOffset = new(0x80FA0E8ABD919645);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>> Sounds
     {
         get
         {
-            if (_SoundsOffset == -1) _SoundsOffset = Schema.GetOffset(0x80FA0E8ABD919645);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>>(_SoundsOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>>(_SoundsOffset.Value);
         }
     }
-    private static nint _Sounds1Offset = -1;
+    internal static readonly LazySchema _Sounds1Offset = new(0x80FA0E8AAA82BE1F);
 
     public ref CUtlVector<PointerTo<CVoiceContainerBase>> Sounds1
     {
         get
         {
-            if (_Sounds1Offset == -1) _Sounds1Offset = Schema.GetOffset(0x80FA0E8AAA82BE1F);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CVoiceContainerBase>>>(_Sounds1Offset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CVoiceContainerBase>>>(_Sounds1Offset.Value);
         }
     }
 

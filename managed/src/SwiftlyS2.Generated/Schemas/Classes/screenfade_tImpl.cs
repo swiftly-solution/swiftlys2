@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class screenfade_tImpl : SchemaClass, screenfade_t
 {
     public screenfade_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SpeedOffset = -1;
+    internal static readonly LazySchema _SpeedOffset = new(0x613989A40A6B8020);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x613989A40A6B8020);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _EndOffset = -1;
+    internal static readonly LazySchema _EndOffset = new(0x613989A4CF93764A);
 
     public ref float End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0x613989A4CF93764A);
-            return ref _Handle.AsRef<float>(_EndOffset);
+            return ref _Handle.AsRef<float>(_EndOffset.Value);
         }
     }
-    private static nint _ResetOffset = -1;
+    internal static readonly LazySchema _ResetOffset = new(0x613989A40AC8A560);
 
     public ref float Reset
     {
         get
         {
-            if (_ResetOffset == -1) _ResetOffset = Schema.GetOffset(0x613989A40AC8A560);
-            return ref _Handle.AsRef<float>(_ResetOffset);
+            return ref _Handle.AsRef<float>(_ResetOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0x613989A4D7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x613989A4D7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x613989A44222EBCC);
 
     public ref int Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x613989A44222EBCC);
-            return ref _Handle.AsRef<int>(_FlagsOffset);
+            return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
 

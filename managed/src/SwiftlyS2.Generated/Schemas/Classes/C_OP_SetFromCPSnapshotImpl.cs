@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,154 +17,140 @@ internal partial class C_OP_SetFromCPSnapshotImpl : CParticleFunctionOperatorImp
 {
     public C_OP_SetFromCPSnapshotImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x5B4435183F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x5B4435183F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _StrSnapshotSubsetOffset = -1;
+    internal static readonly LazySchema _StrSnapshotSubsetOffset = new(0x5B443518BD8A8E5E);
 
     public string StrSnapshotSubset
     {
         get
         {
-            if (_StrSnapshotSubsetOffset == -1) _StrSnapshotSubsetOffset = Schema.GetOffset(0x5B443518BD8A8E5E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrSnapshotSubsetOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrSnapshotSubsetOffset.Value));
         }
         set
         {
-            if (_StrSnapshotSubsetOffset == -1) _StrSnapshotSubsetOffset = Schema.GetOffset(0x5B443518BD8A8E5E);
-            Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset, value);
+            Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset.Value, value);
         }
     }
-    private static nint _AttributeToReadOffset = -1;
+    internal static readonly LazySchema _AttributeToReadOffset = new(0x5B443518E0F61F9E);
     private ParticleAttributeIndex_tImpl? _AttributeToReadInstance;
 
     public ParticleAttributeIndex_t AttributeToRead
     {
         get
         {
-            if (_AttributeToReadOffset == -1) _AttributeToReadOffset = Schema.GetOffset(0x5B443518E0F61F9E);
             var instance = _AttributeToReadInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttributeToReadOffset);
+            instance.DangerousSetHandle(_Handle + _AttributeToReadOffset.Value);
             return instance;
         }
     }
-    private static nint _AttributeToWriteOffset = -1;
+    internal static readonly LazySchema _AttributeToWriteOffset = new(0x5B443518389A3CC1);
     private ParticleAttributeIndex_tImpl? _AttributeToWriteInstance;
 
     public ParticleAttributeIndex_t AttributeToWrite
     {
         get
         {
-            if (_AttributeToWriteOffset == -1) _AttributeToWriteOffset = Schema.GetOffset(0x5B443518389A3CC1);
             var instance = _AttributeToWriteInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttributeToWriteOffset);
+            instance.DangerousSetHandle(_Handle + _AttributeToWriteOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalSpaceCPOffset = -1;
+    internal static readonly LazySchema _LocalSpaceCPOffset = new(0x5B443518C8E9CB31);
 
     public ref int LocalSpaceCP
     {
         get
         {
-            if (_LocalSpaceCPOffset == -1) _LocalSpaceCPOffset = Schema.GetOffset(0x5B443518C8E9CB31);
-            return ref _Handle.AsRef<int>(_LocalSpaceCPOffset);
+            return ref _Handle.AsRef<int>(_LocalSpaceCPOffset.Value);
         }
     }
-    private static nint _RandomOffset = -1;
+    internal static readonly LazySchema _RandomOffset = new(0x5B443518D13B9DC2);
 
     public ref bool Random
     {
         get
         {
-            if (_RandomOffset == -1) _RandomOffset = Schema.GetOffset(0x5B443518D13B9DC2);
-            return ref _Handle.AsRef<bool>(_RandomOffset);
+            return ref _Handle.AsRef<bool>(_RandomOffset.Value);
         }
     }
-    private static nint _ReverseOffset = -1;
+    internal static readonly LazySchema _ReverseOffset = new(0x5B443518EA4E22E5);
 
     public ref bool Reverse
     {
         get
         {
-            if (_ReverseOffset == -1) _ReverseOffset = Schema.GetOffset(0x5B443518EA4E22E5);
-            return ref _Handle.AsRef<bool>(_ReverseOffset);
+            return ref _Handle.AsRef<bool>(_ReverseOffset.Value);
         }
     }
-    private static nint _RandomSeedOffset = -1;
+    internal static readonly LazySchema _RandomSeedOffset = new(0x5B4435186388F067);
 
     public ref int RandomSeed
     {
         get
         {
-            if (_RandomSeedOffset == -1) _RandomSeedOffset = Schema.GetOffset(0x5B4435186388F067);
-            return ref _Handle.AsRef<int>(_RandomSeedOffset);
+            return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static nint _SnapShotStartPointOffset = -1;
+    internal static readonly LazySchema _SnapShotStartPointOffset = new(0x5B443518A7DF116B);
     private CParticleCollectionFloatInputImpl? _SnapShotStartPointInstance;
 
     public CParticleCollectionFloatInput SnapShotStartPoint
     {
         get
         {
-            if (_SnapShotStartPointOffset == -1) _SnapShotStartPointOffset = Schema.GetOffset(0x5B443518A7DF116B);
             var instance = _SnapShotStartPointInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SnapShotStartPointOffset);
+            instance.DangerousSetHandle(_Handle + _SnapShotStartPointOffset.Value);
             return instance;
         }
     }
-    private static nint _SnapShotIncrementOffset = -1;
+    internal static readonly LazySchema _SnapShotIncrementOffset = new(0x5B443518C1AED602);
     private CParticleCollectionFloatInputImpl? _SnapShotIncrementInstance;
 
     public CParticleCollectionFloatInput SnapShotIncrement
     {
         get
         {
-            if (_SnapShotIncrementOffset == -1) _SnapShotIncrementOffset = Schema.GetOffset(0x5B443518C1AED602);
             var instance = _SnapShotIncrementInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SnapShotIncrementOffset);
+            instance.DangerousSetHandle(_Handle + _SnapShotIncrementOffset.Value);
             return instance;
         }
     }
-    private static nint _InterpolationOffset = -1;
+    internal static readonly LazySchema _InterpolationOffset = new(0x5B443518CF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
     {
         get
         {
-            if (_InterpolationOffset == -1) _InterpolationOffset = Schema.GetOffset(0x5B443518CF55B987);
             var instance = _InterpolationInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InterpolationOffset);
+            instance.DangerousSetHandle(_Handle + _InterpolationOffset.Value);
             return instance;
         }
     }
-    private static nint _SubSampleOffset = -1;
+    internal static readonly LazySchema _SubSampleOffset = new(0x5B4435185021E837);
 
     public ref bool SubSample
     {
         get
         {
-            if (_SubSampleOffset == -1) _SubSampleOffset = Schema.GetOffset(0x5B4435185021E837);
-            return ref _Handle.AsRef<bool>(_SubSampleOffset);
+            return ref _Handle.AsRef<bool>(_SubSampleOffset.Value);
         }
     }
-    private static nint _PrevOffset = -1;
+    internal static readonly LazySchema _PrevOffset = new(0x5B4435189E5B9F10);
 
     public ref bool Prev
     {
         get
         {
-            if (_PrevOffset == -1) _PrevOffset = Schema.GetOffset(0x5B4435189E5B9F10);
-            return ref _Handle.AsRef<bool>(_PrevOffset);
+            return ref _Handle.AsRef<bool>(_PrevOffset.Value);
         }
     }
 

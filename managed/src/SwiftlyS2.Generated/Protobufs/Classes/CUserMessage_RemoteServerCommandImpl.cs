@@ -13,9 +13,9 @@ internal class CUserMessage_RemoteServerCommandImpl : NetMessage<CUserMessage_Re
     }
 
     public CUserMessage_RemoteServerCommand_ECommand Command
-    { get => (CUserMessage_RemoteServerCommand_ECommand)Accessor.GetInt32("command"); set => Accessor.SetInt32("command", (int)value); }
+    { get => (CUserMessage_RemoteServerCommand_ECommand)Accessor.GetInt32(1 /* command */); set => Accessor.SetInt32(1 /* command */, (int)value); }
     public string Convar
-    { get => Accessor.GetString("convar"); set => Accessor.SetString("convar", value); }
+    { get => Accessor.GetString(2 /* convar */); set => Accessor.SetString(2 /* convar */, value); }
     public string Value
-    { get => Accessor.GetString("value"); set => Accessor.SetString("value", value); }
-}
+    { get => Accessor.GetString(3 /* value */); set => Accessor.SetString(3 /* value */, value); }
+}

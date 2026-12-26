@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CSoundEventParameterImpl : CBaseEntityImpl, CSoundEventPa
 {
     public CSoundEventParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamNameOffset = -1;
+    internal static readonly LazySchema _ParamNameOffset = new(0xEFEED49AFF6F4311);
 
     public string ParamName
     {
         get
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0xEFEED49AFF6F4311);
-            return Schema.GetString(_Handle.Read<nint>(_ParamNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ParamNameOffset.Value));
         }
         set
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0xEFEED49AFF6F4311);
-            Schema.SetString(_Handle, _ParamNameOffset, value);
+            Schema.SetString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static nint _FloatValueOffset = -1;
+    internal static readonly LazySchema _FloatValueOffset = new(0xEFEED49A80BDA558);
 
     public ref float FloatValue
     {
         get
         {
-            if (_FloatValueOffset == -1) _FloatValueOffset = Schema.GetOffset(0xEFEED49A80BDA558);
-            return ref _Handle.AsRef<float>(_FloatValueOffset);
+            return ref _Handle.AsRef<float>(_FloatValueOffset.Value);
         }
     }
 

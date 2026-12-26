@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleCont
     }
 
     public uint ValueNameHash
-    { get => Accessor.GetUInt32("value_name_hash"); set => Accessor.SetUInt32("value_name_hash", value); }
+    { get => Accessor.GetUInt32(1 /* value_name_hash */); set => Accessor.SetUInt32(1 /* value_name_hash */, value); }
     public uint EntIndex
-    { get => Accessor.GetUInt32("ent_index"); set => Accessor.SetUInt32("ent_index", value); }
-}
+    { get => Accessor.GetUInt32(2 /* ent_index */); set => Accessor.SetUInt32(2 /* ent_index */, value); }
+}

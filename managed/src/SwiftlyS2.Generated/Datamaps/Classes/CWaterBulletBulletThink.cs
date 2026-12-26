@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCWaterBulletBulletThink()
     {
-        CWaterBulletBulletThinkHookGuid = CWaterBulletBulletThinkGetUnmanagedFunction().AddHook(next => (a1) => CWaterBulletBulletThinkPipeline(a1, () => next()(a1)));
+        CWaterBulletBulletThinkHookGuid = CWaterBulletBulletThinkGetUnmanagedFunction().AddHook(next => (a1) => CWaterBulletBulletThinkPipeline(a1, next));
         return CWaterBulletBulletThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CWaterBulletBulletThinkPipeline(nint a1, Action callOriginal)
+    private static void CWaterBulletBulletThinkPipeline(nint a1, Func<CWaterBulletBulletThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CWaterBullet>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CWaterBullet ?? Helper.AsSchema<CWaterBullet>(a1);
 
             var preCtx = new CWaterBulletBulletThinkPreContext { SchemaObject = schemaObject };
             InvokeCWaterBulletBulletThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CWaterBulletBulletThinkPostContext { SchemaObject = schemaObject };
             InvokeCWaterBulletBulletThinkPost(ref postCtx);

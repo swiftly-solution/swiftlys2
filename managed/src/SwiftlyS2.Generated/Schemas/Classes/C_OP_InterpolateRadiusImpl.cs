@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
 {
     public C_OP_InterpolateRadiusImpl(nint handle) : base(handle) { }
 
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0x1912EFA667FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0x1912EFA667FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _EndTimeOffset = -1;
+    internal static readonly LazySchema _EndTimeOffset = new(0x1912EFA62041DF9D);
 
     public ref float EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0x1912EFA62041DF9D);
-            return ref _Handle.AsRef<float>(_EndTimeOffset);
+            return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static nint _StartScaleOffset = -1;
+    internal static readonly LazySchema _StartScaleOffset = new(0x1912EFA6634567D1);
 
     public ref float StartScale
     {
         get
         {
-            if (_StartScaleOffset == -1) _StartScaleOffset = Schema.GetOffset(0x1912EFA6634567D1);
-            return ref _Handle.AsRef<float>(_StartScaleOffset);
+            return ref _Handle.AsRef<float>(_StartScaleOffset.Value);
         }
     }
-    private static nint _EndScaleOffset = -1;
+    internal static readonly LazySchema _EndScaleOffset = new(0x1912EFA67F017DB6);
 
     public ref float EndScale
     {
         get
         {
-            if (_EndScaleOffset == -1) _EndScaleOffset = Schema.GetOffset(0x1912EFA67F017DB6);
-            return ref _Handle.AsRef<float>(_EndScaleOffset);
+            return ref _Handle.AsRef<float>(_EndScaleOffset.Value);
         }
     }
-    private static nint _EaseInAndOutOffset = -1;
+    internal static readonly LazySchema _EaseInAndOutOffset = new(0x1912EFA6D14612BF);
 
     public ref bool EaseInAndOut
     {
         get
         {
-            if (_EaseInAndOutOffset == -1) _EaseInAndOutOffset = Schema.GetOffset(0x1912EFA6D14612BF);
-            return ref _Handle.AsRef<bool>(_EaseInAndOutOffset);
+            return ref _Handle.AsRef<bool>(_EaseInAndOutOffset.Value);
         }
     }
-    private static nint _BiasOffset = -1;
+    internal static readonly LazySchema _BiasOffset = new(0x1912EFA6E7EF43B6);
 
     public ref float Bias
     {
         get
         {
-            if (_BiasOffset == -1) _BiasOffset = Schema.GetOffset(0x1912EFA6E7EF43B6);
-            return ref _Handle.AsRef<float>(_BiasOffset);
+            return ref _Handle.AsRef<float>(_BiasOffset.Value);
         }
     }
 

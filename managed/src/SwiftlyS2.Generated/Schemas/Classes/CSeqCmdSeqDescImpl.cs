@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,130 +17,118 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
 {
     public CSeqCmdSeqDescImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x8619E10F63D22D49);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x8619E10F63D22D49);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x8619E10FDC74A14C);
     private CSeqSeqDescFlagImpl? _FlagsInstance;
 
     public CSeqSeqDescFlag Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x8619E10FDC74A14C);
             var instance = _FlagsInstance ??= new CSeqSeqDescFlagImpl(0);
-            instance.DangerousSetHandle(_Handle + _FlagsOffset);
+            instance.DangerousSetHandle(_Handle + _FlagsOffset.Value);
             return instance;
         }
     }
-    private static nint _TransitionOffset = -1;
+    internal static readonly LazySchema _TransitionOffset = new(0x8619E10F82B0A282);
     private CSeqTransitionImpl? _TransitionInstance;
 
     public CSeqTransition Transition
     {
         get
         {
-            if (_TransitionOffset == -1) _TransitionOffset = Schema.GetOffset(0x8619E10F82B0A282);
             var instance = _TransitionInstance ??= new CSeqTransitionImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransitionOffset);
+            instance.DangerousSetHandle(_Handle + _TransitionOffset.Value);
             return instance;
         }
     }
-    private static nint _FrameRangeSequenceOffset = -1;
+    internal static readonly LazySchema _FrameRangeSequenceOffset = new(0x8619E10FAE2B7FB6);
 
     public ref short FrameRangeSequence
     {
         get
         {
-            if (_FrameRangeSequenceOffset == -1) _FrameRangeSequenceOffset = Schema.GetOffset(0x8619E10FAE2B7FB6);
-            return ref _Handle.AsRef<short>(_FrameRangeSequenceOffset);
+            return ref _Handle.AsRef<short>(_FrameRangeSequenceOffset.Value);
         }
     }
-    private static nint _FrameCountOffset = -1;
+    internal static readonly LazySchema _FrameCountOffset = new(0x8619E10F1DBCD049);
 
     public ref short FrameCount
     {
         get
         {
-            if (_FrameCountOffset == -1) _FrameCountOffset = Schema.GetOffset(0x8619E10F1DBCD049);
-            return ref _Handle.AsRef<short>(_FrameCountOffset);
+            return ref _Handle.AsRef<short>(_FrameCountOffset.Value);
         }
     }
-    private static nint _FPSOffset = -1;
+    internal static readonly LazySchema _FPSOffset = new(0x8619E10F38CAA4F6);
 
     public ref float FPS
     {
         get
         {
-            if (_FPSOffset == -1) _FPSOffset = Schema.GetOffset(0x8619E10F38CAA4F6);
-            return ref _Handle.AsRef<float>(_FPSOffset);
+            return ref _Handle.AsRef<float>(_FPSOffset.Value);
         }
     }
-    private static nint _SubCyclesOffset = -1;
+    internal static readonly LazySchema _SubCyclesOffset = new(0x8619E10FBA8C5B82);
 
     public ref short SubCycles
     {
         get
         {
-            if (_SubCyclesOffset == -1) _SubCyclesOffset = Schema.GetOffset(0x8619E10FBA8C5B82);
-            return ref _Handle.AsRef<short>(_SubCyclesOffset);
+            return ref _Handle.AsRef<short>(_SubCyclesOffset.Value);
         }
     }
-    private static nint _NumLocalResultsOffset = -1;
+    internal static readonly LazySchema _NumLocalResultsOffset = new(0x8619E10FC4396DD8);
 
     public ref short NumLocalResults
     {
         get
         {
-            if (_NumLocalResultsOffset == -1) _NumLocalResultsOffset = Schema.GetOffset(0x8619E10FC4396DD8);
-            return ref _Handle.AsRef<short>(_NumLocalResultsOffset);
+            return ref _Handle.AsRef<short>(_NumLocalResultsOffset.Value);
         }
     }
-    private static nint _CmdLayerArrayOffset = -1;
+    internal static readonly LazySchema _CmdLayerArrayOffset = new(0x8619E10FA7272079);
 
     public ref CUtlVector<CSeqCmdLayer> CmdLayerArray
     {
         get
         {
-            if (_CmdLayerArrayOffset == -1) _CmdLayerArrayOffset = Schema.GetOffset(0x8619E10FA7272079);
-            return ref _Handle.AsRef<CUtlVector<CSeqCmdLayer>>(_CmdLayerArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqCmdLayer>>(_CmdLayerArrayOffset.Value);
         }
     }
-    private static nint _EventArrayOffset = -1;
+    internal static readonly LazySchema _EventArrayOffset = new(0x8619E10FB9FB599C);
 
     public ref CUtlVector<CAnimEventDefinition> EventArray
     {
         get
         {
-            if (_EventArrayOffset == -1) _EventArrayOffset = Schema.GetOffset(0x8619E10FB9FB599C);
-            return ref _Handle.AsRef<CUtlVector<CAnimEventDefinition>>(_EventArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimEventDefinition>>(_EventArrayOffset.Value);
         }
     }
-    private static nint _ActivityArrayOffset = -1;
+    internal static readonly LazySchema _ActivityArrayOffset = new(0x8619E10F38F0ACE1);
 
     public ref CUtlVector<CAnimActivity> ActivityArray
     {
         get
         {
-            if (_ActivityArrayOffset == -1) _ActivityArrayOffset = Schema.GetOffset(0x8619E10F38F0ACE1);
-            return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset.Value);
         }
     }
-    private static nint _PoseSettingArrayOffset = -1;
+    internal static readonly LazySchema _PoseSettingArrayOffset = new(0x8619E10FD257125D);
 
     public ref CUtlVector<CSeqPoseSetting> PoseSettingArray
     {
         get
         {
-            if (_PoseSettingArrayOffset == -1) _PoseSettingArrayOffset = Schema.GetOffset(0x8619E10FD257125D);
-            return ref _Handle.AsRef<CUtlVector<CSeqPoseSetting>>(_PoseSettingArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqPoseSetting>>(_PoseSettingArrayOffset.Value);
         }
     }
 

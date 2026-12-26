@@ -13,9 +13,9 @@ internal class CSVCMsg_UpdateStringTableImpl : NetMessage<CSVCMsg_UpdateStringTa
     }
 
     public int TableId
-    { get => Accessor.GetInt32("table_id"); set => Accessor.SetInt32("table_id", value); }
+    { get => Accessor.GetInt32(1 /* table_id */); set => Accessor.SetInt32(1 /* table_id */, value); }
     public int NumChangedEntries
-    { get => Accessor.GetInt32("num_changed_entries"); set => Accessor.SetInt32("num_changed_entries", value); }
+    { get => Accessor.GetInt32(2 /* num_changed_entries */); set => Accessor.SetInt32(2 /* num_changed_entries */, value); }
     public byte[] StringData
-    { get => Accessor.GetBytes("string_data"); set => Accessor.SetBytes("string_data", value); }
-}
+    { get => Accessor.GetBytes(3 /* string_data */); set => Accessor.SetBytes(3 /* string_data */, value); }
+}

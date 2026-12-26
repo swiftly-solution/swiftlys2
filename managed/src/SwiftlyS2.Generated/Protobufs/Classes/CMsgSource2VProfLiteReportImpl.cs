@@ -13,9 +13,9 @@ internal class CMsgSource2VProfLiteReportImpl : TypedProtobuf<CMsgSource2VProfLi
     }
 
     public CMsgSource2VProfLiteReportItem Total
-    { get => new CMsgSource2VProfLiteReportItemImpl(NativeNetMessages.GetNestedMessage(Address, "total"), false); }
+    { get => new CMsgSource2VProfLiteReportItemImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* total */), false); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem> Items
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem>(Accessor, "items"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem>(Accessor, 2 /* items */); }
     public uint DiscardedFrames
-    { get => Accessor.GetUInt32("discarded_frames"); set => Accessor.SetUInt32("discarded_frames", value); }
-}
+    { get => Accessor.GetUInt32(3 /* discarded_frames */); set => Accessor.SetUInt32(3 /* discarded_frames */, value); }
+}

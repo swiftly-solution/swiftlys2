@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class C_OP_HSVShiftToCPImpl : CParticleFunctionPreEmissionImpl,
 {
     public C_OP_HSVShiftToCPImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorCPOffset = -1;
+    internal static readonly LazySchema _ColorCPOffset = new(0xA6FD1F901D3D233F);
 
     public ref int ColorCP
     {
         get
         {
-            if (_ColorCPOffset == -1) _ColorCPOffset = Schema.GetOffset(0xA6FD1F901D3D233F);
-            return ref _Handle.AsRef<int>(_ColorCPOffset);
+            return ref _Handle.AsRef<int>(_ColorCPOffset.Value);
         }
     }
-    private static nint _ColorGemEnableCPOffset = -1;
+    internal static readonly LazySchema _ColorGemEnableCPOffset = new(0xA6FD1F907B5C2B7F);
 
     public ref int ColorGemEnableCP
     {
         get
         {
-            if (_ColorGemEnableCPOffset == -1) _ColorGemEnableCPOffset = Schema.GetOffset(0xA6FD1F907B5C2B7F);
-            return ref _Handle.AsRef<int>(_ColorGemEnableCPOffset);
+            return ref _Handle.AsRef<int>(_ColorGemEnableCPOffset.Value);
         }
     }
-    private static nint _OutputCPOffset = -1;
+    internal static readonly LazySchema _OutputCPOffset = new(0xA6FD1F9050DF5703);
 
     public ref int OutputCP
     {
         get
         {
-            if (_OutputCPOffset == -1) _OutputCPOffset = Schema.GetOffset(0xA6FD1F9050DF5703);
-            return ref _Handle.AsRef<int>(_OutputCPOffset);
+            return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static nint _DefaultHSVColorOffset = -1;
+    internal static readonly LazySchema _DefaultHSVColorOffset = new(0xA6FD1F90A7EFB0DE);
 
     public ref Color DefaultHSVColor
     {
         get
         {
-            if (_DefaultHSVColorOffset == -1) _DefaultHSVColorOffset = Schema.GetOffset(0xA6FD1F90A7EFB0DE);
-            return ref _Handle.AsRef<Color>(_DefaultHSVColorOffset);
+            return ref _Handle.AsRef<Color>(_DefaultHSVColorOffset.Value);
         }
     }
 

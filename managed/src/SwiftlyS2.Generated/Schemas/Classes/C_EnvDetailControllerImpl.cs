@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_EnvDetailControllerImpl : C_BaseEntityImpl, C_EnvDetail
 {
     public C_EnvDetailControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeStartDistOffset = -1;
+    internal static readonly LazySchema _FadeStartDistOffset = new(0xE20E08A7FBFACAF3);
 
     public ref float FadeStartDist
     {
         get
         {
-            if (_FadeStartDistOffset == -1) _FadeStartDistOffset = Schema.GetOffset(0xE20E08A7FBFACAF3);
-            return ref _Handle.AsRef<float>(_FadeStartDistOffset);
+            return ref _Handle.AsRef<float>(_FadeStartDistOffset.Value);
         }
     }
-    private static nint _FadeEndDistOffset = -1;
+    internal static readonly LazySchema _FadeEndDistOffset = new(0xE20E08A76DD6252A);
 
     public ref float FadeEndDist
     {
         get
         {
-            if (_FadeEndDistOffset == -1) _FadeEndDistOffset = Schema.GetOffset(0xE20E08A76DD6252A);
-            return ref _Handle.AsRef<float>(_FadeEndDistOffset);
+            return ref _Handle.AsRef<float>(_FadeEndDistOffset.Value);
         }
     }
 

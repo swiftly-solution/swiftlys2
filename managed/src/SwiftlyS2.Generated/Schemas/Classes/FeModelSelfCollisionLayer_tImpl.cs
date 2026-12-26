@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,61 +17,55 @@ internal partial class FeModelSelfCollisionLayer_tImpl : SchemaClass, FeModelSel
 {
     public FeModelSelfCollisionLayer_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x49A18705CAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x49A18705CAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x49A18705CAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _NodesOffset = -1;
+    internal static readonly LazySchema _NodesOffset = new(0x49A18705EBA045DA);
 
     public ref CUtlVector<ushort> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0x49A18705EBA045DA);
-            return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset.Value);
         }
     }
-    private static nint _ParentReactionOffset = -1;
+    internal static readonly LazySchema _ParentReactionOffset = new(0x49A187054431941C);
 
     public ref float ParentReaction
     {
         get
         {
-            if (_ParentReactionOffset == -1) _ParentReactionOffset = Schema.GetOffset(0x49A187054431941C);
-            return ref _Handle.AsRef<float>(_ParentReactionOffset);
+            return ref _Handle.AsRef<float>(_ParentReactionOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x49A18705CE6E9C28);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x49A18705CE6E9C28);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _EndIdxOffset = -1;
+    internal static readonly LazySchema _EndIdxOffset = new(0x49A18705A8AEBFA9);
     private SchemaFixedArray<uint>? _EndIdxInstance;
 
     public ISchemaFixedArray<uint> EndIdx
     {
         get
         {
-            if (_EndIdxOffset == -1) _EndIdxOffset = Schema.GetOffset(0x49A18705A8AEBFA9);
-            var instance = _EndIdxInstance ??= new SchemaFixedArray<uint>(0, 0x49A18705A8AEBFA9, 4, 4, 4);
-            instance.DangerousSetHandle(_Handle + _EndIdxOffset);
+            var instance = _EndIdxInstance ??= new SchemaFixedArray<uint>(0, 4, 4, 4);
+            instance.DangerousSetHandle(_Handle + _EndIdxOffset.Value);
             return instance;
         }
     }

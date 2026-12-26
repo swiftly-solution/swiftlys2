@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CVMixParameterFloatImpl : SchemaClass, CVMixParameterFloa
 {
     public CVMixParameterFloatImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0x500C8315F836806A);
     private CVMixDataOffsetImpl? _OffsetInstance;
 
     public CVMixDataOffset Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0x500C8315F836806A);
             var instance = _OffsetInstance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _OffsetOffset);
+            instance.DangerousSetHandle(_Handle + _OffsetOffset.Value);
             return instance;
         }
     }

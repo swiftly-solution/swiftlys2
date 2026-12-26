@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CBodyComponentPointImpl : CBodyComponentImpl, CBodyCompon
 {
     public CBodyComponentPointImpl(nint handle) : base(handle) { }
 
-    private static nint _SceneNodeOffset = -1;
+    internal static readonly LazySchema _SceneNodeOffset = new(0x21A4C11041577E3);
     private CGameSceneNodeImpl? _SceneNodeInstance;
 
     public CGameSceneNode SceneNode
     {
         get
         {
-            if (_SceneNodeOffset == -1) _SceneNodeOffset = Schema.GetOffset(0x21A4C11041577E3);
             var instance = _SceneNodeInstance ??= new CGameSceneNodeImpl(0);
-            instance.DangerousSetHandle(_Handle + _SceneNodeOffset);
+            instance.DangerousSetHandle(_Handle + _SceneNodeOffset.Value);
             return instance;
         }
     }

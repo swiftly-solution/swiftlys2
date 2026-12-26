@@ -13,7 +13,7 @@ internal class CUserMessageTextMsgImpl : NetMessage<CUserMessageTextMsg>, CUserM
     }
 
     public uint Dest
-    { get => Accessor.GetUInt32("dest"); set => Accessor.SetUInt32("dest", value); }
+    { get => Accessor.GetUInt32(1 /* dest */); set => Accessor.SetUInt32(1 /* dest */, value); }
     public IProtobufRepeatedFieldValueType<string> Param
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "param"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* param */); }
+}

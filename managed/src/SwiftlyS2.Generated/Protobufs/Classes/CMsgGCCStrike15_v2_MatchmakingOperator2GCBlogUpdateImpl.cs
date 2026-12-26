@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_MatchmakingOperator2GCBlogUpdateImpl : TypedPr
     }
 
     public string MainPostUrl
-    { get => Accessor.GetString("main_post_url"); set => Accessor.SetString("main_post_url", value); }
-}
+    { get => Accessor.GetString(1 /* main_post_url */); set => Accessor.SetString(1 /* main_post_url */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CNmGraphDocFlowNodeImpl : CNmGraphDocNodeImpl, CNmGraphDo
 {
     public CNmGraphDocFlowNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputPinsOffset = -1;
+    internal static readonly LazySchema _InputPinsOffset = new(0xBF65A639041D8D93);
     private SchemaUntypedField? _InputPinsInstance;
 
     public SchemaUntypedField InputPins
     {
         get
         {
-            if (_InputPinsOffset == -1) _InputPinsOffset = Schema.GetOffset(0xBF65A639041D8D93);
             var instance = _InputPinsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _InputPinsOffset);
+            instance.DangerousSetHandle(_Handle + _InputPinsOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputPinsOffset = -1;
+    internal static readonly LazySchema _OutputPinsOffset = new(0xBF65A639BBD86760);
     private SchemaUntypedField? _OutputPinsInstance;
 
     public SchemaUntypedField OutputPins
     {
         get
         {
-            if (_OutputPinsOffset == -1) _OutputPinsOffset = Schema.GetOffset(0xBF65A639BBD86760);
             var instance = _OutputPinsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OutputPinsOffset);
+            instance.DangerousSetHandle(_Handle + _OutputPinsOffset.Value);
             return instance;
         }
     }

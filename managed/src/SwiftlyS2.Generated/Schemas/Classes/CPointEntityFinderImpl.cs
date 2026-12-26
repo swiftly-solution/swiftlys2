@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,75 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
 {
     public CPointEntityFinderImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0xC59CB1336EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xC59CB1336EBADCB0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _FilterNameOffset = -1;
+    internal static readonly LazySchema _FilterNameOffset = new(0xC59CB13309C86445);
 
     public string FilterName
     {
         get
         {
-            if (_FilterNameOffset == -1) _FilterNameOffset = Schema.GetOffset(0xC59CB13309C86445);
-            return Schema.GetString(_Handle.Read<nint>(_FilterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_FilterNameOffset.Value));
         }
         set
         {
-            if (_FilterNameOffset == -1) _FilterNameOffset = Schema.GetOffset(0xC59CB13309C86445);
-            Schema.SetString(_Handle, _FilterNameOffset, value);
+            Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static nint _FilterOffset = -1;
+    internal static readonly LazySchema _FilterOffset = new(0xC59CB13345D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {
         get
         {
-            if (_FilterOffset == -1) _FilterOffset = Schema.GetOffset(0xC59CB13345D9E0B1);
-            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset);
+            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset.Value);
         }
     }
-    private static nint _RefNameOffset = -1;
+    internal static readonly LazySchema _RefNameOffset = new(0xC59CB1339640D172);
 
     public string RefName
     {
         get
         {
-            if (_RefNameOffset == -1) _RefNameOffset = Schema.GetOffset(0xC59CB1339640D172);
-            return Schema.GetString(_Handle.Read<nint>(_RefNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_RefNameOffset.Value));
         }
         set
         {
-            if (_RefNameOffset == -1) _RefNameOffset = Schema.GetOffset(0xC59CB1339640D172);
-            Schema.SetString(_Handle, _RefNameOffset, value);
+            Schema.SetString(_Handle, _RefNameOffset.Value, value);
         }
     }
-    private static nint _ReferenceOffset = -1;
+    internal static readonly LazySchema _ReferenceOffset = new(0xC59CB1338100A1A4);
 
     public ref CHandle<CBaseEntity> Reference
     {
         get
         {
-            if (_ReferenceOffset == -1) _ReferenceOffset = Schema.GetOffset(0xC59CB1338100A1A4);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ReferenceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ReferenceOffset.Value);
         }
     }
-    private static nint _FindMethodOffset = -1;
+    internal static readonly LazySchema _FindMethodOffset = new(0xC59CB1331B37C627);
 
     public ref EntFinderMethod_t FindMethod
     {
         get
         {
-            if (_FindMethodOffset == -1) _FindMethodOffset = Schema.GetOffset(0xC59CB1331B37C627);
-            return ref _Handle.AsRef<EntFinderMethod_t>(_FindMethodOffset);
+            return ref _Handle.AsRef<EntFinderMethod_t>(_FindMethodOffset.Value);
         }
     }
-    private static nint _OnFoundEntityOffset = -1;
+    internal static readonly LazySchema _OnFoundEntityOffset = new(0xC59CB133119B4E6F);
 
     public ref CEntityIOOutput OnFoundEntity
     {
         get
         {
-            if (_OnFoundEntityOffset == -1) _OnFoundEntityOffset = Schema.GetOffset(0xC59CB133119B4E6F);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnFoundEntityOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnFoundEntityOffset.Value);
         }
     }
 

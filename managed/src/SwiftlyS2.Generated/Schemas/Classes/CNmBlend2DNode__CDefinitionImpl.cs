@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,79 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
 {
     public CNmBlend2DNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceNodeIndicesOffset = -1;
+    internal static readonly LazySchema _SourceNodeIndicesOffset = new(0x965A04D8E90F1FE1);
     private SchemaUntypedField? _SourceNodeIndicesInstance;
 
     public SchemaUntypedField SourceNodeIndices
     {
         get
         {
-            if (_SourceNodeIndicesOffset == -1) _SourceNodeIndicesOffset = Schema.GetOffset(0x965A04D8E90F1FE1);
             var instance = _SourceNodeIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SourceNodeIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _SourceNodeIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _ValuesOffset = -1;
+    internal static readonly LazySchema _ValuesOffset = new(0x965A04D8FBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values
     {
         get
         {
-            if (_ValuesOffset == -1) _ValuesOffset = Schema.GetOffset(0x965A04D8FBEDDADB);
             var instance = _ValuesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ValuesOffset);
+            instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }
     }
-    private static nint _IndicesOffset = -1;
+    internal static readonly LazySchema _IndicesOffset = new(0x965A04D8CF5DEE92);
     private SchemaUntypedField? _IndicesInstance;
 
     public SchemaUntypedField Indices
     {
         get
         {
-            if (_IndicesOffset == -1) _IndicesOffset = Schema.GetOffset(0x965A04D8CF5DEE92);
             var instance = _IndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IndicesOffset);
+            instance.DangerousSetHandle(_Handle + _IndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _HullIndicesOffset = -1;
+    internal static readonly LazySchema _HullIndicesOffset = new(0x965A04D8A014D83B);
     private SchemaUntypedField? _HullIndicesInstance;
 
     public SchemaUntypedField HullIndices
     {
         get
         {
-            if (_HullIndicesOffset == -1) _HullIndicesOffset = Schema.GetOffset(0x965A04D8A014D83B);
             var instance = _HullIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _HullIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _HullIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _InputParameterNodeIdx0Offset = -1;
+    internal static readonly LazySchema _InputParameterNodeIdx0Offset = new(0x965A04D85A96A1AF);
 
     public ref short InputParameterNodeIdx0
     {
         get
         {
-            if (_InputParameterNodeIdx0Offset == -1) _InputParameterNodeIdx0Offset = Schema.GetOffset(0x965A04D85A96A1AF);
-            return ref _Handle.AsRef<short>(_InputParameterNodeIdx0Offset);
+            return ref _Handle.AsRef<short>(_InputParameterNodeIdx0Offset.Value);
         }
     }
-    private static nint _InputParameterNodeIdx1Offset = -1;
+    internal static readonly LazySchema _InputParameterNodeIdx1Offset = new(0x965A04D85996A01C);
 
     public ref short InputParameterNodeIdx1
     {
         get
         {
-            if (_InputParameterNodeIdx1Offset == -1) _InputParameterNodeIdx1Offset = Schema.GetOffset(0x965A04D85996A01C);
-            return ref _Handle.AsRef<short>(_InputParameterNodeIdx1Offset);
+            return ref _Handle.AsRef<short>(_InputParameterNodeIdx1Offset.Value);
         }
     }
-    private static nint _AllowLoopingOffset = -1;
+    internal static readonly LazySchema _AllowLoopingOffset = new(0x965A04D8FEB26D98);
 
     public ref bool AllowLooping
     {
         get
         {
-            if (_AllowLoopingOffset == -1) _AllowLoopingOffset = Schema.GetOffset(0x965A04D8FEB26D98);
-            return ref _Handle.AsRef<bool>(_AllowLoopingOffset);
+            return ref _Handle.AsRef<bool>(_AllowLoopingOffset.Value);
         }
     }
 

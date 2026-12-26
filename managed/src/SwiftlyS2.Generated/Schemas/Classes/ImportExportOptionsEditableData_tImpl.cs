@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
 {
     public ImportExportOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ExportPropsOffset = -1;
+    internal static readonly LazySchema _ExportPropsOffset = new(0xAF39C5039EE3AEB7);
 
     public ref bool ExportProps
     {
         get
         {
-            if (_ExportPropsOffset == -1) _ExportPropsOffset = Schema.GetOffset(0xAF39C5039EE3AEB7);
-            return ref _Handle.AsRef<bool>(_ExportPropsOffset);
+            return ref _Handle.AsRef<bool>(_ExportPropsOffset.Value);
         }
     }
-    private static nint _ExportHiddenOffset = -1;
+    internal static readonly LazySchema _ExportHiddenOffset = new(0xAF39C503216EC573);
 
     public ref bool ExportHidden
     {
         get
         {
-            if (_ExportHiddenOffset == -1) _ExportHiddenOffset = Schema.GetOffset(0xAF39C503216EC573);
-            return ref _Handle.AsRef<bool>(_ExportHiddenOffset);
+            return ref _Handle.AsRef<bool>(_ExportHiddenOffset.Value);
         }
     }
-    private static nint _ExportBonesOffset = -1;
+    internal static readonly LazySchema _ExportBonesOffset = new(0xAF39C5034AA831B6);
 
     public ref bool ExportBones
     {
         get
         {
-            if (_ExportBonesOffset == -1) _ExportBonesOffset = Schema.GetOffset(0xAF39C5034AA831B6);
-            return ref _Handle.AsRef<bool>(_ExportBonesOffset);
+            return ref _Handle.AsRef<bool>(_ExportBonesOffset.Value);
         }
     }
-    private static nint _ExportSkinningOffset = -1;
+    internal static readonly LazySchema _ExportSkinningOffset = new(0xAF39C50344525E04);
 
     public ref bool ExportSkinning
     {
         get
         {
-            if (_ExportSkinningOffset == -1) _ExportSkinningOffset = Schema.GetOffset(0xAF39C50344525E04);
-            return ref _Handle.AsRef<bool>(_ExportSkinningOffset);
+            return ref _Handle.AsRef<bool>(_ExportSkinningOffset.Value);
         }
     }
-    private static nint _ExportFbxEmbedTexturesOffset = -1;
+    internal static readonly LazySchema _ExportFbxEmbedTexturesOffset = new(0xAF39C503B57F044E);
 
     public ref bool ExportFbxEmbedTextures
     {
         get
         {
-            if (_ExportFbxEmbedTexturesOffset == -1) _ExportFbxEmbedTexturesOffset = Schema.GetOffset(0xAF39C503B57F044E);
-            return ref _Handle.AsRef<bool>(_ExportFbxEmbedTexturesOffset);
+            return ref _Handle.AsRef<bool>(_ExportFbxEmbedTexturesOffset.Value);
         }
     }
-    private static nint _ExportFbxUnitOffset = -1;
+    internal static readonly LazySchema _ExportFbxUnitOffset = new(0xAF39C5031E002FFB);
 
     public ref ImportExportOptionsEditableData_t__ExportFbxUnit_t ExportFbxUnit
     {
         get
         {
-            if (_ExportFbxUnitOffset == -1) _ExportFbxUnitOffset = Schema.GetOffset(0xAF39C5031E002FFB);
-            return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportFbxUnit_t>(_ExportFbxUnitOffset);
+            return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportFbxUnit_t>(_ExportFbxUnitOffset.Value);
         }
     }
-    private static nint _ExportDefaultFormatOffset = -1;
+    internal static readonly LazySchema _ExportDefaultFormatOffset = new(0xAF39C503141E75F3);
 
     public ref ImportExportOptionsEditableData_t__ExportDefaultFormat_t ExportDefaultFormat
     {
         get
         {
-            if (_ExportDefaultFormatOffset == -1) _ExportDefaultFormatOffset = Schema.GetOffset(0xAF39C503141E75F3);
-            return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportDefaultFormat_t>(_ExportDefaultFormatOffset);
+            return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportDefaultFormat_t>(_ExportDefaultFormatOffset.Value);
         }
     }
-    private static nint _ExportEncodingOffset = -1;
+    internal static readonly LazySchema _ExportEncodingOffset = new(0xAF39C5039DB400F6);
 
     public ref ImportExportOptionsEditableData_t__ExportEncoding_t ExportEncoding
     {
         get
         {
-            if (_ExportEncodingOffset == -1) _ExportEncodingOffset = Schema.GetOffset(0xAF39C5039DB400F6);
-            return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportEncoding_t>(_ExportEncodingOffset);
+            return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportEncoding_t>(_ExportEncodingOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_INIT_RadiusFromCPObjectImpl : CParticleFunctionInitiali
 {
     public C_INIT_RadiusFromCPObjectImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointOffset = -1;
+    internal static readonly LazySchema _ControlPointOffset = new(0xC79B0CC80D0DDF8C);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0xC79B0CC80D0DDF8C);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
 

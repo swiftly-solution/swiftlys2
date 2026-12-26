@@ -12,4 +12,4 @@ internal class CUserMsg_ParticleManager_RemoveFanImpl : TypedProtobuf<CUserMsg_P
     {
     }
 
-}
+}

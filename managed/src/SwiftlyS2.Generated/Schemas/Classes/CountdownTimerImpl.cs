@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class CountdownTimerImpl : SchemaClass, CountdownTimer
 {
     public CountdownTimerImpl(nint handle) : base(handle) { }
 
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0x8A632F13D9FF5AD);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x8A632F13D9FF5AD);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static nint _TimestampOffset = -1;
+    internal static readonly LazySchema _TimestampOffset = new(0x8A632F1B6C56F43);
     private GameTime_tImpl? _TimestampInstance;
 
     public GameTime_t Timestamp
     {
         get
         {
-            if (_TimestampOffset == -1) _TimestampOffset = Schema.GetOffset(0x8A632F1B6C56F43);
             var instance = _TimestampInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TimestampOffset);
+            instance.DangerousSetHandle(_Handle + _TimestampOffset.Value);
             return instance;
         }
     }
-    private static nint _TimescaleOffset = -1;
+    internal static readonly LazySchema _TimescaleOffset = new(0x8A632F18A240BBE);
 
     public ref float Timescale
     {
         get
         {
-            if (_TimescaleOffset == -1) _TimescaleOffset = Schema.GetOffset(0x8A632F18A240BBE);
-            return ref _Handle.AsRef<float>(_TimescaleOffset);
+            return ref _Handle.AsRef<float>(_TimescaleOffset.Value);
         }
     }
-    private static nint _WorldGroupIdOffset = -1;
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x8A632F17414B193);
 
     public ref uint WorldGroupId
     {
         get
         {
-            if (_WorldGroupIdOffset == -1) _WorldGroupIdOffset = Schema.GetOffset(0x8A632F17414B193);
-            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset);
+            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset.Value);
         }
     }
 

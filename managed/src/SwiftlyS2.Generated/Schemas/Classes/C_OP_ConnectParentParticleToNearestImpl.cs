@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,54 @@ internal partial class C_OP_ConnectParentParticleToNearestImpl : CParticleFuncti
 {
     public C_OP_ConnectParentParticleToNearestImpl(nint handle) : base(handle) { }
 
-    private static nint _FirstControlPointOffset = -1;
+    internal static readonly LazySchema _FirstControlPointOffset = new(0x9C608BD072117650);
 
     public ref int FirstControlPoint
     {
         get
         {
-            if (_FirstControlPointOffset == -1) _FirstControlPointOffset = Schema.GetOffset(0x9C608BD072117650);
-            return ref _Handle.AsRef<int>(_FirstControlPointOffset);
+            return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static nint _SecondControlPointOffset = -1;
+    internal static readonly LazySchema _SecondControlPointOffset = new(0x9C608BD04D8D2B44);
 
     public ref int SecondControlPoint
     {
         get
         {
-            if (_SecondControlPointOffset == -1) _SecondControlPointOffset = Schema.GetOffset(0x9C608BD04D8D2B44);
-            return ref _Handle.AsRef<int>(_SecondControlPointOffset);
+            return ref _Handle.AsRef<int>(_SecondControlPointOffset.Value);
         }
     }
-    private static nint _UseRadiusOffset = -1;
+    internal static readonly LazySchema _UseRadiusOffset = new(0x9C608BD0B7D98E6A);
 
     public ref bool UseRadius
     {
         get
         {
-            if (_UseRadiusOffset == -1) _UseRadiusOffset = Schema.GetOffset(0x9C608BD0B7D98E6A);
-            return ref _Handle.AsRef<bool>(_UseRadiusOffset);
+            return ref _Handle.AsRef<bool>(_UseRadiusOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x9C608BD0A7A20159);
     private CParticleCollectionFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionFloatInput RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x9C608BD0A7A20159);
             var instance = _RadiusScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ParentRadiusScaleOffset = -1;
+    internal static readonly LazySchema _ParentRadiusScaleOffset = new(0x9C608BD0CD77EF69);
     private CParticleCollectionFloatInputImpl? _ParentRadiusScaleInstance;
 
     public CParticleCollectionFloatInput ParentRadiusScale
     {
         get
         {
-            if (_ParentRadiusScaleOffset == -1) _ParentRadiusScaleOffset = Schema.GetOffset(0x9C608BD0CD77EF69);
             var instance = _ParentRadiusScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParentRadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ParentRadiusScaleOffset.Value);
             return instance;
         }
     }

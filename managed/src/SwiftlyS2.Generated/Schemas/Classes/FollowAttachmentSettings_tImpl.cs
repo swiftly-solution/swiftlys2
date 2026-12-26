@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,60 +17,55 @@ internal partial class FollowAttachmentSettings_tImpl : SchemaClass, FollowAttac
 {
     public FollowAttachmentSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AttachmentOffset = -1;
+    internal static readonly LazySchema _AttachmentOffset = new(0x94FFC64B2C5CA308);
     private CAnimAttachmentImpl? _AttachmentInstance;
 
     public CAnimAttachment Attachment
     {
         get
         {
-            if (_AttachmentOffset == -1) _AttachmentOffset = Schema.GetOffset(0x94FFC64B2C5CA308);
             var instance = _AttachmentInstance ??= new CAnimAttachmentImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _AttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _BoneIndexOffset = -1;
+    internal static readonly LazySchema _BoneIndexOffset = new(0x94FFC64B6AFA4155);
 
     public ref int BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0x94FFC64B6AFA4155);
-            return ref _Handle.AsRef<int>(_BoneIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _AttachmentHandleOffset = -1;
+    internal static readonly LazySchema _AttachmentHandleOffset = new(0x94FFC64BA203035E);
     private AttachmentHandle_tImpl? _AttachmentHandleInstance;
 
     public AttachmentHandle_t AttachmentHandle
     {
         get
         {
-            if (_AttachmentHandleOffset == -1) _AttachmentHandleOffset = Schema.GetOffset(0x94FFC64BA203035E);
             var instance = _AttachmentHandleInstance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttachmentHandleOffset);
+            instance.DangerousSetHandle(_Handle + _AttachmentHandleOffset.Value);
             return instance;
         }
     }
-    private static nint _MatchTranslationOffset = -1;
+    internal static readonly LazySchema _MatchTranslationOffset = new(0x94FFC64B96FCC779);
 
     public ref bool MatchTranslation
     {
         get
         {
-            if (_MatchTranslationOffset == -1) _MatchTranslationOffset = Schema.GetOffset(0x94FFC64B96FCC779);
-            return ref _Handle.AsRef<bool>(_MatchTranslationOffset);
+            return ref _Handle.AsRef<bool>(_MatchTranslationOffset.Value);
         }
     }
-    private static nint _MatchRotationOffset = -1;
+    internal static readonly LazySchema _MatchRotationOffset = new(0x94FFC64BA4FB561C);
 
     public ref bool MatchRotation
     {
         get
         {
-            if (_MatchRotationOffset == -1) _MatchRotationOffset = Schema.GetOffset(0x94FFC64BA4FB561C);
-            return ref _Handle.AsRef<bool>(_MatchRotationOffset);
+            return ref _Handle.AsRef<bool>(_MatchRotationOffset.Value);
         }
     }
 

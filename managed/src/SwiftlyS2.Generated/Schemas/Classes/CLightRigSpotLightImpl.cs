@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CLightRigSpotLightImpl : CLightRigLightImpl, CLightRigSpo
 {
     public CLightRigSpotLightImpl(nint handle) : base(handle) { }
 
-    private static nint _OuterConeAngleOffset = -1;
+    internal static readonly LazySchema _OuterConeAngleOffset = new(0xED61EB6490EF9464);
 
     public ref float OuterConeAngle
     {
         get
         {
-            if (_OuterConeAngleOffset == -1) _OuterConeAngleOffset = Schema.GetOffset(0xED61EB6490EF9464);
-            return ref _Handle.AsRef<float>(_OuterConeAngleOffset);
+            return ref _Handle.AsRef<float>(_OuterConeAngleOffset.Value);
         }
     }
-    private static nint _InnerConeAngleOffset = -1;
+    internal static readonly LazySchema _InnerConeAngleOffset = new(0xED61EB6416875B1D);
 
     public ref float InnerConeAngle
     {
         get
         {
-            if (_InnerConeAngleOffset == -1) _InnerConeAngleOffset = Schema.GetOffset(0xED61EB6416875B1D);
-            return ref _Handle.AsRef<float>(_InnerConeAngleOffset);
+            return ref _Handle.AsRef<float>(_InnerConeAngleOffset.Value);
         }
     }
-    private static nint _CastShadowsOffset = -1;
+    internal static readonly LazySchema _CastShadowsOffset = new(0xED61EB6436113167);
 
     public ref bool CastShadows
     {
         get
         {
-            if (_CastShadowsOffset == -1) _CastShadowsOffset = Schema.GetOffset(0xED61EB6436113167);
-            return ref _Handle.AsRef<bool>(_CastShadowsOffset);
+            return ref _Handle.AsRef<bool>(_CastShadowsOffset.Value);
         }
     }
 

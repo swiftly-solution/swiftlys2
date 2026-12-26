@@ -13,5 +13,5 @@ internal class CCommunity_GetGamePersonalDataCategories_RequestImpl : TypedProto
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
-}
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
+}

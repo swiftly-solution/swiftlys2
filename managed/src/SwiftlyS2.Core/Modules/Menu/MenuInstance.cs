@@ -238,6 +238,14 @@ internal sealed class MenuInstance : IMenu
         return region == MenuRegion.Body && hasBodyRowSources ? ExpandRows(source, session) : source;
     }
 
+    internal IMenuComponent[] BodyComponents => regions[(int)MenuRegion.Body];
+
+    internal IReadOnlyList<IMenuComponent> RowsOf( IMenuRowSource rowSource, IMenuSession session )
+        => rowSource.GetRows(session, RowContext(session));
+
+    private MenuRowContext RowContext( IMenuSession session )
+        => new() { Translate = GlobalLocalization.For(session.Player), Players = players };
+
     private static bool ContainsRowSource( IMenuComponent[] components )
     {
         for (var i = 0; i < components.Length; i++)
@@ -253,7 +261,7 @@ internal sealed class MenuInstance : IMenu
     private IMenuComponent[] ExpandRows( IMenuComponent[] source, IMenuSession session )
     {
         var expanded = new List<IMenuComponent>(source.Length);
-        var context = new MenuRowContext { Translate = GlobalLocalization.For(session.Player), Players = players };
+        var context = RowContext(session);
 
         foreach (var component in source)
         {

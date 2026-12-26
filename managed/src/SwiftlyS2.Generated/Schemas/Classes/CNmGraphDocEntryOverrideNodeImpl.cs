@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CNmGraphDocEntryOverrideNodeImpl : CNmGraphDocResultNodeI
 {
     public CNmGraphDocEntryOverrideNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _StateIDOffset = -1;
+    internal static readonly LazySchema _StateIDOffset = new(0xB8E549EF5362B56B);
     private SchemaUntypedField? _StateIDInstance;
 
     public SchemaUntypedField StateID
     {
         get
         {
-            if (_StateIDOffset == -1) _StateIDOffset = Schema.GetOffset(0xB8E549EF5362B56B);
             var instance = _StateIDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _StateIDOffset);
+            instance.DangerousSetHandle(_Handle + _StateIDOffset.Value);
             return instance;
         }
     }

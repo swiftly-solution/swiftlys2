@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CLogicBranchImpl : CLogicalEntityImpl, CLogicBranch
 {
     public CLogicBranchImpl(nint handle) : base(handle) { }
 
-    private static nint _InValueOffset = -1;
+    internal static readonly LazySchema _InValueOffset = new(0x5B700E1052400A1F);
 
     public ref bool InValue
     {
         get
         {
-            if (_InValueOffset == -1) _InValueOffset = Schema.GetOffset(0x5B700E1052400A1F);
-            return ref _Handle.AsRef<bool>(_InValueOffset);
+            return ref _Handle.AsRef<bool>(_InValueOffset.Value);
         }
     }
-    private static nint _ListenersOffset = -1;
+    internal static readonly LazySchema _ListenersOffset = new(0x5B700E10E4AECE86);
 
     public ref CUtlVector<CHandle<CBaseEntity>> Listeners
     {
         get
         {
-            if (_ListenersOffset == -1) _ListenersOffset = Schema.GetOffset(0x5B700E10E4AECE86);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ListenersOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ListenersOffset.Value);
         }
     }
-    private static nint _OnTrueOffset = -1;
+    internal static readonly LazySchema _OnTrueOffset = new(0x5B700E106EAE5D88);
 
     public ref CEntityIOOutput OnTrue
     {
         get
         {
-            if (_OnTrueOffset == -1) _OnTrueOffset = Schema.GetOffset(0x5B700E106EAE5D88);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTrueOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTrueOffset.Value);
         }
     }
-    private static nint _OnFalseOffset = -1;
+    internal static readonly LazySchema _OnFalseOffset = new(0x5B700E104973AF03);
 
     public ref CEntityIOOutput OnFalse
     {
         get
         {
-            if (_OnFalseOffset == -1) _OnFalseOffset = Schema.GetOffset(0x5B700E104973AF03);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnFalseOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnFalseOffset.Value);
         }
     }
 

@@ -13,5 +13,5 @@ internal class CMsgGCServerVersionUpdatedImpl : TypedProtobuf<CMsgGCServerVersio
     }
 
     public uint ServerVersion
-    { get => Accessor.GetUInt32("server_version"); set => Accessor.SetUInt32("server_version", value); }
-}
+    { get => Accessor.GetUInt32(1 /* server_version */); set => Accessor.SetUInt32(1 /* server_version */, value); }
+}

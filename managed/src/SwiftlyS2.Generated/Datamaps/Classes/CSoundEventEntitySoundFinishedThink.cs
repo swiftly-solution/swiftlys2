@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSoundEventEntitySoundFinishedThink()
     {
-        CSoundEventEntitySoundFinishedThinkHookGuid = CSoundEventEntitySoundFinishedThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundEventEntitySoundFinishedThinkPipeline(a1, () => next()(a1)));
+        CSoundEventEntitySoundFinishedThinkHookGuid = CSoundEventEntitySoundFinishedThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundEventEntitySoundFinishedThinkPipeline(a1, next));
         return CSoundEventEntitySoundFinishedThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSoundEventEntitySoundFinishedThinkPipeline(nint a1, Action callOriginal)
+    private static void CSoundEventEntitySoundFinishedThinkPipeline(nint a1, Func<CSoundEventEntitySoundFinishedThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CSoundEventEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CSoundEventEntity ?? Helper.AsSchema<CSoundEventEntity>(a1);
 
             var preCtx = new CSoundEventEntitySoundFinishedThinkPreContext { SchemaObject = schemaObject };
             InvokeCSoundEventEntitySoundFinishedThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSoundEventEntitySoundFinishedThinkPostContext { SchemaObject = schemaObject };
             InvokeCSoundEventEntitySoundFinishedThinkPost(ref postCtx);

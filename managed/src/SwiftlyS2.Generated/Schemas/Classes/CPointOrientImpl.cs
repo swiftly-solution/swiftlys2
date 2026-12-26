@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,81 +17,73 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
 {
     public CPointOrientImpl(nint handle) : base(handle) { }
 
-    private static nint _SpawnTargetNameOffset = -1;
+    internal static readonly LazySchema _SpawnTargetNameOffset = new(0x31E4EBC561780472);
 
     public string SpawnTargetName
     {
         get
         {
-            if (_SpawnTargetNameOffset == -1) _SpawnTargetNameOffset = Schema.GetOffset(0x31E4EBC561780472);
-            return Schema.GetString(_Handle.Read<nint>(_SpawnTargetNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SpawnTargetNameOffset.Value));
         }
         set
         {
-            if (_SpawnTargetNameOffset == -1) _SpawnTargetNameOffset = Schema.GetOffset(0x31E4EBC561780472);
-            Schema.SetString(_Handle, _SpawnTargetNameOffset, value);
+            Schema.SetString(_Handle, _SpawnTargetNameOffset.Value, value);
         }
     }
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0x31E4EBC5CE35901A);
 
     public ref CHandle<CBaseEntity> Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x31E4EBC5CE35901A);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static nint _ActiveOffset = -1;
+    internal static readonly LazySchema _ActiveOffset = new(0x31E4EBC58334208F);
 
     public ref bool Active
     {
         get
         {
-            if (_ActiveOffset == -1) _ActiveOffset = Schema.GetOffset(0x31E4EBC58334208F);
-            return ref _Handle.AsRef<bool>(_ActiveOffset);
+            return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static nint _GoalDirectionOffset = -1;
+    internal static readonly LazySchema _GoalDirectionOffset = new(0x31E4EBC5EF8D5D0F);
 
     public ref PointOrientGoalDirectionType_t GoalDirection
     {
         get
         {
-            if (_GoalDirectionOffset == -1) _GoalDirectionOffset = Schema.GetOffset(0x31E4EBC5EF8D5D0F);
-            return ref _Handle.AsRef<PointOrientGoalDirectionType_t>(_GoalDirectionOffset);
+            return ref _Handle.AsRef<PointOrientGoalDirectionType_t>(_GoalDirectionOffset.Value);
         }
     }
-    private static nint _ConstraintOffset = -1;
+    internal static readonly LazySchema _ConstraintOffset = new(0x31E4EBC5A20016CE);
 
     public ref PointOrientConstraint_t Constraint
     {
         get
         {
-            if (_ConstraintOffset == -1) _ConstraintOffset = Schema.GetOffset(0x31E4EBC5A20016CE);
-            return ref _Handle.AsRef<PointOrientConstraint_t>(_ConstraintOffset);
+            return ref _Handle.AsRef<PointOrientConstraint_t>(_ConstraintOffset.Value);
         }
     }
-    private static nint _MaxTurnRateOffset = -1;
+    internal static readonly LazySchema _MaxTurnRateOffset = new(0x31E4EBC5860DD1C6);
 
     public ref float MaxTurnRate
     {
         get
         {
-            if (_MaxTurnRateOffset == -1) _MaxTurnRateOffset = Schema.GetOffset(0x31E4EBC5860DD1C6);
-            return ref _Handle.AsRef<float>(_MaxTurnRateOffset);
+            return ref _Handle.AsRef<float>(_MaxTurnRateOffset.Value);
         }
     }
-    private static nint _LastGameTimeOffset = -1;
+    internal static readonly LazySchema _LastGameTimeOffset = new(0x31E4EBC591D10404);
     private GameTime_tImpl? _LastGameTimeInstance;
 
     public GameTime_t LastGameTime
     {
         get
         {
-            if (_LastGameTimeOffset == -1) _LastGameTimeOffset = Schema.GetOffset(0x31E4EBC591D10404);
             var instance = _LastGameTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastGameTimeOffset);
+            instance.DangerousSetHandle(_Handle + _LastGameTimeOffset.Value);
             return instance;
         }
     }

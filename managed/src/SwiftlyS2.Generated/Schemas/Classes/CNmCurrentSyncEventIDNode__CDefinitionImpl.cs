@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmCurrentSyncEventIDNode__CDefinitionImpl : CNmIDValueNo
 {
     public CNmCurrentSyncEventIDNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceStateNodeIdxOffset = -1;
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x792E5F1463F0228C);
 
     public ref short SourceStateNodeIdx
     {
         get
         {
-            if (_SourceStateNodeIdxOffset == -1) _SourceStateNodeIdxOffset = Schema.GetOffset(0x792E5F1463F0228C);
-            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
 

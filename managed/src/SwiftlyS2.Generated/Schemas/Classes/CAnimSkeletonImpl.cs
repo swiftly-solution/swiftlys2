@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
 {
     public CAnimSkeletonImpl(nint handle) : base(handle) { }
 
-    private static nint _LocalSpaceTransformsOffset = -1;
+    internal static readonly LazySchema _LocalSpaceTransformsOffset = new(0x33309AA433B34B4F);
 
     public ref CUtlVector<CTransform> LocalSpaceTransforms
     {
         get
         {
-            if (_LocalSpaceTransformsOffset == -1) _LocalSpaceTransformsOffset = Schema.GetOffset(0x33309AA433B34B4F);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_LocalSpaceTransformsOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_LocalSpaceTransformsOffset.Value);
         }
     }
-    private static nint _ModelSpaceTransformsOffset = -1;
+    internal static readonly LazySchema _ModelSpaceTransformsOffset = new(0x33309AA4F9870969);
 
     public ref CUtlVector<CTransform> ModelSpaceTransforms
     {
         get
         {
-            if (_ModelSpaceTransformsOffset == -1) _ModelSpaceTransformsOffset = Schema.GetOffset(0x33309AA4F9870969);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_ModelSpaceTransformsOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_ModelSpaceTransformsOffset.Value);
         }
     }
-    private static nint _BoneNamesOffset = -1;
+    internal static readonly LazySchema _BoneNamesOffset = new(0x33309AA43CC0D1ED);
 
     public ref CUtlVector<CUtlString> BoneNames
     {
         get
         {
-            if (_BoneNamesOffset == -1) _BoneNamesOffset = Schema.GetOffset(0x33309AA43CC0D1ED);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset.Value);
         }
     }
-    private static nint _ChildrenOffset = -1;
+    internal static readonly LazySchema _ChildrenOffset = new(0x33309AA47415FA72);
 
     public ref CUtlVector<CUtlVector<int>> Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0x33309AA47415FA72);
-            return ref _Handle.AsRef<CUtlVector<CUtlVector<int>>>(_ChildrenOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlVector<int>>>(_ChildrenOffset.Value);
         }
     }
-    private static nint _ParentsOffset = -1;
+    internal static readonly LazySchema _ParentsOffset = new(0x33309AA470DBC8AA);
 
     public ref CUtlVector<int> Parents
     {
         get
         {
-            if (_ParentsOffset == -1) _ParentsOffset = Schema.GetOffset(0x33309AA470DBC8AA);
-            return ref _Handle.AsRef<CUtlVector<int>>(_ParentsOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_ParentsOffset.Value);
         }
     }
-    private static nint _FeetOffset = -1;
+    internal static readonly LazySchema _FeetOffset = new(0x33309AA47910AFF5);
 
     public ref CUtlVector<CAnimFoot> Feet
     {
         get
         {
-            if (_FeetOffset == -1) _FeetOffset = Schema.GetOffset(0x33309AA47910AFF5);
-            return ref _Handle.AsRef<CUtlVector<CAnimFoot>>(_FeetOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimFoot>>(_FeetOffset.Value);
         }
     }
-    private static nint _MorphNamesOffset = -1;
+    internal static readonly LazySchema _MorphNamesOffset = new(0x33309AA4E8F4EC4F);
 
     public ref CUtlVector<CUtlString> MorphNames
     {
         get
         {
-            if (_MorphNamesOffset == -1) _MorphNamesOffset = Schema.GetOffset(0x33309AA4E8F4EC4F);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_MorphNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_MorphNamesOffset.Value);
         }
     }
-    private static nint _LodBoneCountsOffset = -1;
+    internal static readonly LazySchema _LodBoneCountsOffset = new(0x33309AA4403723B2);
 
     public ref CUtlVector<int> LodBoneCounts
     {
         get
         {
-            if (_LodBoneCountsOffset == -1) _LodBoneCountsOffset = Schema.GetOffset(0x33309AA4403723B2);
-            return ref _Handle.AsRef<CUtlVector<int>>(_LodBoneCountsOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_LodBoneCountsOffset.Value);
         }
     }
 

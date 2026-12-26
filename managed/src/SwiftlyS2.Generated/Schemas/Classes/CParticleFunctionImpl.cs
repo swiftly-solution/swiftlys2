@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,182 +17,164 @@ internal partial class CParticleFunctionImpl : SchemaClass, CParticleFunction
 {
     public CParticleFunctionImpl(nint handle) : base(handle) { }
 
-    private static nint _OpStrengthOffset = -1;
+    internal static readonly LazySchema _OpStrengthOffset = new(0x4E0CACB41DD56291);
     private CParticleCollectionFloatInputImpl? _OpStrengthInstance;
 
     public CParticleCollectionFloatInput OpStrength
     {
         get
         {
-            if (_OpStrengthOffset == -1) _OpStrengthOffset = Schema.GetOffset(0x4E0CACB41DD56291);
             var instance = _OpStrengthInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OpStrengthOffset);
+            instance.DangerousSetHandle(_Handle + _OpStrengthOffset.Value);
             return instance;
         }
     }
-    private static nint _OpEndCapStateOffset = -1;
+    internal static readonly LazySchema _OpEndCapStateOffset = new(0x4E0CACB45CC37252);
 
     public ref ParticleEndcapMode_t OpEndCapState
     {
         get
         {
-            if (_OpEndCapStateOffset == -1) _OpEndCapStateOffset = Schema.GetOffset(0x4E0CACB45CC37252);
-            return ref _Handle.AsRef<ParticleEndcapMode_t>(_OpEndCapStateOffset);
+            return ref _Handle.AsRef<ParticleEndcapMode_t>(_OpEndCapStateOffset.Value);
         }
     }
-    private static nint _ToolsStateOffset = -1;
+    internal static readonly LazySchema _ToolsStateOffset = new(0x4E0CACB4FA9C4515);
 
     public ref ParticleToolsState_t ToolsState
     {
         get
         {
-            if (_ToolsStateOffset == -1) _ToolsStateOffset = Schema.GetOffset(0x4E0CACB4FA9C4515);
-            return ref _Handle.AsRef<ParticleToolsState_t>(_ToolsStateOffset);
+            return ref _Handle.AsRef<ParticleToolsState_t>(_ToolsStateOffset.Value);
         }
     }
-    private static nint _OpStartFadeInTimeOffset = -1;
+    internal static readonly LazySchema _OpStartFadeInTimeOffset = new(0x4E0CACB419F734B4);
 
     public ref float OpStartFadeInTime
     {
         get
         {
-            if (_OpStartFadeInTimeOffset == -1) _OpStartFadeInTimeOffset = Schema.GetOffset(0x4E0CACB419F734B4);
-            return ref _Handle.AsRef<float>(_OpStartFadeInTimeOffset);
+            return ref _Handle.AsRef<float>(_OpStartFadeInTimeOffset.Value);
         }
     }
-    private static nint _OpEndFadeInTimeOffset = -1;
+    internal static readonly LazySchema _OpEndFadeInTimeOffset = new(0x4E0CACB4ACF7C409);
 
     public ref float OpEndFadeInTime
     {
         get
         {
-            if (_OpEndFadeInTimeOffset == -1) _OpEndFadeInTimeOffset = Schema.GetOffset(0x4E0CACB4ACF7C409);
-            return ref _Handle.AsRef<float>(_OpEndFadeInTimeOffset);
+            return ref _Handle.AsRef<float>(_OpEndFadeInTimeOffset.Value);
         }
     }
-    private static nint _OpStartFadeOutTimeOffset = -1;
+    internal static readonly LazySchema _OpStartFadeOutTimeOffset = new(0x4E0CACB4708F42B7);
 
     public ref float OpStartFadeOutTime
     {
         get
         {
-            if (_OpStartFadeOutTimeOffset == -1) _OpStartFadeOutTimeOffset = Schema.GetOffset(0x4E0CACB4708F42B7);
-            return ref _Handle.AsRef<float>(_OpStartFadeOutTimeOffset);
+            return ref _Handle.AsRef<float>(_OpStartFadeOutTimeOffset.Value);
         }
     }
-    private static nint _OpEndFadeOutTimeOffset = -1;
+    internal static readonly LazySchema _OpEndFadeOutTimeOffset = new(0x4E0CACB451633BD4);
 
     public ref float OpEndFadeOutTime
     {
         get
         {
-            if (_OpEndFadeOutTimeOffset == -1) _OpEndFadeOutTimeOffset = Schema.GetOffset(0x4E0CACB451633BD4);
-            return ref _Handle.AsRef<float>(_OpEndFadeOutTimeOffset);
+            return ref _Handle.AsRef<float>(_OpEndFadeOutTimeOffset.Value);
         }
     }
-    private static nint _OpFadeOscillatePeriodOffset = -1;
+    internal static readonly LazySchema _OpFadeOscillatePeriodOffset = new(0x4E0CACB441341EE1);
 
     public ref float OpFadeOscillatePeriod
     {
         get
         {
-            if (_OpFadeOscillatePeriodOffset == -1) _OpFadeOscillatePeriodOffset = Schema.GetOffset(0x4E0CACB441341EE1);
-            return ref _Handle.AsRef<float>(_OpFadeOscillatePeriodOffset);
+            return ref _Handle.AsRef<float>(_OpFadeOscillatePeriodOffset.Value);
         }
     }
-    private static nint _NormalizeToStopTimeOffset = -1;
+    internal static readonly LazySchema _NormalizeToStopTimeOffset = new(0x4E0CACB42195F2E4);
 
     public ref bool NormalizeToStopTime
     {
         get
         {
-            if (_NormalizeToStopTimeOffset == -1) _NormalizeToStopTimeOffset = Schema.GetOffset(0x4E0CACB42195F2E4);
-            return ref _Handle.AsRef<bool>(_NormalizeToStopTimeOffset);
+            return ref _Handle.AsRef<bool>(_NormalizeToStopTimeOffset.Value);
         }
     }
-    private static nint _OpTimeOffsetMinOffset = -1;
+    internal static readonly LazySchema _OpTimeOffsetMinOffset = new(0x4E0CACB4D764CFA2);
 
     public ref float OpTimeOffsetMin
     {
         get
         {
-            if (_OpTimeOffsetMinOffset == -1) _OpTimeOffsetMinOffset = Schema.GetOffset(0x4E0CACB4D764CFA2);
-            return ref _Handle.AsRef<float>(_OpTimeOffsetMinOffset);
+            return ref _Handle.AsRef<float>(_OpTimeOffsetMinOffset.Value);
         }
     }
-    private static nint _OpTimeOffsetMaxOffset = -1;
+    internal static readonly LazySchema _OpTimeOffsetMaxOffset = new(0x4E0CACB4C1512548);
 
     public ref float OpTimeOffsetMax
     {
         get
         {
-            if (_OpTimeOffsetMaxOffset == -1) _OpTimeOffsetMaxOffset = Schema.GetOffset(0x4E0CACB4C1512548);
-            return ref _Handle.AsRef<float>(_OpTimeOffsetMaxOffset);
+            return ref _Handle.AsRef<float>(_OpTimeOffsetMaxOffset.Value);
         }
     }
-    private static nint _OpTimeOffsetSeedOffset = -1;
+    internal static readonly LazySchema _OpTimeOffsetSeedOffset = new(0x4E0CACB4EB255BD9);
 
     public ref int OpTimeOffsetSeed
     {
         get
         {
-            if (_OpTimeOffsetSeedOffset == -1) _OpTimeOffsetSeedOffset = Schema.GetOffset(0x4E0CACB4EB255BD9);
-            return ref _Handle.AsRef<int>(_OpTimeOffsetSeedOffset);
+            return ref _Handle.AsRef<int>(_OpTimeOffsetSeedOffset.Value);
         }
     }
-    private static nint _OpTimeScaleSeedOffset = -1;
+    internal static readonly LazySchema _OpTimeScaleSeedOffset = new(0x4E0CACB43A25FF8A);
 
     public ref int OpTimeScaleSeed
     {
         get
         {
-            if (_OpTimeScaleSeedOffset == -1) _OpTimeScaleSeedOffset = Schema.GetOffset(0x4E0CACB43A25FF8A);
-            return ref _Handle.AsRef<int>(_OpTimeScaleSeedOffset);
+            return ref _Handle.AsRef<int>(_OpTimeScaleSeedOffset.Value);
         }
     }
-    private static nint _OpTimeScaleMinOffset = -1;
+    internal static readonly LazySchema _OpTimeScaleMinOffset = new(0x4E0CACB44A95534F);
 
     public ref float OpTimeScaleMin
     {
         get
         {
-            if (_OpTimeScaleMinOffset == -1) _OpTimeScaleMinOffset = Schema.GetOffset(0x4E0CACB44A95534F);
-            return ref _Handle.AsRef<float>(_OpTimeScaleMinOffset);
+            return ref _Handle.AsRef<float>(_OpTimeScaleMinOffset.Value);
         }
     }
-    private static nint _OpTimeScaleMaxOffset = -1;
+    internal static readonly LazySchema _OpTimeScaleMaxOffset = new(0x4E0CACB43881AF41);
 
     public ref float OpTimeScaleMax
     {
         get
         {
-            if (_OpTimeScaleMaxOffset == -1) _OpTimeScaleMaxOffset = Schema.GetOffset(0x4E0CACB43881AF41);
-            return ref _Handle.AsRef<float>(_OpTimeScaleMaxOffset);
+            return ref _Handle.AsRef<float>(_OpTimeScaleMaxOffset.Value);
         }
     }
-    private static nint _DisableOperatorOffset = -1;
+    internal static readonly LazySchema _DisableOperatorOffset = new(0x4E0CACB49F141CC3);
 
     public ref bool DisableOperator
     {
         get
         {
-            if (_DisableOperatorOffset == -1) _DisableOperatorOffset = Schema.GetOffset(0x4E0CACB49F141CC3);
-            return ref _Handle.AsRef<bool>(_DisableOperatorOffset);
+            return ref _Handle.AsRef<bool>(_DisableOperatorOffset.Value);
         }
     }
-    private static nint _NotesOffset = -1;
+    internal static readonly LazySchema _NotesOffset = new(0x4E0CACB41DD3144A);
 
     public string Notes
     {
         get
         {
-            if (_NotesOffset == -1) _NotesOffset = Schema.GetOffset(0x4E0CACB41DD3144A);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NotesOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NotesOffset.Value));
         }
         set
         {
-            if (_NotesOffset == -1) _NotesOffset = Schema.GetOffset(0x4E0CACB41DD3144A);
-            Schema.SetCUtlString(_Handle, _NotesOffset, value);
+            Schema.SetCUtlString(_Handle, _NotesOffset.Value, value);
         }
     }
 

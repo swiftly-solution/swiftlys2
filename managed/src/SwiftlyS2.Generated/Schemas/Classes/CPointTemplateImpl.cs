@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,141 +17,126 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
 {
     public CPointTemplateImpl(nint handle) : base(handle) { }
 
-    private static nint _WorldNameOffset = -1;
+    internal static readonly LazySchema _WorldNameOffset = new(0x7085DB4EB1FC5B40);
 
     public string WorldName
     {
         get
         {
-            if (_WorldNameOffset == -1) _WorldNameOffset = Schema.GetOffset(0x7085DB4EB1FC5B40);
-            return Schema.GetString(_Handle.Read<nint>(_WorldNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_WorldNameOffset.Value));
         }
         set
         {
-            if (_WorldNameOffset == -1) _WorldNameOffset = Schema.GetOffset(0x7085DB4EB1FC5B40);
-            Schema.SetString(_Handle, _WorldNameOffset, value);
+            Schema.SetString(_Handle, _WorldNameOffset.Value, value);
         }
     }
-    private static nint _Source2EntityLumpNameOffset = -1;
+    internal static readonly LazySchema _Source2EntityLumpNameOffset = new(0x7085DB4EC0B648BC);
 
     public string Source2EntityLumpName
     {
         get
         {
-            if (_Source2EntityLumpNameOffset == -1) _Source2EntityLumpNameOffset = Schema.GetOffset(0x7085DB4EC0B648BC);
-            return Schema.GetString(_Handle.Read<nint>(_Source2EntityLumpNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_Source2EntityLumpNameOffset.Value));
         }
         set
         {
-            if (_Source2EntityLumpNameOffset == -1) _Source2EntityLumpNameOffset = Schema.GetOffset(0x7085DB4EC0B648BC);
-            Schema.SetString(_Handle, _Source2EntityLumpNameOffset, value);
+            Schema.SetString(_Handle, _Source2EntityLumpNameOffset.Value, value);
         }
     }
-    private static nint _EntityFilterNameOffset = -1;
+    internal static readonly LazySchema _EntityFilterNameOffset = new(0x7085DB4E3BCB3E97);
 
     public string EntityFilterName
     {
         get
         {
-            if (_EntityFilterNameOffset == -1) _EntityFilterNameOffset = Schema.GetOffset(0x7085DB4E3BCB3E97);
-            return Schema.GetString(_Handle.Read<nint>(_EntityFilterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EntityFilterNameOffset.Value));
         }
         set
         {
-            if (_EntityFilterNameOffset == -1) _EntityFilterNameOffset = Schema.GetOffset(0x7085DB4E3BCB3E97);
-            Schema.SetString(_Handle, _EntityFilterNameOffset, value);
+            Schema.SetString(_Handle, _EntityFilterNameOffset.Value, value);
         }
     }
-    private static nint _TimeoutIntervalOffset = -1;
+    internal static readonly LazySchema _TimeoutIntervalOffset = new(0x7085DB4E354D6687);
 
     public ref float TimeoutInterval
     {
         get
         {
-            if (_TimeoutIntervalOffset == -1) _TimeoutIntervalOffset = Schema.GetOffset(0x7085DB4E354D6687);
-            return ref _Handle.AsRef<float>(_TimeoutIntervalOffset);
+            return ref _Handle.AsRef<float>(_TimeoutIntervalOffset.Value);
         }
     }
-    private static nint _AsynchronouslySpawnEntitiesOffset = -1;
+    internal static readonly LazySchema _AsynchronouslySpawnEntitiesOffset = new(0x7085DB4E5371B8CE);
 
     public ref bool AsynchronouslySpawnEntities
     {
         get
         {
-            if (_AsynchronouslySpawnEntitiesOffset == -1) _AsynchronouslySpawnEntitiesOffset = Schema.GetOffset(0x7085DB4E5371B8CE);
-            return ref _Handle.AsRef<bool>(_AsynchronouslySpawnEntitiesOffset);
+            return ref _Handle.AsRef<bool>(_AsynchronouslySpawnEntitiesOffset.Value);
         }
     }
-    private static nint _ClientOnlyEntityBehaviorOffset = -1;
+    internal static readonly LazySchema _ClientOnlyEntityBehaviorOffset = new(0x7085DB4EF26096D5);
 
     public ref PointTemplateClientOnlyEntityBehavior_t ClientOnlyEntityBehavior
     {
         get
         {
-            if (_ClientOnlyEntityBehaviorOffset == -1) _ClientOnlyEntityBehaviorOffset = Schema.GetOffset(0x7085DB4EF26096D5);
-            return ref _Handle.AsRef<PointTemplateClientOnlyEntityBehavior_t>(_ClientOnlyEntityBehaviorOffset);
+            return ref _Handle.AsRef<PointTemplateClientOnlyEntityBehavior_t>(_ClientOnlyEntityBehaviorOffset.Value);
         }
     }
-    private static nint _OwnerSpawnGroupTypeOffset = -1;
+    internal static readonly LazySchema _OwnerSpawnGroupTypeOffset = new(0x7085DB4EFAC3C132);
 
     public ref PointTemplateOwnerSpawnGroupType_t OwnerSpawnGroupType
     {
         get
         {
-            if (_OwnerSpawnGroupTypeOffset == -1) _OwnerSpawnGroupTypeOffset = Schema.GetOffset(0x7085DB4EFAC3C132);
-            return ref _Handle.AsRef<PointTemplateOwnerSpawnGroupType_t>(_OwnerSpawnGroupTypeOffset);
+            return ref _Handle.AsRef<PointTemplateOwnerSpawnGroupType_t>(_OwnerSpawnGroupTypeOffset.Value);
         }
     }
-    private static nint _CreatedSpawnGroupHandlesOffset = -1;
+    internal static readonly LazySchema _CreatedSpawnGroupHandlesOffset = new(0x7085DB4EF66F13E4);
 
     public ref CUtlVector<uint> CreatedSpawnGroupHandles
     {
         get
         {
-            if (_CreatedSpawnGroupHandlesOffset == -1) _CreatedSpawnGroupHandlesOffset = Schema.GetOffset(0x7085DB4EF66F13E4);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_CreatedSpawnGroupHandlesOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_CreatedSpawnGroupHandlesOffset.Value);
         }
     }
-    private static nint _SpawnedEntityHandlesOffset = -1;
+    internal static readonly LazySchema _SpawnedEntityHandlesOffset = new(0x7085DB4EAFF1C191);
 
     public ref CUtlVector<CHandle<CEntityInstance>> SpawnedEntityHandles
     {
         get
         {
-            if (_SpawnedEntityHandlesOffset == -1) _SpawnedEntityHandlesOffset = Schema.GetOffset(0x7085DB4EAFF1C191);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CEntityInstance>>>(_SpawnedEntityHandlesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CEntityInstance>>>(_SpawnedEntityHandlesOffset.Value);
         }
     }
-    private static nint _ScriptSpawnCallbackOffset = -1;
+    internal static readonly LazySchema _ScriptSpawnCallbackOffset = new(0x7085DB4EAD74D892);
 
     public ref HSCRIPTHandler ScriptSpawnCallback
     {
         get
         {
-            if (_ScriptSpawnCallbackOffset == -1) _ScriptSpawnCallbackOffset = Schema.GetOffset(0x7085DB4EAD74D892);
-            return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptSpawnCallbackOffset);
+            return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptSpawnCallbackOffset.Value);
         }
     }
-    private static nint _ScriptCallbackScopeOffset = -1;
+    internal static readonly LazySchema _ScriptCallbackScopeOffset = new(0x7085DB4E3B18B033);
 
     public ref HSCRIPTHandler ScriptCallbackScope
     {
         get
         {
-            if (_ScriptCallbackScopeOffset == -1) _ScriptCallbackScopeOffset = Schema.GetOffset(0x7085DB4E3B18B033);
-            return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptCallbackScopeOffset);
+            return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptCallbackScopeOffset.Value);
         }
     }
-    private static nint _OnEntitySpawnedOffset = -1;
+    internal static readonly LazySchema _OnEntitySpawnedOffset = new(0x7085DB4EA5F5548F);
     private SchemaUntypedField? _OnEntitySpawnedInstance;
 
     public SchemaUntypedField OnEntitySpawned
     {
         get
         {
-            if (_OnEntitySpawnedOffset == -1) _OnEntitySpawnedOffset = Schema.GetOffset(0x7085DB4EA5F5548F);
             var instance = _OnEntitySpawnedInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnEntitySpawnedOffset);
+            instance.DangerousSetHandle(_Handle + _OnEntitySpawnedOffset.Value);
             return instance;
         }
     }

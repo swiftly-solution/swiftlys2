@@ -13,5 +13,5 @@ internal class CUserMessageItemPickupImpl : NetMessage<CUserMessageItemPickup>, 
     }
 
     public string Itemname
-    { get => Accessor.GetString("itemname"); set => Accessor.SetString("itemname", value); }
-}
+    { get => Accessor.GetString(1 /* itemname */); set => Accessor.SetString(1 /* itemname */, value); }
+}

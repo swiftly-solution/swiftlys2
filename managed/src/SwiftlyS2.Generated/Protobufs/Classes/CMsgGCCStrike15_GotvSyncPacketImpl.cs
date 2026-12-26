@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_GotvSyncPacketImpl : TypedProtobuf<CMsgGCCStrike1
     }
 
     public CEngineGotvSyncPacket Data
-    { get => new CEngineGotvSyncPacketImpl(NativeNetMessages.GetNestedMessage(Address, "data"), false); }
-}
+    { get => new CEngineGotvSyncPacketImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
+}

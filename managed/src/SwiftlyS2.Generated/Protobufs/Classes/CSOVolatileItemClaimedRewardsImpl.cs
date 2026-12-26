@@ -13,9 +13,9 @@ internal class CSOVolatileItemClaimedRewardsImpl : TypedProtobuf<CSOVolatileItem
     }
 
     public uint Defidx
-    { get => Accessor.GetUInt32("defidx"); set => Accessor.SetUInt32("defidx", value); }
+    { get => Accessor.GetUInt32(1 /* defidx */); set => Accessor.SetUInt32(1 /* defidx */, value); }
     public IProtobufRepeatedFieldValueType<uint> Reward
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "reward"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* reward */); }
     public IProtobufRepeatedFieldValueType<uint> GenerationTime
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "generation_time"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 3 /* generation_time */); }
+}

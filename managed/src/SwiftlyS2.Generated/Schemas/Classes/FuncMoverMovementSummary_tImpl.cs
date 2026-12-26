@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
 {
     public FuncMoverMovementSummary_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StartTOffset = -1;
+    internal static readonly LazySchema _StartTOffset = new(0x9909AC4460C53E3);
 
     public ref float StartT
     {
         get
         {
-            if (_StartTOffset == -1) _StartTOffset = Schema.GetOffset(0x9909AC4460C53E3);
-            return ref _Handle.AsRef<float>(_StartTOffset);
+            return ref _Handle.AsRef<float>(_StartTOffset.Value);
         }
     }
-    private static nint _EndTOffset = -1;
+    internal static readonly LazySchema _EndTOffset = new(0x9909AC491E0CA58);
 
     public ref float EndT
     {
         get
         {
-            if (_EndTOffset == -1) _EndTOffset = Schema.GetOffset(0x9909AC491E0CA58);
-            return ref _Handle.AsRef<float>(_EndTOffset);
+            return ref _Handle.AsRef<float>(_EndTOffset.Value);
         }
     }
-    private static nint _StartNodeIndexOffset = -1;
+    internal static readonly LazySchema _StartNodeIndexOffset = new(0x9909AC44EAFA3A9);
 
     public ref int StartNodeIndex
     {
         get
         {
-            if (_StartNodeIndexOffset == -1) _StartNodeIndexOffset = Schema.GetOffset(0x9909AC44EAFA3A9);
-            return ref _Handle.AsRef<int>(_StartNodeIndexOffset);
+            return ref _Handle.AsRef<int>(_StartNodeIndexOffset.Value);
         }
     }
-    private static nint _StopNodeIndexOffset = -1;
+    internal static readonly LazySchema _StopNodeIndexOffset = new(0x9909AC4D250BF8F);
 
     public ref int StopNodeIndex
     {
         get
         {
-            if (_StopNodeIndexOffset == -1) _StopNodeIndexOffset = Schema.GetOffset(0x9909AC4D250BF8F);
-            return ref _Handle.AsRef<int>(_StopNodeIndexOffset);
+            return ref _Handle.AsRef<int>(_StopNodeIndexOffset.Value);
         }
     }
-    private static nint _MovementModeOffset = -1;
+    internal static readonly LazySchema _MovementModeOffset = new(0x9909AC4FC238447);
 
     public ref int MovementMode
     {
         get
         {
-            if (_MovementModeOffset == -1) _MovementModeOffset = Schema.GetOffset(0x9909AC4FC238447);
-            return ref _Handle.AsRef<int>(_MovementModeOffset);
+            return ref _Handle.AsRef<int>(_MovementModeOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x9909AC4B8D52E48);
 
     public ref FuncMoverMovementSummaryFlags_t Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x9909AC4B8D52E48);
-            return ref _Handle.AsRef<FuncMoverMovementSummaryFlags_t>(_FlagsOffset);
+            return ref _Handle.AsRef<FuncMoverMovementSummaryFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static nint _TickOffset = -1;
+    internal static readonly LazySchema _TickOffset = new(0x9909AC4E0BD7428);
     private GameTick_tImpl? _TickInstance;
 
     public GameTick_t Tick
     {
         get
         {
-            if (_TickOffset == -1) _TickOffset = Schema.GetOffset(0x9909AC4E0BD7428);
             var instance = _TickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TickOffset);
+            instance.DangerousSetHandle(_Handle + _TickOffset.Value);
             return instance;
         }
     }
-    private static nint _PathMoverOffset = -1;
+    internal static readonly LazySchema _PathMoverOffset = new(0x9909AC4859FD12D);
 
     public ref CHandle<CPathMover> PathMover
     {
         get
         {
-            if (_PathMoverOffset == -1) _PathMoverOffset = Schema.GetOffset(0x9909AC4859FD12D);
-            return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset);
+            return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset.Value);
         }
     }
 

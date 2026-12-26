@@ -13,17 +13,17 @@ internal class CMsgGCReportAbuseImpl : TypedProtobuf<CMsgGCReportAbuse>, CMsgGCR
     }
 
     public ulong TargetSteamId
-    { get => Accessor.GetUInt64("target_steam_id"); set => Accessor.SetUInt64("target_steam_id", value); }
+    { get => Accessor.GetUInt64(1 /* target_steam_id */); set => Accessor.SetUInt64(1 /* target_steam_id */, value); }
     public string Description
-    { get => Accessor.GetString("description"); set => Accessor.SetString("description", value); }
+    { get => Accessor.GetString(4 /* description */); set => Accessor.SetString(4 /* description */, value); }
     public ulong Gid
-    { get => Accessor.GetUInt64("gid"); set => Accessor.SetUInt64("gid", value); }
+    { get => Accessor.GetUInt64(5 /* gid */); set => Accessor.SetUInt64(5 /* gid */, value); }
     public uint AbuseType
-    { get => Accessor.GetUInt32("abuse_type"); set => Accessor.SetUInt32("abuse_type", value); }
+    { get => Accessor.GetUInt32(2 /* abuse_type */); set => Accessor.SetUInt32(2 /* abuse_type */, value); }
     public uint ContentType
-    { get => Accessor.GetUInt32("content_type"); set => Accessor.SetUInt32("content_type", value); }
+    { get => Accessor.GetUInt32(3 /* content_type */); set => Accessor.SetUInt32(3 /* content_type */, value); }
     public uint TargetGameServerIp
-    { get => Accessor.GetUInt32("target_game_server_ip"); set => Accessor.SetUInt32("target_game_server_ip", value); }
+    { get => Accessor.GetUInt32(6 /* target_game_server_ip */); set => Accessor.SetUInt32(6 /* target_game_server_ip */, value); }
     public uint TargetGameServerPort
-    { get => Accessor.GetUInt32("target_game_server_port"); set => Accessor.SetUInt32("target_game_server_port", value); }
-}
+    { get => Accessor.GetUInt32(7 /* target_game_server_port */); set => Accessor.SetUInt32(7 /* target_game_server_port */, value); }
+}

@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_ClientToGCRequestTicketImpl : TypedProtobuf<CM
     }
 
     public ulong AuthorizedSteamId
-    { get => Accessor.GetUInt64("authorized_steam_id"); set => Accessor.SetUInt64("authorized_steam_id", value); }
+    { get => Accessor.GetUInt64(1 /* authorized_steam_id */); set => Accessor.SetUInt64(1 /* authorized_steam_id */, value); }
     public uint AuthorizedPublicIp
-    { get => Accessor.GetUInt32("authorized_public_ip"); set => Accessor.SetUInt32("authorized_public_ip", value); }
+    { get => Accessor.GetUInt32(2 /* authorized_public_ip */); set => Accessor.SetUInt32(2 /* authorized_public_ip */, value); }
     public ulong GameserverSteamId
-    { get => Accessor.GetUInt64("gameserver_steam_id"); set => Accessor.SetUInt64("gameserver_steam_id", value); }
+    { get => Accessor.GetUInt64(3 /* gameserver_steam_id */); set => Accessor.SetUInt64(3 /* gameserver_steam_id */, value); }
     public string GameserverSdrRouting
-    { get => Accessor.GetString("gameserver_sdr_routing"); set => Accessor.SetString("gameserver_sdr_routing", value); }
-}
+    { get => Accessor.GetString(5 /* gameserver_sdr_routing */); set => Accessor.SetString(5 /* gameserver_sdr_routing */, value); }
+}

@@ -32,9 +32,12 @@ public interface EventInstructorServerHintCreate : IGameEvent<EventInstructorSer
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // user ID of the player that triggered the hint
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// user ID of the player that triggered the hint
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// user ID of the player that triggered the hint
@@ -85,9 +88,12 @@ public interface EventInstructorServerHintCreate : IGameEvent<EventInstructorSer
     /// </summary>
     CCSPlayerPawn HintActivatorUseridPawn { get; }
 
-    // playerslot of the activator
-    public IPlayer? HintActivatorUseridPlayer
-    { get => Accessor.GetPlayer("hint_activator_userid"); }
+    /// <summary>
+    /// playerslot of the activator
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? HintActivatorUseridPlayer { get; }
 
     /// <summary>
     /// playerslot of the activator

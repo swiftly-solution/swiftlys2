@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CSlowDownOnSlopesUpdateNodeImpl : CUnaryUpdateNodeImpl, C
 {
     public CSlowDownOnSlopesUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SlowDownStrengthOffset = -1;
+    internal static readonly LazySchema _SlowDownStrengthOffset = new(0x196FB4938D85E247);
 
     public ref float SlowDownStrength
     {
         get
         {
-            if (_SlowDownStrengthOffset == -1) _SlowDownStrengthOffset = Schema.GetOffset(0x196FB4938D85E247);
-            return ref _Handle.AsRef<float>(_SlowDownStrengthOffset);
+            return ref _Handle.AsRef<float>(_SlowDownStrengthOffset.Value);
         }
     }
 

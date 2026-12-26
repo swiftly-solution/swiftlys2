@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CProductQuantizerImpl : SchemaClass, CProductQuantizer
 {
     public CProductQuantizerImpl(nint handle) : base(handle) { }
 
-    private static nint _SubQuantizersOffset = -1;
+    internal static readonly LazySchema _SubQuantizersOffset = new(0x5B1A8128593CF0B5);
 
     public ref CUtlVector<CVectorQuantizer> SubQuantizers
     {
         get
         {
-            if (_SubQuantizersOffset == -1) _SubQuantizersOffset = Schema.GetOffset(0x5B1A8128593CF0B5);
-            return ref _Handle.AsRef<CUtlVector<CVectorQuantizer>>(_SubQuantizersOffset);
+            return ref _Handle.AsRef<CUtlVector<CVectorQuantizer>>(_SubQuantizersOffset.Value);
         }
     }
-    private static nint _DimensionsOffset = -1;
+    internal static readonly LazySchema _DimensionsOffset = new(0x5B1A81282D8795AC);
 
     public ref int Dimensions
     {
         get
         {
-            if (_DimensionsOffset == -1) _DimensionsOffset = Schema.GetOffset(0x5B1A81282D8795AC);
-            return ref _Handle.AsRef<int>(_DimensionsOffset);
+            return ref _Handle.AsRef<int>(_DimensionsOffset.Value);
         }
     }
 

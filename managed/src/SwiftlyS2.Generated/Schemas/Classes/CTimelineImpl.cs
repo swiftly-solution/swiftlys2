@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,80 +17,73 @@ internal partial class CTimelineImpl : IntervalTimerImpl, CTimeline
 {
     public CTimelineImpl(nint handle) : base(handle) { }
 
-    private static nint _ValuesOffset = -1;
+    internal static readonly LazySchema _ValuesOffset = new(0x36D1E6597BD8BFD5);
     private SchemaFixedArray<float>? _ValuesInstance;
 
     public ISchemaFixedArray<float> Values
     {
         get
         {
-            if (_ValuesOffset == -1) _ValuesOffset = Schema.GetOffset(0x36D1E6597BD8BFD5);
-            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 0x36D1E6597BD8BFD5, 64, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ValuesOffset);
+            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 64, 4, 4);
+            instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }
     }
-    private static nint _ValueCountsOffset = -1;
+    internal static readonly LazySchema _ValueCountsOffset = new(0x36D1E65961EF23CA);
     private SchemaFixedArray<int>? _ValueCountsInstance;
 
     public ISchemaFixedArray<int> ValueCounts
     {
         get
         {
-            if (_ValueCountsOffset == -1) _ValueCountsOffset = Schema.GetOffset(0x36D1E65961EF23CA);
-            var instance = _ValueCountsInstance ??= new SchemaFixedArray<int>(0, 0x36D1E65961EF23CA, 64, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ValueCountsOffset);
+            var instance = _ValueCountsInstance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
+            instance.DangerousSetHandle(_Handle + _ValueCountsOffset.Value);
             return instance;
         }
     }
-    private static nint _BucketCountOffset = -1;
+    internal static readonly LazySchema _BucketCountOffset = new(0x36D1E6596ACA5C8A);
 
     public ref int BucketCount
     {
         get
         {
-            if (_BucketCountOffset == -1) _BucketCountOffset = Schema.GetOffset(0x36D1E6596ACA5C8A);
-            return ref _Handle.AsRef<int>(_BucketCountOffset);
+            return ref _Handle.AsRef<int>(_BucketCountOffset.Value);
         }
     }
-    private static nint _IntervalOffset = -1;
+    internal static readonly LazySchema _IntervalOffset = new(0x36D1E659320F7B8E);
 
     public ref float Interval
     {
         get
         {
-            if (_IntervalOffset == -1) _IntervalOffset = Schema.GetOffset(0x36D1E659320F7B8E);
-            return ref _Handle.AsRef<float>(_IntervalOffset);
+            return ref _Handle.AsRef<float>(_IntervalOffset.Value);
         }
     }
-    private static nint _FinalValueOffset = -1;
+    internal static readonly LazySchema _FinalValueOffset = new(0x36D1E659534A71BA);
 
     public ref float FinalValue
     {
         get
         {
-            if (_FinalValueOffset == -1) _FinalValueOffset = Schema.GetOffset(0x36D1E659534A71BA);
-            return ref _Handle.AsRef<float>(_FinalValueOffset);
+            return ref _Handle.AsRef<float>(_FinalValueOffset.Value);
         }
     }
-    private static nint _CompressionTypeOffset = -1;
+    internal static readonly LazySchema _CompressionTypeOffset = new(0x36D1E6593FD9B909);
 
     public ref TimelineCompression_t CompressionType
     {
         get
         {
-            if (_CompressionTypeOffset == -1) _CompressionTypeOffset = Schema.GetOffset(0x36D1E6593FD9B909);
-            return ref _Handle.AsRef<TimelineCompression_t>(_CompressionTypeOffset);
+            return ref _Handle.AsRef<TimelineCompression_t>(_CompressionTypeOffset.Value);
         }
     }
-    private static nint _StoppedOffset = -1;
+    internal static readonly LazySchema _StoppedOffset = new(0x36D1E6591C198C2E);
 
     public ref bool Stopped
     {
         get
         {
-            if (_StoppedOffset == -1) _StoppedOffset = Schema.GetOffset(0x36D1E6591C198C2E);
-            return ref _Handle.AsRef<bool>(_StoppedOffset);
+            return ref _Handle.AsRef<bool>(_StoppedOffset.Value);
         }
     }
 

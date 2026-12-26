@@ -31,10 +31,7 @@ internal static class NativePlayerManager
 
     public unsafe static void SendMessage(int kind, string message, int duration)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var messageStr = new ScopedCString(message);
         fixed (byte* messageBufferPtr = messageStr)
         {

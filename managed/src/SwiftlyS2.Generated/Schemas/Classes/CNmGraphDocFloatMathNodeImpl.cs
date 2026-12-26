@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmGraphDocFloatMathNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocFloatMathNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ReturnAbsoluteResultOffset = -1;
+    internal static readonly LazySchema _ReturnAbsoluteResultOffset = new(0x33DF0B13065EA6EB);
 
     public ref bool ReturnAbsoluteResult
     {
         get
         {
-            if (_ReturnAbsoluteResultOffset == -1) _ReturnAbsoluteResultOffset = Schema.GetOffset(0x33DF0B13065EA6EB);
-            return ref _Handle.AsRef<bool>(_ReturnAbsoluteResultOffset);
+            return ref _Handle.AsRef<bool>(_ReturnAbsoluteResultOffset.Value);
         }
     }
-    private static nint _ReturnNegatedResultOffset = -1;
+    internal static readonly LazySchema _ReturnNegatedResultOffset = new(0x33DF0B13535A6CA2);
 
     public ref bool ReturnNegatedResult
     {
         get
         {
-            if (_ReturnNegatedResultOffset == -1) _ReturnNegatedResultOffset = Schema.GetOffset(0x33DF0B13535A6CA2);
-            return ref _Handle.AsRef<bool>(_ReturnNegatedResultOffset);
+            return ref _Handle.AsRef<bool>(_ReturnNegatedResultOffset.Value);
         }
     }
-    private static nint _OperatorOffset = -1;
+    internal static readonly LazySchema _OperatorOffset = new(0x33DF0B138ABE049D);
 
     public ref CNmFloatMathNode__Operator_t Operator
     {
         get
         {
-            if (_OperatorOffset == -1) _OperatorOffset = Schema.GetOffset(0x33DF0B138ABE049D);
-            return ref _Handle.AsRef<CNmFloatMathNode__Operator_t>(_OperatorOffset);
+            return ref _Handle.AsRef<CNmFloatMathNode__Operator_t>(_OperatorOffset.Value);
         }
     }
-    private static nint _ValueBOffset = -1;
+    internal static readonly LazySchema _ValueBOffset = new(0x33DF0B134AD872B2);
 
     public ref float ValueB
     {
         get
         {
-            if (_ValueBOffset == -1) _ValueBOffset = Schema.GetOffset(0x33DF0B134AD872B2);
-            return ref _Handle.AsRef<float>(_ValueBOffset);
+            return ref _Handle.AsRef<float>(_ValueBOffset.Value);
         }
     }
 

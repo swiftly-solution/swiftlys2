@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class inv_image_light_barn_tImpl : SchemaClass, inv_image_light
 {
     public inv_image_light_barn_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0xF4E4DF643D7E6258);
 
     public ref Vector Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0xF4E4DF643D7E6258);
-            return ref _Handle.AsRef<Vector>(_ColorOffset);
+            return ref _Handle.AsRef<Vector>(_ColorOffset.Value);
         }
     }
-    private static nint _AngleOffset = -1;
+    internal static readonly LazySchema _AngleOffset = new(0xF4E4DF64AD544418);
 
     public ref QAngle Angle
     {
         get
         {
-            if (_AngleOffset == -1) _AngleOffset = Schema.GetOffset(0xF4E4DF64AD544418);
-            return ref _Handle.AsRef<QAngle>(_AngleOffset);
+            return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static nint _BrightnessOffset = -1;
+    internal static readonly LazySchema _BrightnessOffset = new(0xF4E4DF6434D0622A);
 
     public ref float Brightness
     {
         get
         {
-            if (_BrightnessOffset == -1) _BrightnessOffset = Schema.GetOffset(0xF4E4DF6434D0622A);
-            return ref _Handle.AsRef<float>(_BrightnessOffset);
+            return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static nint _Orbit_distanceOffset = -1;
+    internal static readonly LazySchema _Orbit_distanceOffset = new(0xF4E4DF64EAD8478B);
 
     public ref float Orbit_distance
     {
         get
         {
-            if (_Orbit_distanceOffset == -1) _Orbit_distanceOffset = Schema.GetOffset(0xF4E4DF64EAD8478B);
-            return ref _Handle.AsRef<float>(_Orbit_distanceOffset);
+            return ref _Handle.AsRef<float>(_Orbit_distanceOffset.Value);
         }
     }
 

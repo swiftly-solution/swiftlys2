@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CBrightnessContrastColorCorrectionLayerImpl : CColorCorre
 {
     public CBrightnessContrastColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _BrightnessOffset = -1;
+    internal static readonly LazySchema _BrightnessOffset = new(0xF125833FA4C26AE6);
 
     public ref int Brightness
     {
         get
         {
-            if (_BrightnessOffset == -1) _BrightnessOffset = Schema.GetOffset(0xF125833FA4C26AE6);
-            return ref _Handle.AsRef<int>(_BrightnessOffset);
+            return ref _Handle.AsRef<int>(_BrightnessOffset.Value);
         }
     }
-    private static nint _ContrastOffset = -1;
+    internal static readonly LazySchema _ContrastOffset = new(0xF125833FA270DA5F);
 
     public ref int Contrast
     {
         get
         {
-            if (_ContrastOffset == -1) _ContrastOffset = Schema.GetOffset(0xF125833FA270DA5F);
-            return ref _Handle.AsRef<int>(_ContrastOffset);
+            return ref _Handle.AsRef<int>(_ContrastOffset.Value);
         }
     }
 

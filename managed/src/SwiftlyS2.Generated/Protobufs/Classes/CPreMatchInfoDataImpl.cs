@@ -13,11 +13,11 @@ internal class CPreMatchInfoDataImpl : TypedProtobuf<CPreMatchInfoData>, CPreMat
     }
 
     public int PredictionsPct
-    { get => Accessor.GetInt32("predictions_pct"); set => Accessor.SetInt32("predictions_pct", value); }
+    { get => Accessor.GetInt32(1 /* predictions_pct */); set => Accessor.SetInt32(1 /* predictions_pct */, value); }
     public CDataGCCStrike15_v2_TournamentMatchDraft Draft
-    { get => new CDataGCCStrike15_v2_TournamentMatchDraftImpl(NativeNetMessages.GetNestedMessage(Address, "draft"), false); }
+    { get => new CDataGCCStrike15_v2_TournamentMatchDraftImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* draft */), false); }
     public IProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats> Stats
-    { get => new ProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats>(Accessor, "stats"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats>(Accessor, 5 /* stats */); }
     public IProtobufRepeatedFieldValueType<int> Wins
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "wins"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 6 /* wins */); }
+}

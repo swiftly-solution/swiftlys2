@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CSequenceUpdateNodeBaseImpl : CLeafUpdateNodeImpl, CSeque
 {
     public CSequenceUpdateNodeBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _PlaybackSpeedOffset = -1;
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x6FCA4DDB1AFA7387);
 
     public ref float PlaybackSpeed
     {
         get
         {
-            if (_PlaybackSpeedOffset == -1) _PlaybackSpeedOffset = Schema.GetOffset(0x6FCA4DDB1AFA7387);
-            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset);
+            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static nint _LoopOffset = -1;
+    internal static readonly LazySchema _LoopOffset = new(0x6FCA4DDBC668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0x6FCA4DDBC668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
 

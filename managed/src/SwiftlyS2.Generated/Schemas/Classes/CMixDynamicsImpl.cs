@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,144 +17,130 @@ internal partial class CMixDynamicsImpl : CMixPropertyBaseImpl, CMixDynamics
 {
     public CMixDynamicsImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    internal static readonly LazySchema _ChannelsOffset = new(0xE4BE0FA5A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0xE4BE0FA5A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _FldbNoiseGateThresholdOffset = -1;
+    internal static readonly LazySchema _FldbNoiseGateThresholdOffset = new(0xE4BE0FA9838FE4D);
 
     public ref float FldbNoiseGateThreshold
     {
         get
         {
-            if (_FldbNoiseGateThresholdOffset == -1) _FldbNoiseGateThresholdOffset = Schema.GetOffset(0xE4BE0FA9838FE4D);
-            return ref _Handle.AsRef<float>(_FldbNoiseGateThresholdOffset);
+            return ref _Handle.AsRef<float>(_FldbNoiseGateThresholdOffset.Value);
         }
     }
-    private static nint _FldbGainOffset = -1;
+    internal static readonly LazySchema _FldbGainOffset = new(0xE4BE0FA31BF2DF2);
 
     public ref float FldbGain
     {
         get
         {
-            if (_FldbGainOffset == -1) _FldbGainOffset = Schema.GetOffset(0xE4BE0FA31BF2DF2);
-            return ref _Handle.AsRef<float>(_FldbGainOffset);
+            return ref _Handle.AsRef<float>(_FldbGainOffset.Value);
         }
     }
-    private static nint _FldbCompressionThresholdOffset = -1;
+    internal static readonly LazySchema _FldbCompressionThresholdOffset = new(0xE4BE0FAC45CDA7C);
 
     public ref float FldbCompressionThreshold
     {
         get
         {
-            if (_FldbCompressionThresholdOffset == -1) _FldbCompressionThresholdOffset = Schema.GetOffset(0xE4BE0FAC45CDA7C);
-            return ref _Handle.AsRef<float>(_FldbCompressionThresholdOffset);
+            return ref _Handle.AsRef<float>(_FldbCompressionThresholdOffset.Value);
         }
     }
-    private static nint _FldbLimiterThresholdOffset = -1;
+    internal static readonly LazySchema _FldbLimiterThresholdOffset = new(0xE4BE0FACC95E7EA);
 
     public ref float FldbLimiterThreshold
     {
         get
         {
-            if (_FldbLimiterThresholdOffset == -1) _FldbLimiterThresholdOffset = Schema.GetOffset(0xE4BE0FACC95E7EA);
-            return ref _Handle.AsRef<float>(_FldbLimiterThresholdOffset);
+            return ref _Handle.AsRef<float>(_FldbLimiterThresholdOffset.Value);
         }
     }
-    private static nint _FldbKneeWidthOffset = -1;
+    internal static readonly LazySchema _FldbKneeWidthOffset = new(0xE4BE0FA35532FF2);
 
     public ref float FldbKneeWidth
     {
         get
         {
-            if (_FldbKneeWidthOffset == -1) _FldbKneeWidthOffset = Schema.GetOffset(0xE4BE0FA35532FF2);
-            return ref _Handle.AsRef<float>(_FldbKneeWidthOffset);
+            return ref _Handle.AsRef<float>(_FldbKneeWidthOffset.Value);
         }
     }
-    private static nint _RatioOffset = -1;
+    internal static readonly LazySchema _RatioOffset = new(0xE4BE0FADEAD31EA);
 
     public ref float Ratio
     {
         get
         {
-            if (_RatioOffset == -1) _RatioOffset = Schema.GetOffset(0xE4BE0FADEAD31EA);
-            return ref _Handle.AsRef<float>(_RatioOffset);
+            return ref _Handle.AsRef<float>(_RatioOffset.Value);
         }
     }
-    private static nint _LimiterRatioOffset = -1;
+    internal static readonly LazySchema _LimiterRatioOffset = new(0xE4BE0FAA8D830FC);
 
     public ref float LimiterRatio
     {
         get
         {
-            if (_LimiterRatioOffset == -1) _LimiterRatioOffset = Schema.GetOffset(0xE4BE0FAA8D830FC);
-            return ref _Handle.AsRef<float>(_LimiterRatioOffset);
+            return ref _Handle.AsRef<float>(_LimiterRatioOffset.Value);
         }
     }
-    private static nint _AttackTimeOffset = -1;
+    internal static readonly LazySchema _AttackTimeOffset = new(0xE4BE0FAC5A41DD6);
 
     public ref float AttackTime
     {
         get
         {
-            if (_AttackTimeOffset == -1) _AttackTimeOffset = Schema.GetOffset(0xE4BE0FAC5A41DD6);
-            return ref _Handle.AsRef<float>(_AttackTimeOffset);
+            return ref _Handle.AsRef<float>(_AttackTimeOffset.Value);
         }
     }
-    private static nint _ReleaseTimeOffset = -1;
+    internal static readonly LazySchema _ReleaseTimeOffset = new(0xE4BE0FA86296445);
 
     public ref float ReleaseTime
     {
         get
         {
-            if (_ReleaseTimeOffset == -1) _ReleaseTimeOffset = Schema.GetOffset(0xE4BE0FA86296445);
-            return ref _Handle.AsRef<float>(_ReleaseTimeOffset);
+            return ref _Handle.AsRef<float>(_ReleaseTimeOffset.Value);
         }
     }
-    private static nint _RMSTimeOffset = -1;
+    internal static readonly LazySchema _RMSTimeOffset = new(0xE4BE0FA097B7746);
 
     public ref float RMSTime
     {
         get
         {
-            if (_RMSTimeOffset == -1) _RMSTimeOffset = Schema.GetOffset(0xE4BE0FA097B7746);
-            return ref _Handle.AsRef<float>(_RMSTimeOffset);
+            return ref _Handle.AsRef<float>(_RMSTimeOffset.Value);
         }
     }
-    private static nint _WetMixOffset = -1;
+    internal static readonly LazySchema _WetMixOffset = new(0xE4BE0FAD5453C15);
 
     public ref float WetMix
     {
         get
         {
-            if (_WetMixOffset == -1) _WetMixOffset = Schema.GetOffset(0xE4BE0FAD5453C15);
-            return ref _Handle.AsRef<float>(_WetMixOffset);
+            return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static nint _PeakModeOffset = -1;
+    internal static readonly LazySchema _PeakModeOffset = new(0xE4BE0FA87DF35F9);
 
     public ref bool PeakMode
     {
         get
         {
-            if (_PeakModeOffset == -1) _PeakModeOffset = Schema.GetOffset(0xE4BE0FA87DF35F9);
-            return ref _Handle.AsRef<bool>(_PeakModeOffset);
+            return ref _Handle.AsRef<bool>(_PeakModeOffset.Value);
         }
     }
-    private static nint _UIPageOffset = -1;
+    internal static readonly LazySchema _UIPageOffset = new(0xE4BE0FA9AAB3D24);
 
     public ref int UIPage
     {
         get
         {
-            if (_UIPageOffset == -1) _UIPageOffset = Schema.GetOffset(0xE4BE0FA9AAB3D24);
-            return ref _Handle.AsRef<int>(_UIPageOffset);
+            return ref _Handle.AsRef<int>(_UIPageOffset.Value);
         }
     }
 

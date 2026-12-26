@@ -31,9 +31,12 @@ public interface EventDoorClosed : IGameEvent<EventDoorClosed>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // Who closed the door
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// Who closed the door
+    /// <br/>
+    /// type: player_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// Who closed the door

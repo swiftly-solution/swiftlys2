@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CMixDualCompressorImpl : CMixPropertyBaseImpl, CMixDualCo
 {
     public CMixDualCompressorImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    internal static readonly LazySchema _ChannelsOffset = new(0x5887B9675A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0x5887B9675A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x5887B96727917BC0);
     private VMixDualCompressorDesc_tImpl? _DescInstance;
 
     public VMixDualCompressorDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x5887B96727917BC0);
             var instance = _DescInstance ??= new VMixDualCompressorDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }

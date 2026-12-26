@@ -13,7 +13,7 @@ internal class CSVCMsg_RconServerDetailsImpl : NetMessage<CSVCMsg_RconServerDeta
     }
 
     public byte[] Token
-    { get => Accessor.GetBytes("token"); set => Accessor.SetBytes("token", value); }
+    { get => Accessor.GetBytes(1 /* token */); set => Accessor.SetBytes(1 /* token */, value); }
     public string Details
-    { get => Accessor.GetString("details"); set => Accessor.SetString("details", value); }
-}
+    { get => Accessor.GetString(2 /* details */); set => Accessor.SetString(2 /* details */, value); }
+}

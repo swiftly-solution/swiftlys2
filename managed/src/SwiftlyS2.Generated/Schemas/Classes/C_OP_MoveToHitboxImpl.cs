@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,107 +17,97 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_MoveToHitboxImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelInputOffset = -1;
+    internal static readonly LazySchema _ModelInputOffset = new(0x4ACEA8FFEB74120E);
     private CParticleModelInputImpl? _ModelInputInstance;
 
     public CParticleModelInput ModelInput
     {
         get
         {
-            if (_ModelInputOffset == -1) _ModelInputOffset = Schema.GetOffset(0x4ACEA8FFEB74120E);
             var instance = _ModelInputInstance ??= new CParticleModelInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ModelInputOffset);
+            instance.DangerousSetHandle(_Handle + _ModelInputOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformInputOffset = -1;
+    internal static readonly LazySchema _TransformInputOffset = new(0x4ACEA8FF3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x4ACEA8FF3A9ED669);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _LifeTimeLerpStartOffset = -1;
+    internal static readonly LazySchema _LifeTimeLerpStartOffset = new(0x4ACEA8FFB9B0BE37);
 
     public ref float LifeTimeLerpStart
     {
         get
         {
-            if (_LifeTimeLerpStartOffset == -1) _LifeTimeLerpStartOffset = Schema.GetOffset(0x4ACEA8FFB9B0BE37);
-            return ref _Handle.AsRef<float>(_LifeTimeLerpStartOffset);
+            return ref _Handle.AsRef<float>(_LifeTimeLerpStartOffset.Value);
         }
     }
-    private static nint _LifeTimeLerpEndOffset = -1;
+    internal static readonly LazySchema _LifeTimeLerpEndOffset = new(0x4ACEA8FF3BE2C292);
 
     public ref float LifeTimeLerpEnd
     {
         get
         {
-            if (_LifeTimeLerpEndOffset == -1) _LifeTimeLerpEndOffset = Schema.GetOffset(0x4ACEA8FF3BE2C292);
-            return ref _Handle.AsRef<float>(_LifeTimeLerpEndOffset);
+            return ref _Handle.AsRef<float>(_LifeTimeLerpEndOffset.Value);
         }
     }
-    private static nint _PrevPosScaleOffset = -1;
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0x4ACEA8FF46CED122);
 
     public ref float PrevPosScale
     {
         get
         {
-            if (_PrevPosScaleOffset == -1) _PrevPosScaleOffset = Schema.GetOffset(0x4ACEA8FF46CED122);
-            return ref _Handle.AsRef<float>(_PrevPosScaleOffset);
+            return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static nint _HitboxSetNameOffset = -1;
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x4ACEA8FF6A21BB0E);
 
     public string HitboxSetName
     {
         get
         {
-            if (_HitboxSetNameOffset == -1) _HitboxSetNameOffset = Schema.GetOffset(0x4ACEA8FF6A21BB0E);
-            return Schema.GetString(_Handle + _HitboxSetNameOffset);
+            return Schema.GetString(_Handle + _HitboxSetNameOffset.Value);
         }
         set
         {
-            if (_HitboxSetNameOffset == -1) _HitboxSetNameOffset = Schema.GetOffset(0x4ACEA8FF6A21BB0E);
-            Schema.SetFixedString(_Handle, _HitboxSetNameOffset, value, 128);
+            Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static nint _UseBonesOffset = -1;
+    internal static readonly LazySchema _UseBonesOffset = new(0x4ACEA8FF10D1938B);
 
     public ref bool UseBones
     {
         get
         {
-            if (_UseBonesOffset == -1) _UseBonesOffset = Schema.GetOffset(0x4ACEA8FF10D1938B);
-            return ref _Handle.AsRef<bool>(_UseBonesOffset);
+            return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static nint _LerpTypeOffset = -1;
+    internal static readonly LazySchema _LerpTypeOffset = new(0x4ACEA8FF74114DCC);
 
     public ref HitboxLerpType_t LerpType
     {
         get
         {
-            if (_LerpTypeOffset == -1) _LerpTypeOffset = Schema.GetOffset(0x4ACEA8FF74114DCC);
-            return ref _Handle.AsRef<HitboxLerpType_t>(_LerpTypeOffset);
+            return ref _Handle.AsRef<HitboxLerpType_t>(_LerpTypeOffset.Value);
         }
     }
-    private static nint _InterpolationOffset = -1;
+    internal static readonly LazySchema _InterpolationOffset = new(0x4ACEA8FFCF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
     {
         get
         {
-            if (_InterpolationOffset == -1) _InterpolationOffset = Schema.GetOffset(0x4ACEA8FFCF55B987);
             var instance = _InterpolationInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InterpolationOffset);
+            instance.DangerousSetHandle(_Handle + _InterpolationOffset.Value);
             return instance;
         }
     }

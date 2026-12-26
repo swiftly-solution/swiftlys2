@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,60 +17,55 @@ internal partial class CNmParameterizedClipSelectorNode__CDefinitionImpl : CNmCl
 {
     public CNmParameterizedClipSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionNodeIndicesOffset = -1;
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0xF7011439DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
     {
         get
         {
-            if (_OptionNodeIndicesOffset == -1) _OptionNodeIndicesOffset = Schema.GetOffset(0xF7011439DA97B15D);
             var instance = _OptionNodeIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OptionNodeIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _OptionNodeIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _OptionWeightsOffset = -1;
+    internal static readonly LazySchema _OptionWeightsOffset = new(0xF701143931D94DB5);
     private SchemaUntypedField? _OptionWeightsInstance;
 
     public SchemaUntypedField OptionWeights
     {
         get
         {
-            if (_OptionWeightsOffset == -1) _OptionWeightsOffset = Schema.GetOffset(0xF701143931D94DB5);
             var instance = _OptionWeightsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OptionWeightsOffset);
+            instance.DangerousSetHandle(_Handle + _OptionWeightsOffset.Value);
             return instance;
         }
     }
-    private static nint _ParameterNodeIdxOffset = -1;
+    internal static readonly LazySchema _ParameterNodeIdxOffset = new(0xF701143966C6F2AB);
 
     public ref short ParameterNodeIdx
     {
         get
         {
-            if (_ParameterNodeIdxOffset == -1) _ParameterNodeIdxOffset = Schema.GetOffset(0xF701143966C6F2AB);
-            return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset.Value);
         }
     }
-    private static nint _IgnoreInvalidOptionsOffset = -1;
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xF7011439507C679C);
 
     public ref bool IgnoreInvalidOptions
     {
         get
         {
-            if (_IgnoreInvalidOptionsOffset == -1) _IgnoreInvalidOptionsOffset = Schema.GetOffset(0xF7011439507C679C);
-            return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset.Value);
         }
     }
-    private static nint _HasWeightsSetOffset = -1;
+    internal static readonly LazySchema _HasWeightsSetOffset = new(0xF7011439EA6127CC);
 
     public ref bool HasWeightsSet
     {
         get
         {
-            if (_HasWeightsSetOffset == -1) _HasWeightsSetOffset = Schema.GetOffset(0xF7011439EA6127CC);
-            return ref _Handle.AsRef<bool>(_HasWeightsSetOffset);
+            return ref _Handle.AsRef<bool>(_HasWeightsSetOffset.Value);
         }
     }
 

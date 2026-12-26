@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CSndBeatPatternManagerImpl : SchemaClass, CSndBeatPattern
 {
     public CSndBeatPatternManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _PatternsOffset = -1;
+    internal static readonly LazySchema _PatternsOffset = new(0xB460D4C4CE1390E);
 
     public ref CUtlVector<CSndBeatPattern> Patterns
     {
         get
         {
-            if (_PatternsOffset == -1) _PatternsOffset = Schema.GetOffset(0xB460D4C4CE1390E);
-            return ref _Handle.AsRef<CUtlVector<CSndBeatPattern>>(_PatternsOffset);
+            return ref _Handle.AsRef<CUtlVector<CSndBeatPattern>>(_PatternsOffset.Value);
         }
     }
-    private static nint _ActiveTracksOffset = -1;
+    internal static readonly LazySchema _ActiveTracksOffset = new(0xB460D4C273092D7);
 
     public ref CUtlVector<CSndBeatTrack> ActiveTracks
     {
         get
         {
-            if (_ActiveTracksOffset == -1) _ActiveTracksOffset = Schema.GetOffset(0xB460D4C273092D7);
-            return ref _Handle.AsRef<CUtlVector<CSndBeatTrack>>(_ActiveTracksOffset);
+            return ref _Handle.AsRef<CUtlVector<CSndBeatTrack>>(_ActiveTracksOffset.Value);
         }
     }
 

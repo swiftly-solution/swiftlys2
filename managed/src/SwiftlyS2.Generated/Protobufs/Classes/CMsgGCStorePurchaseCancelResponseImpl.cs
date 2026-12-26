@@ -13,5 +13,5 @@ internal class CMsgGCStorePurchaseCancelResponseImpl : TypedProtobuf<CMsgGCStore
     }
 
     public uint Result
-    { get => Accessor.GetUInt32("result"); set => Accessor.SetUInt32("result", value); }
-}
+    { get => Accessor.GetUInt32(1 /* result */); set => Accessor.SetUInt32(1 /* result */, value); }
+}

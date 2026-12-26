@@ -12,4 +12,4 @@ internal class CDemoSyncTickImpl : TypedProtobuf<CDemoSyncTick>, CDemoSyncTick
     {
     }
 
-}
+}

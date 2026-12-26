@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CPulseCell_RaceCursorsImpl : CPulseCell_BaseYieldingInflo
 {
     public CPulseCell_RaceCursorsImpl(nint handle) : base(handle) { }
 
-    private static nint _OutflowsOffset = -1;
+    internal static readonly LazySchema _OutflowsOffset = new(0x63FBF7A48F0AFDF8);
 
     public ref CUtlVector<CPulse_OutflowConnection> Outflows
     {
         get
         {
-            if (_OutflowsOffset == -1) _OutflowsOffset = Schema.GetOffset(0x63FBF7A48F0AFDF8);
-            return ref _Handle.AsRef<CUtlVector<CPulse_OutflowConnection>>(_OutflowsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_OutflowConnection>>(_OutflowsOffset.Value);
         }
     }
-    private static nint _OnFinishedOffset = -1;
+    internal static readonly LazySchema _OnFinishedOffset = new(0x63FBF7A48D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished
     {
         get
         {
-            if (_OnFinishedOffset == -1) _OnFinishedOffset = Schema.GetOffset(0x63FBF7A48D903E5E);
             var instance = _OnFinishedInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnFinishedOffset);
+            instance.DangerousSetHandle(_Handle + _OnFinishedOffset.Value);
             return instance;
         }
     }

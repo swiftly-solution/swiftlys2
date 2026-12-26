@@ -13,5 +13,5 @@ internal class CSGOInterpolationInfoPB_CLImpl : TypedProtobuf<CSGOInterpolationI
     }
 
     public float Frac
-    { get => Accessor.GetFloat("frac"); set => Accessor.SetFloat("frac", value); }
-}
+    { get => Accessor.GetFloat(3 /* frac */); set => Accessor.SetFloat(3 /* frac */, value); }
+}

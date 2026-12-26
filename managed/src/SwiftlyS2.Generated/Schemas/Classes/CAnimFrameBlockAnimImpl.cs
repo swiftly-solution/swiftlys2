@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimFrameBlockAnimImpl : SchemaClass, CAnimFrameBlockAni
 {
     public CAnimFrameBlockAnimImpl(nint handle) : base(handle) { }
 
-    private static nint _StartFrameOffset = -1;
+    internal static readonly LazySchema _StartFrameOffset = new(0x6318445C9134F088);
 
     public ref int StartFrame
     {
         get
         {
-            if (_StartFrameOffset == -1) _StartFrameOffset = Schema.GetOffset(0x6318445C9134F088);
-            return ref _Handle.AsRef<int>(_StartFrameOffset);
+            return ref _Handle.AsRef<int>(_StartFrameOffset.Value);
         }
     }
-    private static nint _EndFrameOffset = -1;
+    internal static readonly LazySchema _EndFrameOffset = new(0x6318445CEA91BD07);
 
     public ref int EndFrame
     {
         get
         {
-            if (_EndFrameOffset == -1) _EndFrameOffset = Schema.GetOffset(0x6318445CEA91BD07);
-            return ref _Handle.AsRef<int>(_EndFrameOffset);
+            return ref _Handle.AsRef<int>(_EndFrameOffset.Value);
         }
     }
-    private static nint _SegmentIndexArrayOffset = -1;
+    internal static readonly LazySchema _SegmentIndexArrayOffset = new(0x6318445C1A46EA6B);
 
     public ref CUtlVector<int> SegmentIndexArray
     {
         get
         {
-            if (_SegmentIndexArrayOffset == -1) _SegmentIndexArrayOffset = Schema.GetOffset(0x6318445C1A46EA6B);
-            return ref _Handle.AsRef<CUtlVector<int>>(_SegmentIndexArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_SegmentIndexArrayOffset.Value);
         }
     }
 

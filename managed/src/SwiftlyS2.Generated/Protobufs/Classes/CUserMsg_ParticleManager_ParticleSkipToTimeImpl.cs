@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_ParticleSkipToTimeImpl : TypedProtobuf<C
     }
 
     public float SkipToTime
-    { get => Accessor.GetFloat("skip_to_time"); set => Accessor.SetFloat("skip_to_time", value); }
-}
+    { get => Accessor.GetFloat(1 /* skip_to_time */); set => Accessor.SetFloat(1 /* skip_to_time */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class C_GameRulesImpl : SchemaClass, C_GameRules
 {
     public C_GameRulesImpl(nint handle) : base(handle) { }
 
-    private static nint ___m_pChainEntityOffset = -1;
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x9AEF0738F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
         get
         {
-            if (___m_pChainEntityOffset == -1) ___m_pChainEntityOffset = Schema.GetOffset(0x9AEF0738F63F0E7D);
-            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset);
+            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static nint _TotalPausedTicksOffset = -1;
+    internal static readonly LazySchema _TotalPausedTicksOffset = new(0x9AEF073823281397);
 
     public ref int TotalPausedTicks
     {
         get
         {
-            if (_TotalPausedTicksOffset == -1) _TotalPausedTicksOffset = Schema.GetOffset(0x9AEF073823281397);
-            return ref _Handle.AsRef<int>(_TotalPausedTicksOffset);
+            return ref _Handle.AsRef<int>(_TotalPausedTicksOffset.Value);
         }
     }
-    private static nint _PauseStartTickOffset = -1;
+    internal static readonly LazySchema _PauseStartTickOffset = new(0x9AEF0738E64EC54A);
 
     public ref int PauseStartTick
     {
         get
         {
-            if (_PauseStartTickOffset == -1) _PauseStartTickOffset = Schema.GetOffset(0x9AEF0738E64EC54A);
-            return ref _Handle.AsRef<int>(_PauseStartTickOffset);
+            return ref _Handle.AsRef<int>(_PauseStartTickOffset.Value);
         }
     }
-    private static nint _GamePausedOffset = -1;
+    internal static readonly LazySchema _GamePausedOffset = new(0x9AEF0738582909A9);
 
     public ref bool GamePaused
     {
         get
         {
-            if (_GamePausedOffset == -1) _GamePausedOffset = Schema.GetOffset(0x9AEF0738582909A9);
-            return ref _Handle.AsRef<bool>(_GamePausedOffset);
+            return ref _Handle.AsRef<bool>(_GamePausedOffset.Value);
         }
     }
 

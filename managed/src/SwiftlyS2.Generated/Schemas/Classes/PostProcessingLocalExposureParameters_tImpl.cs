@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class PostProcessingLocalExposureParameters_tImpl : SchemaClass
 {
     public PostProcessingLocalExposureParameters_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ShadowOffsetEVOffset = -1;
+    internal static readonly LazySchema _ShadowOffsetEVOffset = new(0xB93A68C570208EB9);
 
     public ref float ShadowOffsetEV
     {
         get
         {
-            if (_ShadowOffsetEVOffset == -1) _ShadowOffsetEVOffset = Schema.GetOffset(0xB93A68C570208EB9);
-            return ref _Handle.AsRef<float>(_ShadowOffsetEVOffset);
+            return ref _Handle.AsRef<float>(_ShadowOffsetEVOffset.Value);
         }
     }
-    private static nint _HighlightOffsetEVOffset = -1;
+    internal static readonly LazySchema _HighlightOffsetEVOffset = new(0xB93A68C5BA56DBEB);
 
     public ref float HighlightOffsetEV
     {
         get
         {
-            if (_HighlightOffsetEVOffset == -1) _HighlightOffsetEVOffset = Schema.GetOffset(0xB93A68C5BA56DBEB);
-            return ref _Handle.AsRef<float>(_HighlightOffsetEVOffset);
+            return ref _Handle.AsRef<float>(_HighlightOffsetEVOffset.Value);
         }
     }
-    private static nint _SigmaOffset = -1;
+    internal static readonly LazySchema _SigmaOffset = new(0xB93A68C5E523A720);
 
     public ref float Sigma
     {
         get
         {
-            if (_SigmaOffset == -1) _SigmaOffset = Schema.GetOffset(0xB93A68C5E523A720);
-            return ref _Handle.AsRef<float>(_SigmaOffset);
+            return ref _Handle.AsRef<float>(_SigmaOffset.Value);
         }
     }
-    private static nint _BoostLocalContrastOffset = -1;
+    internal static readonly LazySchema _BoostLocalContrastOffset = new(0xB93A68C526D26025);
 
     public ref float BoostLocalContrast
     {
         get
         {
-            if (_BoostLocalContrastOffset == -1) _BoostLocalContrastOffset = Schema.GetOffset(0xB93A68C526D26025);
-            return ref _Handle.AsRef<float>(_BoostLocalContrastOffset);
+            return ref _Handle.AsRef<float>(_BoostLocalContrastOffset.Value);
         }
     }
 

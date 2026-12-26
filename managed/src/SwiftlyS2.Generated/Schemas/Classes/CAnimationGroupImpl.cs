@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
 {
     public CAnimationGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x338D4483CE6E9C28);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x338D4483CE6E9C28);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x338D44834D8F5786);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x338D44834D8F5786);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _LocalHAnimArray_HandleOffset = -1;
+    internal static readonly LazySchema _LocalHAnimArray_HandleOffset = new(0x338D44834059130D);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCAnimData>> LocalHAnimArray_Handle
     {
         get
         {
-            if (_LocalHAnimArray_HandleOffset == -1) _LocalHAnimArray_HandleOffset = Schema.GetOffset(0x338D44834059130D);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimData>>>(_LocalHAnimArray_HandleOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimData>>>(_LocalHAnimArray_HandleOffset.Value);
         }
     }
-    private static nint _IncludedGroupArray_HandleOffset = -1;
+    internal static readonly LazySchema _IncludedGroupArray_HandleOffset = new(0x338D4483029BD190);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>> IncludedGroupArray_Handle
     {
         get
         {
-            if (_IncludedGroupArray_HandleOffset == -1) _IncludedGroupArray_HandleOffset = Schema.GetOffset(0x338D4483029BD190);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>>>(_IncludedGroupArray_HandleOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>>>(_IncludedGroupArray_HandleOffset.Value);
         }
     }
-    private static nint _DirectHSeqGroup_HandleOffset = -1;
+    internal static readonly LazySchema _DirectHSeqGroup_HandleOffset = new(0x338D44836F0E7A99);
 
     public ref CStrongHandle<InfoForResourceTypeCSequenceGroupData> DirectHSeqGroup_Handle
     {
         get
         {
-            if (_DirectHSeqGroup_HandleOffset == -1) _DirectHSeqGroup_HandleOffset = Schema.GetOffset(0x338D44836F0E7A99);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCSequenceGroupData>>(_DirectHSeqGroup_HandleOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCSequenceGroupData>>(_DirectHSeqGroup_HandleOffset.Value);
         }
     }
-    private static nint _DecodeKeyOffset = -1;
+    internal static readonly LazySchema _DecodeKeyOffset = new(0x338D4483923D44D6);
     private CAnimKeyDataImpl? _DecodeKeyInstance;
 
     public CAnimKeyData DecodeKey
     {
         get
         {
-            if (_DecodeKeyOffset == -1) _DecodeKeyOffset = Schema.GetOffset(0x338D4483923D44D6);
             var instance = _DecodeKeyInstance ??= new CAnimKeyDataImpl(0);
-            instance.DangerousSetHandle(_Handle + _DecodeKeyOffset);
+            instance.DangerousSetHandle(_Handle + _DecodeKeyOffset.Value);
             return instance;
         }
     }
-    private static nint _ScriptsOffset = -1;
+    internal static readonly LazySchema _ScriptsOffset = new(0x338D4483F1FF2218);
 
     public ref CUtlVector<CBufferString> Scripts
     {
         get
         {
-            if (_ScriptsOffset == -1) _ScriptsOffset = Schema.GetOffset(0x338D4483F1FF2218);
-            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_ScriptsOffset);
+            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_ScriptsOffset.Value);
         }
     }
-    private static nint _AdditionalExtRefsOffset = -1;
+    internal static readonly LazySchema _AdditionalExtRefsOffset = new(0x338D448349CEFD51);
 
     public ref CUtlVector<SchemaUntypedField> AdditionalExtRefs
     {
         get
         {
-            if (_AdditionalExtRefsOffset == -1) _AdditionalExtRefsOffset = Schema.GetOffset(0x338D448349CEFD51);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_AdditionalExtRefsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_AdditionalExtRefsOffset.Value);
         }
     }
 

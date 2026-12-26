@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CLogicNPCCounterAABBImpl : CLogicNPCCounterImpl, CLogicNP
 {
     public CLogicNPCCounterAABBImpl(nint handle) : base(handle) { }
 
-    private static nint _DistanceOuterMinsOffset = -1;
+    internal static readonly LazySchema _DistanceOuterMinsOffset = new(0x264C2C4B185EC6F4);
 
     public ref Vector DistanceOuterMins
     {
         get
         {
-            if (_DistanceOuterMinsOffset == -1) _DistanceOuterMinsOffset = Schema.GetOffset(0x264C2C4B185EC6F4);
-            return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset.Value);
         }
     }
-    private static nint _DistanceOuterMaxsOffset = -1;
+    internal static readonly LazySchema _DistanceOuterMaxsOffset = new(0x264C2C4B99738B36);
 
     public ref Vector DistanceOuterMaxs
     {
         get
         {
-            if (_DistanceOuterMaxsOffset == -1) _DistanceOuterMaxsOffset = Schema.GetOffset(0x264C2C4B99738B36);
-            return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset.Value);
         }
     }
-    private static nint _OuterMinsOffset = -1;
+    internal static readonly LazySchema _OuterMinsOffset = new(0x264C2C4B30928F3D);
 
     public ref Vector OuterMins
     {
         get
         {
-            if (_OuterMinsOffset == -1) _OuterMinsOffset = Schema.GetOffset(0x264C2C4B30928F3D);
-            return ref _Handle.AsRef<Vector>(_OuterMinsOffset);
+            return ref _Handle.AsRef<Vector>(_OuterMinsOffset.Value);
         }
     }
-    private static nint _OuterMaxsOffset = -1;
+    internal static readonly LazySchema _OuterMaxsOffset = new(0x264C2C4BC9A77947);
 
     public ref Vector OuterMaxs
     {
         get
         {
-            if (_OuterMaxsOffset == -1) _OuterMaxsOffset = Schema.GetOffset(0x264C2C4BC9A77947);
-            return ref _Handle.AsRef<Vector>(_OuterMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_OuterMaxsOffset.Value);
         }
     }
 

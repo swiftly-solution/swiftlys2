@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CScriptComponentImpl : CEntityComponentImpl, CScriptCompo
 {
     public CScriptComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _ScriptClassNameOffset = -1;
+    internal static readonly LazySchema _ScriptClassNameOffset = new(0xC922CE544F9B6681);
 
     public string ScriptClassName
     {
         get
         {
-            if (_ScriptClassNameOffset == -1) _ScriptClassNameOffset = Schema.GetOffset(0xC922CE544F9B6681);
-            return Schema.GetString(_Handle.Read<nint>(_ScriptClassNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ScriptClassNameOffset.Value));
         }
         set
         {
-            if (_ScriptClassNameOffset == -1) _ScriptClassNameOffset = Schema.GetOffset(0xC922CE544F9B6681);
-            Schema.SetString(_Handle, _ScriptClassNameOffset, value);
+            Schema.SetString(_Handle, _ScriptClassNameOffset.Value, value);
         }
     }
 

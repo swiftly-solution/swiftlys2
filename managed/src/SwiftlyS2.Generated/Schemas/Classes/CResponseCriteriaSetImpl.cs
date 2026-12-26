@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CResponseCriteriaSetImpl : SchemaClass, CResponseCriteria
 {
     public CResponseCriteriaSetImpl(nint handle) : base(handle) { }
 
-    private static nint _OverrideOnAppendOffset = -1;
+    internal static readonly LazySchema _OverrideOnAppendOffset = new(0x96E391140E1014F0);
 
     public ref bool OverrideOnAppend
     {
         get
         {
-            if (_OverrideOnAppendOffset == -1) _OverrideOnAppendOffset = Schema.GetOffset(0x96E391140E1014F0);
-            return ref _Handle.AsRef<bool>(_OverrideOnAppendOffset);
+            return ref _Handle.AsRef<bool>(_OverrideOnAppendOffset.Value);
         }
     }
 

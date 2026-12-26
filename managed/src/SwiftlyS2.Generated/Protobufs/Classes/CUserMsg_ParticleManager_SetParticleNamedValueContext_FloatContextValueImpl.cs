@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContex
     }
 
     public uint ValueNameHash
-    { get => Accessor.GetUInt32("value_name_hash"); set => Accessor.SetUInt32("value_name_hash", value); }
+    { get => Accessor.GetUInt32(1 /* value_name_hash */); set => Accessor.SetUInt32(1 /* value_name_hash */, value); }
     public float Value
-    { get => Accessor.GetFloat("value"); set => Accessor.SetFloat("value", value); }
-}
+    { get => Accessor.GetFloat(2 /* value */); set => Accessor.SetFloat(2 /* value */, value); }
+}

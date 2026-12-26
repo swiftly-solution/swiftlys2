@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class EventClientPollInput_tImpl : SchemaClass, EventClientPoll
 {
     public EventClientPollInput_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopStateOffset = -1;
+    internal static readonly LazySchema _LoopStateOffset = new(0x1E8649A0F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
     {
         get
         {
-            if (_LoopStateOffset == -1) _LoopStateOffset = Schema.GetOffset(0x1E8649A0F928A2EC);
             var instance = _LoopStateInstance ??= new EngineLoopState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LoopStateOffset);
+            instance.DangerousSetHandle(_Handle + _LoopStateOffset.Value);
             return instance;
         }
     }
-    private static nint _RealTimeOffset = -1;
+    internal static readonly LazySchema _RealTimeOffset = new(0x1E8649A01168EC02);
 
     public ref float RealTime
     {
         get
         {
-            if (_RealTimeOffset == -1) _RealTimeOffset = Schema.GetOffset(0x1E8649A01168EC02);
-            return ref _Handle.AsRef<float>(_RealTimeOffset);
+            return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
 

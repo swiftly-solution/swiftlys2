@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_PlayersProfileImpl : TypedProtobuf<CMsgGCCStri
     }
 
     public uint RequestId
-    { get => Accessor.GetUInt32("request_id"); set => Accessor.SetUInt32("request_id", value); }
+    { get => Accessor.GetUInt32(1 /* request_id */); set => Accessor.SetUInt32(1 /* request_id */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingGC2ClientHello> AccountProfiles
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingGC2ClientHello>(Accessor, "account_profiles"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingGC2ClientHello>(Accessor, 2 /* account_profiles */); }
+}

@@ -13,5 +13,5 @@ internal class CEntityMsgImpl : TypedProtobuf<CEntityMsg>, CEntityMsg
     }
 
     public uint TargetEntity
-    { get => Accessor.GetUInt32("target_entity"); set => Accessor.SetUInt32("target_entity", value); }
-}
+    { get => Accessor.GetUInt32(1 /* target_entity */); set => Accessor.SetUInt32(1 /* target_entity */, value); }
+}

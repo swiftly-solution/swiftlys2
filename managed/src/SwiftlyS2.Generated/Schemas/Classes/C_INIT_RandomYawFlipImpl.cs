@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_INIT_RandomYawFlipImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_RandomYawFlipImpl(nint handle) : base(handle) { }
 
-    private static nint _PercentOffset = -1;
+    internal static readonly LazySchema _PercentOffset = new(0x86C3C253183D7FC4);
 
     public ref float Percent
     {
         get
         {
-            if (_PercentOffset == -1) _PercentOffset = Schema.GetOffset(0x86C3C253183D7FC4);
-            return ref _Handle.AsRef<float>(_PercentOffset);
+            return ref _Handle.AsRef<float>(_PercentOffset.Value);
         }
     }
 

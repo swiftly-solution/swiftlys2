@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
 {
     public CSeqAutoLayerFlagImpl(nint handle) : base(handle) { }
 
-    private static nint _PostOffset = -1;
+    internal static readonly LazySchema _PostOffset = new(0x9E41A1515698A5A7);
 
     public ref bool Post
     {
         get
         {
-            if (_PostOffset == -1) _PostOffset = Schema.GetOffset(0x9E41A1515698A5A7);
-            return ref _Handle.AsRef<bool>(_PostOffset);
+            return ref _Handle.AsRef<bool>(_PostOffset.Value);
         }
     }
-    private static nint _SplineOffset = -1;
+    internal static readonly LazySchema _SplineOffset = new(0x9E41A1512F9204DC);
 
     public ref bool Spline
     {
         get
         {
-            if (_SplineOffset == -1) _SplineOffset = Schema.GetOffset(0x9E41A1512F9204DC);
-            return ref _Handle.AsRef<bool>(_SplineOffset);
+            return ref _Handle.AsRef<bool>(_SplineOffset.Value);
         }
     }
-    private static nint _XFadeOffset = -1;
+    internal static readonly LazySchema _XFadeOffset = new(0x9E41A1511DEAA5A9);
 
     public ref bool XFade
     {
         get
         {
-            if (_XFadeOffset == -1) _XFadeOffset = Schema.GetOffset(0x9E41A1511DEAA5A9);
-            return ref _Handle.AsRef<bool>(_XFadeOffset);
+            return ref _Handle.AsRef<bool>(_XFadeOffset.Value);
         }
     }
-    private static nint _NoBlendOffset = -1;
+    internal static readonly LazySchema _NoBlendOffset = new(0x9E41A15180E307E1);
 
     public ref bool NoBlend
     {
         get
         {
-            if (_NoBlendOffset == -1) _NoBlendOffset = Schema.GetOffset(0x9E41A15180E307E1);
-            return ref _Handle.AsRef<bool>(_NoBlendOffset);
+            return ref _Handle.AsRef<bool>(_NoBlendOffset.Value);
         }
     }
-    private static nint _LocalOffset = -1;
+    internal static readonly LazySchema _LocalOffset = new(0x9E41A15130D5CDE8);
 
     public ref bool Local
     {
         get
         {
-            if (_LocalOffset == -1) _LocalOffset = Schema.GetOffset(0x9E41A15130D5CDE8);
-            return ref _Handle.AsRef<bool>(_LocalOffset);
+            return ref _Handle.AsRef<bool>(_LocalOffset.Value);
         }
     }
-    private static nint _PoseOffset = -1;
+    internal static readonly LazySchema _PoseOffset = new(0x9E41A15145988AE4);
 
     public ref bool Pose
     {
         get
         {
-            if (_PoseOffset == -1) _PoseOffset = Schema.GetOffset(0x9E41A15145988AE4);
-            return ref _Handle.AsRef<bool>(_PoseOffset);
+            return ref _Handle.AsRef<bool>(_PoseOffset.Value);
         }
     }
-    private static nint _FetchFrameOffset = -1;
+    internal static readonly LazySchema _FetchFrameOffset = new(0x9E41A15118941788);
 
     public ref bool FetchFrame
     {
         get
         {
-            if (_FetchFrameOffset == -1) _FetchFrameOffset = Schema.GetOffset(0x9E41A15118941788);
-            return ref _Handle.AsRef<bool>(_FetchFrameOffset);
+            return ref _Handle.AsRef<bool>(_FetchFrameOffset.Value);
         }
     }
-    private static nint _SubtractOffset = -1;
+    internal static readonly LazySchema _SubtractOffset = new(0x9E41A1514F203AC1);
 
     public ref bool Subtract
     {
         get
         {
-            if (_SubtractOffset == -1) _SubtractOffset = Schema.GetOffset(0x9E41A1514F203AC1);
-            return ref _Handle.AsRef<bool>(_SubtractOffset);
+            return ref _Handle.AsRef<bool>(_SubtractOffset.Value);
         }
     }
 

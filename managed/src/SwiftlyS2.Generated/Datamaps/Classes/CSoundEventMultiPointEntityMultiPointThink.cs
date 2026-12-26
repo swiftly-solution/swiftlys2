@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSoundEventMultiPointEntityMultiPointThink()
     {
-        CSoundEventMultiPointEntityMultiPointThinkHookGuid = CSoundEventMultiPointEntityMultiPointThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundEventMultiPointEntityMultiPointThinkPipeline(a1, () => next()(a1)));
+        CSoundEventMultiPointEntityMultiPointThinkHookGuid = CSoundEventMultiPointEntityMultiPointThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundEventMultiPointEntityMultiPointThinkPipeline(a1, next));
         return CSoundEventMultiPointEntityMultiPointThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSoundEventMultiPointEntityMultiPointThinkPipeline(nint a1, Action callOriginal)
+    private static void CSoundEventMultiPointEntityMultiPointThinkPipeline(nint a1, Func<CSoundEventMultiPointEntityMultiPointThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CSoundEventMultiPointEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CSoundEventMultiPointEntity ?? Helper.AsSchema<CSoundEventMultiPointEntity>(a1);
 
             var preCtx = new CSoundEventMultiPointEntityMultiPointThinkPreContext { SchemaObject = schemaObject };
             InvokeCSoundEventMultiPointEntityMultiPointThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSoundEventMultiPointEntityMultiPointThinkPostContext { SchemaObject = schemaObject };
             InvokeCSoundEventMultiPointEntityMultiPointThinkPost(ref postCtx);

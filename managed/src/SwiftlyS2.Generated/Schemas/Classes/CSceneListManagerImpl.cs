@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CSceneListManagerImpl : CLogicalEntityImpl, CSceneListMan
 {
     public CSceneListManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _ListManagersOffset = -1;
+    internal static readonly LazySchema _ListManagersOffset = new(0x6DF51C6DAD7882DF);
 
     public ref CUtlVector<CHandle<CSceneListManager>> ListManagers
     {
         get
         {
-            if (_ListManagersOffset == -1) _ListManagersOffset = Schema.GetOffset(0x6DF51C6DAD7882DF);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CSceneListManager>>>(_ListManagersOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CSceneListManager>>>(_ListManagersOffset.Value);
         }
     }
-    private static nint _ScenesOffset = -1;
+    internal static readonly LazySchema _ScenesOffset = new(0x6DF51C6D967363E8);
     private SchemaStringFixedArray? _ScenesInstance;
 
     public ISchemaStringFixedArray Scenes
     {
         get
         {
-            if (_ScenesOffset == -1) _ScenesOffset = Schema.GetOffset(0x6DF51C6D967363E8);
-            var instance = _ScenesInstance ??= new SchemaStringFixedArray(0, 0x6DF51C6D967363E8, 16, 8, 8);
-            instance.DangerousSetHandle(_Handle + _ScenesOffset);
+            var instance = _ScenesInstance ??= new SchemaStringFixedArray(0, 16, 8, 8);
+            instance.DangerousSetHandle(_Handle + _ScenesOffset.Value);
             return instance;
         }
     }
-    private static nint _Scenes1Offset = -1;
+    internal static readonly LazySchema _Scenes1Offset = new(0x6DF51C6D2B7EE872);
     private SchemaFixedArray<CHandle<CBaseEntity>>? _Scenes1Instance;
 
     public ISchemaFixedArray<CHandle<CBaseEntity>> Scenes1
     {
         get
         {
-            if (_Scenes1Offset == -1) _Scenes1Offset = Schema.GetOffset(0x6DF51C6D2B7EE872);
-            var instance = _Scenes1Instance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 0x6DF51C6D2B7EE872, 16, 4, 4);
-            instance.DangerousSetHandle(_Handle + _Scenes1Offset);
+            var instance = _Scenes1Instance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 16, 4, 4);
+            instance.DangerousSetHandle(_Handle + _Scenes1Offset.Value);
             return instance;
         }
     }

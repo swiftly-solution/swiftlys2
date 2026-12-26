@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,820 +17,735 @@ internal partial class CScriptedSequenceImpl : CBaseEntityImpl, CScriptedSequenc
 {
     public CScriptedSequenceImpl(nint handle) : base(handle) { }
 
-    private static nint _EntryOffset = -1;
+    internal static readonly LazySchema _EntryOffset = new(0xBB0C45EDE900465B);
 
     public string Entry
     {
         get
         {
-            if (_EntryOffset == -1) _EntryOffset = Schema.GetOffset(0xBB0C45EDE900465B);
-            return Schema.GetString(_Handle.Read<nint>(_EntryOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EntryOffset.Value));
         }
         set
         {
-            if (_EntryOffset == -1) _EntryOffset = Schema.GetOffset(0xBB0C45EDE900465B);
-            Schema.SetString(_Handle, _EntryOffset, value);
+            Schema.SetString(_Handle, _EntryOffset.Value, value);
         }
     }
-    private static nint _PreIdleOffset = -1;
+    internal static readonly LazySchema _PreIdleOffset = new(0xBB0C45EDF21548B8);
 
     public string PreIdle
     {
         get
         {
-            if (_PreIdleOffset == -1) _PreIdleOffset = Schema.GetOffset(0xBB0C45EDF21548B8);
-            return Schema.GetString(_Handle.Read<nint>(_PreIdleOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PreIdleOffset.Value));
         }
         set
         {
-            if (_PreIdleOffset == -1) _PreIdleOffset = Schema.GetOffset(0xBB0C45EDF21548B8);
-            Schema.SetString(_Handle, _PreIdleOffset, value);
+            Schema.SetString(_Handle, _PreIdleOffset.Value, value);
         }
     }
-    private static nint _PlayOffset = -1;
+    internal static readonly LazySchema _PlayOffset = new(0xBB0C45ED387C901B);
 
     public string Play
     {
         get
         {
-            if (_PlayOffset == -1) _PlayOffset = Schema.GetOffset(0xBB0C45ED387C901B);
-            return Schema.GetString(_Handle.Read<nint>(_PlayOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PlayOffset.Value));
         }
         set
         {
-            if (_PlayOffset == -1) _PlayOffset = Schema.GetOffset(0xBB0C45ED387C901B);
-            Schema.SetString(_Handle, _PlayOffset, value);
+            Schema.SetString(_Handle, _PlayOffset.Value, value);
         }
     }
-    private static nint _PostIdleOffset = -1;
+    internal static readonly LazySchema _PostIdleOffset = new(0xBB0C45EDD456723D);
 
     public string PostIdle
     {
         get
         {
-            if (_PostIdleOffset == -1) _PostIdleOffset = Schema.GetOffset(0xBB0C45EDD456723D);
-            return Schema.GetString(_Handle.Read<nint>(_PostIdleOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PostIdleOffset.Value));
         }
         set
         {
-            if (_PostIdleOffset == -1) _PostIdleOffset = Schema.GetOffset(0xBB0C45EDD456723D);
-            Schema.SetString(_Handle, _PostIdleOffset, value);
+            Schema.SetString(_Handle, _PostIdleOffset.Value, value);
         }
     }
-    private static nint _ModifierToAddOnPlayOffset = -1;
+    internal static readonly LazySchema _ModifierToAddOnPlayOffset = new(0xBB0C45ED4B56AE97);
 
     public string ModifierToAddOnPlay
     {
         get
         {
-            if (_ModifierToAddOnPlayOffset == -1) _ModifierToAddOnPlayOffset = Schema.GetOffset(0xBB0C45ED4B56AE97);
-            return Schema.GetString(_Handle.Read<nint>(_ModifierToAddOnPlayOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ModifierToAddOnPlayOffset.Value));
         }
         set
         {
-            if (_ModifierToAddOnPlayOffset == -1) _ModifierToAddOnPlayOffset = Schema.GetOffset(0xBB0C45ED4B56AE97);
-            Schema.SetString(_Handle, _ModifierToAddOnPlayOffset, value);
+            Schema.SetString(_Handle, _ModifierToAddOnPlayOffset.Value, value);
         }
     }
-    private static nint _NextScriptOffset = -1;
+    internal static readonly LazySchema _NextScriptOffset = new(0xBB0C45ED484B7743);
 
     public string NextScript
     {
         get
         {
-            if (_NextScriptOffset == -1) _NextScriptOffset = Schema.GetOffset(0xBB0C45ED484B7743);
-            return Schema.GetString(_Handle.Read<nint>(_NextScriptOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NextScriptOffset.Value));
         }
         set
         {
-            if (_NextScriptOffset == -1) _NextScriptOffset = Schema.GetOffset(0xBB0C45ED484B7743);
-            Schema.SetString(_Handle, _NextScriptOffset, value);
+            Schema.SetString(_Handle, _NextScriptOffset.Value, value);
         }
     }
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0xBB0C45ED71B7E842);
 
     public string Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xBB0C45ED71B7E842);
-            return Schema.GetString(_Handle.Read<nint>(_EntityOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EntityOffset.Value));
         }
         set
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xBB0C45ED71B7E842);
-            Schema.SetString(_Handle, _EntityOffset, value);
+            Schema.SetString(_Handle, _EntityOffset.Value, value);
         }
     }
-    private static nint _SyncGroupOffset = -1;
+    internal static readonly LazySchema _SyncGroupOffset = new(0xBB0C45ED943A51A5);
 
     public string SyncGroup
     {
         get
         {
-            if (_SyncGroupOffset == -1) _SyncGroupOffset = Schema.GetOffset(0xBB0C45ED943A51A5);
-            return Schema.GetString(_Handle.Read<nint>(_SyncGroupOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SyncGroupOffset.Value));
         }
         set
         {
-            if (_SyncGroupOffset == -1) _SyncGroupOffset = Schema.GetOffset(0xBB0C45ED943A51A5);
-            Schema.SetString(_Handle, _SyncGroupOffset, value);
+            Schema.SetString(_Handle, _SyncGroupOffset.Value, value);
         }
     }
-    private static nint _MoveToOffset = -1;
+    internal static readonly LazySchema _MoveToOffset = new(0xBB0C45EDA9282EB9);
 
     public ref ScriptedMoveTo_t MoveTo
     {
         get
         {
-            if (_MoveToOffset == -1) _MoveToOffset = Schema.GetOffset(0xBB0C45EDA9282EB9);
-            return ref _Handle.AsRef<ScriptedMoveTo_t>(_MoveToOffset);
+            return ref _Handle.AsRef<ScriptedMoveTo_t>(_MoveToOffset.Value);
         }
     }
-    private static nint _MoveToGaitOffset = -1;
+    internal static readonly LazySchema _MoveToGaitOffset = new(0xBB0C45ED1217E084);
 
     public ref SharedMovementGait_t MoveToGait
     {
         get
         {
-            if (_MoveToGaitOffset == -1) _MoveToGaitOffset = Schema.GetOffset(0xBB0C45ED1217E084);
-            return ref _Handle.AsRef<SharedMovementGait_t>(_MoveToGaitOffset);
+            return ref _Handle.AsRef<SharedMovementGait_t>(_MoveToGaitOffset.Value);
         }
     }
-    private static nint _HeldWeaponBehaviorOffset = -1;
+    internal static readonly LazySchema _HeldWeaponBehaviorOffset = new(0xBB0C45EDD545A524);
 
     public ref ScriptedHeldWeaponBehavior_t HeldWeaponBehavior
     {
         get
         {
-            if (_HeldWeaponBehaviorOffset == -1) _HeldWeaponBehaviorOffset = Schema.GetOffset(0xBB0C45EDD545A524);
-            return ref _Handle.AsRef<ScriptedHeldWeaponBehavior_t>(_HeldWeaponBehaviorOffset);
+            return ref _Handle.AsRef<ScriptedHeldWeaponBehavior_t>(_HeldWeaponBehaviorOffset.Value);
         }
     }
-    private static nint _ForcedCrouchStateOffset = -1;
+    internal static readonly LazySchema _ForcedCrouchStateOffset = new(0xBB0C45ED71B1ABC7);
 
     public ref ForcedCrouchState_t ForcedCrouchState
     {
         get
         {
-            if (_ForcedCrouchStateOffset == -1) _ForcedCrouchStateOffset = Schema.GetOffset(0xBB0C45ED71B1ABC7);
-            return ref _Handle.AsRef<ForcedCrouchState_t>(_ForcedCrouchStateOffset);
+            return ref _Handle.AsRef<ForcedCrouchState_t>(_ForcedCrouchStateOffset.Value);
         }
     }
-    private static nint _IsPlayingPreIdleOffset = -1;
+    internal static readonly LazySchema _IsPlayingPreIdleOffset = new(0xBB0C45EDA6E93B90);
 
     public ref bool IsPlayingPreIdle
     {
         get
         {
-            if (_IsPlayingPreIdleOffset == -1) _IsPlayingPreIdleOffset = Schema.GetOffset(0xBB0C45EDA6E93B90);
-            return ref _Handle.AsRef<bool>(_IsPlayingPreIdleOffset);
+            return ref _Handle.AsRef<bool>(_IsPlayingPreIdleOffset.Value);
         }
     }
-    private static nint _IsPlayingEntryOffset = -1;
+    internal static readonly LazySchema _IsPlayingEntryOffset = new(0xBB0C45ED678DEF53);
 
     public ref bool IsPlayingEntry
     {
         get
         {
-            if (_IsPlayingEntryOffset == -1) _IsPlayingEntryOffset = Schema.GetOffset(0xBB0C45ED678DEF53);
-            return ref _Handle.AsRef<bool>(_IsPlayingEntryOffset);
+            return ref _Handle.AsRef<bool>(_IsPlayingEntryOffset.Value);
         }
     }
-    private static nint _IsPlayingActionOffset = -1;
+    internal static readonly LazySchema _IsPlayingActionOffset = new(0xBB0C45ED74CACBBF);
 
     public ref bool IsPlayingAction
     {
         get
         {
-            if (_IsPlayingActionOffset == -1) _IsPlayingActionOffset = Schema.GetOffset(0xBB0C45ED74CACBBF);
-            return ref _Handle.AsRef<bool>(_IsPlayingActionOffset);
+            return ref _Handle.AsRef<bool>(_IsPlayingActionOffset.Value);
         }
     }
-    private static nint _IsPlayingPostIdleOffset = -1;
+    internal static readonly LazySchema _IsPlayingPostIdleOffset = new(0xBB0C45EDF12D82B5);
 
     public ref bool IsPlayingPostIdle
     {
         get
         {
-            if (_IsPlayingPostIdleOffset == -1) _IsPlayingPostIdleOffset = Schema.GetOffset(0xBB0C45EDF12D82B5);
-            return ref _Handle.AsRef<bool>(_IsPlayingPostIdleOffset);
+            return ref _Handle.AsRef<bool>(_IsPlayingPostIdleOffset.Value);
         }
     }
-    private static nint _DontRotateOtherOffset = -1;
+    internal static readonly LazySchema _DontRotateOtherOffset = new(0xBB0C45EDAF76EBED);
 
     public ref bool DontRotateOther
     {
         get
         {
-            if (_DontRotateOtherOffset == -1) _DontRotateOtherOffset = Schema.GetOffset(0xBB0C45EDAF76EBED);
-            return ref _Handle.AsRef<bool>(_DontRotateOtherOffset);
+            return ref _Handle.AsRef<bool>(_DontRotateOtherOffset.Value);
         }
     }
-    private static nint _IsRepeatableOffset = -1;
+    internal static readonly LazySchema _IsRepeatableOffset = new(0xBB0C45ED779D5E9E);
 
     public ref bool IsRepeatable
     {
         get
         {
-            if (_IsRepeatableOffset == -1) _IsRepeatableOffset = Schema.GetOffset(0xBB0C45ED779D5E9E);
-            return ref _Handle.AsRef<bool>(_IsRepeatableOffset);
+            return ref _Handle.AsRef<bool>(_IsRepeatableOffset.Value);
         }
     }
-    private static nint _ShouldLeaveCorpseOffset = -1;
+    internal static readonly LazySchema _ShouldLeaveCorpseOffset = new(0xBB0C45ED081B19B9);
 
     public ref bool ShouldLeaveCorpse
     {
         get
         {
-            if (_ShouldLeaveCorpseOffset == -1) _ShouldLeaveCorpseOffset = Schema.GetOffset(0xBB0C45ED081B19B9);
-            return ref _Handle.AsRef<bool>(_ShouldLeaveCorpseOffset);
+            return ref _Handle.AsRef<bool>(_ShouldLeaveCorpseOffset.Value);
         }
     }
-    private static nint _StartOnSpawnOffset = -1;
+    internal static readonly LazySchema _StartOnSpawnOffset = new(0xBB0C45EDDB2E6401);
 
     public ref bool StartOnSpawn
     {
         get
         {
-            if (_StartOnSpawnOffset == -1) _StartOnSpawnOffset = Schema.GetOffset(0xBB0C45EDDB2E6401);
-            return ref _Handle.AsRef<bool>(_StartOnSpawnOffset);
+            return ref _Handle.AsRef<bool>(_StartOnSpawnOffset.Value);
         }
     }
-    private static nint _DisallowInterruptsOffset = -1;
+    internal static readonly LazySchema _DisallowInterruptsOffset = new(0xBB0C45ED939D3840);
 
     public ref bool DisallowInterrupts
     {
         get
         {
-            if (_DisallowInterruptsOffset == -1) _DisallowInterruptsOffset = Schema.GetOffset(0xBB0C45ED939D3840);
-            return ref _Handle.AsRef<bool>(_DisallowInterruptsOffset);
+            return ref _Handle.AsRef<bool>(_DisallowInterruptsOffset.Value);
         }
     }
-    private static nint _CanOverrideNPCStateOffset = -1;
+    internal static readonly LazySchema _CanOverrideNPCStateOffset = new(0xBB0C45ED5DE829CD);
 
     public ref bool CanOverrideNPCState
     {
         get
         {
-            if (_CanOverrideNPCStateOffset == -1) _CanOverrideNPCStateOffset = Schema.GetOffset(0xBB0C45ED5DE829CD);
-            return ref _Handle.AsRef<bool>(_CanOverrideNPCStateOffset);
+            return ref _Handle.AsRef<bool>(_CanOverrideNPCStateOffset.Value);
         }
     }
-    private static nint _DontTeleportAtEndOffset = -1;
+    internal static readonly LazySchema _DontTeleportAtEndOffset = new(0xBB0C45ED59E02641);
 
     public ref bool DontTeleportAtEnd
     {
         get
         {
-            if (_DontTeleportAtEndOffset == -1) _DontTeleportAtEndOffset = Schema.GetOffset(0xBB0C45ED59E02641);
-            return ref _Handle.AsRef<bool>(_DontTeleportAtEndOffset);
+            return ref _Handle.AsRef<bool>(_DontTeleportAtEndOffset.Value);
         }
     }
-    private static nint _HighPriorityOffset = -1;
+    internal static readonly LazySchema _HighPriorityOffset = new(0xBB0C45ED6207C781);
 
     public ref bool HighPriority
     {
         get
         {
-            if (_HighPriorityOffset == -1) _HighPriorityOffset = Schema.GetOffset(0xBB0C45ED6207C781);
-            return ref _Handle.AsRef<bool>(_HighPriorityOffset);
+            return ref _Handle.AsRef<bool>(_HighPriorityOffset.Value);
         }
     }
-    private static nint _HideDebugComplaintsOffset = -1;
+    internal static readonly LazySchema _HideDebugComplaintsOffset = new(0xBB0C45EDB3CC8816);
 
     public ref bool HideDebugComplaints
     {
         get
         {
-            if (_HideDebugComplaintsOffset == -1) _HideDebugComplaintsOffset = Schema.GetOffset(0xBB0C45EDB3CC8816);
-            return ref _Handle.AsRef<bool>(_HideDebugComplaintsOffset);
+            return ref _Handle.AsRef<bool>(_HideDebugComplaintsOffset.Value);
         }
     }
-    private static nint _ContinueOnDeathOffset = -1;
+    internal static readonly LazySchema _ContinueOnDeathOffset = new(0xBB0C45ED0BF71FD5);
 
     public ref bool ContinueOnDeath
     {
         get
         {
-            if (_ContinueOnDeathOffset == -1) _ContinueOnDeathOffset = Schema.GetOffset(0xBB0C45ED0BF71FD5);
-            return ref _Handle.AsRef<bool>(_ContinueOnDeathOffset);
+            return ref _Handle.AsRef<bool>(_ContinueOnDeathOffset.Value);
         }
     }
-    private static nint _LoopPreIdleSequenceOffset = -1;
+    internal static readonly LazySchema _LoopPreIdleSequenceOffset = new(0xBB0C45ED8649E65F);
 
     public ref bool LoopPreIdleSequence
     {
         get
         {
-            if (_LoopPreIdleSequenceOffset == -1) _LoopPreIdleSequenceOffset = Schema.GetOffset(0xBB0C45ED8649E65F);
-            return ref _Handle.AsRef<bool>(_LoopPreIdleSequenceOffset);
+            return ref _Handle.AsRef<bool>(_LoopPreIdleSequenceOffset.Value);
         }
     }
-    private static nint _LoopActionSequenceOffset = -1;
+    internal static readonly LazySchema _LoopActionSequenceOffset = new(0xBB0C45ED42C7CFA4);
 
     public ref bool LoopActionSequence
     {
         get
         {
-            if (_LoopActionSequenceOffset == -1) _LoopActionSequenceOffset = Schema.GetOffset(0xBB0C45ED42C7CFA4);
-            return ref _Handle.AsRef<bool>(_LoopActionSequenceOffset);
+            return ref _Handle.AsRef<bool>(_LoopActionSequenceOffset.Value);
         }
     }
-    private static nint _LoopPostIdleSequenceOffset = -1;
+    internal static readonly LazySchema _LoopPostIdleSequenceOffset = new(0xBB0C45EDC17036CA);
 
     public ref bool LoopPostIdleSequence
     {
         get
         {
-            if (_LoopPostIdleSequenceOffset == -1) _LoopPostIdleSequenceOffset = Schema.GetOffset(0xBB0C45EDC17036CA);
-            return ref _Handle.AsRef<bool>(_LoopPostIdleSequenceOffset);
+            return ref _Handle.AsRef<bool>(_LoopPostIdleSequenceOffset.Value);
         }
     }
-    private static nint _SynchPostIdlesOffset = -1;
+    internal static readonly LazySchema _SynchPostIdlesOffset = new(0xBB0C45EDA62A28BB);
 
     public ref bool SynchPostIdles
     {
         get
         {
-            if (_SynchPostIdlesOffset == -1) _SynchPostIdlesOffset = Schema.GetOffset(0xBB0C45EDA62A28BB);
-            return ref _Handle.AsRef<bool>(_SynchPostIdlesOffset);
+            return ref _Handle.AsRef<bool>(_SynchPostIdlesOffset.Value);
         }
     }
-    private static nint _IgnoreLookAtOffset = -1;
+    internal static readonly LazySchema _IgnoreLookAtOffset = new(0xBB0C45EDECC380B5);
 
     public ref bool IgnoreLookAt
     {
         get
         {
-            if (_IgnoreLookAtOffset == -1) _IgnoreLookAtOffset = Schema.GetOffset(0xBB0C45EDECC380B5);
-            return ref _Handle.AsRef<bool>(_IgnoreLookAtOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreLookAtOffset.Value);
         }
     }
-    private static nint _IgnoreGravityOffset = -1;
+    internal static readonly LazySchema _IgnoreGravityOffset = new(0xBB0C45ED2195C43B);
 
     public ref bool IgnoreGravity
     {
         get
         {
-            if (_IgnoreGravityOffset == -1) _IgnoreGravityOffset = Schema.GetOffset(0xBB0C45ED2195C43B);
-            return ref _Handle.AsRef<bool>(_IgnoreGravityOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreGravityOffset.Value);
         }
     }
-    private static nint _DisableNPCCollisionsOffset = -1;
+    internal static readonly LazySchema _DisableNPCCollisionsOffset = new(0xBB0C45ED13A48FA3);
 
     public ref bool DisableNPCCollisions
     {
         get
         {
-            if (_DisableNPCCollisionsOffset == -1) _DisableNPCCollisionsOffset = Schema.GetOffset(0xBB0C45ED13A48FA3);
-            return ref _Handle.AsRef<bool>(_DisableNPCCollisionsOffset);
+            return ref _Handle.AsRef<bool>(_DisableNPCCollisionsOffset.Value);
         }
     }
-    private static nint _KeepAnimgraphLockedPostOffset = -1;
+    internal static readonly LazySchema _KeepAnimgraphLockedPostOffset = new(0xBB0C45EDC663447B);
 
     public ref bool KeepAnimgraphLockedPost
     {
         get
         {
-            if (_KeepAnimgraphLockedPostOffset == -1) _KeepAnimgraphLockedPostOffset = Schema.GetOffset(0xBB0C45EDC663447B);
-            return ref _Handle.AsRef<bool>(_KeepAnimgraphLockedPostOffset);
+            return ref _Handle.AsRef<bool>(_KeepAnimgraphLockedPostOffset.Value);
         }
     }
-    private static nint _DontAddModifiersOffset = -1;
+    internal static readonly LazySchema _DontAddModifiersOffset = new(0xBB0C45EDC5EF5CF1);
 
     public ref bool DontAddModifiers
     {
         get
         {
-            if (_DontAddModifiersOffset == -1) _DontAddModifiersOffset = Schema.GetOffset(0xBB0C45EDC5EF5CF1);
-            return ref _Handle.AsRef<bool>(_DontAddModifiersOffset);
+            return ref _Handle.AsRef<bool>(_DontAddModifiersOffset.Value);
         }
     }
-    private static nint _DisableAimingWhileMovingOffset = -1;
+    internal static readonly LazySchema _DisableAimingWhileMovingOffset = new(0xBB0C45ED58207B6F);
 
     public ref bool DisableAimingWhileMoving
     {
         get
         {
-            if (_DisableAimingWhileMovingOffset == -1) _DisableAimingWhileMovingOffset = Schema.GetOffset(0xBB0C45ED58207B6F);
-            return ref _Handle.AsRef<bool>(_DisableAimingWhileMovingOffset);
+            return ref _Handle.AsRef<bool>(_DisableAimingWhileMovingOffset.Value);
         }
     }
-    private static nint _IgnoreRotationOffset = -1;
+    internal static readonly LazySchema _IgnoreRotationOffset = new(0xBB0C45EDC7A0F33D);
 
     public ref bool IgnoreRotation
     {
         get
         {
-            if (_IgnoreRotationOffset == -1) _IgnoreRotationOffset = Schema.GetOffset(0xBB0C45EDC7A0F33D);
-            return ref _Handle.AsRef<bool>(_IgnoreRotationOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreRotationOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0xBB0C45ED5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xBB0C45ED5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _RepeatOffset = -1;
+    internal static readonly LazySchema _RepeatOffset = new(0xBB0C45ED25029808);
 
     public ref float Repeat
     {
         get
         {
-            if (_RepeatOffset == -1) _RepeatOffset = Schema.GetOffset(0xBB0C45ED25029808);
-            return ref _Handle.AsRef<float>(_RepeatOffset);
+            return ref _Handle.AsRef<float>(_RepeatOffset.Value);
         }
     }
-    private static nint _PlayAnimFadeInTimeOffset = -1;
+    internal static readonly LazySchema _PlayAnimFadeInTimeOffset = new(0xBB0C45ED9547EBE8);
 
     public ref float PlayAnimFadeInTime
     {
         get
         {
-            if (_PlayAnimFadeInTimeOffset == -1) _PlayAnimFadeInTimeOffset = Schema.GetOffset(0xBB0C45ED9547EBE8);
-            return ref _Handle.AsRef<float>(_PlayAnimFadeInTimeOffset);
+            return ref _Handle.AsRef<float>(_PlayAnimFadeInTimeOffset.Value);
         }
     }
-    private static nint _MoveInterpTimeOffset = -1;
+    internal static readonly LazySchema _MoveInterpTimeOffset = new(0xBB0C45ED642EF5C5);
 
     public ref float MoveInterpTime
     {
         get
         {
-            if (_MoveInterpTimeOffset == -1) _MoveInterpTimeOffset = Schema.GetOffset(0xBB0C45ED642EF5C5);
-            return ref _Handle.AsRef<float>(_MoveInterpTimeOffset);
+            return ref _Handle.AsRef<float>(_MoveInterpTimeOffset.Value);
         }
     }
-    private static nint _AngRateOffset = -1;
+    internal static readonly LazySchema _AngRateOffset = new(0xBB0C45ED25A03D83);
 
     public ref float AngRate
     {
         get
         {
-            if (_AngRateOffset == -1) _AngRateOffset = Schema.GetOffset(0xBB0C45ED25A03D83);
-            return ref _Handle.AsRef<float>(_AngRateOffset);
+            return ref _Handle.AsRef<float>(_AngRateOffset.Value);
         }
     }
-    private static nint _MoveSpeedOffset = -1;
+    internal static readonly LazySchema _MoveSpeedOffset = new(0xBB0C45ED66D18279);
 
     public ref float MoveSpeed
     {
         get
         {
-            if (_MoveSpeedOffset == -1) _MoveSpeedOffset = Schema.GetOffset(0xBB0C45ED66D18279);
-            return ref _Handle.AsRef<float>(_MoveSpeedOffset);
+            return ref _Handle.AsRef<float>(_MoveSpeedOffset.Value);
         }
     }
-    private static nint _WaitUntilMoveCompletesToStartAnimationOffset = -1;
+    internal static readonly LazySchema _WaitUntilMoveCompletesToStartAnimationOffset = new(0xBB0C45ED56798D2C);
 
     public ref bool WaitUntilMoveCompletesToStartAnimation
     {
         get
         {
-            if (_WaitUntilMoveCompletesToStartAnimationOffset == -1) _WaitUntilMoveCompletesToStartAnimationOffset = Schema.GetOffset(0xBB0C45ED56798D2C);
-            return ref _Handle.AsRef<bool>(_WaitUntilMoveCompletesToStartAnimationOffset);
+            return ref _Handle.AsRef<bool>(_WaitUntilMoveCompletesToStartAnimationOffset.Value);
         }
     }
-    private static nint _NotReadySequenceCountOffset = -1;
+    internal static readonly LazySchema _NotReadySequenceCountOffset = new(0xBB0C45ED75F15197);
 
     public ref int NotReadySequenceCount
     {
         get
         {
-            if (_NotReadySequenceCountOffset == -1) _NotReadySequenceCountOffset = Schema.GetOffset(0xBB0C45ED75F15197);
-            return ref _Handle.AsRef<int>(_NotReadySequenceCountOffset);
+            return ref _Handle.AsRef<int>(_NotReadySequenceCountOffset.Value);
         }
     }
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0xBB0C45ED6330E7EE);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xBB0C45ED6330E7EE);
             var instance = _StartTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _WaitForBeginSequenceOffset = -1;
+    internal static readonly LazySchema _WaitForBeginSequenceOffset = new(0xBB0C45ED5878D3AD);
 
     public ref bool WaitForBeginSequence
     {
         get
         {
-            if (_WaitForBeginSequenceOffset == -1) _WaitForBeginSequenceOffset = Schema.GetOffset(0xBB0C45ED5878D3AD);
-            return ref _Handle.AsRef<bool>(_WaitForBeginSequenceOffset);
+            return ref _Handle.AsRef<bool>(_WaitForBeginSequenceOffset.Value);
         }
     }
-    private static nint _Saved_effectsOffset = -1;
+    internal static readonly LazySchema _Saved_effectsOffset = new(0xBB0C45ED1E53C9F1);
 
     public ref int Saved_effects
     {
         get
         {
-            if (_Saved_effectsOffset == -1) _Saved_effectsOffset = Schema.GetOffset(0xBB0C45ED1E53C9F1);
-            return ref _Handle.AsRef<int>(_Saved_effectsOffset);
+            return ref _Handle.AsRef<int>(_Saved_effectsOffset.Value);
         }
     }
-    private static nint _SavedFlagsOffset = -1;
+    internal static readonly LazySchema _SavedFlagsOffset = new(0xBB0C45ED80756D77);
 
     public ref int SavedFlags
     {
         get
         {
-            if (_SavedFlagsOffset == -1) _SavedFlagsOffset = Schema.GetOffset(0xBB0C45ED80756D77);
-            return ref _Handle.AsRef<int>(_SavedFlagsOffset);
+            return ref _Handle.AsRef<int>(_SavedFlagsOffset.Value);
         }
     }
-    private static nint _SavedCollisionGroupOffset = -1;
+    internal static readonly LazySchema _SavedCollisionGroupOffset = new(0xBB0C45ED6A94000F);
 
     public ref int SavedCollisionGroup
     {
         get
         {
-            if (_SavedCollisionGroupOffset == -1) _SavedCollisionGroupOffset = Schema.GetOffset(0xBB0C45ED6A94000F);
-            return ref _Handle.AsRef<int>(_SavedCollisionGroupOffset);
+            return ref _Handle.AsRef<int>(_SavedCollisionGroupOffset.Value);
         }
     }
-    private static nint _InterruptableOffset = -1;
+    internal static readonly LazySchema _InterruptableOffset = new(0xBB0C45ED58175B38);
 
     public ref bool Interruptable
     {
         get
         {
-            if (_InterruptableOffset == -1) _InterruptableOffset = Schema.GetOffset(0xBB0C45ED58175B38);
-            return ref _Handle.AsRef<bool>(_InterruptableOffset);
+            return ref _Handle.AsRef<bool>(_InterruptableOffset.Value);
         }
     }
-    private static nint _SequenceStartedOffset = -1;
+    internal static readonly LazySchema _SequenceStartedOffset = new(0xBB0C45ED8F0ADD05);
 
     public ref bool SequenceStarted
     {
         get
         {
-            if (_SequenceStartedOffset == -1) _SequenceStartedOffset = Schema.GetOffset(0xBB0C45ED8F0ADD05);
-            return ref _Handle.AsRef<bool>(_SequenceStartedOffset);
+            return ref _Handle.AsRef<bool>(_SequenceStartedOffset.Value);
         }
     }
-    private static nint _PositionRelativeToOtherEntityOffset = -1;
+    internal static readonly LazySchema _PositionRelativeToOtherEntityOffset = new(0xBB0C45ED8CBF8E64);
 
     public ref bool PositionRelativeToOtherEntity
     {
         get
         {
-            if (_PositionRelativeToOtherEntityOffset == -1) _PositionRelativeToOtherEntityOffset = Schema.GetOffset(0xBB0C45ED8CBF8E64);
-            return ref _Handle.AsRef<bool>(_PositionRelativeToOtherEntityOffset);
+            return ref _Handle.AsRef<bool>(_PositionRelativeToOtherEntityOffset.Value);
         }
     }
-    private static nint _TargetEntOffset = -1;
+    internal static readonly LazySchema _TargetEntOffset = new(0xBB0C45ED2DD292D7);
 
     public ref CHandle<CBaseEntity> TargetEnt
     {
         get
         {
-            if (_TargetEntOffset == -1) _TargetEntOffset = Schema.GetOffset(0xBB0C45ED2DD292D7);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntOffset.Value);
         }
     }
-    private static nint _NextCineOffset = -1;
+    internal static readonly LazySchema _NextCineOffset = new(0xBB0C45ED75574CC3);
 
     public ref CHandle<CScriptedSequence> NextCine
     {
         get
         {
-            if (_NextCineOffset == -1) _NextCineOffset = Schema.GetOffset(0xBB0C45ED75574CC3);
-            return ref _Handle.AsRef<CHandle<CScriptedSequence>>(_NextCineOffset);
+            return ref _Handle.AsRef<CHandle<CScriptedSequence>>(_NextCineOffset.Value);
         }
     }
-    private static nint _ThinkingOffset = -1;
+    internal static readonly LazySchema _ThinkingOffset = new(0xBB0C45ED2C33DE1D);
 
     public ref bool Thinking
     {
         get
         {
-            if (_ThinkingOffset == -1) _ThinkingOffset = Schema.GetOffset(0xBB0C45ED2C33DE1D);
-            return ref _Handle.AsRef<bool>(_ThinkingOffset);
+            return ref _Handle.AsRef<bool>(_ThinkingOffset.Value);
         }
     }
-    private static nint _InitiatedSelfDeleteOffset = -1;
+    internal static readonly LazySchema _InitiatedSelfDeleteOffset = new(0xBB0C45ED0396E447);
 
     public ref bool InitiatedSelfDelete
     {
         get
         {
-            if (_InitiatedSelfDeleteOffset == -1) _InitiatedSelfDeleteOffset = Schema.GetOffset(0xBB0C45ED0396E447);
-            return ref _Handle.AsRef<bool>(_InitiatedSelfDeleteOffset);
+            return ref _Handle.AsRef<bool>(_InitiatedSelfDeleteOffset.Value);
         }
     }
-    private static nint _IsTeleportingDueToMoveToOffset = -1;
+    internal static readonly LazySchema _IsTeleportingDueToMoveToOffset = new(0xBB0C45EDDBC06EE1);
 
     public ref bool IsTeleportingDueToMoveTo
     {
         get
         {
-            if (_IsTeleportingDueToMoveToOffset == -1) _IsTeleportingDueToMoveToOffset = Schema.GetOffset(0xBB0C45EDDBC06EE1);
-            return ref _Handle.AsRef<bool>(_IsTeleportingDueToMoveToOffset);
+            return ref _Handle.AsRef<bool>(_IsTeleportingDueToMoveToOffset.Value);
         }
     }
-    private static nint _AllowCustomInterruptConditionsOffset = -1;
+    internal static readonly LazySchema _AllowCustomInterruptConditionsOffset = new(0xBB0C45EDA2069736);
 
     public ref bool AllowCustomInterruptConditions
     {
         get
         {
-            if (_AllowCustomInterruptConditionsOffset == -1) _AllowCustomInterruptConditionsOffset = Schema.GetOffset(0xBB0C45EDA2069736);
-            return ref _Handle.AsRef<bool>(_AllowCustomInterruptConditionsOffset);
+            return ref _Handle.AsRef<bool>(_AllowCustomInterruptConditionsOffset.Value);
         }
     }
-    private static nint _ForcedTargetOffset = -1;
+    internal static readonly LazySchema _ForcedTargetOffset = new(0xBB0C45ED820DE873);
 
     public ref CHandle<CBaseAnimGraph> ForcedTarget
     {
         get
         {
-            if (_ForcedTargetOffset == -1) _ForcedTargetOffset = Schema.GetOffset(0xBB0C45ED820DE873);
-            return ref _Handle.AsRef<CHandle<CBaseAnimGraph>>(_ForcedTargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseAnimGraph>>(_ForcedTargetOffset.Value);
         }
     }
-    private static nint _DontCancelOtherSequencesOffset = -1;
+    internal static readonly LazySchema _DontCancelOtherSequencesOffset = new(0xBB0C45EDF5CD3DDC);
 
     public ref bool DontCancelOtherSequences
     {
         get
         {
-            if (_DontCancelOtherSequencesOffset == -1) _DontCancelOtherSequencesOffset = Schema.GetOffset(0xBB0C45EDF5CD3DDC);
-            return ref _Handle.AsRef<bool>(_DontCancelOtherSequencesOffset);
+            return ref _Handle.AsRef<bool>(_DontCancelOtherSequencesOffset.Value);
         }
     }
-    private static nint _ForceSynchOffset = -1;
+    internal static readonly LazySchema _ForceSynchOffset = new(0xBB0C45ED088C39BD);
 
     public ref bool ForceSynch
     {
         get
         {
-            if (_ForceSynchOffset == -1) _ForceSynchOffset = Schema.GetOffset(0xBB0C45ED088C39BD);
-            return ref _Handle.AsRef<bool>(_ForceSynchOffset);
+            return ref _Handle.AsRef<bool>(_ForceSynchOffset.Value);
         }
     }
-    private static nint _PreventUpdateYawOnFinishOffset = -1;
+    internal static readonly LazySchema _PreventUpdateYawOnFinishOffset = new(0xBB0C45EDFA160855);
 
     public ref bool PreventUpdateYawOnFinish
     {
         get
         {
-            if (_PreventUpdateYawOnFinishOffset == -1) _PreventUpdateYawOnFinishOffset = Schema.GetOffset(0xBB0C45EDFA160855);
-            return ref _Handle.AsRef<bool>(_PreventUpdateYawOnFinishOffset);
+            return ref _Handle.AsRef<bool>(_PreventUpdateYawOnFinishOffset.Value);
         }
     }
-    private static nint _EnsureOnNavmeshOnFinishOffset = -1;
+    internal static readonly LazySchema _EnsureOnNavmeshOnFinishOffset = new(0xBB0C45ED802BA0B0);
 
     public ref bool EnsureOnNavmeshOnFinish
     {
         get
         {
-            if (_EnsureOnNavmeshOnFinishOffset == -1) _EnsureOnNavmeshOnFinishOffset = Schema.GetOffset(0xBB0C45ED802BA0B0);
-            return ref _Handle.AsRef<bool>(_EnsureOnNavmeshOnFinishOffset);
+            return ref _Handle.AsRef<bool>(_EnsureOnNavmeshOnFinishOffset.Value);
         }
     }
-    private static nint _OnDeathBehaviorOffset = -1;
+    internal static readonly LazySchema _OnDeathBehaviorOffset = new(0xBB0C45EDC66B3E44);
 
     public ref ScriptedOnDeath_t OnDeathBehavior
     {
         get
         {
-            if (_OnDeathBehaviorOffset == -1) _OnDeathBehaviorOffset = Schema.GetOffset(0xBB0C45EDC66B3E44);
-            return ref _Handle.AsRef<ScriptedOnDeath_t>(_OnDeathBehaviorOffset);
+            return ref _Handle.AsRef<ScriptedOnDeath_t>(_OnDeathBehaviorOffset.Value);
         }
     }
-    private static nint _ConflictResponseOffset = -1;
+    internal static readonly LazySchema _ConflictResponseOffset = new(0xBB0C45EDF6B5D53C);
 
     public ref ScriptedConflictResponse_t ConflictResponse
     {
         get
         {
-            if (_ConflictResponseOffset == -1) _ConflictResponseOffset = Schema.GetOffset(0xBB0C45EDF6B5D53C);
-            return ref _Handle.AsRef<ScriptedConflictResponse_t>(_ConflictResponseOffset);
+            return ref _Handle.AsRef<ScriptedConflictResponse_t>(_ConflictResponseOffset.Value);
         }
     }
-    private static nint _OnBeginSequenceOffset = -1;
+    internal static readonly LazySchema _OnBeginSequenceOffset = new(0xBB0C45ED4EFCFF18);
 
     public ref CEntityIOOutput OnBeginSequence
     {
         get
         {
-            if (_OnBeginSequenceOffset == -1) _OnBeginSequenceOffset = Schema.GetOffset(0xBB0C45ED4EFCFF18);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBeginSequenceOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBeginSequenceOffset.Value);
         }
     }
-    private static nint _OnActionStartOrLoopOffset = -1;
+    internal static readonly LazySchema _OnActionStartOrLoopOffset = new(0xBB0C45ED709BE9C5);
 
     public ref CEntityIOOutput OnActionStartOrLoop
     {
         get
         {
-            if (_OnActionStartOrLoopOffset == -1) _OnActionStartOrLoopOffset = Schema.GetOffset(0xBB0C45ED709BE9C5);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnActionStartOrLoopOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnActionStartOrLoopOffset.Value);
         }
     }
-    private static nint _OnEndSequenceOffset = -1;
+    internal static readonly LazySchema _OnEndSequenceOffset = new(0xBB0C45ED1F7AD018);
 
     public ref CEntityIOOutput OnEndSequence
     {
         get
         {
-            if (_OnEndSequenceOffset == -1) _OnEndSequenceOffset = Schema.GetOffset(0xBB0C45ED1F7AD018);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnEndSequenceOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnEndSequenceOffset.Value);
         }
     }
-    private static nint _OnPostIdleEndSequenceOffset = -1;
+    internal static readonly LazySchema _OnPostIdleEndSequenceOffset = new(0xBB0C45ED7770824C);
 
     public ref CEntityIOOutput OnPostIdleEndSequence
     {
         get
         {
-            if (_OnPostIdleEndSequenceOffset == -1) _OnPostIdleEndSequenceOffset = Schema.GetOffset(0xBB0C45ED7770824C);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPostIdleEndSequenceOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPostIdleEndSequenceOffset.Value);
         }
     }
-    private static nint _OnCancelSequenceOffset = -1;
+    internal static readonly LazySchema _OnCancelSequenceOffset = new(0xBB0C45ED3DF39D63);
 
     public ref CEntityIOOutput OnCancelSequence
     {
         get
         {
-            if (_OnCancelSequenceOffset == -1) _OnCancelSequenceOffset = Schema.GetOffset(0xBB0C45ED3DF39D63);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCancelSequenceOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCancelSequenceOffset.Value);
         }
     }
-    private static nint _OnCancelFailedSequenceOffset = -1;
+    internal static readonly LazySchema _OnCancelFailedSequenceOffset = new(0xBB0C45ED1885A91A);
 
     public ref CEntityIOOutput OnCancelFailedSequence
     {
         get
         {
-            if (_OnCancelFailedSequenceOffset == -1) _OnCancelFailedSequenceOffset = Schema.GetOffset(0xBB0C45ED1885A91A);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCancelFailedSequenceOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCancelFailedSequenceOffset.Value);
         }
     }
-    private static nint _OnScriptEventOffset = -1;
+    internal static readonly LazySchema _OnScriptEventOffset = new(0xBB0C45ED8A68F621);
     private SchemaFixedArray<CEntityIOOutput>? _OnScriptEventInstance;
 
     public ISchemaFixedArray<CEntityIOOutput> OnScriptEvent
     {
         get
         {
-            if (_OnScriptEventOffset == -1) _OnScriptEventOffset = Schema.GetOffset(0xBB0C45ED8A68F621);
-            var instance = _OnScriptEventInstance ??= new SchemaFixedArray<CEntityIOOutput>(0, 0xBB0C45ED8A68F621, 8, 24, 8);
-            instance.DangerousSetHandle(_Handle + _OnScriptEventOffset);
+            var instance = _OnScriptEventInstance ??= new SchemaFixedArray<CEntityIOOutput>(0, 8, 24, 8);
+            instance.DangerousSetHandle(_Handle + _OnScriptEventOffset.Value);
             return instance;
         }
     }
-    private static nint _MatOtherToMainOffset = -1;
+    internal static readonly LazySchema _MatOtherToMainOffset = new(0xBB0C45ED0E394D39);
 
     public ref CTransform MatOtherToMain
     {
         get
         {
-            if (_MatOtherToMainOffset == -1) _MatOtherToMainOffset = Schema.GetOffset(0xBB0C45ED0E394D39);
-            return ref _Handle.AsRef<CTransform>(_MatOtherToMainOffset);
+            return ref _Handle.AsRef<CTransform>(_MatOtherToMainOffset.Value);
         }
     }
-    private static nint _InteractionMainEntityOffset = -1;
+    internal static readonly LazySchema _InteractionMainEntityOffset = new(0xBB0C45ED16430DA3);
 
     public ref CHandle<CBaseEntity> InteractionMainEntity
     {
         get
         {
-            if (_InteractionMainEntityOffset == -1) _InteractionMainEntityOffset = Schema.GetOffset(0xBB0C45ED16430DA3);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_InteractionMainEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_InteractionMainEntityOffset.Value);
         }
     }
-    private static nint _PlayerDeathBehaviorOffset = -1;
+    internal static readonly LazySchema _PlayerDeathBehaviorOffset = new(0xBB0C45EDC6ECC93B);
 
     public ref int PlayerDeathBehavior
     {
         get
         {
-            if (_PlayerDeathBehaviorOffset == -1) _PlayerDeathBehaviorOffset = Schema.GetOffset(0xBB0C45EDC6ECC93B);
-            return ref _Handle.AsRef<int>(_PlayerDeathBehaviorOffset);
+            return ref _Handle.AsRef<int>(_PlayerDeathBehaviorOffset.Value);
         }
     }
-    private static nint _SkipFadeInOffset = -1;
+    internal static readonly LazySchema _SkipFadeInOffset = new(0xBB0C45EDD482183B);
 
     public ref bool SkipFadeIn
     {
         get
         {
-            if (_SkipFadeInOffset == -1) _SkipFadeInOffset = Schema.GetOffset(0xBB0C45EDD482183B);
-            return ref _Handle.AsRef<bool>(_SkipFadeInOffset);
+            return ref _Handle.AsRef<bool>(_SkipFadeInOffset.Value);
         }
     }
 

@@ -18,18 +18,18 @@ internal class EventVoteStartedImpl : GameEvent<EventVoteStarted>, EventVoteStar
     }
 
     public string Issue
-    { get => Accessor.GetString("issue"); set => Accessor.SetString("issue", value); }
+    { get => Accessor.GetString(0xED63627Au /* issue */); set => Accessor.SetString(0xED63627Au /* issue */, value); }
 
     public string Param1
-    { get => Accessor.GetString("param1"); set => Accessor.SetString("param1", value); }
+    { get => Accessor.GetString(0x56D08E99u /* param1 */); set => Accessor.SetString(0x56D08E99u /* param1 */, value); }
 
     public string VoteData
-    { get => Accessor.GetString("votedata"); set => Accessor.SetString("votedata", value); }
+    { get => Accessor.GetString(0x1965C417u /* votedata */); set => Accessor.SetString(0x1965C417u /* votedata */, value); }
 
     public byte Team
-    { get => (byte)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (byte)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 
     // entity id of the player who initiated the vote
     public int Initiator
-    { get => Accessor.GetInt32("initiator"); set => Accessor.SetInt32("initiator", value); }
+    { get => Accessor.GetInt32(0x17908B7Bu /* initiator */); set => Accessor.SetInt32(0x17908B7Bu /* initiator */, value); }
 }

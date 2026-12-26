@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class FollowAttachmentDataImpl : SchemaClass, FollowAttachmentD
 {
     public FollowAttachmentDataImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneIndexOffset = -1;
+    internal static readonly LazySchema _BoneIndexOffset = new(0x7E37AD4D6AFA4155);
 
     public ref int BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0x7E37AD4D6AFA4155);
-            return ref _Handle.AsRef<int>(_BoneIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _AttachmentHandleOffset = -1;
+    internal static readonly LazySchema _AttachmentHandleOffset = new(0x7E37AD4DA203035E);
     private AttachmentHandle_tImpl? _AttachmentHandleInstance;
 
     public AttachmentHandle_t AttachmentHandle
     {
         get
         {
-            if (_AttachmentHandleOffset == -1) _AttachmentHandleOffset = Schema.GetOffset(0x7E37AD4DA203035E);
             var instance = _AttachmentHandleInstance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttachmentHandleOffset);
+            instance.DangerousSetHandle(_Handle + _AttachmentHandleOffset.Value);
             return instance;
         }
     }

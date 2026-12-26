@@ -13,9 +13,9 @@ internal class CMsgGCHVacVerificationChangeImpl : TypedProtobuf<CMsgGCHVacVerifi
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(2 /* appid */); set => Accessor.SetUInt32(2 /* appid */, value); }
     public bool IsVerified
-    { get => Accessor.GetBool("is_verified"); set => Accessor.SetBool("is_verified", value); }
-}
+    { get => Accessor.GetBool(3 /* is_verified */); set => Accessor.SetBool(3 /* is_verified */, value); }
+}

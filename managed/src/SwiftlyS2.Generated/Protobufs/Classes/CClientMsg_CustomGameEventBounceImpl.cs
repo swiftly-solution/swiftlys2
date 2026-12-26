@@ -13,9 +13,9 @@ internal class CClientMsg_CustomGameEventBounceImpl : TypedProtobuf<CClientMsg_C
     }
 
     public string EventName
-    { get => Accessor.GetString("event_name"); set => Accessor.SetString("event_name", value); }
+    { get => Accessor.GetString(1 /* event_name */); set => Accessor.SetString(1 /* event_name */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
+    { get => Accessor.GetBytes(2 /* data */); set => Accessor.SetBytes(2 /* data */, value); }
     public int PlayerSlot
-    { get => Accessor.GetInt32("player_slot"); set => Accessor.SetInt32("player_slot", value); }
-}
+    { get => Accessor.GetInt32(3 /* player_slot */); set => Accessor.SetInt32(3 /* player_slot */, value); }
+}

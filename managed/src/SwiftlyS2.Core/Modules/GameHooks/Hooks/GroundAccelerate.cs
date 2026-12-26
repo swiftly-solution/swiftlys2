@@ -1,6 +1,8 @@
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.Natives;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -17,17 +19,14 @@ internal static partial class GameHooksPublisher
         if (ptr == 0)
             throw new InvalidOperationException("Failed to find signature for CCSPlayer_MovementServices::GroundAccelerate.");
 
-        if (IsWindows)
+        if (RuntimeInfo.IsWindows)
         {
             var unmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<CCSPlayerMovementServicesGroundAccelerateWindows>(ptr);
             return unmanagedFunction.AddHook(next =>
             {
                 return ( movementServices, moveData, frameTime, wishDirection, wishSpeed, acceleration ) =>
                 {
-                    var dummy = _pawnComponentPool.Rent();
-                    dummy.DangerousSetHandle(movementServices);
-                    var player = dummy.ToPlayer();
-                    _pawnComponentPool.Return(dummy);
+                    var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(movementServices);
                     if (player == null) { next()(movementServices, moveData, frameTime, wishDirection, wishSpeed, acceleration); return; }
 
                     var moveDataImpl = _moveDataPool.Rent();
@@ -71,10 +70,7 @@ internal static partial class GameHooksPublisher
             {
                 return ( movementServices, moveData, wishDirection, frameTime, wishSpeed, acceleration ) =>
                 {
-                    var dummy = _pawnComponentPool.Rent();
-                    dummy.DangerousSetHandle(movementServices);
-                    var player = dummy.ToPlayer();
-                    _pawnComponentPool.Return(dummy);
+                    var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(movementServices);
                     if (player == null) { next()(movementServices, moveData, wishDirection, frameTime, wishSpeed, acceleration); return; }
 
                     var moveDataImpl = _moveDataPool.Rent();
@@ -123,7 +119,7 @@ internal static partial class GameHooksPublisher
             if (ptr == 0)
                 throw new InvalidOperationException("Failed to find signature for CCSPlayer_MovementServices::GroundAccelerate.");
 
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 var unmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<CCSPlayerMovementServicesGroundAccelerateWindows>(ptr);
                 unmanagedFunction.RemoveHook(hookId);

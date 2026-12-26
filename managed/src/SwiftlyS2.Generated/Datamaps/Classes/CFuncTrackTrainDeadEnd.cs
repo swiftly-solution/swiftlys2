@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncTrackTrainDeadEnd()
     {
-        CFuncTrackTrainDeadEndHookGuid = CFuncTrackTrainDeadEndGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainDeadEndPipeline(a1, () => next()(a1)));
+        CFuncTrackTrainDeadEndHookGuid = CFuncTrackTrainDeadEndGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainDeadEndPipeline(a1, next));
         return CFuncTrackTrainDeadEndHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncTrackTrainDeadEndPipeline(nint a1, Action callOriginal)
+    private static void CFuncTrackTrainDeadEndPipeline(nint a1, Func<CFuncTrackTrainDeadEndDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncTrackTrain>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncTrackTrain ?? Helper.AsSchema<CFuncTrackTrain>(a1);
 
             var preCtx = new CFuncTrackTrainDeadEndPreContext { SchemaObject = schemaObject };
             InvokeCFuncTrackTrainDeadEndPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncTrackTrainDeadEndPostContext { SchemaObject = schemaObject };
             InvokeCFuncTrackTrainDeadEndPost(ref postCtx);

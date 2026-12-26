@@ -18,28 +18,27 @@ internal class DatabaseService : IDatabaseService
     {
     }
 
-    public DatabaseService(DatabaseConnectionManager connectionManager)
+    public DatabaseService( DatabaseConnectionManager connectionManager )
     {
         this.connectionManager = connectionManager;
         this.connectionFactories.Clear();
     }
 
-    private string ResolveConnectionName(string connectionName)
+    private string ResolveConnectionName( string connectionName )
     {
         return connectionManager.ConnectionExists(connectionName) ? connectionName : connectionManager.GetDefaultConnectionName();
     }
 
-    private Func<IDbConnection> GetOrCreateConnectionFactory(string connectionName)
+    private Func<IDbConnection> GetOrCreateConnectionFactory( string connectionName )
     {
         var resolvedName = ResolveConnectionName(connectionName);
 
         return connectionFactories.GetOrAdd(resolvedName, name => CreateConnectionFactory(connectionManager.GetConnectionInfo(name)));
     }
 
-    private static Func<IDbConnection> CreateConnectionFactory(DatabaseConnectionInfo info)
+    private static Func<IDbConnection> CreateConnectionFactory( DatabaseConnectionInfo info )
     {
-        return info.Driver switch
-        {
+        return info.Driver switch {
             "sqlite" => CreateSqliteFactory(info),
             "mysql" => CreateMySqlFactory(info),
             "postgresql" => CreatePostgresFactory(info),
@@ -47,10 +46,9 @@ internal class DatabaseService : IDatabaseService
         };
     }
 
-    private static Func<IDbConnection> CreateSqliteFactory(DatabaseConnectionInfo info)
+    private static Func<IDbConnection> CreateSqliteFactory( DatabaseConnectionInfo info )
     {
-        var builder = new SQLiteConnectionStringBuilder
-        {
+        var builder = new SQLiteConnectionStringBuilder {
             DataSource = info.Database
         };
 
@@ -60,10 +58,9 @@ internal class DatabaseService : IDatabaseService
         return () => new SQLiteConnection(connStr);
     }
 
-    private static Func<IDbConnection> CreateMySqlFactory(DatabaseConnectionInfo info)
+    private static Func<IDbConnection> CreateMySqlFactory( DatabaseConnectionInfo info )
     {
-        var builder = new MySqlConnectionStringBuilder
-        {
+        var builder = new MySqlConnectionStringBuilder {
             Server = info.Host,
             Port = info.Port > 0 ? info.Port : 3306u,
             Database = info.Database,
@@ -82,10 +79,9 @@ internal class DatabaseService : IDatabaseService
         return () => new MySqlConnection(connStr);
     }
 
-    private static Func<IDbConnection> CreatePostgresFactory(DatabaseConnectionInfo info)
+    private static Func<IDbConnection> CreatePostgresFactory( DatabaseConnectionInfo info )
     {
-        var builder = new NpgsqlConnectionStringBuilder
-        {
+        var builder = new NpgsqlConnectionStringBuilder {
             Host = info.Host,
             Port = info.Port > 0 ? info.Port : 5432,
             Database = info.Database,
@@ -104,23 +100,19 @@ internal class DatabaseService : IDatabaseService
         return () => new NpgsqlConnection(connStr);
     }
 
-    private static void ApplyOptions(DbConnectionStringBuilder builder, DatabaseConnectionInfo info)
+    private static void ApplyOptions( DbConnectionStringBuilder builder, DatabaseConnectionInfo info )
     {
         foreach (var (key, value) in info.Options)
         {
-            try
-            {
-                builder[ResolveKeyword(builder, key)] = value;
-                _ = builder.ConnectionString;
-            }
-            catch (ArgumentException e)
-            {
-                throw new ArgumentException($"Invalid option '{key}' = '{value}' for the {info.Driver} driver: {e.Message}", e);
-            }
+            var keyword = ResolveKeyword(builder, key);
+            if (keyword != null)
+                builder[keyword] = value;
+            else
+                throw new ArgumentException($"Invalid option '{key}' = '{value}' for the {info.Driver} driver. Option not supported.d");
         }
     }
 
-    private static string ResolveKeyword(DbConnectionStringBuilder builder, string key)
+    private static string? ResolveKeyword( DbConnectionStringBuilder builder, string key )
     {
         if (builder is not SQLiteConnectionStringBuilder)
         {
@@ -136,22 +128,22 @@ internal class DatabaseService : IDatabaseService
             }
         }
 
-        throw new ArgumentException($"Option '{key}' not supported.");
+        return null;
     }
 
-    private static string NormalizeKeyword(string keyword) => keyword.Replace(" ", "").Replace("_", "").ToLowerInvariant();
+    private static string NormalizeKeyword( string keyword ) => keyword.Replace(" ", "").Replace("_", "").ToLowerInvariant();
 
-    public string GetConnectionString(string connectionName)
+    public string GetConnectionString( string connectionName )
     {
         return GetConnectionInfo(connectionName).ToString();
     }
 
-    public DatabaseConnectionInfo GetConnectionInfo(string connectionName)
+    public DatabaseConnectionInfo GetConnectionInfo( string connectionName )
     {
         return connectionManager.GetConnectionInfo(ResolveConnectionName(connectionName));
     }
 
-    public IDbConnection GetConnection(string connectionName)
+    public IDbConnection GetConnection( string connectionName )
     {
         return GetOrCreateConnectionFactory(connectionName)();
     }

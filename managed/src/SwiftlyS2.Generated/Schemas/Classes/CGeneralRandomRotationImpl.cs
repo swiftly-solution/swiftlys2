@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
 {
     public CGeneralRandomRotationImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0xB15F344FE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xB15F344FE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _DegreesOffset = -1;
+    internal static readonly LazySchema _DegreesOffset = new(0xB15F344FB2A877A0);
 
     public ref float Degrees
     {
         get
         {
-            if (_DegreesOffset == -1) _DegreesOffset = Schema.GetOffset(0xB15F344FB2A877A0);
-            return ref _Handle.AsRef<float>(_DegreesOffset);
+            return ref _Handle.AsRef<float>(_DegreesOffset.Value);
         }
     }
-    private static nint _DegreesMinOffset = -1;
+    internal static readonly LazySchema _DegreesMinOffset = new(0xB15F344F6D22DDDC);
 
     public ref float DegreesMin
     {
         get
         {
-            if (_DegreesMinOffset == -1) _DegreesMinOffset = Schema.GetOffset(0xB15F344F6D22DDDC);
-            return ref _Handle.AsRef<float>(_DegreesMinOffset);
+            return ref _Handle.AsRef<float>(_DegreesMinOffset.Value);
         }
     }
-    private static nint _DegreesMaxOffset = -1;
+    internal static readonly LazySchema _DegreesMaxOffset = new(0xB15F344F5B0F39CE);
 
     public ref float DegreesMax
     {
         get
         {
-            if (_DegreesMaxOffset == -1) _DegreesMaxOffset = Schema.GetOffset(0xB15F344F5B0F39CE);
-            return ref _Handle.AsRef<float>(_DegreesMaxOffset);
+            return ref _Handle.AsRef<float>(_DegreesMaxOffset.Value);
         }
     }
-    private static nint _RotationRandExponentOffset = -1;
+    internal static readonly LazySchema _RotationRandExponentOffset = new(0xB15F344F348610D5);
 
     public ref float RotationRandExponent
     {
         get
         {
-            if (_RotationRandExponentOffset == -1) _RotationRandExponentOffset = Schema.GetOffset(0xB15F344F348610D5);
-            return ref _Handle.AsRef<float>(_RotationRandExponentOffset);
+            return ref _Handle.AsRef<float>(_RotationRandExponentOffset.Value);
         }
     }
-    private static nint _RandomlyFlipDirectionOffset = -1;
+    internal static readonly LazySchema _RandomlyFlipDirectionOffset = new(0xB15F344F26D0F2EF);
 
     public ref bool RandomlyFlipDirection
     {
         get
         {
-            if (_RandomlyFlipDirectionOffset == -1) _RandomlyFlipDirectionOffset = Schema.GetOffset(0xB15F344F26D0F2EF);
-            return ref _Handle.AsRef<bool>(_RandomlyFlipDirectionOffset);
+            return ref _Handle.AsRef<bool>(_RandomlyFlipDirectionOffset.Value);
         }
     }
 

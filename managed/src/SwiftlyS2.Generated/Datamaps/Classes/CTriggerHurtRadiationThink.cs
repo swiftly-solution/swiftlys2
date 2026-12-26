@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerHurtRadiationThink()
     {
-        CTriggerHurtRadiationThinkHookGuid = CTriggerHurtRadiationThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerHurtRadiationThinkPipeline(a1, () => next()(a1)));
+        CTriggerHurtRadiationThinkHookGuid = CTriggerHurtRadiationThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerHurtRadiationThinkPipeline(a1, next));
         return CTriggerHurtRadiationThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerHurtRadiationThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerHurtRadiationThinkPipeline(nint a1, Func<CTriggerHurtRadiationThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerHurt>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerHurt ?? Helper.AsSchema<CTriggerHurt>(a1);
 
             var preCtx = new CTriggerHurtRadiationThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerHurtRadiationThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerHurtRadiationThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerHurtRadiationThinkPost(ref postCtx);

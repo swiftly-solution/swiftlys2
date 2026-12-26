@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CCashStackImpl : CBaseModelEntityImpl, CCashStack
 {
     public CCashStackImpl(nint handle) : base(handle) { }
 
-    private static nint _CashStackValueOffset = -1;
+    internal static readonly LazySchema _CashStackValueOffset = new(0x2BB7B63FABAA051F);
 
     public ref int CashStackValue
     {
         get
         {
-            if (_CashStackValueOffset == -1) _CashStackValueOffset = Schema.GetOffset(0x2BB7B63FABAA051F);
-            return ref _Handle.AsRef<int>(_CashStackValueOffset);
+            return ref _Handle.AsRef<int>(_CashStackValueOffset.Value);
         }
     }
 

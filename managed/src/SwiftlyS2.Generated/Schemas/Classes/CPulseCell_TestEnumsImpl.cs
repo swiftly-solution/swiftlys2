@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPulseCell_TestEnumsImpl : CPulseCell_BaseValueImpl, CPul
 {
     public CPulseCell_TestEnumsImpl(nint handle) : base(handle) { }
 
-    private static nint _ReferenceColorOffset = -1;
+    internal static readonly LazySchema _ReferenceColorOffset = new(0x71C13026A67948D1);
 
     public ref PulseTestEnumColor_t ReferenceColor
     {
         get
         {
-            if (_ReferenceColorOffset == -1) _ReferenceColorOffset = Schema.GetOffset(0x71C13026A67948D1);
-            return ref _Handle.AsRef<PulseTestEnumColor_t>(_ReferenceColorOffset);
+            return ref _Handle.AsRef<PulseTestEnumColor_t>(_ReferenceColorOffset.Value);
         }
     }
-    private static nint _ReferenceFlagsOffset = -1;
+    internal static readonly LazySchema _ReferenceFlagsOffset = new(0x71C130266FC8A7E9);
 
     public ref PulseTestEnumFlags_t ReferenceFlags
     {
         get
         {
-            if (_ReferenceFlagsOffset == -1) _ReferenceFlagsOffset = Schema.GetOffset(0x71C130266FC8A7E9);
-            return ref _Handle.AsRef<PulseTestEnumFlags_t>(_ReferenceFlagsOffset);
+            return ref _Handle.AsRef<PulseTestEnumFlags_t>(_ReferenceFlagsOffset.Value);
         }
     }
 

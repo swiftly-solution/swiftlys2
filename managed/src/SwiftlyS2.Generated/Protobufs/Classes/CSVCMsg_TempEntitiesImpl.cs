@@ -13,9 +13,9 @@ internal class CSVCMsg_TempEntitiesImpl : TypedProtobuf<CSVCMsg_TempEntities>, C
     }
 
     public bool Reliable
-    { get => Accessor.GetBool("reliable"); set => Accessor.SetBool("reliable", value); }
+    { get => Accessor.GetBool(1 /* reliable */); set => Accessor.SetBool(1 /* reliable */, value); }
     public int NumEntries
-    { get => Accessor.GetInt32("num_entries"); set => Accessor.SetInt32("num_entries", value); }
+    { get => Accessor.GetInt32(2 /* num_entries */); set => Accessor.SetInt32(2 /* num_entries */, value); }
     public byte[] EntityData
-    { get => Accessor.GetBytes("entity_data"); set => Accessor.SetBytes("entity_data", value); }
-}
+    { get => Accessor.GetBytes(3 /* entity_data */); set => Accessor.SetBytes(3 /* entity_data */, value); }
+}

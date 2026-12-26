@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CSoundEventBoxHelperImpl : CBaseEntityImpl, CSoundEventBo
 {
     public CSoundEventBoxHelperImpl(nint handle) : base(handle) { }
 
-    private static nint _MinsOffset = -1;
+    internal static readonly LazySchema _MinsOffset = new(0xB41137EC421BB730);
 
     public ref Vector Mins
     {
         get
         {
-            if (_MinsOffset == -1) _MinsOffset = Schema.GetOffset(0xB41137EC421BB730);
-            return ref _Handle.AsRef<Vector>(_MinsOffset);
+            return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static nint _MaxsOffset = -1;
+    internal static readonly LazySchema _MaxsOffset = new(0xB41137ECC0C1CE6A);
 
     public ref Vector Maxs
     {
         get
         {
-            if (_MaxsOffset == -1) _MaxsOffset = Schema.GetOffset(0xB41137ECC0C1CE6A);
-            return ref _Handle.AsRef<Vector>(_MaxsOffset);
+            return ref _Handle.AsRef<Vector>(_MaxsOffset.Value);
         }
     }
 

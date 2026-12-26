@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class C_EnvWindClientsideImpl : C_BaseEntityImpl, C_EnvWindClie
 {
     public C_EnvWindClientsideImpl(nint handle) : base(handle) { }
 
-    private static nint _EnvWindSharedOffset = -1;
+    internal static readonly LazySchema _EnvWindSharedOffset = new(0xABF0F17C75DDCB0F);
     private C_EnvWindSharedImpl? _EnvWindSharedInstance;
 
     public C_EnvWindShared EnvWindShared
     {
         get
         {
-            if (_EnvWindSharedOffset == -1) _EnvWindSharedOffset = Schema.GetOffset(0xABF0F17C75DDCB0F);
             var instance = _EnvWindSharedInstance ??= new C_EnvWindSharedImpl(0);
-            instance.DangerousSetHandle(_Handle + _EnvWindSharedOffset);
+            instance.DangerousSetHandle(_Handle + _EnvWindSharedOffset.Value);
             return instance;
         }
     }

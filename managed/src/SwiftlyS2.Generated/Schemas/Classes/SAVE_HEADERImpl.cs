@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,71 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
 {
     public SAVE_HEADERImpl(nint handle) : base(handle) { }
 
-    private static nint _SaveIdOffset = -1;
+    internal static readonly LazySchema _SaveIdOffset = new(0xB5CD27F0F8DF1435);
 
     public ref int SaveId
     {
         get
         {
-            if (_SaveIdOffset == -1) _SaveIdOffset = Schema.GetOffset(0xB5CD27F0F8DF1435);
-            return ref _Handle.AsRef<int>(_SaveIdOffset);
+            return ref _Handle.AsRef<int>(_SaveIdOffset.Value);
         }
     }
-    private static nint _VersionOffset = -1;
+    internal static readonly LazySchema _VersionOffset = new(0xB5CD27F004D046B7);
 
     public ref int Version
     {
         get
         {
-            if (_VersionOffset == -1) _VersionOffset = Schema.GetOffset(0xB5CD27F004D046B7);
-            return ref _Handle.AsRef<int>(_VersionOffset);
+            return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
-    private static nint _ConnectionCountOffset = -1;
+    internal static readonly LazySchema _ConnectionCountOffset = new(0xB5CD27F0B19B756C);
 
     public ref int ConnectionCount
     {
         get
         {
-            if (_ConnectionCountOffset == -1) _ConnectionCountOffset = Schema.GetOffset(0xB5CD27F0B19B756C);
-            return ref _Handle.AsRef<int>(_ConnectionCountOffset);
+            return ref _Handle.AsRef<int>(_ConnectionCountOffset.Value);
         }
     }
-    private static nint _MapVersionOffset = -1;
+    internal static readonly LazySchema _MapVersionOffset = new(0xB5CD27F0150AD79F);
 
     public ref int MapVersion
     {
         get
         {
-            if (_MapVersionOffset == -1) _MapVersionOffset = Schema.GetOffset(0xB5CD27F0150AD79F);
-            return ref _Handle.AsRef<int>(_MapVersionOffset);
+            return ref _Handle.AsRef<int>(_MapVersionOffset.Value);
         }
     }
-    private static nint _SpawnGroupNameOffset = -1;
+    internal static readonly LazySchema _SpawnGroupNameOffset = new(0xB5CD27F0B2281EA3);
 
     public string SpawnGroupName
     {
         get
         {
-            if (_SpawnGroupNameOffset == -1) _SpawnGroupNameOffset = Schema.GetOffset(0xB5CD27F0B2281EA3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SpawnGroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SpawnGroupNameOffset.Value));
         }
         set
         {
-            if (_SpawnGroupNameOffset == -1) _SpawnGroupNameOffset = Schema.GetOffset(0xB5CD27F0B2281EA3);
-            Schema.SetCUtlString(_Handle, _SpawnGroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SpawnGroupNameOffset.Value, value);
         }
     }
-    private static nint _WorldOffsetOffset = -1;
+    internal static readonly LazySchema _WorldOffsetOffset = new(0xB5CD27F083450700);
 
     public ref matrix3x4_t WorldOffset
     {
         get
         {
-            if (_WorldOffsetOffset == -1) _WorldOffsetOffset = Schema.GetOffset(0xB5CD27F083450700);
-            return ref _Handle.AsRef<matrix3x4_t>(_WorldOffsetOffset);
+            return ref _Handle.AsRef<matrix3x4_t>(_WorldOffsetOffset.Value);
         }
     }
-    private static nint _SaveTimeOffset = -1;
+    internal static readonly LazySchema _SaveTimeOffset = new(0xB5CD27F00FC8CABB);
 
     public ref float SaveTime
     {
         get
         {
-            if (_SaveTimeOffset == -1) _SaveTimeOffset = Schema.GetOffset(0xB5CD27F00FC8CABB);
-            return ref _Handle.AsRef<float>(_SaveTimeOffset);
+            return ref _Handle.AsRef<float>(_SaveTimeOffset.Value);
         }
     }
 

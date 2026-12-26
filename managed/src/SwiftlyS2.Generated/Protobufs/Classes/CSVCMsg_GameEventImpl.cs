@@ -13,9 +13,9 @@ internal class CSVCMsg_GameEventImpl : TypedProtobuf<CSVCMsg_GameEvent>, CSVCMsg
     }
 
     public string EventName
-    { get => Accessor.GetString("event_name"); set => Accessor.SetString("event_name", value); }
+    { get => Accessor.GetString(1 /* event_name */); set => Accessor.SetString(1 /* event_name */, value); }
     public int Eventid
-    { get => Accessor.GetInt32("eventid"); set => Accessor.SetInt32("eventid", value); }
+    { get => Accessor.GetInt32(2 /* eventid */); set => Accessor.SetInt32(2 /* eventid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_GameEvent_key_t> Keys
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_GameEvent_key_t>(Accessor, "keys"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_GameEvent_key_t>(Accessor, 3 /* keys */); }
+}

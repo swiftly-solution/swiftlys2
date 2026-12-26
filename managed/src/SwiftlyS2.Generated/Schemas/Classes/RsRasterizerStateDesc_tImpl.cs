@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
 {
     public RsRasterizerStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FillModeOffset = -1;
+    internal static readonly LazySchema _FillModeOffset = new(0x9C50E9DEFBCF0B4F);
 
     public ref RsFillMode_t FillMode
     {
         get
         {
-            if (_FillModeOffset == -1) _FillModeOffset = Schema.GetOffset(0x9C50E9DEFBCF0B4F);
-            return ref _Handle.AsRef<RsFillMode_t>(_FillModeOffset);
+            return ref _Handle.AsRef<RsFillMode_t>(_FillModeOffset.Value);
         }
     }
-    private static nint _CullModeOffset = -1;
+    internal static readonly LazySchema _CullModeOffset = new(0x9C50E9DE9B5ACDB6);
 
     public ref RsCullMode_t CullMode
     {
         get
         {
-            if (_CullModeOffset == -1) _CullModeOffset = Schema.GetOffset(0x9C50E9DE9B5ACDB6);
-            return ref _Handle.AsRef<RsCullMode_t>(_CullModeOffset);
+            return ref _Handle.AsRef<RsCullMode_t>(_CullModeOffset.Value);
         }
     }
-    private static nint _DepthClipEnableOffset = -1;
+    internal static readonly LazySchema _DepthClipEnableOffset = new(0x9C50E9DED003B21B);
 
     public ref bool DepthClipEnable
     {
         get
         {
-            if (_DepthClipEnableOffset == -1) _DepthClipEnableOffset = Schema.GetOffset(0x9C50E9DED003B21B);
-            return ref _Handle.AsRef<bool>(_DepthClipEnableOffset);
+            return ref _Handle.AsRef<bool>(_DepthClipEnableOffset.Value);
         }
     }
-    private static nint _MultisampleEnableOffset = -1;
+    internal static readonly LazySchema _MultisampleEnableOffset = new(0x9C50E9DEA3D615E7);
 
     public ref bool MultisampleEnable
     {
         get
         {
-            if (_MultisampleEnableOffset == -1) _MultisampleEnableOffset = Schema.GetOffset(0x9C50E9DEA3D615E7);
-            return ref _Handle.AsRef<bool>(_MultisampleEnableOffset);
+            return ref _Handle.AsRef<bool>(_MultisampleEnableOffset.Value);
         }
     }
-    private static nint _DepthBiasOffset = -1;
+    internal static readonly LazySchema _DepthBiasOffset = new(0x9C50E9DE7042005B);
 
     public ref int DepthBias
     {
         get
         {
-            if (_DepthBiasOffset == -1) _DepthBiasOffset = Schema.GetOffset(0x9C50E9DE7042005B);
-            return ref _Handle.AsRef<int>(_DepthBiasOffset);
+            return ref _Handle.AsRef<int>(_DepthBiasOffset.Value);
         }
     }
-    private static nint _DepthBiasClampOffset = -1;
+    internal static readonly LazySchema _DepthBiasClampOffset = new(0x9C50E9DEA541A904);
 
     public ref float DepthBiasClamp
     {
         get
         {
-            if (_DepthBiasClampOffset == -1) _DepthBiasClampOffset = Schema.GetOffset(0x9C50E9DEA541A904);
-            return ref _Handle.AsRef<float>(_DepthBiasClampOffset);
+            return ref _Handle.AsRef<float>(_DepthBiasClampOffset.Value);
         }
     }
-    private static nint _SlopeScaledDepthBiasOffset = -1;
+    internal static readonly LazySchema _SlopeScaledDepthBiasOffset = new(0x9C50E9DE4E34B6FC);
 
     public ref float SlopeScaledDepthBias
     {
         get
         {
-            if (_SlopeScaledDepthBiasOffset == -1) _SlopeScaledDepthBiasOffset = Schema.GetOffset(0x9C50E9DE4E34B6FC);
-            return ref _Handle.AsRef<float>(_SlopeScaledDepthBiasOffset);
+            return ref _Handle.AsRef<float>(_SlopeScaledDepthBiasOffset.Value);
         }
     }
 

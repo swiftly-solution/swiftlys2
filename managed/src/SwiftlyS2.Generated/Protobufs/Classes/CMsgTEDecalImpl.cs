@@ -13,13 +13,13 @@ internal class CMsgTEDecalImpl : NetMessage<CMsgTEDecal>, CMsgTEDecal
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public Vector Start
-    { get => Accessor.GetVector("start"); set => Accessor.SetVector("start", value); }
+    { get => Accessor.GetVector(2 /* start */); set => Accessor.SetVector(2 /* start */, value); }
     public int Entity
-    { get => Accessor.GetInt32("entity"); set => Accessor.SetInt32("entity", value); }
+    { get => Accessor.GetInt32(3 /* entity */); set => Accessor.SetInt32(3 /* entity */, value); }
     public uint Hitbox
-    { get => Accessor.GetUInt32("hitbox"); set => Accessor.SetUInt32("hitbox", value); }
+    { get => Accessor.GetUInt32(4 /* hitbox */); set => Accessor.SetUInt32(4 /* hitbox */, value); }
     public uint Index
-    { get => Accessor.GetUInt32("index"); set => Accessor.SetUInt32("index", value); }
-}
+    { get => Accessor.GetUInt32(5 /* index */); set => Accessor.SetUInt32(5 /* index */, value); }
+}

@@ -13,5 +13,5 @@ internal class CGCToGCMsgMasterAck_ResponseImpl : TypedProtobuf<CGCToGCMsgMaster
     }
 
     public int Eresult
-    { get => Accessor.GetInt32("eresult"); set => Accessor.SetInt32("eresult", value); }
-}
+    { get => Accessor.GetInt32(1 /* eresult */); set => Accessor.SetInt32(1 /* eresult */, value); }
+}

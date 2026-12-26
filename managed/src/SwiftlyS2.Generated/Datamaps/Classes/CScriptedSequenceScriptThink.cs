@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCScriptedSequenceScriptThink()
     {
-        CScriptedSequenceScriptThinkHookGuid = CScriptedSequenceScriptThinkGetUnmanagedFunction().AddHook(next => (a1) => CScriptedSequenceScriptThinkPipeline(a1, () => next()(a1)));
+        CScriptedSequenceScriptThinkHookGuid = CScriptedSequenceScriptThinkGetUnmanagedFunction().AddHook(next => (a1) => CScriptedSequenceScriptThinkPipeline(a1, next));
         return CScriptedSequenceScriptThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CScriptedSequenceScriptThinkPipeline(nint a1, Action callOriginal)
+    private static void CScriptedSequenceScriptThinkPipeline(nint a1, Func<CScriptedSequenceScriptThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CScriptedSequence>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CScriptedSequence ?? Helper.AsSchema<CScriptedSequence>(a1);
 
             var preCtx = new CScriptedSequenceScriptThinkPreContext { SchemaObject = schemaObject };
             InvokeCScriptedSequenceScriptThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CScriptedSequenceScriptThinkPostContext { SchemaObject = schemaObject };
             InvokeCScriptedSequenceScriptThinkPost(ref postCtx);

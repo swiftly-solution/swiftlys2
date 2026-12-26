@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEntityFlameFlameThink()
     {
-        CEntityFlameFlameThinkHookGuid = CEntityFlameFlameThinkGetUnmanagedFunction().AddHook(next => (a1) => CEntityFlameFlameThinkPipeline(a1, () => next()(a1)));
+        CEntityFlameFlameThinkHookGuid = CEntityFlameFlameThinkGetUnmanagedFunction().AddHook(next => (a1) => CEntityFlameFlameThinkPipeline(a1, next));
         return CEntityFlameFlameThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEntityFlameFlameThinkPipeline(nint a1, Action callOriginal)
+    private static void CEntityFlameFlameThinkPipeline(nint a1, Func<CEntityFlameFlameThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CEntityFlame>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CEntityFlame ?? Helper.AsSchema<CEntityFlame>(a1);
 
             var preCtx = new CEntityFlameFlameThinkPreContext { SchemaObject = schemaObject };
             InvokeCEntityFlameFlameThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEntityFlameFlameThinkPostContext { SchemaObject = schemaObject };
             InvokeCEntityFlameFlameThinkPost(ref postCtx);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,194 +17,175 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
 {
     public AI_GroundRootMotionMotor_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _Desired_movement_gait_setOffset = -1;
+    internal static readonly LazySchema _Desired_movement_gait_setOffset = new(0xE3E5EB79A00E041A);
 
     public ref CGlobalSymbol Desired_movement_gait_set
     {
         get
         {
-            if (_Desired_movement_gait_setOffset == -1) _Desired_movement_gait_setOffset = Schema.GetOffset(0xE3E5EB79A00E041A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Desired_movement_gait_setOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Desired_movement_gait_setOffset.Value);
         }
     }
-    private static nint _Desired_movement_gaitOffset = -1;
+    internal static readonly LazySchema _Desired_movement_gaitOffset = new(0xE3E5EB7923CCEE81);
 
     public ref CGlobalSymbol Desired_movement_gait
     {
         get
         {
-            if (_Desired_movement_gaitOffset == -1) _Desired_movement_gaitOffset = Schema.GetOffset(0xE3E5EB7923CCEE81);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Desired_movement_gaitOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Desired_movement_gaitOffset.Value);
         }
     }
-    private static nint _Current_movement_gait_setOffset = -1;
+    internal static readonly LazySchema _Current_movement_gait_setOffset = new(0xE3E5EB79A785FDBD);
 
     public ref CGlobalSymbol Current_movement_gait_set
     {
         get
         {
-            if (_Current_movement_gait_setOffset == -1) _Current_movement_gait_setOffset = Schema.GetOffset(0xE3E5EB79A785FDBD);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Current_movement_gait_setOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Current_movement_gait_setOffset.Value);
         }
     }
-    private static nint _Current_movement_gaitOffset = -1;
+    internal static readonly LazySchema _Current_movement_gaitOffset = new(0xE3E5EB79F92ACAC2);
 
     public ref CGlobalSymbol Current_movement_gait
     {
         get
         {
-            if (_Current_movement_gaitOffset == -1) _Current_movement_gaitOffset = Schema.GetOffset(0xE3E5EB79F92ACAC2);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Current_movement_gaitOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Current_movement_gaitOffset.Value);
         }
     }
-    private static nint _Movement_setting_idOffset = -1;
+    internal static readonly LazySchema _Movement_setting_idOffset = new(0xE3E5EB79E024CE51);
 
     public ref CGlobalSymbol Movement_setting_id
     {
         get
         {
-            if (_Movement_setting_idOffset == -1) _Movement_setting_idOffset = Schema.GetOffset(0xE3E5EB79E024CE51);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Movement_setting_idOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Movement_setting_idOffset.Value);
         }
     }
-    private static nint _Gait_switch_blocked_reasonOffset = -1;
+    internal static readonly LazySchema _Gait_switch_blocked_reasonOffset = new(0xE3E5EB7924CD403F);
 
     public ref CGlobalSymbol Gait_switch_blocked_reason
     {
         get
         {
-            if (_Gait_switch_blocked_reasonOffset == -1) _Gait_switch_blocked_reasonOffset = Schema.GetOffset(0xE3E5EB7924CD403F);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Gait_switch_blocked_reasonOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Gait_switch_blocked_reasonOffset.Value);
         }
     }
-    private static nint _B_goal_completion_allowedOffset = -1;
+    internal static readonly LazySchema _B_goal_completion_allowedOffset = new(0xE3E5EB79D462DBFB);
 
     public ref bool B_goal_completion_allowed
     {
         get
         {
-            if (_B_goal_completion_allowedOffset == -1) _B_goal_completion_allowedOffset = Schema.GetOffset(0xE3E5EB79D462DBFB);
-            return ref _Handle.AsRef<bool>(_B_goal_completion_allowedOffset);
+            return ref _Handle.AsRef<bool>(_B_goal_completion_allowedOffset.Value);
         }
     }
-    private static nint _StateOffset = -1;
+    internal static readonly LazySchema _StateOffset = new(0xE3E5EB79783132F6);
 
     public ref CGlobalSymbol State
     {
         get
         {
-            if (_StateOffset == -1) _StateOffset = Schema.GetOffset(0xE3E5EB79783132F6);
-            return ref _Handle.AsRef<CGlobalSymbol>(_StateOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_StateOffset.Value);
         }
     }
-    private static nint _N_state_active_tick_countOffset = -1;
+    internal static readonly LazySchema _N_state_active_tick_countOffset = new(0xE3E5EB798364EEF2);
 
     public ref int N_state_active_tick_count
     {
         get
         {
-            if (_N_state_active_tick_countOffset == -1) _N_state_active_tick_countOffset = Schema.GetOffset(0xE3E5EB798364EEF2);
-            return ref _Handle.AsRef<int>(_N_state_active_tick_countOffset);
+            return ref _Handle.AsRef<int>(_N_state_active_tick_countOffset.Value);
         }
     }
-    private static nint _B_has_pathOffset = -1;
+    internal static readonly LazySchema _B_has_pathOffset = new(0xE3E5EB793D2AEA64);
 
     public ref bool B_has_path
     {
         get
         {
-            if (_B_has_pathOffset == -1) _B_has_pathOffset = Schema.GetOffset(0xE3E5EB793D2AEA64);
-            return ref _Handle.AsRef<bool>(_B_has_pathOffset);
+            return ref _Handle.AsRef<bool>(_B_has_pathOffset.Value);
         }
     }
-    private static nint _F_remaining_ground_path_lengthOffset = -1;
+    internal static readonly LazySchema _F_remaining_ground_path_lengthOffset = new(0xE3E5EB7955E02803);
 
     public ref float F_remaining_ground_path_length
     {
         get
         {
-            if (_F_remaining_ground_path_lengthOffset == -1) _F_remaining_ground_path_lengthOffset = Schema.GetOffset(0xE3E5EB7955E02803);
-            return ref _Handle.AsRef<float>(_F_remaining_ground_path_lengthOffset);
+            return ref _Handle.AsRef<float>(_F_remaining_ground_path_lengthOffset.Value);
         }
     }
-    private static nint _F_current_speedOffset = -1;
+    internal static readonly LazySchema _F_current_speedOffset = new(0xE3E5EB795E56C26F);
 
     public ref float F_current_speed
     {
         get
         {
-            if (_F_current_speedOffset == -1) _F_current_speedOffset = Schema.GetOffset(0xE3E5EB795E56C26F);
-            return ref _Handle.AsRef<float>(_F_current_speedOffset);
+            return ref _Handle.AsRef<float>(_F_current_speedOffset.Value);
         }
     }
-    private static nint _Move_typeOffset = -1;
+    internal static readonly LazySchema _Move_typeOffset = new(0xE3E5EB79108798F9);
 
     public ref CGlobalSymbol Move_type
     {
         get
         {
-            if (_Move_typeOffset == -1) _Move_typeOffset = Schema.GetOffset(0xE3E5EB79108798F9);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Move_typeOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Move_typeOffset.Value);
         }
     }
-    private static nint _F_forward_strafing_angle_actualOffset = -1;
+    internal static readonly LazySchema _F_forward_strafing_angle_actualOffset = new(0xE3E5EB79BB989523);
 
     public ref float F_forward_strafing_angle_actual
     {
         get
         {
-            if (_F_forward_strafing_angle_actualOffset == -1) _F_forward_strafing_angle_actualOffset = Schema.GetOffset(0xE3E5EB79BB989523);
-            return ref _Handle.AsRef<float>(_F_forward_strafing_angle_actualOffset);
+            return ref _Handle.AsRef<float>(_F_forward_strafing_angle_actualOffset.Value);
         }
     }
-    private static nint _F_forward_strafing_angle_desiredOffset = -1;
+    internal static readonly LazySchema _F_forward_strafing_angle_desiredOffset = new(0xE3E5EB79AFB92611);
 
     public ref float F_forward_strafing_angle_desired
     {
         get
         {
-            if (_F_forward_strafing_angle_desiredOffset == -1) _F_forward_strafing_angle_desiredOffset = Schema.GetOffset(0xE3E5EB79AFB92611);
-            return ref _Handle.AsRef<float>(_F_forward_strafing_angle_desiredOffset);
+            return ref _Handle.AsRef<float>(_F_forward_strafing_angle_desiredOffset.Value);
         }
     }
-    private static nint _F_forward_strafing_angle_committedOffset = -1;
+    internal static readonly LazySchema _F_forward_strafing_angle_committedOffset = new(0xE3E5EB79A42C1A3D);
 
     public ref float F_forward_strafing_angle_committed
     {
         get
         {
-            if (_F_forward_strafing_angle_committedOffset == -1) _F_forward_strafing_angle_committedOffset = Schema.GetOffset(0xE3E5EB79A42C1A3D);
-            return ref _Handle.AsRef<float>(_F_forward_strafing_angle_committedOffset);
+            return ref _Handle.AsRef<float>(_F_forward_strafing_angle_committedOffset.Value);
         }
     }
-    private static nint _F_current_leanOffset = -1;
+    internal static readonly LazySchema _F_current_leanOffset = new(0xE3E5EB791067BC54);
 
     public ref float F_current_lean
     {
         get
         {
-            if (_F_current_leanOffset == -1) _F_current_leanOffset = Schema.GetOffset(0xE3E5EB791067BC54);
-            return ref _Handle.AsRef<float>(_F_current_leanOffset);
+            return ref _Handle.AsRef<float>(_F_current_leanOffset.Value);
         }
     }
-    private static nint _F_target_leanOffset = -1;
+    internal static readonly LazySchema _F_target_leanOffset = new(0xE3E5EB799AB8C214);
 
     public ref float F_target_lean
     {
         get
         {
-            if (_F_target_leanOffset == -1) _F_target_leanOffset = Schema.GetOffset(0xE3E5EB799AB8C214);
-            return ref _Handle.AsRef<float>(_F_target_leanOffset);
+            return ref _Handle.AsRef<float>(_F_target_leanOffset.Value);
         }
     }
-    private static nint _Vec_eventsOffset = -1;
+    internal static readonly LazySchema _Vec_eventsOffset = new(0xE3E5EB79C197E10B);
 
     public ref CUtlVector<AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t> Vec_events
     {
         get
         {
-            if (_Vec_eventsOffset == -1) _Vec_eventsOffset = Schema.GetOffset(0xE3E5EB79C197E10B);
-            return ref _Handle.AsRef<CUtlVector<AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t>>(_Vec_eventsOffset);
+            return ref _Handle.AsRef<CUtlVector<AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t>>(_Vec_eventsOffset.Value);
         }
     }
 

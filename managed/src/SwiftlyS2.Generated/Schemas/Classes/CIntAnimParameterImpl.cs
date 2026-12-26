@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CIntAnimParameterImpl : CConcreteAnimParameterImpl, CIntA
 {
     public CIntAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0xD1AA42D5BBE0341F);
 
     public ref int DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xD1AA42D5BBE0341F);
-            return ref _Handle.AsRef<int>(_DefaultValueOffset);
+            return ref _Handle.AsRef<int>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _MinValueOffset = -1;
+    internal static readonly LazySchema _MinValueOffset = new(0xD1AA42D503F1334C);
 
     public ref int MinValue
     {
         get
         {
-            if (_MinValueOffset == -1) _MinValueOffset = Schema.GetOffset(0xD1AA42D503F1334C);
-            return ref _Handle.AsRef<int>(_MinValueOffset);
+            return ref _Handle.AsRef<int>(_MinValueOffset.Value);
         }
     }
-    private static nint _MaxValueOffset = -1;
+    internal static readonly LazySchema _MaxValueOffset = new(0xD1AA42D5857E5426);
 
     public ref int MaxValue
     {
         get
         {
-            if (_MaxValueOffset == -1) _MaxValueOffset = Schema.GetOffset(0xD1AA42D5857E5426);
-            return ref _Handle.AsRef<int>(_MaxValueOffset);
+            return ref _Handle.AsRef<int>(_MaxValueOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FeDynKinLink_tImpl : SchemaClass, FeDynKinLink_t
 {
     public FeDynKinLink_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentOffset = -1;
+    internal static readonly LazySchema _ParentOffset = new(0xA0FBF6C40AABB9D1);
 
     public ref ushort Parent
     {
         get
         {
-            if (_ParentOffset == -1) _ParentOffset = Schema.GetOffset(0xA0FBF6C40AABB9D1);
-            return ref _Handle.AsRef<ushort>(_ParentOffset);
+            return ref _Handle.AsRef<ushort>(_ParentOffset.Value);
         }
     }
-    private static nint _ChildOffset = -1;
+    internal static readonly LazySchema _ChildOffset = new(0xA0FBF6C4FE653481);
 
     public ref ushort Child
     {
         get
         {
-            if (_ChildOffset == -1) _ChildOffset = Schema.GetOffset(0xA0FBF6C4FE653481);
-            return ref _Handle.AsRef<ushort>(_ChildOffset);
+            return ref _Handle.AsRef<ushort>(_ChildOffset.Value);
         }
     }
 

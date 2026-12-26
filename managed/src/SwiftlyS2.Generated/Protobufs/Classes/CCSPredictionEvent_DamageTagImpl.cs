@@ -13,9 +13,9 @@ internal class CCSPredictionEvent_DamageTagImpl : TypedProtobuf<CCSPredictionEve
     }
 
     public float FlinchModSmall
-    { get => Accessor.GetFloat("flinch_mod_small"); set => Accessor.SetFloat("flinch_mod_small", value); }
+    { get => Accessor.GetFloat(1 /* flinch_mod_small */); set => Accessor.SetFloat(1 /* flinch_mod_small */, value); }
     public float FlinchModLarge
-    { get => Accessor.GetFloat("flinch_mod_large"); set => Accessor.SetFloat("flinch_mod_large", value); }
+    { get => Accessor.GetFloat(2 /* flinch_mod_large */); set => Accessor.SetFloat(2 /* flinch_mod_large */, value); }
     public float FriendlyFireDamageReductionRatio
-    { get => Accessor.GetFloat("friendly_fire_damage_reduction_ratio"); set => Accessor.SetFloat("friendly_fire_damage_reduction_ratio", value); }
-}
+    { get => Accessor.GetFloat(3 /* friendly_fire_damage_reduction_ratio */); set => Accessor.SetFloat(3 /* friendly_fire_damage_reduction_ratio */, value); }
+}

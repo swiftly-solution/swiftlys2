@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CWarpSectionAnimTagImpl : CWarpSectionAnimTagBaseImpl, CW
 {
     public CWarpSectionAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _WarpPositionOffset = -1;
+    internal static readonly LazySchema _WarpPositionOffset = new(0x4C7992E6A30D730C);
 
     public ref bool WarpPosition
     {
         get
         {
-            if (_WarpPositionOffset == -1) _WarpPositionOffset = Schema.GetOffset(0x4C7992E6A30D730C);
-            return ref _Handle.AsRef<bool>(_WarpPositionOffset);
+            return ref _Handle.AsRef<bool>(_WarpPositionOffset.Value);
         }
     }
-    private static nint _WarpOrientationOffset = -1;
+    internal static readonly LazySchema _WarpOrientationOffset = new(0x4C7992E6613873F3);
 
     public ref bool WarpOrientation
     {
         get
         {
-            if (_WarpOrientationOffset == -1) _WarpOrientationOffset = Schema.GetOffset(0x4C7992E6613873F3);
-            return ref _Handle.AsRef<bool>(_WarpOrientationOffset);
+            return ref _Handle.AsRef<bool>(_WarpOrientationOffset.Value);
         }
     }
 

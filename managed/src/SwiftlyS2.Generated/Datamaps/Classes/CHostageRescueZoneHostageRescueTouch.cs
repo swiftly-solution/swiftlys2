@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCHostageRescueZoneHostageRescueTouch()
     {
-        CHostageRescueZoneHostageRescueTouchHookGuid = CHostageRescueZoneHostageRescueTouchGetUnmanagedFunction().AddHook(next => (a1) => CHostageRescueZoneHostageRescueTouchPipeline(a1, () => next()(a1)));
+        CHostageRescueZoneHostageRescueTouchHookGuid = CHostageRescueZoneHostageRescueTouchGetUnmanagedFunction().AddHook(next => (a1) => CHostageRescueZoneHostageRescueTouchPipeline(a1, next));
         return CHostageRescueZoneHostageRescueTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CHostageRescueZoneHostageRescueTouchPipeline(nint a1, Action callOriginal)
+    private static void CHostageRescueZoneHostageRescueTouchPipeline(nint a1, Func<CHostageRescueZoneHostageRescueTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CHostageRescueZone>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CHostageRescueZone ?? Helper.AsSchema<CHostageRescueZone>(a1);
 
             var preCtx = new CHostageRescueZoneHostageRescueTouchPreContext { SchemaObject = schemaObject };
             InvokeCHostageRescueZoneHostageRescueTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CHostageRescueZoneHostageRescueTouchPostContext { SchemaObject = schemaObject };
             InvokeCHostageRescueZoneHostageRescueTouchPost(ref postCtx);

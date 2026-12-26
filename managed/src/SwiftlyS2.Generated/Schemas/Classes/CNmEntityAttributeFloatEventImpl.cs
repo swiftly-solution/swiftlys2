@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CNmEntityAttributeFloatEventImpl : CNmEntityAttributeEven
 {
     public CNmEntityAttributeFloatEventImpl(nint handle) : base(handle) { }
 
-    private static nint _FloatValueOffset = -1;
+    internal static readonly LazySchema _FloatValueOffset = new(0x3ADB66C2ADBE62AA);
     private SchemaUntypedField? _FloatValueInstance;
 
     public SchemaUntypedField FloatValue
     {
         get
         {
-            if (_FloatValueOffset == -1) _FloatValueOffset = Schema.GetOffset(0x3ADB66C2ADBE62AA);
             var instance = _FloatValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _FloatValueOffset);
+            instance.DangerousSetHandle(_Handle + _FloatValueOffset.Value);
             return instance;
         }
     }

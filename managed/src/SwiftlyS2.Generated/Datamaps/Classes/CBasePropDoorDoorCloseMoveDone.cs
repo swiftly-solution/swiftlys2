@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBasePropDoorDoorCloseMoveDone()
     {
-        CBasePropDoorDoorCloseMoveDoneHookGuid = CBasePropDoorDoorCloseMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorCloseMoveDonePipeline(a1, () => next()(a1)));
+        CBasePropDoorDoorCloseMoveDoneHookGuid = CBasePropDoorDoorCloseMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorCloseMoveDonePipeline(a1, next));
         return CBasePropDoorDoorCloseMoveDoneHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBasePropDoorDoorCloseMoveDonePipeline(nint a1, Action callOriginal)
+    private static void CBasePropDoorDoorCloseMoveDonePipeline(nint a1, Func<CBasePropDoorDoorCloseMoveDoneDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBasePropDoor>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBasePropDoor ?? Helper.AsSchema<CBasePropDoor>(a1);
 
             var preCtx = new CBasePropDoorDoorCloseMoveDonePreContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDoorCloseMoveDonePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBasePropDoorDoorCloseMoveDonePostContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDoorCloseMoveDonePost(ref postCtx);

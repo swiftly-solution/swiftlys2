@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,15 +17,14 @@ internal partial class C_RopeKeyframe__CPhysicsDelegateImpl : SchemaClass, C_Rop
 {
     public C_RopeKeyframe__CPhysicsDelegateImpl(nint handle) : base(handle) { }
 
-    private static nint _KeyframeOffset = -1;
+    internal static readonly LazySchema _KeyframeOffset = new(0xC5F0857AF88E03A7);
     private C_RopeKeyframeImpl? _KeyframeInstance;
 
     public C_RopeKeyframe? Keyframe
     {
         get
         {
-            if (_KeyframeOffset == -1) _KeyframeOffset = Schema.GetOffset(0xC5F0857AF88E03A7);
-            var ptr = _Handle.Read<nint>(_KeyframeOffset);
+            var ptr = _Handle.Read<nint>(_KeyframeOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _KeyframeInstance ??= new C_RopeKeyframeImpl(0);
             instance.DangerousSetHandle(ptr);

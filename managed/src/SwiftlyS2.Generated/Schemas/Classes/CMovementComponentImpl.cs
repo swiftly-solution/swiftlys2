@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,54 @@ internal partial class CMovementComponentImpl : CAnimGraphDoc_ComponentImpl, CMo
 {
     public CMovementComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _MotorsOffset = -1;
+    internal static readonly LazySchema _MotorsOffset = new(0xBDF4A14ED817BF33);
 
     public ref CUtlVector<SchemaUntypedField> Motors
     {
         get
         {
-            if (_MotorsOffset == -1) _MotorsOffset = Schema.GetOffset(0xBDF4A14ED817BF33);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotorsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotorsOffset.Value);
         }
     }
-    private static nint _NetworkPathOffset = -1;
+    internal static readonly LazySchema _NetworkPathOffset = new(0xBDF4A14E86C36FF6);
 
     public ref bool NetworkPath
     {
         get
         {
-            if (_NetworkPathOffset == -1) _NetworkPathOffset = Schema.GetOffset(0xBDF4A14E86C36FF6);
-            return ref _Handle.AsRef<bool>(_NetworkPathOffset);
+            return ref _Handle.AsRef<bool>(_NetworkPathOffset.Value);
         }
     }
-    private static nint _FacingDampingOffset = -1;
+    internal static readonly LazySchema _FacingDampingOffset = new(0xBDF4A14E9A430F4B);
     private CAnimInputDampingImpl? _FacingDampingInstance;
 
     public CAnimInputDamping FacingDamping
     {
         get
         {
-            if (_FacingDampingOffset == -1) _FacingDampingOffset = Schema.GetOffset(0xBDF4A14E9A430F4B);
             var instance = _FacingDampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _FacingDampingOffset);
+            instance.DangerousSetHandle(_Handle + _FacingDampingOffset.Value);
             return instance;
         }
     }
-    private static nint _NetworkFacingOffset = -1;
+    internal static readonly LazySchema _NetworkFacingOffset = new(0xBDF4A14EE3436E8F);
 
     public ref bool NetworkFacing
     {
         get
         {
-            if (_NetworkFacingOffset == -1) _NetworkFacingOffset = Schema.GetOffset(0xBDF4A14EE3436E8F);
-            return ref _Handle.AsRef<bool>(_NetworkFacingOffset);
+            return ref _Handle.AsRef<bool>(_NetworkFacingOffset.Value);
         }
     }
-    private static nint _ParamIDsOffset = -1;
+    internal static readonly LazySchema _ParamIDsOffset = new(0xBDF4A14E56ADE304);
     private SchemaClassFixedArray<AnimParamID>? _ParamIDsInstance;
 
     public ISchemaClassFixedArray<AnimParamID> ParamIDs
     {
         get
         {
-            if (_ParamIDsOffset == -1) _ParamIDsOffset = Schema.GetOffset(0xBDF4A14E56ADE304);
-            var instance = _ParamIDsInstance ??= new SchemaClassFixedArray<AnimParamID>(0, 0xBDF4A14E56ADE304, 34, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ParamIDsOffset);
+            var instance = _ParamIDsInstance ??= new SchemaClassFixedArray<AnimParamID>(0, 34, 4, 4);
+            instance.DangerousSetHandle(_Handle + _ParamIDsOffset.Value);
             return instance;
         }
     }

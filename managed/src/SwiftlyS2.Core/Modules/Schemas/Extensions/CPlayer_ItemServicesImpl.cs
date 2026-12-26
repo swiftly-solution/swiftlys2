@@ -18,7 +18,7 @@ internal partial class CPlayer_ItemServicesImpl
 
     public Task<T> GiveItemAsync<T>() where T : ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(() => GiveItem<T>());
+        return SchedulerManager.QueueOrNow(this, static s => s.GiveItem<T>());
     }
 
     public T GiveItem<T>( string itemDesignerName ) where T : ISchemaClass<T>
@@ -29,7 +29,7 @@ internal partial class CPlayer_ItemServicesImpl
 
     public Task<T> GiveItemAsync<T>( string itemDesignerName ) where T : ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(() => GiveItem<T>(itemDesignerName));
+        return SchedulerManager.QueueOrNow((self: this, itemDesignerName), static s => s.self.GiveItem<T>(s.itemDesignerName));
     }
 
     public void GiveItem( string itemDesignerName )
@@ -40,7 +40,7 @@ internal partial class CPlayer_ItemServicesImpl
 
     public Task GiveItemAsync( string itemDesignerName )
     {
-        return SchedulerManager.QueueOrNow(() => GiveItem(itemDesignerName));
+        return SchedulerManager.QueueOrNow((self: this, itemDesignerName), static s => s.self.GiveItem(s.itemDesignerName));
     }
 
     public void RemoveItems()
@@ -51,7 +51,7 @@ internal partial class CPlayer_ItemServicesImpl
 
     public Task RemoveItemsAsync()
     {
-        return SchedulerManager.QueueOrNow(() => RemoveItems());
+        return SchedulerManager.QueueOrNow(this, static s => s.RemoveItems());
     }
 
     public void DropActiveItem()
@@ -62,6 +62,6 @@ internal partial class CPlayer_ItemServicesImpl
 
     public Task DropActiveItemAsync()
     {
-        return SchedulerManager.QueueOrNow(() => DropActiveItem());
+        return SchedulerManager.QueueOrNow(this, static s => s.DropActiveItem());
     }
 }

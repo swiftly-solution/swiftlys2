@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,174 +17,157 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
 {
     public HitReactFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightListIndexOffset = -1;
+    internal static readonly LazySchema _WeightListIndexOffset = new(0x49C67E6F30288377);
 
     public ref int WeightListIndex
     {
         get
         {
-            if (_WeightListIndexOffset == -1) _WeightListIndexOffset = Schema.GetOffset(0x49C67E6F30288377);
-            return ref _Handle.AsRef<int>(_WeightListIndexOffset);
+            return ref _Handle.AsRef<int>(_WeightListIndexOffset.Value);
         }
     }
-    private static nint _EffectedBoneCountOffset = -1;
+    internal static readonly LazySchema _EffectedBoneCountOffset = new(0x49C67E6F5D78F32A);
 
     public ref int EffectedBoneCount
     {
         get
         {
-            if (_EffectedBoneCountOffset == -1) _EffectedBoneCountOffset = Schema.GetOffset(0x49C67E6F5D78F32A);
-            return ref _Handle.AsRef<int>(_EffectedBoneCountOffset);
+            return ref _Handle.AsRef<int>(_EffectedBoneCountOffset.Value);
         }
     }
-    private static nint _MaxImpactForceOffset = -1;
+    internal static readonly LazySchema _MaxImpactForceOffset = new(0x49C67E6F30F6F9AC);
 
     public ref float MaxImpactForce
     {
         get
         {
-            if (_MaxImpactForceOffset == -1) _MaxImpactForceOffset = Schema.GetOffset(0x49C67E6F30F6F9AC);
-            return ref _Handle.AsRef<float>(_MaxImpactForceOffset);
+            return ref _Handle.AsRef<float>(_MaxImpactForceOffset.Value);
         }
     }
-    private static nint _MinImpactForceOffset = -1;
+    internal static readonly LazySchema _MinImpactForceOffset = new(0x49C67E6F0A67F596);
 
     public ref float MinImpactForce
     {
         get
         {
-            if (_MinImpactForceOffset == -1) _MinImpactForceOffset = Schema.GetOffset(0x49C67E6F0A67F596);
-            return ref _Handle.AsRef<float>(_MinImpactForceOffset);
+            return ref _Handle.AsRef<float>(_MinImpactForceOffset.Value);
         }
     }
-    private static nint _WhipImpactScaleOffset = -1;
+    internal static readonly LazySchema _WhipImpactScaleOffset = new(0x49C67E6FBE9EBA7B);
 
     public ref float WhipImpactScale
     {
         get
         {
-            if (_WhipImpactScaleOffset == -1) _WhipImpactScaleOffset = Schema.GetOffset(0x49C67E6FBE9EBA7B);
-            return ref _Handle.AsRef<float>(_WhipImpactScaleOffset);
+            return ref _Handle.AsRef<float>(_WhipImpactScaleOffset.Value);
         }
     }
-    private static nint _CounterRotationScaleOffset = -1;
+    internal static readonly LazySchema _CounterRotationScaleOffset = new(0x49C67E6F8F00801B);
 
     public ref float CounterRotationScale
     {
         get
         {
-            if (_CounterRotationScaleOffset == -1) _CounterRotationScaleOffset = Schema.GetOffset(0x49C67E6F8F00801B);
-            return ref _Handle.AsRef<float>(_CounterRotationScaleOffset);
+            return ref _Handle.AsRef<float>(_CounterRotationScaleOffset.Value);
         }
     }
-    private static nint _DistanceFadeScaleOffset = -1;
+    internal static readonly LazySchema _DistanceFadeScaleOffset = new(0x49C67E6FCE3774BC);
 
     public ref float DistanceFadeScale
     {
         get
         {
-            if (_DistanceFadeScaleOffset == -1) _DistanceFadeScaleOffset = Schema.GetOffset(0x49C67E6FCE3774BC);
-            return ref _Handle.AsRef<float>(_DistanceFadeScaleOffset);
+            return ref _Handle.AsRef<float>(_DistanceFadeScaleOffset.Value);
         }
     }
-    private static nint _PropagationScaleOffset = -1;
+    internal static readonly LazySchema _PropagationScaleOffset = new(0x49C67E6F5C590343);
 
     public ref float PropagationScale
     {
         get
         {
-            if (_PropagationScaleOffset == -1) _PropagationScaleOffset = Schema.GetOffset(0x49C67E6F5C590343);
-            return ref _Handle.AsRef<float>(_PropagationScaleOffset);
+            return ref _Handle.AsRef<float>(_PropagationScaleOffset.Value);
         }
     }
-    private static nint _WhipDelayOffset = -1;
+    internal static readonly LazySchema _WhipDelayOffset = new(0x49C67E6F7E59F654);
 
     public ref float WhipDelay
     {
         get
         {
-            if (_WhipDelayOffset == -1) _WhipDelayOffset = Schema.GetOffset(0x49C67E6F7E59F654);
-            return ref _Handle.AsRef<float>(_WhipDelayOffset);
+            return ref _Handle.AsRef<float>(_WhipDelayOffset.Value);
         }
     }
-    private static nint _SpringStrengthOffset = -1;
+    internal static readonly LazySchema _SpringStrengthOffset = new(0x49C67E6F595D254F);
 
     public ref float SpringStrength
     {
         get
         {
-            if (_SpringStrengthOffset == -1) _SpringStrengthOffset = Schema.GetOffset(0x49C67E6F595D254F);
-            return ref _Handle.AsRef<float>(_SpringStrengthOffset);
+            return ref _Handle.AsRef<float>(_SpringStrengthOffset.Value);
         }
     }
-    private static nint _WhipSpringStrengthOffset = -1;
+    internal static readonly LazySchema _WhipSpringStrengthOffset = new(0x49C67E6F149D5369);
 
     public ref float WhipSpringStrength
     {
         get
         {
-            if (_WhipSpringStrengthOffset == -1) _WhipSpringStrengthOffset = Schema.GetOffset(0x49C67E6F149D5369);
-            return ref _Handle.AsRef<float>(_WhipSpringStrengthOffset);
+            return ref _Handle.AsRef<float>(_WhipSpringStrengthOffset.Value);
         }
     }
-    private static nint _MaxAngleRadiansOffset = -1;
+    internal static readonly LazySchema _MaxAngleRadiansOffset = new(0x49C67E6F6654A2A4);
 
     public ref float MaxAngleRadians
     {
         get
         {
-            if (_MaxAngleRadiansOffset == -1) _MaxAngleRadiansOffset = Schema.GetOffset(0x49C67E6F6654A2A4);
-            return ref _Handle.AsRef<float>(_MaxAngleRadiansOffset);
+            return ref _Handle.AsRef<float>(_MaxAngleRadiansOffset.Value);
         }
     }
-    private static nint _HipBoneIndexOffset = -1;
+    internal static readonly LazySchema _HipBoneIndexOffset = new(0x49C67E6F12FFBC70);
 
     public ref int HipBoneIndex
     {
         get
         {
-            if (_HipBoneIndexOffset == -1) _HipBoneIndexOffset = Schema.GetOffset(0x49C67E6F12FFBC70);
-            return ref _Handle.AsRef<int>(_HipBoneIndexOffset);
+            return ref _Handle.AsRef<int>(_HipBoneIndexOffset.Value);
         }
     }
-    private static nint _HipBoneTranslationScaleOffset = -1;
+    internal static readonly LazySchema _HipBoneTranslationScaleOffset = new(0x49C67E6F604F4D39);
 
     public ref float HipBoneTranslationScale
     {
         get
         {
-            if (_HipBoneTranslationScaleOffset == -1) _HipBoneTranslationScaleOffset = Schema.GetOffset(0x49C67E6F604F4D39);
-            return ref _Handle.AsRef<float>(_HipBoneTranslationScaleOffset);
+            return ref _Handle.AsRef<float>(_HipBoneTranslationScaleOffset.Value);
         }
     }
-    private static nint _HipDipSpringStrengthOffset = -1;
+    internal static readonly LazySchema _HipDipSpringStrengthOffset = new(0x49C67E6F1C148301);
 
     public ref float HipDipSpringStrength
     {
         get
         {
-            if (_HipDipSpringStrengthOffset == -1) _HipDipSpringStrengthOffset = Schema.GetOffset(0x49C67E6F1C148301);
-            return ref _Handle.AsRef<float>(_HipDipSpringStrengthOffset);
+            return ref _Handle.AsRef<float>(_HipDipSpringStrengthOffset.Value);
         }
     }
-    private static nint _HipDipImpactScaleOffset = -1;
+    internal static readonly LazySchema _HipDipImpactScaleOffset = new(0x49C67E6F9856E173);
 
     public ref float HipDipImpactScale
     {
         get
         {
-            if (_HipDipImpactScaleOffset == -1) _HipDipImpactScaleOffset = Schema.GetOffset(0x49C67E6F9856E173);
-            return ref _Handle.AsRef<float>(_HipDipImpactScaleOffset);
+            return ref _Handle.AsRef<float>(_HipDipImpactScaleOffset.Value);
         }
     }
-    private static nint _HipDipDelayOffset = -1;
+    internal static readonly LazySchema _HipDipDelayOffset = new(0x49C67E6F8A45177C);
 
     public ref float HipDipDelay
     {
         get
         {
-            if (_HipDipDelayOffset == -1) _HipDipDelayOffset = Schema.GetOffset(0x49C67E6F8A45177C);
-            return ref _Handle.AsRef<float>(_HipDipDelayOffset);
+            return ref _Handle.AsRef<float>(_HipDipDelayOffset.Value);
         }
     }
 

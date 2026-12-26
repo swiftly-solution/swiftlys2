@@ -13,5 +13,5 @@ internal class CMsgGC_GlobalGame_UnsubscribeImpl : TypedProtobuf<CMsgGC_GlobalGa
     }
 
     public int Timeleft
-    { get => Accessor.GetInt32("timeleft"); set => Accessor.SetInt32("timeleft", value); }
-}
+    { get => Accessor.GetInt32(1 /* timeleft */); set => Accessor.SetInt32(1 /* timeleft */, value); }
+}

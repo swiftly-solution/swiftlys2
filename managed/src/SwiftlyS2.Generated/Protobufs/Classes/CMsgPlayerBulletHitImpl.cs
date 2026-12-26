@@ -13,19 +13,19 @@ internal class CMsgPlayerBulletHitImpl : TypedProtobuf<CMsgPlayerBulletHit>, CMs
     }
 
     public int AttackerSlot
-    { get => Accessor.GetInt32("attacker_slot"); set => Accessor.SetInt32("attacker_slot", value); }
+    { get => Accessor.GetInt32(1 /* attacker_slot */); set => Accessor.SetInt32(1 /* attacker_slot */, value); }
     public int VictimSlot
-    { get => Accessor.GetInt32("victim_slot"); set => Accessor.SetInt32("victim_slot", value); }
+    { get => Accessor.GetInt32(2 /* victim_slot */); set => Accessor.SetInt32(2 /* victim_slot */, value); }
     public Vector VictimPos
-    { get => Accessor.GetVector("victim_pos"); set => Accessor.SetVector("victim_pos", value); }
+    { get => Accessor.GetVector(3 /* victim_pos */); set => Accessor.SetVector(3 /* victim_pos */, value); }
     public int HitGroup
-    { get => Accessor.GetInt32("hit_group"); set => Accessor.SetInt32("hit_group", value); }
+    { get => Accessor.GetInt32(4 /* hit_group */); set => Accessor.SetInt32(4 /* hit_group */, value); }
     public int Damage
-    { get => Accessor.GetInt32("damage"); set => Accessor.SetInt32("damage", value); }
+    { get => Accessor.GetInt32(5 /* damage */); set => Accessor.SetInt32(5 /* damage */, value); }
     public int PenetrationCount
-    { get => Accessor.GetInt32("penetration_count"); set => Accessor.SetInt32("penetration_count", value); }
+    { get => Accessor.GetInt32(6 /* penetration_count */); set => Accessor.SetInt32(6 /* penetration_count */, value); }
     public bool IsKill
-    { get => Accessor.GetBool("is_kill"); set => Accessor.SetBool("is_kill", value); }
+    { get => Accessor.GetBool(7 /* is_kill */); set => Accessor.SetBool(7 /* is_kill */, value); }
     public bool ThroughSmoke
-    { get => Accessor.GetBool("through_smoke"); set => Accessor.SetBool("through_smoke", value); }
-}
+    { get => Accessor.GetBool(8 /* through_smoke */); set => Accessor.SetBool(8 /* through_smoke */, value); }
+}

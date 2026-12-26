@@ -13,5 +13,5 @@ internal class CCSUsrMsg_AdjustMoneyImpl : NetMessage<CCSUsrMsg_AdjustMoney>, CC
     }
 
     public int Amount
-    { get => Accessor.GetInt32("amount"); set => Accessor.SetInt32("amount", value); }
-}
+    { get => Accessor.GetInt32(1 /* amount */); set => Accessor.SetInt32(1 /* amount */, value); }
+}

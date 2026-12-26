@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CNmFootEventConditionNode__CDefinitionImpl : CNmBoolValue
 {
     public CNmFootEventConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceStateNodeIdxOffset = -1;
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0xA837BCFE63F0228C);
 
     public ref short SourceStateNodeIdx
     {
         get
         {
-            if (_SourceStateNodeIdxOffset == -1) _SourceStateNodeIdxOffset = Schema.GetOffset(0xA837BCFE63F0228C);
-            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static nint _PhaseConditionOffset = -1;
+    internal static readonly LazySchema _PhaseConditionOffset = new(0xA837BCFE79D4BD7D);
 
     public ref NmFootPhaseCondition_t PhaseCondition
     {
         get
         {
-            if (_PhaseConditionOffset == -1) _PhaseConditionOffset = Schema.GetOffset(0xA837BCFE79D4BD7D);
-            return ref _Handle.AsRef<NmFootPhaseCondition_t>(_PhaseConditionOffset);
+            return ref _Handle.AsRef<NmFootPhaseCondition_t>(_PhaseConditionOffset.Value);
         }
     }
-    private static nint _EventConditionRulesOffset = -1;
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0xA837BCFEA904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
     {
         get
         {
-            if (_EventConditionRulesOffset == -1) _EventConditionRulesOffset = Schema.GetOffset(0xA837BCFEA904315F);
             var instance = _EventConditionRulesInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset);
+            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset.Value);
             return instance;
         }
     }

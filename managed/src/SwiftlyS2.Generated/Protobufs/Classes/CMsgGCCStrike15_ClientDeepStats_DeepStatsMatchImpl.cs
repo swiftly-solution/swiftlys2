@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_ClientDeepStats_DeepStatsMatchImpl : TypedProtobu
     }
 
     public DeepPlayerStatsEntry Player
-    { get => new DeepPlayerStatsEntryImpl(NativeNetMessages.GetNestedMessage(Address, "player"), false); }
+    { get => new DeepPlayerStatsEntryImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* player */), false); }
     public IProtobufRepeatedFieldSubMessageType<DeepPlayerMatchEvent> Events
-    { get => new ProtobufRepeatedFieldSubMessageType<DeepPlayerMatchEvent>(Accessor, "events"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<DeepPlayerMatchEvent>(Accessor, 2 /* events */); }
+}

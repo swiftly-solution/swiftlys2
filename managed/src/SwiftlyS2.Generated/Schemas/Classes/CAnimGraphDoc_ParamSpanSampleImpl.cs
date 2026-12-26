@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CAnimGraphDoc_ParamSpanSampleImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_ParamSpanSampleImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0xEBDC9F2D6B99AEEA);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xEBDC9F2D6B99AEEA);
             var instance = _ValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ValueOffset);
+            instance.DangerousSetHandle(_Handle + _ValueOffset.Value);
             return instance;
         }
     }
-    private static nint _CycleOffset = -1;
+    internal static readonly LazySchema _CycleOffset = new(0xEBDC9F2D0C77829F);
 
     public ref float Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0xEBDC9F2D0C77829F);
-            return ref _Handle.AsRef<float>(_CycleOffset);
+            return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
 

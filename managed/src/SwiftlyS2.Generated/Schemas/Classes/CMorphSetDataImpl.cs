@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
 {
     public CMorphSetDataImpl(nint handle) : base(handle) { }
 
-    private static nint _WidthOffset = -1;
+    internal static readonly LazySchema _WidthOffset = new(0xE777C2D4119108BB);
 
     public ref int Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0xE777C2D4119108BB);
-            return ref _Handle.AsRef<int>(_WidthOffset);
+            return ref _Handle.AsRef<int>(_WidthOffset.Value);
         }
     }
-    private static nint _HeightOffset = -1;
+    internal static readonly LazySchema _HeightOffset = new(0xE777C2D4CAB61C56);
 
     public ref int Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0xE777C2D4CAB61C56);
-            return ref _Handle.AsRef<int>(_HeightOffset);
+            return ref _Handle.AsRef<int>(_HeightOffset.Value);
         }
     }
-    private static nint _BundleTypesOffset = -1;
+    internal static readonly LazySchema _BundleTypesOffset = new(0xE777C2D4B233045A);
 
     public ref CUtlVector<MorphBundleType_t> BundleTypes
     {
         get
         {
-            if (_BundleTypesOffset == -1) _BundleTypesOffset = Schema.GetOffset(0xE777C2D4B233045A);
-            return ref _Handle.AsRef<CUtlVector<MorphBundleType_t>>(_BundleTypesOffset);
+            return ref _Handle.AsRef<CUtlVector<MorphBundleType_t>>(_BundleTypesOffset.Value);
         }
     }
-    private static nint _MorphDatasOffset = -1;
+    internal static readonly LazySchema _MorphDatasOffset = new(0xE777C2D4C1280FA2);
 
     public ref CUtlVector<CMorphData> MorphDatas
     {
         get
         {
-            if (_MorphDatasOffset == -1) _MorphDatasOffset = Schema.GetOffset(0xE777C2D4C1280FA2);
-            return ref _Handle.AsRef<CUtlVector<CMorphData>>(_MorphDatasOffset);
+            return ref _Handle.AsRef<CUtlVector<CMorphData>>(_MorphDatasOffset.Value);
         }
     }
-    private static nint _TextureAtlasOffset = -1;
+    internal static readonly LazySchema _TextureAtlasOffset = new(0xE777C2D4B63CAC4D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureAtlas
     {
         get
         {
-            if (_TextureAtlasOffset == -1) _TextureAtlasOffset = Schema.GetOffset(0xE777C2D4B63CAC4D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureAtlasOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureAtlasOffset.Value);
         }
     }
-    private static nint _FlexDescOffset = -1;
+    internal static readonly LazySchema _FlexDescOffset = new(0xE777C2D4D73F3393);
 
     public ref CUtlVector<CFlexDesc> FlexDesc
     {
         get
         {
-            if (_FlexDescOffset == -1) _FlexDescOffset = Schema.GetOffset(0xE777C2D4D73F3393);
-            return ref _Handle.AsRef<CUtlVector<CFlexDesc>>(_FlexDescOffset);
+            return ref _Handle.AsRef<CUtlVector<CFlexDesc>>(_FlexDescOffset.Value);
         }
     }
-    private static nint _FlexControllersOffset = -1;
+    internal static readonly LazySchema _FlexControllersOffset = new(0xE777C2D4ABE5EBBB);
 
     public ref CUtlVector<CFlexController> FlexControllers
     {
         get
         {
-            if (_FlexControllersOffset == -1) _FlexControllersOffset = Schema.GetOffset(0xE777C2D4ABE5EBBB);
-            return ref _Handle.AsRef<CUtlVector<CFlexController>>(_FlexControllersOffset);
+            return ref _Handle.AsRef<CUtlVector<CFlexController>>(_FlexControllersOffset.Value);
         }
     }
-    private static nint _FlexRulesOffset = -1;
+    internal static readonly LazySchema _FlexRulesOffset = new(0xE777C2D47FE50585);
 
     public ref CUtlVector<CFlexRule> FlexRules
     {
         get
         {
-            if (_FlexRulesOffset == -1) _FlexRulesOffset = Schema.GetOffset(0xE777C2D47FE50585);
-            return ref _Handle.AsRef<CUtlVector<CFlexRule>>(_FlexRulesOffset);
+            return ref _Handle.AsRef<CUtlVector<CFlexRule>>(_FlexRulesOffset.Value);
         }
     }
 

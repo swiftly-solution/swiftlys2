@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CSmoothFuncImpl : SchemaClass, CSmoothFunc
 {
     public CSmoothFuncImpl(nint handle) : base(handle) { }
 
-    private static nint _SmoothAmplitudeOffset = -1;
+    internal static readonly LazySchema _SmoothAmplitudeOffset = new(0x4C3907DAAB831D3A);
 
     public ref float SmoothAmplitude
     {
         get
         {
-            if (_SmoothAmplitudeOffset == -1) _SmoothAmplitudeOffset = Schema.GetOffset(0x4C3907DAAB831D3A);
-            return ref _Handle.AsRef<float>(_SmoothAmplitudeOffset);
+            return ref _Handle.AsRef<float>(_SmoothAmplitudeOffset.Value);
         }
     }
-    private static nint _SmoothBiasOffset = -1;
+    internal static readonly LazySchema _SmoothBiasOffset = new(0x4C3907DA8DF7120C);
 
     public ref float SmoothBias
     {
         get
         {
-            if (_SmoothBiasOffset == -1) _SmoothBiasOffset = Schema.GetOffset(0x4C3907DA8DF7120C);
-            return ref _Handle.AsRef<float>(_SmoothBiasOffset);
+            return ref _Handle.AsRef<float>(_SmoothBiasOffset.Value);
         }
     }
-    private static nint _SmoothDurationOffset = -1;
+    internal static readonly LazySchema _SmoothDurationOffset = new(0x4C3907DA62F4C0D5);
 
     public ref float SmoothDuration
     {
         get
         {
-            if (_SmoothDurationOffset == -1) _SmoothDurationOffset = Schema.GetOffset(0x4C3907DA62F4C0D5);
-            return ref _Handle.AsRef<float>(_SmoothDurationOffset);
+            return ref _Handle.AsRef<float>(_SmoothDurationOffset.Value);
         }
     }
-    private static nint _SmoothRemainingTimeOffset = -1;
+    internal static readonly LazySchema _SmoothRemainingTimeOffset = new(0x4C3907DAB4D54372);
 
     public ref float SmoothRemainingTime
     {
         get
         {
-            if (_SmoothRemainingTimeOffset == -1) _SmoothRemainingTimeOffset = Schema.GetOffset(0x4C3907DAB4D54372);
-            return ref _Handle.AsRef<float>(_SmoothRemainingTimeOffset);
+            return ref _Handle.AsRef<float>(_SmoothRemainingTimeOffset.Value);
         }
     }
-    private static nint _SmoothDirOffset = -1;
+    internal static readonly LazySchema _SmoothDirOffset = new(0x4C3907DAB90556AA);
 
     public ref int SmoothDir
     {
         get
         {
-            if (_SmoothDirOffset == -1) _SmoothDirOffset = Schema.GetOffset(0x4C3907DAB90556AA);
-            return ref _Handle.AsRef<int>(_SmoothDirOffset);
+            return ref _Handle.AsRef<int>(_SmoothDirOffset.Value);
         }
     }
 

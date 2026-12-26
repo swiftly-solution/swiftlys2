@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class CNmAnimationPoseNode__CDefinitionImpl : CNmPoseNode__CDef
 {
     public CNmAnimationPoseNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _PoseTimeValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _PoseTimeValueNodeIdxOffset = new(0xAEB5DD4EE17A4AC5);
 
     public ref short PoseTimeValueNodeIdx
     {
         get
         {
-            if (_PoseTimeValueNodeIdxOffset == -1) _PoseTimeValueNodeIdxOffset = Schema.GetOffset(0xAEB5DD4EE17A4AC5);
-            return ref _Handle.AsRef<short>(_PoseTimeValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_PoseTimeValueNodeIdxOffset.Value);
         }
     }
-    private static nint _DataSlotIdxOffset = -1;
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0xAEB5DD4EB1C15B68);
 
     public ref short DataSlotIdx
     {
         get
         {
-            if (_DataSlotIdxOffset == -1) _DataSlotIdxOffset = Schema.GetOffset(0xAEB5DD4EB1C15B68);
-            return ref _Handle.AsRef<short>(_DataSlotIdxOffset);
+            return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
-    private static nint _InputTimeRemapRangeOffset = -1;
+    internal static readonly LazySchema _InputTimeRemapRangeOffset = new(0xAEB5DD4EE53BDBD4);
     private SchemaUntypedField? _InputTimeRemapRangeInstance;
 
     public SchemaUntypedField InputTimeRemapRange
     {
         get
         {
-            if (_InputTimeRemapRangeOffset == -1) _InputTimeRemapRangeOffset = Schema.GetOffset(0xAEB5DD4EE53BDBD4);
             var instance = _InputTimeRemapRangeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _InputTimeRemapRangeOffset);
+            instance.DangerousSetHandle(_Handle + _InputTimeRemapRangeOffset.Value);
             return instance;
         }
     }
-    private static nint _UserSpecifiedTimeOffset = -1;
+    internal static readonly LazySchema _UserSpecifiedTimeOffset = new(0xAEB5DD4E0D7319E7);
 
     public ref float UserSpecifiedTime
     {
         get
         {
-            if (_UserSpecifiedTimeOffset == -1) _UserSpecifiedTimeOffset = Schema.GetOffset(0xAEB5DD4E0D7319E7);
-            return ref _Handle.AsRef<float>(_UserSpecifiedTimeOffset);
+            return ref _Handle.AsRef<float>(_UserSpecifiedTimeOffset.Value);
         }
     }
-    private static nint _UseFramesAsInputOffset = -1;
+    internal static readonly LazySchema _UseFramesAsInputOffset = new(0xAEB5DD4EF0C41386);
 
     public ref bool UseFramesAsInput
     {
         get
         {
-            if (_UseFramesAsInputOffset == -1) _UseFramesAsInputOffset = Schema.GetOffset(0xAEB5DD4EF0C41386);
-            return ref _Handle.AsRef<bool>(_UseFramesAsInputOffset);
+            return ref _Handle.AsRef<bool>(_UseFramesAsInputOffset.Value);
         }
     }
 

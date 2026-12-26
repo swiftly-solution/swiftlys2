@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
 {
     public CNavPathCostImpl(nint handle) : base(handle) { }
 
-    private static nint _AllowLaddersOffset = -1;
+    internal static readonly LazySchema _AllowLaddersOffset = new(0x2BDEF75106C7F8EB);
 
     public ref bool AllowLadders
     {
         get
         {
-            if (_AllowLaddersOffset == -1) _AllowLaddersOffset = Schema.GetOffset(0x2BDEF75106C7F8EB);
-            return ref _Handle.AsRef<bool>(_AllowLaddersOffset);
+            return ref _Handle.AsRef<bool>(_AllowLaddersOffset.Value);
         }
     }
-    private static nint _CanFlyOffset = -1;
+    internal static readonly LazySchema _CanFlyOffset = new(0x2BDEF751AADF0602);
 
     public ref bool CanFly
     {
         get
         {
-            if (_CanFlyOffset == -1) _CanFlyOffset = Schema.GetOffset(0x2BDEF751AADF0602);
-            return ref _Handle.AsRef<bool>(_CanFlyOffset);
+            return ref _Handle.AsRef<bool>(_CanFlyOffset.Value);
         }
     }
-    private static nint _CanSwimOffset = -1;
+    internal static readonly LazySchema _CanSwimOffset = new(0x2BDEF75125F17AAD);
 
     public ref bool CanSwim
     {
         get
         {
-            if (_CanSwimOffset == -1) _CanSwimOffset = Schema.GetOffset(0x2BDEF75125F17AAD);
-            return ref _Handle.AsRef<bool>(_CanSwimOffset);
+            return ref _Handle.AsRef<bool>(_CanSwimOffset.Value);
         }
     }
-    private static nint _WaterToGroundMaxHeightOffset = -1;
+    internal static readonly LazySchema _WaterToGroundMaxHeightOffset = new(0x2BDEF7515273FD09);
 
     public ref float WaterToGroundMaxHeight
     {
         get
         {
-            if (_WaterToGroundMaxHeightOffset == -1) _WaterToGroundMaxHeightOffset = Schema.GetOffset(0x2BDEF7515273FD09);
-            return ref _Handle.AsRef<float>(_WaterToGroundMaxHeightOffset);
+            return ref _Handle.AsRef<float>(_WaterToGroundMaxHeightOffset.Value);
         }
     }
-    private static nint _GroundToWaterMaxHeightOffset = -1;
+    internal static readonly LazySchema _GroundToWaterMaxHeightOffset = new(0x2BDEF7518C4656E1);
 
     public ref float GroundToWaterMaxHeight
     {
         get
         {
-            if (_GroundToWaterMaxHeightOffset == -1) _GroundToWaterMaxHeightOffset = Schema.GetOffset(0x2BDEF7518C4656E1);
-            return ref _Handle.AsRef<float>(_GroundToWaterMaxHeightOffset);
+            return ref _Handle.AsRef<float>(_GroundToWaterMaxHeightOffset.Value);
         }
     }
-    private static nint _GroundToWaterTransitionDistanceOffset = -1;
+    internal static readonly LazySchema _GroundToWaterTransitionDistanceOffset = new(0x2BDEF751EA8FD398);
 
     public ref float GroundToWaterTransitionDistance
     {
         get
         {
-            if (_GroundToWaterTransitionDistanceOffset == -1) _GroundToWaterTransitionDistanceOffset = Schema.GetOffset(0x2BDEF751EA8FD398);
-            return ref _Handle.AsRef<float>(_GroundToWaterTransitionDistanceOffset);
+            return ref _Handle.AsRef<float>(_GroundToWaterTransitionDistanceOffset.Value);
         }
     }
-    private static nint _WaterToGroundTransitionDistanceOffset = -1;
+    internal static readonly LazySchema _WaterToGroundTransitionDistanceOffset = new(0x2BDEF7512C0330D0);
 
     public ref float WaterToGroundTransitionDistance
     {
         get
         {
-            if (_WaterToGroundTransitionDistanceOffset == -1) _WaterToGroundTransitionDistanceOffset = Schema.GetOffset(0x2BDEF7512C0330D0);
-            return ref _Handle.AsRef<float>(_WaterToGroundTransitionDistanceOffset);
+            return ref _Handle.AsRef<float>(_WaterToGroundTransitionDistanceOffset.Value);
         }
     }
-    private static nint _FlyingTransitionToleranceOffset = -1;
+    internal static readonly LazySchema _FlyingTransitionToleranceOffset = new(0x2BDEF751EA3D127E);
 
     public ref float FlyingTransitionTolerance
     {
         get
         {
-            if (_FlyingTransitionToleranceOffset == -1) _FlyingTransitionToleranceOffset = Schema.GetOffset(0x2BDEF751EA3D127E);
-            return ref _Handle.AsRef<float>(_FlyingTransitionToleranceOffset);
+            return ref _Handle.AsRef<float>(_FlyingTransitionToleranceOffset.Value);
         }
     }
-    private static nint _OptimizeFlySpacePathfindsOffset = -1;
+    internal static readonly LazySchema _OptimizeFlySpacePathfindsOffset = new(0x2BDEF751407EAEF4);
 
     public ref bool OptimizeFlySpacePathfinds
     {
         get
         {
-            if (_OptimizeFlySpacePathfindsOffset == -1) _OptimizeFlySpacePathfindsOffset = Schema.GetOffset(0x2BDEF751407EAEF4);
-            return ref _Handle.AsRef<bool>(_OptimizeFlySpacePathfindsOffset);
+            return ref _Handle.AsRef<bool>(_OptimizeFlySpacePathfindsOffset.Value);
         }
     }
-    private static nint _StringPullFlySpacePathfindsOffset = -1;
+    internal static readonly LazySchema _StringPullFlySpacePathfindsOffset = new(0x2BDEF7519A681477);
 
     public ref bool StringPullFlySpacePathfinds
     {
         get
         {
-            if (_StringPullFlySpacePathfindsOffset == -1) _StringPullFlySpacePathfindsOffset = Schema.GetOffset(0x2BDEF7519A681477);
-            return ref _Handle.AsRef<bool>(_StringPullFlySpacePathfindsOffset);
+            return ref _Handle.AsRef<bool>(_StringPullFlySpacePathfindsOffset.Value);
         }
     }
-    private static nint _SupportsTransitionsOffset = -1;
+    internal static readonly LazySchema _SupportsTransitionsOffset = new(0x2BDEF7518357F4DF);
 
     public ref bool SupportsTransitions
     {
         get
         {
-            if (_SupportsTransitionsOffset == -1) _SupportsTransitionsOffset = Schema.GetOffset(0x2BDEF7518357F4DF);
-            return ref _Handle.AsRef<bool>(_SupportsTransitionsOffset);
+            return ref _Handle.AsRef<bool>(_SupportsTransitionsOffset.Value);
         }
     }
-    private static nint _TransitionPenaltyOffset = -1;
+    internal static readonly LazySchema _TransitionPenaltyOffset = new(0x2BDEF751840E6E35);
 
     public ref float TransitionPenalty
     {
         get
         {
-            if (_TransitionPenaltyOffset == -1) _TransitionPenaltyOffset = Schema.GetOffset(0x2BDEF751840E6E35);
-            return ref _Handle.AsRef<float>(_TransitionPenaltyOffset);
+            return ref _Handle.AsRef<float>(_TransitionPenaltyOffset.Value);
         }
     }
 

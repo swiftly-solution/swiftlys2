@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,62 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
 {
     public CPointHurtImpl(nint handle) : base(handle) { }
 
-    private static nint _DamageOffset = -1;
+    internal static readonly LazySchema _DamageOffset = new(0x4FEAE151C56D69C);
 
     public ref int Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0x4FEAE151C56D69C);
-            return ref _Handle.AsRef<int>(_DamageOffset);
+            return ref _Handle.AsRef<int>(_DamageOffset.Value);
         }
     }
-    private static nint _BitsDamageTypeOffset = -1;
+    internal static readonly LazySchema _BitsDamageTypeOffset = new(0x4FEAE15EEAC35FC);
 
     public ref DamageTypes_t BitsDamageType
     {
         get
         {
-            if (_BitsDamageTypeOffset == -1) _BitsDamageTypeOffset = Schema.GetOffset(0x4FEAE15EEAC35FC);
-            return ref _Handle.AsRef<DamageTypes_t>(_BitsDamageTypeOffset);
+            return ref _Handle.AsRef<DamageTypes_t>(_BitsDamageTypeOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x4FEAE155ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x4FEAE155ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _DelayOffset = -1;
+    internal static readonly LazySchema _DelayOffset = new(0x4FEAE157D68FD6E);
 
     public ref float Delay
     {
         get
         {
-            if (_DelayOffset == -1) _DelayOffset = Schema.GetOffset(0x4FEAE157D68FD6E);
-            return ref _Handle.AsRef<float>(_DelayOffset);
+            return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static nint _StrTargetOffset = -1;
+    internal static readonly LazySchema _StrTargetOffset = new(0x4FEAE15B8F64879);
 
     public string StrTarget
     {
         get
         {
-            if (_StrTargetOffset == -1) _StrTargetOffset = Schema.GetOffset(0x4FEAE15B8F64879);
-            return Schema.GetString(_Handle.Read<nint>(_StrTargetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrTargetOffset.Value));
         }
         set
         {
-            if (_StrTargetOffset == -1) _StrTargetOffset = Schema.GetOffset(0x4FEAE15B8F64879);
-            Schema.SetString(_Handle, _StrTargetOffset, value);
+            Schema.SetString(_Handle, _StrTargetOffset.Value, value);
         }
     }
-    private static nint _ActivatorOffset = -1;
+    internal static readonly LazySchema _ActivatorOffset = new(0x4FEAE159C480B5A);
 
     public ref CHandle<CBaseEntity> Activator
     {
         get
         {
-            if (_ActivatorOffset == -1) _ActivatorOffset = Schema.GetOffset(0x4FEAE159C480B5A);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
 

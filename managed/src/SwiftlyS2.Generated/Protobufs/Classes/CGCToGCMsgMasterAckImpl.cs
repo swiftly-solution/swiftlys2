@@ -13,7 +13,7 @@ internal class CGCToGCMsgMasterAckImpl : TypedProtobuf<CGCToGCMsgMasterAck>, CGC
     }
 
     public uint DirIndex
-    { get => Accessor.GetUInt32("dir_index"); set => Accessor.SetUInt32("dir_index", value); }
+    { get => Accessor.GetUInt32(1 /* dir_index */); set => Accessor.SetUInt32(1 /* dir_index */, value); }
     public uint GcType
-    { get => Accessor.GetUInt32("gc_type"); set => Accessor.SetUInt32("gc_type", value); }
-}
+    { get => Accessor.GetUInt32(2 /* gc_type */); set => Accessor.SetUInt32(2 /* gc_type */, value); }
+}

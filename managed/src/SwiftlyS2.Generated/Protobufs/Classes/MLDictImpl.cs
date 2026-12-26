@@ -13,11 +13,11 @@ internal class MLDictImpl : TypedProtobuf<MLDict>, MLDict
     }
 
     public string Key
-    { get => Accessor.GetString("key"); set => Accessor.SetString("key", value); }
+    { get => Accessor.GetString(1 /* key */); set => Accessor.SetString(1 /* key */, value); }
     public string ValString
-    { get => Accessor.GetString("val_string"); set => Accessor.SetString("val_string", value); }
+    { get => Accessor.GetString(2 /* val_string */); set => Accessor.SetString(2 /* val_string */, value); }
     public int ValInt
-    { get => Accessor.GetInt32("val_int"); set => Accessor.SetInt32("val_int", value); }
+    { get => Accessor.GetInt32(3 /* val_int */); set => Accessor.SetInt32(3 /* val_int */, value); }
     public float ValFloat
-    { get => Accessor.GetFloat("val_float"); set => Accessor.SetFloat("val_float", value); }
-}
+    { get => Accessor.GetFloat(4 /* val_float */); set => Accessor.SetFloat(4 /* val_float */, value); }
+}

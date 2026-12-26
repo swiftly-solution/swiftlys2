@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerControllerResourceDataThink()
     {
-        CCSPlayerControllerResourceDataThinkHookGuid = CCSPlayerControllerResourceDataThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerResourceDataThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerControllerResourceDataThinkHookGuid = CCSPlayerControllerResourceDataThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerResourceDataThinkPipeline(a1, next));
         return CCSPlayerControllerResourceDataThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerControllerResourceDataThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerControllerResourceDataThinkPipeline(nint a1, Func<CCSPlayerControllerResourceDataThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CCSPlayerController>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CCSPlayerController ?? Helper.AsSchema<CCSPlayerController>(a1);
 
             var preCtx = new CCSPlayerControllerResourceDataThinkPreContext { SchemaObject = schemaObject };
             InvokeCCSPlayerControllerResourceDataThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerControllerResourceDataThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerControllerResourceDataThinkPost(ref postCtx);

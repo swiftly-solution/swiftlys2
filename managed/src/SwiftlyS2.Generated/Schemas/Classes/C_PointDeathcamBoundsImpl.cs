@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_PointDeathcamBoundsImpl : C_BaseEntityImpl, C_PointDeat
 {
     public C_PointDeathcamBoundsImpl(nint handle) : base(handle) { }
 
-    private static nint _BoxMinsOffset = -1;
+    internal static readonly LazySchema _BoxMinsOffset = new(0x9391B57BD8201373);
 
     public ref Vector BoxMins
     {
         get
         {
-            if (_BoxMinsOffset == -1) _BoxMinsOffset = Schema.GetOffset(0x9391B57BD8201373);
-            return ref _Handle.AsRef<Vector>(_BoxMinsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static nint _BoxMaxsOffset = -1;
+    internal static readonly LazySchema _BoxMaxsOffset = new(0x9391B57B817A3B31);
 
     public ref Vector BoxMaxs
     {
         get
         {
-            if (_BoxMaxsOffset == -1) _BoxMaxsOffset = Schema.GetOffset(0x9391B57B817A3B31);
-            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static nint _LerpDistanceOffset = -1;
+    internal static readonly LazySchema _LerpDistanceOffset = new(0x9391B57B70E6DCCD);
 
     public ref float LerpDistance
     {
         get
         {
-            if (_LerpDistanceOffset == -1) _LerpDistanceOffset = Schema.GetOffset(0x9391B57B70E6DCCD);
-            return ref _Handle.AsRef<float>(_LerpDistanceOffset);
+            return ref _Handle.AsRef<float>(_LerpDistanceOffset.Value);
         }
     }
 

@@ -13,9 +13,9 @@ internal class CWorkshop_SetItemPaymentRules_Request_PartnerItemPaymentRuleImpl 
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public float RevenuePercentage
-    { get => Accessor.GetFloat("revenue_percentage"); set => Accessor.SetFloat("revenue_percentage", value); }
+    { get => Accessor.GetFloat(2 /* revenue_percentage */); set => Accessor.SetFloat(2 /* revenue_percentage */, value); }
     public string RuleDescription
-    { get => Accessor.GetString("rule_description"); set => Accessor.SetString("rule_description", value); }
-}
+    { get => Accessor.GetString(3 /* rule_description */); set => Accessor.SetString(3 /* rule_description */, value); }
+}

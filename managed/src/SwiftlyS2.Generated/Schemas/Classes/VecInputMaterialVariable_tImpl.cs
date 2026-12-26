@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class VecInputMaterialVariable_tImpl : SchemaClass, VecInputMat
 {
     public VecInputMaterialVariable_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StrVariableOffset = -1;
+    internal static readonly LazySchema _StrVariableOffset = new(0x3A84C75DA52C3390);
 
     public string StrVariable
     {
         get
         {
-            if (_StrVariableOffset == -1) _StrVariableOffset = Schema.GetOffset(0x3A84C75DA52C3390);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrVariableOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrVariableOffset.Value));
         }
         set
         {
-            if (_StrVariableOffset == -1) _StrVariableOffset = Schema.GetOffset(0x3A84C75DA52C3390);
-            Schema.SetCUtlString(_Handle, _StrVariableOffset, value);
+            Schema.SetCUtlString(_Handle, _StrVariableOffset.Value, value);
         }
     }
-    private static nint _InputOffset = -1;
+    internal static readonly LazySchema _InputOffset = new(0x3A84C75D1EA0ED5B);
     private CParticleCollectionVecInputImpl? _InputInstance;
 
     public CParticleCollectionVecInput Input
     {
         get
         {
-            if (_InputOffset == -1) _InputOffset = Schema.GetOffset(0x3A84C75D1EA0ED5B);
             var instance = _InputInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputOffset);
+            instance.DangerousSetHandle(_Handle + _InputOffset.Value);
             return instance;
         }
     }

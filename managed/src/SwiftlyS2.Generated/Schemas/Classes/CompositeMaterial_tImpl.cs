@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,53 +17,49 @@ internal partial class CompositeMaterial_tImpl : SchemaClass, CompositeMaterial_
 {
     public CompositeMaterial_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetKVsOffset = -1;
+    internal static readonly LazySchema _TargetKVsOffset = new(0x377DD636D0B16C4A);
     private SchemaUntypedField? _TargetKVsInstance;
 
     public SchemaUntypedField TargetKVs
     {
         get
         {
-            if (_TargetKVsOffset == -1) _TargetKVsOffset = Schema.GetOffset(0x377DD636D0B16C4A);
             var instance = _TargetKVsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TargetKVsOffset);
+            instance.DangerousSetHandle(_Handle + _TargetKVsOffset.Value);
             return instance;
         }
     }
-    private static nint _PreGenerationKVsOffset = -1;
+    internal static readonly LazySchema _PreGenerationKVsOffset = new(0x377DD636899F61EA);
     private SchemaUntypedField? _PreGenerationKVsInstance;
 
     public SchemaUntypedField PreGenerationKVs
     {
         get
         {
-            if (_PreGenerationKVsOffset == -1) _PreGenerationKVsOffset = Schema.GetOffset(0x377DD636899F61EA);
             var instance = _PreGenerationKVsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PreGenerationKVsOffset);
+            instance.DangerousSetHandle(_Handle + _PreGenerationKVsOffset.Value);
             return instance;
         }
     }
-    private static nint _FinalKVsOffset = -1;
+    internal static readonly LazySchema _FinalKVsOffset = new(0x377DD636ED5FE46F);
     private SchemaUntypedField? _FinalKVsInstance;
 
     public SchemaUntypedField FinalKVs
     {
         get
         {
-            if (_FinalKVsOffset == -1) _FinalKVsOffset = Schema.GetOffset(0x377DD636ED5FE46F);
             var instance = _FinalKVsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _FinalKVsOffset);
+            instance.DangerousSetHandle(_Handle + _FinalKVsOffset.Value);
             return instance;
         }
     }
-    private static nint _GeneratedTexturesOffset = -1;
+    internal static readonly LazySchema _GeneratedTexturesOffset = new(0x377DD636EEB6BB92);
 
     public ref CUtlVector<GeneratedTextureHandle_t> GeneratedTextures
     {
         get
         {
-            if (_GeneratedTexturesOffset == -1) _GeneratedTexturesOffset = Schema.GetOffset(0x377DD636EEB6BB92);
-            return ref _Handle.AsRef<CUtlVector<GeneratedTextureHandle_t>>(_GeneratedTexturesOffset);
+            return ref _Handle.AsRef<CUtlVector<GeneratedTextureHandle_t>>(_GeneratedTexturesOffset.Value);
         }
     }
 

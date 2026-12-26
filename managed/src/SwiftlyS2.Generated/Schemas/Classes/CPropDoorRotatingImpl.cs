@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,184 +17,166 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
 {
     public CPropDoorRotatingImpl(nint handle) : base(handle) { }
 
-    private static nint _AxisOffset = -1;
+    internal static readonly LazySchema _AxisOffset = new(0x289EB6130AF9CE54);
 
     public ref Vector Axis
     {
         get
         {
-            if (_AxisOffset == -1) _AxisOffset = Schema.GetOffset(0x289EB6130AF9CE54);
-            return ref _Handle.AsRef<Vector>(_AxisOffset);
+            return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    internal static readonly LazySchema _DistanceOffset = new(0x289EB61300DC4A68);
 
     public ref float Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x289EB61300DC4A68);
-            return ref _Handle.AsRef<float>(_DistanceOffset);
+            return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static nint _SpawnPositionOffset = -1;
+    internal static readonly LazySchema _SpawnPositionOffset = new(0x289EB613F5AD878C);
 
     public ref PropDoorRotatingSpawnPos_t SpawnPosition
     {
         get
         {
-            if (_SpawnPositionOffset == -1) _SpawnPositionOffset = Schema.GetOffset(0x289EB613F5AD878C);
-            return ref _Handle.AsRef<PropDoorRotatingSpawnPos_t>(_SpawnPositionOffset);
+            return ref _Handle.AsRef<PropDoorRotatingSpawnPos_t>(_SpawnPositionOffset.Value);
         }
     }
-    private static nint _OpenDirectionOffset = -1;
+    internal static readonly LazySchema _OpenDirectionOffset = new(0x289EB6134BC74739);
 
     public ref PropDoorRotatingOpenDirection_e OpenDirection
     {
         get
         {
-            if (_OpenDirectionOffset == -1) _OpenDirectionOffset = Schema.GetOffset(0x289EB6134BC74739);
-            return ref _Handle.AsRef<PropDoorRotatingOpenDirection_e>(_OpenDirectionOffset);
+            return ref _Handle.AsRef<PropDoorRotatingOpenDirection_e>(_OpenDirectionOffset.Value);
         }
     }
-    private static nint _CurrentOpenDirectionOffset = -1;
+    internal static readonly LazySchema _CurrentOpenDirectionOffset = new(0x289EB6132BAD86EE);
 
     public ref PropDoorRotatingOpenDirection_e CurrentOpenDirection
     {
         get
         {
-            if (_CurrentOpenDirectionOffset == -1) _CurrentOpenDirectionOffset = Schema.GetOffset(0x289EB6132BAD86EE);
-            return ref _Handle.AsRef<PropDoorRotatingOpenDirection_e>(_CurrentOpenDirectionOffset);
+            return ref _Handle.AsRef<PropDoorRotatingOpenDirection_e>(_CurrentOpenDirectionOffset.Value);
         }
     }
-    private static nint _DefaultCheckDirectionOffset = -1;
+    internal static readonly LazySchema _DefaultCheckDirectionOffset = new(0x289EB6134191E768);
 
     public ref doorCheck_e DefaultCheckDirection
     {
         get
         {
-            if (_DefaultCheckDirectionOffset == -1) _DefaultCheckDirectionOffset = Schema.GetOffset(0x289EB6134191E768);
-            return ref _Handle.AsRef<doorCheck_e>(_DefaultCheckDirectionOffset);
+            return ref _Handle.AsRef<doorCheck_e>(_DefaultCheckDirectionOffset.Value);
         }
     }
-    private static nint _AjarAngleOffset = -1;
+    internal static readonly LazySchema _AjarAngleOffset = new(0x289EB613CD456612);
 
     public ref float AjarAngle
     {
         get
         {
-            if (_AjarAngleOffset == -1) _AjarAngleOffset = Schema.GetOffset(0x289EB613CD456612);
-            return ref _Handle.AsRef<float>(_AjarAngleOffset);
+            return ref _Handle.AsRef<float>(_AjarAngleOffset.Value);
         }
     }
-    private static nint _RotationAjarDeprecatedOffset = -1;
+    internal static readonly LazySchema _RotationAjarDeprecatedOffset = new(0x289EB6136AD5E768);
 
     public ref QAngle RotationAjarDeprecated
     {
         get
         {
-            if (_RotationAjarDeprecatedOffset == -1) _RotationAjarDeprecatedOffset = Schema.GetOffset(0x289EB6136AD5E768);
-            return ref _Handle.AsRef<QAngle>(_RotationAjarDeprecatedOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationAjarDeprecatedOffset.Value);
         }
     }
-    private static nint _RotationClosedOffset = -1;
+    internal static readonly LazySchema _RotationClosedOffset = new(0x289EB6132A6472ED);
 
     public ref QAngle RotationClosed
     {
         get
         {
-            if (_RotationClosedOffset == -1) _RotationClosedOffset = Schema.GetOffset(0x289EB6132A6472ED);
-            return ref _Handle.AsRef<QAngle>(_RotationClosedOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationClosedOffset.Value);
         }
     }
-    private static nint _RotationOpenForwardOffset = -1;
+    internal static readonly LazySchema _RotationOpenForwardOffset = new(0x289EB6138F861A3E);
 
     public ref QAngle RotationOpenForward
     {
         get
         {
-            if (_RotationOpenForwardOffset == -1) _RotationOpenForwardOffset = Schema.GetOffset(0x289EB6138F861A3E);
-            return ref _Handle.AsRef<QAngle>(_RotationOpenForwardOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOpenForwardOffset.Value);
         }
     }
-    private static nint _RotationOpenBackOffset = -1;
+    internal static readonly LazySchema _RotationOpenBackOffset = new(0x289EB61329E9297E);
 
     public ref QAngle RotationOpenBack
     {
         get
         {
-            if (_RotationOpenBackOffset == -1) _RotationOpenBackOffset = Schema.GetOffset(0x289EB61329E9297E);
-            return ref _Handle.AsRef<QAngle>(_RotationOpenBackOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOpenBackOffset.Value);
         }
     }
-    private static nint _GoalOffset = -1;
+    internal static readonly LazySchema _GoalOffset = new(0x289EB6134D6AB03C);
 
     public ref QAngle Goal
     {
         get
         {
-            if (_GoalOffset == -1) _GoalOffset = Schema.GetOffset(0x289EB6134D6AB03C);
-            return ref _Handle.AsRef<QAngle>(_GoalOffset);
+            return ref _Handle.AsRef<QAngle>(_GoalOffset.Value);
         }
     }
-    private static nint _ForwardBoundsMinOffset = -1;
+    internal static readonly LazySchema _ForwardBoundsMinOffset = new(0x289EB6138A35433D);
 
     public ref Vector ForwardBoundsMin
     {
         get
         {
-            if (_ForwardBoundsMinOffset == -1) _ForwardBoundsMinOffset = Schema.GetOffset(0x289EB6138A35433D);
-            return ref _Handle.AsRef<Vector>(_ForwardBoundsMinOffset);
+            return ref _Handle.AsRef<Vector>(_ForwardBoundsMinOffset.Value);
         }
     }
-    private static nint _ForwardBoundsMaxOffset = -1;
+    internal static readonly LazySchema _ForwardBoundsMaxOffset = new(0x289EB61394203843);
 
     public ref Vector ForwardBoundsMax
     {
         get
         {
-            if (_ForwardBoundsMaxOffset == -1) _ForwardBoundsMaxOffset = Schema.GetOffset(0x289EB61394203843);
-            return ref _Handle.AsRef<Vector>(_ForwardBoundsMaxOffset);
+            return ref _Handle.AsRef<Vector>(_ForwardBoundsMaxOffset.Value);
         }
     }
-    private static nint _BackBoundsMinOffset = -1;
+    internal static readonly LazySchema _BackBoundsMinOffset = new(0x289EB6136FC138A5);
 
     public ref Vector BackBoundsMin
     {
         get
         {
-            if (_BackBoundsMinOffset == -1) _BackBoundsMinOffset = Schema.GetOffset(0x289EB6136FC138A5);
-            return ref _Handle.AsRef<Vector>(_BackBoundsMinOffset);
+            return ref _Handle.AsRef<Vector>(_BackBoundsMinOffset.Value);
         }
     }
-    private static nint _BackBoundsMaxOffset = -1;
+    internal static readonly LazySchema _BackBoundsMaxOffset = new(0x289EB61379D4D01B);
 
     public ref Vector BackBoundsMax
     {
         get
         {
-            if (_BackBoundsMaxOffset == -1) _BackBoundsMaxOffset = Schema.GetOffset(0x289EB61379D4D01B);
-            return ref _Handle.AsRef<Vector>(_BackBoundsMaxOffset);
+            return ref _Handle.AsRef<Vector>(_BackBoundsMaxOffset.Value);
         }
     }
-    private static nint _AjarDoorShouldntAlwaysOpenOffset = -1;
+    internal static readonly LazySchema _AjarDoorShouldntAlwaysOpenOffset = new(0x289EB6138B1717E1);
 
     public ref bool AjarDoorShouldntAlwaysOpen
     {
         get
         {
-            if (_AjarDoorShouldntAlwaysOpenOffset == -1) _AjarDoorShouldntAlwaysOpenOffset = Schema.GetOffset(0x289EB6138B1717E1);
-            return ref _Handle.AsRef<bool>(_AjarDoorShouldntAlwaysOpenOffset);
+            return ref _Handle.AsRef<bool>(_AjarDoorShouldntAlwaysOpenOffset.Value);
         }
     }
-    private static nint _EntityBlockerOffset = -1;
+    internal static readonly LazySchema _EntityBlockerOffset = new(0x289EB6139318939A);
 
     public ref CHandle<CEntityBlocker> EntityBlocker
     {
         get
         {
-            if (_EntityBlockerOffset == -1) _EntityBlockerOffset = Schema.GetOffset(0x289EB6139318939A);
-            return ref _Handle.AsRef<CHandle<CEntityBlocker>>(_EntityBlockerOffset);
+            return ref _Handle.AsRef<CHandle<CEntityBlocker>>(_EntityBlockerOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSmokeGrenadeProjectileThink_Remove()
     {
-        CSmokeGrenadeProjectileThink_RemoveHookGuid = CSmokeGrenadeProjectileThink_RemoveGetUnmanagedFunction().AddHook(next => (a1) => CSmokeGrenadeProjectileThink_RemovePipeline(a1, () => next()(a1)));
+        CSmokeGrenadeProjectileThink_RemoveHookGuid = CSmokeGrenadeProjectileThink_RemoveGetUnmanagedFunction().AddHook(next => (a1) => CSmokeGrenadeProjectileThink_RemovePipeline(a1, next));
         return CSmokeGrenadeProjectileThink_RemoveHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSmokeGrenadeProjectileThink_RemovePipeline(nint a1, Action callOriginal)
+    private static void CSmokeGrenadeProjectileThink_RemovePipeline(nint a1, Func<CSmokeGrenadeProjectileThink_RemoveDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CSmokeGrenadeProjectile>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CSmokeGrenadeProjectile ?? Helper.AsSchema<CSmokeGrenadeProjectile>(a1);
 
             var preCtx = new CSmokeGrenadeProjectileThink_RemovePreContext { SchemaObject = schemaObject };
             InvokeCSmokeGrenadeProjectileThink_RemovePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSmokeGrenadeProjectileThink_RemovePostContext { SchemaObject = schemaObject };
             InvokeCSmokeGrenadeProjectileThink_RemovePost(ref postCtx);

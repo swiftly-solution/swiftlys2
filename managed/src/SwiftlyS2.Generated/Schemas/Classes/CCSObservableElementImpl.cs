@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CCSObservableElementImpl : CBaseEntityImpl, CCSObservable
 {
     public CCSObservableElementImpl(nint handle) : base(handle) { }
 
-    private static nint _ObservableModelEntityOffset = -1;
+    internal static readonly LazySchema _ObservableModelEntityOffset = new(0xE7DAA353E2DEBFF2);
 
     public string ObservableModelEntity
     {
         get
         {
-            if (_ObservableModelEntityOffset == -1) _ObservableModelEntityOffset = Schema.GetOffset(0xE7DAA353E2DEBFF2);
-            return Schema.GetString(_Handle.Read<nint>(_ObservableModelEntityOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ObservableModelEntityOffset.Value));
         }
         set
         {
-            if (_ObservableModelEntityOffset == -1) _ObservableModelEntityOffset = Schema.GetOffset(0xE7DAA353E2DEBFF2);
-            Schema.SetString(_Handle, _ObservableModelEntityOffset, value);
+            Schema.SetString(_Handle, _ObservableModelEntityOffset.Value, value);
         }
     }
-    private static nint _ObservableModelEntity1Offset = -1;
+    internal static readonly LazySchema _ObservableModelEntity1Offset = new(0xE7DAA3531BC96308);
 
     public ref CHandle<CBaseEntity> ObservableModelEntity1
     {
         get
         {
-            if (_ObservableModelEntity1Offset == -1) _ObservableModelEntity1Offset = Schema.GetOffset(0xE7DAA3531BC96308);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObservableModelEntity1Offset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObservableModelEntity1Offset.Value);
         }
     }
-    private static nint _ObservableModelEntity2Offset = -1;
+    internal static readonly LazySchema _ObservableModelEntity2Offset = new(0xE7DAA353F807344E);
 
     public ref CHandle<CBaseEntity> ObservableModelEntity2
     {
         get
         {
-            if (_ObservableModelEntity2Offset == -1) _ObservableModelEntity2Offset = Schema.GetOffset(0xE7DAA353F807344E);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObservableModelEntity2Offset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObservableModelEntity2Offset.Value);
         }
     }
-    private static nint _TeamFilterOffset = -1;
+    internal static readonly LazySchema _TeamFilterOffset = new(0xE7DAA353919CFBA2);
 
     public ref uint TeamFilter
     {
         get
         {
-            if (_TeamFilterOffset == -1) _TeamFilterOffset = Schema.GetOffset(0xE7DAA353919CFBA2);
-            return ref _Handle.AsRef<uint>(_TeamFilterOffset);
+            return ref _Handle.AsRef<uint>(_TeamFilterOffset.Value);
         }
     }
 

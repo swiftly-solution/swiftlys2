@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class ModelAnimGraph2Ref_tImpl : SchemaClass, ModelAnimGraph2Re
 {
     public ModelAnimGraph2Ref_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IdentifierOffset = -1;
+    internal static readonly LazySchema _IdentifierOffset = new(0xB068395EF7D0521);
 
     public string Identifier
     {
         get
         {
-            if (_IdentifierOffset == -1) _IdentifierOffset = Schema.GetOffset(0xB068395EF7D0521);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_IdentifierOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_IdentifierOffset.Value));
         }
         set
         {
-            if (_IdentifierOffset == -1) _IdentifierOffset = Schema.GetOffset(0xB068395EF7D0521);
-            Schema.SetCUtlString(_Handle, _IdentifierOffset, value);
+            Schema.SetCUtlString(_Handle, _IdentifierOffset.Value, value);
         }
     }
-    private static nint _GraphOffset = -1;
+    internal static readonly LazySchema _GraphOffset = new(0xB068395AA5BE1A5);
 
     public ref CStrongHandle<InfoForResourceTypeCNmGraphDefinition> Graph
     {
         get
         {
-            if (_GraphOffset == -1) _GraphOffset = Schema.GetOffset(0xB068395AA5BE1A5);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmGraphDefinition>>(_GraphOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmGraphDefinition>>(_GraphOffset.Value);
         }
     }
 

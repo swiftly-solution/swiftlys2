@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseDoorMovingSoundThink()
     {
-        CBaseDoorMovingSoundThinkHookGuid = CBaseDoorMovingSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseDoorMovingSoundThinkPipeline(a1, () => next()(a1)));
+        CBaseDoorMovingSoundThinkHookGuid = CBaseDoorMovingSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseDoorMovingSoundThinkPipeline(a1, next));
         return CBaseDoorMovingSoundThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseDoorMovingSoundThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseDoorMovingSoundThinkPipeline(nint a1, Func<CBaseDoorMovingSoundThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseDoor>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseDoor ?? Helper.AsSchema<CBaseDoor>(a1);
 
             var preCtx = new CBaseDoorMovingSoundThinkPreContext { SchemaObject = schemaObject };
             InvokeCBaseDoorMovingSoundThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseDoorMovingSoundThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseDoorMovingSoundThinkPost(ref postCtx);

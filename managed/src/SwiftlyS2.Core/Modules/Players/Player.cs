@@ -232,7 +232,7 @@ internal class Player : IPlayer, IDisposable
     public Task ChangeTeamAsync( Team team )
     {
         ThrowIfDisposed();
-        return SchedulerManager.QueueOrNow(() => ChangeTeam(team));
+        return SchedulerManager.QueueOrNow((self: this, team), static s => s.self.ChangeTeam(s.team));
     }
 
     public void ClearTransmitEntityBlocks()
@@ -270,9 +270,9 @@ internal class Player : IPlayer, IDisposable
 
     public Task KickAsync( string reason, ENetworkDisconnectionReason gameReason )
     {
-        return SchedulerManager.NextTickAsync(() =>
+        return SchedulerManager.NextTickAsync((self: this, reason, gameReason), static s =>
         {
-            NativePlayer.Kick(Slot, reason, (int)gameReason);
+            NativePlayer.Kick(s.self.Slot, s.reason, (int)s.gameReason);
         });
     }
 
@@ -284,7 +284,7 @@ internal class Player : IPlayer, IDisposable
 
     public Task SendMessageAsync( MessageType kind, string message )
     {
-        return SchedulerManager.QueueOrNow(() => SendMessage(kind, message));
+        return SchedulerManager.QueueOrNow((self: this, kind, message), static s => s.self.SendMessage(s.kind, s.message));
     }
 
     public void SetListenOverride( int player, ListenOverride listenOverride )
@@ -310,7 +310,7 @@ internal class Player : IPlayer, IDisposable
 
     public Task SwitchTeamAsync( Team team )
     {
-        return team == Team.None || team == Team.Spectator ? ChangeTeamAsync(team) : SchedulerManager.QueueOrNow(() => SwitchTeam(team));
+        return team == Team.None || team == Team.Spectator ? ChangeTeamAsync(team) : SchedulerManager.QueueOrNow((self: this, team), static s => s.self.SwitchTeam(s.team));
     }
 
     public void TakeDamage( CTakeDamageInfo damageInfo )
@@ -323,7 +323,7 @@ internal class Player : IPlayer, IDisposable
 
     public Task TakeDamageAsync( CTakeDamageInfo damageInfo )
     {
-        return SchedulerManager.QueueOrNow(() => TakeDamage(damageInfo));
+        return SchedulerManager.QueueOrNow((self: this, damageInfo), static s => s.self.TakeDamage(s.damageInfo));
     }
 
     public void TakeDamage( float damage, DamageTypes_t damageType, CBaseEntity? inflictor = null, CBaseEntity? attacker = null, CBaseEntity? ability = null )
@@ -334,7 +334,7 @@ internal class Player : IPlayer, IDisposable
 
     public Task TakeDamageAsync( float damage, DamageTypes_t damageType, CBaseEntity? inflictor = null, CBaseEntity? attacker = null, CBaseEntity? ability = null )
     {
-        return SchedulerManager.QueueOrNow(() => TakeDamage(damage, damageType, inflictor, attacker, ability));
+        return SchedulerManager.QueueOrNow((self: this, damage, damageType, inflictor, attacker, ability), static s => s.self.TakeDamage(s.damage, s.damageType, s.inflictor, s.attacker, s.ability));
     }
 
     public void Teleport( Vector pos, QAngle angle, Vector velocity )
@@ -351,12 +351,12 @@ internal class Player : IPlayer, IDisposable
 
     public Task TeleportAsync( Vector pos, QAngle angle, Vector velocity )
     {
-        return SchedulerManager.QueueOrNow(() => Teleport(pos, angle, velocity));
+        return SchedulerManager.QueueOrNow((self: this, pos, angle, velocity), static s => s.self.Teleport(s.pos, s.angle, s.velocity));
     }
 
     public Task TeleportAsync( Vector? pos = null, QAngle? angle = null, Vector? velocity = null )
     {
-        return SchedulerManager.QueueOrNow(() => Teleport(pos, angle, velocity));
+        return SchedulerManager.QueueOrNow((self: this, pos, angle, velocity), static s => s.self.Teleport(s.pos, s.angle, s.velocity));
     }
 
     public void Respawn()
@@ -373,7 +373,7 @@ internal class Player : IPlayer, IDisposable
 
     public Task ExecuteCommandAsync( string command )
     {
-        return SchedulerManager.QueueOrNow(() => ExecuteCommand(command));
+        return SchedulerManager.QueueOrNow((self: this, command), static s => s.self.ExecuteCommand(s.command));
     }
 
     public CEconItemView? GetLoadoutItem( Team team, loadout_slot_t slot )
@@ -417,7 +417,7 @@ internal class Player : IPlayer, IDisposable
 
     public Task SendMessageAsync( MessageType kind, string message, int htmlDuration = 5000 )
     {
-        return SchedulerManager.QueueOrNow(() => SendMessage(kind, message, htmlDuration));
+        return SchedulerManager.QueueOrNow((self: this, kind, message, htmlDuration), static s => s.self.SendMessage(s.kind, s.message, s.htmlDuration));
     }
 
     public void SendNotify( string message )
@@ -497,11 +497,12 @@ internal class Player : IPlayer, IDisposable
 
     public void ThrowIfDisposed()
     {
-        if (_disposed)
-        {
-            throw new ObjectDisposedException($"Player object (slot={Slot},sessionId={SessionId}) has been disposed.");
-        }
+        if (_disposed) ThrowDisposed();
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void ThrowDisposed() =>
+        throw new ObjectDisposedException(null, $"Player object (slot={Slot},sessionId={SessionId}) has been disposed.");
 
     public static bool operator ==( Player? left, Player? right )
     {

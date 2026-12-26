@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,52 +17,48 @@ internal partial class FeSimdQuad_tImpl : SchemaClass, FeSimdQuad_t
 {
     public FeSimdQuad_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    internal static readonly LazySchema _NodeOffset = new(0xB82B061DCD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0xB82B061DCD6694B9);
             var instance = _NodeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static nint _F4SlackOffset = -1;
+    internal static readonly LazySchema _F4SlackOffset = new(0xB82B061DBBFE3561);
 
     public ref fltx4 F4Slack
     {
         get
         {
-            if (_F4SlackOffset == -1) _F4SlackOffset = Schema.GetOffset(0xB82B061DBBFE3561);
-            return ref _Handle.AsRef<fltx4>(_F4SlackOffset);
+            return ref _Handle.AsRef<fltx4>(_F4SlackOffset.Value);
         }
     }
-    private static nint _ShapeOffset = -1;
+    internal static readonly LazySchema _ShapeOffset = new(0xB82B061DE159551A);
     private SchemaFixedArray<FourVectors>? _ShapeInstance;
 
     public ISchemaFixedArray<FourVectors> Shape
     {
         get
         {
-            if (_ShapeOffset == -1) _ShapeOffset = Schema.GetOffset(0xB82B061DE159551A);
-            var instance = _ShapeInstance ??= new SchemaFixedArray<FourVectors>(0, 0xB82B061DE159551A, 4, 48, 16);
-            instance.DangerousSetHandle(_Handle + _ShapeOffset);
+            var instance = _ShapeInstance ??= new SchemaFixedArray<FourVectors>(0, 4, 48, 16);
+            instance.DangerousSetHandle(_Handle + _ShapeOffset.Value);
             return instance;
         }
     }
-    private static nint _F4WeightsOffset = -1;
+    internal static readonly LazySchema _F4WeightsOffset = new(0xB82B061DDCFBCC00);
     private SchemaFixedArray<fltx4>? _F4WeightsInstance;
 
     public ISchemaFixedArray<fltx4> F4Weights
     {
         get
         {
-            if (_F4WeightsOffset == -1) _F4WeightsOffset = Schema.GetOffset(0xB82B061DDCFBCC00);
-            var instance = _F4WeightsInstance ??= new SchemaFixedArray<fltx4>(0, 0xB82B061DDCFBCC00, 4, 16, 16);
-            instance.DangerousSetHandle(_Handle + _F4WeightsOffset);
+            var instance = _F4WeightsInstance ??= new SchemaFixedArray<fltx4>(0, 4, 16, 16);
+            instance.DangerousSetHandle(_Handle + _F4WeightsOffset.Value);
             return instance;
         }
     }

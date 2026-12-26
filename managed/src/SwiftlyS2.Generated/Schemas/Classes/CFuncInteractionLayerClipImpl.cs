@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CFuncInteractionLayerClipImpl : CBaseModelEntityImpl, CFu
 {
     public CFuncInteractionLayerClipImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0x5A9288DF3A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x5A9288DF3A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _InteractsAsOffset = -1;
+    internal static readonly LazySchema _InteractsAsOffset = new(0x5A9288DF488FC5DC);
 
     public string InteractsAs
     {
         get
         {
-            if (_InteractsAsOffset == -1) _InteractsAsOffset = Schema.GetOffset(0x5A9288DF488FC5DC);
-            return Schema.GetString(_Handle.Read<nint>(_InteractsAsOffset));
+            return Schema.GetString(_Handle.Read<nint>(_InteractsAsOffset.Value));
         }
         set
         {
-            if (_InteractsAsOffset == -1) _InteractsAsOffset = Schema.GetOffset(0x5A9288DF488FC5DC);
-            Schema.SetString(_Handle, _InteractsAsOffset, value);
+            Schema.SetString(_Handle, _InteractsAsOffset.Value, value);
         }
     }
-    private static nint _InteractsWithOffset = -1;
+    internal static readonly LazySchema _InteractsWithOffset = new(0x5A9288DF84AB4214);
 
     public string InteractsWith
     {
         get
         {
-            if (_InteractsWithOffset == -1) _InteractsWithOffset = Schema.GetOffset(0x5A9288DF84AB4214);
-            return Schema.GetString(_Handle.Read<nint>(_InteractsWithOffset));
+            return Schema.GetString(_Handle.Read<nint>(_InteractsWithOffset.Value));
         }
         set
         {
-            if (_InteractsWithOffset == -1) _InteractsWithOffset = Schema.GetOffset(0x5A9288DF84AB4214);
-            Schema.SetString(_Handle, _InteractsWithOffset, value);
+            Schema.SetString(_Handle, _InteractsWithOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CCreditsImpl : CPointEntityImpl, CCredits
 {
     public CCreditsImpl(nint handle) : base(handle) { }
 
-    private static nint _OnCreditsDoneOffset = -1;
+    internal static readonly LazySchema _OnCreditsDoneOffset = new(0xF1224C0488A2DA7A);
 
     public ref CEntityIOOutput OnCreditsDone
     {
         get
         {
-            if (_OnCreditsDoneOffset == -1) _OnCreditsDoneOffset = Schema.GetOffset(0xF1224C0488A2DA7A);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCreditsDoneOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCreditsDoneOffset.Value);
         }
     }
-    private static nint _RolledOutroCreditsOffset = -1;
+    internal static readonly LazySchema _RolledOutroCreditsOffset = new(0xF1224C048E1511D4);
 
     public ref bool RolledOutroCredits
     {
         get
         {
-            if (_RolledOutroCreditsOffset == -1) _RolledOutroCreditsOffset = Schema.GetOffset(0xF1224C048E1511D4);
-            return ref _Handle.AsRef<bool>(_RolledOutroCreditsOffset);
+            return ref _Handle.AsRef<bool>(_RolledOutroCreditsOffset.Value);
         }
     }
-    private static nint _LogoLengthOffset = -1;
+    internal static readonly LazySchema _LogoLengthOffset = new(0xF1224C04D283492C);
 
     public ref float LogoLength
     {
         get
         {
-            if (_LogoLengthOffset == -1) _LogoLengthOffset = Schema.GetOffset(0xF1224C04D283492C);
-            return ref _Handle.AsRef<float>(_LogoLengthOffset);
+            return ref _Handle.AsRef<float>(_LogoLengthOffset.Value);
         }
     }
 

@@ -13,9 +13,9 @@ internal class CNETMsg_SpawnGroup_ManifestUpdateImpl : NetMessage<CNETMsg_SpawnG
     }
 
     public uint Spawngrouphandle
-    { get => Accessor.GetUInt32("spawngrouphandle"); set => Accessor.SetUInt32("spawngrouphandle", value); }
+    { get => Accessor.GetUInt32(1 /* spawngrouphandle */); set => Accessor.SetUInt32(1 /* spawngrouphandle */, value); }
     public byte[] Spawngroupmanifest
-    { get => Accessor.GetBytes("spawngroupmanifest"); set => Accessor.SetBytes("spawngroupmanifest", value); }
+    { get => Accessor.GetBytes(2 /* spawngroupmanifest */); set => Accessor.SetBytes(2 /* spawngroupmanifest */, value); }
     public bool Manifestincomplete
-    { get => Accessor.GetBool("manifestincomplete"); set => Accessor.SetBool("manifestincomplete", value); }
-}
+    { get => Accessor.GetBool(3 /* manifestincomplete */); set => Accessor.SetBool(3 /* manifestincomplete */, value); }
+}

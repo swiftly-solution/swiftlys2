@@ -13,25 +13,25 @@ internal class CSOItemCriteriaImpl : TypedProtobuf<CSOItemCriteria>, CSOItemCrit
     }
 
     public uint ItemLevel
-    { get => Accessor.GetUInt32("item_level"); set => Accessor.SetUInt32("item_level", value); }
+    { get => Accessor.GetUInt32(1 /* item_level */); set => Accessor.SetUInt32(1 /* item_level */, value); }
     public int ItemQuality
-    { get => Accessor.GetInt32("item_quality"); set => Accessor.SetInt32("item_quality", value); }
+    { get => Accessor.GetInt32(2 /* item_quality */); set => Accessor.SetInt32(2 /* item_quality */, value); }
     public bool ItemLevelSet
-    { get => Accessor.GetBool("item_level_set"); set => Accessor.SetBool("item_level_set", value); }
+    { get => Accessor.GetBool(3 /* item_level_set */); set => Accessor.SetBool(3 /* item_level_set */, value); }
     public bool ItemQualitySet
-    { get => Accessor.GetBool("item_quality_set"); set => Accessor.SetBool("item_quality_set", value); }
+    { get => Accessor.GetBool(4 /* item_quality_set */); set => Accessor.SetBool(4 /* item_quality_set */, value); }
     public uint InitialInventory
-    { get => Accessor.GetUInt32("initial_inventory"); set => Accessor.SetUInt32("initial_inventory", value); }
+    { get => Accessor.GetUInt32(5 /* initial_inventory */); set => Accessor.SetUInt32(5 /* initial_inventory */, value); }
     public uint InitialQuantity
-    { get => Accessor.GetUInt32("initial_quantity"); set => Accessor.SetUInt32("initial_quantity", value); }
+    { get => Accessor.GetUInt32(6 /* initial_quantity */); set => Accessor.SetUInt32(6 /* initial_quantity */, value); }
     public bool IgnoreEnabledFlag
-    { get => Accessor.GetBool("ignore_enabled_flag"); set => Accessor.SetBool("ignore_enabled_flag", value); }
+    { get => Accessor.GetBool(8 /* ignore_enabled_flag */); set => Accessor.SetBool(8 /* ignore_enabled_flag */, value); }
     public IProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition> Conditions
-    { get => new ProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition>(Accessor, "conditions"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition>(Accessor, 9 /* conditions */); }
     public int ItemRarity
-    { get => Accessor.GetInt32("item_rarity"); set => Accessor.SetInt32("item_rarity", value); }
+    { get => Accessor.GetInt32(10 /* item_rarity */); set => Accessor.SetInt32(10 /* item_rarity */, value); }
     public bool ItemRaritySet
-    { get => Accessor.GetBool("item_rarity_set"); set => Accessor.SetBool("item_rarity_set", value); }
+    { get => Accessor.GetBool(11 /* item_rarity_set */); set => Accessor.SetBool(11 /* item_rarity_set */, value); }
     public bool RecentOnly
-    { get => Accessor.GetBool("recent_only"); set => Accessor.SetBool("recent_only", value); }
-}
+    { get => Accessor.GetBool(12 /* recent_only */); set => Accessor.SetBool(12 /* recent_only */, value); }
+}

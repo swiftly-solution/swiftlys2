@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocSelectorBaseNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocSelectorBaseNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionLabelsOffset = -1;
+    internal static readonly LazySchema _OptionLabelsOffset = new(0x85888F6DD071C433);
 
     public ref CUtlVector<CUtlString> OptionLabels
     {
         get
         {
-            if (_OptionLabelsOffset == -1) _OptionLabelsOffset = Schema.GetOffset(0x85888F6DD071C433);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OptionLabelsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OptionLabelsOffset.Value);
         }
     }
 

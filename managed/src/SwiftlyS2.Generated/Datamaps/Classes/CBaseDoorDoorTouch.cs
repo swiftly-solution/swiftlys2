@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseDoorDoorTouch()
     {
-        CBaseDoorDoorTouchHookGuid = CBaseDoorDoorTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseDoorDoorTouchPipeline(a1, () => next()(a1)));
+        CBaseDoorDoorTouchHookGuid = CBaseDoorDoorTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseDoorDoorTouchPipeline(a1, next));
         return CBaseDoorDoorTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseDoorDoorTouchPipeline(nint a1, Action callOriginal)
+    private static void CBaseDoorDoorTouchPipeline(nint a1, Func<CBaseDoorDoorTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseDoor>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseDoor ?? Helper.AsSchema<CBaseDoor>(a1);
 
             var preCtx = new CBaseDoorDoorTouchPreContext { SchemaObject = schemaObject };
             InvokeCBaseDoorDoorTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseDoorDoorTouchPostContext { SchemaObject = schemaObject };
             InvokeCBaseDoorDoorTouchPost(ref postCtx);

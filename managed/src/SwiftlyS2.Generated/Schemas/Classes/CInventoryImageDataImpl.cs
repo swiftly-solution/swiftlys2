@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,41 +17,37 @@ internal partial class CInventoryImageDataImpl : SchemaClass, CInventoryImageDat
 {
     public CInventoryImageDataImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeTypeOffset = -1;
+    internal static readonly LazySchema _NodeTypeOffset = new(0xC07EF69336BB8131);
 
     public ref InventoryNodeType_t NodeType
     {
         get
         {
-            if (_NodeTypeOffset == -1) _NodeTypeOffset = Schema.GetOffset(0xC07EF69336BB8131);
-            return ref _Handle.AsRef<InventoryNodeType_t>(_NodeTypeOffset);
+            return ref _Handle.AsRef<InventoryNodeType_t>(_NodeTypeOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xC07EF6938D39BDE6);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xC07EF6938D39BDE6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xC07EF6938D39BDE6);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _Inventory_image_dataOffset = -1;
+    internal static readonly LazySchema _Inventory_image_dataOffset = new(0xC07EF6932AA67AC6);
     private inv_image_data_tImpl? _Inventory_image_dataInstance;
 
     public inv_image_data_t Inventory_image_data
     {
         get
         {
-            if (_Inventory_image_dataOffset == -1) _Inventory_image_dataOffset = Schema.GetOffset(0xC07EF6932AA67AC6);
             var instance = _Inventory_image_dataInstance ??= new inv_image_data_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _Inventory_image_dataOffset);
+            instance.DangerousSetHandle(_Handle + _Inventory_image_dataOffset.Value);
             return instance;
         }
     }

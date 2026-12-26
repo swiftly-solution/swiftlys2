@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class EventClientPostOutput_tImpl : SchemaClass, EventClientPos
 {
     public EventClientPostOutput_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopStateOffset = -1;
+    internal static readonly LazySchema _LoopStateOffset = new(0x98578A18F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
     {
         get
         {
-            if (_LoopStateOffset == -1) _LoopStateOffset = Schema.GetOffset(0x98578A18F928A2EC);
             var instance = _LoopStateInstance ??= new EngineLoopState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LoopStateOffset);
+            instance.DangerousSetHandle(_Handle + _LoopStateOffset.Value);
             return instance;
         }
     }
-    private static nint _RenderTimeOffset = -1;
+    internal static readonly LazySchema _RenderTimeOffset = new(0x98578A183C2AE65A);
 
     public ref double RenderTime
     {
         get
         {
-            if (_RenderTimeOffset == -1) _RenderTimeOffset = Schema.GetOffset(0x98578A183C2AE65A);
-            return ref _Handle.AsRef<double>(_RenderTimeOffset);
+            return ref _Handle.AsRef<double>(_RenderTimeOffset.Value);
         }
     }
-    private static nint _RenderFrameTimeOffset = -1;
+    internal static readonly LazySchema _RenderFrameTimeOffset = new(0x98578A18F2FB2D81);
 
     public ref float RenderFrameTime
     {
         get
         {
-            if (_RenderFrameTimeOffset == -1) _RenderFrameTimeOffset = Schema.GetOffset(0x98578A18F2FB2D81);
-            return ref _Handle.AsRef<float>(_RenderFrameTimeOffset);
+            return ref _Handle.AsRef<float>(_RenderFrameTimeOffset.Value);
         }
     }
-    private static nint _RenderFrameTimeUnboundedOffset = -1;
+    internal static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0x98578A18735692FF);
 
     public ref float RenderFrameTimeUnbounded
     {
         get
         {
-            if (_RenderFrameTimeUnboundedOffset == -1) _RenderFrameTimeUnboundedOffset = Schema.GetOffset(0x98578A18735692FF);
-            return ref _Handle.AsRef<float>(_RenderFrameTimeUnboundedOffset);
+            return ref _Handle.AsRef<float>(_RenderFrameTimeUnboundedOffset.Value);
         }
     }
-    private static nint _RenderOnlyOffset = -1;
+    internal static readonly LazySchema _RenderOnlyOffset = new(0x98578A18E274559F);
 
     public ref bool RenderOnly
     {
         get
         {
-            if (_RenderOnlyOffset == -1) _RenderOnlyOffset = Schema.GetOffset(0x98578A18E274559F);
-            return ref _Handle.AsRef<bool>(_RenderOnlyOffset);
+            return ref _Handle.AsRef<bool>(_RenderOnlyOffset.Value);
         }
     }
 

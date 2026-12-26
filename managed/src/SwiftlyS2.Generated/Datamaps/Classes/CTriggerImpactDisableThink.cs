@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerImpactDisableThink()
     {
-        CTriggerImpactDisableThinkHookGuid = CTriggerImpactDisableThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerImpactDisableThinkPipeline(a1, () => next()(a1)));
+        CTriggerImpactDisableThinkHookGuid = CTriggerImpactDisableThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerImpactDisableThinkPipeline(a1, next));
         return CTriggerImpactDisableThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerImpactDisableThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerImpactDisableThinkPipeline(nint a1, Func<CTriggerImpactDisableThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerImpact>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerImpact ?? Helper.AsSchema<CTriggerImpact>(a1);
 
             var preCtx = new CTriggerImpactDisableThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerImpactDisableThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerImpactDisableThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerImpactDisableThinkPost(ref postCtx);

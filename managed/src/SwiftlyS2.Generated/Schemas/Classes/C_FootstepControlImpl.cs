@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class C_FootstepControlImpl : C_BaseTriggerImpl, C_FootstepCont
 {
     public C_FootstepControlImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceOffset = -1;
+    internal static readonly LazySchema _SourceOffset = new(0x3E3103D6D0835C78);
 
     public string Source
     {
         get
         {
-            if (_SourceOffset == -1) _SourceOffset = Schema.GetOffset(0x3E3103D6D0835C78);
-            return Schema.GetString(_Handle.Read<nint>(_SourceOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SourceOffset.Value));
         }
         set
         {
-            if (_SourceOffset == -1) _SourceOffset = Schema.GetOffset(0x3E3103D6D0835C78);
-            Schema.SetString(_Handle, _SourceOffset, value);
+            Schema.SetString(_Handle, _SourceOffset.Value, value);
         }
     }
-    private static nint _DestinationOffset = -1;
+    internal static readonly LazySchema _DestinationOffset = new(0x3E3103D66E5C12DF);
 
     public string Destination
     {
         get
         {
-            if (_DestinationOffset == -1) _DestinationOffset = Schema.GetOffset(0x3E3103D66E5C12DF);
-            return Schema.GetString(_Handle.Read<nint>(_DestinationOffset));
+            return Schema.GetString(_Handle.Read<nint>(_DestinationOffset.Value));
         }
         set
         {
-            if (_DestinationOffset == -1) _DestinationOffset = Schema.GetOffset(0x3E3103D66E5C12DF);
-            Schema.SetString(_Handle, _DestinationOffset, value);
+            Schema.SetString(_Handle, _DestinationOffset.Value, value);
         }
     }
 

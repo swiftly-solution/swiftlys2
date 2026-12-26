@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCAmbientGenericRampThink()
     {
-        CAmbientGenericRampThinkHookGuid = CAmbientGenericRampThinkGetUnmanagedFunction().AddHook(next => (a1) => CAmbientGenericRampThinkPipeline(a1, () => next()(a1)));
+        CAmbientGenericRampThinkHookGuid = CAmbientGenericRampThinkGetUnmanagedFunction().AddHook(next => (a1) => CAmbientGenericRampThinkPipeline(a1, next));
         return CAmbientGenericRampThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CAmbientGenericRampThinkPipeline(nint a1, Action callOriginal)
+    private static void CAmbientGenericRampThinkPipeline(nint a1, Func<CAmbientGenericRampThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CAmbientGeneric>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CAmbientGeneric ?? Helper.AsSchema<CAmbientGeneric>(a1);
 
             var preCtx = new CAmbientGenericRampThinkPreContext { SchemaObject = schemaObject };
             InvokeCAmbientGenericRampThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CAmbientGenericRampThinkPostContext { SchemaObject = schemaObject };
             InvokeCAmbientGenericRampThinkPost(ref postCtx);

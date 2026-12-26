@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,57 @@ internal partial class CAnimGraphDoc_NodeStateTransitionImpl : CAnimGraphDoc_Sta
 {
     public CAnimGraphDoc_NodeStateTransitionImpl(nint handle) : base(handle) { }
 
-    private static nint _BlendDurationOffset = -1;
+    internal static readonly LazySchema _BlendDurationOffset = new(0xEC298304BC9B1228);
     private CFloatAnimValueImpl? _BlendDurationInstance;
 
     public CFloatAnimValue BlendDuration
     {
         get
         {
-            if (_BlendDurationOffset == -1) _BlendDurationOffset = Schema.GetOffset(0xEC298304BC9B1228);
             var instance = _BlendDurationInstance ??= new CFloatAnimValueImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendDurationOffset);
+            instance.DangerousSetHandle(_Handle + _BlendDurationOffset.Value);
             return instance;
         }
     }
-    private static nint _ResetOffset = -1;
+    internal static readonly LazySchema _ResetOffset = new(0xEC298304F99F9AA0);
 
     public ref bool Reset
     {
         get
         {
-            if (_ResetOffset == -1) _ResetOffset = Schema.GetOffset(0xEC298304F99F9AA0);
-            return ref _Handle.AsRef<bool>(_ResetOffset);
+            return ref _Handle.AsRef<bool>(_ResetOffset.Value);
         }
     }
-    private static nint _ResetCycleOptionOffset = -1;
+    internal static readonly LazySchema _ResetCycleOptionOffset = new(0xEC298304A597A1E3);
 
     public ref ResetCycleOption ResetCycleOption
     {
         get
         {
-            if (_ResetCycleOptionOffset == -1) _ResetCycleOptionOffset = Schema.GetOffset(0xEC298304A597A1E3);
-            return ref _Handle.AsRef<ResetCycleOption>(_ResetCycleOptionOffset);
+            return ref _Handle.AsRef<ResetCycleOption>(_ResetCycleOptionOffset.Value);
         }
     }
-    private static nint _FixedCycleValueOffset = -1;
+    internal static readonly LazySchema _FixedCycleValueOffset = new(0xEC29830484BF5B40);
     private CFloatAnimValueImpl? _FixedCycleValueInstance;
 
     public CFloatAnimValue FixedCycleValue
     {
         get
         {
-            if (_FixedCycleValueOffset == -1) _FixedCycleValueOffset = Schema.GetOffset(0xEC29830484BF5B40);
             var instance = _FixedCycleValueInstance ??= new CFloatAnimValueImpl(0);
-            instance.DangerousSetHandle(_Handle + _FixedCycleValueOffset);
+            instance.DangerousSetHandle(_Handle + _FixedCycleValueOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendCurveOffset = -1;
+    internal static readonly LazySchema _BlendCurveOffset = new(0xEC29830491978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve
     {
         get
         {
-            if (_BlendCurveOffset == -1) _BlendCurveOffset = Schema.GetOffset(0xEC29830491978183);
             var instance = _BlendCurveInstance ??= new CBlendCurveImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendCurveOffset);
+            instance.DangerousSetHandle(_Handle + _BlendCurveOffset.Value);
             return instance;
         }
     }

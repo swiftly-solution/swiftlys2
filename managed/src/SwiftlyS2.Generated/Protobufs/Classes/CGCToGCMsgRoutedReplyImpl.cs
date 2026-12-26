@@ -13,7 +13,7 @@ internal class CGCToGCMsgRoutedReplyImpl : TypedProtobuf<CGCToGCMsgRoutedReply>,
     }
 
     public uint MsgType
-    { get => Accessor.GetUInt32("msg_type"); set => Accessor.SetUInt32("msg_type", value); }
+    { get => Accessor.GetUInt32(1 /* msg_type */); set => Accessor.SetUInt32(1 /* msg_type */, value); }
     public byte[] NetMessage
-    { get => Accessor.GetBytes("net_message"); set => Accessor.SetBytes("net_message", value); }
-}
+    { get => Accessor.GetBytes(2 /* net_message */); set => Accessor.SetBytes(2 /* net_message */, value); }
+}

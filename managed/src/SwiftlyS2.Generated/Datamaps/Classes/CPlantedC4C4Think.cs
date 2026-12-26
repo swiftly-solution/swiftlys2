@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPlantedC4C4Think()
     {
-        CPlantedC4C4ThinkHookGuid = CPlantedC4C4ThinkGetUnmanagedFunction().AddHook(next => (a1) => CPlantedC4C4ThinkPipeline(a1, () => next()(a1)));
+        CPlantedC4C4ThinkHookGuid = CPlantedC4C4ThinkGetUnmanagedFunction().AddHook(next => (a1) => CPlantedC4C4ThinkPipeline(a1, next));
         return CPlantedC4C4ThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPlantedC4C4ThinkPipeline(nint a1, Action callOriginal)
+    private static void CPlantedC4C4ThinkPipeline(nint a1, Func<CPlantedC4C4ThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPlantedC4>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPlantedC4 ?? Helper.AsSchema<CPlantedC4>(a1);
 
             var preCtx = new CPlantedC4C4ThinkPreContext { SchemaObject = schemaObject };
             InvokeCPlantedC4C4ThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPlantedC4C4ThinkPostContext { SchemaObject = schemaObject };
             InvokeCPlantedC4C4ThinkPost(ref postCtx);

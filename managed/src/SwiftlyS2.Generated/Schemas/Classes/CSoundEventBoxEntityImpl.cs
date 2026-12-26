@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CSoundEventBoxEntityImpl : CSoundEventMultiPointEntityImp
 {
     public CSoundEventBoxEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _BoxEntitiesOffset = -1;
+    internal static readonly LazySchema _BoxEntitiesOffset = new(0x4082DF6F27B5A8E5);
     private SchemaStringFixedArray? _BoxEntitiesInstance;
 
     public ISchemaStringFixedArray BoxEntities
     {
         get
         {
-            if (_BoxEntitiesOffset == -1) _BoxEntitiesOffset = Schema.GetOffset(0x4082DF6F27B5A8E5);
-            var instance = _BoxEntitiesInstance ??= new SchemaStringFixedArray(0, 0x4082DF6F27B5A8E5, 16, 8, 8);
-            instance.DangerousSetHandle(_Handle + _BoxEntitiesOffset);
+            var instance = _BoxEntitiesInstance ??= new SchemaStringFixedArray(0, 16, 8, 8);
+            instance.DangerousSetHandle(_Handle + _BoxEntitiesOffset.Value);
             return instance;
         }
     }
-    private static nint _BoxHelpersNetworkedOffset = -1;
+    internal static readonly LazySchema _BoxHelpersNetworkedOffset = new(0x4082DF6F0010FE06);
 
     public ref CUtlVector<SoundeventBoxHelperNetworked_t> BoxHelpersNetworked
     {
         get
         {
-            if (_BoxHelpersNetworkedOffset == -1) _BoxHelpersNetworkedOffset = Schema.GetOffset(0x4082DF6F0010FE06);
-            return ref _Handle.AsRef<CUtlVector<SoundeventBoxHelperNetworked_t>>(_BoxHelpersNetworkedOffset);
+            return ref _Handle.AsRef<CUtlVector<SoundeventBoxHelperNetworked_t>>(_BoxHelpersNetworkedOffset.Value);
         }
     }
 

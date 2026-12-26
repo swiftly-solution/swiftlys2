@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
 {
     public C_OP_UpdateLightSourceImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorTintOffset = -1;
+    internal static readonly LazySchema _ColorTintOffset = new(0x6611EEDD569A6EA9);
 
     public ref Color ColorTint
     {
         get
         {
-            if (_ColorTintOffset == -1) _ColorTintOffset = Schema.GetOffset(0x6611EEDD569A6EA9);
-            return ref _Handle.AsRef<Color>(_ColorTintOffset);
+            return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static nint _BrightnessScaleOffset = -1;
+    internal static readonly LazySchema _BrightnessScaleOffset = new(0x6611EEDD5EFC3AAE);
 
     public ref float BrightnessScale
     {
         get
         {
-            if (_BrightnessScaleOffset == -1) _BrightnessScaleOffset = Schema.GetOffset(0x6611EEDD5EFC3AAE);
-            return ref _Handle.AsRef<float>(_BrightnessScaleOffset);
+            return ref _Handle.AsRef<float>(_BrightnessScaleOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x6611EEDDA7A20159);
 
     public ref float RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x6611EEDDA7A20159);
-            return ref _Handle.AsRef<float>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static nint _MinimumLightingRadiusOffset = -1;
+    internal static readonly LazySchema _MinimumLightingRadiusOffset = new(0x6611EEDD946ABF7B);
 
     public ref float MinimumLightingRadius
     {
         get
         {
-            if (_MinimumLightingRadiusOffset == -1) _MinimumLightingRadiusOffset = Schema.GetOffset(0x6611EEDD946ABF7B);
-            return ref _Handle.AsRef<float>(_MinimumLightingRadiusOffset);
+            return ref _Handle.AsRef<float>(_MinimumLightingRadiusOffset.Value);
         }
     }
-    private static nint _MaximumLightingRadiusOffset = -1;
+    internal static readonly LazySchema _MaximumLightingRadiusOffset = new(0x6611EEDD8804B57D);
 
     public ref float MaximumLightingRadius
     {
         get
         {
-            if (_MaximumLightingRadiusOffset == -1) _MaximumLightingRadiusOffset = Schema.GetOffset(0x6611EEDD8804B57D);
-            return ref _Handle.AsRef<float>(_MaximumLightingRadiusOffset);
+            return ref _Handle.AsRef<float>(_MaximumLightingRadiusOffset.Value);
         }
     }
-    private static nint _PositionDampingConstantOffset = -1;
+    internal static readonly LazySchema _PositionDampingConstantOffset = new(0x6611EEDD074C2A6A);
 
     public ref float PositionDampingConstant
     {
         get
         {
-            if (_PositionDampingConstantOffset == -1) _PositionDampingConstantOffset = Schema.GetOffset(0x6611EEDD074C2A6A);
-            return ref _Handle.AsRef<float>(_PositionDampingConstantOffset);
+            return ref _Handle.AsRef<float>(_PositionDampingConstantOffset.Value);
         }
     }
 

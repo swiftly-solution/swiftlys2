@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CBreakableStageHelperImpl : SchemaClass, CBreakableStageH
 {
     public CBreakableStageHelperImpl(nint handle) : base(handle) { }
 
-    private static nint _CurrentStageOffset = -1;
+    internal static readonly LazySchema _CurrentStageOffset = new(0xF3B3D901E6644458);
 
     public ref int CurrentStage
     {
         get
         {
-            if (_CurrentStageOffset == -1) _CurrentStageOffset = Schema.GetOffset(0xF3B3D901E6644458);
-            return ref _Handle.AsRef<int>(_CurrentStageOffset);
+            return ref _Handle.AsRef<int>(_CurrentStageOffset.Value);
         }
     }
-    private static nint _StageCountOffset = -1;
+    internal static readonly LazySchema _StageCountOffset = new(0xF3B3D901117B2130);
 
     public ref int StageCount
     {
         get
         {
-            if (_StageCountOffset == -1) _StageCountOffset = Schema.GetOffset(0xF3B3D901117B2130);
-            return ref _Handle.AsRef<int>(_StageCountOffset);
+            return ref _Handle.AsRef<int>(_StageCountOffset.Value);
         }
     }
 

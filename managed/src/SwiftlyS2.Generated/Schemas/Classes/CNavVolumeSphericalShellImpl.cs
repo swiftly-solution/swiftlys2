@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNavVolumeSphericalShellImpl : CNavVolumeSphereImpl, CNav
 {
     public CNavVolumeSphericalShellImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusInnerOffset = -1;
+    internal static readonly LazySchema _RadiusInnerOffset = new(0x8AC7FC7A5D85234F);
 
     public ref float RadiusInner
     {
         get
         {
-            if (_RadiusInnerOffset == -1) _RadiusInnerOffset = Schema.GetOffset(0x8AC7FC7A5D85234F);
-            return ref _Handle.AsRef<float>(_RadiusInnerOffset);
+            return ref _Handle.AsRef<float>(_RadiusInnerOffset.Value);
         }
     }
 

@@ -13,5 +13,5 @@ internal class CCLCMsg_CmdKeyValuesImpl : NetMessage<CCLCMsg_CmdKeyValues>, CCLC
     }
 
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(1 /* data */); set => Accessor.SetBytes(1 /* data */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,71 +17,64 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
 {
     public CMotionAnalysisSettingsImpl(nint handle) : base(handle) { }
 
-    private static nint _DescriptionOffset = -1;
+    internal static readonly LazySchema _DescriptionOffset = new(0xC14D070F678744E9);
 
     public string Description
     {
         get
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xC14D070F678744E9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset.Value));
         }
         set
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xC14D070F678744E9);
-            Schema.SetCUtlString(_Handle, _DescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static nint _LinearThresholdSlowOffset = -1;
+    internal static readonly LazySchema _LinearThresholdSlowOffset = new(0xC14D070FC0566A80);
 
     public ref float LinearThresholdSlow
     {
         get
         {
-            if (_LinearThresholdSlowOffset == -1) _LinearThresholdSlowOffset = Schema.GetOffset(0xC14D070FC0566A80);
-            return ref _Handle.AsRef<float>(_LinearThresholdSlowOffset);
+            return ref _Handle.AsRef<float>(_LinearThresholdSlowOffset.Value);
         }
     }
-    private static nint _LinearThresholdStoppedOffset = -1;
+    internal static readonly LazySchema _LinearThresholdStoppedOffset = new(0xC14D070FEB2E8716);
 
     public ref float LinearThresholdStopped
     {
         get
         {
-            if (_LinearThresholdStoppedOffset == -1) _LinearThresholdStoppedOffset = Schema.GetOffset(0xC14D070FEB2E8716);
-            return ref _Handle.AsRef<float>(_LinearThresholdStoppedOffset);
+            return ref _Handle.AsRef<float>(_LinearThresholdStoppedOffset.Value);
         }
     }
-    private static nint _AngularThresholdSlowOffset = -1;
+    internal static readonly LazySchema _AngularThresholdSlowOffset = new(0xC14D070FF184D287);
 
     public ref float AngularThresholdSlow
     {
         get
         {
-            if (_AngularThresholdSlowOffset == -1) _AngularThresholdSlowOffset = Schema.GetOffset(0xC14D070FF184D287);
-            return ref _Handle.AsRef<float>(_AngularThresholdSlowOffset);
+            return ref _Handle.AsRef<float>(_AngularThresholdSlowOffset.Value);
         }
     }
-    private static nint _AngularThresholdStoppedOffset = -1;
+    internal static readonly LazySchema _AngularThresholdStoppedOffset = new(0xC14D070FF5DD6983);
 
     public ref float AngularThresholdStopped
     {
         get
         {
-            if (_AngularThresholdStoppedOffset == -1) _AngularThresholdStoppedOffset = Schema.GetOffset(0xC14D070FF5DD6983);
-            return ref _Handle.AsRef<float>(_AngularThresholdStoppedOffset);
+            return ref _Handle.AsRef<float>(_AngularThresholdStoppedOffset.Value);
         }
     }
-    private static nint _FeetOffset = -1;
+    internal static readonly LazySchema _FeetOffset = new(0xC14D070FF8E463D5);
     private SchemaUntypedField? _FeetInstance;
 
     public SchemaUntypedField Feet
     {
         get
         {
-            if (_FeetOffset == -1) _FeetOffset = Schema.GetOffset(0xC14D070FF8E463D5);
             var instance = _FeetInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _FeetOffset);
+            instance.DangerousSetHandle(_Handle + _FeetOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CCompositeMaterialEditorDocImpl : SchemaClass, CComposite
 {
     public CCompositeMaterialEditorDocImpl(nint handle) : base(handle) { }
 
-    private static nint _VersionOffset = -1;
+    internal static readonly LazySchema _VersionOffset = new(0xEF8ED7DDB0AB8B1B);
 
     public ref int Version
     {
         get
         {
-            if (_VersionOffset == -1) _VersionOffset = Schema.GetOffset(0xEF8ED7DDB0AB8B1B);
-            return ref _Handle.AsRef<int>(_VersionOffset);
+            return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
-    private static nint _PointsOffset = -1;
+    internal static readonly LazySchema _PointsOffset = new(0xEF8ED7DD2B362046);
 
     public ref CUtlVector<CompositeMaterialEditorPoint_t> Points
     {
         get
         {
-            if (_PointsOffset == -1) _PointsOffset = Schema.GetOffset(0xEF8ED7DD2B362046);
-            return ref _Handle.AsRef<CUtlVector<CompositeMaterialEditorPoint_t>>(_PointsOffset);
+            return ref _Handle.AsRef<CUtlVector<CompositeMaterialEditorPoint_t>>(_PointsOffset.Value);
         }
     }
-    private static nint _KVthumbnailOffset = -1;
+    internal static readonly LazySchema _KVthumbnailOffset = new(0xEF8ED7DDAE646E40);
     private SchemaUntypedField? _KVthumbnailInstance;
 
     public SchemaUntypedField KVthumbnail
     {
         get
         {
-            if (_KVthumbnailOffset == -1) _KVthumbnailOffset = Schema.GetOffset(0xEF8ED7DDAE646E40);
             var instance = _KVthumbnailInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _KVthumbnailOffset);
+            instance.DangerousSetHandle(_Handle + _KVthumbnailOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,144 +17,130 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
 {
     public CRenderGroomImpl(nint handle) : base(handle) { }
 
-    private static nint _HairsOffset = -1;
+    internal static readonly LazySchema _HairsOffset = new(0xC3F698B4E7C4901E);
 
     public ref CUtlVector<RenderHairStrandInfo_t> Hairs
     {
         get
         {
-            if (_HairsOffset == -1) _HairsOffset = Schema.GetOffset(0xC3F698B4E7C4901E);
-            return ref _Handle.AsRef<CUtlVector<RenderHairStrandInfo_t>>(_HairsOffset);
+            return ref _Handle.AsRef<CUtlVector<RenderHairStrandInfo_t>>(_HairsOffset.Value);
         }
     }
-    private static nint _HairPositionOffsetsOffset = -1;
+    internal static readonly LazySchema _HairPositionOffsetsOffset = new(0xC3F698B40BA9FF3E);
 
     public ref CUtlVector<uint> HairPositionOffsets
     {
         get
         {
-            if (_HairPositionOffsetsOffset == -1) _HairPositionOffsetsOffset = Schema.GetOffset(0xC3F698B40BA9FF3E);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_HairPositionOffsetsOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_HairPositionOffsetsOffset.Value);
         }
     }
-    private static nint _SimParamsMatOffset = -1;
+    internal static readonly LazySchema _SimParamsMatOffset = new(0xC3F698B4E9EE5886);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SimParamsMat
     {
         get
         {
-            if (_SimParamsMatOffset == -1) _SimParamsMatOffset = Schema.GetOffset(0xC3F698B4E9EE5886);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SimParamsMatOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SimParamsMatOffset.Value);
         }
     }
-    private static nint _StrandSegmentCountHistOffset = -1;
+    internal static readonly LazySchema _StrandSegmentCountHistOffset = new(0xC3F698B4D2E373B9);
 
     public ref CUtlVector<int> StrandSegmentCountHist
     {
         get
         {
-            if (_StrandSegmentCountHistOffset == -1) _StrandSegmentCountHistOffset = Schema.GetOffset(0xC3F698B4D2E373B9);
-            return ref _Handle.AsRef<CUtlVector<int>>(_StrandSegmentCountHistOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_StrandSegmentCountHistOffset.Value);
         }
     }
-    private static nint _MaxSegmentsPerHairStrandOffset = -1;
+    internal static readonly LazySchema _MaxSegmentsPerHairStrandOffset = new(0xC3F698B43675C4E2);
 
     public ref int MaxSegmentsPerHairStrand
     {
         get
         {
-            if (_MaxSegmentsPerHairStrandOffset == -1) _MaxSegmentsPerHairStrandOffset = Schema.GetOffset(0xC3F698B43675C4E2);
-            return ref _Handle.AsRef<int>(_MaxSegmentsPerHairStrandOffset);
+            return ref _Handle.AsRef<int>(_MaxSegmentsPerHairStrandOffset.Value);
         }
     }
-    private static nint _GuideHairCountOffset = -1;
+    internal static readonly LazySchema _GuideHairCountOffset = new(0xC3F698B41D073EAE);
 
     public ref int GuideHairCount
     {
         get
         {
-            if (_GuideHairCountOffset == -1) _GuideHairCountOffset = Schema.GetOffset(0xC3F698B41D073EAE);
-            return ref _Handle.AsRef<int>(_GuideHairCountOffset);
+            return ref _Handle.AsRef<int>(_GuideHairCountOffset.Value);
         }
     }
-    private static nint _HairCountOffset = -1;
+    internal static readonly LazySchema _HairCountOffset = new(0xC3F698B498FBF2A4);
 
     public ref int HairCount
     {
         get
         {
-            if (_HairCountOffset == -1) _HairCountOffset = Schema.GetOffset(0xC3F698B498FBF2A4);
-            return ref _Handle.AsRef<int>(_HairCountOffset);
+            return ref _Handle.AsRef<int>(_HairCountOffset.Value);
         }
     }
-    private static nint _TotalVertexCountOffset = -1;
+    internal static readonly LazySchema _TotalVertexCountOffset = new(0xC3F698B40CA035E2);
 
     public ref int TotalVertexCount
     {
         get
         {
-            if (_TotalVertexCountOffset == -1) _TotalVertexCountOffset = Schema.GetOffset(0xC3F698B40CA035E2);
-            return ref _Handle.AsRef<int>(_TotalVertexCountOffset);
+            return ref _Handle.AsRef<int>(_TotalVertexCountOffset.Value);
         }
     }
-    private static nint _TotalSegmentCountOffset = -1;
+    internal static readonly LazySchema _TotalSegmentCountOffset = new(0xC3F698B4AE009BD1);
 
     public ref int TotalSegmentCount
     {
         get
         {
-            if (_TotalSegmentCountOffset == -1) _TotalSegmentCountOffset = Schema.GetOffset(0xC3F698B4AE009BD1);
-            return ref _Handle.AsRef<int>(_TotalSegmentCountOffset);
+            return ref _Handle.AsRef<int>(_TotalSegmentCountOffset.Value);
         }
     }
-    private static nint _GroomGroupIDOffset = -1;
+    internal static readonly LazySchema _GroomGroupIDOffset = new(0xC3F698B4AD482815);
 
     public ref int GroomGroupID
     {
         get
         {
-            if (_GroomGroupIDOffset == -1) _GroomGroupIDOffset = Schema.GetOffset(0xC3F698B4AD482815);
-            return ref _Handle.AsRef<int>(_GroomGroupIDOffset);
+            return ref _Handle.AsRef<int>(_GroomGroupIDOffset.Value);
         }
     }
-    private static nint _AttachBoneIdxOffset = -1;
+    internal static readonly LazySchema _AttachBoneIdxOffset = new(0xC3F698B4466DE8A1);
 
     public ref int AttachBoneIdx
     {
         get
         {
-            if (_AttachBoneIdxOffset == -1) _AttachBoneIdxOffset = Schema.GetOffset(0xC3F698B4466DE8A1);
-            return ref _Handle.AsRef<int>(_AttachBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_AttachBoneIdxOffset.Value);
         }
     }
-    private static nint _AttachMeshIdxOffset = -1;
+    internal static readonly LazySchema _AttachMeshIdxOffset = new(0xC3F698B4ABA5B148);
 
     public ref int AttachMeshIdx
     {
         get
         {
-            if (_AttachMeshIdxOffset == -1) _AttachMeshIdxOffset = Schema.GetOffset(0xC3F698B4ABA5B148);
-            return ref _Handle.AsRef<int>(_AttachMeshIdxOffset);
+            return ref _Handle.AsRef<int>(_AttachMeshIdxOffset.Value);
         }
     }
-    private static nint _AttachMeshDrawCallIdxOffset = -1;
+    internal static readonly LazySchema _AttachMeshDrawCallIdxOffset = new(0xC3F698B4E3082962);
 
     public ref int AttachMeshDrawCallIdx
     {
         get
         {
-            if (_AttachMeshDrawCallIdxOffset == -1) _AttachMeshDrawCallIdxOffset = Schema.GetOffset(0xC3F698B4E3082962);
-            return ref _Handle.AsRef<int>(_AttachMeshDrawCallIdxOffset);
+            return ref _Handle.AsRef<int>(_AttachMeshDrawCallIdxOffset.Value);
         }
     }
-    private static nint _EnableSimulationOffset = -1;
+    internal static readonly LazySchema _EnableSimulationOffset = new(0xC3F698B4AC53FD21);
 
     public ref bool EnableSimulation
     {
         get
         {
-            if (_EnableSimulationOffset == -1) _EnableSimulationOffset = Schema.GetOffset(0xC3F698B4AC53FD21);
-            return ref _Handle.AsRef<bool>(_EnableSimulationOffset);
+            return ref _Handle.AsRef<bool>(_EnableSimulationOffset.Value);
         }
     }
 

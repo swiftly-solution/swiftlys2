@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBarnLightThink_ApplyLightStylesToTargets()
     {
-        CBarnLightThink_ApplyLightStylesToTargetsHookGuid = CBarnLightThink_ApplyLightStylesToTargetsGetUnmanagedFunction().AddHook(next => (a1) => CBarnLightThink_ApplyLightStylesToTargetsPipeline(a1, () => next()(a1)));
+        CBarnLightThink_ApplyLightStylesToTargetsHookGuid = CBarnLightThink_ApplyLightStylesToTargetsGetUnmanagedFunction().AddHook(next => (a1) => CBarnLightThink_ApplyLightStylesToTargetsPipeline(a1, next));
         return CBarnLightThink_ApplyLightStylesToTargetsHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBarnLightThink_ApplyLightStylesToTargetsPipeline(nint a1, Action callOriginal)
+    private static void CBarnLightThink_ApplyLightStylesToTargetsPipeline(nint a1, Func<CBarnLightThink_ApplyLightStylesToTargetsDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBarnLight>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBarnLight ?? Helper.AsSchema<CBarnLight>(a1);
 
             var preCtx = new CBarnLightThink_ApplyLightStylesToTargetsPreContext { SchemaObject = schemaObject };
             InvokeCBarnLightThink_ApplyLightStylesToTargetsPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBarnLightThink_ApplyLightStylesToTargetsPostContext { SchemaObject = schemaObject };
             InvokeCBarnLightThink_ApplyLightStylesToTargetsPost(ref postCtx);

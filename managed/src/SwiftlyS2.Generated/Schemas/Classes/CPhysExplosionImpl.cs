@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,134 +17,120 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
 {
     public CPhysExplosionImpl(nint handle) : base(handle) { }
 
-    private static nint _ExplodeOnSpawnOffset = -1;
+    internal static readonly LazySchema _ExplodeOnSpawnOffset = new(0xACEBD741D4BEFD5A);
 
     public ref bool ExplodeOnSpawn
     {
         get
         {
-            if (_ExplodeOnSpawnOffset == -1) _ExplodeOnSpawnOffset = Schema.GetOffset(0xACEBD741D4BEFD5A);
-            return ref _Handle.AsRef<bool>(_ExplodeOnSpawnOffset);
+            return ref _Handle.AsRef<bool>(_ExplodeOnSpawnOffset.Value);
         }
     }
-    private static nint _MagnitudeOffset = -1;
+    internal static readonly LazySchema _MagnitudeOffset = new(0xACEBD741ED0A1D8B);
 
     public ref float Magnitude
     {
         get
         {
-            if (_MagnitudeOffset == -1) _MagnitudeOffset = Schema.GetOffset(0xACEBD741ED0A1D8B);
-            return ref _Handle.AsRef<float>(_MagnitudeOffset);
+            return ref _Handle.AsRef<float>(_MagnitudeOffset.Value);
         }
     }
-    private static nint _DamageOffset = -1;
+    internal static readonly LazySchema _DamageOffset = new(0xACEBD741DC60E53E);
 
     public ref float Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0xACEBD741DC60E53E);
-            return ref _Handle.AsRef<float>(_DamageOffset);
+            return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0xACEBD741A921CA53);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xACEBD741A921CA53);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _TargetEntityNameOffset = -1;
+    internal static readonly LazySchema _TargetEntityNameOffset = new(0xACEBD741F88EC878);
 
     public string TargetEntityName
     {
         get
         {
-            if (_TargetEntityNameOffset == -1) _TargetEntityNameOffset = Schema.GetOffset(0xACEBD741F88EC878);
-            return Schema.GetString(_Handle.Read<nint>(_TargetEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetEntityNameOffset.Value));
         }
         set
         {
-            if (_TargetEntityNameOffset == -1) _TargetEntityNameOffset = Schema.GetOffset(0xACEBD741F88EC878);
-            Schema.SetString(_Handle, _TargetEntityNameOffset, value);
+            Schema.SetString(_Handle, _TargetEntityNameOffset.Value, value);
         }
     }
-    private static nint _IgnoreEntityNameOffset = -1;
+    internal static readonly LazySchema _IgnoreEntityNameOffset = new(0xACEBD741573DB417);
 
     public string IgnoreEntityName
     {
         get
         {
-            if (_IgnoreEntityNameOffset == -1) _IgnoreEntityNameOffset = Schema.GetOffset(0xACEBD741573DB417);
-            return Schema.GetString(_Handle.Read<nint>(_IgnoreEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_IgnoreEntityNameOffset.Value));
         }
         set
         {
-            if (_IgnoreEntityNameOffset == -1) _IgnoreEntityNameOffset = Schema.GetOffset(0xACEBD741573DB417);
-            Schema.SetString(_Handle, _IgnoreEntityNameOffset, value);
+            Schema.SetString(_Handle, _IgnoreEntityNameOffset.Value, value);
         }
     }
-    private static nint _InnerRadiusOffset = -1;
+    internal static readonly LazySchema _InnerRadiusOffset = new(0xACEBD74132121407);
 
     public ref float InnerRadius
     {
         get
         {
-            if (_InnerRadiusOffset == -1) _InnerRadiusOffset = Schema.GetOffset(0xACEBD74132121407);
-            return ref _Handle.AsRef<float>(_InnerRadiusOffset);
+            return ref _Handle.AsRef<float>(_InnerRadiusOffset.Value);
         }
     }
-    private static nint _PushScaleOffset = -1;
+    internal static readonly LazySchema _PushScaleOffset = new(0xACEBD741BC279223);
 
     public ref float PushScale
     {
         get
         {
-            if (_PushScaleOffset == -1) _PushScaleOffset = Schema.GetOffset(0xACEBD741BC279223);
-            return ref _Handle.AsRef<float>(_PushScaleOffset);
+            return ref _Handle.AsRef<float>(_PushScaleOffset.Value);
         }
     }
-    private static nint _ConvertToDebrisWhenPossibleOffset = -1;
+    internal static readonly LazySchema _ConvertToDebrisWhenPossibleOffset = new(0xACEBD7416AD4D155);
 
     public ref bool ConvertToDebrisWhenPossible
     {
         get
         {
-            if (_ConvertToDebrisWhenPossibleOffset == -1) _ConvertToDebrisWhenPossibleOffset = Schema.GetOffset(0xACEBD7416AD4D155);
-            return ref _Handle.AsRef<bool>(_ConvertToDebrisWhenPossibleOffset);
+            return ref _Handle.AsRef<bool>(_ConvertToDebrisWhenPossibleOffset.Value);
         }
     }
-    private static nint _AffectInvulnerableEntsOffset = -1;
+    internal static readonly LazySchema _AffectInvulnerableEntsOffset = new(0xACEBD74196CF6FA5);
 
     public ref bool AffectInvulnerableEnts
     {
         get
         {
-            if (_AffectInvulnerableEntsOffset == -1) _AffectInvulnerableEntsOffset = Schema.GetOffset(0xACEBD74196CF6FA5);
-            return ref _Handle.AsRef<bool>(_AffectInvulnerableEntsOffset);
+            return ref _Handle.AsRef<bool>(_AffectInvulnerableEntsOffset.Value);
         }
     }
-    private static nint _DisablePushClampOffset = -1;
+    internal static readonly LazySchema _DisablePushClampOffset = new(0xACEBD741CD77C0CE);
 
     public ref bool DisablePushClamp
     {
         get
         {
-            if (_DisablePushClampOffset == -1) _DisablePushClampOffset = Schema.GetOffset(0xACEBD741CD77C0CE);
-            return ref _Handle.AsRef<bool>(_DisablePushClampOffset);
+            return ref _Handle.AsRef<bool>(_DisablePushClampOffset.Value);
         }
     }
-    private static nint _OnPushedPlayerOffset = -1;
+    internal static readonly LazySchema _OnPushedPlayerOffset = new(0xACEBD74165C28180);
 
     public ref CEntityIOOutput OnPushedPlayer
     {
         get
         {
-            if (_OnPushedPlayerOffset == -1) _OnPushedPlayerOffset = Schema.GetOffset(0xACEBD74165C28180);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPushedPlayerOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPushedPlayerOffset.Value);
         }
     }
 

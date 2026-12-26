@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,140 +17,127 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
 {
     public CCS2ChickenGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _ActionOffset = -1;
+    internal static readonly LazySchema _ActionOffset = new(0xC887F1577918619F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Action
     {
         get
         {
-            if (_ActionOffset == -1) _ActionOffset = Schema.GetOffset(0xC887F1577918619F);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset.Value);
         }
     }
-    private static nint _ActionResetOffset = -1;
+    internal static readonly LazySchema _ActionResetOffset = new(0xC887F157580F422E);
     private SchemaUntypedField? _ActionResetInstance;
 
     public SchemaUntypedField ActionReset
     {
         get
         {
-            if (_ActionResetOffset == -1) _ActionResetOffset = Schema.GetOffset(0xC887F157580F422E);
             var instance = _ActionResetInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ActionResetOffset);
+            instance.DangerousSetHandle(_Handle + _ActionResetOffset.Value);
             return instance;
         }
     }
-    private static nint _ActionVariationOffset = -1;
+    internal static readonly LazySchema _ActionVariationOffset = new(0xC887F15766ADE45C);
 
     public ref CAnimGraph2ParamOptionalRefFloat ActionVariation
     {
         get
         {
-            if (_ActionVariationOffset == -1) _ActionVariationOffset = Schema.GetOffset(0xC887F15766ADE45C);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_ActionVariationOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_ActionVariationOffset.Value);
         }
     }
-    private static nint _InWaterOffset = -1;
+    internal static readonly LazySchema _InWaterOffset = new(0xC887F157E47F9BA9);
 
     public ref CAnimGraph2ParamOptionalRefBool InWater
     {
         get
         {
-            if (_InWaterOffset == -1) _InWaterOffset = Schema.GetOffset(0xC887F157E47F9BA9);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_InWaterOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_InWaterOffset.Value);
         }
     }
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0xC887F15790FD5BB2);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0xC887F15790FD5BB2);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ModeOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ModeOffset.Value);
         }
     }
-    private static nint _LifeStageOffset = -1;
+    internal static readonly LazySchema _LifeStageOffset = new(0xC887F1570C64458B);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol LifeStage
     {
         get
         {
-            if (_LifeStageOffset == -1) _LifeStageOffset = Schema.GetOffset(0xC887F1570C64458B);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_LifeStageOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_LifeStageOffset.Value);
         }
     }
-    private static nint _IdlePhaseOffset = -1;
+    internal static readonly LazySchema _IdlePhaseOffset = new(0xC887F157DC9A63DE);
 
     public ref CAnimGraph2ParamOptionalRefFloat IdlePhase
     {
         get
         {
-            if (_IdlePhaseOffset == -1) _IdlePhaseOffset = Schema.GetOffset(0xC887F157DC9A63DE);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_IdlePhaseOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_IdlePhaseOffset.Value);
         }
     }
-    private static nint _TurnAngleOffset = -1;
+    internal static readonly LazySchema _TurnAngleOffset = new(0xC887F157A2008A79);
 
     public ref CAnimGraph2ParamOptionalRefFloat TurnAngle
     {
         get
         {
-            if (_TurnAngleOffset == -1) _TurnAngleOffset = Schema.GetOffset(0xC887F157A2008A79);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_TurnAngleOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_TurnAngleOffset.Value);
         }
     }
-    private static nint _HasLookatTargetOffset = -1;
+    internal static readonly LazySchema _HasLookatTargetOffset = new(0xC887F157636503F8);
 
     public ref CAnimGraph2ParamOptionalRefBool HasLookatTarget
     {
         get
         {
-            if (_HasLookatTargetOffset == -1) _HasLookatTargetOffset = Schema.GetOffset(0xC887F157636503F8);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_HasLookatTargetOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_HasLookatTargetOffset.Value);
         }
     }
-    private static nint _LookatTargetOffset = -1;
+    internal static readonly LazySchema _LookatTargetOffset = new(0xC887F157BD59D4D6);
     private SchemaUntypedField? _LookatTargetInstance;
 
     public SchemaUntypedField LookatTarget
     {
         get
         {
-            if (_LookatTargetOffset == -1) _LookatTargetOffset = Schema.GetOffset(0xC887F157BD59D4D6);
             var instance = _LookatTargetInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LookatTargetOffset);
+            instance.DangerousSetHandle(_Handle + _LookatTargetOffset.Value);
             return instance;
         }
     }
-    private static nint _FlinchOffset = -1;
+    internal static readonly LazySchema _FlinchOffset = new(0xC887F157E8E04CA7);
 
     public ref CAnimGraph2ParamOptionalRefBool Flinch
     {
         get
         {
-            if (_FlinchOffset == -1) _FlinchOffset = Schema.GetOffset(0xC887F157E8E04CA7);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_FlinchOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_FlinchOffset.Value);
         }
     }
-    private static nint _FlinchVariationOffset = -1;
+    internal static readonly LazySchema _FlinchVariationOffset = new(0xC887F1577DB92C14);
 
     public ref CAnimGraph2ParamOptionalRefFloat FlinchVariation
     {
         get
         {
-            if (_FlinchVariationOffset == -1) _FlinchVariationOffset = Schema.GetOffset(0xC887F1577DB92C14);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_FlinchVariationOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_FlinchVariationOffset.Value);
         }
     }
-    private static nint _HasActionCompletedEventOffset = -1;
+    internal static readonly LazySchema _HasActionCompletedEventOffset = new(0xC887F157CD4A37EA);
 
     public ref bool HasActionCompletedEvent
     {
         get
         {
-            if (_HasActionCompletedEventOffset == -1) _HasActionCompletedEventOffset = Schema.GetOffset(0xC887F157CD4A37EA);
-            return ref _Handle.AsRef<bool>(_HasActionCompletedEventOffset);
+            return ref _Handle.AsRef<bool>(_HasActionCompletedEventOffset.Value);
         }
     }
 

@@ -13,5 +13,5 @@ internal class CMsgConsumableExhaustedImpl : TypedProtobuf<CMsgConsumableExhaust
     }
 
     public int ItemDefId
-    { get => Accessor.GetInt32("item_def_id"); set => Accessor.SetInt32("item_def_id", value); }
-}
+    { get => Accessor.GetInt32(1 /* item_def_id */); set => Accessor.SetInt32(1 /* item_def_id */, value); }
+}

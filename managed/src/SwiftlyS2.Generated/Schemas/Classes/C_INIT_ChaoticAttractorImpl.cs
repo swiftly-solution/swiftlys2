@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
 {
     public C_INIT_ChaoticAttractorImpl(nint handle) : base(handle) { }
 
-    private static nint _AParmOffset = -1;
+    internal static readonly LazySchema _AParmOffset = new(0x31993BA100370330);
 
     public ref float AParm
     {
         get
         {
-            if (_AParmOffset == -1) _AParmOffset = Schema.GetOffset(0x31993BA100370330);
-            return ref _Handle.AsRef<float>(_AParmOffset);
+            return ref _Handle.AsRef<float>(_AParmOffset.Value);
         }
     }
-    private static nint _BParmOffset = -1;
+    internal static readonly LazySchema _BParmOffset = new(0x31993BA13711CFD5);
 
     public ref float BParm
     {
         get
         {
-            if (_BParmOffset == -1) _BParmOffset = Schema.GetOffset(0x31993BA13711CFD5);
-            return ref _Handle.AsRef<float>(_BParmOffset);
+            return ref _Handle.AsRef<float>(_BParmOffset.Value);
         }
     }
-    private static nint _CParmOffset = -1;
+    internal static readonly LazySchema _CParmOffset = new(0x31993BA14C9F79E6);
 
     public ref float CParm
     {
         get
         {
-            if (_CParmOffset == -1) _CParmOffset = Schema.GetOffset(0x31993BA14C9F79E6);
-            return ref _Handle.AsRef<float>(_CParmOffset);
+            return ref _Handle.AsRef<float>(_CParmOffset.Value);
         }
     }
-    private static nint _DParmOffset = -1;
+    internal static readonly LazySchema _DParmOffset = new(0x31993BA175D11173);
 
     public ref float DParm
     {
         get
         {
-            if (_DParmOffset == -1) _DParmOffset = Schema.GetOffset(0x31993BA175D11173);
-            return ref _Handle.AsRef<float>(_DParmOffset);
+            return ref _Handle.AsRef<float>(_DParmOffset.Value);
         }
     }
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0x31993BA1B731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x31993BA1B731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _SpeedMinOffset = -1;
+    internal static readonly LazySchema _SpeedMinOffset = new(0x31993BA1B52776BE);
 
     public ref float SpeedMin
     {
         get
         {
-            if (_SpeedMinOffset == -1) _SpeedMinOffset = Schema.GetOffset(0x31993BA1B52776BE);
-            return ref _Handle.AsRef<float>(_SpeedMinOffset);
+            return ref _Handle.AsRef<float>(_SpeedMinOffset.Value);
         }
     }
-    private static nint _SpeedMaxOffset = -1;
+    internal static readonly LazySchema _SpeedMaxOffset = new(0x31993BA1C7140B5C);
 
     public ref float SpeedMax
     {
         get
         {
-            if (_SpeedMaxOffset == -1) _SpeedMaxOffset = Schema.GetOffset(0x31993BA1C7140B5C);
-            return ref _Handle.AsRef<float>(_SpeedMaxOffset);
+            return ref _Handle.AsRef<float>(_SpeedMaxOffset.Value);
         }
     }
-    private static nint _BaseCPOffset = -1;
+    internal static readonly LazySchema _BaseCPOffset = new(0x31993BA1959440C7);
 
     public ref int BaseCP
     {
         get
         {
-            if (_BaseCPOffset == -1) _BaseCPOffset = Schema.GetOffset(0x31993BA1959440C7);
-            return ref _Handle.AsRef<int>(_BaseCPOffset);
+            return ref _Handle.AsRef<int>(_BaseCPOffset.Value);
         }
     }
-    private static nint _UniformSpeedOffset = -1;
+    internal static readonly LazySchema _UniformSpeedOffset = new(0x31993BA117685F4E);
 
     public ref bool UniformSpeed
     {
         get
         {
-            if (_UniformSpeedOffset == -1) _UniformSpeedOffset = Schema.GetOffset(0x31993BA117685F4E);
-            return ref _Handle.AsRef<bool>(_UniformSpeedOffset);
+            return ref _Handle.AsRef<bool>(_UniformSpeedOffset.Value);
         }
     }
 

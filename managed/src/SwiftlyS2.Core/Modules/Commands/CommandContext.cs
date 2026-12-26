@@ -41,7 +41,7 @@ internal class CommandContext : ICommandContext
 
     public Task ReplyAsync( string message )
     {
-        return SchedulerManager.QueueOrNow(() => Reply(message));
+        return SchedulerManager.QueueOrNow((self: this, message), static s => s.self.Reply(s.message));
     }
 
     public CommandContext( int playerId, string[] args, string commandName, string prefix, bool slient )

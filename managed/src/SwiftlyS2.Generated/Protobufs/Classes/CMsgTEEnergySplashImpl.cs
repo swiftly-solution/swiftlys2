@@ -13,9 +13,9 @@ internal class CMsgTEEnergySplashImpl : NetMessage<CMsgTEEnergySplash>, CMsgTEEn
     }
 
     public Vector Pos
-    { get => Accessor.GetVector("pos"); set => Accessor.SetVector("pos", value); }
+    { get => Accessor.GetVector(1 /* pos */); set => Accessor.SetVector(1 /* pos */, value); }
     public Vector Dir
-    { get => Accessor.GetVector("dir"); set => Accessor.SetVector("dir", value); }
+    { get => Accessor.GetVector(2 /* dir */); set => Accessor.SetVector(2 /* dir */, value); }
     public bool Explosive
-    { get => Accessor.GetBool("explosive"); set => Accessor.SetBool("explosive", value); }
-}
+    { get => Accessor.GetBool(3 /* explosive */); set => Accessor.SetBool(3 /* explosive */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CSolveIKTargetHandle_tImpl : SchemaClass, CSolveIKTargetH
 {
     public CSolveIKTargetHandle_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PositionHandleOffset = -1;
+    internal static readonly LazySchema _PositionHandleOffset = new(0xC2940485B066E3D4);
     private CAnimParamHandleImpl? _PositionHandleInstance;
 
     public CAnimParamHandle PositionHandle
     {
         get
         {
-            if (_PositionHandleOffset == -1) _PositionHandleOffset = Schema.GetOffset(0xC2940485B066E3D4);
             var instance = _PositionHandleInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _PositionHandleOffset);
+            instance.DangerousSetHandle(_Handle + _PositionHandleOffset.Value);
             return instance;
         }
     }
-    private static nint _OrientationHandleOffset = -1;
+    internal static readonly LazySchema _OrientationHandleOffset = new(0xC294048597E9518F);
     private CAnimParamHandleImpl? _OrientationHandleInstance;
 
     public CAnimParamHandle OrientationHandle
     {
         get
         {
-            if (_OrientationHandleOffset == -1) _OrientationHandleOffset = Schema.GetOffset(0xC294048597E9518F);
             var instance = _OrientationHandleInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _OrientationHandleOffset);
+            instance.DangerousSetHandle(_Handle + _OrientationHandleOffset.Value);
             return instance;
         }
     }

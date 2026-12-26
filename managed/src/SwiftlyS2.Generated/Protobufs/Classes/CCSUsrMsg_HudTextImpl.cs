@@ -13,5 +13,5 @@ internal class CCSUsrMsg_HudTextImpl : NetMessage<CCSUsrMsg_HudText>, CCSUsrMsg_
     }
 
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
-}
+    { get => Accessor.GetString(1 /* text */); set => Accessor.SetString(1 /* text */, value); }
+}

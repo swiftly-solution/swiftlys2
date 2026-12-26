@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,120 +17,109 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
 {
     public CNmTransitionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetStateNodeIdxOffset = -1;
+    internal static readonly LazySchema _TargetStateNodeIdxOffset = new(0x23B71EF8DE6A1B64);
 
     public ref short TargetStateNodeIdx
     {
         get
         {
-            if (_TargetStateNodeIdxOffset == -1) _TargetStateNodeIdxOffset = Schema.GetOffset(0x23B71EF8DE6A1B64);
-            return ref _Handle.AsRef<short>(_TargetStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TargetStateNodeIdxOffset.Value);
         }
     }
-    private static nint _DurationOverrideNodeIdxOffset = -1;
+    internal static readonly LazySchema _DurationOverrideNodeIdxOffset = new(0x23B71EF8435EE64C);
 
     public ref short DurationOverrideNodeIdx
     {
         get
         {
-            if (_DurationOverrideNodeIdxOffset == -1) _DurationOverrideNodeIdxOffset = Schema.GetOffset(0x23B71EF8435EE64C);
-            return ref _Handle.AsRef<short>(_DurationOverrideNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_DurationOverrideNodeIdxOffset.Value);
         }
     }
-    private static nint _TimeOffsetOverrideNodeIdxOffset = -1;
+    internal static readonly LazySchema _TimeOffsetOverrideNodeIdxOffset = new(0x23B71EF87B4CE92E);
 
     public ref short TimeOffsetOverrideNodeIdx
     {
         get
         {
-            if (_TimeOffsetOverrideNodeIdxOffset == -1) _TimeOffsetOverrideNodeIdxOffset = Schema.GetOffset(0x23B71EF87B4CE92E);
-            return ref _Handle.AsRef<short>(_TimeOffsetOverrideNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TimeOffsetOverrideNodeIdxOffset.Value);
         }
     }
-    private static nint _StartBoneMaskNodeIdxOffset = -1;
+    internal static readonly LazySchema _StartBoneMaskNodeIdxOffset = new(0x23B71EF8EF270494);
 
     public ref short StartBoneMaskNodeIdx
     {
         get
         {
-            if (_StartBoneMaskNodeIdxOffset == -1) _StartBoneMaskNodeIdxOffset = Schema.GetOffset(0x23B71EF8EF270494);
-            return ref _Handle.AsRef<short>(_StartBoneMaskNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_StartBoneMaskNodeIdxOffset.Value);
         }
     }
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0x23B71EF8BC5E3BAB);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x23B71EF8BC5E3BAB);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static nint _BoneMaskBlendInTimePercentageOffset = -1;
+    internal static readonly LazySchema _BoneMaskBlendInTimePercentageOffset = new(0x23B71EF83CBCEB24);
     private NmPercent_tImpl? _BoneMaskBlendInTimePercentageInstance;
 
     public NmPercent_t BoneMaskBlendInTimePercentage
     {
         get
         {
-            if (_BoneMaskBlendInTimePercentageOffset == -1) _BoneMaskBlendInTimePercentageOffset = Schema.GetOffset(0x23B71EF83CBCEB24);
             var instance = _BoneMaskBlendInTimePercentageInstance ??= new NmPercent_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BoneMaskBlendInTimePercentageOffset);
+            instance.DangerousSetHandle(_Handle + _BoneMaskBlendInTimePercentageOffset.Value);
             return instance;
         }
     }
-    private static nint _TimeOffsetOffset = -1;
+    internal static readonly LazySchema _TimeOffsetOffset = new(0x23B71EF86F4EE629);
 
     public ref float TimeOffset
     {
         get
         {
-            if (_TimeOffsetOffset == -1) _TimeOffsetOffset = Schema.GetOffset(0x23B71EF86F4EE629);
-            return ref _Handle.AsRef<float>(_TimeOffsetOffset);
+            return ref _Handle.AsRef<float>(_TimeOffsetOffset.Value);
         }
     }
-    private static nint _TransitionOptionsOffset = -1;
+    internal static readonly LazySchema _TransitionOptionsOffset = new(0x23B71EF8875C9EAC);
     private CNmBitFlagsImpl? _TransitionOptionsInstance;
 
     public CNmBitFlags TransitionOptions
     {
         get
         {
-            if (_TransitionOptionsOffset == -1) _TransitionOptionsOffset = Schema.GetOffset(0x23B71EF8875C9EAC);
             var instance = _TransitionOptionsInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransitionOptionsOffset);
+            instance.DangerousSetHandle(_Handle + _TransitionOptionsOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetSyncIDNodeIdxOffset = -1;
+    internal static readonly LazySchema _TargetSyncIDNodeIdxOffset = new(0x23B71EF8A952D9BD);
 
     public ref short TargetSyncIDNodeIdx
     {
         get
         {
-            if (_TargetSyncIDNodeIdxOffset == -1) _TargetSyncIDNodeIdxOffset = Schema.GetOffset(0x23B71EF8A952D9BD);
-            return ref _Handle.AsRef<short>(_TargetSyncIDNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TargetSyncIDNodeIdxOffset.Value);
         }
     }
-    private static nint _BlendWeightEasingOffset = -1;
+    internal static readonly LazySchema _BlendWeightEasingOffset = new(0x23B71EF8E7454DC5);
 
     public ref NmEasingOperation_t BlendWeightEasing
     {
         get
         {
-            if (_BlendWeightEasingOffset == -1) _BlendWeightEasingOffset = Schema.GetOffset(0x23B71EF8E7454DC5);
-            return ref _Handle.AsRef<NmEasingOperation_t>(_BlendWeightEasingOffset);
+            return ref _Handle.AsRef<NmEasingOperation_t>(_BlendWeightEasingOffset.Value);
         }
     }
-    private static nint _RootMotionBlendOffset = -1;
+    internal static readonly LazySchema _RootMotionBlendOffset = new(0x23B71EF88DADB2AE);
 
     public ref NmRootMotionBlendMode_t RootMotionBlend
     {
         get
         {
-            if (_RootMotionBlendOffset == -1) _RootMotionBlendOffset = Schema.GetOffset(0x23B71EF88DADB2AE);
-            return ref _Handle.AsRef<NmRootMotionBlendMode_t>(_RootMotionBlendOffset);
+            return ref _Handle.AsRef<NmRootMotionBlendMode_t>(_RootMotionBlendOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocVariationIDComparisonNodeImpl : CNmGraphDocVar
 {
     public CNmGraphDocVariationIDComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ComparisonOffset = -1;
+    internal static readonly LazySchema _ComparisonOffset = new(0x73C1C5BA897F8DE4);
 
     public ref CNmIDComparisonNode__Comparison_t Comparison
     {
         get
         {
-            if (_ComparisonOffset == -1) _ComparisonOffset = Schema.GetOffset(0x73C1C5BA897F8DE4);
-            return ref _Handle.AsRef<CNmIDComparisonNode__Comparison_t>(_ComparisonOffset);
+            return ref _Handle.AsRef<CNmIDComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
 

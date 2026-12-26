@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
 {
     public FootPinningPoseOpFixedData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FootInfoOffset = -1;
+    internal static readonly LazySchema _FootInfoOffset = new(0x87C487AD942F50C1);
 
     public ref CUtlVector<FootFixedData_t> FootInfo
     {
         get
         {
-            if (_FootInfoOffset == -1) _FootInfoOffset = Schema.GetOffset(0x87C487AD942F50C1);
-            return ref _Handle.AsRef<CUtlVector<FootFixedData_t>>(_FootInfoOffset);
+            return ref _Handle.AsRef<CUtlVector<FootFixedData_t>>(_FootInfoOffset.Value);
         }
     }
-    private static nint _BlendTimeOffset = -1;
+    internal static readonly LazySchema _BlendTimeOffset = new(0x87C487ADA6206E9F);
 
     public ref float BlendTime
     {
         get
         {
-            if (_BlendTimeOffset == -1) _BlendTimeOffset = Schema.GetOffset(0x87C487ADA6206E9F);
-            return ref _Handle.AsRef<float>(_BlendTimeOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static nint _LockBreakDistanceOffset = -1;
+    internal static readonly LazySchema _LockBreakDistanceOffset = new(0x87C487AD71965CA0);
 
     public ref float LockBreakDistance
     {
         get
         {
-            if (_LockBreakDistanceOffset == -1) _LockBreakDistanceOffset = Schema.GetOffset(0x87C487AD71965CA0);
-            return ref _Handle.AsRef<float>(_LockBreakDistanceOffset);
+            return ref _Handle.AsRef<float>(_LockBreakDistanceOffset.Value);
         }
     }
-    private static nint _MaxLegTwistOffset = -1;
+    internal static readonly LazySchema _MaxLegTwistOffset = new(0x87C487ADB79440DC);
 
     public ref float MaxLegTwist
     {
         get
         {
-            if (_MaxLegTwistOffset == -1) _MaxLegTwistOffset = Schema.GetOffset(0x87C487ADB79440DC);
-            return ref _Handle.AsRef<float>(_MaxLegTwistOffset);
+            return ref _Handle.AsRef<float>(_MaxLegTwistOffset.Value);
         }
     }
-    private static nint _HipBoneIndexOffset = -1;
+    internal static readonly LazySchema _HipBoneIndexOffset = new(0x87C487AD12FFBC70);
 
     public ref int HipBoneIndex
     {
         get
         {
-            if (_HipBoneIndexOffset == -1) _HipBoneIndexOffset = Schema.GetOffset(0x87C487AD12FFBC70);
-            return ref _Handle.AsRef<int>(_HipBoneIndexOffset);
+            return ref _Handle.AsRef<int>(_HipBoneIndexOffset.Value);
         }
     }
-    private static nint _ApplyLegTwistLimitsOffset = -1;
+    internal static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0x87C487AD95B3EE60);
 
     public ref bool ApplyLegTwistLimits
     {
         get
         {
-            if (_ApplyLegTwistLimitsOffset == -1) _ApplyLegTwistLimitsOffset = Schema.GetOffset(0x87C487AD95B3EE60);
-            return ref _Handle.AsRef<bool>(_ApplyLegTwistLimitsOffset);
+            return ref _Handle.AsRef<bool>(_ApplyLegTwistLimitsOffset.Value);
         }
     }
-    private static nint _ApplyFootRotationLimitsOffset = -1;
+    internal static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0x87C487AD7C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {
         get
         {
-            if (_ApplyFootRotationLimitsOffset == -1) _ApplyFootRotationLimitsOffset = Schema.GetOffset(0x87C487AD7C3F5AED);
-            return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset);
+            return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset.Value);
         }
     }
 

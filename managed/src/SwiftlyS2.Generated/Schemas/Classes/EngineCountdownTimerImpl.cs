@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class EngineCountdownTimerImpl : SchemaClass, EngineCountdownTi
 {
     public EngineCountdownTimerImpl(nint handle) : base(handle) { }
 
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0x3F0C5A433D9FF5AD);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x3F0C5A433D9FF5AD);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static nint _TimestampOffset = -1;
+    internal static readonly LazySchema _TimestampOffset = new(0x3F0C5A43B6C56F43);
 
     public ref float Timestamp
     {
         get
         {
-            if (_TimestampOffset == -1) _TimestampOffset = Schema.GetOffset(0x3F0C5A43B6C56F43);
-            return ref _Handle.AsRef<float>(_TimestampOffset);
+            return ref _Handle.AsRef<float>(_TimestampOffset.Value);
         }
     }
-    private static nint _TimescaleOffset = -1;
+    internal static readonly LazySchema _TimescaleOffset = new(0x3F0C5A438A240BBE);
 
     public ref float Timescale
     {
         get
         {
-            if (_TimescaleOffset == -1) _TimescaleOffset = Schema.GetOffset(0x3F0C5A438A240BBE);
-            return ref _Handle.AsRef<float>(_TimescaleOffset);
+            return ref _Handle.AsRef<float>(_TimescaleOffset.Value);
         }
     }
 

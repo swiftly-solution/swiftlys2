@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CFuncTankTrainImpl : CFuncTrackTrainImpl, CFuncTankTrain
 {
     public CFuncTankTrainImpl(nint handle) : base(handle) { }
 
-    private static nint _OnDeathOffset = -1;
+    internal static readonly LazySchema _OnDeathOffset = new(0xF7897E7E6F756BD2);
 
     public ref CEntityIOOutput OnDeath
     {
         get
         {
-            if (_OnDeathOffset == -1) _OnDeathOffset = Schema.GetOffset(0xF7897E7E6F756BD2);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDeathOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDeathOffset.Value);
         }
     }
 

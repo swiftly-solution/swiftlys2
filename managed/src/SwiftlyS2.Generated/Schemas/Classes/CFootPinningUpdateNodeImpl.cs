@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class CFootPinningUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootP
 {
     public CFootPinningUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PoseOpFixedDataOffset = -1;
+    internal static readonly LazySchema _PoseOpFixedDataOffset = new(0x9D0C68166EC45627);
     private FootPinningPoseOpFixedData_tImpl? _PoseOpFixedDataInstance;
 
     public FootPinningPoseOpFixedData_t PoseOpFixedData
     {
         get
         {
-            if (_PoseOpFixedDataOffset == -1) _PoseOpFixedDataOffset = Schema.GetOffset(0x9D0C68166EC45627);
             var instance = _PoseOpFixedDataInstance ??= new FootPinningPoseOpFixedData_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PoseOpFixedDataOffset);
+            instance.DangerousSetHandle(_Handle + _PoseOpFixedDataOffset.Value);
             return instance;
         }
     }
-    private static nint _TimingSourceOffset = -1;
+    internal static readonly LazySchema _TimingSourceOffset = new(0x9D0C68164D5A2DD7);
 
     public ref FootPinningTimingSource TimingSource
     {
         get
         {
-            if (_TimingSourceOffset == -1) _TimingSourceOffset = Schema.GetOffset(0x9D0C68164D5A2DD7);
-            return ref _Handle.AsRef<FootPinningTimingSource>(_TimingSourceOffset);
+            return ref _Handle.AsRef<FootPinningTimingSource>(_TimingSourceOffset.Value);
         }
     }
-    private static nint _ParamsOffset = -1;
+    internal static readonly LazySchema _ParamsOffset = new(0x9D0C6816640EA8F3);
 
     public ref CUtlVector<CAnimParamHandle> Params
     {
         get
         {
-            if (_ParamsOffset == -1) _ParamsOffset = Schema.GetOffset(0x9D0C6816640EA8F3);
-            return ref _Handle.AsRef<CUtlVector<CAnimParamHandle>>(_ParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimParamHandle>>(_ParamsOffset.Value);
         }
     }
-    private static nint _ResetChildOffset = -1;
+    internal static readonly LazySchema _ResetChildOffset = new(0x9D0C681665CC88B6);
 
     public ref bool ResetChild
     {
         get
         {
-            if (_ResetChildOffset == -1) _ResetChildOffset = Schema.GetOffset(0x9D0C681665CC88B6);
-            return ref _Handle.AsRef<bool>(_ResetChildOffset);
+            return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
 

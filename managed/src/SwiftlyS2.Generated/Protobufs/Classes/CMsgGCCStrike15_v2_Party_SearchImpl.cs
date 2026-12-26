@@ -13,15 +13,15 @@ internal class CMsgGCCStrike15_v2_Party_SearchImpl : TypedProtobuf<CMsgGCCStrike
     }
 
     public uint Ver
-    { get => Accessor.GetUInt32("ver"); set => Accessor.SetUInt32("ver", value); }
+    { get => Accessor.GetUInt32(1 /* ver */); set => Accessor.SetUInt32(1 /* ver */, value); }
     public uint Apr
-    { get => Accessor.GetUInt32("apr"); set => Accessor.SetUInt32("apr", value); }
+    { get => Accessor.GetUInt32(2 /* apr */); set => Accessor.SetUInt32(2 /* apr */, value); }
     public uint Ark
-    { get => Accessor.GetUInt32("ark"); set => Accessor.SetUInt32("ark", value); }
+    { get => Accessor.GetUInt32(3 /* ark */); set => Accessor.SetUInt32(3 /* ark */, value); }
     public IProtobufRepeatedFieldValueType<uint> Grps
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "grps"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 4 /* grps */); }
     public uint Launcher
-    { get => Accessor.GetUInt32("launcher"); set => Accessor.SetUInt32("launcher", value); }
+    { get => Accessor.GetUInt32(5 /* launcher */); set => Accessor.SetUInt32(5 /* launcher */, value); }
     public uint GameType
-    { get => Accessor.GetUInt32("game_type"); set => Accessor.SetUInt32("game_type", value); }
-}
+    { get => Accessor.GetUInt32(6 /* game_type */); set => Accessor.SetUInt32(6 /* game_type */, value); }
+}

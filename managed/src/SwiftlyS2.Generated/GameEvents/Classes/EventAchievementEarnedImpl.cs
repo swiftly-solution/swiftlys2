@@ -19,21 +19,21 @@ internal class EventAchievementEarnedImpl : GameEvent<EventAchievementEarned>, E
 
     // entindex of the player
     public CCSPlayerController PlayerController
-    { get => Accessor.GetPlayerController("player"); }
+    { get => Accessor.GetPlayerController(0x8521B8B9u /* player */); }
 
     // entindex of the player
     public CCSPlayerPawn PlayerPawn
-    { get => Accessor.GetPlayerPawn("player"); }
+    { get => Accessor.GetPlayerPawn(0x8521B8B9u /* player */); }
 
     // entindex of the player
     public IPlayer? PlayerPlayer
-    { get => Accessor.GetPlayer("player"); }
+    { get => Accessor.GetPlayer(0x8521B8B9u /* player */); }
 
     // entindex of the player
     public int Player
-    { get => Accessor.GetInt32("player"); set => Accessor.SetInt32("player", value); }
+    { get => Accessor.GetInt32(0x8521B8B9u /* player */); set => Accessor.SetInt32(0x8521B8B9u /* player */, value); }
 
     // achievement ID
     public short Achievement
-    { get => (short)Accessor.GetInt32("achievement"); set => Accessor.SetInt32("achievement", value); }
+    { get => (short)Accessor.GetInt32(0x4375BACDu /* achievement */); set => Accessor.SetInt32(0x4375BACDu /* achievement */, value); }
 }

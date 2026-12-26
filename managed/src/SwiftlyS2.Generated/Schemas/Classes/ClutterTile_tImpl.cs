@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class ClutterTile_tImpl : SchemaClass, ClutterTile_t
 {
     public ClutterTile_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FirstInstanceOffset = -1;
+    internal static readonly LazySchema _FirstInstanceOffset = new(0xAC4066F19AF07072);
 
     public ref uint FirstInstance
     {
         get
         {
-            if (_FirstInstanceOffset == -1) _FirstInstanceOffset = Schema.GetOffset(0xAC4066F19AF07072);
-            return ref _Handle.AsRef<uint>(_FirstInstanceOffset);
+            return ref _Handle.AsRef<uint>(_FirstInstanceOffset.Value);
         }
     }
-    private static nint _LastInstanceOffset = -1;
+    internal static readonly LazySchema _LastInstanceOffset = new(0xAC4066F10D99AC92);
 
     public ref uint LastInstance
     {
         get
         {
-            if (_LastInstanceOffset == -1) _LastInstanceOffset = Schema.GetOffset(0xAC4066F10D99AC92);
-            return ref _Handle.AsRef<uint>(_LastInstanceOffset);
+            return ref _Handle.AsRef<uint>(_LastInstanceOffset.Value);
         }
     }
-    private static nint _BoundsWsOffset = -1;
+    internal static readonly LazySchema _BoundsWsOffset = new(0xAC4066F1BE54855A);
     private AABB_tImpl? _BoundsWsInstance;
 
     public AABB_t BoundsWs
     {
         get
         {
-            if (_BoundsWsOffset == -1) _BoundsWsOffset = Schema.GetOffset(0xAC4066F1BE54855A);
             var instance = _BoundsWsInstance ??= new AABB_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BoundsWsOffset);
+            instance.DangerousSetHandle(_Handle + _BoundsWsOffset.Value);
             return instance;
         }
     }

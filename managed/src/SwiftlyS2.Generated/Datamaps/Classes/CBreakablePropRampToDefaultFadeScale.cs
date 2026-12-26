@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBreakablePropRampToDefaultFadeScale()
     {
-        CBreakablePropRampToDefaultFadeScaleHookGuid = CBreakablePropRampToDefaultFadeScaleGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropRampToDefaultFadeScalePipeline(a1, () => next()(a1)));
+        CBreakablePropRampToDefaultFadeScaleHookGuid = CBreakablePropRampToDefaultFadeScaleGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropRampToDefaultFadeScalePipeline(a1, next));
         return CBreakablePropRampToDefaultFadeScaleHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBreakablePropRampToDefaultFadeScalePipeline(nint a1, Action callOriginal)
+    private static void CBreakablePropRampToDefaultFadeScalePipeline(nint a1, Func<CBreakablePropRampToDefaultFadeScaleDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBreakableProp>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBreakableProp ?? Helper.AsSchema<CBreakableProp>(a1);
 
             var preCtx = new CBreakablePropRampToDefaultFadeScalePreContext { SchemaObject = schemaObject };
             InvokeCBreakablePropRampToDefaultFadeScalePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBreakablePropRampToDefaultFadeScalePostContext { SchemaObject = schemaObject };
             InvokeCBreakablePropRampToDefaultFadeScalePost(ref postCtx);

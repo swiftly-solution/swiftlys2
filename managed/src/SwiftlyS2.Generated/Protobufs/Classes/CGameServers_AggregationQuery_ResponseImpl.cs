@@ -13,5 +13,5 @@ internal class CGameServers_AggregationQuery_ResponseImpl : TypedProtobuf<CGameS
     }
 
     public IProtobufRepeatedFieldSubMessageType<CGameServers_AggregationQuery_Response_Group> Groups
-    { get => new ProtobufRepeatedFieldSubMessageType<CGameServers_AggregationQuery_Response_Group>(Accessor, "groups"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CGameServers_AggregationQuery_Response_Group>(Accessor, 1 /* groups */); }
+}

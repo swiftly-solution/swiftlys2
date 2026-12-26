@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_SetToCPImpl : CParticleFunctionOperatorImpl, C_OP_Se
 {
     public C_OP_SetToCPImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xF80ACA353F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xF80ACA353F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0xF80ACA35BD25CC2A);
 
     public ref Vector Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xF80ACA35BD25CC2A);
-            return ref _Handle.AsRef<Vector>(_OffsetOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static nint _OffsetLocalOffset = -1;
+    internal static readonly LazySchema _OffsetLocalOffset = new(0xF80ACA35F07D31C1);
 
     public ref bool OffsetLocal
     {
         get
         {
-            if (_OffsetLocalOffset == -1) _OffsetLocalOffset = Schema.GetOffset(0xF80ACA35F07D31C1);
-            return ref _Handle.AsRef<bool>(_OffsetLocalOffset);
+            return ref _Handle.AsRef<bool>(_OffsetLocalOffset.Value);
         }
     }
 

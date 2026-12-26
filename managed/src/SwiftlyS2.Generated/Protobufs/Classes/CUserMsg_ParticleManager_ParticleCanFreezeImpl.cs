@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_ParticleCanFreezeImpl : TypedProtobuf<CU
     }
 
     public bool CanFreeze
-    { get => Accessor.GetBool("can_freeze"); set => Accessor.SetBool("can_freeze", value); }
-}
+    { get => Accessor.GetBool(1 /* can_freeze */); set => Accessor.SetBool(1 /* can_freeze */, value); }
+}

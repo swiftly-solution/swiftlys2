@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class C_OP_CollideWithParentParticlesImpl : CParticleFunctionCo
 {
     public C_OP_CollideWithParentParticlesImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentRadiusScaleOffset = -1;
+    internal static readonly LazySchema _ParentRadiusScaleOffset = new(0x73030DD0CD77EF69);
     private CPerParticleFloatInputImpl? _ParentRadiusScaleInstance;
 
     public CPerParticleFloatInput ParentRadiusScale
     {
         get
         {
-            if (_ParentRadiusScaleOffset == -1) _ParentRadiusScaleOffset = Schema.GetOffset(0x73030DD0CD77EF69);
             var instance = _ParentRadiusScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParentRadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ParentRadiusScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x73030DD0A7A20159);
     private CPerParticleFloatInputImpl? _RadiusScaleInstance;
 
     public CPerParticleFloatInput RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x73030DD0A7A20159);
             var instance = _RadiusScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset.Value);
             return instance;
         }
     }

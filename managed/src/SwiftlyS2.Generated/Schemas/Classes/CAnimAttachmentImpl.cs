@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,66 +17,61 @@ internal partial class CAnimAttachmentImpl : SchemaClass, CAnimAttachment
 {
     public CAnimAttachmentImpl(nint handle) : base(handle) { }
 
-    private static nint _InfluenceRotationsOffset = -1;
+    internal static readonly LazySchema _InfluenceRotationsOffset = new(0xCF918186B393B857);
     private SchemaFixedArray<Quaternion>? _InfluenceRotationsInstance;
 
     public ISchemaFixedArray<Quaternion> InfluenceRotations
     {
         get
         {
-            if (_InfluenceRotationsOffset == -1) _InfluenceRotationsOffset = Schema.GetOffset(0xCF918186B393B857);
-            var instance = _InfluenceRotationsInstance ??= new SchemaFixedArray<Quaternion>(0, 0xCF918186B393B857, 3, 16, 16);
-            instance.DangerousSetHandle(_Handle + _InfluenceRotationsOffset);
+            var instance = _InfluenceRotationsInstance ??= new SchemaFixedArray<Quaternion>(0, 3, 16, 16);
+            instance.DangerousSetHandle(_Handle + _InfluenceRotationsOffset.Value);
             return instance;
         }
     }
-    private static nint _InfluenceOffsetsOffset = -1;
+    internal static readonly LazySchema _InfluenceOffsetsOffset = new(0xCF918186E75BDA68);
     private SchemaFixedArray<Vector>? _InfluenceOffsetsInstance;
 
     public ISchemaFixedArray<Vector> InfluenceOffsets
     {
         get
         {
-            if (_InfluenceOffsetsOffset == -1) _InfluenceOffsetsOffset = Schema.GetOffset(0xCF918186E75BDA68);
-            var instance = _InfluenceOffsetsInstance ??= new SchemaFixedArray<Vector>(0, 0xCF918186E75BDA68, 3, 16, 16);
-            instance.DangerousSetHandle(_Handle + _InfluenceOffsetsOffset);
+            var instance = _InfluenceOffsetsInstance ??= new SchemaFixedArray<Vector>(0, 3, 16, 16);
+            instance.DangerousSetHandle(_Handle + _InfluenceOffsetsOffset.Value);
             return instance;
         }
     }
-    private static nint _InfluenceIndicesOffset = -1;
+    internal static readonly LazySchema _InfluenceIndicesOffset = new(0xCF9181862FA09BA5);
     private SchemaFixedArray<int>? _InfluenceIndicesInstance;
 
     public ISchemaFixedArray<int> InfluenceIndices
     {
         get
         {
-            if (_InfluenceIndicesOffset == -1) _InfluenceIndicesOffset = Schema.GetOffset(0xCF9181862FA09BA5);
-            var instance = _InfluenceIndicesInstance ??= new SchemaFixedArray<int>(0, 0xCF9181862FA09BA5, 3, 4, 4);
-            instance.DangerousSetHandle(_Handle + _InfluenceIndicesOffset);
+            var instance = _InfluenceIndicesInstance ??= new SchemaFixedArray<int>(0, 3, 4, 4);
+            instance.DangerousSetHandle(_Handle + _InfluenceIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _InfluenceWeightsOffset = -1;
+    internal static readonly LazySchema _InfluenceWeightsOffset = new(0xCF91818649916951);
     private SchemaFixedArray<float>? _InfluenceWeightsInstance;
 
     public ISchemaFixedArray<float> InfluenceWeights
     {
         get
         {
-            if (_InfluenceWeightsOffset == -1) _InfluenceWeightsOffset = Schema.GetOffset(0xCF91818649916951);
-            var instance = _InfluenceWeightsInstance ??= new SchemaFixedArray<float>(0, 0xCF91818649916951, 3, 4, 4);
-            instance.DangerousSetHandle(_Handle + _InfluenceWeightsOffset);
+            var instance = _InfluenceWeightsInstance ??= new SchemaFixedArray<float>(0, 3, 4, 4);
+            instance.DangerousSetHandle(_Handle + _InfluenceWeightsOffset.Value);
             return instance;
         }
     }
-    private static nint _NumInfluencesOffset = -1;
+    internal static readonly LazySchema _NumInfluencesOffset = new(0xCF9181861B36F553);
 
     public ref byte NumInfluences
     {
         get
         {
-            if (_NumInfluencesOffset == -1) _NumInfluencesOffset = Schema.GetOffset(0xCF9181861B36F553);
-            return ref _Handle.AsRef<byte>(_NumInfluencesOffset);
+            return ref _Handle.AsRef<byte>(_NumInfluencesOffset.Value);
         }
     }
 

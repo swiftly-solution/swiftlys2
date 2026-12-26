@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CAudioEmphasisSampleImpl : SchemaClass, CAudioEmphasisSam
 {
     public CAudioEmphasisSampleImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeOffset = -1;
+    internal static readonly LazySchema _TimeOffset = new(0x37D4D710C957229E);
 
     public ref float Time
     {
         get
         {
-            if (_TimeOffset == -1) _TimeOffset = Schema.GetOffset(0x37D4D710C957229E);
-            return ref _Handle.AsRef<float>(_TimeOffset);
+            return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0x37D4D7108DFCB984);
 
     public ref float Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0x37D4D7108DFCB984);
-            return ref _Handle.AsRef<float>(_ValueOffset);
+            return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
 

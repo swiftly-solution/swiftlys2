@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_IsRequirementValid__Criteria_tImpl : SchemaCla
 {
     public CPulseCell_IsRequirementValid__Criteria_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IsValidOffset = -1;
+    internal static readonly LazySchema _IsValidOffset = new(0x4D71FFB90E4A2BC1);
 
     public ref bool IsValid
     {
         get
         {
-            if (_IsValidOffset == -1) _IsValidOffset = Schema.GetOffset(0x4D71FFB90E4A2BC1);
-            return ref _Handle.AsRef<bool>(_IsValidOffset);
+            return ref _Handle.AsRef<bool>(_IsValidOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
 {
     public CVoiceContainerRandomSamplerImpl(nint handle) : base(handle) { }
 
-    private static nint _AmplitudeOffset = -1;
+    internal static readonly LazySchema _AmplitudeOffset = new(0xDCA93E5CB44B0E18);
 
     public ref float Amplitude
     {
         get
         {
-            if (_AmplitudeOffset == -1) _AmplitudeOffset = Schema.GetOffset(0xDCA93E5CB44B0E18);
-            return ref _Handle.AsRef<float>(_AmplitudeOffset);
+            return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static nint _AmplitudeJitterOffset = -1;
+    internal static readonly LazySchema _AmplitudeJitterOffset = new(0xDCA93E5C108296CE);
 
     public ref float AmplitudeJitter
     {
         get
         {
-            if (_AmplitudeJitterOffset == -1) _AmplitudeJitterOffset = Schema.GetOffset(0xDCA93E5C108296CE);
-            return ref _Handle.AsRef<float>(_AmplitudeJitterOffset);
+            return ref _Handle.AsRef<float>(_AmplitudeJitterOffset.Value);
         }
     }
-    private static nint _TimeJitterOffset = -1;
+    internal static readonly LazySchema _TimeJitterOffset = new(0xDCA93E5C70047B44);
 
     public ref float TimeJitter
     {
         get
         {
-            if (_TimeJitterOffset == -1) _TimeJitterOffset = Schema.GetOffset(0xDCA93E5C70047B44);
-            return ref _Handle.AsRef<float>(_TimeJitterOffset);
+            return ref _Handle.AsRef<float>(_TimeJitterOffset.Value);
         }
     }
-    private static nint _MaxLengthOffset = -1;
+    internal static readonly LazySchema _MaxLengthOffset = new(0xDCA93E5C87A8B4C7);
 
     public ref float MaxLength
     {
         get
         {
-            if (_MaxLengthOffset == -1) _MaxLengthOffset = Schema.GetOffset(0xDCA93E5C87A8B4C7);
-            return ref _Handle.AsRef<float>(_MaxLengthOffset);
+            return ref _Handle.AsRef<float>(_MaxLengthOffset.Value);
         }
     }
-    private static nint _NumDelayVariationsOffset = -1;
+    internal static readonly LazySchema _NumDelayVariationsOffset = new(0xDCA93E5C9356280C);
 
     public ref int NumDelayVariations
     {
         get
         {
-            if (_NumDelayVariationsOffset == -1) _NumDelayVariationsOffset = Schema.GetOffset(0xDCA93E5C9356280C);
-            return ref _Handle.AsRef<int>(_NumDelayVariationsOffset);
+            return ref _Handle.AsRef<int>(_NumDelayVariationsOffset.Value);
         }
     }
-    private static nint _GrainResourcesOffset = -1;
+    internal static readonly LazySchema _GrainResourcesOffset = new(0xDCA93E5C95692BB9);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>> GrainResources
     {
         get
         {
-            if (_GrainResourcesOffset == -1) _GrainResourcesOffset = Schema.GetOffset(0xDCA93E5C95692BB9);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>>(_GrainResourcesOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>>(_GrainResourcesOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerFanPushThink()
     {
-        CTriggerFanPushThinkHookGuid = CTriggerFanPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerFanPushThinkPipeline(a1, () => next()(a1)));
+        CTriggerFanPushThinkHookGuid = CTriggerFanPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerFanPushThinkPipeline(a1, next));
         return CTriggerFanPushThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerFanPushThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerFanPushThinkPipeline(nint a1, Func<CTriggerFanPushThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerFan>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerFan ?? Helper.AsSchema<CTriggerFan>(a1);
 
             var preCtx = new CTriggerFanPushThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerFanPushThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerFanPushThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerFanPushThinkPost(ref postCtx);

@@ -13,9 +13,9 @@ internal class CDataGCCStrike15_v2_TournamentGroupTeamImpl : TypedProtobuf<CData
     }
 
     public int TeamId
-    { get => Accessor.GetInt32("team_id"); set => Accessor.SetInt32("team_id", value); }
+    { get => Accessor.GetInt32(1 /* team_id */); set => Accessor.SetInt32(1 /* team_id */, value); }
     public int Score
-    { get => Accessor.GetInt32("score"); set => Accessor.SetInt32("score", value); }
+    { get => Accessor.GetInt32(2 /* score */); set => Accessor.SetInt32(2 /* score */, value); }
     public bool Correctpick
-    { get => Accessor.GetBool("correctpick"); set => Accessor.SetBool("correctpick", value); }
-}
+    { get => Accessor.GetBool(3 /* correctpick */); set => Accessor.SetBool(3 /* correctpick */, value); }
+}

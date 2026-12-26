@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class SteamAudioReverbCompressionSettings_tImpl : SchemaClass, 
 {
     public SteamAudioReverbCompressionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EnableCompressionOffset = -1;
+    internal static readonly LazySchema _EnableCompressionOffset = new(0x2C7647D9492EE138);
 
     public ref bool EnableCompression
     {
         get
         {
-            if (_EnableCompressionOffset == -1) _EnableCompressionOffset = Schema.GetOffset(0x2C7647D9492EE138);
-            return ref _Handle.AsRef<bool>(_EnableCompressionOffset);
+            return ref _Handle.AsRef<bool>(_EnableCompressionOffset.Value);
         }
     }
-    private static nint _QualityOffset = -1;
+    internal static readonly LazySchema _QualityOffset = new(0x2C7647D993F12034);
 
     public ref float Quality
     {
         get
         {
-            if (_QualityOffset == -1) _QualityOffset = Schema.GetOffset(0x2C7647D993F12034);
-            return ref _Handle.AsRef<float>(_QualityOffset);
+            return ref _Handle.AsRef<float>(_QualityOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class SndBeatTimeSignature_tImpl : SchemaClass, SndBeatTimeSign
 {
     public SndBeatTimeSignature_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NumeratorOffset = -1;
+    internal static readonly LazySchema _NumeratorOffset = new(0xDF5A5DD690CCC408);
 
     public ref byte Numerator
     {
         get
         {
-            if (_NumeratorOffset == -1) _NumeratorOffset = Schema.GetOffset(0xDF5A5DD690CCC408);
-            return ref _Handle.AsRef<byte>(_NumeratorOffset);
+            return ref _Handle.AsRef<byte>(_NumeratorOffset.Value);
         }
     }
-    private static nint _DenominatorOffset = -1;
+    internal static readonly LazySchema _DenominatorOffset = new(0xDF5A5DD6B3F53217);
 
     public ref byte Denominator
     {
         get
         {
-            if (_DenominatorOffset == -1) _DenominatorOffset = Schema.GetOffset(0xDF5A5DD6B3F53217);
-            return ref _Handle.AsRef<byte>(_DenominatorOffset);
+            return ref _Handle.AsRef<byte>(_DenominatorOffset.Value);
         }
     }
 

@@ -13,5 +13,5 @@ internal class CCLCMsg_ServerStatusImpl : NetMessage<CCLCMsg_ServerStatus>, CCLC
     }
 
     public bool Simplified
-    { get => Accessor.GetBool("simplified"); set => Accessor.SetBool("simplified", value); }
-}
+    { get => Accessor.GetBool(1 /* simplified */); set => Accessor.SetBool(1 /* simplified */, value); }
+}

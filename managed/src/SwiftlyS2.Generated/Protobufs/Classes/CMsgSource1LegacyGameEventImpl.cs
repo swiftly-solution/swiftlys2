@@ -13,13 +13,13 @@ internal class CMsgSource1LegacyGameEventImpl : NetMessage<CMsgSource1LegacyGame
     }
 
     public string EventName
-    { get => Accessor.GetString("event_name"); set => Accessor.SetString("event_name", value); }
+    { get => Accessor.GetString(1 /* event_name */); set => Accessor.SetString(1 /* event_name */, value); }
     public int Eventid
-    { get => Accessor.GetInt32("eventid"); set => Accessor.SetInt32("eventid", value); }
+    { get => Accessor.GetInt32(2 /* eventid */); set => Accessor.SetInt32(2 /* eventid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEvent_key_t> Keys
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEvent_key_t>(Accessor, "keys"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEvent_key_t>(Accessor, 3 /* keys */); }
     public int ServerTick
-    { get => Accessor.GetInt32("server_tick"); set => Accessor.SetInt32("server_tick", value); }
+    { get => Accessor.GetInt32(4 /* server_tick */); set => Accessor.SetInt32(4 /* server_tick */, value); }
     public int Passthrough
-    { get => Accessor.GetInt32("passthrough"); set => Accessor.SetInt32("passthrough", value); }
-}
+    { get => Accessor.GetInt32(5 /* passthrough */); set => Accessor.SetInt32(5 /* passthrough */, value); }
+}

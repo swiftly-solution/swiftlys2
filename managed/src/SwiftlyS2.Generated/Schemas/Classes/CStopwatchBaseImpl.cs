@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CStopwatchBaseImpl : CSimpleSimTimerImpl, CStopwatchBase
 {
     public CStopwatchBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _IsRunningOffset = -1;
+    internal static readonly LazySchema _IsRunningOffset = new(0x80DA66DC45EC173C);
 
     public ref bool IsRunning
     {
         get
         {
-            if (_IsRunningOffset == -1) _IsRunningOffset = Schema.GetOffset(0x80DA66DC45EC173C);
-            return ref _Handle.AsRef<bool>(_IsRunningOffset);
+            return ref _Handle.AsRef<bool>(_IsRunningOffset.Value);
         }
     }
 

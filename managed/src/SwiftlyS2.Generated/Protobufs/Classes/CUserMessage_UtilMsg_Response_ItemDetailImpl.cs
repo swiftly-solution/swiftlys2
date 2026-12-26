@@ -13,11 +13,11 @@ internal class CUserMessage_UtilMsg_Response_ItemDetailImpl : TypedProtobuf<CUse
     }
 
     public int Index
-    { get => Accessor.GetInt32("index"); set => Accessor.SetInt32("index", value); }
+    { get => Accessor.GetInt32(1 /* index */); set => Accessor.SetInt32(1 /* index */, value); }
     public int Hash
-    { get => Accessor.GetInt32("hash"); set => Accessor.SetInt32("hash", value); }
+    { get => Accessor.GetInt32(2 /* hash */); set => Accessor.SetInt32(2 /* hash */, value); }
     public int Crc
-    { get => Accessor.GetInt32("crc"); set => Accessor.SetInt32("crc", value); }
+    { get => Accessor.GetInt32(3 /* crc */); set => Accessor.SetInt32(3 /* crc */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
-}
+    { get => Accessor.GetString(4 /* name */); set => Accessor.SetString(4 /* name */, value); }
+}

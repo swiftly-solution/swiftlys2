@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class FeFitInfluence_tImpl : SchemaClass, FeFitInfluence_t
 {
     public FeFitInfluence_tImpl(nint handle) : base(handle) { }
 
-    private static nint _VertexNodeOffset = -1;
+    internal static readonly LazySchema _VertexNodeOffset = new(0xF8271D2105342743);
 
     public ref uint VertexNode
     {
         get
         {
-            if (_VertexNodeOffset == -1) _VertexNodeOffset = Schema.GetOffset(0xF8271D2105342743);
-            return ref _Handle.AsRef<uint>(_VertexNodeOffset);
+            return ref _Handle.AsRef<uint>(_VertexNodeOffset.Value);
         }
     }
-    private static nint _WeightOffset = -1;
+    internal static readonly LazySchema _WeightOffset = new(0xF8271D21CFFC66CB);
 
     public ref float Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0xF8271D21CFFC66CB);
-            return ref _Handle.AsRef<float>(_WeightOffset);
+            return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static nint _MatrixNodeOffset = -1;
+    internal static readonly LazySchema _MatrixNodeOffset = new(0xF8271D2189590174);
 
     public ref uint MatrixNode
     {
         get
         {
-            if (_MatrixNodeOffset == -1) _MatrixNodeOffset = Schema.GetOffset(0xF8271D2189590174);
-            return ref _Handle.AsRef<uint>(_MatrixNodeOffset);
+            return ref _Handle.AsRef<uint>(_MatrixNodeOffset.Value);
         }
     }
 

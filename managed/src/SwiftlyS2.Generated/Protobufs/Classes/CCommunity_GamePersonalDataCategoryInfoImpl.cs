@@ -13,9 +13,9 @@ internal class CCommunity_GamePersonalDataCategoryInfoImpl : TypedProtobuf<CComm
     }
 
     public string Type
-    { get => Accessor.GetString("type"); set => Accessor.SetString("type", value); }
+    { get => Accessor.GetString(1 /* type */); set => Accessor.SetString(1 /* type */, value); }
     public string LocalizationToken
-    { get => Accessor.GetString("localization_token"); set => Accessor.SetString("localization_token", value); }
+    { get => Accessor.GetString(2 /* localization_token */); set => Accessor.SetString(2 /* localization_token */, value); }
     public string TemplateFile
-    { get => Accessor.GetString("template_file"); set => Accessor.SetString("template_file", value); }
-}
+    { get => Accessor.GetString(3 /* template_file */); set => Accessor.SetString(3 /* template_file */, value); }
+}

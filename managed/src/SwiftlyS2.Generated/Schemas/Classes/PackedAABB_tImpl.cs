@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class PackedAABB_tImpl : SchemaClass, PackedAABB_t
 {
     public PackedAABB_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PackedMinOffset = -1;
+    internal static readonly LazySchema _PackedMinOffset = new(0x868E43307AC1AEAF);
 
     public ref uint PackedMin
     {
         get
         {
-            if (_PackedMinOffset == -1) _PackedMinOffset = Schema.GetOffset(0x868E43307AC1AEAF);
-            return ref _Handle.AsRef<uint>(_PackedMinOffset);
+            return ref _Handle.AsRef<uint>(_PackedMinOffset.Value);
         }
     }
-    private static nint _PackedMaxOffset = -1;
+    internal static readonly LazySchema _PackedMaxOffset = new(0x868E433068AE0AA1);
 
     public ref uint PackedMax
     {
         get
         {
-            if (_PackedMaxOffset == -1) _PackedMaxOffset = Schema.GetOffset(0x868E433068AE0AA1);
-            return ref _Handle.AsRef<uint>(_PackedMaxOffset);
+            return ref _Handle.AsRef<uint>(_PackedMaxOffset.Value);
         }
     }
 

@@ -13,5 +13,5 @@ internal class CVacnetReviewerInfoImpl : TypedProtobuf<CVacnetReviewerInfo>, CVa
     }
 
     public IProtobufRepeatedFieldValueType<string> Permissions
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "permissions"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* permissions */); }
+}

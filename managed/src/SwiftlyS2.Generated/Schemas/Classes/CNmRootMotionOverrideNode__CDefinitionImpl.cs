@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,78 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
 {
     public CNmRootMotionOverrideNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _DesiredMovingVelocityNodeIdxOffset = -1;
+    internal static readonly LazySchema _DesiredMovingVelocityNodeIdxOffset = new(0x63AAD28BA5EFD80B);
 
     public ref short DesiredMovingVelocityNodeIdx
     {
         get
         {
-            if (_DesiredMovingVelocityNodeIdxOffset == -1) _DesiredMovingVelocityNodeIdxOffset = Schema.GetOffset(0x63AAD28BA5EFD80B);
-            return ref _Handle.AsRef<short>(_DesiredMovingVelocityNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_DesiredMovingVelocityNodeIdxOffset.Value);
         }
     }
-    private static nint _DesiredFacingDirectionNodeIdxOffset = -1;
+    internal static readonly LazySchema _DesiredFacingDirectionNodeIdxOffset = new(0x63AAD28BAC723A63);
 
     public ref short DesiredFacingDirectionNodeIdx
     {
         get
         {
-            if (_DesiredFacingDirectionNodeIdxOffset == -1) _DesiredFacingDirectionNodeIdxOffset = Schema.GetOffset(0x63AAD28BAC723A63);
-            return ref _Handle.AsRef<short>(_DesiredFacingDirectionNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_DesiredFacingDirectionNodeIdxOffset.Value);
         }
     }
-    private static nint _LinearVelocityLimitNodeIdxOffset = -1;
+    internal static readonly LazySchema _LinearVelocityLimitNodeIdxOffset = new(0x63AAD28B56A698BD);
 
     public ref short LinearVelocityLimitNodeIdx
     {
         get
         {
-            if (_LinearVelocityLimitNodeIdxOffset == -1) _LinearVelocityLimitNodeIdxOffset = Schema.GetOffset(0x63AAD28B56A698BD);
-            return ref _Handle.AsRef<short>(_LinearVelocityLimitNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_LinearVelocityLimitNodeIdxOffset.Value);
         }
     }
-    private static nint _AngularVelocityLimitNodeIdxOffset = -1;
+    internal static readonly LazySchema _AngularVelocityLimitNodeIdxOffset = new(0x63AAD28BCC9208F8);
 
     public ref short AngularVelocityLimitNodeIdx
     {
         get
         {
-            if (_AngularVelocityLimitNodeIdxOffset == -1) _AngularVelocityLimitNodeIdxOffset = Schema.GetOffset(0x63AAD28BCC9208F8);
-            return ref _Handle.AsRef<short>(_AngularVelocityLimitNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_AngularVelocityLimitNodeIdxOffset.Value);
         }
     }
-    private static nint _EnabledNodeIdxOffset = -1;
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x63AAD28B4437410D);
 
     public ref short EnabledNodeIdx
     {
         get
         {
-            if (_EnabledNodeIdxOffset == -1) _EnabledNodeIdxOffset = Schema.GetOffset(0x63AAD28B4437410D);
-            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static nint _MaxLinearVelocityOffset = -1;
+    internal static readonly LazySchema _MaxLinearVelocityOffset = new(0x63AAD28B70FC93F7);
 
     public ref float MaxLinearVelocity
     {
         get
         {
-            if (_MaxLinearVelocityOffset == -1) _MaxLinearVelocityOffset = Schema.GetOffset(0x63AAD28B70FC93F7);
-            return ref _Handle.AsRef<float>(_MaxLinearVelocityOffset);
+            return ref _Handle.AsRef<float>(_MaxLinearVelocityOffset.Value);
         }
     }
-    private static nint _MaxAngularVelocityRadiansOffset = -1;
+    internal static readonly LazySchema _MaxAngularVelocityRadiansOffset = new(0x63AAD28BC15BAB90);
 
     public ref float MaxAngularVelocityRadians
     {
         get
         {
-            if (_MaxAngularVelocityRadiansOffset == -1) _MaxAngularVelocityRadiansOffset = Schema.GetOffset(0x63AAD28BC15BAB90);
-            return ref _Handle.AsRef<float>(_MaxAngularVelocityRadiansOffset);
+            return ref _Handle.AsRef<float>(_MaxAngularVelocityRadiansOffset.Value);
         }
     }
-    private static nint _OverrideFlagsOffset = -1;
+    internal static readonly LazySchema _OverrideFlagsOffset = new(0x63AAD28BBDB571A4);
     private CNmBitFlagsImpl? _OverrideFlagsInstance;
 
     public CNmBitFlags OverrideFlags
     {
         get
         {
-            if (_OverrideFlagsOffset == -1) _OverrideFlagsOffset = Schema.GetOffset(0x63AAD28BBDB571A4);
             var instance = _OverrideFlagsInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _OverrideFlagsOffset);
+            instance.DangerousSetHandle(_Handle + _OverrideFlagsOffset.Value);
             return instance;
         }
     }

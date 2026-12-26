@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,139 +17,125 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
 {
     public CFlashlightEffectImpl(nint handle) : base(handle) { }
 
-    private static nint _IsOnOffset = -1;
+    internal static readonly LazySchema _IsOnOffset = new(0xEBDE2D256387DB60);
 
     public ref bool IsOn
     {
         get
         {
-            if (_IsOnOffset == -1) _IsOnOffset = Schema.GetOffset(0xEBDE2D256387DB60);
-            return ref _Handle.AsRef<bool>(_IsOnOffset);
+            return ref _Handle.AsRef<bool>(_IsOnOffset.Value);
         }
     }
-    private static nint _MuzzleFlashEnabledOffset = -1;
+    internal static readonly LazySchema _MuzzleFlashEnabledOffset = new(0xEBDE2D25D6D5860B);
 
     public ref bool MuzzleFlashEnabled
     {
         get
         {
-            if (_MuzzleFlashEnabledOffset == -1) _MuzzleFlashEnabledOffset = Schema.GetOffset(0xEBDE2D25D6D5860B);
-            return ref _Handle.AsRef<bool>(_MuzzleFlashEnabledOffset);
+            return ref _Handle.AsRef<bool>(_MuzzleFlashEnabledOffset.Value);
         }
     }
-    private static nint _MuzzleFlashBrightnessOffset = -1;
+    internal static readonly LazySchema _MuzzleFlashBrightnessOffset = new(0xEBDE2D25415CEFF3);
 
     public ref float MuzzleFlashBrightness
     {
         get
         {
-            if (_MuzzleFlashBrightnessOffset == -1) _MuzzleFlashBrightnessOffset = Schema.GetOffset(0xEBDE2D25415CEFF3);
-            return ref _Handle.AsRef<float>(_MuzzleFlashBrightnessOffset);
+            return ref _Handle.AsRef<float>(_MuzzleFlashBrightnessOffset.Value);
         }
     }
-    private static nint _QuatMuzzleFlashOrientationOffset = -1;
+    internal static readonly LazySchema _QuatMuzzleFlashOrientationOffset = new(0xEBDE2D250975C41F);
 
     public ref Quaternion QuatMuzzleFlashOrientation
     {
         get
         {
-            if (_QuatMuzzleFlashOrientationOffset == -1) _QuatMuzzleFlashOrientationOffset = Schema.GetOffset(0xEBDE2D250975C41F);
-            return ref _Handle.AsRef<Quaternion>(_QuatMuzzleFlashOrientationOffset);
+            return ref _Handle.AsRef<Quaternion>(_QuatMuzzleFlashOrientationOffset.Value);
         }
     }
-    private static nint _MuzzleFlashOriginOffset = -1;
+    internal static readonly LazySchema _MuzzleFlashOriginOffset = new(0xEBDE2D2545E17058);
 
     public ref Vector MuzzleFlashOrigin
     {
         get
         {
-            if (_MuzzleFlashOriginOffset == -1) _MuzzleFlashOriginOffset = Schema.GetOffset(0xEBDE2D2545E17058);
-            return ref _Handle.AsRef<Vector>(_MuzzleFlashOriginOffset);
+            return ref _Handle.AsRef<Vector>(_MuzzleFlashOriginOffset.Value);
         }
     }
-    private static nint _FovOffset = -1;
+    internal static readonly LazySchema _FovOffset = new(0xEBDE2D252B42860E);
 
     public ref float Fov
     {
         get
         {
-            if (_FovOffset == -1) _FovOffset = Schema.GetOffset(0xEBDE2D252B42860E);
-            return ref _Handle.AsRef<float>(_FovOffset);
+            return ref _Handle.AsRef<float>(_FovOffset.Value);
         }
     }
-    private static nint _FarZOffset = -1;
+    internal static readonly LazySchema _FarZOffset = new(0xEBDE2D2538F5E41A);
 
     public ref float FarZ
     {
         get
         {
-            if (_FarZOffset == -1) _FarZOffset = Schema.GetOffset(0xEBDE2D2538F5E41A);
-            return ref _Handle.AsRef<float>(_FarZOffset);
+            return ref _Handle.AsRef<float>(_FarZOffset.Value);
         }
     }
-    private static nint _LinearAttenOffset = -1;
+    internal static readonly LazySchema _LinearAttenOffset = new(0xEBDE2D25C8181E8E);
 
     public ref float LinearAtten
     {
         get
         {
-            if (_LinearAttenOffset == -1) _LinearAttenOffset = Schema.GetOffset(0xEBDE2D25C8181E8E);
-            return ref _Handle.AsRef<float>(_LinearAttenOffset);
+            return ref _Handle.AsRef<float>(_LinearAttenOffset.Value);
         }
     }
-    private static nint _CastsShadowsOffset = -1;
+    internal static readonly LazySchema _CastsShadowsOffset = new(0xEBDE2D2550106BD4);
 
     public ref bool CastsShadows
     {
         get
         {
-            if (_CastsShadowsOffset == -1) _CastsShadowsOffset = Schema.GetOffset(0xEBDE2D2550106BD4);
-            return ref _Handle.AsRef<bool>(_CastsShadowsOffset);
+            return ref _Handle.AsRef<bool>(_CastsShadowsOffset.Value);
         }
     }
-    private static nint _CurrentPullBackDistOffset = -1;
+    internal static readonly LazySchema _CurrentPullBackDistOffset = new(0xEBDE2D25D54681B8);
 
     public ref float CurrentPullBackDist
     {
         get
         {
-            if (_CurrentPullBackDistOffset == -1) _CurrentPullBackDistOffset = Schema.GetOffset(0xEBDE2D25D54681B8);
-            return ref _Handle.AsRef<float>(_CurrentPullBackDistOffset);
+            return ref _Handle.AsRef<float>(_CurrentPullBackDistOffset.Value);
         }
     }
-    private static nint _FlashlightTextureOffset = -1;
+    internal static readonly LazySchema _FlashlightTextureOffset = new(0xEBDE2D25EB8A7FE2);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> FlashlightTexture
     {
         get
         {
-            if (_FlashlightTextureOffset == -1) _FlashlightTextureOffset = Schema.GetOffset(0xEBDE2D25EB8A7FE2);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FlashlightTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FlashlightTextureOffset.Value);
         }
     }
-    private static nint _MuzzleFlashTextureOffset = -1;
+    internal static readonly LazySchema _MuzzleFlashTextureOffset = new(0xEBDE2D253CB41B51);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> MuzzleFlashTexture
     {
         get
         {
-            if (_MuzzleFlashTextureOffset == -1) _MuzzleFlashTextureOffset = Schema.GetOffset(0xEBDE2D253CB41B51);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_MuzzleFlashTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_MuzzleFlashTextureOffset.Value);
         }
     }
-    private static nint _TextureNameOffset = -1;
+    internal static readonly LazySchema _TextureNameOffset = new(0xEBDE2D25DE109A2F);
 
     public string TextureName
     {
         get
         {
-            if (_TextureNameOffset == -1) _TextureNameOffset = Schema.GetOffset(0xEBDE2D25DE109A2F);
-            return Schema.GetString(_Handle + _TextureNameOffset);
+            return Schema.GetString(_Handle + _TextureNameOffset.Value);
         }
         set
         {
-            if (_TextureNameOffset == -1) _TextureNameOffset = Schema.GetOffset(0xEBDE2D25DE109A2F);
-            Schema.SetFixedString(_Handle, _TextureNameOffset, value, 64);
+            Schema.SetFixedString(_Handle, _TextureNameOffset.Value, value, 64);
         }
     }
 

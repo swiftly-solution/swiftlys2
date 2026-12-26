@@ -13,17 +13,17 @@ internal class CUserMessageHudMsgImpl : NetMessage<CUserMessageHudMsg>, CUserMes
     }
 
     public uint Channel
-    { get => Accessor.GetUInt32("channel"); set => Accessor.SetUInt32("channel", value); }
+    { get => Accessor.GetUInt32(1 /* channel */); set => Accessor.SetUInt32(1 /* channel */, value); }
     public float X
-    { get => Accessor.GetFloat("x"); set => Accessor.SetFloat("x", value); }
+    { get => Accessor.GetFloat(2 /* x */); set => Accessor.SetFloat(2 /* x */, value); }
     public float Y
-    { get => Accessor.GetFloat("y"); set => Accessor.SetFloat("y", value); }
+    { get => Accessor.GetFloat(3 /* y */); set => Accessor.SetFloat(3 /* y */, value); }
     public uint Color1
-    { get => Accessor.GetUInt32("color1"); set => Accessor.SetUInt32("color1", value); }
+    { get => Accessor.GetUInt32(4 /* color1 */); set => Accessor.SetUInt32(4 /* color1 */, value); }
     public uint Color2
-    { get => Accessor.GetUInt32("color2"); set => Accessor.SetUInt32("color2", value); }
+    { get => Accessor.GetUInt32(5 /* color2 */); set => Accessor.SetUInt32(5 /* color2 */, value); }
     public uint Effect
-    { get => Accessor.GetUInt32("effect"); set => Accessor.SetUInt32("effect", value); }
+    { get => Accessor.GetUInt32(6 /* effect */); set => Accessor.SetUInt32(6 /* effect */, value); }
     public string Message
-    { get => Accessor.GetString("message"); set => Accessor.SetString("message", value); }
-}
+    { get => Accessor.GetString(11 /* message */); set => Accessor.SetString(11 /* message */, value); }
+}

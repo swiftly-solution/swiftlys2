@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
 {
     public C_INIT_PositionWarpScalarImpl(nint handle) : base(handle) { }
 
-    private static nint _WarpMinOffset = -1;
+    internal static readonly LazySchema _WarpMinOffset = new(0x36E409431B8A7F09);
 
     public ref Vector WarpMin
     {
         get
         {
-            if (_WarpMinOffset == -1) _WarpMinOffset = Schema.GetOffset(0x36E409431B8A7F09);
-            return ref _Handle.AsRef<Vector>(_WarpMinOffset);
+            return ref _Handle.AsRef<Vector>(_WarpMinOffset.Value);
         }
     }
-    private static nint _WarpMaxOffset = -1;
+    internal static readonly LazySchema _WarpMaxOffset = new(0x36E409430D76E147);
 
     public ref Vector WarpMax
     {
         get
         {
-            if (_WarpMaxOffset == -1) _WarpMaxOffset = Schema.GetOffset(0x36E409430D76E147);
-            return ref _Handle.AsRef<Vector>(_WarpMaxOffset);
+            return ref _Handle.AsRef<Vector>(_WarpMaxOffset.Value);
         }
     }
-    private static nint _InputValueOffset = -1;
+    internal static readonly LazySchema _InputValueOffset = new(0x36E4094334445438);
     private CPerParticleFloatInputImpl? _InputValueInstance;
 
     public CPerParticleFloatInput InputValue
     {
         get
         {
-            if (_InputValueOffset == -1) _InputValueOffset = Schema.GetOffset(0x36E4094334445438);
             var instance = _InputValueInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputValueOffset);
+            instance.DangerousSetHandle(_Handle + _InputValueOffset.Value);
             return instance;
         }
     }
-    private static nint _PrevPosScaleOffset = -1;
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0x36E4094346CED122);
 
     public ref float PrevPosScale
     {
         get
         {
-            if (_PrevPosScaleOffset == -1) _PrevPosScaleOffset = Schema.GetOffset(0x36E4094346CED122);
-            return ref _Handle.AsRef<float>(_PrevPosScaleOffset);
+            return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static nint _ScaleControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ScaleControlPointNumberOffset = new(0x36E409439A649261);
 
     public ref int ScaleControlPointNumber
     {
         get
         {
-            if (_ScaleControlPointNumberOffset == -1) _ScaleControlPointNumberOffset = Schema.GetOffset(0x36E409439A649261);
-            return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x36E409433F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x36E409433F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
 

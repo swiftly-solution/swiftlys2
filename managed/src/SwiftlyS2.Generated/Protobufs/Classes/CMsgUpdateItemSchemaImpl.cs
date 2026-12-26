@@ -13,9 +13,9 @@ internal class CMsgUpdateItemSchemaImpl : TypedProtobuf<CMsgUpdateItemSchema>, C
     }
 
     public byte[] ItemsGame
-    { get => Accessor.GetBytes("items_game"); set => Accessor.SetBytes("items_game", value); }
+    { get => Accessor.GetBytes(1 /* items_game */); set => Accessor.SetBytes(1 /* items_game */, value); }
     public uint ItemSchemaVersion
-    { get => Accessor.GetUInt32("item_schema_version"); set => Accessor.SetUInt32("item_schema_version", value); }
+    { get => Accessor.GetUInt32(2 /* item_schema_version */); set => Accessor.SetUInt32(2 /* item_schema_version */, value); }
     public string ItemsGameUrl
-    { get => Accessor.GetString("items_game_url"); set => Accessor.SetString("items_game_url", value); }
-}
+    { get => Accessor.GetString(4 /* items_game_url */); set => Accessor.SetString(4 /* items_game_url */, value); }
+}

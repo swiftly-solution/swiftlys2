@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntityClearNavIgnoreContentsThink()
     {
-        CBaseEntityClearNavIgnoreContentsThinkHookGuid = CBaseEntityClearNavIgnoreContentsThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityClearNavIgnoreContentsThinkPipeline(a1, () => next()(a1)));
+        CBaseEntityClearNavIgnoreContentsThinkHookGuid = CBaseEntityClearNavIgnoreContentsThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityClearNavIgnoreContentsThinkPipeline(a1, next));
         return CBaseEntityClearNavIgnoreContentsThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntityClearNavIgnoreContentsThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntityClearNavIgnoreContentsThinkPipeline(nint a1, Func<CBaseEntityClearNavIgnoreContentsThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseEntity ?? Helper.AsSchema<CBaseEntity>(a1);
 
             var preCtx = new CBaseEntityClearNavIgnoreContentsThinkPreContext { SchemaObject = schemaObject };
             InvokeCBaseEntityClearNavIgnoreContentsThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntityClearNavIgnoreContentsThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntityClearNavIgnoreContentsThinkPost(ref postCtx);

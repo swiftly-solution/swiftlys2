@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CModelConfigElement_RandomPickImpl : CModelConfigElementI
 {
     public CModelConfigElement_RandomPickImpl(nint handle) : base(handle) { }
 
-    private static nint _ChoicesOffset = -1;
+    internal static readonly LazySchema _ChoicesOffset = new(0x31F9AEEA9E9959BF);
 
     public ref CUtlVector<CUtlString> Choices
     {
         get
         {
-            if (_ChoicesOffset == -1) _ChoicesOffset = Schema.GetOffset(0x31F9AEEA9E9959BF);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ChoicesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ChoicesOffset.Value);
         }
     }
-    private static nint _ChoiceWeightsOffset = -1;
+    internal static readonly LazySchema _ChoiceWeightsOffset = new(0x31F9AEEA379579F7);
 
     public ref CUtlVector<float> ChoiceWeights
     {
         get
         {
-            if (_ChoiceWeightsOffset == -1) _ChoiceWeightsOffset = Schema.GetOffset(0x31F9AEEA379579F7);
-            return ref _Handle.AsRef<CUtlVector<float>>(_ChoiceWeightsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_ChoiceWeightsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,134 +17,121 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
 {
     public CSprayedDataSettingsBlockImpl(nint handle) : base(handle) { }
 
-    private static nint _MinDensityOffset = -1;
+    internal static readonly LazySchema _MinDensityOffset = new(0xA8EE0C104EC7C6A7);
 
     public ref float MinDensity
     {
         get
         {
-            if (_MinDensityOffset == -1) _MinDensityOffset = Schema.GetOffset(0xA8EE0C104EC7C6A7);
-            return ref _Handle.AsRef<float>(_MinDensityOffset);
+            return ref _Handle.AsRef<float>(_MinDensityOffset.Value);
         }
     }
-    private static nint _MaxDensityOffset = -1;
+    internal static readonly LazySchema _MaxDensityOffset = new(0xA8EE0C105F134A79);
 
     public ref float MaxDensity
     {
         get
         {
-            if (_MaxDensityOffset == -1) _MaxDensityOffset = Schema.GetOffset(0xA8EE0C105F134A79);
-            return ref _Handle.AsRef<float>(_MaxDensityOffset);
+            return ref _Handle.AsRef<float>(_MaxDensityOffset.Value);
         }
     }
-    private static nint _MinScaleOffset = -1;
+    internal static readonly LazySchema _MinScaleOffset = new(0xA8EE0C10D125D67D);
 
     public ref float MinScale
     {
         get
         {
-            if (_MinScaleOffset == -1) _MinScaleOffset = Schema.GetOffset(0xA8EE0C10D125D67D);
-            return ref _Handle.AsRef<float>(_MinScaleOffset);
+            return ref _Handle.AsRef<float>(_MinScaleOffset.Value);
         }
     }
-    private static nint _MaxScaleOffset = -1;
+    internal static readonly LazySchema _MaxScaleOffset = new(0xA8EE0C10FF4EC8E7);
 
     public ref float MaxScale
     {
         get
         {
-            if (_MaxScaleOffset == -1) _MaxScaleOffset = Schema.GetOffset(0xA8EE0C10FF4EC8E7);
-            return ref _Handle.AsRef<float>(_MaxScaleOffset);
+            return ref _Handle.AsRef<float>(_MaxScaleOffset.Value);
         }
     }
-    private static nint _MinAngleOffset = -1;
+    internal static readonly LazySchema _MinAngleOffset = new(0xA8EE0C108BD4DC62);
 
     public ref QAngle MinAngle
     {
         get
         {
-            if (_MinAngleOffset == -1) _MinAngleOffset = Schema.GetOffset(0xA8EE0C108BD4DC62);
-            return ref _Handle.AsRef<QAngle>(_MinAngleOffset);
+            return ref _Handle.AsRef<QAngle>(_MinAngleOffset.Value);
         }
     }
-    private static nint _MaxAngleOffset = -1;
+    internal static readonly LazySchema _MaxAngleOffset = new(0xA8EE0C10B168C600);
 
     public ref QAngle MaxAngle
     {
         get
         {
-            if (_MaxAngleOffset == -1) _MaxAngleOffset = Schema.GetOffset(0xA8EE0C10B168C600);
-            return ref _Handle.AsRef<QAngle>(_MaxAngleOffset);
+            return ref _Handle.AsRef<QAngle>(_MaxAngleOffset.Value);
         }
     }
-    private static nint _MinColorOffset = -1;
+    internal static readonly LazySchema _MinColorOffset = new(0xA8EE0C10297B4222);
 
     public ref Vector MinColor
     {
         get
         {
-            if (_MinColorOffset == -1) _MinColorOffset = Schema.GetOffset(0xA8EE0C10297B4222);
-            return ref _Handle.AsRef<Vector>(_MinColorOffset);
+            return ref _Handle.AsRef<Vector>(_MinColorOffset.Value);
         }
     }
-    private static nint _MaxColorOffset = -1;
+    internal static readonly LazySchema _MaxColorOffset = new(0xA8EE0C1010588090);
 
     public ref Vector MaxColor
     {
         get
         {
-            if (_MaxColorOffset == -1) _MaxColorOffset = Schema.GetOffset(0xA8EE0C1010588090);
-            return ref _Handle.AsRef<Vector>(_MaxColorOffset);
+            return ref _Handle.AsRef<Vector>(_MaxColorOffset.Value);
         }
     }
-    private static nint _SpacingMulOffset = -1;
+    internal static readonly LazySchema _SpacingMulOffset = new(0xA8EE0C10957BD84A);
 
     public ref float SpacingMul
     {
         get
         {
-            if (_SpacingMulOffset == -1) _SpacingMulOffset = Schema.GetOffset(0xA8EE0C10957BD84A);
-            return ref _Handle.AsRef<float>(_SpacingMulOffset);
+            return ref _Handle.AsRef<float>(_SpacingMulOffset.Value);
         }
     }
-    private static nint _SlopeThresholdOffset = -1;
+    internal static readonly LazySchema _SlopeThresholdOffset = new(0xA8EE0C1027A61D09);
 
     public ref float SlopeThreshold
     {
         get
         {
-            if (_SlopeThresholdOffset == -1) _SlopeThresholdOffset = Schema.GetOffset(0xA8EE0C1027A61D09);
-            return ref _Handle.AsRef<float>(_SlopeThresholdOffset);
+            return ref _Handle.AsRef<float>(_SlopeThresholdOffset.Value);
         }
     }
-    private static nint _MasterDirectionOffset = -1;
+    internal static readonly LazySchema _MasterDirectionOffset = new(0xA8EE0C108DC13178);
 
     public ref Vector MasterDirection
     {
         get
         {
-            if (_MasterDirectionOffset == -1) _MasterDirectionOffset = Schema.GetOffset(0xA8EE0C108DC13178);
-            return ref _Handle.AsRef<Vector>(_MasterDirectionOffset);
+            return ref _Handle.AsRef<Vector>(_MasterDirectionOffset.Value);
         }
     }
-    private static nint _MasterDirectionInfluenceOffset = -1;
+    internal static readonly LazySchema _MasterDirectionInfluenceOffset = new(0xA8EE0C10FB517BFD);
 
     public ref float MasterDirectionInfluence
     {
         get
         {
-            if (_MasterDirectionInfluenceOffset == -1) _MasterDirectionInfluenceOffset = Schema.GetOffset(0xA8EE0C10FB517BFD);
-            return ref _Handle.AsRef<float>(_MasterDirectionInfluenceOffset);
+            return ref _Handle.AsRef<float>(_MasterDirectionInfluenceOffset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0xA8EE0C106154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0xA8EE0C106154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
 

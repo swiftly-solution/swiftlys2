@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_MatchEndRewardDropsNotificationImpl : TypedPro
     }
 
     public CEconItemPreviewDataBlock Iteminfo
-    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, "iteminfo"), false); }
-}
+    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, 6 /* iteminfo */), false); }
+}

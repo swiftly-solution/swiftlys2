@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCHostageHostageUse()
     {
-        CHostageHostageUseHookGuid = CHostageHostageUseGetUnmanagedFunction().AddHook(next => (a1) => CHostageHostageUsePipeline(a1, () => next()(a1)));
+        CHostageHostageUseHookGuid = CHostageHostageUseGetUnmanagedFunction().AddHook(next => (a1) => CHostageHostageUsePipeline(a1, next));
         return CHostageHostageUseHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CHostageHostageUsePipeline(nint a1, Action callOriginal)
+    private static void CHostageHostageUsePipeline(nint a1, Func<CHostageHostageUseDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CHostage>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CHostage ?? Helper.AsSchema<CHostage>(a1);
 
             var preCtx = new CHostageHostageUsePreContext { SchemaObject = schemaObject };
             InvokeCHostageHostageUsePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CHostageHostageUsePostContext { SchemaObject = schemaObject };
             InvokeCHostageHostageUsePost(ref postCtx);

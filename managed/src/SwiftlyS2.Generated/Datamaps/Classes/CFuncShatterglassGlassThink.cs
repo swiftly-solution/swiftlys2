@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncShatterglassGlassThink()
     {
-        CFuncShatterglassGlassThinkHookGuid = CFuncShatterglassGlassThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncShatterglassGlassThinkPipeline(a1, () => next()(a1)));
+        CFuncShatterglassGlassThinkHookGuid = CFuncShatterglassGlassThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncShatterglassGlassThinkPipeline(a1, next));
         return CFuncShatterglassGlassThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncShatterglassGlassThinkPipeline(nint a1, Action callOriginal)
+    private static void CFuncShatterglassGlassThinkPipeline(nint a1, Func<CFuncShatterglassGlassThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncShatterglass>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncShatterglass ?? Helper.AsSchema<CFuncShatterglass>(a1);
 
             var preCtx = new CFuncShatterglassGlassThinkPreContext { SchemaObject = schemaObject };
             InvokeCFuncShatterglassGlassThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncShatterglassGlassThinkPostContext { SchemaObject = schemaObject };
             InvokeCFuncShatterglassGlassThinkPost(ref postCtx);

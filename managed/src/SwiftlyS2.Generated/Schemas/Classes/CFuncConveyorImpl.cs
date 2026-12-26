@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,122 +17,110 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
 {
     public CFuncConveyorImpl(nint handle) : base(handle) { }
 
-    private static nint _ConveyorModelsOffset = -1;
+    internal static readonly LazySchema _ConveyorModelsOffset = new(0x6E29EBA973AE4DBB);
 
     public string ConveyorModels
     {
         get
         {
-            if (_ConveyorModelsOffset == -1) _ConveyorModelsOffset = Schema.GetOffset(0x6E29EBA973AE4DBB);
-            return Schema.GetString(_Handle.Read<nint>(_ConveyorModelsOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ConveyorModelsOffset.Value));
         }
         set
         {
-            if (_ConveyorModelsOffset == -1) _ConveyorModelsOffset = Schema.GetOffset(0x6E29EBA973AE4DBB);
-            Schema.SetString(_Handle, _ConveyorModelsOffset, value);
+            Schema.SetString(_Handle, _ConveyorModelsOffset.Value, value);
         }
     }
-    private static nint _TransitionDurationSecondsOffset = -1;
+    internal static readonly LazySchema _TransitionDurationSecondsOffset = new(0x6E29EBA9D5E92B1D);
 
     public ref float TransitionDurationSeconds
     {
         get
         {
-            if (_TransitionDurationSecondsOffset == -1) _TransitionDurationSecondsOffset = Schema.GetOffset(0x6E29EBA9D5E92B1D);
-            return ref _Handle.AsRef<float>(_TransitionDurationSecondsOffset);
+            return ref _Handle.AsRef<float>(_TransitionDurationSecondsOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    internal static readonly LazySchema _SpeedOffset = new(0x6E29EBA9C631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x6E29EBA9C631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _MoveEntitySpaceOffset = -1;
+    internal static readonly LazySchema _MoveEntitySpaceOffset = new(0x6E29EBA9325319F9);
 
     public ref QAngle MoveEntitySpace
     {
         get
         {
-            if (_MoveEntitySpaceOffset == -1) _MoveEntitySpaceOffset = Schema.GetOffset(0x6E29EBA9325319F9);
-            return ref _Handle.AsRef<QAngle>(_MoveEntitySpaceOffset);
+            return ref _Handle.AsRef<QAngle>(_MoveEntitySpaceOffset.Value);
         }
     }
-    private static nint _MoveDirEntitySpaceOffset = -1;
+    internal static readonly LazySchema _MoveDirEntitySpaceOffset = new(0x6E29EBA98181512A);
 
     public ref Vector MoveDirEntitySpace
     {
         get
         {
-            if (_MoveDirEntitySpaceOffset == -1) _MoveDirEntitySpaceOffset = Schema.GetOffset(0x6E29EBA98181512A);
-            return ref _Handle.AsRef<Vector>(_MoveDirEntitySpaceOffset);
+            return ref _Handle.AsRef<Vector>(_MoveDirEntitySpaceOffset.Value);
         }
     }
-    private static nint _TargetSpeedOffset = -1;
+    internal static readonly LazySchema _TargetSpeedOffset = new(0x6E29EBA99C627845);
 
     public ref float TargetSpeed
     {
         get
         {
-            if (_TargetSpeedOffset == -1) _TargetSpeedOffset = Schema.GetOffset(0x6E29EBA99C627845);
-            return ref _Handle.AsRef<float>(_TargetSpeedOffset);
+            return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static nint _TransitionStartTickOffset = -1;
+    internal static readonly LazySchema _TransitionStartTickOffset = new(0x6E29EBA9FB464AF3);
     private GameTick_tImpl? _TransitionStartTickInstance;
 
     public GameTick_t TransitionStartTick
     {
         get
         {
-            if (_TransitionStartTickOffset == -1) _TransitionStartTickOffset = Schema.GetOffset(0x6E29EBA9FB464AF3);
             var instance = _TransitionStartTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransitionStartTickOffset);
+            instance.DangerousSetHandle(_Handle + _TransitionStartTickOffset.Value);
             return instance;
         }
     }
-    private static nint _TransitionDurationTicksOffset = -1;
+    internal static readonly LazySchema _TransitionDurationTicksOffset = new(0x6E29EBA9B99437D4);
 
     public ref int TransitionDurationTicks
     {
         get
         {
-            if (_TransitionDurationTicksOffset == -1) _TransitionDurationTicksOffset = Schema.GetOffset(0x6E29EBA9B99437D4);
-            return ref _Handle.AsRef<int>(_TransitionDurationTicksOffset);
+            return ref _Handle.AsRef<int>(_TransitionDurationTicksOffset.Value);
         }
     }
-    private static nint _TransitionStartSpeedOffset = -1;
+    internal static readonly LazySchema _TransitionStartSpeedOffset = new(0x6E29EBA97456F6D7);
 
     public ref float TransitionStartSpeed
     {
         get
         {
-            if (_TransitionStartSpeedOffset == -1) _TransitionStartSpeedOffset = Schema.GetOffset(0x6E29EBA97456F6D7);
-            return ref _Handle.AsRef<float>(_TransitionStartSpeedOffset);
+            return ref _Handle.AsRef<float>(_TransitionStartSpeedOffset.Value);
         }
     }
-    private static nint _FrictionScaleOffset = -1;
+    internal static readonly LazySchema _FrictionScaleOffset = new(0x6E29EBA9CB7D1875);
 
     public ref float FrictionScale
     {
         get
         {
-            if (_FrictionScaleOffset == -1) _FrictionScaleOffset = Schema.GetOffset(0x6E29EBA9CB7D1875);
-            return ref _Handle.AsRef<float>(_FrictionScaleOffset);
+            return ref _Handle.AsRef<float>(_FrictionScaleOffset.Value);
         }
     }
-    private static nint _ConveyorModels1Offset = -1;
+    internal static readonly LazySchema _ConveyorModels1Offset = new(0x6E29EBA9BAB755A8);
 
     public ref CUtlVector<CHandle<CBaseEntity>> ConveyorModels1
     {
         get
         {
-            if (_ConveyorModels1Offset == -1) _ConveyorModels1Offset = Schema.GetOffset(0x6E29EBA9BAB755A8);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ConveyorModels1Offset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ConveyorModels1Offset.Value);
         }
     }
 

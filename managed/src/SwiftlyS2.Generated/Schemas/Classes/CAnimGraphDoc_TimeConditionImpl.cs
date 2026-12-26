@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CAnimGraphDoc_TimeConditionImpl : CAnimGraphDoc_Condition
 {
     public CAnimGraphDoc_TimeConditionImpl(nint handle) : base(handle) { }
 
-    private static nint _ComparisonOpOffset = -1;
+    internal static readonly LazySchema _ComparisonOpOffset = new(0x9885C02CBC2AB253);
 
     public ref Comparison_t ComparisonOp
     {
         get
         {
-            if (_ComparisonOpOffset == -1) _ComparisonOpOffset = Schema.GetOffset(0x9885C02CBC2AB253);
-            return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset);
+            return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset.Value);
         }
     }
-    private static nint _ComparisonStringOffset = -1;
+    internal static readonly LazySchema _ComparisonStringOffset = new(0x9885C02C0AAA1B85);
 
     public string ComparisonString
     {
         get
         {
-            if (_ComparisonStringOffset == -1) _ComparisonStringOffset = Schema.GetOffset(0x9885C02C0AAA1B85);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonStringOffset.Value));
         }
         set
         {
-            if (_ComparisonStringOffset == -1) _ComparisonStringOffset = Schema.GetOffset(0x9885C02C0AAA1B85);
-            Schema.SetCUtlString(_Handle, _ComparisonStringOffset, value);
+            Schema.SetCUtlString(_Handle, _ComparisonStringOffset.Value, value);
         }
     }
 

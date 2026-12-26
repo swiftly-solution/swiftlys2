@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_RetakeGameRulesImpl : SchemaClass, C_RetakeGameRules
 {
     public C_RetakeGameRulesImpl(nint handle) : base(handle) { }
 
-    private static nint _MatchSeedOffset = -1;
+    internal static readonly LazySchema _MatchSeedOffset = new(0x43E0B87E2DE0044B);
 
     public ref int MatchSeed
     {
         get
         {
-            if (_MatchSeedOffset == -1) _MatchSeedOffset = Schema.GetOffset(0x43E0B87E2DE0044B);
-            return ref _Handle.AsRef<int>(_MatchSeedOffset);
+            return ref _Handle.AsRef<int>(_MatchSeedOffset.Value);
         }
     }
-    private static nint _BlockersPresentOffset = -1;
+    internal static readonly LazySchema _BlockersPresentOffset = new(0x43E0B87EBE2F2F2D);
 
     public ref bool BlockersPresent
     {
         get
         {
-            if (_BlockersPresentOffset == -1) _BlockersPresentOffset = Schema.GetOffset(0x43E0B87EBE2F2F2D);
-            return ref _Handle.AsRef<bool>(_BlockersPresentOffset);
+            return ref _Handle.AsRef<bool>(_BlockersPresentOffset.Value);
         }
     }
-    private static nint _RoundInProgressOffset = -1;
+    internal static readonly LazySchema _RoundInProgressOffset = new(0x43E0B87EAE69021B);
 
     public ref bool RoundInProgress
     {
         get
         {
-            if (_RoundInProgressOffset == -1) _RoundInProgressOffset = Schema.GetOffset(0x43E0B87EAE69021B);
-            return ref _Handle.AsRef<bool>(_RoundInProgressOffset);
+            return ref _Handle.AsRef<bool>(_RoundInProgressOffset.Value);
         }
     }
-    private static nint _FirstSecondHalfRoundOffset = -1;
+    internal static readonly LazySchema _FirstSecondHalfRoundOffset = new(0x43E0B87EE229A099);
 
     public ref int FirstSecondHalfRound
     {
         get
         {
-            if (_FirstSecondHalfRoundOffset == -1) _FirstSecondHalfRoundOffset = Schema.GetOffset(0x43E0B87EE229A099);
-            return ref _Handle.AsRef<int>(_FirstSecondHalfRoundOffset);
+            return ref _Handle.AsRef<int>(_FirstSecondHalfRoundOffset.Value);
         }
     }
-    private static nint _BombSiteOffset = -1;
+    internal static readonly LazySchema _BombSiteOffset = new(0x43E0B87EE7E88ECF);
 
     public ref int BombSite
     {
         get
         {
-            if (_BombSiteOffset == -1) _BombSiteOffset = Schema.GetOffset(0x43E0B87EE7E88ECF);
-            return ref _Handle.AsRef<int>(_BombSiteOffset);
+            return ref _Handle.AsRef<int>(_BombSiteOffset.Value);
         }
     }
-    private static nint _BombPlanterOffset = -1;
+    internal static readonly LazySchema _BombPlanterOffset = new(0x43E0B87E1A1306A3);
 
     public ref CHandle<C_CSPlayerPawn> BombPlanter
     {
         get
         {
-            if (_BombPlanterOffset == -1) _BombPlanterOffset = Schema.GetOffset(0x43E0B87E1A1306A3);
-            return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_BombPlanterOffset);
+            return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_BombPlanterOffset.Value);
         }
     }
 

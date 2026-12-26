@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CPulseCell_Outflow_ListenForEntityOutputImpl : CPulseCell
 {
     public CPulseCell_Outflow_ListenForEntityOutputImpl(nint handle) : base(handle) { }
 
-    private static nint _OnFiredOffset = -1;
+    internal static readonly LazySchema _OnFiredOffset = new(0xCB35163784825730);
     private SignatureOutflow_ResumeImpl? _OnFiredInstance;
 
     public SignatureOutflow_Resume OnFired
     {
         get
         {
-            if (_OnFiredOffset == -1) _OnFiredOffset = Schema.GetOffset(0xCB35163784825730);
             var instance = _OnFiredInstance ??= new SignatureOutflow_ResumeImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnFiredOffset);
+            instance.DangerousSetHandle(_Handle + _OnFiredOffset.Value);
             return instance;
         }
     }
-    private static nint _StrEntityOutputOffset = -1;
+    internal static readonly LazySchema _StrEntityOutputOffset = new(0xCB351637C8E70456);
 
     public ref CGlobalSymbol StrEntityOutput
     {
         get
         {
-            if (_StrEntityOutputOffset == -1) _StrEntityOutputOffset = Schema.GetOffset(0xCB351637C8E70456);
-            return ref _Handle.AsRef<CGlobalSymbol>(_StrEntityOutputOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_StrEntityOutputOffset.Value);
         }
     }
-    private static nint _ListenUntilCanceledOffset = -1;
+    internal static readonly LazySchema _ListenUntilCanceledOffset = new(0xCB351637C798285D);
 
     public ref bool ListenUntilCanceled
     {
         get
         {
-            if (_ListenUntilCanceledOffset == -1) _ListenUntilCanceledOffset = Schema.GetOffset(0xCB351637C798285D);
-            return ref _Handle.AsRef<bool>(_ListenUntilCanceledOffset);
+            return ref _Handle.AsRef<bool>(_ListenUntilCanceledOffset.Value);
         }
     }
 

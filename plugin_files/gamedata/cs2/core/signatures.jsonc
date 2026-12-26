@@ -2,34 +2,125 @@
     // it has "BombPlanted" sent through it
     "CEntityInstance::AcceptInput": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 56 48 81 EC ? ? ? ? 4D 8B F0 48 8B F1",
-        "linux": "55 48 89 E5 41 57 49 89 FF 41 56 48 8D BD ? ? ? ? 41 55 4C 8D AD"
+        "search": [
+            {
+                "argument": {
+                    "base": [
+                        {
+                            "string": [
+                                "plant_bomb could not find the player's pawn.\n",
+                                "plant_bomb could not create a bomb.\n",
+                                "plant_bomb trace did not find a location to plant the bomb.\n"
+                            ]
+                        }
+                    ],
+                    "string": ["BombPlanted"]
+                }
+            },
+            {
+                "argument": {
+                    "base": [{ "string": ["TRAIN(%s): Dead end "] }],
+                    "string": ["InPass"]
+                }
+            }
+        ]
     },
     // called by the above one
     "CEntityIdentity::AcceptInput": {
         "lib": "server",
-        "windows": "48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 55 41 56 41 57 48 8D 6C 24",
-        "linux": "55 48 89 E5 41 57 41 56 4C 8D BD ? ? ? ? 4D 89 CE"
+        "search": {
+            "string": ["Input"],
+            "call": {
+                "base": [
+                    {
+                        "argument": {
+                            "base": [
+                                {
+                                    "string": [
+                                        "plant_bomb could not find the player's pawn.\n",
+                                        "plant_bomb could not create a bomb.\n",
+                                        "plant_bomb trace did not find a location to plant the bomb.\n"
+                                    ]
+                                }
+                            ],
+                            "string": ["BombPlanted"]
+                        }
+                    },
+                    {
+                        "argument": {
+                            "base": [{ "string": ["TRAIN(%s): Dead end "] }],
+                            "string": ["InPass"]
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    // Virtual function of CCSPlayerController which logs "ChangeTeam() CTMDBG"
+    "CCSPlayerController::ChangeTeam": {
+        "lib": "server",
+        "search": {
+            "string": ["\"%s<%i><%s><%s>\" ChangeTeam() CTMDBG , team %d, req team %d willSwitch %d, %.2f \n"],
+            "vfunc": "CCSPlayerController"
+        }
     },
     // search for "CCSPlayerPawnBase::SwitchTeam" (not sure why it has this) or "CCSPlayerController::SwitchTeam"
     "CCSPlayerController::SwitchTeam": {
         "lib": "server",
-        "windows": "40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA",
-        "linux": "55 48 89 E5 41 54 49 89 FC 89 F7"
+        "search": [
+            {
+                "string": [
+                    "CCSPlayerPawnBase::SwitchTeam( %d ) - invalid team index.\n"
+                ]
+            },
+            // Linux also inlines it into a second function, so go through a caller there
+            {
+                "string": [
+                    "CCSPlayerPawnBase::SwitchTeam( %d ) - invalid team index.\n"
+                ],
+                "call": {
+                    "base": { "string": ["#SFUI_Notice_Player_Balanced"] }
+                }
+            }
+        ]
     },
     // Search for a function which receives the arguments "info_deathmatch_spawn", -1
     "UTIL::CreateEntityByName": {
         "lib": "server",
-        "windows": "48 83 EC 48 C6 44 24 30 00",
-        "linux": "48 8D 05 ? ? ? ? 55 48 89 FA"
+        "search": [
+            {
+                "argument": {
+                    "base": [
+                        {
+                            "string": [
+                                "Giving up attempts to make more random spawn points. Current count: %i.\n"
+                            ]
+                        }
+                    ],
+                    "string": ["info_deathmatch_spawn"]
+                }
+            }
+        ]
     },
     // Search "Changes's player's model", look for a function containing 'models/%s.vmdl'. Below V_snprintf is the one
     // This matches 2 functions, however they're literally identical
     // Taken from CS2Fixes (https://github.com/Source2ZE/CS2Fixes)
     "CBaseModelEntity::SetModel": {
         "lib": "server",
-        "windows": "40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 50 ? 48 8B 54 24 ? 48 8B CB E8 ? ? ? ? 48 83 C4 ? 5B C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24",
-        "linux": "55 48 89 E5 53 48 89 FB 48 83 EC ? 48 8D 05 ? ? ? ? 48 8B 38 48 8B 07 FF 50 ? 48 89 DF 48 8B 5D ? C9 48 89 C6 E9 ? ? ? ? CC CC CC CC 55"
+        "search": [
+            {
+                "argument": {
+                    "base": [{ "string": ["defuser_dropped"] }],
+                    "string": ["weapons/models/defuser/defuser.vmdl"]
+                }
+            },
+            {
+                "argument": {
+                    "base": [{ "string": ["bullet_direction"] }],
+                    "string": ["models/weapons/w_bullet.vmdl"]
+                }
+            }
+        ]
     },
     // Function that only has "hammerUniqueId" string, signature points to the outer if statement that determines if hammerid gets written to schema
     "SetSchemaHammerUniqueId": {
@@ -41,28 +132,65 @@
     // or, in GiveNamedItem it's in a bunch of if blocks
     "CBaseEntity::DispatchSpawn": {
         "lib": "server",
-        "windows": "48 89 5C 24 10 57 48 83 EC 30 48 8B DA 48 8B F9 48 85 C9",
-        "linux": "48 85 FF 74 ? 55 48 89 E5 41 55 41 54 49 89 FC"
+        "search": [
+            {
+                "string": ["classname"],
+                "call": {
+                    "base": {
+                        "string": [
+                            "Giving up attempts to make more random spawn points. Current count: %i.\n"
+                        ]
+                    }
+                }
+            },
+            {
+                "string": ["classname"],
+                "call": {
+                    "base": { "string": ["info_hostage_rescue_zone_hint"] }
+                }
+            }
+        ]
     },
     // Search for "Removed %s(%s)\n" and it's the next function call
     "UTIL::Remove": {
         "lib": "server",
-        "windows": "48 85 C9 74 ? 48 8B D1 48 8B 0D ? ? ? ?",
-        "linux": "48 89 FE 48 85 FF 74 ? 48 8D 05 ? ? ? ? 48"
+        "search": {
+            "call": {
+                "base": { "string": ["Removed %s(%s)\n"] },
+                "after": { "string": ["Removed %s(%s)\n"] }
+            }
+        }
     },
     // search for "set item texture prefab", "set item texture wear", "set item texture seed" or "kill eater"
     // enter in that function, enter in the nested one and you found the sig
     "CAttributeList::SetOrAddAttributeValueByName": {
         "lib": "server",
-        "windows": "48 89 4C 24 ? 53 41 55 41 56",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 49 89 FD 41 54 53 48 89 F3 48 83 EC ? F3 0F 11 85"
+        // The inner call is a small function that only adjusts `this` and jumps to the one we want
+        "search": {
+            "call": {
+                "base": {
+                    "call": {
+                        "base": {
+                            "string": [
+                                "set item texture prefab",
+                                "set item texture wear",
+                                "set item texture seed"
+                            ]
+                        },
+                        "after": { "string": ["set item texture prefab"] }
+                    }
+                }
+            }
+        }
     },
     // Search for "break_radius", the constructor is called at the end of the function
     // More simple is to search for the VTable and see when it's being set
     "CTakeDamageInfo::Constructor": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC 60 45 33 F6",
-        "linux": "49 BB 00 00 00 00 00 00 80 3F 55"
+        "search": {
+            "vtable": "CTakeDamageInfo",
+            "call": { "base": { "string": ["break_radius"] } }
+        }
     },
     // Search for "No conversion from %s to float now\n", the function should be the last one being called
     "CEntityIOOutput::FireOutputInternal": {
@@ -80,20 +208,31 @@
     // The function contains "enter_buyzone", "exit_buyzone", "userid", "canbuy", "exit_rescue_zone"
     "CCSPlayerPawn::PostThink": {
         "lib": "server",
-        "windows": "40 55 53 56 57 41 54 48 8B EC 48 83 EC 50 4C 89 AC 24",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 54 53 48 89 FB 48 83 EC 18 E8 ? ? ? ? 80 BB ? ? ? ? ? 74 ? C6 83"
+        "search": {
+            "string": [
+                "enter_rescue_zone",
+                "exit_rescue_zone",
+                "enter_bombzone",
+                "exit_bombzone",
+                "enter_buyzone",
+                "exit_buyzone"
+            ]
+        }
     },
     // The function contains "#SFUI_Notice_Terrorists_Surrender", "#SFUI_Notice_CTs_Surrender" and other SFUI messages
     "CGameRules::TerminateRound": {
         "lib": "server",
-        "windows": "48 8B C4 4C 89 48 ? 48 89 48 ? 55 41 54",
-        "linux": "55 48 89 E5 41 57 41 56 49 89 FE 41 55 41 54 53 48 81 EC C8 00 00 00 48 8D 05"
+        "search": { "string": ["TerminateRound: unknown round end ID %i\n"] }
     },
     // Search for "CBaseEntity::TakeDamageOld"
     "CBaseEntity::TakeDamage": {
         "lib": "server",
-        "windows": "40 55 53 56 57 41 54 48 8D 6C 24 ? 48 81 EC 70 01 00 00",
-        "linux": "55 66 0F EF C0 48 89 E5 41 57 41 56 41 55 49 89 FD 31 FF"
+        "search": {
+            "string": [
+                "CBaseEntity::TakeDamageOld: damagetype %d with info.GetDamageForce() == Vector::vZero\n",
+                "CBaseEntity::TakeDamageOld: damagetype %d with info.GetDamagePosition() == VectorWS::vZero\n"
+            ]
+        }
     },
     // "Error - cannot add bots after game is over."
     "BotNavIgnore1": {
@@ -122,8 +261,11 @@
     // Find string "%sRecv usercmd %d.  Margin:%5.1fms net +%2d queue =%5.1f total\n"
     "CCSPlayerController::ProcessUserCmd": {
         "lib": "server",
-        "windows": "48 8B C4 44 88 48 20 44 89 40 18 48 89 50 10 53",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 54 53 48 89 FB 48 83 EC ? 89 4D"
+        "search": {
+            "string": [
+                "%sRecv usercmd %d.  Margin:%5.1fms net +%2d queue =%5.1f total\n"
+            ]
+        }
     },
     // Find strng "gameeventmanager->Init()".
     "CSource2Server::g_GameEventManager": {
@@ -134,34 +276,51 @@
     // There's a reference with "SetPosition" as argument
     "CEntitySystem::AddEntityIOEvent": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 49 8B F1 48 8B F9",
-        "linux": "55 48 89 E5 41 55 49 89 CD 41 54 49 89 FC 53 BB"
+        "search": {
+            "argument": {
+                "base": {
+                    "string": [
+                        "_DisableUpdateTarget",
+                        "_EnableUpdateTarget",
+                        "SetPosition"
+                    ]
+                },
+                "string": "SetPosition"
+            }
+        }
     },
     // Find string '[AI BT]: '%s' is unable to purchase item '%s'. Moving on to the next bot.',
     // the string is in an if block, and the if statement contains the call to this function
     "CCSPlayer_ItemServices::CanAcquire": {
         "lib": "server",
-        "windows": "44 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8B EC",
-        "linux": "55 48 89 E5 41 57 41 56 49 89 F6 41 55 41 54 49 89 CC 53 48 89 FB 48 83 EC 78"
+        "search": {
+            "convar": [
+                "ammo_grenade_limit_total",
+                "mp_warmup_items_nocount_policy"
+            ]
+        }
     },
     // Find string 'Client %d(%s) tried to send a RebroadcastSourceId msg.' which is in
     // a logging call. On linux search for the one which is being used in CServerSideClient.
     "INetworkMessageProcessingPreFilter::FilterMessage": {
         "lib": "engine2",
-        "windows": "40 53 48 83 EC ? 48 8B 02 48 8B D9 48 8B CA",
-        "linux": "55 48 89 E5 41 54 53 ? ? ? 48 89 FB 48 89 F7 FF 50 ? 48 8D 15 ? ? ? ? 31 C9 ? ? ? 48 85 D2 74 ? 48 3B 42"
+        // Linux has a second copy of this function in the primary vtable, so the vtable of the interface is named
+        "search": {
+            "string": [
+                "Client %d(%s) tried to send a RebroadcastSourceId msg.\n"
+            ],
+            "vfunc": "CServerSideClient@INetworkMessageProcessingPreFilter"
+        }
     },
     // Called in `Msg(...)`, receives 2nd argument LOG_GENERAL
     "CLoggingSystem::LogDirect": {
         "lib": "tier0",
-        "windows": "4C 89 4C 24 ? 44 89 44 24 ? 89 54 24 ? 55",
-        "linux": "55 89 D0 49 89 FA"
+        "search": { "string": ["Exiting due to logging LR_ABORT request.\n"] }
     },
     // Find string 'Unknown command '%s'!\n'
     "Cmd_ExecuteCommand": {
         "lib": "engine2",
-        "windows": "48 89 5C 24 ? 4C 89 4C 24 ? 48 89 4C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24",
-        "linux": "55 48 89 E5 41 57 41 56 41 89 F6 41 55 41 89 D5"
+        "search": { "string": ["SV: Cheat command '%s' ignored.\n"] }
     },
     // Search for "smokegrenade_projectile" / "BaseGrenade.JumpThrowF" being used in a function call.
     // The sig is called before a CBufferString::Purge
@@ -175,112 +334,163 @@
     // Search for "ParticleEffect" and the function contains it
     "DispatchParticleEffect": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 4C 89 74 24 ? 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B D9 41 0F B6 F9",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 89 CD 41 54 53 48 81 EC E8 00 00 00"
+        "search": {
+            "call": {
+                "base": {
+                    "string": [
+                        "Invalid attach type specified for particle_test in cvar 'particle_test_attach_mode.\n"
+                    ]
+                }
+            },
+            "string": ["ParticleEffect"]
+        }
     },
     // Search for "smokegrenade_projectile" and it should be at the top of the function used
     "CSmokeGrenadeProjectile::EmitGrenade": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC 50 48 8B B4 24",
-        "linux": "55 4C 89 C1 48 89 E5 41 57 41 56"
+        "search": {
+            "call": {
+                "base": {
+                    "string": [
+                        "Method Instance.SpawnGrenadeProjectile requires at least thrower or position be specified.",
+                        "Method %s.%s invoked with bad value for argument %d (%s). Got %s."
+                    ]
+                }
+            },
+            "string": ["smokegrenade_projectile"]
+        }
     },
     // Search for "flashbang_projectile" and it should be at the top of the function used
     "CFlashbangProjectile::EmitGrenade": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 6C 24 ? 49 8B F8 4C 8B C2 48 8B D9",
-        "linux": "55 4C 89 C1 48 89 E5 41 57 45 89 CF 41 56 49 89 FE 41 55 49 89 D5 48 89 F2 48 89 FE 41 54 48 8D 3D ? ? ? ? 4D 89 C4 53 48 83 EC ? E8 ? ? ? ? 4C 89 EE"
+        "search": {
+            "call": {
+                "base": {
+                    "string": [
+                        "Method Instance.SpawnGrenadeProjectile requires at least thrower or position be specified.",
+                        "Method %s.%s invoked with bad value for argument %d (%s). Got %s."
+                    ]
+                }
+            },
+            "string": ["flashbang_projectile"]
+        }
     },
     // Search for "hegrenade_projectile" and it should be at the top of the function used
     "CHEGrenadeProjectile::EmitGrenade": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC 50 48 8B AC 24 ? ? ? ? 49 8B F8",
-        "linux": "55 4C 89 C1 48 89 E5 41 57 49 89 FF 41 56 49 89 D6"
+        "search": {
+            "call": {
+                "base": {
+                    "string": [
+                        "Method Instance.SpawnGrenadeProjectile requires at least thrower or position be specified.",
+                        "Method %s.%s invoked with bad value for argument %d (%s). Got %s."
+                    ]
+                }
+            },
+            "string": ["hegrenade_projectile"]
+        }
     },
     // Search for "decoy_projectile" and it should be at the top of the function used
     "CDecoyProjectile::EmitGrenade": {
         "lib": "server",
-        "windows": "40 55 56 48 83 EC 58 48 89 5C 24",
-        "linux": "55 4C 89 C1 48 89 E5 41 57 45 89 CF 41 56 49 89 FE 41 55 49 89 D5 48 89 F2 48 89 FE 41 54 48 8D 3D ? ? ? ? 4D 89 C4 53 48 83 EC ? E8 ? ? ? ? 45 31 C0"
+        "search": {
+            "call": {
+                "base": {
+                    "string": [
+                        "Method Instance.SpawnGrenadeProjectile requires at least thrower or position be specified.",
+                        "Method %s.%s invoked with bad value for argument %d (%s). Got %s."
+                    ]
+                }
+            },
+            "string": ["decoy_projectile"]
+        }
     },
     // Search for "molotov_projectile" and it should be at the top of the function used
     "CMolotovProjectile::EmitGrenade": {
         "lib": "server",
-        "windows": "48 8B C4 48 89 58 ? 48 89 70 ? 48 89 78 ? 4C 89 40 ? 55 41 54 41 55 41 56 41 57 48 8D 6C 24",
-        "linux": "55 48 8D 05 ? ? ? ? 48 89 E5 41 57 41 56 41 55 41 54 49 89 FC 53 48 81 EC ? ? ? ? 4C 8D 35"
+        "search": {
+            "string": [
+                "Molotov projectile spawned at %f %f %f, velocity %f %f %f\n"
+            ]
+        }
     },
     // Search for "#SFUI_Notice_YouDroppedWeapon"
     "CCSPlayer_WeaponServices::DropWeapon": {
         "lib": "server",
-        "windows": "48 89 74 24 20 57 41 54 41 57 48 83 EC 40 45",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 89 D5 41 54 49 89 FC 48 89 F7"
+        "search": { "string": ["#SFUI_Notice_CannotDropWeaponDuringWarmup"] }
     },
     // First function being called after a function with "PlayerMove_PostMove" has it as an argument, or if it contains "Land_WaterVol.StepLeft"
     "CCSPlayer_MovementServices::CheckFalling": {
         "lib": "server",
-        "windows": "40 53 55 48 81 EC 88 00 00 00 48 83 79",
-        "linux": "55 48 89 E5 41 55 41 54 49 89 F4 53 48 89 FB 48 83 EC ? 48 8B 7F ? 48 85 FF 0F 84 ? ? ? ? 48 8B 07 FF 90 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? F3 0F 10 8B"
+        "search": { "string": ["Land_WaterVol.StepLeft"] }
     },
     // The function exactly before the one which has in argument "PlayerMove_PostMove"
     "CCSPlayer_MovementServices::CategorizePosition": {
         "lib": "server",
-        "windows": "40 55 56 57 41 54 41 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B F9",
-        "linux": "48 B8 ? ? ? ? ? ? ? ? 55 66 0F EF C0 48 89 E5 41 57 41 56 41 55 41 89 D5"
+        "search": { "convar": ["sv_standable_normal", "sv_stepsize"] }
     },
     // Third function being called after a function with "PlayerMove_PostMove" has it as an argument
     "CCSPlayer_MovementServices::TryPlayerMove": {
         "lib": "server",
-        "windows": "48 8B C4 4C 89 48 ? 4C 89 40 ? 48 89 50 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70",
-        "linux": "48 B8 ? ? ? ? ? ? ? ? 55 66 0F EF C0 48 89 E5 41 57 41 56 49 89 F6"
+        "search": { "convar": "sv_bounce" }
     },
     // Function containing "PreWalkMove"
     "CCSPlayer_MovementServices::WalkMove": {
         "lib": "server",
-        "windows": "48 8B C4 48 89 70 ? 48 89 78 ? 55 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70 ? 48 8B F1",
-        "linux": "48 B8 00 00 00 00 00 00 80 3F 55 66 0F EF C0 48 89 E5 41 57 41 56 4C 8D BD ? ? ? ? 41 55 49 89 F5"
+        "search": { "string": ["PreWalkMove"] }
     },
     // In the function containing "PreWalkMove", exactly the function above the one containing the string as an argument
     "CCSPlayer_MovementServices::Friction": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 57 48 81 EC A0 00 00 00 48 83 79",
-        "linux": "55 48 89 E5 41 54 49 89 FC 53 48 89 F3 48 83 EC ? 48 8B 47"
+        "search": { "convar": ["sv_friction", "sv_stopspeed"] }
     },
     // In the function containing "PreSource1AirMove", there's a group of 3 functions called. The one that we want has 5 arguments
     "CCSPlayer_MovementServices::AirAccelerate": {
         "lib": "server",
-        "windows": "F3 0F 11 5C 24 20 53 56 57 48 83 EC 60",
-        "linux": "55 48 89 E5 41 55 49 89 D5 41 54 49 89 FC 53 48 89 F3 48 83 EC ? 48 8B 7F"
+        "search": { "convar": "sv_air_max_wishspeed" }
     },
     // Find by string "------- flAccelSpeed = %f, flGoalSpeed = %f, flStoredAccel = %f\n"
     "CCSPlayer_MovementServices::GroundAccelerate": {
         "lib": "server",
-        "windows": "40 53 41 54 41 55 41 57 48 81 EC ? ? ? ? F2 41 0F 10 01",
-        "linux": "55 0F 28 F9 48 89 E5"
+        "search": {
+            "string": [
+                "------- flAccelSpeed = %f, flGoalSpeed = %f, flStoredAccel = %f\n"
+            ]
+        }
     },
     // The function containing "PreSource1AirMove"
     "CCSPlayer_MovementServices::AirMove": {
         "lib": "server",
-        "windows": "48 8B C4 55 53 56 57 41 56 48 8D 68 ? 48 81 EC 10 01 00 00",
-        "linux": "55 48 8D 15 ? ? ? ? 48 89 E5 41 57 41 56 4C 8D BD"
+        "search": { "string": ["PreSource1AirMove"] }
     },
     // The function is located at the end of function CheckJumpButtonModern
     // And immediately after it there's a return, it's in an if branch which checks a variable against -1
     "CCSPlayer_MovementServices::OnJumpModern": {
         "lib": "server",
-        "windows": "40 55 56 57 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 4C 8B 71",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 49 89 F5 41 54 53 48 89 FB 48 81 EC ? ? ? ? 4C 8B 77 ? 4D 8B 66"
+        "search": {
+            "call": {
+                "base": {
+                    "convar": [
+                        "sv_bhop_time_window",
+                        "sv_jump_spam_penalty_time"
+                    ]
+                }
+            },
+            "convar": "sv_autobunnyhopping"
+        }
     },
     // The function contains "player_jump" game event call
     "CCSPlayer_MovementServices::OnJumpLegacy": {
         "lib": "server",
-        "windows": "40 55 53 56 57 48 8D 6C 24 ? 48 81 EC A8 00 00 00 48 8B 71",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 54 49 89 F4 53 48 89 FB 48 81 EC 88 00 00 00 4C 8B 6F"
+        "search": { "string": ["Player.Swim"] }
     },
     // The function CheckJumpButtonModern is located in a if-else branch, at the else branch, having the first argument `a1+1744`
     // The if-else branch is located into a function which has "Water.PlayerEnter" and "Water.PlayerExit"
     "CCSPlayer_MovementServices::CheckJumpButtonModern": {
         "lib": "server",
-        "windows": "40 55 53 56 57 41 54 41 55 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 8B 9A",
-        "linux": "55 48 89 E5 41 57 49 89 FF 41 56 41 55 41 54 53 48 89 F3 48 83 EC 78 48 8B 7F"
+        "search": {
+            "convar": ["sv_bhop_time_window", "sv_jump_spam_penalty_time"]
+        }
     },
     // The function CheckJumpButtonLegacy is located in a if-else branch, at the if branch, having the first argument `a1+1720`
     // The if-else branch is located into a function which has "Water.PlayerEnter" and "Water.PlayerExit"
@@ -293,45 +503,48 @@
     // The function containing it is CCSPlayer_MovementServices::MoveInit
     "CCSPlayer_MovementServices::LadderMove": {
         "lib": "server",
-        "windows": "40 55 53 56 57 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B F9",
-        "linux": "48 B8 ? ? ? ? ? ? ? ? 55 66 0F EF C0 48 89 E5 41 57 41 56 41 55 4C 8D AD ? ? ? ? 41 54 49 89 F4"
+        "search": { "convar": ["sv_ladder_dampen", "sv_ladder_scale_speed"] }
     },
     // The only function getting the VTable for CTraceFilterForPlayerHeadCollision
     "CCSPlayer_MovementServices::CanUnduck": {
         "lib": "server",
-        "windows": "40 55 56 41 55 48 8D AC 24",
-        "linux": "55 48 89 E5 41 56 41 55 41 54 49 89 F4 53 48 89 FB 48 81 EC ? ? ? ? 48 8B 7F"
+        "search": { "vtable": "CTraceFilterForPlayerHeadCollision" }
     },
     // The only function getting the VTable for CCSTraceFilterSimple or bot_crouch ref
     "CCSPlayer_MovementServices::Duck": {
         "lib": "server",
-        "windows": "48 8B C4 55 53 56 41 54 41 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 80 B9",
-        "linux": "55 48 89 E5 41 57 41 56 49 89 FE 41 55 41 54 53 48 89 F3 48 81 EC ? ? ? ? 48 8D 05 ? ? ? ? F3 0F 10 05"
+        "search": { "convar": "bot_crouch" }
     },
     // The function has the string "CCSPlayer_MovementServices(%s):  %d/%s Got a NaN velocity on %s\n"
     "CCSPlayer_MovementServices::CheckVelocity": {
         "lib": "server",
-        "windows": "48 8B C4 48 89 58 ? 4C 89 40 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D 68",
-        "linux": "55 48 89 E5 41 57 49 89 F7 41 56 41 55 41 54 53 48 89 FB 48 83 EC 68"
+        "search": {
+            "string": [
+                "CCSPlayer_MovementServices(%s):  %d/%s Got a velocity too high (>%.2f) on %s\n"
+            ]
+        }
     },
     // The first function called after that if-branch described for CheckJumpButtonLegacy & CheckJumpButtonModern
     "CCSPlayer_MovementServices::WaterMove": {
         "lib": "server",
-        "windows": "48 8B C4 48 89 58 ? 48 89 70 ? 48 89 78 ? 4C 89 60 ? 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC 80 02 00 00",
-        "linux": "48 B8 ? ? ? ? ? ? ? ? 55 66 0F EF C0 48 89 E5 41 57 41 56 41 55 4C 8D AD ? ? ? ? 41 54 49 89 FC 4C 89 EF 53 48 89 F3 48 81 EC ? ? ? ? 48 89 85 ? ? ? ? 48 8B 05 ? ? ? ? 0F 29 85 ? ? ? ? 48 C7 85 ? ? ? ? ? ? ? ? 48 C7 45 ? ? ? ? ? 48 89 85 ? ? ? ? 48 B8 ? ? ? ? ? ? ? ? 48 89 45 ? E8 ? ? ? ? 48 8D 8D"
+        "search": {
+            "convar": "sv_friction",
+            "vtable": "CTraceFilterPlayerMovementCS"
+        }
     },
     // It's called after CCSPlayer_MovementServices::TryPlayerMove gets called
     "CCSPlayer_MovementServices::CheckWater": {
         "lib": "server",
-        "windows": "48 8B C4 48 89 58 ? 55 48 8D 6C 24",
-        "linux": "55 48 89 E5 41 54 49 89 F4 53 48 89 FB 48 81 EC 70 01 00 00"
+        "search": {
+            "call": { "base": { "string": ["FullTossMoveBaseVelocity"] } },
+            "vtable": "CTraceFilter"
+        }
     },
     // The function is the first one called in the function which has "Water.PlayerEnter" and "Water.PlayerExit"
     // sv_optimizedmovement ref and sv_use_playercache ref
     "CCSPlayer_MovementServices::MoveInit": {
         "lib": "server",
-        "windows": "48 8B C4 48 89 58 ? 48 89 68 ? 56 57 41 54 48 81 EC D0 00 00 00",
-        "linux": "55 48 89 E5 41 56 41 55 41 54 49 89 F4 53 48 89 FB 48 89 F7 48 83 EC 70"
+        "search": { "convar": ["sv_optimizedmovement", "sv_use_playercache"] }
     },
     // Contains "Water.PlayerEnter" and "Water.PlayerExit", and it's kinda short ngl
     "CCSPlayer_MovementServices::FullWalkMove": {
@@ -342,38 +555,39 @@
     // Has a dynamic cast for CCSWeaponBase and CC4, via dev_cs_force_disable_move ref
     "CCSPlayerPawn::CanMove": {
         "lib": "server",
-        "windows": "48 89 74 24 ? 57 48 83 EC 30 48 8B 05 ? ? ? ? 48 8B F9",
-        "linux": "55 48 89 E5 41 55 41 54 53 48 83 EC 08 48 8B 05 ? ? ? ? 80 78 ? ? 74"
+        "search": {
+            "convar": "dev_cs_force_disable_move",
+            "vfunc": "CCSPlayerPawn"
+        }
     },
     // In CCSPlayer_MovementServices::PlayerMove, it's the first function call after the call with "Can't move"
     "CCSPlayer_MovementServices::CheckParameters": {
         "lib": "server",
-        "windows": "48 8B C4 55 53 56 57 41 56 41 57 48 8D 68 A1",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 54 49 89 FC 53 48 89 F3 48 81 EC ? ? ? ? E8 ? ? ? ? 49 8B 44 24"
+        "search": { "convar": ["sv_legacy_jump", "sv_rollangle"] }
     },
     // The function contains "Can't move", "dead"
     "CCSPlayer_MovementServices::PlayerMove": {
         "lib": "server",
-        "windows": "48 89 5C 24 ? 57 48 83 EC 50 48 83 79",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 41 54 49 89 F4 53 48 89 FB 48 83 EC ? 48 8B 7F ? 48 85 FF 0F 84 ? ? ? ? 48 8B 07"
+        "search": { "string": ["Can't move"] }
     },
     // Contains "following entity %d" and "PlayerMovementTraces"
     "CCSPlayer_MovementServices::ProcessMovement": {
         "lib": "server",
-        "windows": "40 57 41 57 48 81 EC ? ? ? ? 48 83 79",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 49 89 F5 41 54 53 48 89 FB 48 83 EC ? 48 8B 7F"
+        "search": { "string": ["PlayerMovementTraces"] }
     },
     // Via dev_create_move_report ref
     "CCSPlayer_MovementServices::SetupMove": {
         "lib": "server",
-        "windows": "40 53 56 48 83 EC ? 48 89 6C 24 ? 49 8B F0",
-        "linux": "55 48 89 E5 41 57 41 56 41 55 49 89 F5 41 54 49 89 D4 53 48 89 FB 48 83 EC ? E8 ? ? ? ? 48 8B 43"
+        "search": { "convar": ["dev_create_move_report", "sv_gravity"] }
     },
     // Via string "CBasePlayerController::OnSimulateUserCommands"
     "CBasePlayerController::OnSimulateUserCommands": {
         "lib": "server",
-        "windows": "40 55 53 56 57 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1",
-        "linux": "55 48 8D 05 ? ? ? ? 48 8D 35 ? ? ? ? 48 89 E5 41 57 41 56 41 55 41 54 53 48 89 FB 48 8D 3D ? ? ? ? 48 81 EC ? ? ? ? 48 89 85 ? ? ? ? 48 8D 05 ? ? ? ? C7 85 ? ? ? ? ? ? ? ? 48 89 85 ? ? ? ? 48 8D 85 ? ? ? ? 48 89 C2 48 89 85 ? ? ? ? E8 ? ? ? ? 48 8B BB"
+        "search": {
+            "string": [
+                "'%s' took %.1fms to execute %d commands, backlog is %d commands\n"
+            ]
+        }
     },
     // Via cs_script binding "SetDialogVariableStringorPlayer"
     "CCSCustomHudLayout::SetDialogVariableStringForPlayer": {

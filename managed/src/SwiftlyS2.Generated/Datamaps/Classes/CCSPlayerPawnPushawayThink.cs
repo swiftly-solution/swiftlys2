@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerPawnPushawayThink()
     {
-        CCSPlayerPawnPushawayThinkHookGuid = CCSPlayerPawnPushawayThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerPawnPushawayThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerPawnPushawayThinkHookGuid = CCSPlayerPawnPushawayThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerPawnPushawayThinkPipeline(a1, next));
         return CCSPlayerPawnPushawayThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerPawnPushawayThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerPawnPushawayThinkPipeline(nint a1, Func<CCSPlayerPawnPushawayThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CCSPlayerPawn>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CCSPlayerPawn ?? Helper.AsSchema<CCSPlayerPawn>(a1);
 
             var preCtx = new CCSPlayerPawnPushawayThinkPreContext { SchemaObject = schemaObject };
             InvokeCCSPlayerPawnPushawayThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerPawnPushawayThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerPawnPushawayThinkPost(ref postCtx);

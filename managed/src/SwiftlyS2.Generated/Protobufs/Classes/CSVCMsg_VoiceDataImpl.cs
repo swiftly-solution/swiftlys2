@@ -13,21 +13,21 @@ internal class CSVCMsg_VoiceDataImpl : NetMessage<CSVCMsg_VoiceData>, CSVCMsg_Vo
     }
 
     public CMsgVoiceAudio Audio
-    { get => new CMsgVoiceAudioImpl(NativeNetMessages.GetNestedMessage(Address, "audio"), false); }
+    { get => new CMsgVoiceAudioImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* audio */), false); }
     public int ClientDeprecated
-    { get => Accessor.GetInt32("client_deprecated"); set => Accessor.SetInt32("client_deprecated", value); }
+    { get => Accessor.GetInt32(2 /* client_deprecated */); set => Accessor.SetInt32(2 /* client_deprecated */, value); }
     public bool Proximity
-    { get => Accessor.GetBool("proximity"); set => Accessor.SetBool("proximity", value); }
+    { get => Accessor.GetBool(3 /* proximity */); set => Accessor.SetBool(3 /* proximity */, value); }
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(4 /* xuid */); set => Accessor.SetUInt64(4 /* xuid */, value); }
     public int AudibleMask
-    { get => Accessor.GetInt32("audible_mask"); set => Accessor.SetInt32("audible_mask", value); }
+    { get => Accessor.GetInt32(5 /* audible_mask */); set => Accessor.SetInt32(5 /* audible_mask */, value); }
     public uint Tick
-    { get => Accessor.GetUInt32("tick"); set => Accessor.SetUInt32("tick", value); }
+    { get => Accessor.GetUInt32(6 /* tick */); set => Accessor.SetUInt32(6 /* tick */, value); }
     public int Passthrough
-    { get => Accessor.GetInt32("passthrough"); set => Accessor.SetInt32("passthrough", value); }
+    { get => Accessor.GetInt32(7 /* passthrough */); set => Accessor.SetInt32(7 /* passthrough */, value); }
     public int Entity
-    { get => Accessor.GetInt32("entity"); set => Accessor.SetInt32("entity", value); }
+    { get => Accessor.GetInt32(8 /* entity */); set => Accessor.SetInt32(8 /* entity */, value); }
     public bool Caster
-    { get => Accessor.GetBool("caster"); set => Accessor.SetBool("caster", value); }
-}
+    { get => Accessor.GetBool(9 /* caster */); set => Accessor.SetBool(9 /* caster */, value); }
+}

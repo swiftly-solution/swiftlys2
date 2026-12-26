@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerSoundscapePlayerUpdateThink()
     {
-        CTriggerSoundscapePlayerUpdateThinkHookGuid = CTriggerSoundscapePlayerUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSoundscapePlayerUpdateThinkPipeline(a1, () => next()(a1)));
+        CTriggerSoundscapePlayerUpdateThinkHookGuid = CTriggerSoundscapePlayerUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSoundscapePlayerUpdateThinkPipeline(a1, next));
         return CTriggerSoundscapePlayerUpdateThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerSoundscapePlayerUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerSoundscapePlayerUpdateThinkPipeline(nint a1, Func<CTriggerSoundscapePlayerUpdateThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerSoundscape>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerSoundscape ?? Helper.AsSchema<CTriggerSoundscape>(a1);
 
             var preCtx = new CTriggerSoundscapePlayerUpdateThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerSoundscapePlayerUpdateThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerSoundscapePlayerUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerSoundscapePlayerUpdateThinkPost(ref postCtx);

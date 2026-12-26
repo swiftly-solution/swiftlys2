@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,91 +17,84 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
 {
     public C_OP_CurlNoiseForceImpl(nint handle) : base(handle) { }
 
-    private static nint _NoiseTypeOffset = -1;
+    internal static readonly LazySchema _NoiseTypeOffset = new(0xC8D644B26758ED35);
 
     public ref ParticleDirectionNoiseType_t NoiseType
     {
         get
         {
-            if (_NoiseTypeOffset == -1) _NoiseTypeOffset = Schema.GetOffset(0xC8D644B26758ED35);
-            return ref _Handle.AsRef<ParticleDirectionNoiseType_t>(_NoiseTypeOffset);
+            return ref _Handle.AsRef<ParticleDirectionNoiseType_t>(_NoiseTypeOffset.Value);
         }
     }
-    private static nint _NoiseFreqOffset = -1;
+    internal static readonly LazySchema _NoiseFreqOffset = new(0xC8D644B20A299A63);
     private CPerParticleVecInputImpl? _NoiseFreqInstance;
 
     public CPerParticleVecInput NoiseFreq
     {
         get
         {
-            if (_NoiseFreqOffset == -1) _NoiseFreqOffset = Schema.GetOffset(0xC8D644B20A299A63);
             var instance = _NoiseFreqInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _NoiseFreqOffset);
+            instance.DangerousSetHandle(_Handle + _NoiseFreqOffset.Value);
             return instance;
         }
     }
-    private static nint _NoiseScaleOffset = -1;
+    internal static readonly LazySchema _NoiseScaleOffset = new(0xC8D644B29CE92E45);
     private CPerParticleVecInputImpl? _NoiseScaleInstance;
 
     public CPerParticleVecInput NoiseScale
     {
         get
         {
-            if (_NoiseScaleOffset == -1) _NoiseScaleOffset = Schema.GetOffset(0xC8D644B29CE92E45);
             var instance = _NoiseScaleInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _NoiseScaleOffset);
+            instance.DangerousSetHandle(_Handle + _NoiseScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0xC8D644B2BD25CC2A);
     private CPerParticleVecInputImpl? _OffsetInstance;
 
     public CPerParticleVecInput Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xC8D644B2BD25CC2A);
             var instance = _OffsetInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OffsetOffset);
+            instance.DangerousSetHandle(_Handle + _OffsetOffset.Value);
             return instance;
         }
     }
-    private static nint _OffsetRateOffset = -1;
+    internal static readonly LazySchema _OffsetRateOffset = new(0xC8D644B23D58FFB8);
     private CPerParticleVecInputImpl? _OffsetRateInstance;
 
     public CPerParticleVecInput OffsetRate
     {
         get
         {
-            if (_OffsetRateOffset == -1) _OffsetRateOffset = Schema.GetOffset(0xC8D644B23D58FFB8);
             var instance = _OffsetRateInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OffsetRateOffset);
+            instance.DangerousSetHandle(_Handle + _OffsetRateOffset.Value);
             return instance;
         }
     }
-    private static nint _WorleySeedOffset = -1;
+    internal static readonly LazySchema _WorleySeedOffset = new(0xC8D644B2D6881198);
     private CPerParticleFloatInputImpl? _WorleySeedInstance;
 
     public CPerParticleFloatInput WorleySeed
     {
         get
         {
-            if (_WorleySeedOffset == -1) _WorleySeedOffset = Schema.GetOffset(0xC8D644B2D6881198);
             var instance = _WorleySeedInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _WorleySeedOffset);
+            instance.DangerousSetHandle(_Handle + _WorleySeedOffset.Value);
             return instance;
         }
     }
-    private static nint _WorleyJitterOffset = -1;
+    internal static readonly LazySchema _WorleyJitterOffset = new(0xC8D644B2C7509CCF);
     private CPerParticleFloatInputImpl? _WorleyJitterInstance;
 
     public CPerParticleFloatInput WorleyJitter
     {
         get
         {
-            if (_WorleyJitterOffset == -1) _WorleyJitterOffset = Schema.GetOffset(0xC8D644B2C7509CCF);
             var instance = _WorleyJitterInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _WorleyJitterOffset);
+            instance.DangerousSetHandle(_Handle + _WorleyJitterOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CRagdollUpdateNodeImpl : CUnaryUpdateNodeImpl, CRagdollUp
 {
     public CRagdollUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightListIndexOffset = -1;
+    internal static readonly LazySchema _WeightListIndexOffset = new(0xB7502AF030288377);
 
     public ref int WeightListIndex
     {
         get
         {
-            if (_WeightListIndexOffset == -1) _WeightListIndexOffset = Schema.GetOffset(0xB7502AF030288377);
-            return ref _Handle.AsRef<int>(_WeightListIndexOffset);
+            return ref _Handle.AsRef<int>(_WeightListIndexOffset.Value);
         }
     }
-    private static nint _PoseControlMethodOffset = -1;
+    internal static readonly LazySchema _PoseControlMethodOffset = new(0xB7502AF088DA12AC);
 
     public ref RagdollPoseControl PoseControlMethod
     {
         get
         {
-            if (_PoseControlMethodOffset == -1) _PoseControlMethodOffset = Schema.GetOffset(0xB7502AF088DA12AC);
-            return ref _Handle.AsRef<RagdollPoseControl>(_PoseControlMethodOffset);
+            return ref _Handle.AsRef<RagdollPoseControl>(_PoseControlMethodOffset.Value);
         }
     }
 

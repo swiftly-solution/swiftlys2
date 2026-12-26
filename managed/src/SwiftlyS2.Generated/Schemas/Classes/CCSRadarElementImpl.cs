@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CCSRadarElementImpl : CBaseEntityImpl, CCSRadarElement
 {
     public CCSRadarElementImpl(nint handle) : base(handle) { }
 
-    private static nint _ElementTypeOffset = -1;
+    internal static readonly LazySchema _ElementTypeOffset = new(0x6619A9743991D36B);
 
     public ref uint ElementType
     {
         get
         {
-            if (_ElementTypeOffset == -1) _ElementTypeOffset = Schema.GetOffset(0x6619A9743991D36B);
-            return ref _Handle.AsRef<uint>(_ElementTypeOffset);
+            return ref _Handle.AsRef<uint>(_ElementTypeOffset.Value);
         }
     }
-    private static nint _ElementColorOffset = -1;
+    internal static readonly LazySchema _ElementColorOffset = new(0x6619A97489C5AFF2);
 
     public ref uint ElementColor
     {
         get
         {
-            if (_ElementColorOffset == -1) _ElementColorOffset = Schema.GetOffset(0x6619A97489C5AFF2);
-            return ref _Handle.AsRef<uint>(_ElementColorOffset);
+            return ref _Handle.AsRef<uint>(_ElementColorOffset.Value);
         }
     }
-    private static nint _TeamFilterOffset = -1;
+    internal static readonly LazySchema _TeamFilterOffset = new(0x6619A974919CFBA2);
 
     public ref uint TeamFilter
     {
         get
         {
-            if (_TeamFilterOffset == -1) _TeamFilterOffset = Schema.GetOffset(0x6619A974919CFBA2);
-            return ref _Handle.AsRef<uint>(_TeamFilterOffset);
+            return ref _Handle.AsRef<uint>(_TeamFilterOffset.Value);
         }
     }
 

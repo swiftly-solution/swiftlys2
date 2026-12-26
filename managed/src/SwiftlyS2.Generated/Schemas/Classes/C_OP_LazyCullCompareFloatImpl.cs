@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,39 @@ internal partial class C_OP_LazyCullCompareFloatImpl : CParticleFunctionOperator
 {
     public C_OP_LazyCullCompareFloatImpl(nint handle) : base(handle) { }
 
-    private static nint _Comparsion1Offset = -1;
+    internal static readonly LazySchema _Comparsion1Offset = new(0x9D0DCAD079865299);
     private CPerParticleFloatInputImpl? _Comparsion1Instance;
 
     public CPerParticleFloatInput Comparsion1
     {
         get
         {
-            if (_Comparsion1Offset == -1) _Comparsion1Offset = Schema.GetOffset(0x9D0DCAD079865299);
             var instance = _Comparsion1Instance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _Comparsion1Offset);
+            instance.DangerousSetHandle(_Handle + _Comparsion1Offset.Value);
             return instance;
         }
     }
-    private static nint _Comparsion2Offset = -1;
+    internal static readonly LazySchema _Comparsion2Offset = new(0x9D0DCAD076864DE0);
     private CPerParticleFloatInputImpl? _Comparsion2Instance;
 
     public CPerParticleFloatInput Comparsion2
     {
         get
         {
-            if (_Comparsion2Offset == -1) _Comparsion2Offset = Schema.GetOffset(0x9D0DCAD076864DE0);
             var instance = _Comparsion2Instance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _Comparsion2Offset);
+            instance.DangerousSetHandle(_Handle + _Comparsion2Offset.Value);
             return instance;
         }
     }
-    private static nint _CullTimeOffset = -1;
+    internal static readonly LazySchema _CullTimeOffset = new(0x9D0DCAD0AE2A76FA);
     private CPerParticleFloatInputImpl? _CullTimeInstance;
 
     public CPerParticleFloatInput CullTime
     {
         get
         {
-            if (_CullTimeOffset == -1) _CullTimeOffset = Schema.GetOffset(0x9D0DCAD0AE2A76FA);
             var instance = _CullTimeInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _CullTimeOffset);
+            instance.DangerousSetHandle(_Handle + _CullTimeOffset.Value);
             return instance;
         }
     }

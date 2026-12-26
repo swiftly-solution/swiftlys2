@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,99 +17,89 @@ internal partial class CAnimGraphDoc_DirectionalBlendNodeImpl : CAnimGraphDoc_No
 {
     public CAnimGraphDoc_DirectionalBlendNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimNamePrefixOffset = -1;
+    internal static readonly LazySchema _AnimNamePrefixOffset = new(0x77F16F41FEA06467);
 
     public string AnimNamePrefix
     {
         get
         {
-            if (_AnimNamePrefixOffset == -1) _AnimNamePrefixOffset = Schema.GetOffset(0x77F16F41FEA06467);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AnimNamePrefixOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AnimNamePrefixOffset.Value));
         }
         set
         {
-            if (_AnimNamePrefixOffset == -1) _AnimNamePrefixOffset = Schema.GetOffset(0x77F16F41FEA06467);
-            Schema.SetCUtlString(_Handle, _AnimNamePrefixOffset, value);
+            Schema.SetCUtlString(_Handle, _AnimNamePrefixOffset.Value, value);
         }
     }
-    private static nint _BlendValueSourceOffset = -1;
+    internal static readonly LazySchema _BlendValueSourceOffset = new(0x77F16F417AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
         get
         {
-            if (_BlendValueSourceOffset == -1) _BlendValueSourceOffset = Schema.GetOffset(0x77F16F417AB7C374);
-            return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset);
+            return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static nint _ParamNameOffset = -1;
+    internal static readonly LazySchema _ParamNameOffset = new(0x77F16F41E87A9639);
 
     public string ParamName
     {
         get
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x77F16F41E87A9639);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset.Value));
         }
         set
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x77F16F41E87A9639);
-            Schema.SetCUtlString(_Handle, _ParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static nint _ParamOffset = -1;
+    internal static readonly LazySchema _ParamOffset = new(0x77F16F41BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
     {
         get
         {
-            if (_ParamOffset == -1) _ParamOffset = Schema.GetOffset(0x77F16F41BCD4D752);
             var instance = _ParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamOffset);
+            instance.DangerousSetHandle(_Handle + _ParamOffset.Value);
             return instance;
         }
     }
-    private static nint _LoopOffset = -1;
+    internal static readonly LazySchema _LoopOffset = new(0x77F16F41C668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0x77F16F41C668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static nint _LockBlendOnResetOffset = -1;
+    internal static readonly LazySchema _LockBlendOnResetOffset = new(0x77F16F4176334223);
 
     public ref bool LockBlendOnReset
     {
         get
         {
-            if (_LockBlendOnResetOffset == -1) _LockBlendOnResetOffset = Schema.GetOffset(0x77F16F4176334223);
-            return ref _Handle.AsRef<bool>(_LockBlendOnResetOffset);
+            return ref _Handle.AsRef<bool>(_LockBlendOnResetOffset.Value);
         }
     }
-    private static nint _PlaybackSpeedOffset = -1;
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x77F16F411AFA7387);
 
     public ref float PlaybackSpeed
     {
         get
         {
-            if (_PlaybackSpeedOffset == -1) _PlaybackSpeedOffset = Schema.GetOffset(0x77F16F411AFA7387);
-            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset);
+            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static nint _DampingOffset = -1;
+    internal static readonly LazySchema _DampingOffset = new(0x77F16F4115440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0x77F16F4115440FB5);
             var instance = _DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DampingOffset.Value);
             return instance;
         }
     }

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysicsPropRespawnableMaterialize()
     {
-        CPhysicsPropRespawnableMaterializeHookGuid = CPhysicsPropRespawnableMaterializeGetUnmanagedFunction().AddHook(next => (a1) => CPhysicsPropRespawnableMaterializePipeline(a1, () => next()(a1)));
+        CPhysicsPropRespawnableMaterializeHookGuid = CPhysicsPropRespawnableMaterializeGetUnmanagedFunction().AddHook(next => (a1) => CPhysicsPropRespawnableMaterializePipeline(a1, next));
         return CPhysicsPropRespawnableMaterializeHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysicsPropRespawnableMaterializePipeline(nint a1, Action callOriginal)
+    private static void CPhysicsPropRespawnableMaterializePipeline(nint a1, Func<CPhysicsPropRespawnableMaterializeDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPhysicsPropRespawnable>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPhysicsPropRespawnable ?? Helper.AsSchema<CPhysicsPropRespawnable>(a1);
 
             var preCtx = new CPhysicsPropRespawnableMaterializePreContext { SchemaObject = schemaObject };
             InvokeCPhysicsPropRespawnableMaterializePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysicsPropRespawnableMaterializePostContext { SchemaObject = schemaObject };
             InvokeCPhysicsPropRespawnableMaterializePost(ref postCtx);

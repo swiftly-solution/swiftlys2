@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,107 +17,97 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_CreationNoiseImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0x89BD0037E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x89BD0037E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _AbsValOffset = -1;
+    internal static readonly LazySchema _AbsValOffset = new(0x89BD0037AD2CCF0A);
 
     public ref bool AbsVal
     {
         get
         {
-            if (_AbsValOffset == -1) _AbsValOffset = Schema.GetOffset(0x89BD0037AD2CCF0A);
-            return ref _Handle.AsRef<bool>(_AbsValOffset);
+            return ref _Handle.AsRef<bool>(_AbsValOffset.Value);
         }
     }
-    private static nint _AbsValInvOffset = -1;
+    internal static readonly LazySchema _AbsValInvOffset = new(0x89BD0037024BCB79);
 
     public ref bool AbsValInv
     {
         get
         {
-            if (_AbsValInvOffset == -1) _AbsValInvOffset = Schema.GetOffset(0x89BD0037024BCB79);
-            return ref _Handle.AsRef<bool>(_AbsValInvOffset);
+            return ref _Handle.AsRef<bool>(_AbsValInvOffset.Value);
         }
     }
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0x89BD00377F14BA34);
 
     public ref float Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0x89BD00377F14BA34);
-            return ref _Handle.AsRef<float>(_OffsetOffset);
+            return ref _Handle.AsRef<float>(_OffsetOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    internal static readonly LazySchema _OutputMinOffset = new(0x89BD00375F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x89BD00375F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    internal static readonly LazySchema _OutputMaxOffset = new(0x89BD003751A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x89BD003751A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _NoiseScaleOffset = -1;
+    internal static readonly LazySchema _NoiseScaleOffset = new(0x89BD003732FE2EF3);
 
     public ref float NoiseScale
     {
         get
         {
-            if (_NoiseScaleOffset == -1) _NoiseScaleOffset = Schema.GetOffset(0x89BD003732FE2EF3);
-            return ref _Handle.AsRef<float>(_NoiseScaleOffset);
+            return ref _Handle.AsRef<float>(_NoiseScaleOffset.Value);
         }
     }
-    private static nint _NoiseScaleLocOffset = -1;
+    internal static readonly LazySchema _NoiseScaleLocOffset = new(0x89BD0037A9F4B0DF);
 
     public ref float NoiseScaleLoc
     {
         get
         {
-            if (_NoiseScaleLocOffset == -1) _NoiseScaleLocOffset = Schema.GetOffset(0x89BD0037A9F4B0DF);
-            return ref _Handle.AsRef<float>(_NoiseScaleLocOffset);
+            return ref _Handle.AsRef<float>(_NoiseScaleLocOffset.Value);
         }
     }
-    private static nint _OffsetLocOffset = -1;
+    internal static readonly LazySchema _OffsetLocOffset = new(0x89BD0037EFAB26AC);
 
     public ref Vector OffsetLoc
     {
         get
         {
-            if (_OffsetLocOffset == -1) _OffsetLocOffset = Schema.GetOffset(0x89BD0037EFAB26AC);
-            return ref _Handle.AsRef<Vector>(_OffsetLocOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetLocOffset.Value);
         }
     }
-    private static nint _WorldTimeScaleOffset = -1;
+    internal static readonly LazySchema _WorldTimeScaleOffset = new(0x89BD0037314F4986);
 
     public ref float WorldTimeScale
     {
         get
         {
-            if (_WorldTimeScaleOffset == -1) _WorldTimeScaleOffset = Schema.GetOffset(0x89BD0037314F4986);
-            return ref _Handle.AsRef<float>(_WorldTimeScaleOffset);
+            return ref _Handle.AsRef<float>(_WorldTimeScaleOffset.Value);
         }
     }
 

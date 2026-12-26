@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCChickenChickenTouch()
     {
-        CChickenChickenTouchHookGuid = CChickenChickenTouchGetUnmanagedFunction().AddHook(next => (a1) => CChickenChickenTouchPipeline(a1, () => next()(a1)));
+        CChickenChickenTouchHookGuid = CChickenChickenTouchGetUnmanagedFunction().AddHook(next => (a1) => CChickenChickenTouchPipeline(a1, next));
         return CChickenChickenTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CChickenChickenTouchPipeline(nint a1, Action callOriginal)
+    private static void CChickenChickenTouchPipeline(nint a1, Func<CChickenChickenTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CChicken>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CChicken ?? Helper.AsSchema<CChicken>(a1);
 
             var preCtx = new CChickenChickenTouchPreContext { SchemaObject = schemaObject };
             InvokeCChickenChickenTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CChickenChickenTouchPostContext { SchemaObject = schemaObject };
             InvokeCChickenChickenTouchPost(ref postCtx);

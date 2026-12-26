@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,100 +17,90 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
 {
     public PhysObjectHeader_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0xBB54A9005127F14D);
 
     public ref PhysInterfaceId_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xBB54A9005127F14D);
-            return ref _Handle.AsRef<PhysInterfaceId_t>(_TypeOffset);
+            return ref _Handle.AsRef<PhysInterfaceId_t>(_TypeOffset.Value);
         }
     }
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0xBB54A90025B27FD0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xBB54A90025B27FD0);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _FieldNameOffset = -1;
+    internal static readonly LazySchema _FieldNameOffset = new(0xBB54A9007D0E6744);
 
     public string FieldName
     {
         get
         {
-            if (_FieldNameOffset == -1) _FieldNameOffset = Schema.GetOffset(0xBB54A9007D0E6744);
-            return Schema.GetString(_Handle.Read<nint>(_FieldNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_FieldNameOffset.Value));
         }
         set
         {
-            if (_FieldNameOffset == -1) _FieldNameOffset = Schema.GetOffset(0xBB54A9007D0E6744);
-            Schema.SetString(_Handle, _FieldNameOffset, value);
+            Schema.SetString(_Handle, _FieldNameOffset.Value, value);
         }
     }
-    private static nint _SaveObjectOffset = -1;
+    internal static readonly LazySchema _SaveObjectOffset = new(0xBB54A9008FCC8DFF);
 
     public ref bool SaveObject
     {
         get
         {
-            if (_SaveObjectOffset == -1) _SaveObjectOffset = Schema.GetOffset(0xBB54A9008FCC8DFF);
-            return ref _Handle.AsRef<bool>(_SaveObjectOffset);
+            return ref _Handle.AsRef<bool>(_SaveObjectOffset.Value);
         }
     }
-    private static nint _ModelNameOffset = -1;
+    internal static readonly LazySchema _ModelNameOffset = new(0xBB54A9004A8A4B01);
 
     public string ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0xBB54A9004A8A4B01);
-            return Schema.GetString(_Handle.Read<nint>(_ModelNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ModelNameOffset.Value));
         }
         set
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0xBB54A9004A8A4B01);
-            Schema.SetString(_Handle, _ModelNameOffset, value);
+            Schema.SetString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static nint _BboxOffset = -1;
+    internal static readonly LazySchema _BboxOffset = new(0xBB54A90094AAAED2);
     private AABB_tImpl? _BboxInstance;
 
     public AABB_t Bbox
     {
         get
         {
-            if (_BboxOffset == -1) _BboxOffset = Schema.GetOffset(0xBB54A90094AAAED2);
             var instance = _BboxInstance ??= new AABB_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BboxOffset);
+            instance.DangerousSetHandle(_Handle + _BboxOffset.Value);
             return instance;
         }
     }
-    private static nint _SphereOffset = -1;
+    internal static readonly LazySchema _SphereOffset = new(0xBB54A900AFD98518);
     private physics_save_sphere_tImpl? _SphereInstance;
 
     public physics_save_sphere_t Sphere
     {
         get
         {
-            if (_SphereOffset == -1) _SphereOffset = Schema.GetOffset(0xBB54A900AFD98518);
             var instance = _SphereInstance ??= new physics_save_sphere_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SphereOffset);
+            instance.DangerousSetHandle(_Handle + _SphereOffset.Value);
             return instance;
         }
     }
-    private static nint _CollideOffset = -1;
+    internal static readonly LazySchema _CollideOffset = new(0xBB54A900239916A2);
 
     public ref int Collide
     {
         get
         {
-            if (_CollideOffset == -1) _CollideOffset = Schema.GetOffset(0xBB54A900239916A2);
-            return ref _Handle.AsRef<int>(_CollideOffset);
+            return ref _Handle.AsRef<int>(_CollideOffset.Value);
         }
     }
 

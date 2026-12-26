@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysForceInitialThink()
     {
-        CPhysForceInitialThinkHookGuid = CPhysForceInitialThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysForceInitialThinkPipeline(a1, () => next()(a1)));
+        CPhysForceInitialThinkHookGuid = CPhysForceInitialThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysForceInitialThinkPipeline(a1, next));
         return CPhysForceInitialThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysForceInitialThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysForceInitialThinkPipeline(nint a1, Func<CPhysForceInitialThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPhysForce>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPhysForce ?? Helper.AsSchema<CPhysForce>(a1);
 
             var preCtx = new CPhysForceInitialThinkPreContext { SchemaObject = schemaObject };
             InvokeCPhysForceInitialThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysForceInitialThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysForceInitialThinkPost(ref postCtx);

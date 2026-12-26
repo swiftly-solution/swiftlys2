@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CAnimGraphDoc_JiggleBoneNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_JiggleBoneNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0xB3C43C641F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0xB3C43C641F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _ItemsOffset = -1;
+    internal static readonly LazySchema _ItemsOffset = new(0xB3C43C647A87EDAF);
 
     public ref CUtlVector<CJiggleBoneItem> Items
     {
         get
         {
-            if (_ItemsOffset == -1) _ItemsOffset = Schema.GetOffset(0xB3C43C647A87EDAF);
-            return ref _Handle.AsRef<CUtlVector<CJiggleBoneItem>>(_ItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<CJiggleBoneItem>>(_ItemsOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysHingeMoveThink()
     {
-        CPhysHingeMoveThinkHookGuid = CPhysHingeMoveThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeMoveThinkPipeline(a1, () => next()(a1)));
+        CPhysHingeMoveThinkHookGuid = CPhysHingeMoveThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeMoveThinkPipeline(a1, next));
         return CPhysHingeMoveThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysHingeMoveThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysHingeMoveThinkPipeline(nint a1, Func<CPhysHingeMoveThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPhysHinge>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPhysHinge ?? Helper.AsSchema<CPhysHinge>(a1);
 
             var preCtx = new CPhysHingeMoveThinkPreContext { SchemaObject = schemaObject };
             InvokeCPhysHingeMoveThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysHingeMoveThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysHingeMoveThinkPost(ref postCtx);

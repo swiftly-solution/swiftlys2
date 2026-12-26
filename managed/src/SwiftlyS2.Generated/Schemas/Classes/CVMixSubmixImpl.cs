@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,82 +17,74 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
 {
     public CVMixSubmixImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x219038064D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x219038064D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x219038064D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _SendNamesOffset = -1;
+    internal static readonly LazySchema _SendNamesOffset = new(0x2190380688C8C8ED);
     private SchemaUtlStringFixedArray? _SendNamesInstance;
 
     public ISchemaUtlStringFixedArray SendNames
     {
         get
         {
-            if (_SendNamesOffset == -1) _SendNamesOffset = Schema.GetOffset(0x2190380688C8C8ED);
-            var instance = _SendNamesInstance ??= new SchemaUtlStringFixedArray(0, 0x2190380688C8C8ED, 4, 8, 8);
-            instance.DangerousSetHandle(_Handle + _SendNamesOffset);
+            var instance = _SendNamesInstance ??= new SchemaUtlStringFixedArray(0, 4, 8, 8);
+            instance.DangerousSetHandle(_Handle + _SendNamesOffset.Value);
             return instance;
         }
     }
-    private static nint _SoloNameHashOffset = -1;
+    internal static readonly LazySchema _SoloNameHashOffset = new(0x21903806C160A089);
 
     public ref uint SoloNameHash
     {
         get
         {
-            if (_SoloNameHashOffset == -1) _SoloNameHashOffset = Schema.GetOffset(0x21903806C160A089);
-            return ref _Handle.AsRef<uint>(_SoloNameHashOffset);
+            return ref _Handle.AsRef<uint>(_SoloNameHashOffset.Value);
         }
     }
-    private static nint _ChannelsOffset = -1;
+    internal static readonly LazySchema _ChannelsOffset = new(0x219038065A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0x219038065A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _SendOperatorOffset = -1;
+    internal static readonly LazySchema _SendOperatorOffset = new(0x21903806D94DFB03);
 
     public ref VMixSendOperator_t SendOperator
     {
         get
         {
-            if (_SendOperatorOffset == -1) _SendOperatorOffset = Schema.GetOffset(0x21903806D94DFB03);
-            return ref _Handle.AsRef<VMixSendOperator_t>(_SendOperatorOffset);
+            return ref _Handle.AsRef<VMixSendOperator_t>(_SendOperatorOffset.Value);
         }
     }
-    private static nint _MixDownRuleOffset = -1;
+    internal static readonly LazySchema _MixDownRuleOffset = new(0x2190380684D7067B);
 
     public ref VMixMixDownRule_t MixDownRule
     {
         get
         {
-            if (_MixDownRuleOffset == -1) _MixDownRuleOffset = Schema.GetOffset(0x2190380684D7067B);
-            return ref _Handle.AsRef<VMixMixDownRule_t>(_MixDownRuleOffset);
+            return ref _Handle.AsRef<VMixMixDownRule_t>(_MixDownRuleOffset.Value);
         }
     }
-    private static nint _UpMixRuleOffset = -1;
+    internal static readonly LazySchema _UpMixRuleOffset = new(0x219038069572461C);
 
     public ref VMixUpMixRule_t UpMixRule
     {
         get
         {
-            if (_UpMixRuleOffset == -1) _UpMixRuleOffset = Schema.GetOffset(0x219038069572461C);
-            return ref _Handle.AsRef<VMixUpMixRule_t>(_UpMixRuleOffset);
+            return ref _Handle.AsRef<VMixUpMixRule_t>(_UpMixRuleOffset.Value);
         }
     }
 

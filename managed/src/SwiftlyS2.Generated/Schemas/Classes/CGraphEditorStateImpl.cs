@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CGraphEditorStateImpl : SchemaClass, CGraphEditorState
 {
     public CGraphEditorStateImpl(nint handle) : base(handle) { }
 
-    private static nint _ViewConfigOffset = -1;
+    internal static readonly LazySchema _ViewConfigOffset = new(0x5E2329BC026E5336);
     private SchemaUntypedField? _ViewConfigInstance;
 
     public SchemaUntypedField ViewConfig
     {
         get
         {
-            if (_ViewConfigOffset == -1) _ViewConfigOffset = Schema.GetOffset(0x5E2329BC026E5336);
             var instance = _ViewConfigInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ViewConfigOffset);
+            instance.DangerousSetHandle(_Handle + _ViewConfigOffset.Value);
             return instance;
         }
     }

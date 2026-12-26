@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class EntityRenderAttribute_tImpl : SchemaClass, EntityRenderAt
 {
     public EntityRenderAttribute_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xBC8CD39195066900);
 
     public ref CUtlStringToken ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xBC8CD39195066900);
-            return ref _Handle.AsRef<CUtlStringToken>(_IDOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_IDOffset.Value);
         }
     }
-    private static nint _ValuesOffset = -1;
+    internal static readonly LazySchema _ValuesOffset = new(0xBC8CD391A2E804BB);
 
     public ref Vector4D Values
     {
         get
         {
-            if (_ValuesOffset == -1) _ValuesOffset = Schema.GetOffset(0xBC8CD391A2E804BB);
-            return ref _Handle.AsRef<Vector4D>(_ValuesOffset);
+            return ref _Handle.AsRef<Vector4D>(_ValuesOffset.Value);
         }
     }
 

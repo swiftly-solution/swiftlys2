@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CRenderSkeletonImpl : SchemaClass, CRenderSkeleton
 {
     public CRenderSkeletonImpl(nint handle) : base(handle) { }
 
-    private static nint _BonesOffset = -1;
+    internal static readonly LazySchema _BonesOffset = new(0xBF0A83950FDA60D4);
 
     public ref CUtlVector<RenderSkeletonBone_t> Bones
     {
         get
         {
-            if (_BonesOffset == -1) _BonesOffset = Schema.GetOffset(0xBF0A83950FDA60D4);
-            return ref _Handle.AsRef<CUtlVector<RenderSkeletonBone_t>>(_BonesOffset);
+            return ref _Handle.AsRef<CUtlVector<RenderSkeletonBone_t>>(_BonesOffset.Value);
         }
     }
-    private static nint _BoneParentsOffset = -1;
+    internal static readonly LazySchema _BoneParentsOffset = new(0xBF0A839571828F04);
 
     public ref CUtlVector<int> BoneParents
     {
         get
         {
-            if (_BoneParentsOffset == -1) _BoneParentsOffset = Schema.GetOffset(0xBF0A839571828F04);
-            return ref _Handle.AsRef<CUtlVector<int>>(_BoneParentsOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_BoneParentsOffset.Value);
         }
     }
-    private static nint _BoneWeightCountOffset = -1;
+    internal static readonly LazySchema _BoneWeightCountOffset = new(0xBF0A839508029166);
 
     public ref int BoneWeightCount
     {
         get
         {
-            if (_BoneWeightCountOffset == -1) _BoneWeightCountOffset = Schema.GetOffset(0xBF0A839508029166);
-            return ref _Handle.AsRef<int>(_BoneWeightCountOffset);
+            return ref _Handle.AsRef<int>(_BoneWeightCountOffset.Value);
         }
     }
 

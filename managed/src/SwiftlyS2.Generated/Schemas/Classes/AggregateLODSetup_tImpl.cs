@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class AggregateLODSetup_tImpl : SchemaClass, AggregateLODSetup_
 {
     public AggregateLODSetup_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LODOriginOffset = -1;
+    internal static readonly LazySchema _LODOriginOffset = new(0xA931690332EC7486);
 
     public ref Vector LODOrigin
     {
         get
         {
-            if (_LODOriginOffset == -1) _LODOriginOffset = Schema.GetOffset(0xA931690332EC7486);
-            return ref _Handle.AsRef<Vector>(_LODOriginOffset);
+            return ref _Handle.AsRef<Vector>(_LODOriginOffset.Value);
         }
     }
-    private static nint _MaxObjectScaleOffset = -1;
+    internal static readonly LazySchema _MaxObjectScaleOffset = new(0xA9316903D0DAF878);
 
     public ref float MaxObjectScale
     {
         get
         {
-            if (_MaxObjectScaleOffset == -1) _MaxObjectScaleOffset = Schema.GetOffset(0xA9316903D0DAF878);
-            return ref _Handle.AsRef<float>(_MaxObjectScaleOffset);
+            return ref _Handle.AsRef<float>(_MaxObjectScaleOffset.Value);
         }
     }
-    private static nint _SwitchDistancesOffset = -1;
+    internal static readonly LazySchema _SwitchDistancesOffset = new(0xA9316903E49F3FC3);
 
     public ref CUtlVector<float> SwitchDistances
     {
         get
         {
-            if (_SwitchDistancesOffset == -1) _SwitchDistancesOffset = Schema.GetOffset(0xA9316903E49F3FC3);
-            return ref _Handle.AsRef<CUtlVector<float>>(_SwitchDistancesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_SwitchDistancesOffset.Value);
         }
     }
 

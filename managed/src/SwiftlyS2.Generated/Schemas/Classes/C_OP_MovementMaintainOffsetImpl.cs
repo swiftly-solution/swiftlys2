@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_MovementMaintainOffsetImpl : CParticleFunctionOperat
 {
     public C_OP_MovementMaintainOffsetImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0xD9B3E796BD25CC2A);
 
     public ref Vector Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xD9B3E796BD25CC2A);
-            return ref _Handle.AsRef<Vector>(_OffsetOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static nint _CPOffset = -1;
+    internal static readonly LazySchema _CPOffset = new(0xD9B3E796EB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0xD9B3E796EB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xD9B3E796BBCB728B);
 
     public ref bool RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0xD9B3E796BBCB728B);
-            return ref _Handle.AsRef<bool>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<bool>(_RadiusScaleOffset.Value);
         }
     }
 

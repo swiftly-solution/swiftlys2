@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,138 +17,125 @@ internal partial class C_OP_ContinuousEmitterImpl : CParticleFunctionEmitterImpl
 {
     public C_OP_ContinuousEmitterImpl(nint handle) : base(handle) { }
 
-    private static nint _EmissionDurationOffset = -1;
+    internal static readonly LazySchema _EmissionDurationOffset = new(0x6B2A982090181C90);
     private CParticleCollectionFloatInputImpl? _EmissionDurationInstance;
 
     public CParticleCollectionFloatInput EmissionDuration
     {
         get
         {
-            if (_EmissionDurationOffset == -1) _EmissionDurationOffset = Schema.GetOffset(0x6B2A982090181C90);
             var instance = _EmissionDurationInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _EmissionDurationOffset);
+            instance.DangerousSetHandle(_Handle + _EmissionDurationOffset.Value);
             return instance;
         }
     }
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0x6B2A982067FE9DC4);
     private CParticleCollectionFloatInputImpl? _StartTimeInstance;
 
     public CParticleCollectionFloatInput StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0x6B2A982067FE9DC4);
             var instance = _StartTimeInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _EmitRateOffset = -1;
+    internal static readonly LazySchema _EmitRateOffset = new(0x6B2A982062DC20CE);
     private CParticleCollectionFloatInputImpl? _EmitRateInstance;
 
     public CParticleCollectionFloatInput EmitRate
     {
         get
         {
-            if (_EmitRateOffset == -1) _EmitRateOffset = Schema.GetOffset(0x6B2A982062DC20CE);
             var instance = _EmitRateInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _EmitRateOffset);
+            instance.DangerousSetHandle(_Handle + _EmitRateOffset.Value);
             return instance;
         }
     }
-    private static nint _EmissionScaleOffset = -1;
+    internal static readonly LazySchema _EmissionScaleOffset = new(0x6B2A982053003112);
 
     public ref float EmissionScale
     {
         get
         {
-            if (_EmissionScaleOffset == -1) _EmissionScaleOffset = Schema.GetOffset(0x6B2A982053003112);
-            return ref _Handle.AsRef<float>(_EmissionScaleOffset);
+            return ref _Handle.AsRef<float>(_EmissionScaleOffset.Value);
         }
     }
-    private static nint _ScalePerParentParticleOffset = -1;
+    internal static readonly LazySchema _ScalePerParentParticleOffset = new(0x6B2A98206A172D20);
 
     public ref float ScalePerParentParticle
     {
         get
         {
-            if (_ScalePerParentParticleOffset == -1) _ScalePerParentParticleOffset = Schema.GetOffset(0x6B2A98206A172D20);
-            return ref _Handle.AsRef<float>(_ScalePerParentParticleOffset);
+            return ref _Handle.AsRef<float>(_ScalePerParentParticleOffset.Value);
         }
     }
-    private static nint _InitFromKilledParentParticlesOffset = -1;
+    internal static readonly LazySchema _InitFromKilledParentParticlesOffset = new(0x6B2A98204B2E40E9);
 
     public ref bool InitFromKilledParentParticles
     {
         get
         {
-            if (_InitFromKilledParentParticlesOffset == -1) _InitFromKilledParentParticlesOffset = Schema.GetOffset(0x6B2A98204B2E40E9);
-            return ref _Handle.AsRef<bool>(_InitFromKilledParentParticlesOffset);
+            return ref _Handle.AsRef<bool>(_InitFromKilledParentParticlesOffset.Value);
         }
     }
-    private static nint _EventTypeOffset = -1;
+    internal static readonly LazySchema _EventTypeOffset = new(0x6B2A9820E1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {
         get
         {
-            if (_EventTypeOffset == -1) _EventTypeOffset = Schema.GetOffset(0x6B2A9820E1F9AA93);
-            return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset);
+            return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset.Value);
         }
     }
-    private static nint _SnapshotControlPointOffset = -1;
+    internal static readonly LazySchema _SnapshotControlPointOffset = new(0x6B2A9820192638EC);
 
     public ref int SnapshotControlPoint
     {
         get
         {
-            if (_SnapshotControlPointOffset == -1) _SnapshotControlPointOffset = Schema.GetOffset(0x6B2A9820192638EC);
-            return ref _Handle.AsRef<int>(_SnapshotControlPointOffset);
+            return ref _Handle.AsRef<int>(_SnapshotControlPointOffset.Value);
         }
     }
-    private static nint _StrSnapshotSubsetOffset = -1;
+    internal static readonly LazySchema _StrSnapshotSubsetOffset = new(0x6B2A9820BD8A8E5E);
 
     public string StrSnapshotSubset
     {
         get
         {
-            if (_StrSnapshotSubsetOffset == -1) _StrSnapshotSubsetOffset = Schema.GetOffset(0x6B2A9820BD8A8E5E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrSnapshotSubsetOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrSnapshotSubsetOffset.Value));
         }
         set
         {
-            if (_StrSnapshotSubsetOffset == -1) _StrSnapshotSubsetOffset = Schema.GetOffset(0x6B2A9820BD8A8E5E);
-            Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset, value);
+            Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset.Value, value);
         }
     }
-    private static nint _LimitPerUpdateOffset = -1;
+    internal static readonly LazySchema _LimitPerUpdateOffset = new(0x6B2A98204975B526);
 
     public ref int LimitPerUpdate
     {
         get
         {
-            if (_LimitPerUpdateOffset == -1) _LimitPerUpdateOffset = Schema.GetOffset(0x6B2A98204975B526);
-            return ref _Handle.AsRef<int>(_LimitPerUpdateOffset);
+            return ref _Handle.AsRef<int>(_LimitPerUpdateOffset.Value);
         }
     }
-    private static nint _ForceEmitOnFirstUpdateOffset = -1;
+    internal static readonly LazySchema _ForceEmitOnFirstUpdateOffset = new(0x6B2A98206532DDA9);
 
     public ref bool ForceEmitOnFirstUpdate
     {
         get
         {
-            if (_ForceEmitOnFirstUpdateOffset == -1) _ForceEmitOnFirstUpdateOffset = Schema.GetOffset(0x6B2A98206532DDA9);
-            return ref _Handle.AsRef<bool>(_ForceEmitOnFirstUpdateOffset);
+            return ref _Handle.AsRef<bool>(_ForceEmitOnFirstUpdateOffset.Value);
         }
     }
-    private static nint _ForceEmitOnLastUpdateOffset = -1;
+    internal static readonly LazySchema _ForceEmitOnLastUpdateOffset = new(0x6B2A98206498635F);
 
     public ref bool ForceEmitOnLastUpdate
     {
         get
         {
-            if (_ForceEmitOnLastUpdateOffset == -1) _ForceEmitOnLastUpdateOffset = Schema.GetOffset(0x6B2A98206498635F);
-            return ref _Handle.AsRef<bool>(_ForceEmitOnLastUpdateOffset);
+            return ref _Handle.AsRef<bool>(_ForceEmitOnLastUpdateOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CAnimGraphControllerBaseImpl : SchemaClass, CAnimGraphCon
 {
     public CAnimGraphControllerBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _ExternalGraphOffset = -1;
+    internal static readonly LazySchema _ExternalGraphOffset = new(0x1AA25B609FE82D60);
     private ExternalAnimGraphHandle_tImpl? _ExternalGraphInstance;
 
     public ExternalAnimGraphHandle_t ExternalGraph
     {
         get
         {
-            if (_ExternalGraphOffset == -1) _ExternalGraphOffset = Schema.GetOffset(0x1AA25B609FE82D60);
             var instance = _ExternalGraphInstance ??= new ExternalAnimGraphHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ExternalGraphOffset);
+            instance.DangerousSetHandle(_Handle + _ExternalGraphOffset.Value);
             return instance;
         }
     }

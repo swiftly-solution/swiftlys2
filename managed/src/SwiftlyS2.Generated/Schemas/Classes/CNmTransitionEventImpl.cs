@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmTransitionEventImpl : CNmEventImpl, CNmTransitionEvent
 {
     public CNmTransitionEventImpl(nint handle) : base(handle) { }
 
-    private static nint _RuleOffset = -1;
+    internal static readonly LazySchema _RuleOffset = new(0x11493D8CBA097173);
 
     public ref NmTransitionRule_t Rule
     {
         get
         {
-            if (_RuleOffset == -1) _RuleOffset = Schema.GetOffset(0x11493D8CBA097173);
-            return ref _Handle.AsRef<NmTransitionRule_t>(_RuleOffset);
+            return ref _Handle.AsRef<NmTransitionRule_t>(_RuleOffset.Value);
         }
     }
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0x11493D8C95066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x11493D8C95066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
 

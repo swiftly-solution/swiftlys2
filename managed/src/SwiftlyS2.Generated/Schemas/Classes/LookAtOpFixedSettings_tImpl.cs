@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,120 +17,109 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
 {
     public LookAtOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AttachmentOffset = -1;
+    internal static readonly LazySchema _AttachmentOffset = new(0xF114BD602C5CA308);
     private CAnimAttachmentImpl? _AttachmentInstance;
 
     public CAnimAttachment Attachment
     {
         get
         {
-            if (_AttachmentOffset == -1) _AttachmentOffset = Schema.GetOffset(0xF114BD602C5CA308);
             var instance = _AttachmentInstance ??= new CAnimAttachmentImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _AttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _DampingOffset = -1;
+    internal static readonly LazySchema _DampingOffset = new(0xF114BD6015440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0xF114BD6015440FB5);
             var instance = _DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DampingOffset.Value);
             return instance;
         }
     }
-    private static nint _BonesOffset = -1;
+    internal static readonly LazySchema _BonesOffset = new(0xF114BD600FDA60D4);
 
     public ref CUtlVector<LookAtBone_t> Bones
     {
         get
         {
-            if (_BonesOffset == -1) _BonesOffset = Schema.GetOffset(0xF114BD600FDA60D4);
-            return ref _Handle.AsRef<CUtlVector<LookAtBone_t>>(_BonesOffset);
+            return ref _Handle.AsRef<CUtlVector<LookAtBone_t>>(_BonesOffset.Value);
         }
     }
-    private static nint _YawLimitOffset = -1;
+    internal static readonly LazySchema _YawLimitOffset = new(0xF114BD60C8DE6E19);
 
     public ref float YawLimit
     {
         get
         {
-            if (_YawLimitOffset == -1) _YawLimitOffset = Schema.GetOffset(0xF114BD60C8DE6E19);
-            return ref _Handle.AsRef<float>(_YawLimitOffset);
+            return ref _Handle.AsRef<float>(_YawLimitOffset.Value);
         }
     }
-    private static nint _PitchLimitOffset = -1;
+    internal static readonly LazySchema _PitchLimitOffset = new(0xF114BD60A68363C6);
 
     public ref float PitchLimit
     {
         get
         {
-            if (_PitchLimitOffset == -1) _PitchLimitOffset = Schema.GetOffset(0xF114BD60A68363C6);
-            return ref _Handle.AsRef<float>(_PitchLimitOffset);
+            return ref _Handle.AsRef<float>(_PitchLimitOffset.Value);
         }
     }
-    private static nint _HysteresisInnerAngleOffset = -1;
+    internal static readonly LazySchema _HysteresisInnerAngleOffset = new(0xF114BD6097B2D677);
 
     public ref float HysteresisInnerAngle
     {
         get
         {
-            if (_HysteresisInnerAngleOffset == -1) _HysteresisInnerAngleOffset = Schema.GetOffset(0xF114BD6097B2D677);
-            return ref _Handle.AsRef<float>(_HysteresisInnerAngleOffset);
+            return ref _Handle.AsRef<float>(_HysteresisInnerAngleOffset.Value);
         }
     }
-    private static nint _HysteresisOuterAngleOffset = -1;
+    internal static readonly LazySchema _HysteresisOuterAngleOffset = new(0xF114BD60F67403AE);
 
     public ref float HysteresisOuterAngle
     {
         get
         {
-            if (_HysteresisOuterAngleOffset == -1) _HysteresisOuterAngleOffset = Schema.GetOffset(0xF114BD60F67403AE);
-            return ref _Handle.AsRef<float>(_HysteresisOuterAngleOffset);
+            return ref _Handle.AsRef<float>(_HysteresisOuterAngleOffset.Value);
         }
     }
-    private static nint _RotateYawForwardOffset = -1;
+    internal static readonly LazySchema _RotateYawForwardOffset = new(0xF114BD6058C8E372);
 
     public ref bool RotateYawForward
     {
         get
         {
-            if (_RotateYawForwardOffset == -1) _RotateYawForwardOffset = Schema.GetOffset(0xF114BD6058C8E372);
-            return ref _Handle.AsRef<bool>(_RotateYawForwardOffset);
+            return ref _Handle.AsRef<bool>(_RotateYawForwardOffset.Value);
         }
     }
-    private static nint _MaintainUpDirectionOffset = -1;
+    internal static readonly LazySchema _MaintainUpDirectionOffset = new(0xF114BD601F5BE57E);
 
     public ref bool MaintainUpDirection
     {
         get
         {
-            if (_MaintainUpDirectionOffset == -1) _MaintainUpDirectionOffset = Schema.GetOffset(0xF114BD601F5BE57E);
-            return ref _Handle.AsRef<bool>(_MaintainUpDirectionOffset);
+            return ref _Handle.AsRef<bool>(_MaintainUpDirectionOffset.Value);
         }
     }
-    private static nint _TargetIsPositionOffset = -1;
+    internal static readonly LazySchema _TargetIsPositionOffset = new(0xF114BD6014C34163);
 
     public ref bool TargetIsPosition
     {
         get
         {
-            if (_TargetIsPositionOffset == -1) _TargetIsPositionOffset = Schema.GetOffset(0xF114BD6014C34163);
-            return ref _Handle.AsRef<bool>(_TargetIsPositionOffset);
+            return ref _Handle.AsRef<bool>(_TargetIsPositionOffset.Value);
         }
     }
-    private static nint _UseHysteresisOffset = -1;
+    internal static readonly LazySchema _UseHysteresisOffset = new(0xF114BD60A1B392FB);
 
     public ref bool UseHysteresis
     {
         get
         {
-            if (_UseHysteresisOffset == -1) _UseHysteresisOffset = Schema.GetOffset(0xF114BD60A1B392FB);
-            return ref _Handle.AsRef<bool>(_UseHysteresisOffset);
+            return ref _Handle.AsRef<bool>(_UseHysteresisOffset.Value);
         }
     }
 

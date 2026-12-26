@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_Client2GCEconPreviewDataBlockResponseImpl : Ty
     }
 
     public CEconItemPreviewDataBlock Iteminfo
-    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, "iteminfo"), false); }
-}
+    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* iteminfo */), false); }
+}

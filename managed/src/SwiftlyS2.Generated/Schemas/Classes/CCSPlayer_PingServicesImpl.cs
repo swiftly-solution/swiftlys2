@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CCSPlayer_PingServicesImpl : CPlayerPawnComponentImpl, CC
 {
     public CCSPlayer_PingServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayerPingTokensOffset = -1;
+    internal static readonly LazySchema _PlayerPingTokensOffset = new(0xC78D79CA55696280);
     private SchemaClassFixedArray<GameTime_t>? _PlayerPingTokensInstance;
 
     public ISchemaClassFixedArray<GameTime_t> PlayerPingTokens
     {
         get
         {
-            if (_PlayerPingTokensOffset == -1) _PlayerPingTokensOffset = Schema.GetOffset(0xC78D79CA55696280);
-            var instance = _PlayerPingTokensInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0xC78D79CA55696280, 5, 4, 4);
-            instance.DangerousSetHandle(_Handle + _PlayerPingTokensOffset);
+            var instance = _PlayerPingTokensInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 5, 4, 4);
+            instance.DangerousSetHandle(_Handle + _PlayerPingTokensOffset.Value);
             return instance;
         }
     }
-    private static nint _PlayerPingOffset = -1;
+    internal static readonly LazySchema _PlayerPingOffset = new(0xC78D79CA464EEA6E);
 
     public ref CHandle<CPlayerPing> PlayerPing
     {
         get
         {
-            if (_PlayerPingOffset == -1) _PlayerPingOffset = Schema.GetOffset(0xC78D79CA464EEA6E);
-            return ref _Handle.AsRef<CHandle<CPlayerPing>>(_PlayerPingOffset);
+            return ref _Handle.AsRef<CHandle<CPlayerPing>>(_PlayerPingOffset.Value);
         }
     }
 

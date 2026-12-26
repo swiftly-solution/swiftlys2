@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_PositionOffsetToCPImpl : CParticleFunctionInitiali
 {
     public C_INIT_PositionOffsetToCPImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberStartOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberStartOffset = new(0x5976F1BC33DBA947);
 
     public ref int ControlPointNumberStart
     {
         get
         {
-            if (_ControlPointNumberStartOffset == -1) _ControlPointNumberStartOffset = Schema.GetOffset(0x5976F1BC33DBA947);
-            return ref _Handle.AsRef<int>(_ControlPointNumberStartOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberStartOffset.Value);
         }
     }
-    private static nint _ControlPointNumberEndOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberEndOffset = new(0x5976F1BC6527E5A2);
 
     public ref int ControlPointNumberEnd
     {
         get
         {
-            if (_ControlPointNumberEndOffset == -1) _ControlPointNumberEndOffset = Schema.GetOffset(0x5976F1BC6527E5A2);
-            return ref _Handle.AsRef<int>(_ControlPointNumberEndOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberEndOffset.Value);
         }
     }
-    private static nint _LocalCoordsOffset = -1;
+    internal static readonly LazySchema _LocalCoordsOffset = new(0x5976F1BC30E716DE);
 
     public ref bool LocalCoords
     {
         get
         {
-            if (_LocalCoordsOffset == -1) _LocalCoordsOffset = Schema.GetOffset(0x5976F1BC30E716DE);
-            return ref _Handle.AsRef<bool>(_LocalCoordsOffset);
+            return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
 

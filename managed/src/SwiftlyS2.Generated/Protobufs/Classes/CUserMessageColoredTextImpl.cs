@@ -13,15 +13,15 @@ internal class CUserMessageColoredTextImpl : NetMessage<CUserMessageColoredText>
     }
 
     public uint Color
-    { get => Accessor.GetUInt32("color"); set => Accessor.SetUInt32("color", value); }
+    { get => Accessor.GetUInt32(1 /* color */); set => Accessor.SetUInt32(1 /* color */, value); }
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(2 /* text */); set => Accessor.SetString(2 /* text */, value); }
     public bool Reset
-    { get => Accessor.GetBool("reset"); set => Accessor.SetBool("reset", value); }
+    { get => Accessor.GetBool(3 /* reset */); set => Accessor.SetBool(3 /* reset */, value); }
     public int ContextPlayerSlot
-    { get => Accessor.GetInt32("context_player_slot"); set => Accessor.SetInt32("context_player_slot", value); }
+    { get => Accessor.GetInt32(4 /* context_player_slot */); set => Accessor.SetInt32(4 /* context_player_slot */, value); }
     public int ContextValue
-    { get => Accessor.GetInt32("context_value"); set => Accessor.SetInt32("context_value", value); }
+    { get => Accessor.GetInt32(5 /* context_value */); set => Accessor.SetInt32(5 /* context_value */, value); }
     public int ContextTeamId
-    { get => Accessor.GetInt32("context_team_id"); set => Accessor.SetInt32("context_team_id", value); }
-}
+    { get => Accessor.GetInt32(6 /* context_team_id */); set => Accessor.SetInt32(6 /* context_team_id */, value); }
+}

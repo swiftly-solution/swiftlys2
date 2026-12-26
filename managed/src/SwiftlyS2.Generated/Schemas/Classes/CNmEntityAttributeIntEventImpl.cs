@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmEntityAttributeIntEventImpl : CNmEntityAttributeEventB
 {
     public CNmEntityAttributeIntEventImpl(nint handle) : base(handle) { }
 
-    private static nint _IntValueOffset = -1;
+    internal static readonly LazySchema _IntValueOffset = new(0x22C4DC17BF67A7DB);
 
     public ref int IntValue
     {
         get
         {
-            if (_IntValueOffset == -1) _IntValueOffset = Schema.GetOffset(0x22C4DC17BF67A7DB);
-            return ref _Handle.AsRef<int>(_IntValueOffset);
+            return ref _Handle.AsRef<int>(_IntValueOffset.Value);
         }
     }
 

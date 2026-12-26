@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CTriggerActiveWeaponDetectImpl : CBaseTriggerImpl, CTrigg
 {
     public CTriggerActiveWeaponDetectImpl(nint handle) : base(handle) { }
 
-    private static nint _OnTouchedActiveWeaponOffset = -1;
+    internal static readonly LazySchema _OnTouchedActiveWeaponOffset = new(0x68F50CC727D5D394);
 
     public ref CEntityIOOutput OnTouchedActiveWeapon
     {
         get
         {
-            if (_OnTouchedActiveWeaponOffset == -1) _OnTouchedActiveWeaponOffset = Schema.GetOffset(0x68F50CC727D5D394);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchedActiveWeaponOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchedActiveWeaponOffset.Value);
         }
     }
-    private static nint _WeaponClassNameOffset = -1;
+    internal static readonly LazySchema _WeaponClassNameOffset = new(0x68F50CC7BD3D5B08);
 
     public string WeaponClassName
     {
         get
         {
-            if (_WeaponClassNameOffset == -1) _WeaponClassNameOffset = Schema.GetOffset(0x68F50CC7BD3D5B08);
-            return Schema.GetString(_Handle.Read<nint>(_WeaponClassNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_WeaponClassNameOffset.Value));
         }
         set
         {
-            if (_WeaponClassNameOffset == -1) _WeaponClassNameOffset = Schema.GetOffset(0x68F50CC7BD3D5B08);
-            Schema.SetString(_Handle, _WeaponClassNameOffset, value);
+            Schema.SetString(_Handle, _WeaponClassNameOffset.Value, value);
         }
     }
 

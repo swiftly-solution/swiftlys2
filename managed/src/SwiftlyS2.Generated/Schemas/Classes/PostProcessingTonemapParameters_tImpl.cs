@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,154 +17,139 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
 {
     public PostProcessingTonemapParameters_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ExposureBiasOffset = -1;
+    internal static readonly LazySchema _ExposureBiasOffset = new(0x62C7E951BBF57613);
 
     public ref float ExposureBias
     {
         get
         {
-            if (_ExposureBiasOffset == -1) _ExposureBiasOffset = Schema.GetOffset(0x62C7E951BBF57613);
-            return ref _Handle.AsRef<float>(_ExposureBiasOffset);
+            return ref _Handle.AsRef<float>(_ExposureBiasOffset.Value);
         }
     }
-    private static nint _ShoulderStrengthOffset = -1;
+    internal static readonly LazySchema _ShoulderStrengthOffset = new(0x62C7E951F177A3EE);
 
     public ref float ShoulderStrength
     {
         get
         {
-            if (_ShoulderStrengthOffset == -1) _ShoulderStrengthOffset = Schema.GetOffset(0x62C7E951F177A3EE);
-            return ref _Handle.AsRef<float>(_ShoulderStrengthOffset);
+            return ref _Handle.AsRef<float>(_ShoulderStrengthOffset.Value);
         }
     }
-    private static nint _LinearStrengthOffset = -1;
+    internal static readonly LazySchema _LinearStrengthOffset = new(0x62C7E95172E93F83);
 
     public ref float LinearStrength
     {
         get
         {
-            if (_LinearStrengthOffset == -1) _LinearStrengthOffset = Schema.GetOffset(0x62C7E95172E93F83);
-            return ref _Handle.AsRef<float>(_LinearStrengthOffset);
+            return ref _Handle.AsRef<float>(_LinearStrengthOffset.Value);
         }
     }
-    private static nint _LinearAngleOffset = -1;
+    internal static readonly LazySchema _LinearAngleOffset = new(0x62C7E951C16B14B1);
 
     public ref float LinearAngle
     {
         get
         {
-            if (_LinearAngleOffset == -1) _LinearAngleOffset = Schema.GetOffset(0x62C7E951C16B14B1);
-            return ref _Handle.AsRef<float>(_LinearAngleOffset);
+            return ref _Handle.AsRef<float>(_LinearAngleOffset.Value);
         }
     }
-    private static nint _ToeStrengthOffset = -1;
+    internal static readonly LazySchema _ToeStrengthOffset = new(0x62C7E95168B1B908);
 
     public ref float ToeStrength
     {
         get
         {
-            if (_ToeStrengthOffset == -1) _ToeStrengthOffset = Schema.GetOffset(0x62C7E95168B1B908);
-            return ref _Handle.AsRef<float>(_ToeStrengthOffset);
+            return ref _Handle.AsRef<float>(_ToeStrengthOffset.Value);
         }
     }
-    private static nint _ToeNumOffset = -1;
+    internal static readonly LazySchema _ToeNumOffset = new(0x62C7E951DCB0097B);
 
     public ref float ToeNum
     {
         get
         {
-            if (_ToeNumOffset == -1) _ToeNumOffset = Schema.GetOffset(0x62C7E951DCB0097B);
-            return ref _Handle.AsRef<float>(_ToeNumOffset);
+            return ref _Handle.AsRef<float>(_ToeNumOffset.Value);
         }
     }
-    private static nint _ToeDenomOffset = -1;
+    internal static readonly LazySchema _ToeDenomOffset = new(0x62C7E951FFD477EC);
 
     public ref float ToeDenom
     {
         get
         {
-            if (_ToeDenomOffset == -1) _ToeDenomOffset = Schema.GetOffset(0x62C7E951FFD477EC);
-            return ref _Handle.AsRef<float>(_ToeDenomOffset);
+            return ref _Handle.AsRef<float>(_ToeDenomOffset.Value);
         }
     }
-    private static nint _WhitePointOffset = -1;
+    internal static readonly LazySchema _WhitePointOffset = new(0x62C7E9518901AA8E);
 
     public ref float WhitePoint
     {
         get
         {
-            if (_WhitePointOffset == -1) _WhitePointOffset = Schema.GetOffset(0x62C7E9518901AA8E);
-            return ref _Handle.AsRef<float>(_WhitePointOffset);
+            return ref _Handle.AsRef<float>(_WhitePointOffset.Value);
         }
     }
-    private static nint _LuminanceSourceOffset = -1;
+    internal static readonly LazySchema _LuminanceSourceOffset = new(0x62C7E9517B15A366);
 
     public ref float LuminanceSource
     {
         get
         {
-            if (_LuminanceSourceOffset == -1) _LuminanceSourceOffset = Schema.GetOffset(0x62C7E9517B15A366);
-            return ref _Handle.AsRef<float>(_LuminanceSourceOffset);
+            return ref _Handle.AsRef<float>(_LuminanceSourceOffset.Value);
         }
     }
-    private static nint _ExposureBiasShadowsOffset = -1;
+    internal static readonly LazySchema _ExposureBiasShadowsOffset = new(0x62C7E951958A1C90);
 
     public ref float ExposureBiasShadows
     {
         get
         {
-            if (_ExposureBiasShadowsOffset == -1) _ExposureBiasShadowsOffset = Schema.GetOffset(0x62C7E951958A1C90);
-            return ref _Handle.AsRef<float>(_ExposureBiasShadowsOffset);
+            return ref _Handle.AsRef<float>(_ExposureBiasShadowsOffset.Value);
         }
     }
-    private static nint _ExposureBiasHighlightsOffset = -1;
+    internal static readonly LazySchema _ExposureBiasHighlightsOffset = new(0x62C7E95105E519FE);
 
     public ref float ExposureBiasHighlights
     {
         get
         {
-            if (_ExposureBiasHighlightsOffset == -1) _ExposureBiasHighlightsOffset = Schema.GetOffset(0x62C7E95105E519FE);
-            return ref _Handle.AsRef<float>(_ExposureBiasHighlightsOffset);
+            return ref _Handle.AsRef<float>(_ExposureBiasHighlightsOffset.Value);
         }
     }
-    private static nint _MinShadowLumOffset = -1;
+    internal static readonly LazySchema _MinShadowLumOffset = new(0x62C7E9511E2BE58D);
 
     public ref float MinShadowLum
     {
         get
         {
-            if (_MinShadowLumOffset == -1) _MinShadowLumOffset = Schema.GetOffset(0x62C7E9511E2BE58D);
-            return ref _Handle.AsRef<float>(_MinShadowLumOffset);
+            return ref _Handle.AsRef<float>(_MinShadowLumOffset.Value);
         }
     }
-    private static nint _MaxShadowLumOffset = -1;
+    internal static readonly LazySchema _MaxShadowLumOffset = new(0x62C7E951269F61AB);
 
     public ref float MaxShadowLum
     {
         get
         {
-            if (_MaxShadowLumOffset == -1) _MaxShadowLumOffset = Schema.GetOffset(0x62C7E951269F61AB);
-            return ref _Handle.AsRef<float>(_MaxShadowLumOffset);
+            return ref _Handle.AsRef<float>(_MaxShadowLumOffset.Value);
         }
     }
-    private static nint _MinHighlightLumOffset = -1;
+    internal static readonly LazySchema _MinHighlightLumOffset = new(0x62C7E951A9EADF4F);
 
     public ref float MinHighlightLum
     {
         get
         {
-            if (_MinHighlightLumOffset == -1) _MinHighlightLumOffset = Schema.GetOffset(0x62C7E951A9EADF4F);
-            return ref _Handle.AsRef<float>(_MinHighlightLumOffset);
+            return ref _Handle.AsRef<float>(_MinHighlightLumOffset.Value);
         }
     }
-    private static nint _MaxHighlightLumOffset = -1;
+    internal static readonly LazySchema _MaxHighlightLumOffset = new(0x62C7E9516352B9A5);
 
     public ref float MaxHighlightLum
     {
         get
         {
-            if (_MaxHighlightLumOffset == -1) _MaxHighlightLumOffset = Schema.GetOffset(0x62C7E9516352B9A5);
-            return ref _Handle.AsRef<float>(_MaxHighlightLumOffset);
+            return ref _Handle.AsRef<float>(_MaxHighlightLumOffset.Value);
         }
     }
 

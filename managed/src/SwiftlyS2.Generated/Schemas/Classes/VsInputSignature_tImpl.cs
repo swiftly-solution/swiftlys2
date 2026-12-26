@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class VsInputSignature_tImpl : SchemaClass, VsInputSignature_t
 {
     public VsInputSignature_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ElemsOffset = -1;
+    internal static readonly LazySchema _ElemsOffset = new(0xA7BF24E33F2FC92B);
 
     public ref CUtlVector<VsInputSignatureElement_t> Elems
     {
         get
         {
-            if (_ElemsOffset == -1) _ElemsOffset = Schema.GetOffset(0xA7BF24E33F2FC92B);
-            return ref _Handle.AsRef<CUtlVector<VsInputSignatureElement_t>>(_ElemsOffset);
+            return ref _Handle.AsRef<CUtlVector<VsInputSignatureElement_t>>(_ElemsOffset.Value);
         }
     }
-    private static nint _Depth_elemsOffset = -1;
+    internal static readonly LazySchema _Depth_elemsOffset = new(0xA7BF24E3C1AC112D);
 
     public ref CUtlVector<VsInputSignatureElement_t> Depth_elems
     {
         get
         {
-            if (_Depth_elemsOffset == -1) _Depth_elemsOffset = Schema.GetOffset(0xA7BF24E3C1AC112D);
-            return ref _Handle.AsRef<CUtlVector<VsInputSignatureElement_t>>(_Depth_elemsOffset);
+            return ref _Handle.AsRef<CUtlVector<VsInputSignatureElement_t>>(_Depth_elemsOffset.Value);
         }
     }
 

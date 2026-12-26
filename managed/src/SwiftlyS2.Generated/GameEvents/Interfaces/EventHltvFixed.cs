@@ -71,9 +71,12 @@ public interface EventHltvFixed : IGameEvent<EventHltvFixed>
     /// </summary>
     CCSPlayerPawn TargetPawn { get; }
 
-    // follow this player
-    public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer("target"); }
+    /// <summary>
+    /// follow this player
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? TargetPlayer { get; }
 
     /// <summary>
     /// follow this player

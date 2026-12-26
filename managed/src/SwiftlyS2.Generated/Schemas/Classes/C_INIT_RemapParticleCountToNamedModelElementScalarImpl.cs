@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,48 @@ internal partial class C_INIT_RemapParticleCountToNamedModelElementScalarImpl : 
 {
     public C_INIT_RemapParticleCountToNamedModelElementScalarImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelOffset = -1;
+    internal static readonly LazySchema _ModelOffset = new(0xB011C761E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
         get
         {
-            if (_ModelOffset == -1) _ModelOffset = Schema.GetOffset(0xB011C761E100C814);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static nint _OutputMinNameOffset = -1;
+    internal static readonly LazySchema _OutputMinNameOffset = new(0xB011C761CF5C20FB);
 
     public string OutputMinName
     {
         get
         {
-            if (_OutputMinNameOffset == -1) _OutputMinNameOffset = Schema.GetOffset(0xB011C761CF5C20FB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputMinNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputMinNameOffset.Value));
         }
         set
         {
-            if (_OutputMinNameOffset == -1) _OutputMinNameOffset = Schema.GetOffset(0xB011C761CF5C20FB);
-            Schema.SetCUtlString(_Handle, _OutputMinNameOffset, value);
+            Schema.SetCUtlString(_Handle, _OutputMinNameOffset.Value, value);
         }
     }
-    private static nint _OutputMaxNameOffset = -1;
+    internal static readonly LazySchema _OutputMaxNameOffset = new(0xB011C761553184F9);
 
     public string OutputMaxName
     {
         get
         {
-            if (_OutputMaxNameOffset == -1) _OutputMaxNameOffset = Schema.GetOffset(0xB011C761553184F9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputMaxNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OutputMaxNameOffset.Value));
         }
         set
         {
-            if (_OutputMaxNameOffset == -1) _OutputMaxNameOffset = Schema.GetOffset(0xB011C761553184F9);
-            Schema.SetCUtlString(_Handle, _OutputMaxNameOffset, value);
+            Schema.SetCUtlString(_Handle, _OutputMaxNameOffset.Value, value);
         }
     }
-    private static nint _ModelFromRendererOffset = -1;
+    internal static readonly LazySchema _ModelFromRendererOffset = new(0xB011C761AEBA1F25);
 
     public ref bool ModelFromRenderer
     {
         get
         {
-            if (_ModelFromRendererOffset == -1) _ModelFromRendererOffset = Schema.GetOffset(0xB011C761AEBA1F25);
-            return ref _Handle.AsRef<bool>(_ModelFromRendererOffset);
+            return ref _Handle.AsRef<bool>(_ModelFromRendererOffset.Value);
         }
     }
 

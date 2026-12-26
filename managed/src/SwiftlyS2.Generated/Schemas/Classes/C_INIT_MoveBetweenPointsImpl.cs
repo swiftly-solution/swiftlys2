@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,89 +17,82 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
 {
     public C_INIT_MoveBetweenPointsImpl(nint handle) : base(handle) { }
 
-    private static nint _SpeedMinOffset = -1;
+    internal static readonly LazySchema _SpeedMinOffset = new(0xE2F19642B52776BE);
     private CPerParticleFloatInputImpl? _SpeedMinInstance;
 
     public CPerParticleFloatInput SpeedMin
     {
         get
         {
-            if (_SpeedMinOffset == -1) _SpeedMinOffset = Schema.GetOffset(0xE2F19642B52776BE);
             var instance = _SpeedMinInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedMinOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedMinOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedMaxOffset = -1;
+    internal static readonly LazySchema _SpeedMaxOffset = new(0xE2F19642C7140B5C);
     private CPerParticleFloatInputImpl? _SpeedMaxInstance;
 
     public CPerParticleFloatInput SpeedMax
     {
         get
         {
-            if (_SpeedMaxOffset == -1) _SpeedMaxOffset = Schema.GetOffset(0xE2F19642C7140B5C);
             var instance = _SpeedMaxInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedMaxOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedMaxOffset.Value);
             return instance;
         }
     }
-    private static nint _EndSpreadOffset = -1;
+    internal static readonly LazySchema _EndSpreadOffset = new(0xE2F196423D9143DB);
     private CPerParticleFloatInputImpl? _EndSpreadInstance;
 
     public CPerParticleFloatInput EndSpread
     {
         get
         {
-            if (_EndSpreadOffset == -1) _EndSpreadOffset = Schema.GetOffset(0xE2F196423D9143DB);
             var instance = _EndSpreadInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndSpreadOffset);
+            instance.DangerousSetHandle(_Handle + _EndSpreadOffset.Value);
             return instance;
         }
     }
-    private static nint _StartOffsetOffset = -1;
+    internal static readonly LazySchema _StartOffsetOffset = new(0xE2F1964269A449AA);
     private CPerParticleFloatInputImpl? _StartOffsetInstance;
 
     public CPerParticleFloatInput StartOffset
     {
         get
         {
-            if (_StartOffsetOffset == -1) _StartOffsetOffset = Schema.GetOffset(0xE2F1964269A449AA);
             var instance = _StartOffsetInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartOffsetOffset);
+            instance.DangerousSetHandle(_Handle + _StartOffsetOffset.Value);
             return instance;
         }
     }
-    private static nint _EndOffsetOffset = -1;
+    internal static readonly LazySchema _EndOffsetOffset = new(0xE2F19642C863E027);
     private CPerParticleFloatInputImpl? _EndOffsetInstance;
 
     public CPerParticleFloatInput EndOffset
     {
         get
         {
-            if (_EndOffsetOffset == -1) _EndOffsetOffset = Schema.GetOffset(0xE2F19642C863E027);
             var instance = _EndOffsetInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndOffsetOffset);
+            instance.DangerousSetHandle(_Handle + _EndOffsetOffset.Value);
             return instance;
         }
     }
-    private static nint _EndControlPointNumberOffset = -1;
+    internal static readonly LazySchema _EndControlPointNumberOffset = new(0xE2F19642A9FAEC22);
 
     public ref int EndControlPointNumber
     {
         get
         {
-            if (_EndControlPointNumberOffset == -1) _EndControlPointNumberOffset = Schema.GetOffset(0xE2F19642A9FAEC22);
-            return ref _Handle.AsRef<int>(_EndControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_EndControlPointNumberOffset.Value);
         }
     }
-    private static nint _TrailBiasOffset = -1;
+    internal static readonly LazySchema _TrailBiasOffset = new(0xE2F1964294C9A26A);
 
     public ref bool TrailBias
     {
         get
         {
-            if (_TrailBiasOffset == -1) _TrailBiasOffset = Schema.GetOffset(0xE2F1964294C9A26A);
-            return ref _Handle.AsRef<bool>(_TrailBiasOffset);
+            return ref _Handle.AsRef<bool>(_TrailBiasOffset.Value);
         }
     }
 

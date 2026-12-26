@@ -13,5 +13,5 @@ internal class CCSUsrMsg_PlayerDecalDigitalSignatureImpl : NetMessage<CCSUsrMsg_
     }
 
     public PlayerDecalDigitalSignature Data
-    { get => new PlayerDecalDigitalSignatureImpl(NativeNetMessages.GetNestedMessage(Address, "data"), false); }
-}
+    { get => new PlayerDecalDigitalSignatureImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
+}

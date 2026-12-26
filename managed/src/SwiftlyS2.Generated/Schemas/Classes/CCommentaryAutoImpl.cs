@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CCommentaryAutoImpl : CBaseEntityImpl, CCommentaryAuto
 {
     public CCommentaryAutoImpl(nint handle) : base(handle) { }
 
-    private static nint _OnCommentaryNewGameOffset = -1;
+    internal static readonly LazySchema _OnCommentaryNewGameOffset = new(0x5BB39498C3245D97);
 
     public ref CEntityIOOutput OnCommentaryNewGame
     {
         get
         {
-            if (_OnCommentaryNewGameOffset == -1) _OnCommentaryNewGameOffset = Schema.GetOffset(0x5BB39498C3245D97);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryNewGameOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryNewGameOffset.Value);
         }
     }
-    private static nint _OnCommentaryMidGameOffset = -1;
+    internal static readonly LazySchema _OnCommentaryMidGameOffset = new(0x5BB39498A1777FCB);
 
     public ref CEntityIOOutput OnCommentaryMidGame
     {
         get
         {
-            if (_OnCommentaryMidGameOffset == -1) _OnCommentaryMidGameOffset = Schema.GetOffset(0x5BB39498A1777FCB);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryMidGameOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryMidGameOffset.Value);
         }
     }
-    private static nint _OnCommentaryMultiplayerSpawnOffset = -1;
+    internal static readonly LazySchema _OnCommentaryMultiplayerSpawnOffset = new(0x5BB3949819FDEEB2);
 
     public ref CEntityIOOutput OnCommentaryMultiplayerSpawn
     {
         get
         {
-            if (_OnCommentaryMultiplayerSpawnOffset == -1) _OnCommentaryMultiplayerSpawnOffset = Schema.GetOffset(0x5BB3949819FDEEB2);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryMultiplayerSpawnOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryMultiplayerSpawnOffset.Value);
         }
     }
 

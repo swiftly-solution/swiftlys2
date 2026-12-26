@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,164 +17,146 @@ internal partial class CCSTeamImpl : CTeamImpl, CCSTeam
 {
     public CCSTeamImpl(nint handle) : base(handle) { }
 
-    private static nint _LastRecievedShorthandedRoundBonusOffset = -1;
+    internal static readonly LazySchema _LastRecievedShorthandedRoundBonusOffset = new(0x1CE326C97862C8DB);
 
     public ref int LastRecievedShorthandedRoundBonus
     {
         get
         {
-            if (_LastRecievedShorthandedRoundBonusOffset == -1) _LastRecievedShorthandedRoundBonusOffset = Schema.GetOffset(0x1CE326C97862C8DB);
-            return ref _Handle.AsRef<int>(_LastRecievedShorthandedRoundBonusOffset);
+            return ref _Handle.AsRef<int>(_LastRecievedShorthandedRoundBonusOffset.Value);
         }
     }
-    private static nint _ShorthandedRoundBonusStartRoundOffset = -1;
+    internal static readonly LazySchema _ShorthandedRoundBonusStartRoundOffset = new(0x1CE326C99B1C0796);
 
     public ref int ShorthandedRoundBonusStartRound
     {
         get
         {
-            if (_ShorthandedRoundBonusStartRoundOffset == -1) _ShorthandedRoundBonusStartRoundOffset = Schema.GetOffset(0x1CE326C99B1C0796);
-            return ref _Handle.AsRef<int>(_ShorthandedRoundBonusStartRoundOffset);
+            return ref _Handle.AsRef<int>(_ShorthandedRoundBonusStartRoundOffset.Value);
         }
     }
-    private static nint _SurrenderedOffset = -1;
+    internal static readonly LazySchema _SurrenderedOffset = new(0x1CE326C9CFFCED54);
 
     public ref bool Surrendered
     {
         get
         {
-            if (_SurrenderedOffset == -1) _SurrenderedOffset = Schema.GetOffset(0x1CE326C9CFFCED54);
-            return ref _Handle.AsRef<bool>(_SurrenderedOffset);
+            return ref _Handle.AsRef<bool>(_SurrenderedOffset.Value);
         }
     }
-    private static nint _TeamMatchStatOffset = -1;
+    internal static readonly LazySchema _TeamMatchStatOffset = new(0x1CE326C9D2C89DC0);
 
     public string TeamMatchStat
     {
         get
         {
-            if (_TeamMatchStatOffset == -1) _TeamMatchStatOffset = Schema.GetOffset(0x1CE326C9D2C89DC0);
-            return Schema.GetString(_Handle + _TeamMatchStatOffset);
+            return Schema.GetString(_Handle + _TeamMatchStatOffset.Value);
         }
         set
         {
-            if (_TeamMatchStatOffset == -1) _TeamMatchStatOffset = Schema.GetOffset(0x1CE326C9D2C89DC0);
-            Schema.SetFixedString(_Handle, _TeamMatchStatOffset, value, 512);
+            Schema.SetFixedString(_Handle, _TeamMatchStatOffset.Value, value, 512);
         }
     }
-    private static nint _NumMapVictoriesOffset = -1;
+    internal static readonly LazySchema _NumMapVictoriesOffset = new(0x1CE326C92BC4DE0F);
 
     public ref int NumMapVictories
     {
         get
         {
-            if (_NumMapVictoriesOffset == -1) _NumMapVictoriesOffset = Schema.GetOffset(0x1CE326C92BC4DE0F);
-            return ref _Handle.AsRef<int>(_NumMapVictoriesOffset);
+            return ref _Handle.AsRef<int>(_NumMapVictoriesOffset.Value);
         }
     }
-    private static nint _ScoreFirstHalfOffset = -1;
+    internal static readonly LazySchema _ScoreFirstHalfOffset = new(0x1CE326C9E497F5A0);
 
     public ref int ScoreFirstHalf
     {
         get
         {
-            if (_ScoreFirstHalfOffset == -1) _ScoreFirstHalfOffset = Schema.GetOffset(0x1CE326C9E497F5A0);
-            return ref _Handle.AsRef<int>(_ScoreFirstHalfOffset);
+            return ref _Handle.AsRef<int>(_ScoreFirstHalfOffset.Value);
         }
     }
-    private static nint _ScoreSecondHalfOffset = -1;
+    internal static readonly LazySchema _ScoreSecondHalfOffset = new(0x1CE326C9A75CAE2C);
 
     public ref int ScoreSecondHalf
     {
         get
         {
-            if (_ScoreSecondHalfOffset == -1) _ScoreSecondHalfOffset = Schema.GetOffset(0x1CE326C9A75CAE2C);
-            return ref _Handle.AsRef<int>(_ScoreSecondHalfOffset);
+            return ref _Handle.AsRef<int>(_ScoreSecondHalfOffset.Value);
         }
     }
-    private static nint _ScoreOvertimeOffset = -1;
+    internal static readonly LazySchema _ScoreOvertimeOffset = new(0x1CE326C9A22D3CEE);
 
     public ref int ScoreOvertime
     {
         get
         {
-            if (_ScoreOvertimeOffset == -1) _ScoreOvertimeOffset = Schema.GetOffset(0x1CE326C9A22D3CEE);
-            return ref _Handle.AsRef<int>(_ScoreOvertimeOffset);
+            return ref _Handle.AsRef<int>(_ScoreOvertimeOffset.Value);
         }
     }
-    private static nint _ClanTeamnameOffset = -1;
+    internal static readonly LazySchema _ClanTeamnameOffset = new(0x1CE326C946453F76);
 
     public string ClanTeamname
     {
         get
         {
-            if (_ClanTeamnameOffset == -1) _ClanTeamnameOffset = Schema.GetOffset(0x1CE326C946453F76);
-            return Schema.GetString(_Handle + _ClanTeamnameOffset);
+            return Schema.GetString(_Handle + _ClanTeamnameOffset.Value);
         }
         set
         {
-            if (_ClanTeamnameOffset == -1) _ClanTeamnameOffset = Schema.GetOffset(0x1CE326C946453F76);
-            Schema.SetFixedString(_Handle, _ClanTeamnameOffset, value, 129);
+            Schema.SetFixedString(_Handle, _ClanTeamnameOffset.Value, value, 129);
         }
     }
-    private static nint _ClanIDOffset = -1;
+    internal static readonly LazySchema _ClanIDOffset = new(0x1CE326C90A807BAD);
 
     public ref uint ClanID
     {
         get
         {
-            if (_ClanIDOffset == -1) _ClanIDOffset = Schema.GetOffset(0x1CE326C90A807BAD);
-            return ref _Handle.AsRef<uint>(_ClanIDOffset);
+            return ref _Handle.AsRef<uint>(_ClanIDOffset.Value);
         }
     }
-    private static nint _TeamFlagImageOffset = -1;
+    internal static readonly LazySchema _TeamFlagImageOffset = new(0x1CE326C9F7FF31D0);
 
     public string TeamFlagImage
     {
         get
         {
-            if (_TeamFlagImageOffset == -1) _TeamFlagImageOffset = Schema.GetOffset(0x1CE326C9F7FF31D0);
-            return Schema.GetString(_Handle + _TeamFlagImageOffset);
+            return Schema.GetString(_Handle + _TeamFlagImageOffset.Value);
         }
         set
         {
-            if (_TeamFlagImageOffset == -1) _TeamFlagImageOffset = Schema.GetOffset(0x1CE326C9F7FF31D0);
-            Schema.SetFixedString(_Handle, _TeamFlagImageOffset, value, 8);
+            Schema.SetFixedString(_Handle, _TeamFlagImageOffset.Value, value, 8);
         }
     }
-    private static nint _TeamLogoImageOffset = -1;
+    internal static readonly LazySchema _TeamLogoImageOffset = new(0x1CE326C981DF092B);
 
     public string TeamLogoImage
     {
         get
         {
-            if (_TeamLogoImageOffset == -1) _TeamLogoImageOffset = Schema.GetOffset(0x1CE326C981DF092B);
-            return Schema.GetString(_Handle + _TeamLogoImageOffset);
+            return Schema.GetString(_Handle + _TeamLogoImageOffset.Value);
         }
         set
         {
-            if (_TeamLogoImageOffset == -1) _TeamLogoImageOffset = Schema.GetOffset(0x1CE326C981DF092B);
-            Schema.SetFixedString(_Handle, _TeamLogoImageOffset, value, 8);
+            Schema.SetFixedString(_Handle, _TeamLogoImageOffset.Value, value, 8);
         }
     }
-    private static nint _NextResourceTimeOffset = -1;
+    internal static readonly LazySchema _NextResourceTimeOffset = new(0x1CE326C97E7CA6AF);
 
     public ref float NextResourceTime
     {
         get
         {
-            if (_NextResourceTimeOffset == -1) _NextResourceTimeOffset = Schema.GetOffset(0x1CE326C97E7CA6AF);
-            return ref _Handle.AsRef<float>(_NextResourceTimeOffset);
+            return ref _Handle.AsRef<float>(_NextResourceTimeOffset.Value);
         }
     }
-    private static nint _LastUpdateSentAtOffset = -1;
+    internal static readonly LazySchema _LastUpdateSentAtOffset = new(0x1CE326C937FCAA0A);
 
     public ref int LastUpdateSentAt
     {
         get
         {
-            if (_LastUpdateSentAtOffset == -1) _LastUpdateSentAtOffset = Schema.GetOffset(0x1CE326C937FCAA0A);
-            return ref _Handle.AsRef<int>(_LastUpdateSentAtOffset);
+            return ref _Handle.AsRef<int>(_LastUpdateSentAtOffset.Value);
         }
     }
 

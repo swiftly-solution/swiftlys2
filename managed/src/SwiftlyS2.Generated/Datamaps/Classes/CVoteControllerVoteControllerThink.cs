@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCVoteControllerVoteControllerThink()
     {
-        CVoteControllerVoteControllerThinkHookGuid = CVoteControllerVoteControllerThinkGetUnmanagedFunction().AddHook(next => (a1) => CVoteControllerVoteControllerThinkPipeline(a1, () => next()(a1)));
+        CVoteControllerVoteControllerThinkHookGuid = CVoteControllerVoteControllerThinkGetUnmanagedFunction().AddHook(next => (a1) => CVoteControllerVoteControllerThinkPipeline(a1, next));
         return CVoteControllerVoteControllerThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CVoteControllerVoteControllerThinkPipeline(nint a1, Action callOriginal)
+    private static void CVoteControllerVoteControllerThinkPipeline(nint a1, Func<CVoteControllerVoteControllerThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CVoteController>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CVoteController ?? Helper.AsSchema<CVoteController>(a1);
 
             var preCtx = new CVoteControllerVoteControllerThinkPreContext { SchemaObject = schemaObject };
             InvokeCVoteControllerVoteControllerThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CVoteControllerVoteControllerThinkPostContext { SchemaObject = schemaObject };
             InvokeCVoteControllerVoteControllerThinkPost(ref postCtx);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CAnimationGraphVisualizerAxisImpl : CAnimationGraphVisual
 {
     public CAnimationGraphVisualizerAxisImpl(nint handle) : base(handle) { }
 
-    private static nint _XWsTransformOffset = -1;
+    internal static readonly LazySchema _XWsTransformOffset = new(0xB0A274E9AE1478FF);
 
     public ref CTransform XWsTransform
     {
         get
         {
-            if (_XWsTransformOffset == -1) _XWsTransformOffset = Schema.GetOffset(0xB0A274E9AE1478FF);
-            return ref _Handle.AsRef<CTransform>(_XWsTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_XWsTransformOffset.Value);
         }
     }
-    private static nint _AxisSizeOffset = -1;
+    internal static readonly LazySchema _AxisSizeOffset = new(0xB0A274E9224B2A23);
 
     public ref float AxisSize
     {
         get
         {
-            if (_AxisSizeOffset == -1) _AxisSizeOffset = Schema.GetOffset(0xB0A274E9224B2A23);
-            return ref _Handle.AsRef<float>(_AxisSizeOffset);
+            return ref _Handle.AsRef<float>(_AxisSizeOffset.Value);
         }
     }
 

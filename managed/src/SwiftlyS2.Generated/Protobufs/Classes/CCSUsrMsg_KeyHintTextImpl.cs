@@ -13,5 +13,5 @@ internal class CCSUsrMsg_KeyHintTextImpl : NetMessage<CCSUsrMsg_KeyHintText>, CC
     }
 
     public IProtobufRepeatedFieldValueType<string> Messages
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "messages"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* messages */); }
+}

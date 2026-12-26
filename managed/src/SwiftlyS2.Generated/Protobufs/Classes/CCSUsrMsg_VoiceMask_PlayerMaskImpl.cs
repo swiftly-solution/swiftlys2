@@ -13,7 +13,7 @@ internal class CCSUsrMsg_VoiceMask_PlayerMaskImpl : TypedProtobuf<CCSUsrMsg_Voic
     }
 
     public int GameRulesMask
-    { get => Accessor.GetInt32("game_rules_mask"); set => Accessor.SetInt32("game_rules_mask", value); }
+    { get => Accessor.GetInt32(1 /* game_rules_mask */); set => Accessor.SetInt32(1 /* game_rules_mask */, value); }
     public int BanMasks
-    { get => Accessor.GetInt32("ban_masks"); set => Accessor.SetInt32("ban_masks", value); }
-}
+    { get => Accessor.GetInt32(2 /* ban_masks */); set => Accessor.SetInt32(2 /* ban_masks */, value); }
+}

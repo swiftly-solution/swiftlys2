@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,79 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
 {
     public C_INIT_DistanceToNeighborCullImpl(nint handle) : base(handle) { }
 
-    private static nint _DistanceOffset = -1;
+    internal static readonly LazySchema _DistanceOffset = new(0x9ADFD8BA00DC4A68);
     private CPerParticleFloatInputImpl? _DistanceInstance;
 
     public CPerParticleFloatInput Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x9ADFD8BA00DC4A68);
             var instance = _DistanceInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DistanceOffset);
+            instance.DangerousSetHandle(_Handle + _DistanceOffset.Value);
             return instance;
         }
     }
-    private static nint _IncludeRadiiOffset = -1;
+    internal static readonly LazySchema _IncludeRadiiOffset = new(0x9ADFD8BAC86BFED0);
 
     public ref bool IncludeRadii
     {
         get
         {
-            if (_IncludeRadiiOffset == -1) _IncludeRadiiOffset = Schema.GetOffset(0x9ADFD8BAC86BFED0);
-            return ref _Handle.AsRef<bool>(_IncludeRadiiOffset);
+            return ref _Handle.AsRef<bool>(_IncludeRadiiOffset.Value);
         }
     }
-    private static nint _LifespanOverlapOffset = -1;
+    internal static readonly LazySchema _LifespanOverlapOffset = new(0x9ADFD8BAB495428C);
     private CPerParticleFloatInputImpl? _LifespanOverlapInstance;
 
     public CPerParticleFloatInput LifespanOverlap
     {
         get
         {
-            if (_LifespanOverlapOffset == -1) _LifespanOverlapOffset = Schema.GetOffset(0x9ADFD8BAB495428C);
             var instance = _LifespanOverlapInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LifespanOverlapOffset);
+            instance.DangerousSetHandle(_Handle + _LifespanOverlapOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldModifyOffset = -1;
+    internal static readonly LazySchema _FieldModifyOffset = new(0x9ADFD8BA7EAE1A51);
     private ParticleAttributeIndex_tImpl? _FieldModifyInstance;
 
     public ParticleAttributeIndex_t FieldModify
     {
         get
         {
-            if (_FieldModifyOffset == -1) _FieldModifyOffset = Schema.GetOffset(0x9ADFD8BA7EAE1A51);
             var instance = _FieldModifyInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldModifyOffset);
+            instance.DangerousSetHandle(_Handle + _FieldModifyOffset.Value);
             return instance;
         }
     }
-    private static nint _ModifyOffset = -1;
+    internal static readonly LazySchema _ModifyOffset = new(0x9ADFD8BA5C62D8D5);
     private CPerParticleFloatInputImpl? _ModifyInstance;
 
     public CPerParticleFloatInput Modify
     {
         get
         {
-            if (_ModifyOffset == -1) _ModifyOffset = Schema.GetOffset(0x9ADFD8BA5C62D8D5);
             var instance = _ModifyInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ModifyOffset);
+            instance.DangerousSetHandle(_Handle + _ModifyOffset.Value);
             return instance;
         }
     }
-    private static nint _SetMethodOffset = -1;
+    internal static readonly LazySchema _SetMethodOffset = new(0x9ADFD8BAFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
         get
         {
-            if (_SetMethodOffset == -1) _SetMethodOffset = Schema.GetOffset(0x9ADFD8BAFB53C31E);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static nint _UseNeighborOffset = -1;
+    internal static readonly LazySchema _UseNeighborOffset = new(0x9ADFD8BAFBEB6DCE);
 
     public ref bool UseNeighbor
     {
         get
         {
-            if (_UseNeighborOffset == -1) _UseNeighborOffset = Schema.GetOffset(0x9ADFD8BAFBEB6DCE);
-            return ref _Handle.AsRef<bool>(_UseNeighborOffset);
+            return ref _Handle.AsRef<bool>(_UseNeighborOffset.Value);
         }
     }
 

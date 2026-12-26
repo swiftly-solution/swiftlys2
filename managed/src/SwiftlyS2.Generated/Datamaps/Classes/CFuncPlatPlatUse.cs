@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncPlatPlatUse()
     {
-        CFuncPlatPlatUseHookGuid = CFuncPlatPlatUseGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatPlatUsePipeline(a1, () => next()(a1)));
+        CFuncPlatPlatUseHookGuid = CFuncPlatPlatUseGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatPlatUsePipeline(a1, next));
         return CFuncPlatPlatUseHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncPlatPlatUsePipeline(nint a1, Action callOriginal)
+    private static void CFuncPlatPlatUsePipeline(nint a1, Func<CFuncPlatPlatUseDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncPlat>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncPlat ?? Helper.AsSchema<CFuncPlat>(a1);
 
             var preCtx = new CFuncPlatPlatUsePreContext { SchemaObject = schemaObject };
             InvokeCFuncPlatPlatUsePre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncPlatPlatUsePostContext { SchemaObject = schemaObject };
             InvokeCFuncPlatPlatUsePost(ref postCtx);

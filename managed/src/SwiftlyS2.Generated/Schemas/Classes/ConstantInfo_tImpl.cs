@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class ConstantInfo_tImpl : SchemaClass, ConstantInfo_t
 {
     public ConstantInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xF4BEF78E4D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF4BEF78E4D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF4BEF78E4D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _NameTokenOffset = -1;
+    internal static readonly LazySchema _NameTokenOffset = new(0xF4BEF78E9293FEF3);
 
     public ref CUtlStringToken NameToken
     {
         get
         {
-            if (_NameTokenOffset == -1) _NameTokenOffset = Schema.GetOffset(0xF4BEF78E9293FEF3);
-            return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset.Value);
         }
     }
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0xF4BEF78E8DFCB984);
 
     public ref float Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xF4BEF78E8DFCB984);
-            return ref _Handle.AsRef<float>(_ValueOffset);
+            return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
 

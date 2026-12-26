@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,55 +17,51 @@ internal partial class CVMixDualCompressorProcessorDescImpl : CVMixBaseProcessor
 {
     public CVMixDualCompressorProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x23F8AA2E27917BC0);
     private VMixDualCompressorDesc_tImpl? _DescInstance;
 
     public VMixDualCompressorDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x23F8AA2E27917BC0);
             var instance = _DescInstance ??= new VMixDualCompressorDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _OutParamLevelOffset = -1;
+    internal static readonly LazySchema _OutParamLevelOffset = new(0x23F8AA2E4EE63A32);
     private CVMixParameterFloatImpl? _OutParamLevelInstance;
 
     public CVMixParameterFloat OutParamLevel
     {
         get
         {
-            if (_OutParamLevelOffset == -1) _OutParamLevelOffset = Schema.GetOffset(0x23F8AA2E4EE63A32);
             var instance = _OutParamLevelInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutParamLevelOffset);
+            instance.DangerousSetHandle(_Handle + _OutParamLevelOffset.Value);
             return instance;
         }
     }
-    private static nint _OutParamdBLevelOffset = -1;
+    internal static readonly LazySchema _OutParamdBLevelOffset = new(0x23F8AA2EB5E8DB6C);
     private CVMixParameterFloatImpl? _OutParamdBLevelInstance;
 
     public CVMixParameterFloat OutParamdBLevel
     {
         get
         {
-            if (_OutParamdBLevelOffset == -1) _OutParamdBLevelOffset = Schema.GetOffset(0x23F8AA2EB5E8DB6C);
             var instance = _OutParamdBLevelInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutParamdBLevelOffset);
+            instance.DangerousSetHandle(_Handle + _OutParamdBLevelOffset.Value);
             return instance;
         }
     }
-    private static nint _OutParamReductionOffset = -1;
+    internal static readonly LazySchema _OutParamReductionOffset = new(0x23F8AA2EB15FB285);
     private CVMixParameterFloatImpl? _OutParamReductionInstance;
 
     public CVMixParameterFloat OutParamReduction
     {
         get
         {
-            if (_OutParamReductionOffset == -1) _OutParamReductionOffset = Schema.GetOffset(0x23F8AA2EB15FB285);
             var instance = _OutParamReductionInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutParamReductionOffset);
+            instance.DangerousSetHandle(_Handle + _OutParamReductionOffset.Value);
             return instance;
         }
     }

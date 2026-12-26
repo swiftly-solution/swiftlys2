@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CLogicAchievementImpl : CLogicalEntityImpl, CLogicAchieve
 {
     public CLogicAchievementImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0xE8C4579F3A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xE8C4579F3A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _AchievementEventIDOffset = -1;
+    internal static readonly LazySchema _AchievementEventIDOffset = new(0xE8C4579F12AB7E15);
 
     public string AchievementEventID
     {
         get
         {
-            if (_AchievementEventIDOffset == -1) _AchievementEventIDOffset = Schema.GetOffset(0xE8C4579F12AB7E15);
-            return Schema.GetString(_Handle.Read<nint>(_AchievementEventIDOffset));
+            return Schema.GetString(_Handle.Read<nint>(_AchievementEventIDOffset.Value));
         }
         set
         {
-            if (_AchievementEventIDOffset == -1) _AchievementEventIDOffset = Schema.GetOffset(0xE8C4579F12AB7E15);
-            Schema.SetString(_Handle, _AchievementEventIDOffset, value);
+            Schema.SetString(_Handle, _AchievementEventIDOffset.Value, value);
         }
     }
-    private static nint _OnFiredOffset = -1;
+    internal static readonly LazySchema _OnFiredOffset = new(0xE8C4579F84825730);
 
     public ref CEntityIOOutput OnFired
     {
         get
         {
-            if (_OnFiredOffset == -1) _OnFiredOffset = Schema.GetOffset(0xE8C4579F84825730);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnFiredOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnFiredOffset.Value);
         }
     }
 

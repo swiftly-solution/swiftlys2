@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
 {
     public CNetworkedSequenceOperationImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceOffset = -1;
+    internal static readonly LazySchema _SequenceOffset = new(0x3EA8ECC5E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
     {
         get
         {
-            if (_SequenceOffset == -1) _SequenceOffset = Schema.GetOffset(0x3EA8ECC5E0A0598E);
             var instance = _SequenceInstance ??= new HSequenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SequenceOffset);
+            instance.DangerousSetHandle(_Handle + _SequenceOffset.Value);
             return instance;
         }
     }
-    private static nint _PrevCycleOffset = -1;
+    internal static readonly LazySchema _PrevCycleOffset = new(0x3EA8ECC5AA0F5CF4);
 
     public ref float PrevCycle
     {
         get
         {
-            if (_PrevCycleOffset == -1) _PrevCycleOffset = Schema.GetOffset(0x3EA8ECC5AA0F5CF4);
-            return ref _Handle.AsRef<float>(_PrevCycleOffset);
+            return ref _Handle.AsRef<float>(_PrevCycleOffset.Value);
         }
     }
-    private static nint _CycleOffset = -1;
+    internal static readonly LazySchema _CycleOffset = new(0x3EA8ECC50C77829F);
 
     public ref float Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0x3EA8ECC50C77829F);
-            return ref _Handle.AsRef<float>(_CycleOffset);
+            return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static nint _WeightOffset = -1;
+    internal static readonly LazySchema _WeightOffset = new(0x3EA8ECC57B81E7AB);
 
     public ref CNetworkedQuantizedFloat Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0x3EA8ECC57B81E7AB);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_WeightOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_WeightOffset.Value);
         }
     }
-    private static nint _SequenceChangeNetworkedOffset = -1;
+    internal static readonly LazySchema _SequenceChangeNetworkedOffset = new(0x3EA8ECC510DEC927);
 
     public ref bool SequenceChangeNetworked
     {
         get
         {
-            if (_SequenceChangeNetworkedOffset == -1) _SequenceChangeNetworkedOffset = Schema.GetOffset(0x3EA8ECC510DEC927);
-            return ref _Handle.AsRef<bool>(_SequenceChangeNetworkedOffset);
+            return ref _Handle.AsRef<bool>(_SequenceChangeNetworkedOffset.Value);
         }
     }
-    private static nint _DiscontinuityOffset = -1;
+    internal static readonly LazySchema _DiscontinuityOffset = new(0x3EA8ECC5C37DF9B1);
 
     public ref bool Discontinuity
     {
         get
         {
-            if (_DiscontinuityOffset == -1) _DiscontinuityOffset = Schema.GetOffset(0x3EA8ECC5C37DF9B1);
-            return ref _Handle.AsRef<bool>(_DiscontinuityOffset);
+            return ref _Handle.AsRef<bool>(_DiscontinuityOffset.Value);
         }
     }
-    private static nint _PrevCycleFromDiscontinuityOffset = -1;
+    internal static readonly LazySchema _PrevCycleFromDiscontinuityOffset = new(0x3EA8ECC581FD154E);
 
     public ref float PrevCycleFromDiscontinuity
     {
         get
         {
-            if (_PrevCycleFromDiscontinuityOffset == -1) _PrevCycleFromDiscontinuityOffset = Schema.GetOffset(0x3EA8ECC581FD154E);
-            return ref _Handle.AsRef<float>(_PrevCycleFromDiscontinuityOffset);
+            return ref _Handle.AsRef<float>(_PrevCycleFromDiscontinuityOffset.Value);
         }
     }
-    private static nint _PrevCycleForAnimEventDetectionOffset = -1;
+    internal static readonly LazySchema _PrevCycleForAnimEventDetectionOffset = new(0x3EA8ECC5B36E4559);
 
     public ref float PrevCycleForAnimEventDetection
     {
         get
         {
-            if (_PrevCycleForAnimEventDetectionOffset == -1) _PrevCycleForAnimEventDetectionOffset = Schema.GetOffset(0x3EA8ECC5B36E4559);
-            return ref _Handle.AsRef<float>(_PrevCycleForAnimEventDetectionOffset);
+            return ref _Handle.AsRef<float>(_PrevCycleForAnimEventDetectionOffset.Value);
         }
     }
 

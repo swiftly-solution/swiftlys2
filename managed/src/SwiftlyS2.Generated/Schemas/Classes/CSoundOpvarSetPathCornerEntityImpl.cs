@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CSoundOpvarSetPathCornerEntityImpl : CSoundOpvarSetPointE
 {
     public CSoundOpvarSetPathCornerEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _UseParentedPathOffset = -1;
+    internal static readonly LazySchema _UseParentedPathOffset = new(0x368409545340666E);
 
     public ref bool UseParentedPath
     {
         get
         {
-            if (_UseParentedPathOffset == -1) _UseParentedPathOffset = Schema.GetOffset(0x368409545340666E);
-            return ref _Handle.AsRef<bool>(_UseParentedPathOffset);
+            return ref _Handle.AsRef<bool>(_UseParentedPathOffset.Value);
         }
     }
-    private static nint _DistMinSqrOffset = -1;
+    internal static readonly LazySchema _DistMinSqrOffset = new(0x368409543D1989CD);
 
     public ref float DistMinSqr
     {
         get
         {
-            if (_DistMinSqrOffset == -1) _DistMinSqrOffset = Schema.GetOffset(0x368409543D1989CD);
-            return ref _Handle.AsRef<float>(_DistMinSqrOffset);
+            return ref _Handle.AsRef<float>(_DistMinSqrOffset.Value);
         }
     }
-    private static nint _DistMaxSqrOffset = -1;
+    internal static readonly LazySchema _DistMaxSqrOffset = new(0x36840954993EE3BF);
 
     public ref float DistMaxSqr
     {
         get
         {
-            if (_DistMaxSqrOffset == -1) _DistMaxSqrOffset = Schema.GetOffset(0x36840954993EE3BF);
-            return ref _Handle.AsRef<float>(_DistMaxSqrOffset);
+            return ref _Handle.AsRef<float>(_DistMaxSqrOffset.Value);
         }
     }
-    private static nint _PathCornerEntityNameOffset = -1;
+    internal static readonly LazySchema _PathCornerEntityNameOffset = new(0x36840954EF6D6403);
 
     public string PathCornerEntityName
     {
         get
         {
-            if (_PathCornerEntityNameOffset == -1) _PathCornerEntityNameOffset = Schema.GetOffset(0x36840954EF6D6403);
-            return Schema.GetString(_Handle.Read<nint>(_PathCornerEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PathCornerEntityNameOffset.Value));
         }
         set
         {
-            if (_PathCornerEntityNameOffset == -1) _PathCornerEntityNameOffset = Schema.GetOffset(0x36840954EF6D6403);
-            Schema.SetString(_Handle, _PathCornerEntityNameOffset, value);
+            Schema.SetString(_Handle, _PathCornerEntityNameOffset.Value, value);
         }
     }
 

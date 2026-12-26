@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CColorLookupColorCorrectionLayerImpl : CColorCorrectionLa
 {
     public CColorLookupColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _FileNameOffset = -1;
+    internal static readonly LazySchema _FileNameOffset = new(0xC72ADB43C8D68508);
 
     public string FileName
     {
         get
         {
-            if (_FileNameOffset == -1) _FileNameOffset = Schema.GetOffset(0xC72ADB43C8D68508);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FileNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FileNameOffset.Value));
         }
         set
         {
-            if (_FileNameOffset == -1) _FileNameOffset = Schema.GetOffset(0xC72ADB43C8D68508);
-            Schema.SetCUtlString(_Handle, _FileNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FileNameOffset.Value, value);
         }
     }
-    private static nint _LutOffset = -1;
+    internal static readonly LazySchema _LutOffset = new(0xC72ADB433EB3048A);
 
     public ref CUtlVector<float> Lut
     {
         get
         {
-            if (_LutOffset == -1) _LutOffset = Schema.GetOffset(0xC72ADB433EB3048A);
-            return ref _Handle.AsRef<CUtlVector<float>>(_LutOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_LutOffset.Value);
         }
     }
-    private static nint _DimOffset = -1;
+    internal static readonly LazySchema _DimOffset = new(0xC72ADB43F904CF6D);
 
     public ref int Dim
     {
         get
         {
-            if (_DimOffset == -1) _DimOffset = Schema.GetOffset(0xC72ADB43F904CF6D);
-            return ref _Handle.AsRef<int>(_DimOffset);
+            return ref _Handle.AsRef<int>(_DimOffset.Value);
         }
     }
 

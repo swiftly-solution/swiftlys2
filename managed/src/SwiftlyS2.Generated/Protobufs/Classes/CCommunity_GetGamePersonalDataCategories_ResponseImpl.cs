@@ -13,7 +13,7 @@ internal class CCommunity_GetGamePersonalDataCategories_ResponseImpl : TypedProt
     }
 
     public IProtobufRepeatedFieldSubMessageType<CCommunity_GamePersonalDataCategoryInfo> Categories
-    { get => new ProtobufRepeatedFieldSubMessageType<CCommunity_GamePersonalDataCategoryInfo>(Accessor, "categories"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCommunity_GamePersonalDataCategoryInfo>(Accessor, 1 /* categories */); }
     public string AppAssetsBasename
-    { get => Accessor.GetString("app_assets_basename"); set => Accessor.SetString("app_assets_basename", value); }
-}
+    { get => Accessor.GetString(2 /* app_assets_basename */); set => Accessor.SetString(2 /* app_assets_basename */, value); }
+}

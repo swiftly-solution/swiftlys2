@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,66 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
 {
     public CreateAttachmentFromVertexOpts_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x8C22EA27CAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x8C22EA27CAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x8C22EA27CAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x8C22EA279CFCA76B);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x8C22EA279CFCA76B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x8C22EA279CFCA76B);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _AlignModeOffset = -1;
+    internal static readonly LazySchema _AlignModeOffset = new(0x8C22EA2791A2C15A);
 
     public ref VertexAttachmentAlignModeSchema_t AlignMode
     {
         get
         {
-            if (_AlignModeOffset == -1) _AlignModeOffset = Schema.GetOffset(0x8C22EA2791A2C15A);
-            return ref _Handle.AsRef<VertexAttachmentAlignModeSchema_t>(_AlignModeOffset);
+            return ref _Handle.AsRef<VertexAttachmentAlignModeSchema_t>(_AlignModeOffset.Value);
         }
     }
-    private static nint _MaxInfluencesOffset = -1;
+    internal static readonly LazySchema _MaxInfluencesOffset = new(0x8C22EA273E9B57E1);
 
     public ref int MaxInfluences
     {
         get
         {
-            if (_MaxInfluencesOffset == -1) _MaxInfluencesOffset = Schema.GetOffset(0x8C22EA273E9B57E1);
-            return ref _Handle.AsRef<int>(_MaxInfluencesOffset);
+            return ref _Handle.AsRef<int>(_MaxInfluencesOffset.Value);
         }
     }
-    private static nint _ShowPreviewOffset = -1;
+    internal static readonly LazySchema _ShowPreviewOffset = new(0x8C22EA276ADFFA38);
 
     public ref bool ShowPreview
     {
         get
         {
-            if (_ShowPreviewOffset == -1) _ShowPreviewOffset = Schema.GetOffset(0x8C22EA276ADFFA38);
-            return ref _Handle.AsRef<bool>(_ShowPreviewOffset);
+            return ref _Handle.AsRef<bool>(_ShowPreviewOffset.Value);
         }
     }
-    private static nint _HideConfigModelsOffset = -1;
+    internal static readonly LazySchema _HideConfigModelsOffset = new(0x8C22EA274B195A1D);
 
     public ref bool HideConfigModels
     {
         get
         {
-            if (_HideConfigModelsOffset == -1) _HideConfigModelsOffset = Schema.GetOffset(0x8C22EA274B195A1D);
-            return ref _Handle.AsRef<bool>(_HideConfigModelsOffset);
+            return ref _Handle.AsRef<bool>(_HideConfigModelsOffset.Value);
         }
     }
 

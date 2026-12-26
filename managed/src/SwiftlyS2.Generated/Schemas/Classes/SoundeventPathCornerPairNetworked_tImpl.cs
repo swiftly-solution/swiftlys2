@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class SoundeventPathCornerPairNetworked_tImpl : SchemaClass, So
 {
     public SoundeventPathCornerPairNetworked_tImpl(nint handle) : base(handle) { }
 
-    private static nint _P1Offset = -1;
+    internal static readonly LazySchema _P1Offset = new(0x138FC2E2CD01805E);
 
     public ref Vector P1
     {
         get
         {
-            if (_P1Offset == -1) _P1Offset = Schema.GetOffset(0x138FC2E2CD01805E);
-            return ref _Handle.AsRef<Vector>(_P1Offset);
+            return ref _Handle.AsRef<Vector>(_P1Offset.Value);
         }
     }
-    private static nint _P2Offset = -1;
+    internal static readonly LazySchema _P2Offset = new(0x138FC2E2CC017ECB);
 
     public ref Vector P2
     {
         get
         {
-            if (_P2Offset == -1) _P2Offset = Schema.GetOffset(0x138FC2E2CC017ECB);
-            return ref _Handle.AsRef<Vector>(_P2Offset);
+            return ref _Handle.AsRef<Vector>(_P2Offset.Value);
         }
     }
-    private static nint _PathLengthSqrOffset = -1;
+    internal static readonly LazySchema _PathLengthSqrOffset = new(0x138FC2E284D826AA);
 
     public ref float PathLengthSqr
     {
         get
         {
-            if (_PathLengthSqrOffset == -1) _PathLengthSqrOffset = Schema.GetOffset(0x138FC2E284D826AA);
-            return ref _Handle.AsRef<float>(_PathLengthSqrOffset);
+            return ref _Handle.AsRef<float>(_PathLengthSqrOffset.Value);
         }
     }
-    private static nint _P1PctOffset = -1;
+    internal static readonly LazySchema _P1PctOffset = new(0x138FC2E258AEE12B);
 
     public ref float P1Pct
     {
         get
         {
-            if (_P1PctOffset == -1) _P1PctOffset = Schema.GetOffset(0x138FC2E258AEE12B);
-            return ref _Handle.AsRef<float>(_P1PctOffset);
+            return ref _Handle.AsRef<float>(_P1PctOffset.Value);
         }
     }
-    private static nint _P2PctOffset = -1;
+    internal static readonly LazySchema _P2PctOffset = new(0x138FC2E294B6CBA8);
 
     public ref float P2Pct
     {
         get
         {
-            if (_P2PctOffset == -1) _P2PctOffset = Schema.GetOffset(0x138FC2E294B6CBA8);
-            return ref _Handle.AsRef<float>(_P2PctOffset);
+            return ref _Handle.AsRef<float>(_P2PctOffset.Value);
         }
     }
 

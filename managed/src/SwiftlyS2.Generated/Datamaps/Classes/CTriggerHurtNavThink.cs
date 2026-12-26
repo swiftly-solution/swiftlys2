@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerHurtNavThink()
     {
-        CTriggerHurtNavThinkHookGuid = CTriggerHurtNavThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerHurtNavThinkPipeline(a1, () => next()(a1)));
+        CTriggerHurtNavThinkHookGuid = CTriggerHurtNavThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerHurtNavThinkPipeline(a1, next));
         return CTriggerHurtNavThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerHurtNavThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerHurtNavThinkPipeline(nint a1, Func<CTriggerHurtNavThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerHurt>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerHurt ?? Helper.AsSchema<CTriggerHurt>(a1);
 
             var preCtx = new CTriggerHurtNavThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerHurtNavThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerHurtNavThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerHurtNavThinkPost(ref postCtx);

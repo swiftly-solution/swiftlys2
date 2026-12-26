@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class CPulseCell_Outflow_PlayVCDImpl : CPulseCell_Outflow_PlayV
 {
     public CPulseCell_Outflow_PlayVCDImpl(nint handle) : base(handle) { }
 
-    private static nint _ChoreoSceneOffset = -1;
+    internal static readonly LazySchema _ChoreoSceneOffset = new(0xB095B414AFC19AC7);
 
     public ref CStrongHandle<InfoForResourceTypeCChoreoSceneResource> ChoreoScene
     {
         get
         {
-            if (_ChoreoSceneOffset == -1) _ChoreoSceneOffset = Schema.GetOffset(0xB095B414AFC19AC7);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCChoreoSceneResource>>(_ChoreoSceneOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCChoreoSceneResource>>(_ChoreoSceneOffset.Value);
         }
     }
-    private static nint _OnPausedOffset = -1;
+    internal static readonly LazySchema _OnPausedOffset = new(0xB095B41491D78012);
     private CPulse_OutflowConnectionImpl? _OnPausedInstance;
 
     public CPulse_OutflowConnection OnPaused
     {
         get
         {
-            if (_OnPausedOffset == -1) _OnPausedOffset = Schema.GetOffset(0xB095B41491D78012);
             var instance = _OnPausedInstance ??= new CPulse_OutflowConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnPausedOffset);
+            instance.DangerousSetHandle(_Handle + _OnPausedOffset.Value);
             return instance;
         }
     }
-    private static nint _OnResumedOffset = -1;
+    internal static readonly LazySchema _OnResumedOffset = new(0xB095B414CCA87325);
     private CPulse_OutflowConnectionImpl? _OnResumedInstance;
 
     public CPulse_OutflowConnection OnResumed
     {
         get
         {
-            if (_OnResumedOffset == -1) _OnResumedOffset = Schema.GetOffset(0xB095B414CCA87325);
             var instance = _OnResumedInstance ??= new CPulse_OutflowConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnResumedOffset);
+            instance.DangerousSetHandle(_Handle + _OnResumedOffset.Value);
             return instance;
         }
     }
-    private static nint _OutRequirementsOffset = -1;
+    internal static readonly LazySchema _OutRequirementsOffset = new(0xB095B4146F0FE0CB);
 
     public ref CUtlVector<CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t> OutRequirements
     {
         get
         {
-            if (_OutRequirementsOffset == -1) _OutRequirementsOffset = Schema.GetOffset(0xB095B4146F0FE0CB);
-            return ref _Handle.AsRef<CUtlVector<CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t>>(_OutRequirementsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t>>(_OutRequirementsOffset.Value);
         }
     }
 

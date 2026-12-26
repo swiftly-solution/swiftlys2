@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class RnVertex_tImpl : SchemaClass, RnVertex_t
 {
     public RnVertex_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EdgeOffset = -1;
+    internal static readonly LazySchema _EdgeOffset = new(0xA2F56A80E2949FC8);
 
     public ref byte Edge
     {
         get
         {
-            if (_EdgeOffset == -1) _EdgeOffset = Schema.GetOffset(0xA2F56A80E2949FC8);
-            return ref _Handle.AsRef<byte>(_EdgeOffset);
+            return ref _Handle.AsRef<byte>(_EdgeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class RnCapsule_tImpl : SchemaClass, RnCapsule_t
 {
     public RnCapsule_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CenterOffset = -1;
+    internal static readonly LazySchema _CenterOffset = new(0xA2412C03C82A5908);
     private SchemaFixedArray<Vector>? _CenterInstance;
 
     public ISchemaFixedArray<Vector> Center
     {
         get
         {
-            if (_CenterOffset == -1) _CenterOffset = Schema.GetOffset(0xA2412C03C82A5908);
-            var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 0xA2412C03C82A5908, 2, 12, 4);
-            instance.DangerousSetHandle(_Handle + _CenterOffset);
+            var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
+            instance.DangerousSetHandle(_Handle + _CenterOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0xA2412C035ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xA2412C035ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
 

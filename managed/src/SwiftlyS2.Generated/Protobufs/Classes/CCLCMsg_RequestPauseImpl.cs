@@ -13,7 +13,7 @@ internal class CCLCMsg_RequestPauseImpl : NetMessage<CCLCMsg_RequestPause>, CCLC
     }
 
     public RequestPause_t PauseType
-    { get => (RequestPause_t)Accessor.GetInt32("pause_type"); set => Accessor.SetInt32("pause_type", (int)value); }
+    { get => (RequestPause_t)Accessor.GetInt32(1 /* pause_type */); set => Accessor.SetInt32(1 /* pause_type */, (int)value); }
     public int PauseGroup
-    { get => Accessor.GetInt32("pause_group"); set => Accessor.SetInt32("pause_group", value); }
-}
+    { get => Accessor.GetInt32(2 /* pause_group */); set => Accessor.SetInt32(2 /* pause_group */, value); }
+}

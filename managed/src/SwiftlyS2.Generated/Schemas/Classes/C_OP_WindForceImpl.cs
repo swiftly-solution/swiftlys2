@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_WindForceImpl : CParticleFunctionForceImpl, C_OP_Win
 {
     public C_OP_WindForceImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceOffset = -1;
+    internal static readonly LazySchema _ForceOffset = new(0xBBD251C2E530B0A8);
 
     public ref Vector Force
     {
         get
         {
-            if (_ForceOffset == -1) _ForceOffset = Schema.GetOffset(0xBBD251C2E530B0A8);
-            return ref _Handle.AsRef<Vector>(_ForceOffset);
+            return ref _Handle.AsRef<Vector>(_ForceOffset.Value);
         }
     }
 

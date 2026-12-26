@@ -309,37 +309,6 @@ public class TestPlugin : BasePlugin
         //   Core.Logger.LogInformation("CommandExecute: {name} with {args}", @event.Command[0], @event.Command.ArgS);
         // };
 
-        // Core.Event.OnEntityStartTouch += (@event) =>
-        // {
-        //   Console.WriteLine($"[New] EntityStartTouch: {@event.Entity.Entity?.DesignerName} -> {@event.OtherEntity.Entity?.DesignerName}");
-        // };
-
-        // Core.Event.OnEntityTouchHook += (@event) =>
-        // {
-        //   switch (@event.TouchType)
-        //   {
-        //     case EntityTouchType.StartTouch:
-        //       Console.WriteLine($"EntityStartTouch: {@event.Entity.Entity?.DesignerName} -> {@event.OtherEntity.Entity?.DesignerName}");
-        //       break;
-        //     case EntityTouchType.Touch:
-        //       break;
-        //     case EntityTouchType.EndTouch:
-        //       if (@event.Entity.Entity?.DesignerName != "player" || @event.OtherEntity.Entity?.DesignerName != "player")
-        //       {
-        //         return;
-        //       }
-        //       var player = @event.Entity.As<CCSPlayerPawn>();
-        //       var otherPlayer = @event.OtherEntity.As<CCSPlayerPawn>();
-        //       Console.WriteLine($"EntityEndTouch: {(player.Controller.Value?.PlayerName ?? string.Empty)} -> {(otherPlayer.Controller.Value?.PlayerName ?? string.Empty)}");
-        //       break;
-        //   }
-        // };
-
-        // Core.Event.OnPlayerPawnPostThink += ( @event ) =>
-        // {
-        //     Console.WriteLine($"PostThink -> {@event.PlayerPawn.OriginalController.Value?.PlayerName}");
-        // };
-
         // _ = Core.GameEvent.HookPre<EventShowSurvivalRespawnStatus>(@event =>
         // {
         //     @event.LocToken = "test";
@@ -383,11 +352,6 @@ public class TestPlugin : BasePlugin
         // Core.Event.OnConVarValueChanged += ( @event ) =>
         // {
         //     Console.WriteLine($"ConVar {@event.ConVarName} changed from {@event.OldValue} to {@event.NewValue} by player {@event.PlayerId}");
-        // };
-
-        // Core.Event.OnEntityIdentityAcceptInputHook += ( @event ) =>
-        // {
-        //     Console.WriteLine($"EntityIdentityAcceptInput: {@event.EntityInstance.DesignerName} - {@event.VariantValue.Data.Int32}");
         // };
 
 
@@ -484,14 +448,6 @@ public class TestPlugin : BasePlugin
         //     }
         // };
         //
-
-        // Core.Event.OnEntityTakeDamage += ( @event ) =>
-        // {
-        //     Console.WriteLine(@event.Entity.DesignerName);
-        //     Console.WriteLine($"OnEntityTakeDamage>> DamageResult.DamageDealt[{@event.DamageResult.DamageDealt}]");
-        //     @event.Info.DamageFlags = TakeDamageFlags_t.DFLAG_SUPPRESS_BREAKABLES;
-        //     @event.Result = HookResult.Stop;
-        // };
 
         _ = Core.Command.RegisterCommand("takedmg", ( ctx ) =>
         {
@@ -993,13 +949,6 @@ public class TestPlugin : BasePlugin
     public void AuthResponse( GCMessageAvailable_t param )
     {
         Console.WriteLine($"AuthResponse {param.m_nMessageSize}");
-    }
-
-    [EventListener<EventDelegates.OnWeaponServicesDropWeaponHook>]
-    public void OnWeaponServicesDropWeapon( IOnWeaponServicesDropWeaponHook @event )
-    {
-        Console.WriteLine($"OnWeaponServicesDropWeapon: {@event.WeaponServices.Address:X}, {(@event.Weapon != null ? @event.Weapon.DesignerName : "no weapon")}, {@event.SwappingWeapon}");
-        @event.Result = HookResult.Stop;
     }
 
     [Command("getip")]

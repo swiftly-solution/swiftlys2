@@ -4,7 +4,6 @@ using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Convars;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.NetMessages;
-using SwiftlyS2.Shared.ProtobufDefinitions;
 
 namespace SwiftlyS2.Core.Convars;
 
@@ -159,7 +158,7 @@ internal class ConVarService : IConVarService
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void ScheduleReplicate( string name, string value, ulong playerMask )
     {
-        _ = SchedulerManager.QueueOrNow(() => NativeConvars.ReplicateConvar(name, value, playerMask));
+        _ = SchedulerManager.QueueOrNow((name, value, playerMask), static s => NativeConvars.ReplicateConvar(s.name, s.value, s.playerMask));
     }
 
     public void ReplicateToClient( int clientId, string name, string value )
@@ -209,11 +208,11 @@ internal class ConVarService : IConVarService
 
         if (shouldQuery)
         {
-            _ = SchedulerManager.QueueOrNow(() => NativeConvars.QueryClientConvar(clientId, name));
+            _ = SchedulerManager.QueueOrNow((clientId, name), static s => NativeConvars.QueryClientConvar(s.clientId, s.name));
         }
     }
 
-    public static void ProcessConVarQueryCallback(int playerid, string convarName, string convarValue)
+    public static void ProcessConVarQueryCallback( int playerid, string convarName, string convarValue )
     {
         var key = (playerid, convarName);
         Queue<Action<string>>? queue;

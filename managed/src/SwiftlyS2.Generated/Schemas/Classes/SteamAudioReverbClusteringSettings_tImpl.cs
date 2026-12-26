@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class SteamAudioReverbClusteringSettings_tImpl : SchemaClass, S
 {
     public SteamAudioReverbClusteringSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EnableClusteringOffset = -1;
+    internal static readonly LazySchema _EnableClusteringOffset = new(0x8286B52F5229CD80);
 
     public ref bool EnableClustering
     {
         get
         {
-            if (_EnableClusteringOffset == -1) _EnableClusteringOffset = Schema.GetOffset(0x8286B52F5229CD80);
-            return ref _Handle.AsRef<bool>(_EnableClusteringOffset);
+            return ref _Handle.AsRef<bool>(_EnableClusteringOffset.Value);
         }
     }
-    private static nint _CubeMapResolutionOffset = -1;
+    internal static readonly LazySchema _CubeMapResolutionOffset = new(0x8286B52FFB26A0A8);
 
     public ref int CubeMapResolution
     {
         get
         {
-            if (_CubeMapResolutionOffset == -1) _CubeMapResolutionOffset = Schema.GetOffset(0x8286B52FFB26A0A8);
-            return ref _Handle.AsRef<int>(_CubeMapResolutionOffset);
+            return ref _Handle.AsRef<int>(_CubeMapResolutionOffset.Value);
         }
     }
-    private static nint _DepthThresholdOffset = -1;
+    internal static readonly LazySchema _DepthThresholdOffset = new(0x8286B52F0D845B0B);
 
     public ref float DepthThreshold
     {
         get
         {
-            if (_DepthThresholdOffset == -1) _DepthThresholdOffset = Schema.GetOffset(0x8286B52F0D845B0B);
-            return ref _Handle.AsRef<float>(_DepthThresholdOffset);
+            return ref _Handle.AsRef<float>(_DepthThresholdOffset.Value);
         }
     }
 

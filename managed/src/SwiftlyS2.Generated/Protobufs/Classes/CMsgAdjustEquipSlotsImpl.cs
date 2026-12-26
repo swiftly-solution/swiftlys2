@@ -13,7 +13,7 @@ internal class CMsgAdjustEquipSlotsImpl : TypedProtobuf<CMsgAdjustEquipSlots>, C
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgAdjustEquipSlot> Slots
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgAdjustEquipSlot>(Accessor, "slots"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgAdjustEquipSlot>(Accessor, 1 /* slots */); }
     public uint ChangeNum
-    { get => Accessor.GetUInt32("change_num"); set => Accessor.SetUInt32("change_num", value); }
-}
+    { get => Accessor.GetUInt32(2 /* change_num */); set => Accessor.SetUInt32(2 /* change_num */, value); }
+}

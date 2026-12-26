@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_OP_SetControlPointOrientationToCPVelocityImpl : CPartic
 {
     public C_OP_SetControlPointOrientationToCPVelocityImpl(nint handle) : base(handle) { }
 
-    private static nint _CPInputOffset = -1;
+    internal static readonly LazySchema _CPInputOffset = new(0x8FFC9885FB805736);
 
     public ref int CPInput
     {
         get
         {
-            if (_CPInputOffset == -1) _CPInputOffset = Schema.GetOffset(0x8FFC9885FB805736);
-            return ref _Handle.AsRef<int>(_CPInputOffset);
+            return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static nint _CPOutputOffset = -1;
+    internal static readonly LazySchema _CPOutputOffset = new(0x8FFC98852077C953);
 
     public ref int CPOutput
     {
         get
         {
-            if (_CPOutputOffset == -1) _CPOutputOffset = Schema.GetOffset(0x8FFC98852077C953);
-            return ref _Handle.AsRef<int>(_CPOutputOffset);
+            return ref _Handle.AsRef<int>(_CPOutputOffset.Value);
         }
     }
 

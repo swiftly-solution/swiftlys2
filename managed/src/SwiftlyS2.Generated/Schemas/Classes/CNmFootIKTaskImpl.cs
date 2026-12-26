@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,130 +17,118 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
 {
     public CNmFootIKTaskImpl(nint handle) : base(handle) { }
 
-    private static nint _LeftEffectorBoneIdxOffset = -1;
+    internal static readonly LazySchema _LeftEffectorBoneIdxOffset = new(0xF852CEF64D3294ED);
 
     public ref int LeftEffectorBoneIdx
     {
         get
         {
-            if (_LeftEffectorBoneIdxOffset == -1) _LeftEffectorBoneIdxOffset = Schema.GetOffset(0xF852CEF64D3294ED);
-            return ref _Handle.AsRef<int>(_LeftEffectorBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_LeftEffectorBoneIdxOffset.Value);
         }
     }
-    private static nint _RightEffectorBoneIdxOffset = -1;
+    internal static readonly LazySchema _RightEffectorBoneIdxOffset = new(0xF852CEF6BF5DD4B6);
 
     public ref int RightEffectorBoneIdx
     {
         get
         {
-            if (_RightEffectorBoneIdxOffset == -1) _RightEffectorBoneIdxOffset = Schema.GetOffset(0xF852CEF6BF5DD4B6);
-            return ref _Handle.AsRef<int>(_RightEffectorBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_RightEffectorBoneIdxOffset.Value);
         }
     }
-    private static nint _LeftTargetTransformOffset = -1;
+    internal static readonly LazySchema _LeftTargetTransformOffset = new(0xF852CEF6C2A19C7F);
 
     public ref CTransform LeftTargetTransform
     {
         get
         {
-            if (_LeftTargetTransformOffset == -1) _LeftTargetTransformOffset = Schema.GetOffset(0xF852CEF6C2A19C7F);
-            return ref _Handle.AsRef<CTransform>(_LeftTargetTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_LeftTargetTransformOffset.Value);
         }
     }
-    private static nint _RightTargetTransformOffset = -1;
+    internal static readonly LazySchema _RightTargetTransformOffset = new(0xF852CEF6DBF73534);
 
     public ref CTransform RightTargetTransform
     {
         get
         {
-            if (_RightTargetTransformOffset == -1) _RightTargetTransformOffset = Schema.GetOffset(0xF852CEF6DBF73534);
-            return ref _Handle.AsRef<CTransform>(_RightTargetTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_RightTargetTransformOffset.Value);
         }
     }
-    private static nint _LeftTargetBoneIdxOffset = -1;
+    internal static readonly LazySchema _LeftTargetBoneIdxOffset = new(0xF852CEF6C149212E);
 
     public ref int LeftTargetBoneIdx
     {
         get
         {
-            if (_LeftTargetBoneIdxOffset == -1) _LeftTargetBoneIdxOffset = Schema.GetOffset(0xF852CEF6C149212E);
-            return ref _Handle.AsRef<int>(_LeftTargetBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_LeftTargetBoneIdxOffset.Value);
         }
     }
-    private static nint _RightTargetBoneIdxOffset = -1;
+    internal static readonly LazySchema _RightTargetBoneIdxOffset = new(0xF852CEF6D6C4F3F5);
 
     public ref int RightTargetBoneIdx
     {
         get
         {
-            if (_RightTargetBoneIdxOffset == -1) _RightTargetBoneIdxOffset = Schema.GetOffset(0xF852CEF6D6C4F3F5);
-            return ref _Handle.AsRef<int>(_RightTargetBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_RightTargetBoneIdxOffset.Value);
         }
     }
-    private static nint _LeftTargetOffset = -1;
+    internal static readonly LazySchema _LeftTargetOffset = new(0xF852CEF690AB1D19);
     private CNmTargetImpl? _LeftTargetInstance;
 
     public CNmTarget LeftTarget
     {
         get
         {
-            if (_LeftTargetOffset == -1) _LeftTargetOffset = Schema.GetOffset(0xF852CEF690AB1D19);
             var instance = _LeftTargetInstance ??= new CNmTargetImpl(0);
-            instance.DangerousSetHandle(_Handle + _LeftTargetOffset);
+            instance.DangerousSetHandle(_Handle + _LeftTargetOffset.Value);
             return instance;
         }
     }
-    private static nint _RightTargetOffset = -1;
+    internal static readonly LazySchema _RightTargetOffset = new(0xF852CEF66A4CA0A8);
     private CNmTargetImpl? _RightTargetInstance;
 
     public CNmTarget RightTarget
     {
         get
         {
-            if (_RightTargetOffset == -1) _RightTargetOffset = Schema.GetOffset(0xF852CEF66A4CA0A8);
             var instance = _RightTargetInstance ??= new CNmTargetImpl(0);
-            instance.DangerousSetHandle(_Handle + _RightTargetOffset);
+            instance.DangerousSetHandle(_Handle + _RightTargetOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendModeOffset = -1;
+    internal static readonly LazySchema _BlendModeOffset = new(0xF852CEF68D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0xF852CEF68D5006AB);
-            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset);
+            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static nint _BlendWeightOffset = -1;
+    internal static readonly LazySchema _BlendWeightOffset = new(0xF852CEF6E5D6B9CE);
 
     public ref float BlendWeight
     {
         get
         {
-            if (_BlendWeightOffset == -1) _BlendWeightOffset = Schema.GetOffset(0xF852CEF6E5D6B9CE);
-            return ref _Handle.AsRef<float>(_BlendWeightOffset);
+            return ref _Handle.AsRef<float>(_BlendWeightOffset.Value);
         }
     }
-    private static nint _IsTargetInWorldSpaceOffset = -1;
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0xF852CEF65F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
         get
         {
-            if (_IsTargetInWorldSpaceOffset == -1) _IsTargetInWorldSpaceOffset = Schema.GetOffset(0xF852CEF65F56E0C5);
-            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static nint _IsRunningFromDeserializedDataOffset = -1;
+    internal static readonly LazySchema _IsRunningFromDeserializedDataOffset = new(0xF852CEF64791111D);
 
     public ref bool IsRunningFromDeserializedData
     {
         get
         {
-            if (_IsRunningFromDeserializedDataOffset == -1) _IsRunningFromDeserializedDataOffset = Schema.GetOffset(0xF852CEF64791111D);
-            return ref _Handle.AsRef<bool>(_IsRunningFromDeserializedDataOffset);
+            return ref _Handle.AsRef<bool>(_IsRunningFromDeserializedDataOffset.Value);
         }
     }
 

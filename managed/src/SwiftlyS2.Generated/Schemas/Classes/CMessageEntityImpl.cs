@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CMessageEntityImpl : CPointEntityImpl, CMessageEntity
 {
     public CMessageEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x893EADCEA921CA53);
 
     public ref int Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x893EADCEA921CA53);
-            return ref _Handle.AsRef<int>(_RadiusOffset);
+            return ref _Handle.AsRef<int>(_RadiusOffset.Value);
         }
     }
-    private static nint _MessageTextOffset = -1;
+    internal static readonly LazySchema _MessageTextOffset = new(0x893EADCEBA6E5D73);
 
     public string MessageText
     {
         get
         {
-            if (_MessageTextOffset == -1) _MessageTextOffset = Schema.GetOffset(0x893EADCEBA6E5D73);
-            return Schema.GetString(_Handle.Read<nint>(_MessageTextOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MessageTextOffset.Value));
         }
         set
         {
-            if (_MessageTextOffset == -1) _MessageTextOffset = Schema.GetOffset(0x893EADCEBA6E5D73);
-            Schema.SetString(_Handle, _MessageTextOffset, value);
+            Schema.SetString(_Handle, _MessageTextOffset.Value, value);
         }
     }
-    private static nint _DrawTextOffset = -1;
+    internal static readonly LazySchema _DrawTextOffset = new(0x893EADCE598871D4);
 
     public ref bool DrawText
     {
         get
         {
-            if (_DrawTextOffset == -1) _DrawTextOffset = Schema.GetOffset(0x893EADCE598871D4);
-            return ref _Handle.AsRef<bool>(_DrawTextOffset);
+            return ref _Handle.AsRef<bool>(_DrawTextOffset.Value);
         }
     }
-    private static nint _DeveloperOnlyOffset = -1;
+    internal static readonly LazySchema _DeveloperOnlyOffset = new(0x893EADCE981A6E5F);
 
     public ref bool DeveloperOnly
     {
         get
         {
-            if (_DeveloperOnlyOffset == -1) _DeveloperOnlyOffset = Schema.GetOffset(0x893EADCE981A6E5F);
-            return ref _Handle.AsRef<bool>(_DeveloperOnlyOffset);
+            return ref _Handle.AsRef<bool>(_DeveloperOnlyOffset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0x893EADCE6154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x893EADCE6154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
 

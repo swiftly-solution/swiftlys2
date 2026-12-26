@@ -13,9 +13,9 @@ internal class CUserMsg_ParticleManager_AddModellistOverrideElementImpl : TypedP
     }
 
     public string ModelName
-    { get => Accessor.GetString("model_name"); set => Accessor.SetString("model_name", value); }
+    { get => Accessor.GetString(1 /* model_name */); set => Accessor.SetString(1 /* model_name */, value); }
     public float SpawnProbability
-    { get => Accessor.GetFloat("spawn_probability"); set => Accessor.SetFloat("spawn_probability", value); }
+    { get => Accessor.GetFloat(2 /* spawn_probability */); set => Accessor.SetFloat(2 /* spawn_probability */, value); }
     public uint Groupid
-    { get => Accessor.GetUInt32("groupid"); set => Accessor.SetUInt32("groupid", value); }
-}
+    { get => Accessor.GetUInt32(3 /* groupid */); set => Accessor.SetUInt32(3 /* groupid */, value); }
+}

@@ -13,7 +13,7 @@ internal class CCSUsrMsg_CallVoteFailedImpl : NetMessage<CCSUsrMsg_CallVoteFaile
     }
 
     public int Reason
-    { get => Accessor.GetInt32("reason"); set => Accessor.SetInt32("reason", value); }
+    { get => Accessor.GetInt32(1 /* reason */); set => Accessor.SetInt32(1 /* reason */, value); }
     public int Time
-    { get => Accessor.GetInt32("time"); set => Accessor.SetInt32("time", value); }
-}
+    { get => Accessor.GetInt32(2 /* time */); set => Accessor.SetInt32(2 /* time */, value); }
+}

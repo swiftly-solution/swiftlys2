@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CFogTriggerImpl : CBaseTriggerImpl, CFogTrigger
 {
     public CFogTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _FogOffset = -1;
+    internal static readonly LazySchema _FogOffset = new(0x18A9AE6A9014635F);
     private fogparams_tImpl? _FogInstance;
 
     public fogparams_t Fog
     {
         get
         {
-            if (_FogOffset == -1) _FogOffset = Schema.GetOffset(0x18A9AE6A9014635F);
             var instance = _FogInstance ??= new fogparams_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FogOffset);
+            instance.DangerousSetHandle(_Handle + _FogOffset.Value);
             return instance;
         }
     }

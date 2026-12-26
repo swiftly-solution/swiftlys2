@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CPulseCell_WaitForCursorsWithTagBaseImpl : CPulseCell_Bas
 {
     public CPulseCell_WaitForCursorsWithTagBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _CursorsAllowedToWaitOffset = -1;
+    internal static readonly LazySchema _CursorsAllowedToWaitOffset = new(0xA8108DB0236617EC);
 
     public ref int CursorsAllowedToWait
     {
         get
         {
-            if (_CursorsAllowedToWaitOffset == -1) _CursorsAllowedToWaitOffset = Schema.GetOffset(0xA8108DB0236617EC);
-            return ref _Handle.AsRef<int>(_CursorsAllowedToWaitOffset);
+            return ref _Handle.AsRef<int>(_CursorsAllowedToWaitOffset.Value);
         }
     }
-    private static nint _WaitCompleteOffset = -1;
+    internal static readonly LazySchema _WaitCompleteOffset = new(0xA8108DB02C41AD97);
     private CPulse_ResumePointImpl? _WaitCompleteInstance;
 
     public CPulse_ResumePoint WaitComplete
     {
         get
         {
-            if (_WaitCompleteOffset == -1) _WaitCompleteOffset = Schema.GetOffset(0xA8108DB02C41AD97);
             var instance = _WaitCompleteInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _WaitCompleteOffset);
+            instance.DangerousSetHandle(_Handle + _WaitCompleteOffset.Value);
             return instance;
         }
     }

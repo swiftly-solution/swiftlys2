@@ -13,11 +13,11 @@ internal class CMsgRGBAImpl : TypedProtobuf<CMsgRGBA>, CMsgRGBA
     }
 
     public int R
-    { get => Accessor.GetInt32("r"); set => Accessor.SetInt32("r", value); }
+    { get => Accessor.GetInt32(1 /* r */); set => Accessor.SetInt32(1 /* r */, value); }
     public int G
-    { get => Accessor.GetInt32("g"); set => Accessor.SetInt32("g", value); }
+    { get => Accessor.GetInt32(2 /* g */); set => Accessor.SetInt32(2 /* g */, value); }
     public int B
-    { get => Accessor.GetInt32("b"); set => Accessor.SetInt32("b", value); }
+    { get => Accessor.GetInt32(3 /* b */); set => Accessor.SetInt32(3 /* b */, value); }
     public int A
-    { get => Accessor.GetInt32("a"); set => Accessor.SetInt32("a", value); }
-}
+    { get => Accessor.GetInt32(4 /* a */); set => Accessor.SetInt32(4 /* a */, value); }
+}

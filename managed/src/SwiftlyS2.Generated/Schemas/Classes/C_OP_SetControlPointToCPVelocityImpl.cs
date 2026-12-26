@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,66 +17,60 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
 {
     public C_OP_SetControlPointToCPVelocityImpl(nint handle) : base(handle) { }
 
-    private static nint _CPInputOffset = -1;
+    internal static readonly LazySchema _CPInputOffset = new(0x8D70A057FB805736);
 
     public ref int CPInput
     {
         get
         {
-            if (_CPInputOffset == -1) _CPInputOffset = Schema.GetOffset(0x8D70A057FB805736);
-            return ref _Handle.AsRef<int>(_CPInputOffset);
+            return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static nint _CPOutputVelOffset = -1;
+    internal static readonly LazySchema _CPOutputVelOffset = new(0x8D70A0576AC86D06);
 
     public ref int CPOutputVel
     {
         get
         {
-            if (_CPOutputVelOffset == -1) _CPOutputVelOffset = Schema.GetOffset(0x8D70A0576AC86D06);
-            return ref _Handle.AsRef<int>(_CPOutputVelOffset);
+            return ref _Handle.AsRef<int>(_CPOutputVelOffset.Value);
         }
     }
-    private static nint _NormalizeOffset = -1;
+    internal static readonly LazySchema _NormalizeOffset = new(0x8D70A05748BC424C);
 
     public ref bool Normalize
     {
         get
         {
-            if (_NormalizeOffset == -1) _NormalizeOffset = Schema.GetOffset(0x8D70A05748BC424C);
-            return ref _Handle.AsRef<bool>(_NormalizeOffset);
+            return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
-    private static nint _CPOutputMagOffset = -1;
+    internal static readonly LazySchema _CPOutputMagOffset = new(0x8D70A05704FD82D2);
 
     public ref int CPOutputMag
     {
         get
         {
-            if (_CPOutputMagOffset == -1) _CPOutputMagOffset = Schema.GetOffset(0x8D70A05704FD82D2);
-            return ref _Handle.AsRef<int>(_CPOutputMagOffset);
+            return ref _Handle.AsRef<int>(_CPOutputMagOffset.Value);
         }
     }
-    private static nint _CPFieldOffset = -1;
+    internal static readonly LazySchema _CPFieldOffset = new(0x8D70A05750B79876);
 
     public ref int CPField
     {
         get
         {
-            if (_CPFieldOffset == -1) _CPFieldOffset = Schema.GetOffset(0x8D70A05750B79876);
-            return ref _Handle.AsRef<int>(_CPFieldOffset);
+            return ref _Handle.AsRef<int>(_CPFieldOffset.Value);
         }
     }
-    private static nint _ComparisonVelocityOffset = -1;
+    internal static readonly LazySchema _ComparisonVelocityOffset = new(0x8D70A05723BF409F);
     private CParticleCollectionVecInputImpl? _ComparisonVelocityInstance;
 
     public CParticleCollectionVecInput ComparisonVelocity
     {
         get
         {
-            if (_ComparisonVelocityOffset == -1) _ComparisonVelocityOffset = Schema.GetOffset(0x8D70A05723BF409F);
             var instance = _ComparisonVelocityInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ComparisonVelocityOffset);
+            instance.DangerousSetHandle(_Handle + _ComparisonVelocityOffset.Value);
             return instance;
         }
     }

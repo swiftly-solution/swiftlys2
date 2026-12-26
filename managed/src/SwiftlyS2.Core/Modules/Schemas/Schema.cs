@@ -112,7 +112,7 @@ internal static class Schema
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void ScheduleUpdate( nint handle, ulong hash )
     {
-        _ = SchedulerManager.QueueOrNow(() => NativeSchema.SetStateChanged(handle, hash), true);
+        _ = SchedulerManager.QueueOrNow((handle, hash), static s => NativeSchema.SetStateChanged(s.handle, s.hash), true);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -131,7 +131,7 @@ internal static class Schema
         var destPtr = (byte*)(handle + offset);
         var maxContentBytes = maxSize - 1;
 
-        if ((long)value.Length * 3L <= maxContentBytes)
+        if (value.Length * 3L <= maxContentBytes)
         {
             var written = Encoding.UTF8.GetBytes(value.AsSpan(), new Span<byte>(destPtr, maxContentBytes));
             destPtr[written] = 0;

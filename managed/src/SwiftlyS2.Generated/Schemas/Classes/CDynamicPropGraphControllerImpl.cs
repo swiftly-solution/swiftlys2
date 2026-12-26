@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CDynamicPropGraphControllerImpl : CAnimGraphControllerBas
 {
     public CDynamicPropGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _ActionStateOffset = -1;
+    internal static readonly LazySchema _ActionStateOffset = new(0xFC377D0227AA6025);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol ActionState
     {
         get
         {
-            if (_ActionStateOffset == -1) _ActionStateOffset = Schema.GetOffset(0xFC377D0227AA6025);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionStateOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionStateOffset.Value);
         }
     }
 

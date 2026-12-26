@@ -10,7 +10,6 @@ using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Services;
 using SwiftlyS2.Shared.Plugins;
 using SwiftlyS2.Core.Modules.Plugins;
-using System.Runtime.InteropServices;
 using Semver;
 using SwiftlyS2.Core.Misc;
 
@@ -85,10 +84,7 @@ internal class PluginManager : IPluginManager
                 {
                     metadata = ReadMetadataFromDll(dllPath);
                 }
-                if (metadata == null)
-                {
-                    metadata = new PluginMetadata { Id = folderName, Version = "0.0.0" };
-                }
+                metadata ??= new PluginMetadata { Id = folderName, Version = "0.0.0" };
                 var context = new PluginContext {
                     PluginDirectory = pluginDir,
                     Status = PluginStatus.Unloaded,
@@ -404,7 +400,7 @@ internal class PluginManager : IPluginManager
             var pluginName = Path.GetFileName(directory);
             _ = _pluginLoadErrors.TryRemove(pluginName, out _);
 
-            if (PluginLoaded != null) PluginLoaded(context);
+            PluginLoaded?.Invoke(context);
 
             return context;
         }
@@ -429,7 +425,7 @@ internal class PluginManager : IPluginManager
 
         try
         {
-            if (PluginUnloading != null) PluginUnloading(context);
+            PluginUnloading?.Invoke(context);
             context.Dispose();
             _ = _plugins.Remove(context);
             return true;
@@ -714,7 +710,7 @@ internal class PluginManager : IPluginManager
 
     private static async Task WaitForPlatformDelay( CancellationToken token )
     {
-        var delay = RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? LinuxDelayMs : WindowsDelayMs;
+        var delay = !RuntimeInfo.IsWindows ? LinuxDelayMs : WindowsDelayMs;
         await Task.Delay(delay, token);
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCColorCorrectionVolumeThinkFunc()
     {
-        CColorCorrectionVolumeThinkFuncHookGuid = CColorCorrectionVolumeThinkFuncGetUnmanagedFunction().AddHook(next => (a1) => CColorCorrectionVolumeThinkFuncPipeline(a1, () => next()(a1)));
+        CColorCorrectionVolumeThinkFuncHookGuid = CColorCorrectionVolumeThinkFuncGetUnmanagedFunction().AddHook(next => (a1) => CColorCorrectionVolumeThinkFuncPipeline(a1, next));
         return CColorCorrectionVolumeThinkFuncHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CColorCorrectionVolumeThinkFuncPipeline(nint a1, Action callOriginal)
+    private static void CColorCorrectionVolumeThinkFuncPipeline(nint a1, Func<CColorCorrectionVolumeThinkFuncDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CColorCorrectionVolume>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CColorCorrectionVolume ?? Helper.AsSchema<CColorCorrectionVolume>(a1);
 
             var preCtx = new CColorCorrectionVolumeThinkFuncPreContext { SchemaObject = schemaObject };
             InvokeCColorCorrectionVolumeThinkFuncPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CColorCorrectionVolumeThinkFuncPostContext { SchemaObject = schemaObject };
             InvokeCColorCorrectionVolumeThinkFuncPost(ref postCtx);

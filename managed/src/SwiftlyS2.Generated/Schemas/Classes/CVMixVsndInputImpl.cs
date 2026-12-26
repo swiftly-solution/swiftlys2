@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CVMixVsndInputImpl : SchemaClass, CVMixVsndInput
 {
     public CVMixVsndInputImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0x2ED16435BBE0341F);
 
     public string DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x2ED16435BBE0341F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultValueOffset.Value));
         }
         set
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x2ED16435BBE0341F);
-            Schema.SetCUtlString(_Handle, _DefaultValueOffset, value);
+            Schema.SetCUtlString(_Handle, _DefaultValueOffset.Value, value);
         }
     }
 

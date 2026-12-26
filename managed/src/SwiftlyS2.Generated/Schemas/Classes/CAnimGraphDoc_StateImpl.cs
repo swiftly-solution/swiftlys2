@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,137 +17,123 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
 {
     public CAnimGraphDoc_StateImpl(nint handle) : base(handle) { }
 
-    private static nint _TransitionsOffset = -1;
+    internal static readonly LazySchema _TransitionsOffset = new(0xFFD6856FAD108163);
 
     public ref CUtlVector<SchemaUntypedField> Transitions
     {
         get
         {
-            if (_TransitionsOffset == -1) _TransitionsOffset = Schema.GetOffset(0xFFD6856FAD108163);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TransitionsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TransitionsOffset.Value);
         }
     }
-    private static nint _ActionsOffset = -1;
+    internal static readonly LazySchema _ActionsOffset = new(0xFFD6856F8D622684);
 
     public ref CUtlVector<CStateAction> Actions
     {
         get
         {
-            if (_ActionsOffset == -1) _ActionsOffset = Schema.GetOffset(0xFFD6856F8D622684);
-            return ref _Handle.AsRef<CUtlVector<CStateAction>>(_ActionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CStateAction>>(_ActionsOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xFFD6856F4D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xFFD6856F4D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xFFD6856F4D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _CommentOffset = -1;
+    internal static readonly LazySchema _CommentOffset = new(0xFFD6856F88A0B4DF);
 
     public string Comment
     {
         get
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0xFFD6856F88A0B4DF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset.Value));
         }
         set
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0xFFD6856F88A0B4DF);
-            Schema.SetCUtlString(_Handle, _CommentOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static nint _StateIDOffset = -1;
+    internal static readonly LazySchema _StateIDOffset = new(0xFFD6856F5362B56B);
     private AnimStateIDImpl? _StateIDInstance;
 
     public AnimStateID StateID
     {
         get
         {
-            if (_StateIDOffset == -1) _StateIDOffset = Schema.GetOffset(0xFFD6856F5362B56B);
             var instance = _StateIDInstance ??= new AnimStateIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _StateIDOffset);
+            instance.DangerousSetHandle(_Handle + _StateIDOffset.Value);
             return instance;
         }
     }
-    private static nint _PositionOffset = -1;
+    internal static readonly LazySchema _PositionOffset = new(0xFFD6856F4B57E0AA);
 
     public ref Vector2D Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0xFFD6856F4B57E0AA);
-            return ref _Handle.AsRef<Vector2D>(_PositionOffset);
+            return ref _Handle.AsRef<Vector2D>(_PositionOffset.Value);
         }
     }
-    private static nint _IsStartStateOffset = -1;
+    internal static readonly LazySchema _IsStartStateOffset = new(0xFFD6856FB4CEE040);
 
     public ref bool IsStartState
     {
         get
         {
-            if (_IsStartStateOffset == -1) _IsStartStateOffset = Schema.GetOffset(0xFFD6856FB4CEE040);
-            return ref _Handle.AsRef<bool>(_IsStartStateOffset);
+            return ref _Handle.AsRef<bool>(_IsStartStateOffset.Value);
         }
     }
-    private static nint _IsEndtStateOffset = -1;
+    internal static readonly LazySchema _IsEndtStateOffset = new(0xFFD6856F6CF6DD3F);
 
     public ref bool IsEndtState
     {
         get
         {
-            if (_IsEndtStateOffset == -1) _IsEndtStateOffset = Schema.GetOffset(0xFFD6856F6CF6DD3F);
-            return ref _Handle.AsRef<bool>(_IsEndtStateOffset);
+            return ref _Handle.AsRef<bool>(_IsEndtStateOffset.Value);
         }
     }
-    private static nint _IsInputToGraphOffset = -1;
+    internal static readonly LazySchema _IsInputToGraphOffset = new(0xFFD6856F1F43460E);
 
     public ref bool IsInputToGraph
     {
         get
         {
-            if (_IsInputToGraphOffset == -1) _IsInputToGraphOffset = Schema.GetOffset(0xFFD6856F1F43460E);
-            return ref _Handle.AsRef<bool>(_IsInputToGraphOffset);
+            return ref _Handle.AsRef<bool>(_IsInputToGraphOffset.Value);
         }
     }
-    private static nint _IsPassthroughOffset = -1;
+    internal static readonly LazySchema _IsPassthroughOffset = new(0xFFD6856FF0AD9431);
 
     public ref bool IsPassthrough
     {
         get
         {
-            if (_IsPassthroughOffset == -1) _IsPassthroughOffset = Schema.GetOffset(0xFFD6856FF0AD9431);
-            return ref _Handle.AsRef<bool>(_IsPassthroughOffset);
+            return ref _Handle.AsRef<bool>(_IsPassthroughOffset.Value);
         }
     }
-    private static nint _IsPassthroughRootMotionOffset = -1;
+    internal static readonly LazySchema _IsPassthroughRootMotionOffset = new(0xFFD6856F4B319C83);
 
     public ref bool IsPassthroughRootMotion
     {
         get
         {
-            if (_IsPassthroughRootMotionOffset == -1) _IsPassthroughRootMotionOffset = Schema.GetOffset(0xFFD6856F4B319C83);
-            return ref _Handle.AsRef<bool>(_IsPassthroughRootMotionOffset);
+            return ref _Handle.AsRef<bool>(_IsPassthroughRootMotionOffset.Value);
         }
     }
-    private static nint _PreEvaluatePassthroughTransitionPathOffset = -1;
+    internal static readonly LazySchema _PreEvaluatePassthroughTransitionPathOffset = new(0xFFD6856F0DFCB92D);
 
     public ref bool PreEvaluatePassthroughTransitionPath
     {
         get
         {
-            if (_PreEvaluatePassthroughTransitionPathOffset == -1) _PreEvaluatePassthroughTransitionPathOffset = Schema.GetOffset(0xFFD6856F0DFCB92D);
-            return ref _Handle.AsRef<bool>(_PreEvaluatePassthroughTransitionPathOffset);
+            return ref _Handle.AsRef<bool>(_PreEvaluatePassthroughTransitionPathOffset.Value);
         }
     }
 

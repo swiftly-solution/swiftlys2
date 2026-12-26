@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class EventSimulate_tImpl : SchemaClass, EventSimulate_t
 {
     public EventSimulate_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopStateOffset = -1;
+    internal static readonly LazySchema _LoopStateOffset = new(0x39B7BD6EF928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
     {
         get
         {
-            if (_LoopStateOffset == -1) _LoopStateOffset = Schema.GetOffset(0x39B7BD6EF928A2EC);
             var instance = _LoopStateInstance ??= new EngineLoopState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LoopStateOffset);
+            instance.DangerousSetHandle(_Handle + _LoopStateOffset.Value);
             return instance;
         }
     }
-    private static nint _FirstTickOffset = -1;
+    internal static readonly LazySchema _FirstTickOffset = new(0x39B7BD6EC8198F38);
 
     public ref bool FirstTick
     {
         get
         {
-            if (_FirstTickOffset == -1) _FirstTickOffset = Schema.GetOffset(0x39B7BD6EC8198F38);
-            return ref _Handle.AsRef<bool>(_FirstTickOffset);
+            return ref _Handle.AsRef<bool>(_FirstTickOffset.Value);
         }
     }
-    private static nint _LastTickOffset = -1;
+    internal static readonly LazySchema _LastTickOffset = new(0x39B7BD6E1704CC30);
 
     public ref bool LastTick
     {
         get
         {
-            if (_LastTickOffset == -1) _LastTickOffset = Schema.GetOffset(0x39B7BD6E1704CC30);
-            return ref _Handle.AsRef<bool>(_LastTickOffset);
+            return ref _Handle.AsRef<bool>(_LastTickOffset.Value);
         }
     }
 

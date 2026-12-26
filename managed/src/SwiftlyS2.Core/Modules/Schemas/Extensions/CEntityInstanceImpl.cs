@@ -21,7 +21,6 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
     internal const uint DeletedSlot = 0xFFFFFFFEu;
 
     private static nint _IdentityDesignerNameOffset = -1;
-    private static nint _IdentityFlagsOffset = -1;
 
     internal uint _registeredSlot = UntrackedSlot;
     internal int _densePosition = -1;
@@ -34,38 +33,20 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
     internal static nint ReadIdentityPtr( nint instancePtr )
     {
         if (instancePtr == 0) return 0;
-        var offset = _EntityOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0xB6DD442EA8A45978);
-            _EntityOffset = offset;
-        }
-        var ptr = instancePtr.Read<nint>(offset);
+        var ptr = instancePtr.Read<nint>(_EntityOffset.Value);
         return ptr.IsValidPtr() ? ptr : 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static nint ReadDesignerSymbolPtr( nint identPtr )
     {
-        var offset = _IdentityDesignerNameOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0xAE42345FBFC1F33F);
-            _IdentityDesignerNameOffset = offset;
-        }
-        return identPtr.Read<nint>(offset);
+        return identPtr.Read<nint>(CEntityIdentityImpl._DesignerNameOffset.Value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static uint ReadIdentityFlags( nint identPtr )
     {
-        var offset = _IdentityFlagsOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0xAE42345FDC74A14C);
-            _IdentityFlagsOffset = offset;
-        }
-        return identPtr.Read<uint>(offset);
+        return identPtr.Read<uint>(CEntityIdentityImpl._FlagsOffset.Value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -168,7 +149,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task AcceptInputAsync<T>( string input, T? value, CEntityInstance? activator = null, CEntityInstance? caller = null, int outputID = 0 )
     {
-        return SchedulerManager.QueueOrNow(() => AcceptInput(input, value, activator, caller, outputID));
+        return SchedulerManager.QueueOrNow((self: this, input, value, activator, caller, outputID), static s => s.self.AcceptInput(s.input, s.value, s.activator, s.caller, s.outputID));
     }
 
     public unsafe void AddEntityIOEvent<T>( string input, T? value, CEntityInstance? activator = null, CEntityInstance? caller = null, float delay = 0f )
@@ -183,7 +164,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task AddEntityIOEventAsync<T>( string input, T? value, CEntityInstance? activator = null, CEntityInstance? caller = null, float delay = 0f )
     {
-        return SchedulerManager.QueueOrNow(() => AddEntityIOEvent(input, value, activator, caller, delay));
+        return SchedulerManager.QueueOrNow((self: this, input, value, activator, caller, delay), static s => s.self.AddEntityIOEvent(s.input, s.value, s.activator, s.caller, s.delay));
     }
 
     public void SetTransmitState( bool transmitting, int playerId )
@@ -229,7 +210,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task DispatchSpawnAsync( CEntityKeyValues? entityKV = null )
     {
-        return SchedulerManager.QueueOrNow(() => DispatchSpawn(entityKV));
+        return SchedulerManager.QueueOrNow((self: this, entityKV), static s => s.self.DispatchSpawn(s.entityKV));
     }
 
     public void Despawn()
@@ -240,7 +221,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task DespawnAsync()
     {
-        return SchedulerManager.QueueOrNow(Despawn);
+        return SchedulerManager.QueueOrNow(this, static s => s.Despawn());
     }
 
     public bool Equals( CEntityInstance? other )

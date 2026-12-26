@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CVectorAnimParameterImpl : CConcreteAnimParameterImpl, CV
 {
     public CVectorAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0x74346C8BBBE0341F);
 
     public ref Vector DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x74346C8BBBE0341F);
-            return ref _Handle.AsRef<Vector>(_DefaultValueOffset);
+            return ref _Handle.AsRef<Vector>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _InterpolateOffset = -1;
+    internal static readonly LazySchema _InterpolateOffset = new(0x74346C8BF6607650);
 
     public ref bool Interpolate
     {
         get
         {
-            if (_InterpolateOffset == -1) _InterpolateOffset = Schema.GetOffset(0x74346C8BF6607650);
-            return ref _Handle.AsRef<bool>(_InterpolateOffset);
+            return ref _Handle.AsRef<bool>(_InterpolateOffset.Value);
         }
     }
-    private static nint _VectorTypeOffset = -1;
+    internal static readonly LazySchema _VectorTypeOffset = new(0x74346C8BF251F9D2);
 
     public ref AnimParamVectorType_t VectorType
     {
         get
         {
-            if (_VectorTypeOffset == -1) _VectorTypeOffset = Schema.GetOffset(0x74346C8BF251F9D2);
-            return ref _Handle.AsRef<AnimParamVectorType_t>(_VectorTypeOffset);
+            return ref _Handle.AsRef<AnimParamVectorType_t>(_VectorTypeOffset.Value);
         }
     }
 

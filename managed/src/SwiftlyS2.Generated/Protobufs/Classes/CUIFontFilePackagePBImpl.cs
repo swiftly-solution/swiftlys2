@@ -13,7 +13,7 @@ internal class CUIFontFilePackagePBImpl : TypedProtobuf<CUIFontFilePackagePB>, C
     }
 
     public uint PackageVersion
-    { get => Accessor.GetUInt32("package_version"); set => Accessor.SetUInt32("package_version", value); }
+    { get => Accessor.GetUInt32(1 /* package_version */); set => Accessor.SetUInt32(1 /* package_version */, value); }
     public IProtobufRepeatedFieldSubMessageType<CUIFontFilePackagePB_CUIEncryptedFontFilePB> EncryptedFontFiles
-    { get => new ProtobufRepeatedFieldSubMessageType<CUIFontFilePackagePB_CUIEncryptedFontFilePB>(Accessor, "encrypted_font_files"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CUIFontFilePackagePB_CUIEncryptedFontFilePB>(Accessor, 2 /* encrypted_font_files */); }
+}

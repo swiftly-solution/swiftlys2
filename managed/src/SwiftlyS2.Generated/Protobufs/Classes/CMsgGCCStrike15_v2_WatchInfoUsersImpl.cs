@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_WatchInfoUsersImpl : TypedProtobuf<CMsgGCCStri
     }
 
     public uint RequestId
-    { get => Accessor.GetUInt32("request_id"); set => Accessor.SetUInt32("request_id", value); }
+    { get => Accessor.GetUInt32(1 /* request_id */); set => Accessor.SetUInt32(1 /* request_id */, value); }
     public IProtobufRepeatedFieldValueType<uint> AccountIds
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "account_ids"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* account_ids */); }
     public IProtobufRepeatedFieldSubMessageType<WatchableMatchInfo> WatchableMatchInfos
-    { get => new ProtobufRepeatedFieldSubMessageType<WatchableMatchInfo>(Accessor, "watchable_match_infos"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<WatchableMatchInfo>(Accessor, 3 /* watchable_match_infos */); }
     public uint ExtendedTimeout
-    { get => Accessor.GetUInt32("extended_timeout"); set => Accessor.SetUInt32("extended_timeout", value); }
-}
+    { get => Accessor.GetUInt32(5 /* extended_timeout */); set => Accessor.SetUInt32(5 /* extended_timeout */, value); }
+}

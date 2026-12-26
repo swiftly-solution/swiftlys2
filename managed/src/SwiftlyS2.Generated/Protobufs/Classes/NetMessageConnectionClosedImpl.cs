@@ -13,7 +13,7 @@ internal class NetMessageConnectionClosedImpl : TypedProtobuf<NetMessageConnecti
     }
 
     public uint Reason
-    { get => Accessor.GetUInt32("reason"); set => Accessor.SetUInt32("reason", value); }
+    { get => Accessor.GetUInt32(1 /* reason */); set => Accessor.SetUInt32(1 /* reason */, value); }
     public string Message
-    { get => Accessor.GetString("message"); set => Accessor.SetString("message", value); }
-}
+    { get => Accessor.GetString(2 /* message */); set => Accessor.SetString(2 /* message */, value); }
+}

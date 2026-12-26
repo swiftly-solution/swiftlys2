@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAudioPhonemeTagImpl : SchemaClass, CAudioPhonemeTag
 {
     public CAudioPhonemeTagImpl(nint handle) : base(handle) { }
 
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0xBE68CF3E67FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xBE68CF3E67FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _EndTimeOffset = -1;
+    internal static readonly LazySchema _EndTimeOffset = new(0xBE68CF3E2041DF9D);
 
     public ref float EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0xBE68CF3E2041DF9D);
-            return ref _Handle.AsRef<float>(_EndTimeOffset);
+            return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static nint _PhonemeCodeOffset = -1;
+    internal static readonly LazySchema _PhonemeCodeOffset = new(0xBE68CF3EBFB1B4C4);
 
     public ref int PhonemeCode
     {
         get
         {
-            if (_PhonemeCodeOffset == -1) _PhonemeCodeOffset = Schema.GetOffset(0xBE68CF3EBFB1B4C4);
-            return ref _Handle.AsRef<int>(_PhonemeCodeOffset);
+            return ref _Handle.AsRef<int>(_PhonemeCodeOffset.Value);
         }
     }
 

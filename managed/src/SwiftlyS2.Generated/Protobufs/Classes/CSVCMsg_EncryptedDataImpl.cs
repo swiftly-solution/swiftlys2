@@ -13,7 +13,7 @@ internal class CSVCMsg_EncryptedDataImpl : NetMessage<CSVCMsg_EncryptedData>, CS
     }
 
     public byte[] Encrypted
-    { get => Accessor.GetBytes("encrypted"); set => Accessor.SetBytes("encrypted", value); }
+    { get => Accessor.GetBytes(1 /* encrypted */); set => Accessor.SetBytes(1 /* encrypted */, value); }
     public int KeyType
-    { get => Accessor.GetInt32("key_type"); set => Accessor.SetInt32("key_type", value); }
-}
+    { get => Accessor.GetInt32(2 /* key_type */); set => Accessor.SetInt32(2 /* key_type */, value); }
+}

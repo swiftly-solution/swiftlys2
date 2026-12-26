@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_TestWaitWithCursorState__InstanceState_tImpl :
 {
     public CPulseCell_TestWaitWithCursorState__InstanceState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DummyOffset = -1;
+    internal static readonly LazySchema _DummyOffset = new(0x51C12D87E3251C3F);
 
     public ref int Dummy
     {
         get
         {
-            if (_DummyOffset == -1) _DummyOffset = Schema.GetOffset(0x51C12D87E3251C3F);
-            return ref _Handle.AsRef<int>(_DummyOffset);
+            return ref _Handle.AsRef<int>(_DummyOffset.Value);
         }
     }
 

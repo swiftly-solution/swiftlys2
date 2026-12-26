@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CHintMessageImpl : SchemaClass, CHintMessage
 {
     public CHintMessageImpl(nint handle) : base(handle) { }
 
-    private static nint _HintStringOffset = -1;
+    internal static readonly LazySchema _HintStringOffset = new(0x7663729E433E2101);
 
     public string HintString
     {
         get
         {
-            if (_HintStringOffset == -1) _HintStringOffset = Schema.GetOffset(0x7663729E433E2101);
-            return Schema.GetString(_Handle.Read<nint>(_HintStringOffset));
+            return Schema.GetString(_Handle.Read<nint>(_HintStringOffset.Value));
         }
         set
         {
-            if (_HintStringOffset == -1) _HintStringOffset = Schema.GetOffset(0x7663729E433E2101);
-            Schema.SetString(_Handle, _HintStringOffset, value);
+            Schema.SetString(_Handle, _HintStringOffset.Value, value);
         }
     }
-    private static nint _ArgsOffset = -1;
+    internal static readonly LazySchema _ArgsOffset = new(0x7663729E5D6040DC);
 
     public ref CUtlVector<CString> Args
     {
         get
         {
-            if (_ArgsOffset == -1) _ArgsOffset = Schema.GetOffset(0x7663729E5D6040DC);
-            return ref _Handle.AsRef<CUtlVector<CString>>(_ArgsOffset);
+            return ref _Handle.AsRef<CUtlVector<CString>>(_ArgsOffset.Value);
         }
     }
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0x7663729E3D9FF5AD);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x7663729E3D9FF5AD);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
 

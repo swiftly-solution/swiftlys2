@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CEntityAttributeTableImpl : SchemaClass, CEntityAttribute
 {
     public CEntityAttributeTableImpl(nint handle) : base(handle) { }
 
-    private static nint _AttributesOffset = -1;
+    internal static readonly LazySchema _AttributesOffset = new(0x5C8260D7E139C14);
     private SchemaUntypedField? _AttributesInstance;
 
     public SchemaUntypedField Attributes
     {
         get
         {
-            if (_AttributesOffset == -1) _AttributesOffset = Schema.GetOffset(0x5C8260D7E139C14);
             var instance = _AttributesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AttributesOffset);
+            instance.DangerousSetHandle(_Handle + _AttributesOffset.Value);
             return instance;
         }
     }
-    private static nint _NamesOffset = -1;
+    internal static readonly LazySchema _NamesOffset = new(0x5C8260D8137270F);
     private SchemaUntypedField? _NamesInstance;
 
     public SchemaUntypedField Names
     {
         get
         {
-            if (_NamesOffset == -1) _NamesOffset = Schema.GetOffset(0x5C8260D8137270F);
             var instance = _NamesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NamesOffset);
+            instance.DangerousSetHandle(_Handle + _NamesOffset.Value);
             return instance;
         }
     }

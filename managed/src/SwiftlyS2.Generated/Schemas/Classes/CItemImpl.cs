@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
 {
     public CItemImpl(nint handle) : base(handle) { }
 
-    private static nint _OnPlayerTouchOffset = -1;
+    internal static readonly LazySchema _OnPlayerTouchOffset = new(0x20C89FC926AD34F8);
 
     public ref CEntityIOOutput OnPlayerTouch
     {
         get
         {
-            if (_OnPlayerTouchOffset == -1) _OnPlayerTouchOffset = Schema.GetOffset(0x20C89FC926AD34F8);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerTouchOffset.Value);
         }
     }
-    private static nint _OnPlayerPickupOffset = -1;
+    internal static readonly LazySchema _OnPlayerPickupOffset = new(0x20C89FC9DE81BF25);
 
     public ref CEntityIOOutput OnPlayerPickup
     {
         get
         {
-            if (_OnPlayerPickupOffset == -1) _OnPlayerPickupOffset = Schema.GetOffset(0x20C89FC9DE81BF25);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerPickupOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerPickupOffset.Value);
         }
     }
-    private static nint _ActivateWhenAtRestOffset = -1;
+    internal static readonly LazySchema _ActivateWhenAtRestOffset = new(0x20C89FC982B8CCFF);
 
     public ref bool ActivateWhenAtRest
     {
         get
         {
-            if (_ActivateWhenAtRestOffset == -1) _ActivateWhenAtRestOffset = Schema.GetOffset(0x20C89FC982B8CCFF);
-            return ref _Handle.AsRef<bool>(_ActivateWhenAtRestOffset);
+            return ref _Handle.AsRef<bool>(_ActivateWhenAtRestOffset.Value);
         }
     }
-    private static nint _OnCacheInteractionOffset = -1;
+    internal static readonly LazySchema _OnCacheInteractionOffset = new(0x20C89FC9FB2A1C2A);
 
     public ref CEntityIOOutput OnCacheInteraction
     {
         get
         {
-            if (_OnCacheInteractionOffset == -1) _OnCacheInteractionOffset = Schema.GetOffset(0x20C89FC9FB2A1C2A);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnCacheInteractionOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnCacheInteractionOffset.Value);
         }
     }
-    private static nint _OnGlovePulledOffset = -1;
+    internal static readonly LazySchema _OnGlovePulledOffset = new(0x20C89FC928CF9923);
 
     public ref CEntityIOOutput OnGlovePulled
     {
         get
         {
-            if (_OnGlovePulledOffset == -1) _OnGlovePulledOffset = Schema.GetOffset(0x20C89FC928CF9923);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnGlovePulledOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnGlovePulledOffset.Value);
         }
     }
-    private static nint _OriginalSpawnOriginOffset = -1;
+    internal static readonly LazySchema _OriginalSpawnOriginOffset = new(0x20C89FC9B6F410AF);
 
     public ref Vector OriginalSpawnOrigin
     {
         get
         {
-            if (_OriginalSpawnOriginOffset == -1) _OriginalSpawnOriginOffset = Schema.GetOffset(0x20C89FC9B6F410AF);
-            return ref _Handle.AsRef<Vector>(_OriginalSpawnOriginOffset);
+            return ref _Handle.AsRef<Vector>(_OriginalSpawnOriginOffset.Value);
         }
     }
-    private static nint _OriginalSpawnAnglesOffset = -1;
+    internal static readonly LazySchema _OriginalSpawnAnglesOffset = new(0x20C89FC9F7A16BD1);
 
     public ref QAngle OriginalSpawnAngles
     {
         get
         {
-            if (_OriginalSpawnAnglesOffset == -1) _OriginalSpawnAnglesOffset = Schema.GetOffset(0x20C89FC9F7A16BD1);
-            return ref _Handle.AsRef<QAngle>(_OriginalSpawnAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_OriginalSpawnAnglesOffset.Value);
         }
     }
-    private static nint _PhysStartAsleepOffset = -1;
+    internal static readonly LazySchema _PhysStartAsleepOffset = new(0x20C89FC94BB7E9FD);
 
     public ref bool PhysStartAsleep
     {
         get
         {
-            if (_PhysStartAsleepOffset == -1) _PhysStartAsleepOffset = Schema.GetOffset(0x20C89FC94BB7E9FD);
-            return ref _Handle.AsRef<bool>(_PhysStartAsleepOffset);
+            return ref _Handle.AsRef<bool>(_PhysStartAsleepOffset.Value);
         }
     }
 

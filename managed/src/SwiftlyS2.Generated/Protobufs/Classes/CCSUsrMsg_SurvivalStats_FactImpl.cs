@@ -13,11 +13,11 @@ internal class CCSUsrMsg_SurvivalStats_FactImpl : TypedProtobuf<CCSUsrMsg_Surviv
     }
 
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
+    { get => Accessor.GetInt32(1 /* type */); set => Accessor.SetInt32(1 /* type */, value); }
     public int Display
-    { get => Accessor.GetInt32("display"); set => Accessor.SetInt32("display", value); }
+    { get => Accessor.GetInt32(2 /* display */); set => Accessor.SetInt32(2 /* display */, value); }
     public int Value
-    { get => Accessor.GetInt32("value"); set => Accessor.SetInt32("value", value); }
+    { get => Accessor.GetInt32(3 /* value */); set => Accessor.SetInt32(3 /* value */, value); }
     public float Interestingness
-    { get => Accessor.GetFloat("interestingness"); set => Accessor.SetFloat("interestingness", value); }
-}
+    { get => Accessor.GetFloat(4 /* interestingness */); set => Accessor.SetFloat(4 /* interestingness */, value); }
+}

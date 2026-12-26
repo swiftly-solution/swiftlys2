@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,131 +17,120 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
 {
     public C_OP_ExternalWindForceImpl(nint handle) : base(handle) { }
 
-    private static nint _SamplePositionOffset = -1;
+    internal static readonly LazySchema _SamplePositionOffset = new(0xFE6646FBC3F6C534);
     private CPerParticleVecInputImpl? _SamplePositionInstance;
 
     public CPerParticleVecInput SamplePosition
     {
         get
         {
-            if (_SamplePositionOffset == -1) _SamplePositionOffset = Schema.GetOffset(0xFE6646FBC3F6C534);
             var instance = _SamplePositionInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SamplePositionOffset);
+            instance.DangerousSetHandle(_Handle + _SamplePositionOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0xFE6646FB5F596B51);
     private CPerParticleVecInputImpl? _ScaleInstance;
 
     public CPerParticleVecInput Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0xFE6646FB5F596B51);
             var instance = _ScaleInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _SampleWindOffset = -1;
+    internal static readonly LazySchema _SampleWindOffset = new(0xFE6646FB3C2A72D1);
 
     public ref bool SampleWind
     {
         get
         {
-            if (_SampleWindOffset == -1) _SampleWindOffset = Schema.GetOffset(0xFE6646FB3C2A72D1);
-            return ref _Handle.AsRef<bool>(_SampleWindOffset);
+            return ref _Handle.AsRef<bool>(_SampleWindOffset.Value);
         }
     }
-    private static nint _SampleWaterOffset = -1;
+    internal static readonly LazySchema _SampleWaterOffset = new(0xFE6646FB97B80806);
 
     public ref bool SampleWater
     {
         get
         {
-            if (_SampleWaterOffset == -1) _SampleWaterOffset = Schema.GetOffset(0xFE6646FB97B80806);
-            return ref _Handle.AsRef<bool>(_SampleWaterOffset);
+            return ref _Handle.AsRef<bool>(_SampleWaterOffset.Value);
         }
     }
-    private static nint _DampenNearWaterPlaneOffset = -1;
+    internal static readonly LazySchema _DampenNearWaterPlaneOffset = new(0xFE6646FB974DA031);
 
     public ref bool DampenNearWaterPlane
     {
         get
         {
-            if (_DampenNearWaterPlaneOffset == -1) _DampenNearWaterPlaneOffset = Schema.GetOffset(0xFE6646FB974DA031);
-            return ref _Handle.AsRef<bool>(_DampenNearWaterPlaneOffset);
+            return ref _Handle.AsRef<bool>(_DampenNearWaterPlaneOffset.Value);
         }
     }
-    private static nint _SampleGravityOffset = -1;
+    internal static readonly LazySchema _SampleGravityOffset = new(0xFE6646FB805373EF);
 
     public ref bool SampleGravity
     {
         get
         {
-            if (_SampleGravityOffset == -1) _SampleGravityOffset = Schema.GetOffset(0xFE6646FB805373EF);
-            return ref _Handle.AsRef<bool>(_SampleGravityOffset);
+            return ref _Handle.AsRef<bool>(_SampleGravityOffset.Value);
         }
     }
-    private static nint _GravityForceOffset = -1;
+    internal static readonly LazySchema _GravityForceOffset = new(0xFE6646FB2E2EF2C4);
     private CPerParticleVecInputImpl? _GravityForceInstance;
 
     public CPerParticleVecInput GravityForce
     {
         get
         {
-            if (_GravityForceOffset == -1) _GravityForceOffset = Schema.GetOffset(0xFE6646FB2E2EF2C4);
             var instance = _GravityForceInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _GravityForceOffset);
+            instance.DangerousSetHandle(_Handle + _GravityForceOffset.Value);
             return instance;
         }
     }
-    private static nint _UseBasicMovementGravityOffset = -1;
+    internal static readonly LazySchema _UseBasicMovementGravityOffset = new(0xFE6646FBC84E3D7B);
 
     public ref bool UseBasicMovementGravity
     {
         get
         {
-            if (_UseBasicMovementGravityOffset == -1) _UseBasicMovementGravityOffset = Schema.GetOffset(0xFE6646FBC84E3D7B);
-            return ref _Handle.AsRef<bool>(_UseBasicMovementGravityOffset);
+            return ref _Handle.AsRef<bool>(_UseBasicMovementGravityOffset.Value);
         }
     }
-    private static nint _LocalGravityScaleOffset = -1;
+    internal static readonly LazySchema _LocalGravityScaleOffset = new(0xFE6646FBD7EB148E);
     private CPerParticleFloatInputImpl? _LocalGravityScaleInstance;
 
     public CPerParticleFloatInput LocalGravityScale
     {
         get
         {
-            if (_LocalGravityScaleOffset == -1) _LocalGravityScaleOffset = Schema.GetOffset(0xFE6646FBD7EB148E);
             var instance = _LocalGravityScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalGravityScaleOffset);
+            instance.DangerousSetHandle(_Handle + _LocalGravityScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalBuoyancyScaleOffset = -1;
+    internal static readonly LazySchema _LocalBuoyancyScaleOffset = new(0xFE6646FBC6A6171E);
     private CPerParticleFloatInputImpl? _LocalBuoyancyScaleInstance;
 
     public CPerParticleFloatInput LocalBuoyancyScale
     {
         get
         {
-            if (_LocalBuoyancyScaleOffset == -1) _LocalBuoyancyScaleOffset = Schema.GetOffset(0xFE6646FBC6A6171E);
             var instance = _LocalBuoyancyScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalBuoyancyScaleOffset);
+            instance.DangerousSetHandle(_Handle + _LocalBuoyancyScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _BuoyancyForceOffset = -1;
+    internal static readonly LazySchema _BuoyancyForceOffset = new(0xFE6646FBCA7F361E);
     private CPerParticleVecInputImpl? _BuoyancyForceInstance;
 
     public CPerParticleVecInput BuoyancyForce
     {
         get
         {
-            if (_BuoyancyForceOffset == -1) _BuoyancyForceOffset = Schema.GetOffset(0xFE6646FBCA7F361E);
             var instance = _BuoyancyForceInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _BuoyancyForceOffset);
+            instance.DangerousSetHandle(_Handle + _BuoyancyForceOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,115 +17,104 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
 {
     public CPhysSurfacePropertiesImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x682A31344D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x682A31344D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x682A31344D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _NameHashOffset = -1;
+    internal static readonly LazySchema _NameHashOffset = new(0x682A313474C2670A);
 
     public ref uint NameHash
     {
         get
         {
-            if (_NameHashOffset == -1) _NameHashOffset = Schema.GetOffset(0x682A313474C2670A);
-            return ref _Handle.AsRef<uint>(_NameHashOffset);
+            return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static nint _BaseNameHashOffset = -1;
+    internal static readonly LazySchema _BaseNameHashOffset = new(0x682A31347BCDC37B);
 
     public ref uint BaseNameHash
     {
         get
         {
-            if (_BaseNameHashOffset == -1) _BaseNameHashOffset = Schema.GetOffset(0x682A31347BCDC37B);
-            return ref _Handle.AsRef<uint>(_BaseNameHashOffset);
+            return ref _Handle.AsRef<uint>(_BaseNameHashOffset.Value);
         }
     }
-    private static nint _HiddenOffset = -1;
+    internal static readonly LazySchema _HiddenOffset = new(0x682A313457D2DC99);
 
     public ref bool Hidden
     {
         get
         {
-            if (_HiddenOffset == -1) _HiddenOffset = Schema.GetOffset(0x682A313457D2DC99);
-            return ref _Handle.AsRef<bool>(_HiddenOffset);
+            return ref _Handle.AsRef<bool>(_HiddenOffset.Value);
         }
     }
-    private static nint _DescriptionOffset = -1;
+    internal static readonly LazySchema _DescriptionOffset = new(0x682A313499F68389);
 
     public string Description
     {
         get
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0x682A313499F68389);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset.Value));
         }
         set
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0x682A313499F68389);
-            Schema.SetCUtlString(_Handle, _DescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static nint _PhysicsOffset = -1;
+    internal static readonly LazySchema _PhysicsOffset = new(0x682A3134B4C7F5C2);
     private CPhysSurfacePropertiesPhysicsImpl? _PhysicsInstance;
 
     public CPhysSurfacePropertiesPhysics Physics
     {
         get
         {
-            if (_PhysicsOffset == -1) _PhysicsOffset = Schema.GetOffset(0x682A3134B4C7F5C2);
             var instance = _PhysicsInstance ??= new CPhysSurfacePropertiesPhysicsImpl(0);
-            instance.DangerousSetHandle(_Handle + _PhysicsOffset);
+            instance.DangerousSetHandle(_Handle + _PhysicsOffset.Value);
             return instance;
         }
     }
-    private static nint _VehicleParamsOffset = -1;
+    internal static readonly LazySchema _VehicleParamsOffset = new(0x682A3134FF85787D);
     private CPhysSurfacePropertiesVehicleImpl? _VehicleParamsInstance;
 
     public CPhysSurfacePropertiesVehicle VehicleParams
     {
         get
         {
-            if (_VehicleParamsOffset == -1) _VehicleParamsOffset = Schema.GetOffset(0x682A3134FF85787D);
             var instance = _VehicleParamsInstance ??= new CPhysSurfacePropertiesVehicleImpl(0);
-            instance.DangerousSetHandle(_Handle + _VehicleParamsOffset);
+            instance.DangerousSetHandle(_Handle + _VehicleParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _AudioSoundsOffset = -1;
+    internal static readonly LazySchema _AudioSoundsOffset = new(0x682A3134F7E0C689);
     private CPhysSurfacePropertiesSoundNamesImpl? _AudioSoundsInstance;
 
     public CPhysSurfacePropertiesSoundNames AudioSounds
     {
         get
         {
-            if (_AudioSoundsOffset == -1) _AudioSoundsOffset = Schema.GetOffset(0x682A3134F7E0C689);
             var instance = _AudioSoundsInstance ??= new CPhysSurfacePropertiesSoundNamesImpl(0);
-            instance.DangerousSetHandle(_Handle + _AudioSoundsOffset);
+            instance.DangerousSetHandle(_Handle + _AudioSoundsOffset.Value);
             return instance;
         }
     }
-    private static nint _AudioParamsOffset = -1;
+    internal static readonly LazySchema _AudioParamsOffset = new(0x682A3134BCDFAD3F);
     private CPhysSurfacePropertiesAudioImpl? _AudioParamsInstance;
 
     public CPhysSurfacePropertiesAudio AudioParams
     {
         get
         {
-            if (_AudioParamsOffset == -1) _AudioParamsOffset = Schema.GetOffset(0x682A3134BCDFAD3F);
             var instance = _AudioParamsInstance ??= new CPhysSurfacePropertiesAudioImpl(0);
-            instance.DangerousSetHandle(_Handle + _AudioParamsOffset);
+            instance.DangerousSetHandle(_Handle + _AudioParamsOffset.Value);
             return instance;
         }
     }

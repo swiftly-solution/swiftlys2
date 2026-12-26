@@ -13,13 +13,13 @@ internal class CCSUsrMsg_ReloadEffectImpl : NetMessage<CCSUsrMsg_ReloadEffect>, 
     }
 
     public int Entidx
-    { get => Accessor.GetInt32("entidx"); set => Accessor.SetInt32("entidx", value); }
+    { get => Accessor.GetInt32(1 /* entidx */); set => Accessor.SetInt32(1 /* entidx */, value); }
     public int Actanim
-    { get => Accessor.GetInt32("actanim"); set => Accessor.SetInt32("actanim", value); }
+    { get => Accessor.GetInt32(2 /* actanim */); set => Accessor.SetInt32(2 /* actanim */, value); }
     public float OriginX
-    { get => Accessor.GetFloat("origin_x"); set => Accessor.SetFloat("origin_x", value); }
+    { get => Accessor.GetFloat(3 /* origin_x */); set => Accessor.SetFloat(3 /* origin_x */, value); }
     public float OriginY
-    { get => Accessor.GetFloat("origin_y"); set => Accessor.SetFloat("origin_y", value); }
+    { get => Accessor.GetFloat(4 /* origin_y */); set => Accessor.SetFloat(4 /* origin_y */, value); }
     public float OriginZ
-    { get => Accessor.GetFloat("origin_z"); set => Accessor.SetFloat("origin_z", value); }
-}
+    { get => Accessor.GetFloat(5 /* origin_z */); set => Accessor.SetFloat(5 /* origin_z */, value); }
+}

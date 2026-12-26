@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,129 +17,118 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
 {
     public CStateUpdateDataImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xD984C8C64D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xD984C8C64D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xD984C8C64D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _ScriptOffset = -1;
+    internal static readonly LazySchema _ScriptOffset = new(0xD984C8C629D70FB0);
     private AnimScriptHandleImpl? _ScriptInstance;
 
     public AnimScriptHandle Script
     {
         get
         {
-            if (_ScriptOffset == -1) _ScriptOffset = Schema.GetOffset(0xD984C8C629D70FB0);
             var instance = _ScriptInstance ??= new AnimScriptHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ScriptOffset);
+            instance.DangerousSetHandle(_Handle + _ScriptOffset.Value);
             return instance;
         }
     }
-    private static nint _TransitionIndicesOffset = -1;
+    internal static readonly LazySchema _TransitionIndicesOffset = new(0xD984C8C689E40507);
 
     public ref CUtlVector<int> TransitionIndices
     {
         get
         {
-            if (_TransitionIndicesOffset == -1) _TransitionIndicesOffset = Schema.GetOffset(0xD984C8C689E40507);
-            return ref _Handle.AsRef<CUtlVector<int>>(_TransitionIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_TransitionIndicesOffset.Value);
         }
     }
-    private static nint _ActionsOffset = -1;
+    internal static readonly LazySchema _ActionsOffset = new(0xD984C8C68D622684);
 
     public ref CUtlVector<CStateActionUpdater> Actions
     {
         get
         {
-            if (_ActionsOffset == -1) _ActionsOffset = Schema.GetOffset(0xD984C8C68D622684);
-            return ref _Handle.AsRef<CUtlVector<CStateActionUpdater>>(_ActionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CStateActionUpdater>>(_ActionsOffset.Value);
         }
     }
-    private static nint _StateIDOffset = -1;
+    internal static readonly LazySchema _StateIDOffset = new(0xD984C8C65362B56B);
     private AnimStateIDImpl? _StateIDInstance;
 
     public AnimStateID StateID
     {
         get
         {
-            if (_StateIDOffset == -1) _StateIDOffset = Schema.GetOffset(0xD984C8C65362B56B);
             var instance = _StateIDInstance ??= new AnimStateIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _StateIDOffset);
+            instance.DangerousSetHandle(_Handle + _StateIDOffset.Value);
             return instance;
         }
     }
-    private static nint _IsStartStateOffset = -1;
+    internal static readonly LazySchema _IsStartStateOffset = new(0xD984C8C6B4CEE040);
     private SchemaUntypedField? _IsStartStateInstance;
 
     public SchemaUntypedField IsStartState
     {
         get
         {
-            if (_IsStartStateOffset == -1) _IsStartStateOffset = Schema.GetOffset(0xD984C8C6B4CEE040);
             var instance = _IsStartStateInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IsStartStateOffset);
+            instance.DangerousSetHandle(_Handle + _IsStartStateOffset.Value);
             return instance;
         }
     }
-    private static nint _IsEndStateOffset = -1;
+    internal static readonly LazySchema _IsEndStateOffset = new(0xD984C8C65C2338AF);
     private SchemaUntypedField? _IsEndStateInstance;
 
     public SchemaUntypedField IsEndState
     {
         get
         {
-            if (_IsEndStateOffset == -1) _IsEndStateOffset = Schema.GetOffset(0xD984C8C65C2338AF);
             var instance = _IsEndStateInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IsEndStateOffset);
+            instance.DangerousSetHandle(_Handle + _IsEndStateOffset.Value);
             return instance;
         }
     }
-    private static nint _IsPassthroughOffset = -1;
+    internal static readonly LazySchema _IsPassthroughOffset = new(0xD984C8C6F0AD9431);
     private SchemaUntypedField? _IsPassthroughInstance;
 
     public SchemaUntypedField IsPassthrough
     {
         get
         {
-            if (_IsPassthroughOffset == -1) _IsPassthroughOffset = Schema.GetOffset(0xD984C8C6F0AD9431);
             var instance = _IsPassthroughInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IsPassthroughOffset);
+            instance.DangerousSetHandle(_Handle + _IsPassthroughOffset.Value);
             return instance;
         }
     }
-    private static nint _IsPassthroughRootMotionOffset = -1;
+    internal static readonly LazySchema _IsPassthroughRootMotionOffset = new(0xD984C8C64B319C83);
     private SchemaUntypedField? _IsPassthroughRootMotionInstance;
 
     public SchemaUntypedField IsPassthroughRootMotion
     {
         get
         {
-            if (_IsPassthroughRootMotionOffset == -1) _IsPassthroughRootMotionOffset = Schema.GetOffset(0xD984C8C64B319C83);
             var instance = _IsPassthroughRootMotionInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IsPassthroughRootMotionOffset);
+            instance.DangerousSetHandle(_Handle + _IsPassthroughRootMotionOffset.Value);
             return instance;
         }
     }
-    private static nint _PreEvaluatePassthroughTransitionPathOffset = -1;
+    internal static readonly LazySchema _PreEvaluatePassthroughTransitionPathOffset = new(0xD984C8C60DFCB92D);
     private SchemaUntypedField? _PreEvaluatePassthroughTransitionPathInstance;
 
     public SchemaUntypedField PreEvaluatePassthroughTransitionPath
     {
         get
         {
-            if (_PreEvaluatePassthroughTransitionPathOffset == -1) _PreEvaluatePassthroughTransitionPathOffset = Schema.GetOffset(0xD984C8C60DFCB92D);
             var instance = _PreEvaluatePassthroughTransitionPathInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PreEvaluatePassthroughTransitionPathOffset);
+            instance.DangerousSetHandle(_Handle + _PreEvaluatePassthroughTransitionPathOffset.Value);
             return instance;
         }
     }

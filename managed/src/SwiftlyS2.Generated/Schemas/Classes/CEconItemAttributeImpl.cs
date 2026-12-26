@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CEconItemAttributeImpl : SchemaClass, CEconItemAttribute
 {
     public CEconItemAttributeImpl(nint handle) : base(handle) { }
 
-    private static nint _AttributeDefinitionIndexOffset = -1;
+    internal static readonly LazySchema _AttributeDefinitionIndexOffset = new(0xBB0F80FC8DAFCD73);
 
     public ref ushort AttributeDefinitionIndex
     {
         get
         {
-            if (_AttributeDefinitionIndexOffset == -1) _AttributeDefinitionIndexOffset = Schema.GetOffset(0xBB0F80FC8DAFCD73);
-            return ref _Handle.AsRef<ushort>(_AttributeDefinitionIndexOffset);
+            return ref _Handle.AsRef<ushort>(_AttributeDefinitionIndexOffset.Value);
         }
     }
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0xBB0F80FC8DFCB984);
 
     public ref float Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xBB0F80FC8DFCB984);
-            return ref _Handle.AsRef<float>(_ValueOffset);
+            return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
-    private static nint _InitialValueOffset = -1;
+    internal static readonly LazySchema _InitialValueOffset = new(0xBB0F80FCE2DBFFF2);
 
     public ref float InitialValue
     {
         get
         {
-            if (_InitialValueOffset == -1) _InitialValueOffset = Schema.GetOffset(0xBB0F80FCE2DBFFF2);
-            return ref _Handle.AsRef<float>(_InitialValueOffset);
+            return ref _Handle.AsRef<float>(_InitialValueOffset.Value);
         }
     }
-    private static nint _RefundableCurrencyOffset = -1;
+    internal static readonly LazySchema _RefundableCurrencyOffset = new(0xBB0F80FC1021E694);
 
     public ref int RefundableCurrency
     {
         get
         {
-            if (_RefundableCurrencyOffset == -1) _RefundableCurrencyOffset = Schema.GetOffset(0xBB0F80FC1021E694);
-            return ref _Handle.AsRef<int>(_RefundableCurrencyOffset);
+            return ref _Handle.AsRef<int>(_RefundableCurrencyOffset.Value);
         }
     }
-    private static nint _SetBonusOffset = -1;
+    internal static readonly LazySchema _SetBonusOffset = new(0xBB0F80FCA5E9EA96);
 
     public ref bool SetBonus
     {
         get
         {
-            if (_SetBonusOffset == -1) _SetBonusOffset = Schema.GetOffset(0xBB0F80FCA5E9EA96);
-            return ref _Handle.AsRef<bool>(_SetBonusOffset);
+            return ref _Handle.AsRef<bool>(_SetBonusOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class C_NametagModuleImpl : C_CS2WeaponModuleBaseImpl, C_Nameta
 {
     public C_NametagModuleImpl(nint handle) : base(handle) { }
 
-    private static nint _StrNametagStringOffset = -1;
+    internal static readonly LazySchema _StrNametagStringOffset = new(0x21AB1C5487C1D06C);
 
     public string StrNametagString
     {
         get
         {
-            if (_StrNametagStringOffset == -1) _StrNametagStringOffset = Schema.GetOffset(0x21AB1C5487C1D06C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrNametagStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrNametagStringOffset.Value));
         }
         set
         {
-            if (_StrNametagStringOffset == -1) _StrNametagStringOffset = Schema.GetOffset(0x21AB1C5487C1D06C);
-            Schema.SetCUtlString(_Handle, _StrNametagStringOffset, value);
+            Schema.SetCUtlString(_Handle, _StrNametagStringOffset.Value, value);
         }
     }
 

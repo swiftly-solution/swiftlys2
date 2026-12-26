@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CCycleControlUpdateNodeImpl : CUnaryUpdateNodeImpl, CCycl
 {
     public CCycleControlUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueSourceOffset = -1;
+    internal static readonly LazySchema _ValueSourceOffset = new(0xB811C15CD4D5B6B7);
 
     public ref AnimValueSource ValueSource
     {
         get
         {
-            if (_ValueSourceOffset == -1) _ValueSourceOffset = Schema.GetOffset(0xB811C15CD4D5B6B7);
-            return ref _Handle.AsRef<AnimValueSource>(_ValueSourceOffset);
+            return ref _Handle.AsRef<AnimValueSource>(_ValueSourceOffset.Value);
         }
     }
-    private static nint _ParamIndexOffset = -1;
+    internal static readonly LazySchema _ParamIndexOffset = new(0xB811C15C61990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
     {
         get
         {
-            if (_ParamIndexOffset == -1) _ParamIndexOffset = Schema.GetOffset(0xB811C15C61990A86);
             var instance = _ParamIndexInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamIndexOffset);
+            instance.DangerousSetHandle(_Handle + _ParamIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _LockWhenWaningOffset = -1;
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0xB811C15CEED48004);
 
     public ref bool LockWhenWaning
     {
         get
         {
-            if (_LockWhenWaningOffset == -1) _LockWhenWaningOffset = Schema.GetOffset(0xB811C15CEED48004);
-            return ref _Handle.AsRef<bool>(_LockWhenWaningOffset);
+            return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
 

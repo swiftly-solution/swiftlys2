@@ -31,9 +31,12 @@ public interface EventBombBegindefuse : IGameEvent<EventBombBegindefuse>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who is defusing
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player who is defusing
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who is defusing

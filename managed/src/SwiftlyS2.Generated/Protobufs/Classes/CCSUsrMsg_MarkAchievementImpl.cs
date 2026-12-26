@@ -13,5 +13,5 @@ internal class CCSUsrMsg_MarkAchievementImpl : NetMessage<CCSUsrMsg_MarkAchievem
     }
 
     public string Achievement
-    { get => Accessor.GetString("achievement"); set => Accessor.SetString("achievement", value); }
-}
+    { get => Accessor.GetString(1 /* achievement */); set => Accessor.SetString(1 /* achievement */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPlatTriggerImpl : CBaseModelEntityImpl, CPlatTrigger
 {
     public CPlatTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _PlatformOffset = -1;
+    internal static readonly LazySchema _PlatformOffset = new(0xE5D76A656D16AFF0);
 
     public ref CHandle<CFuncPlat> Platform
     {
         get
         {
-            if (_PlatformOffset == -1) _PlatformOffset = Schema.GetOffset(0xE5D76A656D16AFF0);
-            return ref _Handle.AsRef<CHandle<CFuncPlat>>(_PlatformOffset);
+            return ref _Handle.AsRef<CHandle<CFuncPlat>>(_PlatformOffset.Value);
         }
     }
 

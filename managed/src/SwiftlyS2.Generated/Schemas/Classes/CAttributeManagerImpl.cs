@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
 {
     public CAttributeManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _ProvidersOffset = -1;
+    internal static readonly LazySchema _ProvidersOffset = new(0x7FCB380DA07F345D);
 
     public ref CUtlVector<CHandle<CBaseEntity>> Providers
     {
         get
         {
-            if (_ProvidersOffset == -1) _ProvidersOffset = Schema.GetOffset(0x7FCB380DA07F345D);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ProvidersOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ProvidersOffset.Value);
         }
     }
-    private static nint _ReapplyProvisionParityOffset = -1;
+    internal static readonly LazySchema _ReapplyProvisionParityOffset = new(0x7FCB380D2F68110B);
 
     public ref int ReapplyProvisionParity
     {
         get
         {
-            if (_ReapplyProvisionParityOffset == -1) _ReapplyProvisionParityOffset = Schema.GetOffset(0x7FCB380D2F68110B);
-            return ref _Handle.AsRef<int>(_ReapplyProvisionParityOffset);
+            return ref _Handle.AsRef<int>(_ReapplyProvisionParityOffset.Value);
         }
     }
-    private static nint _OuterOffset = -1;
+    internal static readonly LazySchema _OuterOffset = new(0x7FCB380D30AE9FA2);
 
     public ref CHandle<CBaseEntity> Outer
     {
         get
         {
-            if (_OuterOffset == -1) _OuterOffset = Schema.GetOffset(0x7FCB380D30AE9FA2);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OuterOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OuterOffset.Value);
         }
     }
-    private static nint _PreventLoopbackOffset = -1;
+    internal static readonly LazySchema _PreventLoopbackOffset = new(0x7FCB380D2CE71CA4);
 
     public ref bool PreventLoopback
     {
         get
         {
-            if (_PreventLoopbackOffset == -1) _PreventLoopbackOffset = Schema.GetOffset(0x7FCB380D2CE71CA4);
-            return ref _Handle.AsRef<bool>(_PreventLoopbackOffset);
+            return ref _Handle.AsRef<bool>(_PreventLoopbackOffset.Value);
         }
     }
-    private static nint _ProviderTypeOffset = -1;
+    internal static readonly LazySchema _ProviderTypeOffset = new(0x7FCB380DD5677CB4);
 
     public ref attributeprovidertypes_t ProviderType
     {
         get
         {
-            if (_ProviderTypeOffset == -1) _ProviderTypeOffset = Schema.GetOffset(0x7FCB380DD5677CB4);
-            return ref _Handle.AsRef<attributeprovidertypes_t>(_ProviderTypeOffset);
+            return ref _Handle.AsRef<attributeprovidertypes_t>(_ProviderTypeOffset.Value);
         }
     }
-    private static nint _CachedResultsOffset = -1;
+    internal static readonly LazySchema _CachedResultsOffset = new(0x7FCB380D3CD4B7CB);
 
     public ref CUtlVector<CAttributeManager__cached_attribute_float_t> CachedResults
     {
         get
         {
-            if (_CachedResultsOffset == -1) _CachedResultsOffset = Schema.GetOffset(0x7FCB380D3CD4B7CB);
-            return ref _Handle.AsRef<CUtlVector<CAttributeManager__cached_attribute_float_t>>(_CachedResultsOffset);
+            return ref _Handle.AsRef<CUtlVector<CAttributeManager__cached_attribute_float_t>>(_CachedResultsOffset.Value);
         }
     }
 

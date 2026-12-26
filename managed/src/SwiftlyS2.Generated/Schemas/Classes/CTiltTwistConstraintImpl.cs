@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CTiltTwistConstraintImpl : CBaseConstraintImpl, CTiltTwis
 {
     public CTiltTwistConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetAxisOffset = -1;
+    internal static readonly LazySchema _TargetAxisOffset = new(0x4A56E4D341CC84D5);
 
     public ref int TargetAxis
     {
         get
         {
-            if (_TargetAxisOffset == -1) _TargetAxisOffset = Schema.GetOffset(0x4A56E4D341CC84D5);
-            return ref _Handle.AsRef<int>(_TargetAxisOffset);
+            return ref _Handle.AsRef<int>(_TargetAxisOffset.Value);
         }
     }
-    private static nint _SlaveAxisOffset = -1;
+    internal static readonly LazySchema _SlaveAxisOffset = new(0x4A56E4D3CA99CDBD);
 
     public ref int SlaveAxis
     {
         get
         {
-            if (_SlaveAxisOffset == -1) _SlaveAxisOffset = Schema.GetOffset(0x4A56E4D3CA99CDBD);
-            return ref _Handle.AsRef<int>(_SlaveAxisOffset);
+            return ref _Handle.AsRef<int>(_SlaveAxisOffset.Value);
         }
     }
 

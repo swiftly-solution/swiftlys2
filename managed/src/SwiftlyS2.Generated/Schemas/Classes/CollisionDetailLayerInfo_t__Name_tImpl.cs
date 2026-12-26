@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CollisionDetailLayerInfo_t__Name_tImpl : SchemaClass, Col
 {
     public CollisionDetailLayerInfo_t__Name_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameTokenOffset = -1;
+    internal static readonly LazySchema _NameTokenOffset = new(0x1875C420C9D4AD7F);
 
     public ref CUtlStringToken NameToken
     {
         get
         {
-            if (_NameTokenOffset == -1) _NameTokenOffset = Schema.GetOffset(0x1875C420C9D4AD7F);
-            return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset.Value);
         }
     }
-    private static nint _NameStringOffset = -1;
+    internal static readonly LazySchema _NameStringOffset = new(0x1875C4204ED9FF04);
 
     public string NameString
     {
         get
         {
-            if (_NameStringOffset == -1) _NameStringOffset = Schema.GetOffset(0x1875C4204ED9FF04);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameStringOffset.Value));
         }
         set
         {
-            if (_NameStringOffset == -1) _NameStringOffset = Schema.GetOffset(0x1875C4204ED9FF04);
-            Schema.SetCUtlString(_Handle, _NameStringOffset, value);
+            Schema.SetCUtlString(_Handle, _NameStringOffset.Value, value);
         }
     }
 

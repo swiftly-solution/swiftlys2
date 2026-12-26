@@ -13,5 +13,5 @@ internal class CBidirMsg_RebroadcastSourceImpl : TypedProtobuf<CBidirMsg_Rebroad
     }
 
     public int Eventsource
-    { get => Accessor.GetInt32("eventsource"); set => Accessor.SetInt32("eventsource", value); }
-}
+    { get => Accessor.GetInt32(1 /* eventsource */); set => Accessor.SetInt32(1 /* eventsource */, value); }
+}

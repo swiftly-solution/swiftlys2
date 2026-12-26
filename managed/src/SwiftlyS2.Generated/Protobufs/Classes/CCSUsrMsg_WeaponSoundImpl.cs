@@ -13,17 +13,17 @@ internal class CCSUsrMsg_WeaponSoundImpl : NetMessage<CCSUsrMsg_WeaponSound>, CC
     }
 
     public int Entidx
-    { get => Accessor.GetInt32("entidx"); set => Accessor.SetInt32("entidx", value); }
+    { get => Accessor.GetInt32(1 /* entidx */); set => Accessor.SetInt32(1 /* entidx */, value); }
     public float OriginX
-    { get => Accessor.GetFloat("origin_x"); set => Accessor.SetFloat("origin_x", value); }
+    { get => Accessor.GetFloat(2 /* origin_x */); set => Accessor.SetFloat(2 /* origin_x */, value); }
     public float OriginY
-    { get => Accessor.GetFloat("origin_y"); set => Accessor.SetFloat("origin_y", value); }
+    { get => Accessor.GetFloat(3 /* origin_y */); set => Accessor.SetFloat(3 /* origin_y */, value); }
     public float OriginZ
-    { get => Accessor.GetFloat("origin_z"); set => Accessor.SetFloat("origin_z", value); }
+    { get => Accessor.GetFloat(4 /* origin_z */); set => Accessor.SetFloat(4 /* origin_z */, value); }
     public string Sound
-    { get => Accessor.GetString("sound"); set => Accessor.SetString("sound", value); }
+    { get => Accessor.GetString(5 /* sound */); set => Accessor.SetString(5 /* sound */, value); }
     public float GameTimestamp
-    { get => Accessor.GetFloat("game_timestamp"); set => Accessor.SetFloat("game_timestamp", value); }
+    { get => Accessor.GetFloat(6 /* game_timestamp */); set => Accessor.SetFloat(6 /* game_timestamp */, value); }
     public uint SourceSoundscapeid
-    { get => Accessor.GetUInt32("source_soundscapeid"); set => Accessor.SetUInt32("source_soundscapeid", value); }
-}
+    { get => Accessor.GetUInt32(7 /* source_soundscapeid */); set => Accessor.SetUInt32(7 /* source_soundscapeid */, value); }
+}

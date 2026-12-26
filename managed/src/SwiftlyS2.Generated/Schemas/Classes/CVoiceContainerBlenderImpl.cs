@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,40 +17,37 @@ internal partial class CVoiceContainerBlenderImpl : CVoiceContainerBaseImpl, CVo
 {
     public CVoiceContainerBlenderImpl(nint handle) : base(handle) { }
 
-    private static nint _FirstSoundOffset = -1;
+    internal static readonly LazySchema _FirstSoundOffset = new(0xB05752DD666B0138);
     private CSoundContainerReferenceImpl? _FirstSoundInstance;
 
     public CSoundContainerReference FirstSound
     {
         get
         {
-            if (_FirstSoundOffset == -1) _FirstSoundOffset = Schema.GetOffset(0xB05752DD666B0138);
             var instance = _FirstSoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _FirstSoundOffset);
+            instance.DangerousSetHandle(_Handle + _FirstSoundOffset.Value);
             return instance;
         }
     }
-    private static nint _SecondSoundOffset = -1;
+    internal static readonly LazySchema _SecondSoundOffset = new(0xB05752DDA2BC3E5C);
     private CSoundContainerReferenceImpl? _SecondSoundInstance;
 
     public CSoundContainerReference SecondSound
     {
         get
         {
-            if (_SecondSoundOffset == -1) _SecondSoundOffset = Schema.GetOffset(0xB05752DDA2BC3E5C);
             var instance = _SecondSoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SecondSoundOffset);
+            instance.DangerousSetHandle(_Handle + _SecondSoundOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendFactorOffset = -1;
+    internal static readonly LazySchema _BlendFactorOffset = new(0xB05752DDFF4DA451);
 
     public ref float BlendFactor
     {
         get
         {
-            if (_BlendFactorOffset == -1) _BlendFactorOffset = Schema.GetOffset(0xB05752DDFF4DA451);
-            return ref _Handle.AsRef<float>(_BlendFactorOffset);
+            return ref _Handle.AsRef<float>(_BlendFactorOffset.Value);
         }
     }
 
