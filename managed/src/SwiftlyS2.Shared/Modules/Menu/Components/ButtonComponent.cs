@@ -1,3 +1,5 @@
+using SwiftlyS2.Core.Scheduler;
+
 namespace SwiftlyS2.Shared.Menu.Components;
 
 /// <summary>
@@ -55,7 +57,15 @@ public class ButtonComponent : TextComponent
 
             if (CloseOnSelect)
             {
-                ctx.Session.Close();
+                await SchedulerManager.QueueOrNow(
+                    ctx.Session,
+                    static s =>
+                    {
+                        if (s.IsOpen)
+                        {
+                            s.Close();
+                        }
+                    });
             }
         });
     }

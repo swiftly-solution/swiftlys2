@@ -351,6 +351,17 @@ internal static class SchedulerManager
         _asyncOnTickTaskQueue.Enqueue(new PostedWork<TState>(state, action));
     }
 
+    public static void PostOrNow<TState>( TState state, Action<TState> action )
+    {
+        if (NativeBinding.IsMainThread)
+        {
+            action(state);
+            return;
+        }
+
+        PostNextTick(state, action);
+    }
+
     public static Task NextTickAsync<TState>( TState state, Action<TState> action )
     {
         var work = new AsyncWork<TState>(state, action);
