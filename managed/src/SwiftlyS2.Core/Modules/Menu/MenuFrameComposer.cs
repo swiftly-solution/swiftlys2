@@ -6,82 +6,128 @@ namespace SwiftlyS2.Core.Menu;
 
 internal sealed class MenuFrameComposer( MenuRendererRegistry renderers, MenuLayoutOptions layout )
 {
+    private const int MaxPooledScratchCapacity = 512;
+    private List<IMenuComponent>? componentScratch;
+
     public MenuFrame Compose( MenuSession session )
     {
         var menu = session.Instance;
         var rendererId = menu.Renderer.Id;
 
         var translate = GlobalLocalization.For(session.Player);
-        var header = RenderRegion(menu, session, MenuRegion.Header, rendererId, translate);
-        var footer = RenderRegion(menu, session, MenuRegion.Footer, rendererId, translate);
-
-        var body = menu.GetVisible(MenuRegion.Body, session);
-        var focusables = new List<IMenuComponent>(body.Count);
-
-        foreach (var component in body)
+        var scratch = Interlocked.Exchange(ref componentScratch, null) ?? [];
+        try
         {
-            if (component.IsFocusable)
+            var header = RenderRegion(menu, session, MenuRegion.Header, rendererId, translate, scratch);
+            var footer = RenderRegion(menu, session, MenuRegion.Footer, rendererId, translate, scratch);
+
+            menu.CollectVisible(MenuRegion.Body, session, scratch);
+            var focused = FindFocused(scratch, session.FocusedIndex, out var totalFocusables);
+
+            var page = ResolvePage(scratch, focused, menu.ItemsPerPage, layout.MaxVisibleLines, session.PageOffset);
+            session.PageOffset = page.Offset;
+
+            var bodyNodes = new List<MenuNode>(page.Count);
+            var selectables = new List<IMenuComponent>(Math.Min(page.Count, totalFocusables));
+            var numbered = menu.InputMethod == MenuInputMethod.Chat;
+
+            for (var index = page.Offset; index < page.Offset + page.Count; index++)
             {
-                focusables.Add(component);
+                var component = scratch[index];
+                var isFocused = ReferenceEquals(component, focused);
+                var node = RenderComponent(menu, session, component, isFocused, rendererId, translate);
+
+                if (!component.IsFocusable)
+                {
+                    bodyNodes.Add(node);
+                    continue;
+                }
+
+                selectables.Add(component);
+                bodyNodes.Add(MenuLineNode.Of(new MenuSelectionNode(isFocused, numbered ? selectables.Count : 0), node));
+            }
+
+            session.PageSelectables = selectables;
+
+            if (focused?.GetHint(session, translate) is { Length: > 0 } hint)
+            {
+                footer.Add(new MenuTextNode(hint, MenuTextStyle.Default.WithSize(MenuTextSize.Small)));
+            }
+
+            var hints = BuildKeybindHints(menu, translate);
+
+            if (hints is not null)
+            {
+                footer.Add(hints);
+            }
+
+            return new MenuFrame {
+                Header = header,
+                Body = bodyNodes,
+                Footer = footer,
+                PageOffset = page.Offset,
+                TotalItems = totalFocusables
+            };
+        }
+        finally
+        {
+            if (scratch.Capacity <= MaxPooledScratchCapacity)
+            {
+                scratch.Clear();
+                Volatile.Write(ref componentScratch, scratch);
             }
         }
+    }
 
-        var focused = focusables.Count == 0 ? null : focusables[Math.Clamp(session.FocusedIndex, 0, focusables.Count - 1)];
+    private static IMenuComponent? FindFocused( List<IMenuComponent> body, int focusedIndex, out int totalFocusables )
+    {
+        totalFocusables = 0;
+        IMenuComponent? first = null;
+        IMenuComponent? exact = null;
+        IMenuComponent? last = null;
 
-        var page = ResolvePage(body, focused, menu.ItemsPerPage, layout.MaxVisibleLines, session.PageOffset);
-        session.PageOffset = page.Offset;
-
-        var bodyNodes = new List<MenuNode>(page.Count);
-        var selectables = new List<IMenuComponent>();
-        var numbered = menu.InputMethod == MenuInputMethod.Chat;
-
-        for (var index = page.Offset; index < page.Offset + page.Count; index++)
+        for (var i = 0; i < body.Count; i++)
         {
-            var component = body[index];
-            var isFocused = ReferenceEquals(component, focused);
-            var node = RenderComponent(menu, session, component, isFocused, rendererId, translate);
-
+            var component = body[i];
             if (!component.IsFocusable)
             {
-                bodyNodes.Add(node);
                 continue;
             }
 
-            selectables.Add(component);
-            bodyNodes.Add(MenuLineNode.Of(new MenuSelectionNode(isFocused, numbered ? selectables.Count : 0), node));
+            first ??= component;
+
+            if (totalFocusables == focusedIndex)
+            {
+                exact = component;
+            }
+
+            last = component;
+            totalFocusables++;
         }
 
-        session.PageSelectables = selectables;
-
-        if (focused?.GetHint(session, translate) is { Length: > 0 } hint)
-        {
-            footer.Add(new MenuTextNode(hint, MenuTextStyle.Default.WithSize(MenuTextSize.Small)));
-        }
-
-        var hints = BuildKeybindHints(menu, translate);
-
-        if (hints is not null)
-        {
-            footer.Add(hints);
-        }
-
-        return new MenuFrame {
-            Header = header,
-            Body = bodyNodes,
-            Footer = footer,
-            PageOffset = page.Offset,
-            TotalItems = focusables.Count
-        };
+        return totalFocusables == 0
+            ? null
+            : focusedIndex <= 0
+                ? first
+                : focusedIndex >= totalFocusables - 1
+                    ? last
+                    : exact;
     }
 
-    private List<MenuNode> RenderRegion( MenuInstance menu, MenuSession session, MenuRegion region, string rendererId, Func<string, string> translate )
+    private List<MenuNode> RenderRegion(
+        MenuInstance menu,
+        MenuSession session,
+        MenuRegion region,
+        string rendererId,
+        Func<string, string> translate,
+        List<IMenuComponent> scratch )
     {
-        var components = menu.GetVisible(region, session);
-        var nodes = new List<MenuNode>(components.Count);
+        menu.CollectVisible(region, session, scratch);
+        var nodes = new List<MenuNode>(scratch.Count);
 
-        foreach (var component in components)
+        for (var i = 0; i < scratch.Count; i++)
         {
-            nodes.Add(RenderComponent(menu, session, component, false, rendererId, translate));
+            nodes.Add(RenderComponent(menu, session, scratch[i], false, rendererId, translate));
         }
 
         return nodes;

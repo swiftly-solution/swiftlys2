@@ -286,20 +286,57 @@ internal sealed class MenuInstance : IMenu
         }
     }
 
-    internal List<IMenuComponent> GetVisible( MenuRegion region, IMenuSession session )
+    internal void CollectVisible( MenuRegion region, IMenuSession session, List<IMenuComponent> destination )
     {
-        var source = Snapshot(region, session);
-        var visible = new List<IMenuComponent>(source.Length);
+        destination.Clear();
+        var source = regions[(int)region];
 
-        foreach (var component in source)
+        if (region == MenuRegion.Body && hasBodyRowSources)
         {
-            if (component.IsVisible(session))
+            var context = RowContext(session);
+            for (var i = 0; i < source.Length; i++)
             {
-                visible.Add(component);
+                var component = source[i];
+                if (component is IMenuRowSource rowSource)
+                {
+                    var rows = rowSource.GetRows(session, context);
+                    for (var j = 0; j < rows.Count; j++)
+                    {
+                        destination.Add(rows[j]);
+                    }
+                }
+                else
+                {
+                    destination.Add(component);
+                }
             }
+
+            var write = 0;
+            for (var i = 0; i < destination.Count; i++)
+            {
+                var component = destination[i];
+                if (component.IsVisible(session))
+                {
+                    destination[write++] = component;
+                }
+            }
+
+            if (write < destination.Count)
+            {
+                destination.RemoveRange(write, destination.Count - write);
+            }
+
+            return;
         }
 
-        return visible;
+        for (var i = 0; i < source.Length; i++)
+        {
+            var component = source[i];
+            if (component.IsVisible(session))
+            {
+                destination.Add(component);
+            }
+        }
     }
 
     internal List<IMenuComponent> GetFocusables( IMenuSession session )
