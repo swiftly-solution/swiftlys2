@@ -51,6 +51,11 @@ public class SoundEvent : IDisposable
     public string Name {
         get => _name;
         set {
+            if (string.Equals(_name, value, StringComparison.Ordinal))
+            {
+                return;
+            }
+
             _name = value;
             _nameDirty = true;
         }
@@ -99,8 +104,7 @@ public class SoundEvent : IDisposable
     {
         var param = new ParamValue { Type = SosFieldType.Bool, Length = 1 };
         param.Data[0] = value ? (byte)1 : (byte)0;
-        _parameters[fieldName] = param;
-        _paramsDirty = true;
+        SetParameter(fieldName, in param);
     }
 
     public bool GetBool( string fieldName )
@@ -112,8 +116,7 @@ public class SoundEvent : IDisposable
     {
         var param = new ParamValue { Type = SosFieldType.Int, Length = 4 };
         BinaryPrimitives.WriteInt32LittleEndian(param.Data, value);
-        _parameters[fieldName] = param;
-        _paramsDirty = true;
+        SetParameter(fieldName, in param);
     }
 
     public int GetInt32( string fieldName )
@@ -127,8 +130,7 @@ public class SoundEvent : IDisposable
     {
         var param = new ParamValue { Type = SosFieldType.UInt32, Length = 4 };
         BinaryPrimitives.WriteUInt32LittleEndian(param.Data, value);
-        _parameters[fieldName] = param;
-        _paramsDirty = true;
+        SetParameter(fieldName, in param);
     }
 
     public uint GetUInt32( string fieldName )
@@ -142,8 +144,7 @@ public class SoundEvent : IDisposable
     {
         var param = new ParamValue { Type = SosFieldType.Float, Length = 4 };
         BinaryPrimitives.WriteSingleLittleEndian(param.Data, value);
-        _parameters[fieldName] = param;
-        _paramsDirty = true;
+        SetParameter(fieldName, in param);
     }
 
     public float GetFloat( string fieldName )
@@ -165,6 +166,23 @@ public class SoundEvent : IDisposable
         BinaryPrimitives.WriteSingleLittleEndian(span[..4], vec.X);
         BinaryPrimitives.WriteSingleLittleEndian(span.Slice(4, 4), vec.Y);
         BinaryPrimitives.WriteSingleLittleEndian(span.Slice(8, 4), vec.Z);
+        SetParameter(fieldName, in param);
+    }
+
+    private void SetParameter( string fieldName, in ParamValue param )
+    {
+        if (_parameters.TryGetValue(fieldName, out var existing)
+            && existing.Type == param.Type
+            && existing.Length == param.Length)
+        {
+            ReadOnlySpan<byte> existingData = existing.Data;
+            ReadOnlySpan<byte> newData = param.Data;
+            if (existingData.Slice(0, existing.Length).SequenceEqual(newData.Slice(0, param.Length)))
+            {
+                return;
+            }
+        }
+
         _parameters[fieldName] = param;
         _paramsDirty = true;
     }
