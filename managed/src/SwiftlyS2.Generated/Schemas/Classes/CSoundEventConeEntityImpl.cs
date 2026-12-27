@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CSoundEventConeEntityImpl : CSoundEventEntityImpl, CSound
 {
     public CSoundEventConeEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _EmitterAngleOffset = -1;
+    internal static readonly LazySchema _EmitterAngleOffset = new(0x41DBEBEF9BAACEC6);
 
     public ref float EmitterAngle
     {
         get
         {
-            if (_EmitterAngleOffset == -1) _EmitterAngleOffset = Schema.GetOffset(0x41DBEBEF9BAACEC6);
-            return ref _Handle.AsRef<float>(_EmitterAngleOffset);
+            return ref _Handle.AsRef<float>(_EmitterAngleOffset.Value);
         }
     }
-    private static nint _SweetSpotAngleOffset = -1;
+    internal static readonly LazySchema _SweetSpotAngleOffset = new(0x41DBEBEFA6F5A5D0);
 
     public ref float SweetSpotAngle
     {
         get
         {
-            if (_SweetSpotAngleOffset == -1) _SweetSpotAngleOffset = Schema.GetOffset(0x41DBEBEFA6F5A5D0);
-            return ref _Handle.AsRef<float>(_SweetSpotAngleOffset);
+            return ref _Handle.AsRef<float>(_SweetSpotAngleOffset.Value);
         }
     }
-    private static nint _AttenMinOffset = -1;
+    internal static readonly LazySchema _AttenMinOffset = new(0x41DBEBEF68F19CC3);
 
     public ref float AttenMin
     {
         get
         {
-            if (_AttenMinOffset == -1) _AttenMinOffset = Schema.GetOffset(0x41DBEBEF68F19CC3);
-            return ref _Handle.AsRef<float>(_AttenMinOffset);
+            return ref _Handle.AsRef<float>(_AttenMinOffset.Value);
         }
     }
-    private static nint _AttenMaxOffset = -1;
+    internal static readonly LazySchema _AttenMaxOffset = new(0x41DBEBEF5F06A7BD);
 
     public ref float AttenMax
     {
         get
         {
-            if (_AttenMaxOffset == -1) _AttenMaxOffset = Schema.GetOffset(0x41DBEBEF5F06A7BD);
-            return ref _Handle.AsRef<float>(_AttenMaxOffset);
+            return ref _Handle.AsRef<float>(_AttenMaxOffset.Value);
         }
     }
-    private static nint _ParameterNameOffset = -1;
+    internal static readonly LazySchema _ParameterNameOffset = new(0x41DBEBEF73250A0B);
 
     public string ParameterName
     {
         get
         {
-            if (_ParameterNameOffset == -1) _ParameterNameOffset = Schema.GetOffset(0x41DBEBEF73250A0B);
-            return Schema.GetString(_Handle.Read<nint>(_ParameterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ParameterNameOffset.Value));
         }
         set
         {
-            if (_ParameterNameOffset == -1) _ParameterNameOffset = Schema.GetOffset(0x41DBEBEF73250A0B);
-            Schema.SetString(_Handle, _ParameterNameOffset, value);
+            Schema.SetString(_Handle, _ParameterNameOffset.Value, value);
         }
     }
 

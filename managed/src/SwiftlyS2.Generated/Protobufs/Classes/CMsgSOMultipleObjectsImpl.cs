@@ -13,9 +13,9 @@ internal class CMsgSOMultipleObjectsImpl : TypedProtobuf<CMsgSOMultipleObjects>,
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgSOMultipleObjects_SingleObject> ObjectsModified
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOMultipleObjects_SingleObject>(Accessor, "objects_modified"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOMultipleObjects_SingleObject>(Accessor, 2 /* objects_modified */); }
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
+    { get => Accessor.GetUInt64(3 /* version */); set => Accessor.SetUInt64(3 /* version */, value); }
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, "owner_soid"), false); }
-}
+    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 6 /* owner_soid */), false); }
+}

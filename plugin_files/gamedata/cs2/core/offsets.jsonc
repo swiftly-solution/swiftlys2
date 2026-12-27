@@ -3,10 +3,6 @@
         "windows": 387,
         "linux": 387
     },
-    "CCSPlayerController::ChangeTeam": {
-        "windows": 105,
-        "linux": 104
-    },
     /*
     Called in CBaseEntityAPI::TeleportToPoint
     */

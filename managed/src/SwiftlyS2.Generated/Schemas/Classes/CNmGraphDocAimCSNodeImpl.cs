@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmGraphDocAimCSNodeImpl : CNmGraphDocFlowNodeImpl, CNmGr
 {
     public CNmGraphDocAimCSNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ActionBlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _ActionBlendTimeSecondsOffset = new(0x84A1EFACE3226BAE);
 
     public ref float ActionBlendTimeSeconds
     {
         get
         {
-            if (_ActionBlendTimeSecondsOffset == -1) _ActionBlendTimeSecondsOffset = Schema.GetOffset(0x84A1EFACE3226BAE);
-            return ref _Handle.AsRef<float>(_ActionBlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_ActionBlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _HandIKBlendInTimeSecondsOffset = -1;
+    internal static readonly LazySchema _HandIKBlendInTimeSecondsOffset = new(0x84A1EFACCB9B86F0);
 
     public ref float HandIKBlendInTimeSeconds
     {
         get
         {
-            if (_HandIKBlendInTimeSecondsOffset == -1) _HandIKBlendInTimeSecondsOffset = Schema.GetOffset(0x84A1EFACCB9B86F0);
-            return ref _Handle.AsRef<float>(_HandIKBlendInTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_HandIKBlendInTimeSecondsOffset.Value);
         }
     }
-    private static nint _PlantingBlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _PlantingBlendTimeSecondsOffset = new(0x84A1EFAC7FD19463);
 
     public ref float PlantingBlendTimeSeconds
     {
         get
         {
-            if (_PlantingBlendTimeSecondsOffset == -1) _PlantingBlendTimeSecondsOffset = Schema.GetOffset(0x84A1EFAC7FD19463);
-            return ref _Handle.AsRef<float>(_PlantingBlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_PlantingBlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _TransitionBlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _TransitionBlendTimeSecondsOffset = new(0x84A1EFACC42BD597);
 
     public ref float TransitionBlendTimeSeconds
     {
         get
         {
-            if (_TransitionBlendTimeSecondsOffset == -1) _TransitionBlendTimeSecondsOffset = Schema.GetOffset(0x84A1EFACC42BD597);
-            return ref _Handle.AsRef<float>(_TransitionBlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_TransitionBlendTimeSecondsOffset.Value);
         }
     }
 

@@ -13,11 +13,11 @@ internal class CUserMessageDesiredTimescaleImpl : NetMessage<CUserMessageDesired
     }
 
     public float Desired
-    { get => Accessor.GetFloat("desired"); set => Accessor.SetFloat("desired", value); }
+    { get => Accessor.GetFloat(1 /* desired */); set => Accessor.SetFloat(1 /* desired */, value); }
     public float Acceleration
-    { get => Accessor.GetFloat("acceleration"); set => Accessor.SetFloat("acceleration", value); }
+    { get => Accessor.GetFloat(2 /* acceleration */); set => Accessor.SetFloat(2 /* acceleration */, value); }
     public float Minblendrate
-    { get => Accessor.GetFloat("minblendrate"); set => Accessor.SetFloat("minblendrate", value); }
+    { get => Accessor.GetFloat(3 /* minblendrate */); set => Accessor.SetFloat(3 /* minblendrate */, value); }
     public float Blenddeltamultiplier
-    { get => Accessor.GetFloat("blenddeltamultiplier"); set => Accessor.SetFloat("blenddeltamultiplier", value); }
-}
+    { get => Accessor.GetFloat(4 /* blenddeltamultiplier */); set => Accessor.SetFloat(4 /* blenddeltamultiplier */, value); }
+}

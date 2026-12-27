@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class NmSyncTrackTimeRange_tImpl : SchemaClass, NmSyncTrackTime
 {
     public NmSyncTrackTimeRange_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0xAECBDADF6330E7EE);
     private NmSyncTrackTime_tImpl? _StartTimeInstance;
 
     public NmSyncTrackTime_t StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xAECBDADF6330E7EE);
             var instance = _StartTimeInstance ??= new NmSyncTrackTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _EndTimeOffset = -1;
+    internal static readonly LazySchema _EndTimeOffset = new(0xAECBDADFEAD1A94B);
     private NmSyncTrackTime_tImpl? _EndTimeInstance;
 
     public NmSyncTrackTime_t EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0xAECBDADFEAD1A94B);
             var instance = _EndTimeInstance ??= new NmSyncTrackTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndTimeOffset);
+            instance.DangerousSetHandle(_Handle + _EndTimeOffset.Value);
             return instance;
         }
     }

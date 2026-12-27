@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CRemapValueComponentUpdaterImpl : CAnimComponentUpdaterIm
 {
     public CRemapValueComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _ItemsOffset = -1;
+    internal static readonly LazySchema _ItemsOffset = new(0xA80D46C07A87EDAF);
 
     public ref CUtlVector<CRemapValueUpdateItem> Items
     {
         get
         {
-            if (_ItemsOffset == -1) _ItemsOffset = Schema.GetOffset(0xA80D46C07A87EDAF);
-            return ref _Handle.AsRef<CUtlVector<CRemapValueUpdateItem>>(_ItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<CRemapValueUpdateItem>>(_ItemsOffset.Value);
         }
     }
 

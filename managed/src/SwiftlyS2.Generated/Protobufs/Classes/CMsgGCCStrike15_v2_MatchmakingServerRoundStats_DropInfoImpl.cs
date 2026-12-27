@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_MatchmakingServerRoundStats_DropInfoImpl : Typ
     }
 
     public uint AccountMvp
-    { get => Accessor.GetUInt32("account_mvp"); set => Accessor.SetUInt32("account_mvp", value); }
-}
+    { get => Accessor.GetUInt32(1 /* account_mvp */); set => Accessor.SetUInt32(1 /* account_mvp */, value); }
+}

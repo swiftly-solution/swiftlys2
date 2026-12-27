@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CMixRemapVsndToImpulseResponseImpl : CMixPropertyBaseImpl
 {
     public CMixRemapVsndToImpulseResponseImpl(nint handle) : base(handle) { }
 
-    private static nint _PreDelayMSOffset = -1;
+    internal static readonly LazySchema _PreDelayMSOffset = new(0x1FA078174EFEC8E7);
 
     public ref float PreDelayMS
     {
         get
         {
-            if (_PreDelayMSOffset == -1) _PreDelayMSOffset = Schema.GetOffset(0x1FA078174EFEC8E7);
-            return ref _Handle.AsRef<float>(_PreDelayMSOffset);
+            return ref _Handle.AsRef<float>(_PreDelayMSOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmGraphDocStateNode__StateEvent_tImpl : SchemaClass, CNm
 {
     public CNmGraphDocStateNode__StateEvent_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xDC5E5FAE95066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xDC5E5FAE95066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _IsEntryOffset = -1;
+    internal static readonly LazySchema _IsEntryOffset = new(0xDC5E5FAE846CDB23);
 
     public ref bool IsEntry
     {
         get
         {
-            if (_IsEntryOffset == -1) _IsEntryOffset = Schema.GetOffset(0xDC5E5FAE846CDB23);
-            return ref _Handle.AsRef<bool>(_IsEntryOffset);
+            return ref _Handle.AsRef<bool>(_IsEntryOffset.Value);
         }
     }
-    private static nint _IsFullyInStateOffset = -1;
+    internal static readonly LazySchema _IsFullyInStateOffset = new(0xDC5E5FAE52773EC9);
 
     public ref bool IsFullyInState
     {
         get
         {
-            if (_IsFullyInStateOffset == -1) _IsFullyInStateOffset = Schema.GetOffset(0xDC5E5FAE52773EC9);
-            return ref _Handle.AsRef<bool>(_IsFullyInStateOffset);
+            return ref _Handle.AsRef<bool>(_IsFullyInStateOffset.Value);
         }
     }
-    private static nint _IsExitOffset = -1;
+    internal static readonly LazySchema _IsExitOffset = new(0xDC5E5FAE7D4AC7D5);
 
     public ref bool IsExit
     {
         get
         {
-            if (_IsExitOffset == -1) _IsExitOffset = Schema.GetOffset(0xDC5E5FAE7D4AC7D5);
-            return ref _Handle.AsRef<bool>(_IsExitOffset);
+            return ref _Handle.AsRef<bool>(_IsExitOffset.Value);
         }
     }
 

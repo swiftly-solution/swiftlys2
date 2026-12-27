@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CVMixToolEffectsListImpl : SchemaClass, CVMixToolEffectsL
 {
     public CVMixToolEffectsListImpl(nint handle) : base(handle) { }
 
-    private static nint _IsAutomaticDSPOffset = -1;
+    internal static readonly LazySchema _IsAutomaticDSPOffset = new(0xE053AACE97360A4B);
 
     public ref bool IsAutomaticDSP
     {
         get
         {
-            if (_IsAutomaticDSPOffset == -1) _IsAutomaticDSPOffset = Schema.GetOffset(0xE053AACE97360A4B);
-            return ref _Handle.AsRef<bool>(_IsAutomaticDSPOffset);
+            return ref _Handle.AsRef<bool>(_IsAutomaticDSPOffset.Value);
         }
     }
-    private static nint _ListOffset = -1;
+    internal static readonly LazySchema _ListOffset = new(0xE053AACECAD81C21);
 
     public ref CUtlVector<SchemaUntypedField> List
     {
         get
         {
-            if (_ListOffset == -1) _ListOffset = Schema.GetOffset(0xE053AACECAD81C21);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ListOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ListOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmGraphDocFloatControlParameterNodeImpl : CNmGraphDocCon
 {
     public CNmGraphDocFloatControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PreviewStartValueOffset = -1;
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0xB7657A5D3A841402);
 
     public ref float PreviewStartValue
     {
         get
         {
-            if (_PreviewStartValueOffset == -1) _PreviewStartValueOffset = Schema.GetOffset(0xB7657A5D3A841402);
-            return ref _Handle.AsRef<float>(_PreviewStartValueOffset);
+            return ref _Handle.AsRef<float>(_PreviewStartValueOffset.Value);
         }
     }
-    private static nint _PreviewMinOffset = -1;
+    internal static readonly LazySchema _PreviewMinOffset = new(0xB7657A5D75691551);
 
     public ref float PreviewMin
     {
         get
         {
-            if (_PreviewMinOffset == -1) _PreviewMinOffset = Schema.GetOffset(0xB7657A5D75691551);
-            return ref _Handle.AsRef<float>(_PreviewMinOffset);
+            return ref _Handle.AsRef<float>(_PreviewMinOffset.Value);
         }
     }
-    private static nint _PreviewMaxOffset = -1;
+    internal static readonly LazySchema _PreviewMaxOffset = new(0xB7657A5D877CB95F);
 
     public ref float PreviewMax
     {
         get
         {
-            if (_PreviewMaxOffset == -1) _PreviewMaxOffset = Schema.GetOffset(0xB7657A5D877CB95F);
-            return ref _Handle.AsRef<float>(_PreviewMaxOffset);
+            return ref _Handle.AsRef<float>(_PreviewMaxOffset.Value);
         }
     }
 

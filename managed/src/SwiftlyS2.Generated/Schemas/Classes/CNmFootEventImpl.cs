@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmFootEventImpl : CNmEventImpl, CNmFootEvent
 {
     public CNmFootEventImpl(nint handle) : base(handle) { }
 
-    private static nint _PhaseOffset = -1;
+    internal static readonly LazySchema _PhaseOffset = new(0x1F9E5CE14846D318);
 
     public ref NmFootPhase_t Phase
     {
         get
         {
-            if (_PhaseOffset == -1) _PhaseOffset = Schema.GetOffset(0x1F9E5CE14846D318);
-            return ref _Handle.AsRef<NmFootPhase_t>(_PhaseOffset);
+            return ref _Handle.AsRef<NmFootPhase_t>(_PhaseOffset.Value);
         }
     }
 

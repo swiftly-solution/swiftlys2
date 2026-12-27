@@ -18,26 +18,26 @@ internal class EventDecoyFiringImpl : GameEvent<EventDecoyFiring>, EventDecoyFir
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short EntityID
-    { get => (short)Accessor.GetInt32("entityid"); set => Accessor.SetInt32("entityid", value); }
+    { get => (short)Accessor.GetInt32(0x8C431576u /* entityid */); set => Accessor.SetInt32(0x8C431576u /* entityid */, value); }
 
     public float X
-    { get => Accessor.GetFloat("x"); set => Accessor.SetFloat("x", value); }
+    { get => Accessor.GetFloat(0xF38610FFu /* x */); set => Accessor.SetFloat(0xF38610FFu /* x */, value); }
 
     public float Y
-    { get => Accessor.GetFloat("y"); set => Accessor.SetFloat("y", value); }
+    { get => Accessor.GetFloat(0x3225AF29u /* y */); set => Accessor.SetFloat(0x3225AF29u /* y */, value); }
 
     public float Z
-    { get => Accessor.GetFloat("z"); set => Accessor.SetFloat("z", value); }
+    { get => Accessor.GetFloat(0x2BF4F9C5u /* z */); set => Accessor.SetFloat(0x2BF4F9C5u /* z */, value); }
 }

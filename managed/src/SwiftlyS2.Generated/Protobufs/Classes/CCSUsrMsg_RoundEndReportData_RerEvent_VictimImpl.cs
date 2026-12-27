@@ -13,15 +13,15 @@ internal class CCSUsrMsg_RoundEndReportData_RerEvent_VictimImpl : TypedProtobuf<
     }
 
     public int TeamNumber
-    { get => Accessor.GetInt32("team_number"); set => Accessor.SetInt32("team_number", value); }
+    { get => Accessor.GetInt32(1 /* team_number */); set => Accessor.SetInt32(1 /* team_number */, value); }
     public int Playerslot
-    { get => Accessor.GetInt32("playerslot"); set => Accessor.SetInt32("playerslot", value); }
+    { get => Accessor.GetInt32(2 /* playerslot */); set => Accessor.SetInt32(2 /* playerslot */, value); }
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(3 /* xuid */); set => Accessor.SetUInt64(3 /* xuid */, value); }
     public int Color
-    { get => Accessor.GetInt32("color"); set => Accessor.SetInt32("color", value); }
+    { get => Accessor.GetInt32(4 /* color */); set => Accessor.SetInt32(4 /* color */, value); }
     public bool IsBot
-    { get => Accessor.GetBool("is_bot"); set => Accessor.SetBool("is_bot", value); }
+    { get => Accessor.GetBool(5 /* is_bot */); set => Accessor.SetBool(5 /* is_bot */, value); }
     public bool IsDead
-    { get => Accessor.GetBool("is_dead"); set => Accessor.SetBool("is_dead", value); }
-}
+    { get => Accessor.GetBool(6 /* is_dead */); set => Accessor.SetBool(6 /* is_dead */, value); }
+}

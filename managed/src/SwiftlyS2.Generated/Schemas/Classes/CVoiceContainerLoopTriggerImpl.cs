@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,56 +17,51 @@ internal partial class CVoiceContainerLoopTriggerImpl : CVoiceContainerBaseImpl,
 {
     public CVoiceContainerLoopTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _RetriggerTimeMinOffset = -1;
+    internal static readonly LazySchema _RetriggerTimeMinOffset = new(0x1A1BEAFE6138381);
 
     public ref float RetriggerTimeMin
     {
         get
         {
-            if (_RetriggerTimeMinOffset == -1) _RetriggerTimeMinOffset = Schema.GetOffset(0x1A1BEAFE6138381);
-            return ref _Handle.AsRef<float>(_RetriggerTimeMinOffset);
+            return ref _Handle.AsRef<float>(_RetriggerTimeMinOffset.Value);
         }
     }
-    private static nint _RetriggerTimeMaxOffset = -1;
+    internal static readonly LazySchema _RetriggerTimeMaxOffset = new(0x1A1BEAFD828882F);
 
     public ref float RetriggerTimeMax
     {
         get
         {
-            if (_RetriggerTimeMaxOffset == -1) _RetriggerTimeMaxOffset = Schema.GetOffset(0x1A1BEAFD828882F);
-            return ref _Handle.AsRef<float>(_RetriggerTimeMaxOffset);
+            return ref _Handle.AsRef<float>(_RetriggerTimeMaxOffset.Value);
         }
     }
-    private static nint _FadeTimeOffset = -1;
+    internal static readonly LazySchema _FadeTimeOffset = new(0x1A1BEAF00BEDB08);
 
     public ref float FadeTime
     {
         get
         {
-            if (_FadeTimeOffset == -1) _FadeTimeOffset = Schema.GetOffset(0x1A1BEAF00BEDB08);
-            return ref _Handle.AsRef<float>(_FadeTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static nint _CrossFadeOffset = -1;
+    internal static readonly LazySchema _CrossFadeOffset = new(0x1A1BEAF64BEC665);
 
     public ref bool CrossFade
     {
         get
         {
-            if (_CrossFadeOffset == -1) _CrossFadeOffset = Schema.GetOffset(0x1A1BEAF64BEC665);
-            return ref _Handle.AsRef<bool>(_CrossFadeOffset);
+            return ref _Handle.AsRef<bool>(_CrossFadeOffset.Value);
         }
     }
-    private static nint _SoundOffset = -1;
+    internal static readonly LazySchema _SoundOffset = new(0x1A1BEAF4E1C4FB4);
     private CSoundContainerReferenceImpl? _SoundInstance;
 
     public CSoundContainerReference Sound
     {
         get
         {
-            if (_SoundOffset == -1) _SoundOffset = Schema.GetOffset(0x1A1BEAF4E1C4FB4);
             var instance = _SoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundOffset);
+            instance.DangerousSetHandle(_Handle + _SoundOffset.Value);
             return instance;
         }
     }

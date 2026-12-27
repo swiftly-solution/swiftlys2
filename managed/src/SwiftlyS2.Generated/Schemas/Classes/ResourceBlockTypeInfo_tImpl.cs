@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,48 @@ internal partial class ResourceBlockTypeInfo_tImpl : SchemaClass, ResourceBlockT
 {
     public ResourceBlockTypeInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EncodingOffset = -1;
+    internal static readonly LazySchema _EncodingOffset = new(0x6282D1B127D47E70);
 
     public ref ResourceDataEncodingType_t Encoding
     {
         get
         {
-            if (_EncodingOffset == -1) _EncodingOffset = Schema.GetOffset(0x6282D1B127D47E70);
-            return ref _Handle.AsRef<ResourceDataEncodingType_t>(_EncodingOffset);
+            return ref _Handle.AsRef<ResourceDataEncodingType_t>(_EncodingOffset.Value);
         }
     }
-    private static nint _BlockIDOffset = -1;
+    internal static readonly LazySchema _BlockIDOffset = new(0x6282D1B141B8F12F);
 
     public string BlockID
     {
         get
         {
-            if (_BlockIDOffset == -1) _BlockIDOffset = Schema.GetOffset(0x6282D1B141B8F12F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BlockIDOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BlockIDOffset.Value));
         }
         set
         {
-            if (_BlockIDOffset == -1) _BlockIDOffset = Schema.GetOffset(0x6282D1B141B8F12F);
-            Schema.SetCUtlString(_Handle, _BlockIDOffset, value);
+            Schema.SetCUtlString(_Handle, _BlockIDOffset.Value, value);
         }
     }
-    private static nint _IntrospectedRootStructOffset = -1;
+    internal static readonly LazySchema _IntrospectedRootStructOffset = new(0x6282D1B19186D3DE);
 
     public string IntrospectedRootStruct
     {
         get
         {
-            if (_IntrospectedRootStructOffset == -1) _IntrospectedRootStructOffset = Schema.GetOffset(0x6282D1B19186D3DE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_IntrospectedRootStructOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_IntrospectedRootStructOffset.Value));
         }
         set
         {
-            if (_IntrospectedRootStructOffset == -1) _IntrospectedRootStructOffset = Schema.GetOffset(0x6282D1B19186D3DE);
-            Schema.SetCUtlString(_Handle, _IntrospectedRootStructOffset, value);
+            Schema.SetCUtlString(_Handle, _IntrospectedRootStructOffset.Value, value);
         }
     }
-    private static nint _ResourceVersionOffset = -1;
+    internal static readonly LazySchema _ResourceVersionOffset = new(0x6282D1B1E4B0EF27);
 
     public ref int ResourceVersion
     {
         get
         {
-            if (_ResourceVersionOffset == -1) _ResourceVersionOffset = Schema.GetOffset(0x6282D1B1E4B0EF27);
-            return ref _Handle.AsRef<int>(_ResourceVersionOffset);
+            return ref _Handle.AsRef<int>(_ResourceVersionOffset.Value);
         }
     }
 

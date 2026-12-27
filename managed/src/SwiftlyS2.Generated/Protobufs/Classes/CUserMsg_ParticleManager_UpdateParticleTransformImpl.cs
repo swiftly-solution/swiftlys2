@@ -13,11 +13,11 @@ internal class CUserMsg_ParticleManager_UpdateParticleTransformImpl : TypedProto
     }
 
     public int ControlPoint
-    { get => Accessor.GetInt32("control_point"); set => Accessor.SetInt32("control_point", value); }
+    { get => Accessor.GetInt32(1 /* control_point */); set => Accessor.SetInt32(1 /* control_point */, value); }
     public Vector Position
-    { get => Accessor.GetVector("position"); set => Accessor.SetVector("position", value); }
+    { get => Accessor.GetVector(2 /* position */); set => Accessor.SetVector(2 /* position */, value); }
     public CMsgQuaternion Orientation
-    { get => new CMsgQuaternionImpl(NativeNetMessages.GetNestedMessage(Address, "orientation"), false); }
+    { get => new CMsgQuaternionImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* orientation */), false); }
     public float InterpolationInterval
-    { get => Accessor.GetFloat("interpolation_interval"); set => Accessor.SetFloat("interpolation_interval", value); }
-}
+    { get => Accessor.GetFloat(4 /* interpolation_interval */); set => Accessor.SetFloat(4 /* interpolation_interval */, value); }
+}

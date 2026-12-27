@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class C_INIT_RandomModelSequenceImpl : CParticleFunctionInitial
 {
     public C_INIT_RandomModelSequenceImpl(nint handle) : base(handle) { }
 
-    private static nint _ActivityNameOffset = -1;
+    internal static readonly LazySchema _ActivityNameOffset = new(0x2F450DC3BF0C5087);
 
     public string ActivityName
     {
         get
         {
-            if (_ActivityNameOffset == -1) _ActivityNameOffset = Schema.GetOffset(0x2F450DC3BF0C5087);
-            return Schema.GetString(_Handle + _ActivityNameOffset);
+            return Schema.GetString(_Handle + _ActivityNameOffset.Value);
         }
         set
         {
-            if (_ActivityNameOffset == -1) _ActivityNameOffset = Schema.GetOffset(0x2F450DC3BF0C5087);
-            Schema.SetFixedString(_Handle, _ActivityNameOffset, value, 256);
+            Schema.SetFixedString(_Handle, _ActivityNameOffset.Value, value, 256);
         }
     }
-    private static nint _SequenceNameOffset = -1;
+    internal static readonly LazySchema _SequenceNameOffset = new(0x2F450DC3A270F66B);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x2F450DC3A270F66B);
-            return Schema.GetString(_Handle + _SequenceNameOffset);
+            return Schema.GetString(_Handle + _SequenceNameOffset.Value);
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x2F450DC3A270F66B);
-            Schema.SetFixedString(_Handle, _SequenceNameOffset, value, 256);
+            Schema.SetFixedString(_Handle, _SequenceNameOffset.Value, value, 256);
         }
     }
-    private static nint _ModelOffset = -1;
+    internal static readonly LazySchema _ModelOffset = new(0x2F450DC3E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
         get
         {
-            if (_ModelOffset == -1) _ModelOffset = Schema.GetOffset(0x2F450DC3E100C814);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
 

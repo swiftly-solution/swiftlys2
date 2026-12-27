@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class RnCompoundTree_tImpl : SchemaClass, RnCompoundTree_t
 {
     public RnCompoundTree_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodesOffset = -1;
+    internal static readonly LazySchema _NodesOffset = new(0xAFA9C34BEBA045DA);
 
     public ref CUtlLeanVector<RnCompoundTreeNode_t, int> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0xAFA9C34BEBA045DA);
-            return ref _Handle.AsRef<CUtlLeanVector<RnCompoundTreeNode_t, int>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<RnCompoundTreeNode_t, int>>(_NodesOffset.Value);
         }
     }
-    private static nint _StartIterationIndexOffset = -1;
+    internal static readonly LazySchema _StartIterationIndexOffset = new(0xAFA9C34BA37E88C6);
 
     public ref uint StartIterationIndex
     {
         get
         {
-            if (_StartIterationIndexOffset == -1) _StartIterationIndexOffset = Schema.GetOffset(0xAFA9C34BA37E88C6);
-            return ref _Handle.AsRef<uint>(_StartIterationIndexOffset);
+            return ref _Handle.AsRef<uint>(_StartIterationIndexOffset.Value);
         }
     }
 

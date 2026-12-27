@@ -13,5 +13,5 @@ internal class CCSUsrMsg_ClientInfoImpl : NetMessage<CCSUsrMsg_ClientInfo>, CCSU
     }
 
     public int Dummy
-    { get => Accessor.GetInt32("dummy"); set => Accessor.SetInt32("dummy", value); }
-}
+    { get => Accessor.GetInt32(1 /* dummy */); set => Accessor.SetInt32(1 /* dummy */, value); }
+}

@@ -13,43 +13,43 @@ internal class CMsgSource2PlayStatsPackedRecordListImpl : TypedProtobuf<CMsgSour
     }
 
     public string RecordName
-    { get => Accessor.GetString("record_name"); set => Accessor.SetString("record_name", value); }
+    { get => Accessor.GetString(1 /* record_name */); set => Accessor.SetString(1 /* record_name */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList_FieldDef> FieldDefs
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList_FieldDef>(Accessor, "field_defs"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList_FieldDef>(Accessor, 2 /* field_defs */); }
     public uint RecordCount
-    { get => Accessor.GetUInt32("record_count"); set => Accessor.SetUInt32("record_count", value); }
+    { get => Accessor.GetUInt32(3 /* record_count */); set => Accessor.SetUInt32(3 /* record_count */, value); }
     public IProtobufRepeatedFieldValueType<ulong> Uint64Vals
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "uint64_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 4 /* uint64_vals */); }
     public IProtobufRepeatedFieldValueType<uint> Uint32Vals
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "uint32_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 5 /* uint32_vals */); }
     public IProtobufRepeatedFieldValueType<uint> Uint16Vals
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "uint16_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 6 /* uint16_vals */); }
     public IProtobufRepeatedFieldValueType<uint> Uint8Vals
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "uint8_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 7 /* uint8_vals */); }
     public IProtobufRepeatedFieldValueType<long> Int64Vals
-    { get => new ProtobufRepeatedFieldValueType<long>(Accessor, "int64_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<long>(Accessor, 8 /* int64_vals */); }
     public IProtobufRepeatedFieldValueType<int> Int32Vals
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "int32_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 9 /* int32_vals */); }
     public IProtobufRepeatedFieldValueType<int> Int16Vals
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "int16_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 10 /* int16_vals */); }
     public IProtobufRepeatedFieldValueType<int> Int8Vals
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "int8_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 11 /* int8_vals */); }
     public IProtobufRepeatedFieldValueType<double> Float64Vals
-    { get => new ProtobufRepeatedFieldValueType<double>(Accessor, "float64_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<double>(Accessor, 12 /* float64_vals */); }
     public IProtobufRepeatedFieldValueType<float> Float32Vals
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, "float32_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 13 /* float32_vals */); }
     public IProtobufRepeatedFieldValueType<bool> BoolVals
-    { get => new ProtobufRepeatedFieldValueType<bool>(Accessor, "bool_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<bool>(Accessor, 14 /* bool_vals */); }
     public IProtobufRepeatedFieldValueType<string> StringVals
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "string_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 15 /* string_vals */); }
     public IProtobufRepeatedFieldValueType<string> LowCardinalityStringVals
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "low_cardinality_string_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 16 /* low_cardinality_string_vals */); }
     public IProtobufRepeatedFieldValueType<uint> UtcdatetimeVals
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "utcdatetime_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 17 /* utcdatetime_vals */); }
     public IProtobufRepeatedFieldValueType<ulong> SteamidtrustbucketVals
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "steamidtrustbucket_vals"); }
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 18 /* steamidtrustbucket_vals */); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList_SteamIDList> TrustbucketVals
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList_SteamIDList>(Accessor, "trustbucket_vals"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList_SteamIDList>(Accessor, 19 /* trustbucket_vals */); }
     public IProtobufRepeatedFieldValueType<ulong> SteamidVals
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "steamid_vals"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 20 /* steamid_vals */); }
+}

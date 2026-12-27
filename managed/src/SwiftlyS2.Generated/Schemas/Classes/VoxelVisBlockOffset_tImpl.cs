@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class VoxelVisBlockOffset_tImpl : SchemaClass, VoxelVisBlockOff
 {
     public VoxelVisBlockOffset_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0x17D2B49827734C8E);
 
     public ref uint Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0x17D2B49827734C8E);
-            return ref _Handle.AsRef<uint>(_OffsetOffset);
+            return ref _Handle.AsRef<uint>(_OffsetOffset.Value);
         }
     }
-    private static nint _ElementCountOffset = -1;
+    internal static readonly LazySchema _ElementCountOffset = new(0x17D2B49851A2EF12);
 
     public ref uint ElementCount
     {
         get
         {
-            if (_ElementCountOffset == -1) _ElementCountOffset = Schema.GetOffset(0x17D2B49851A2EF12);
-            return ref _Handle.AsRef<uint>(_ElementCountOffset);
+            return ref _Handle.AsRef<uint>(_ElementCountOffset.Value);
         }
     }
 

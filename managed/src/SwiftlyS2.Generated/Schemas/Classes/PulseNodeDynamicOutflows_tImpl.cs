@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class PulseNodeDynamicOutflows_tImpl : SchemaClass, PulseNodeDy
 {
     public PulseNodeDynamicOutflows_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OutflowsOffset = -1;
+    internal static readonly LazySchema _OutflowsOffset = new(0x3F600DF58F0AFDF8);
 
     public ref CUtlVector<PulseNodeDynamicOutflows_t__DynamicOutflow_t> Outflows
     {
         get
         {
-            if (_OutflowsOffset == -1) _OutflowsOffset = Schema.GetOffset(0x3F600DF58F0AFDF8);
-            return ref _Handle.AsRef<CUtlVector<PulseNodeDynamicOutflows_t__DynamicOutflow_t>>(_OutflowsOffset);
+            return ref _Handle.AsRef<CUtlVector<PulseNodeDynamicOutflows_t__DynamicOutflow_t>>(_OutflowsOffset.Value);
         }
     }
 

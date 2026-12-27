@@ -1,5 +1,4 @@
 using SwiftlyS2.Core.EntitySystem;
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Memory;
 using SwiftlyS2.Shared.Misc;
@@ -33,15 +32,6 @@ internal static partial class GameHooksPublisher
                         OtherEntity = otherEntity
                     }
                 };
-
-                if (EventPublisher.ListensToEntityStartTouch)
-                {
-                    using var ev = new OnEntityStartTouchEvent {
-                        Entity = preCtx.Params.Entity,
-                        OtherEntity = preCtx.Params.OtherEntity
-                    };
-                    EventPublisher.InvokeOnEntityStartTouch(ev);
-                }
 
                 InvokeStartTouchPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return nint.Zero;
@@ -95,15 +85,6 @@ internal static partial class GameHooksPublisher
                     }
                 };
 
-                if (EventPublisher.ListensToEntityTouch)
-                {
-                    using var ev = new OnEntityTouchEvent {
-                        Entity = preCtx.Params.Entity,
-                        OtherEntity = preCtx.Params.OtherEntity
-                    };
-                    EventPublisher.InvokeOnEntityTouch(ev);
-                }
-
                 InvokeTouchPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return nint.Zero;
 
@@ -155,15 +136,6 @@ internal static partial class GameHooksPublisher
                         OtherEntity = otherEntity
                     }
                 };
-
-                if (EventPublisher.ListensToEntityEndTouch)
-                {
-                    using var ev = new OnEntityEndTouchEvent {
-                        Entity = preCtx.Params.Entity,
-                        OtherEntity = preCtx.Params.OtherEntity
-                    };
-                    EventPublisher.InvokeOnEntityEndTouch(ev);
-                }
 
                 InvokeEndTouchPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return nint.Zero;

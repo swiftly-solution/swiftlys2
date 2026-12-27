@@ -18,5 +18,5 @@ internal class EventPlayerStatsUpdatedImpl : GameEvent<EventPlayerStatsUpdated>,
     }
 
     public bool ForceUpload
-    { get => Accessor.GetBool("forceupload"); set => Accessor.SetBool("forceupload", value); }
+    { get => Accessor.GetBool(0x73EC9DE3u /* forceupload */); set => Accessor.SetBool(0x73EC9DE3u /* forceupload */, value); }
 }

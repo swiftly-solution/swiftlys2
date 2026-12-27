@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CTestPulseIO__FloatStringArgs_tImpl : SchemaClass, CTestP
 {
     public CTestPulseIO__FloatStringArgs_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OutFloatOffset = -1;
+    internal static readonly LazySchema _OutFloatOffset = new(0xA77E2E5078AD32D9);
 
     public ref float OutFloat
     {
         get
         {
-            if (_OutFloatOffset == -1) _OutFloatOffset = Schema.GetOffset(0xA77E2E5078AD32D9);
-            return ref _Handle.AsRef<float>(_OutFloatOffset);
+            return ref _Handle.AsRef<float>(_OutFloatOffset.Value);
         }
     }
-    private static nint _StrOutStringOffset = -1;
+    internal static readonly LazySchema _StrOutStringOffset = new(0xA77E2E5098D585D5);
 
     public string StrOutString
     {
         get
         {
-            if (_StrOutStringOffset == -1) _StrOutStringOffset = Schema.GetOffset(0xA77E2E5098D585D5);
-            return Schema.GetString(_Handle.Read<nint>(_StrOutStringOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrOutStringOffset.Value));
         }
         set
         {
-            if (_StrOutStringOffset == -1) _StrOutStringOffset = Schema.GetOffset(0xA77E2E5098D585D5);
-            Schema.SetString(_Handle, _StrOutStringOffset, value);
+            Schema.SetString(_Handle, _StrOutStringOffset.Value, value);
         }
     }
 

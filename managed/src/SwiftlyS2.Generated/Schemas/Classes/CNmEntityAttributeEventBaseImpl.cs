@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CNmEntityAttributeEventBaseImpl : CNmEventImpl, CNmEntity
 {
     public CNmEntityAttributeEventBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0x92D29AE9FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x92D29AE9FA08A9E8);
-            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset);
+            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static nint _AttributeNameOffset = -1;
+    internal static readonly LazySchema _AttributeNameOffset = new(0x92D29AE99168F02C);
 
     public string AttributeName
     {
         get
         {
-            if (_AttributeNameOffset == -1) _AttributeNameOffset = Schema.GetOffset(0x92D29AE99168F02C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttributeNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttributeNameOffset.Value));
         }
         set
         {
-            if (_AttributeNameOffset == -1) _AttributeNameOffset = Schema.GetOffset(0x92D29AE99168F02C);
-            Schema.SetCUtlString(_Handle, _AttributeNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
 

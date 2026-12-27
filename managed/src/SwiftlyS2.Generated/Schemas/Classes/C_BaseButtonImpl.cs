@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class C_BaseButtonImpl : C_BaseToggleImpl, C_BaseButton
 {
     public C_BaseButtonImpl(nint handle) : base(handle) { }
 
-    private static nint _GlowEntityOffset = -1;
+    internal static readonly LazySchema _GlowEntityOffset = new(0xCD6BF32235C883E7);
 
     public ref CHandle<C_BaseModelEntity> GlowEntity
     {
         get
         {
-            if (_GlowEntityOffset == -1) _GlowEntityOffset = Schema.GetOffset(0xCD6BF32235C883E7);
-            return ref _Handle.AsRef<CHandle<C_BaseModelEntity>>(_GlowEntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseModelEntity>>(_GlowEntityOffset.Value);
         }
     }
-    private static nint _UsableOffset = -1;
+    internal static readonly LazySchema _UsableOffset = new(0xCD6BF32244B8E369);
 
     public ref bool Usable
     {
         get
         {
-            if (_UsableOffset == -1) _UsableOffset = Schema.GetOffset(0xCD6BF32244B8E369);
-            return ref _Handle.AsRef<bool>(_UsableOffset);
+            return ref _Handle.AsRef<bool>(_UsableOffset.Value);
         }
     }
-    private static nint _DisplayTextOffset = -1;
+    internal static readonly LazySchema _DisplayTextOffset = new(0xCD6BF322DE5320C5);
 
     public string DisplayText
     {
         get
         {
-            if (_DisplayTextOffset == -1) _DisplayTextOffset = Schema.GetOffset(0xCD6BF322DE5320C5);
-            return Schema.GetString(_Handle.Read<nint>(_DisplayTextOffset));
+            return Schema.GetString(_Handle.Read<nint>(_DisplayTextOffset.Value));
         }
         set
         {
-            if (_DisplayTextOffset == -1) _DisplayTextOffset = Schema.GetOffset(0xCD6BF322DE5320C5);
-            Schema.SetString(_Handle, _DisplayTextOffset, value);
+            Schema.SetString(_Handle, _DisplayTextOffset.Value, value);
         }
     }
 

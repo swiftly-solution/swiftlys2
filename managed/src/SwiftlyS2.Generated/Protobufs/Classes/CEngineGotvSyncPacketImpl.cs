@@ -13,23 +13,23 @@ internal class CEngineGotvSyncPacketImpl : TypedProtobuf<CEngineGotvSyncPacket>,
     }
 
     public ulong MatchId
-    { get => Accessor.GetUInt64("match_id"); set => Accessor.SetUInt64("match_id", value); }
+    { get => Accessor.GetUInt64(1 /* match_id */); set => Accessor.SetUInt64(1 /* match_id */, value); }
     public uint InstanceId
-    { get => Accessor.GetUInt32("instance_id"); set => Accessor.SetUInt32("instance_id", value); }
+    { get => Accessor.GetUInt32(2 /* instance_id */); set => Accessor.SetUInt32(2 /* instance_id */, value); }
     public uint Signupfragment
-    { get => Accessor.GetUInt32("signupfragment"); set => Accessor.SetUInt32("signupfragment", value); }
+    { get => Accessor.GetUInt32(3 /* signupfragment */); set => Accessor.SetUInt32(3 /* signupfragment */, value); }
     public uint Currentfragment
-    { get => Accessor.GetUInt32("currentfragment"); set => Accessor.SetUInt32("currentfragment", value); }
+    { get => Accessor.GetUInt32(4 /* currentfragment */); set => Accessor.SetUInt32(4 /* currentfragment */, value); }
     public float Tickrate
-    { get => Accessor.GetFloat("tickrate"); set => Accessor.SetFloat("tickrate", value); }
+    { get => Accessor.GetFloat(5 /* tickrate */); set => Accessor.SetFloat(5 /* tickrate */, value); }
     public uint Tick
-    { get => Accessor.GetUInt32("tick"); set => Accessor.SetUInt32("tick", value); }
+    { get => Accessor.GetUInt32(6 /* tick */); set => Accessor.SetUInt32(6 /* tick */, value); }
     public float Rtdelay
-    { get => Accessor.GetFloat("rtdelay"); set => Accessor.SetFloat("rtdelay", value); }
+    { get => Accessor.GetFloat(8 /* rtdelay */); set => Accessor.SetFloat(8 /* rtdelay */, value); }
     public float Rcvage
-    { get => Accessor.GetFloat("rcvage"); set => Accessor.SetFloat("rcvage", value); }
+    { get => Accessor.GetFloat(9 /* rcvage */); set => Accessor.SetFloat(9 /* rcvage */, value); }
     public float KeyframeInterval
-    { get => Accessor.GetFloat("keyframe_interval"); set => Accessor.SetFloat("keyframe_interval", value); }
+    { get => Accessor.GetFloat(10 /* keyframe_interval */); set => Accessor.SetFloat(10 /* keyframe_interval */, value); }
     public uint Cdndelay
-    { get => Accessor.GetUInt32("cdndelay"); set => Accessor.SetUInt32("cdndelay", value); }
-}
+    { get => Accessor.GetUInt32(11 /* cdndelay */); set => Accessor.SetUInt32(11 /* cdndelay */, value); }
+}

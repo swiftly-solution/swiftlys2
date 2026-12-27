@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,193 +17,172 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
 {
     public CAnimGraphDoc_TwoBoneIKNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0xFC2D3A7E1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0xFC2D3A7E1F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _IkChainNameOffset = -1;
+    internal static readonly LazySchema _IkChainNameOffset = new(0xFC2D3A7E50E152ED);
 
     public string IkChainName
     {
         get
         {
-            if (_IkChainNameOffset == -1) _IkChainNameOffset = Schema.GetOffset(0xFC2D3A7E50E152ED);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_IkChainNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_IkChainNameOffset.Value));
         }
         set
         {
-            if (_IkChainNameOffset == -1) _IkChainNameOffset = Schema.GetOffset(0xFC2D3A7E50E152ED);
-            Schema.SetCUtlString(_Handle, _IkChainNameOffset, value);
+            Schema.SetCUtlString(_Handle, _IkChainNameOffset.Value, value);
         }
     }
-    private static nint _AutoDetectHingeAxisOffset = -1;
+    internal static readonly LazySchema _AutoDetectHingeAxisOffset = new(0xFC2D3A7E1393C829);
 
     public ref bool AutoDetectHingeAxis
     {
         get
         {
-            if (_AutoDetectHingeAxisOffset == -1) _AutoDetectHingeAxisOffset = Schema.GetOffset(0xFC2D3A7E1393C829);
-            return ref _Handle.AsRef<bool>(_AutoDetectHingeAxisOffset);
+            return ref _Handle.AsRef<bool>(_AutoDetectHingeAxisOffset.Value);
         }
     }
-    private static nint _EndEffectorTypeOffset = -1;
+    internal static readonly LazySchema _EndEffectorTypeOffset = new(0xFC2D3A7E687CB4CE);
 
     public ref IkEndEffectorType EndEffectorType
     {
         get
         {
-            if (_EndEffectorTypeOffset == -1) _EndEffectorTypeOffset = Schema.GetOffset(0xFC2D3A7E687CB4CE);
-            return ref _Handle.AsRef<IkEndEffectorType>(_EndEffectorTypeOffset);
+            return ref _Handle.AsRef<IkEndEffectorType>(_EndEffectorTypeOffset.Value);
         }
     }
-    private static nint _EndEffectorAttachmentNameOffset = -1;
+    internal static readonly LazySchema _EndEffectorAttachmentNameOffset = new(0xFC2D3A7EFDA52480);
 
     public string EndEffectorAttachmentName
     {
         get
         {
-            if (_EndEffectorAttachmentNameOffset == -1) _EndEffectorAttachmentNameOffset = Schema.GetOffset(0xFC2D3A7EFDA52480);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EndEffectorAttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EndEffectorAttachmentNameOffset.Value));
         }
         set
         {
-            if (_EndEffectorAttachmentNameOffset == -1) _EndEffectorAttachmentNameOffset = Schema.GetOffset(0xFC2D3A7EFDA52480);
-            Schema.SetCUtlString(_Handle, _EndEffectorAttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EndEffectorAttachmentNameOffset.Value, value);
         }
     }
-    private static nint _TargetTypeOffset = -1;
+    internal static readonly LazySchema _TargetTypeOffset = new(0xFC2D3A7E13C167A0);
 
     public ref IkTargetType TargetType
     {
         get
         {
-            if (_TargetTypeOffset == -1) _TargetTypeOffset = Schema.GetOffset(0xFC2D3A7E13C167A0);
-            return ref _Handle.AsRef<IkTargetType>(_TargetTypeOffset);
+            return ref _Handle.AsRef<IkTargetType>(_TargetTypeOffset.Value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    internal static readonly LazySchema _AttachmentNameOffset = new(0xFC2D3A7E295DA9CB);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0xFC2D3A7E295DA9CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0xFC2D3A7E295DA9CB);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _TargetBoneNameOffset = -1;
+    internal static readonly LazySchema _TargetBoneNameOffset = new(0xFC2D3A7EAF85A2D5);
 
     public string TargetBoneName
     {
         get
         {
-            if (_TargetBoneNameOffset == -1) _TargetBoneNameOffset = Schema.GetOffset(0xFC2D3A7EAF85A2D5);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetBoneNameOffset.Value));
         }
         set
         {
-            if (_TargetBoneNameOffset == -1) _TargetBoneNameOffset = Schema.GetOffset(0xFC2D3A7EAF85A2D5);
-            Schema.SetCUtlString(_Handle, _TargetBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _TargetBoneNameOffset.Value, value);
         }
     }
-    private static nint _TargetParamNameOffset = -1;
+    internal static readonly LazySchema _TargetParamNameOffset = new(0xFC2D3A7EBF8E8ED2);
 
     public string TargetParamName
     {
         get
         {
-            if (_TargetParamNameOffset == -1) _TargetParamNameOffset = Schema.GetOffset(0xFC2D3A7EBF8E8ED2);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetParamNameOffset.Value));
         }
         set
         {
-            if (_TargetParamNameOffset == -1) _TargetParamNameOffset = Schema.GetOffset(0xFC2D3A7EBF8E8ED2);
-            Schema.SetCUtlString(_Handle, _TargetParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _TargetParamNameOffset.Value, value);
         }
     }
-    private static nint _TargetParamOffset = -1;
+    internal static readonly LazySchema _TargetParamOffset = new(0xFC2D3A7E012FF719);
     private AnimParamIDImpl? _TargetParamInstance;
 
     public AnimParamID TargetParam
     {
         get
         {
-            if (_TargetParamOffset == -1) _TargetParamOffset = Schema.GetOffset(0xFC2D3A7E012FF719);
             var instance = _TargetParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetParamOffset);
+            instance.DangerousSetHandle(_Handle + _TargetParamOffset.Value);
             return instance;
         }
     }
-    private static nint _MatchTargetOrientationOffset = -1;
+    internal static readonly LazySchema _MatchTargetOrientationOffset = new(0xFC2D3A7E42E0C3DB);
 
     public ref bool MatchTargetOrientation
     {
         get
         {
-            if (_MatchTargetOrientationOffset == -1) _MatchTargetOrientationOffset = Schema.GetOffset(0xFC2D3A7E42E0C3DB);
-            return ref _Handle.AsRef<bool>(_MatchTargetOrientationOffset);
+            return ref _Handle.AsRef<bool>(_MatchTargetOrientationOffset.Value);
         }
     }
-    private static nint _RotationParamNameOffset = -1;
+    internal static readonly LazySchema _RotationParamNameOffset = new(0xFC2D3A7E6A009A07);
 
     public string RotationParamName
     {
         get
         {
-            if (_RotationParamNameOffset == -1) _RotationParamNameOffset = Schema.GetOffset(0xFC2D3A7E6A009A07);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_RotationParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_RotationParamNameOffset.Value));
         }
         set
         {
-            if (_RotationParamNameOffset == -1) _RotationParamNameOffset = Schema.GetOffset(0xFC2D3A7E6A009A07);
-            Schema.SetCUtlString(_Handle, _RotationParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _RotationParamNameOffset.Value, value);
         }
     }
-    private static nint _RotationParamOffset = -1;
+    internal static readonly LazySchema _RotationParamOffset = new(0xFC2D3A7E489D30EC);
     private AnimParamIDImpl? _RotationParamInstance;
 
     public AnimParamID RotationParam
     {
         get
         {
-            if (_RotationParamOffset == -1) _RotationParamOffset = Schema.GetOffset(0xFC2D3A7E489D30EC);
             var instance = _RotationParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _RotationParamOffset);
+            instance.DangerousSetHandle(_Handle + _RotationParamOffset.Value);
             return instance;
         }
     }
-    private static nint _ConstrainTwistOffset = -1;
+    internal static readonly LazySchema _ConstrainTwistOffset = new(0xFC2D3A7EDB3DB7ED);
 
     public ref bool ConstrainTwist
     {
         get
         {
-            if (_ConstrainTwistOffset == -1) _ConstrainTwistOffset = Schema.GetOffset(0xFC2D3A7EDB3DB7ED);
-            return ref _Handle.AsRef<bool>(_ConstrainTwistOffset);
+            return ref _Handle.AsRef<bool>(_ConstrainTwistOffset.Value);
         }
     }
-    private static nint _MaxTwistOffset = -1;
+    internal static readonly LazySchema _MaxTwistOffset = new(0xFC2D3A7EA898EE6E);
 
     public ref float MaxTwist
     {
         get
         {
-            if (_MaxTwistOffset == -1) _MaxTwistOffset = Schema.GetOffset(0xFC2D3A7EA898EE6E);
-            return ref _Handle.AsRef<float>(_MaxTwistOffset);
+            return ref _Handle.AsRef<float>(_MaxTwistOffset.Value);
         }
     }
 

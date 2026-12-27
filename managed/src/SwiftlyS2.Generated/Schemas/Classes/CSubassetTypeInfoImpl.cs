@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CSubassetTypeInfoImpl : SchemaClass, CSubassetTypeInfo
 {
     public CSubassetTypeInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _FollowReferencesOffset = -1;
+    internal static readonly LazySchema _FollowReferencesOffset = new(0x3F92DA146F6EB35A);
 
     public ref bool FollowReferences
     {
         get
         {
-            if (_FollowReferencesOffset == -1) _FollowReferencesOffset = Schema.GetOffset(0x3F92DA146F6EB35A);
-            return ref _Handle.AsRef<bool>(_FollowReferencesOffset);
+            return ref _Handle.AsRef<bool>(_FollowReferencesOffset.Value);
         }
     }
-    private static nint _AllowDefinitionsOffset = -1;
+    internal static readonly LazySchema _AllowDefinitionsOffset = new(0x3F92DA14C74D6030);
 
     public ref bool AllowDefinitions
     {
         get
         {
-            if (_AllowDefinitionsOffset == -1) _AllowDefinitionsOffset = Schema.GetOffset(0x3F92DA14C74D6030);
-            return ref _Handle.AsRef<bool>(_AllowDefinitionsOffset);
+            return ref _Handle.AsRef<bool>(_AllowDefinitionsOffset.Value);
         }
     }
-    private static nint _AllowReferencesOffset = -1;
+    internal static readonly LazySchema _AllowReferencesOffset = new(0x3F92DA149BE87EDC);
 
     public ref bool AllowReferences
     {
         get
         {
-            if (_AllowReferencesOffset == -1) _AllowReferencesOffset = Schema.GetOffset(0x3F92DA149BE87EDC);
-            return ref _Handle.AsRef<bool>(_AllowReferencesOffset);
+            return ref _Handle.AsRef<bool>(_AllowReferencesOffset.Value);
         }
     }
 

@@ -34,13 +34,6 @@ int32_t Bridge_SDK_Schema_GetOffset(uint64_t uHash)
     return g_SDKSchema.GetOffset(uHash);
 }
 
-void* Bridge_SDK_Schema_GetVData(void* pEntity)
-{
-    PROFILE_FUNCTION();
-
-    return g_SDKSchema.GetVData(pEntity);
-}
-
 void* Bridge_SDK_Schema_GetDatamapFunction(const char* className, const char* functionName)
 {
     PROFILE_FUNCTION();
@@ -50,5 +43,4 @@ void* Bridge_SDK_Schema_GetDatamapFunction(const char* className, const char* fu
 
 DEFINE_NATIVE("Schema.SetStateChanged", Bridge_SDK_Schema_SetStateChanged);
 DEFINE_NATIVE("Schema.GetOffset", Bridge_SDK_Schema_GetOffset);
-DEFINE_NATIVE("Schema.GetVData", Bridge_SDK_Schema_GetVData);
 DEFINE_NATIVE("Schema.GetDatamapFunction", Bridge_SDK_Schema_GetDatamapFunction);

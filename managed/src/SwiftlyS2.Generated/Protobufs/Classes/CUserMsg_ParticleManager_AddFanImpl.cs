@@ -13,39 +13,39 @@ internal class CUserMsg_ParticleManager_AddFanImpl : TypedProtobuf<CUserMsg_Part
     }
 
     public bool Active
-    { get => Accessor.GetBool("active"); set => Accessor.SetBool("active", value); }
+    { get => Accessor.GetBool(1 /* active */); set => Accessor.SetBool(1 /* active */, value); }
     public Vector BoundsMins
-    { get => Accessor.GetVector("bounds_mins"); set => Accessor.SetVector("bounds_mins", value); }
+    { get => Accessor.GetVector(2 /* bounds_mins */); set => Accessor.SetVector(2 /* bounds_mins */, value); }
     public Vector BoundsMaxs
-    { get => Accessor.GetVector("bounds_maxs"); set => Accessor.SetVector("bounds_maxs", value); }
+    { get => Accessor.GetVector(3 /* bounds_maxs */); set => Accessor.SetVector(3 /* bounds_maxs */, value); }
     public Vector FanOrigin
-    { get => Accessor.GetVector("fan_origin"); set => Accessor.SetVector("fan_origin", value); }
+    { get => Accessor.GetVector(4 /* fan_origin */); set => Accessor.SetVector(4 /* fan_origin */, value); }
     public Vector FanOriginOffset
-    { get => Accessor.GetVector("fan_origin_offset"); set => Accessor.SetVector("fan_origin_offset", value); }
+    { get => Accessor.GetVector(5 /* fan_origin_offset */); set => Accessor.SetVector(5 /* fan_origin_offset */, value); }
     public Vector FanDirection
-    { get => Accessor.GetVector("fan_direction"); set => Accessor.SetVector("fan_direction", value); }
+    { get => Accessor.GetVector(6 /* fan_direction */); set => Accessor.SetVector(6 /* fan_direction */, value); }
     public float Force
-    { get => Accessor.GetFloat("force"); set => Accessor.SetFloat("force", value); }
+    { get => Accessor.GetFloat(7 /* force */); set => Accessor.SetFloat(7 /* force */, value); }
     public string FanForceCurve
-    { get => Accessor.GetString("fan_force_curve"); set => Accessor.SetString("fan_force_curve", value); }
+    { get => Accessor.GetString(8 /* fan_force_curve */); set => Accessor.SetString(8 /* fan_force_curve */, value); }
     public bool Falloff
-    { get => Accessor.GetBool("falloff"); set => Accessor.SetBool("falloff", value); }
+    { get => Accessor.GetBool(9 /* falloff */); set => Accessor.SetBool(9 /* falloff */, value); }
     public bool PullTowardsPoint
-    { get => Accessor.GetBool("pull_towards_point"); set => Accessor.SetBool("pull_towards_point", value); }
+    { get => Accessor.GetBool(10 /* pull_towards_point */); set => Accessor.SetBool(10 /* pull_towards_point */, value); }
     public float CurveMinDist
-    { get => Accessor.GetFloat("curve_min_dist"); set => Accessor.SetFloat("curve_min_dist", value); }
+    { get => Accessor.GetFloat(11 /* curve_min_dist */); set => Accessor.SetFloat(11 /* curve_min_dist */, value); }
     public float CurveMaxDist
-    { get => Accessor.GetFloat("curve_max_dist"); set => Accessor.SetFloat("curve_max_dist", value); }
+    { get => Accessor.GetFloat(12 /* curve_max_dist */); set => Accessor.SetFloat(12 /* curve_max_dist */, value); }
     public uint FanType
-    { get => Accessor.GetUInt32("fan_type"); set => Accessor.SetUInt32("fan_type", value); }
+    { get => Accessor.GetUInt32(13 /* fan_type */); set => Accessor.SetUInt32(13 /* fan_type */, value); }
     public float ConeStartRadius
-    { get => Accessor.GetFloat("cone_start_radius"); set => Accessor.SetFloat("cone_start_radius", value); }
+    { get => Accessor.GetFloat(14 /* cone_start_radius */); set => Accessor.SetFloat(14 /* cone_start_radius */, value); }
     public float ConeEndRadius
-    { get => Accessor.GetFloat("cone_end_radius"); set => Accessor.SetFloat("cone_end_radius", value); }
+    { get => Accessor.GetFloat(15 /* cone_end_radius */); set => Accessor.SetFloat(15 /* cone_end_radius */, value); }
     public float ConeLength
-    { get => Accessor.GetFloat("cone_length"); set => Accessor.SetFloat("cone_length", value); }
+    { get => Accessor.GetFloat(16 /* cone_length */); set => Accessor.SetFloat(16 /* cone_length */, value); }
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
+    { get => Accessor.GetUInt32(17 /* entity_handle */); set => Accessor.SetUInt32(17 /* entity_handle */, value); }
     public string AttachmentName
-    { get => Accessor.GetString("attachment_name"); set => Accessor.SetString("attachment_name", value); }
-}
+    { get => Accessor.GetString(18 /* attachment_name */); set => Accessor.SetString(18 /* attachment_name */, value); }
+}

@@ -13,7 +13,7 @@ internal class CCSUsrMsg_PlayerStatsUpdate_StatImpl : TypedProtobuf<CCSUsrMsg_Pl
     }
 
     public int Idx
-    { get => Accessor.GetInt32("idx"); set => Accessor.SetInt32("idx", value); }
+    { get => Accessor.GetInt32(1 /* idx */); set => Accessor.SetInt32(1 /* idx */, value); }
     public int Delta
-    { get => Accessor.GetInt32("delta"); set => Accessor.SetInt32("delta", value); }
-}
+    { get => Accessor.GetInt32(2 /* delta */); set => Accessor.SetInt32(2 /* delta */, value); }
+}

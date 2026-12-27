@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,182 +17,164 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
 {
     public CSndBeatPatternImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x6C0E36654D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x6C0E36654D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x6C0E36654D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _SyncPriorityOffset = -1;
+    internal static readonly LazySchema _SyncPriorityOffset = new(0x6C0E3665A7C7E480);
 
     public ref float SyncPriority
     {
         get
         {
-            if (_SyncPriorityOffset == -1) _SyncPriorityOffset = Schema.GetOffset(0x6C0E3665A7C7E480);
-            return ref _Handle.AsRef<float>(_SyncPriorityOffset);
+            return ref _Handle.AsRef<float>(_SyncPriorityOffset.Value);
         }
     }
-    private static nint _SyncStartTypeOffset = -1;
+    internal static readonly LazySchema _SyncStartTypeOffset = new(0x6C0E36653ACF6D52);
 
     public ref SndBeatSyncStartType_t SyncStartType
     {
         get
         {
-            if (_SyncStartTypeOffset == -1) _SyncStartTypeOffset = Schema.GetOffset(0x6C0E36653ACF6D52);
-            return ref _Handle.AsRef<SndBeatSyncStartType_t>(_SyncStartTypeOffset);
+            return ref _Handle.AsRef<SndBeatSyncStartType_t>(_SyncStartTypeOffset.Value);
         }
     }
-    private static nint _SyncTypeOffset = -1;
+    internal static readonly LazySchema _SyncTypeOffset = new(0x6C0E366570235FDA);
 
     public ref SndBeatSyncType_t SyncType
     {
         get
         {
-            if (_SyncTypeOffset == -1) _SyncTypeOffset = Schema.GetOffset(0x6C0E366570235FDA);
-            return ref _Handle.AsRef<SndBeatSyncType_t>(_SyncTypeOffset);
+            return ref _Handle.AsRef<SndBeatSyncType_t>(_SyncTypeOffset.Value);
         }
     }
-    private static nint _TimeSignatureOffset = -1;
+    internal static readonly LazySchema _TimeSignatureOffset = new(0x6C0E36655C8CE99E);
     private SndBeatTimeSignature_tImpl? _TimeSignatureInstance;
 
     public SndBeatTimeSignature_t TimeSignature
     {
         get
         {
-            if (_TimeSignatureOffset == -1) _TimeSignatureOffset = Schema.GetOffset(0x6C0E36655C8CE99E);
             var instance = _TimeSignatureInstance ??= new SndBeatTimeSignature_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TimeSignatureOffset);
+            instance.DangerousSetHandle(_Handle + _TimeSignatureOffset.Value);
             return instance;
         }
     }
-    private static nint _LengthOffset = -1;
+    internal static readonly LazySchema _LengthOffset = new(0x6C0E3665FF9776DF);
 
     public ref float Length
     {
         get
         {
-            if (_LengthOffset == -1) _LengthOffset = Schema.GetOffset(0x6C0E3665FF9776DF);
-            return ref _Handle.AsRef<float>(_LengthOffset);
+            return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static nint _LoopingOffset = -1;
+    internal static readonly LazySchema _LoopingOffset = new(0x6C0E366525449B0D);
 
     public ref bool Looping
     {
         get
         {
-            if (_LoopingOffset == -1) _LoopingOffset = Schema.GetOffset(0x6C0E366525449B0D);
-            return ref _Handle.AsRef<bool>(_LoopingOffset);
+            return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static nint _PlayEventTypeOffset = -1;
+    internal static readonly LazySchema _PlayEventTypeOffset = new(0x6C0E36657B511719);
 
     public ref SndBeatEventType_t PlayEventType
     {
         get
         {
-            if (_PlayEventTypeOffset == -1) _PlayEventTypeOffset = Schema.GetOffset(0x6C0E36657B511719);
-            return ref _Handle.AsRef<SndBeatEventType_t>(_PlayEventTypeOffset);
+            return ref _Handle.AsRef<SndBeatEventType_t>(_PlayEventTypeOffset.Value);
         }
     }
-    private static nint _PlayBeatMultOffset = -1;
+    internal static readonly LazySchema _PlayBeatMultOffset = new(0x6C0E3665A5AAC147);
 
     public ref float PlayBeatMult
     {
         get
         {
-            if (_PlayBeatMultOffset == -1) _PlayBeatMultOffset = Schema.GetOffset(0x6C0E3665A5AAC147);
-            return ref _Handle.AsRef<float>(_PlayBeatMultOffset);
+            return ref _Handle.AsRef<float>(_PlayBeatMultOffset.Value);
         }
     }
-    private static nint _PlayKeyTypeOffset = -1;
+    internal static readonly LazySchema _PlayKeyTypeOffset = new(0x6C0E3665E605833A);
 
     public ref SndBeatKeyType_t PlayKeyType
     {
         get
         {
-            if (_PlayKeyTypeOffset == -1) _PlayKeyTypeOffset = Schema.GetOffset(0x6C0E3665E605833A);
-            return ref _Handle.AsRef<SndBeatKeyType_t>(_PlayKeyTypeOffset);
+            return ref _Handle.AsRef<SndBeatKeyType_t>(_PlayKeyTypeOffset.Value);
         }
     }
-    private static nint _PatternKeysOffset = -1;
+    internal static readonly LazySchema _PatternKeysOffset = new(0x6C0E3665C7A0A3C9);
 
     public ref CUtlVector<SndBeatEventKeys_t> PatternKeys
     {
         get
         {
-            if (_PatternKeysOffset == -1) _PatternKeysOffset = Schema.GetOffset(0x6C0E3665C7A0A3C9);
-            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeys_t>>(_PatternKeysOffset);
+            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeys_t>>(_PatternKeysOffset.Value);
         }
     }
-    private static nint _PatternFloatsOffset = -1;
+    internal static readonly LazySchema _PatternFloatsOffset = new(0x6C0E366557E13A26);
 
     public ref CUtlVector<SndBeatEventKeyedFloats_t> PatternFloats
     {
         get
         {
-            if (_PatternFloatsOffset == -1) _PatternFloatsOffset = Schema.GetOffset(0x6C0E366557E13A26);
-            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedFloats_t>>(_PatternFloatsOffset);
+            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedFloats_t>>(_PatternFloatsOffset.Value);
         }
     }
-    private static nint _PatternSndEvtsOffset = -1;
+    internal static readonly LazySchema _PatternSndEvtsOffset = new(0x6C0E36656BD0868E);
 
     public ref CUtlVector<SndBeatEventKeyedSndEvts_t> PatternSndEvts
     {
         get
         {
-            if (_PatternSndEvtsOffset == -1) _PatternSndEvtsOffset = Schema.GetOffset(0x6C0E36656BD0868E);
-            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedSndEvts_t>>(_PatternSndEvtsOffset);
+            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedSndEvts_t>>(_PatternSndEvtsOffset.Value);
         }
     }
-    private static nint _PatternMidiOffset = -1;
+    internal static readonly LazySchema _PatternMidiOffset = new(0x6C0E36652A5C59B8);
 
     public ref CUtlVector<SndBeatEventKeyedMidiNotes_t> PatternMidi
     {
         get
         {
-            if (_PatternMidiOffset == -1) _PatternMidiOffset = Schema.GetOffset(0x6C0E36652A5C59B8);
-            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedMidiNotes_t>>(_PatternMidiOffset);
+            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedMidiNotes_t>>(_PatternMidiOffset.Value);
         }
     }
-    private static nint _SyncEventTypeOffset = -1;
+    internal static readonly LazySchema _SyncEventTypeOffset = new(0x6C0E3665872BE346);
 
     public ref SndBeatEventType_t SyncEventType
     {
         get
         {
-            if (_SyncEventTypeOffset == -1) _SyncEventTypeOffset = Schema.GetOffset(0x6C0E3665872BE346);
-            return ref _Handle.AsRef<SndBeatEventType_t>(_SyncEventTypeOffset);
+            return ref _Handle.AsRef<SndBeatEventType_t>(_SyncEventTypeOffset.Value);
         }
     }
-    private static nint _SyncBeatMultOffset = -1;
+    internal static readonly LazySchema _SyncBeatMultOffset = new(0x6C0E3665A650F4DA);
 
     public ref float SyncBeatMult
     {
         get
         {
-            if (_SyncBeatMultOffset == -1) _SyncBeatMultOffset = Schema.GetOffset(0x6C0E3665A650F4DA);
-            return ref _Handle.AsRef<float>(_SyncBeatMultOffset);
+            return ref _Handle.AsRef<float>(_SyncBeatMultOffset.Value);
         }
     }
-    private static nint _SyncPatternKeysOffset = -1;
+    internal static readonly LazySchema _SyncPatternKeysOffset = new(0x6C0E366586B4A804);
 
     public ref CUtlVector<SndBeatEventKeys_t> SyncPatternKeys
     {
         get
         {
-            if (_SyncPatternKeysOffset == -1) _SyncPatternKeysOffset = Schema.GetOffset(0x6C0E366586B4A804);
-            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeys_t>>(_SyncPatternKeysOffset);
+            return ref _Handle.AsRef<CUtlVector<SndBeatEventKeys_t>>(_SyncPatternKeysOffset.Value);
         }
     }
 

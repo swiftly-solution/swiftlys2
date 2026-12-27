@@ -13,5 +13,5 @@ internal class CSVCMsg_Broadcast_CommandImpl : NetMessage<CSVCMsg_Broadcast_Comm
     }
 
     public string Cmd
-    { get => Accessor.GetString("cmd"); set => Accessor.SetString("cmd", value); }
-}
+    { get => Accessor.GetString(1 /* cmd */); set => Accessor.SetString(1 /* cmd */, value); }
+}

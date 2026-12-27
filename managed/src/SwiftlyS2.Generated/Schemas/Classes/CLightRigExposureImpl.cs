@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CLightRigExposureImpl : SchemaClass, CLightRigExposure
 {
     public CLightRigExposureImpl(nint handle) : base(handle) { }
 
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0x29AB049D6154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x29AB049D6154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _MinEVOffset = -1;
+    internal static readonly LazySchema _MinEVOffset = new(0x29AB049D0CE6B436);
 
     public ref float MinEV
     {
         get
         {
-            if (_MinEVOffset == -1) _MinEVOffset = Schema.GetOffset(0x29AB049D0CE6B436);
-            return ref _Handle.AsRef<float>(_MinEVOffset);
+            return ref _Handle.AsRef<float>(_MinEVOffset.Value);
         }
     }
-    private static nint _MaxEVOffset = -1;
+    internal static readonly LazySchema _MaxEVOffset = new(0x29AB049DB351E690);
 
     public ref float MaxEV
     {
         get
         {
-            if (_MaxEVOffset == -1) _MaxEVOffset = Schema.GetOffset(0x29AB049DB351E690);
-            return ref _Handle.AsRef<float>(_MaxEVOffset);
+            return ref _Handle.AsRef<float>(_MaxEVOffset.Value);
         }
     }
 

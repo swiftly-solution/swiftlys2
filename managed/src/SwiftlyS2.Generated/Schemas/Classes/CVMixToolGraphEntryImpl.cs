@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CVMixToolGraphEntryImpl : CVMixToolGraphImpl, CVMixToolGr
 {
     public CVMixToolGraphEntryImpl(nint handle) : base(handle) { }
 
-    private static nint _GraphPreviewOffset = -1;
+    internal static readonly LazySchema _GraphPreviewOffset = new(0x255D829463420151);
     private CGraphPreviewListImpl? _GraphPreviewInstance;
 
     public CGraphPreviewList GraphPreview
     {
         get
         {
-            if (_GraphPreviewOffset == -1) _GraphPreviewOffset = Schema.GetOffset(0x255D829463420151);
             var instance = _GraphPreviewInstance ??= new CGraphPreviewListImpl(0);
-            instance.DangerousSetHandle(_Handle + _GraphPreviewOffset);
+            instance.DangerousSetHandle(_Handle + _GraphPreviewOffset.Value);
             return instance;
         }
     }
-    private static nint _EditorStateOffset = -1;
+    internal static readonly LazySchema _EditorStateOffset = new(0x255D829420CC95FD);
     private CGraphEditorStateImpl? _EditorStateInstance;
 
     public CGraphEditorState EditorState
     {
         get
         {
-            if (_EditorStateOffset == -1) _EditorStateOffset = Schema.GetOffset(0x255D829420CC95FD);
             var instance = _EditorStateInstance ??= new CGraphEditorStateImpl(0);
-            instance.DangerousSetHandle(_Handle + _EditorStateOffset);
+            instance.DangerousSetHandle(_Handle + _EditorStateOffset.Value);
             return instance;
         }
     }

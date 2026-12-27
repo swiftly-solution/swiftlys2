@@ -32,6 +32,9 @@ struct GlobalState
     int32_t useAutoHotReload;
     SteamAuthMode steamAuthMode;
     void* s2BinLib;
+    const char* gameDirectoryPath;
+    const char* currentGame;
+    const char* nativeVersion;
 };
 
 extern GlobalState g_GlobalState;

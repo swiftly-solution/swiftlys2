@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CSosGroupActionTimeLimitSchemaImpl : CSosGroupActionSchem
 {
     public CSosGroupActionTimeLimitSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxDurationOffset = -1;
+    internal static readonly LazySchema _MaxDurationOffset = new(0xB90F1DFD39BAF9F3);
 
     public ref float MaxDuration
     {
         get
         {
-            if (_MaxDurationOffset == -1) _MaxDurationOffset = Schema.GetOffset(0xB90F1DFD39BAF9F3);
-            return ref _Handle.AsRef<float>(_MaxDurationOffset);
+            return ref _Handle.AsRef<float>(_MaxDurationOffset.Value);
         }
     }
 

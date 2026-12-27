@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class FeFitMatrix_tImpl : SchemaClass, FeFitMatrix_t
 {
     public FeFitMatrix_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneOffset = -1;
+    internal static readonly LazySchema _BoneOffset = new(0xB8804215DB90E18F);
 
     public ref CTransform Bone
     {
         get
         {
-            if (_BoneOffset == -1) _BoneOffset = Schema.GetOffset(0xB8804215DB90E18F);
-            return ref _Handle.AsRef<CTransform>(_BoneOffset);
+            return ref _Handle.AsRef<CTransform>(_BoneOffset.Value);
         }
     }
-    private static nint _CenterOffset = -1;
+    internal static readonly LazySchema _CenterOffset = new(0xB88042157CA60028);
 
     public ref Vector Center
     {
         get
         {
-            if (_CenterOffset == -1) _CenterOffset = Schema.GetOffset(0xB88042157CA60028);
-            return ref _Handle.AsRef<Vector>(_CenterOffset);
+            return ref _Handle.AsRef<Vector>(_CenterOffset.Value);
         }
     }
-    private static nint _EndOffset = -1;
+    internal static readonly LazySchema _EndOffset = new(0xB8804215FE4CFBD6);
 
     public ref ushort End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0xB8804215FE4CFBD6);
-            return ref _Handle.AsRef<ushort>(_EndOffset);
+            return ref _Handle.AsRef<ushort>(_EndOffset.Value);
         }
     }
-    private static nint _NodeOffset = -1;
+    internal static readonly LazySchema _NodeOffset = new(0xB8804215CD6694B9);
 
     public ref ushort Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0xB8804215CD6694B9);
-            return ref _Handle.AsRef<ushort>(_NodeOffset);
+            return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static nint _BeginDynamicOffset = -1;
+    internal static readonly LazySchema _BeginDynamicOffset = new(0xB88042153F6B5607);
 
     public ref ushort BeginDynamic
     {
         get
         {
-            if (_BeginDynamicOffset == -1) _BeginDynamicOffset = Schema.GetOffset(0xB88042153F6B5607);
-            return ref _Handle.AsRef<ushort>(_BeginDynamicOffset);
+            return ref _Handle.AsRef<ushort>(_BeginDynamicOffset.Value);
         }
     }
 

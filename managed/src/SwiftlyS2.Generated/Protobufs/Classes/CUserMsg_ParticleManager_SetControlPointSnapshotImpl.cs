@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetControlPointSnapshotImpl : TypedProto
     }
 
     public int ControlPoint
-    { get => Accessor.GetInt32("control_point"); set => Accessor.SetInt32("control_point", value); }
+    { get => Accessor.GetInt32(1 /* control_point */); set => Accessor.SetInt32(1 /* control_point */, value); }
     public string SnapshotName
-    { get => Accessor.GetString("snapshot_name"); set => Accessor.SetString("snapshot_name", value); }
-}
+    { get => Accessor.GetString(2 /* snapshot_name */); set => Accessor.SetString(2 /* snapshot_name */, value); }
+}

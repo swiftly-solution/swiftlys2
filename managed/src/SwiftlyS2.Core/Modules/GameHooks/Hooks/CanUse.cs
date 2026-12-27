@@ -1,9 +1,9 @@
 using SwiftlyS2.Core.EntitySystem;
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Memory;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.SchemaDefinitions;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -24,10 +24,7 @@ internal static partial class GameHooksPublisher
         {
             return ( pWeaponServices, pBasePlayerWeapon ) =>
             {
-                var dummy = _pawnComponentPool.Rent();
-                dummy.DangerousSetHandle(pWeaponServices);
-                var player = dummy.ToPlayer();
-                _pawnComponentPool.Return(dummy);
+                var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(pWeaponServices);
                 if (player == null) return next()(pWeaponServices, pBasePlayerWeapon);
 
                 var basePlayerWeapon = EntityManager.GetEntityByAddress(pBasePlayerWeapon) as CCSWeaponBase ?? _core.Memory.ToSchemaClass<CCSWeaponBase>(pBasePlayerWeapon);
@@ -47,17 +44,6 @@ internal static partial class GameHooksPublisher
                 var result = next()(pWeaponServices, pBasePlayerWeapon);
 
                 var postCtx = new CanUseWeaponPostContext { Params = preCtx.Params, Return = result != 0 };
-
-                if (EventPublisher.ListensToCanUseWeapon)
-                {
-                    var ev = new OnWeaponServicesCanUseHookEvent {
-                        WeaponServices = postCtx.Params.Player.PlayerPawn!.WeaponServices!,
-                        Weapon = postCtx.Params.Weapon,
-                        OriginalResult = postCtx.Return
-                    };
-                    EventPublisher.InvokeOnWeaponServicesCanUseHook(ev);
-                    postCtx.Return = ev.OriginalResult;
-                }
 
                 InvokeCanUsePost(ref postCtx);
 

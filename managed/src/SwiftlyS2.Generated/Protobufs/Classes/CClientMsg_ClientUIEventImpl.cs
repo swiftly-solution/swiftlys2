@@ -13,13 +13,13 @@ internal class CClientMsg_ClientUIEventImpl : TypedProtobuf<CClientMsg_ClientUIE
     }
 
     public EClientUIEvent Event
-    { get => (EClientUIEvent)Accessor.GetInt32("event"); set => Accessor.SetInt32("event", (int)value); }
+    { get => (EClientUIEvent)Accessor.GetInt32(1 /* event */); set => Accessor.SetInt32(1 /* event */, (int)value); }
     public uint EntEhandle
-    { get => Accessor.GetUInt32("ent_ehandle"); set => Accessor.SetUInt32("ent_ehandle", value); }
+    { get => Accessor.GetUInt32(2 /* ent_ehandle */); set => Accessor.SetUInt32(2 /* ent_ehandle */, value); }
     public uint ClientEhandle
-    { get => Accessor.GetUInt32("client_ehandle"); set => Accessor.SetUInt32("client_ehandle", value); }
+    { get => Accessor.GetUInt32(3 /* client_ehandle */); set => Accessor.SetUInt32(3 /* client_ehandle */, value); }
     public string Data1
-    { get => Accessor.GetString("data1"); set => Accessor.SetString("data1", value); }
+    { get => Accessor.GetString(4 /* data1 */); set => Accessor.SetString(4 /* data1 */, value); }
     public string Data2
-    { get => Accessor.GetString("data2"); set => Accessor.SetString("data2", value); }
-}
+    { get => Accessor.GetString(5 /* data2 */); set => Accessor.SetString(5 /* data2 */, value); }
+}

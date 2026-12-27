@@ -13,5 +13,5 @@ internal class CClientMsg_DevPaletteVisibilityChangedEventImpl : TypedProtobuf<C
     }
 
     public bool Visible
-    { get => Accessor.GetBool("visible"); set => Accessor.SetBool("visible", value); }
-}
+    { get => Accessor.GetBool(1 /* visible */); set => Accessor.SetBool(1 /* visible */, value); }
+}

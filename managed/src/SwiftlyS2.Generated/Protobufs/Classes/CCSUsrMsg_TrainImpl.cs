@@ -13,5 +13,5 @@ internal class CCSUsrMsg_TrainImpl : NetMessage<CCSUsrMsg_Train>, CCSUsrMsg_Trai
     }
 
     public int Train
-    { get => Accessor.GetInt32("train"); set => Accessor.SetInt32("train", value); }
-}
+    { get => Accessor.GetInt32(1 /* train */); set => Accessor.SetInt32(1 /* train */, value); }
+}

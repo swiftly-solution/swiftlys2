@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,39 @@ internal partial class CVMixSubgraphSwitchProcessorDescImpl : CVMixBaseProcessor
 {
     public CVMixSubgraphSwitchProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x2DD364BD27917BC0);
     private VMixSubgraphSwitchDesc_tImpl? _DescInstance;
 
     public VMixSubgraphSwitchDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x2DD364BD27917BC0);
             var instance = _DescInstance ??= new VMixSubgraphSwitchDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamEffectNameOffset = -1;
+    internal static readonly LazySchema _ParamEffectNameOffset = new(0x2DD364BDCC86B95C);
     private CVMixParameterEffectNameImpl? _ParamEffectNameInstance;
 
     public CVMixParameterEffectName ParamEffectName
     {
         get
         {
-            if (_ParamEffectNameOffset == -1) _ParamEffectNameOffset = Schema.GetOffset(0x2DD364BDCC86B95C);
             var instance = _ParamEffectNameInstance ??= new CVMixParameterEffectNameImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamEffectNameOffset);
+            instance.DangerousSetHandle(_Handle + _ParamEffectNameOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamSelectionIndexOffset = -1;
+    internal static readonly LazySchema _ParamSelectionIndexOffset = new(0x2DD364BD04066A40);
     private CVMixParameterFloatImpl? _ParamSelectionIndexInstance;
 
     public CVMixParameterFloat ParamSelectionIndex
     {
         get
         {
-            if (_ParamSelectionIndexOffset == -1) _ParamSelectionIndexOffset = Schema.GetOffset(0x2DD364BD04066A40);
             var instance = _ParamSelectionIndexInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamSelectionIndexOffset);
+            instance.DangerousSetHandle(_Handle + _ParamSelectionIndexOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class ViewAngleServerChange_tImpl : SchemaClass, ViewAngleServe
 {
     public ViewAngleServerChange_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0x84AFC64BEEF036F9);
 
     public ref FixAngleSet_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x84AFC64BEEF036F9);
-            return ref _Handle.AsRef<FixAngleSet_t>(_TypeOffset);
+            return ref _Handle.AsRef<FixAngleSet_t>(_TypeOffset.Value);
         }
     }
-    private static nint _AngleOffset = -1;
+    internal static readonly LazySchema _AngleOffset = new(0x84AFC64B64F7DFC7);
 
     public ref QAngle Angle
     {
         get
         {
-            if (_AngleOffset == -1) _AngleOffset = Schema.GetOffset(0x84AFC64B64F7DFC7);
-            return ref _Handle.AsRef<QAngle>(_AngleOffset);
+            return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static nint _IndexOffset = -1;
+    internal static readonly LazySchema _IndexOffset = new(0x84AFC64BA1A45087);
 
     public ref uint Index
     {
         get
         {
-            if (_IndexOffset == -1) _IndexOffset = Schema.GetOffset(0x84AFC64BA1A45087);
-            return ref _Handle.AsRef<uint>(_IndexOffset);
+            return ref _Handle.AsRef<uint>(_IndexOffset.Value);
         }
     }
 

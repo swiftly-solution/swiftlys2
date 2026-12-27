@@ -13,9 +13,9 @@ internal class CCSUsrMsg_ShowMenuImpl : NetMessage<CCSUsrMsg_ShowMenu>, CCSUsrMs
     }
 
     public int BitsValidSlots
-    { get => Accessor.GetInt32("bits_valid_slots"); set => Accessor.SetInt32("bits_valid_slots", value); }
+    { get => Accessor.GetInt32(1 /* bits_valid_slots */); set => Accessor.SetInt32(1 /* bits_valid_slots */, value); }
     public int DisplayTime
-    { get => Accessor.GetInt32("display_time"); set => Accessor.SetInt32("display_time", value); }
+    { get => Accessor.GetInt32(2 /* display_time */); set => Accessor.SetInt32(2 /* display_time */, value); }
     public string MenuString
-    { get => Accessor.GetString("menu_string"); set => Accessor.SetString("menu_string", value); }
-}
+    { get => Accessor.GetString(3 /* menu_string */); set => Accessor.SetString(3 /* menu_string */, value); }
+}

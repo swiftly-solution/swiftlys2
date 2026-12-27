@@ -13,13 +13,13 @@ internal class CMsgStoreGetUserDataResponseImpl : TypedProtobuf<CMsgStoreGetUser
     }
 
     public int Result
-    { get => Accessor.GetInt32("result"); set => Accessor.SetInt32("result", value); }
+    { get => Accessor.GetInt32(1 /* result */); set => Accessor.SetInt32(1 /* result */, value); }
     public int CurrencyDeprecated
-    { get => Accessor.GetInt32("currency_deprecated"); set => Accessor.SetInt32("currency_deprecated", value); }
+    { get => Accessor.GetInt32(2 /* currency_deprecated */); set => Accessor.SetInt32(2 /* currency_deprecated */, value); }
     public string CountryDeprecated
-    { get => Accessor.GetString("country_deprecated"); set => Accessor.SetString("country_deprecated", value); }
+    { get => Accessor.GetString(3 /* country_deprecated */); set => Accessor.SetString(3 /* country_deprecated */, value); }
     public uint PriceSheetVersion
-    { get => Accessor.GetUInt32("price_sheet_version"); set => Accessor.SetUInt32("price_sheet_version", value); }
+    { get => Accessor.GetUInt32(4 /* price_sheet_version */); set => Accessor.SetUInt32(4 /* price_sheet_version */, value); }
     public byte[] PriceSheet
-    { get => Accessor.GetBytes("price_sheet"); set => Accessor.SetBytes("price_sheet", value); }
-}
+    { get => Accessor.GetBytes(8 /* price_sheet */); set => Accessor.SetBytes(8 /* price_sheet */, value); }
+}

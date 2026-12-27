@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class VMixFlangerDesc_tImpl : SchemaClass, VMixFlangerDesc_t
 {
     public VMixFlangerDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PhaseInvertOffset = -1;
+    internal static readonly LazySchema _PhaseInvertOffset = new(0xF39B1D7898B8BD4C);
 
     public ref bool PhaseInvert
     {
         get
         {
-            if (_PhaseInvertOffset == -1) _PhaseInvertOffset = Schema.GetOffset(0xF39B1D7898B8BD4C);
-            return ref _Handle.AsRef<bool>(_PhaseInvertOffset);
+            return ref _Handle.AsRef<bool>(_PhaseInvertOffset.Value);
         }
     }
-    private static nint _GlideTimeOffset = -1;
+    internal static readonly LazySchema _GlideTimeOffset = new(0xF39B1D78F7DC34FD);
 
     public ref float GlideTime
     {
         get
         {
-            if (_GlideTimeOffset == -1) _GlideTimeOffset = Schema.GetOffset(0xF39B1D78F7DC34FD);
-            return ref _Handle.AsRef<float>(_GlideTimeOffset);
+            return ref _Handle.AsRef<float>(_GlideTimeOffset.Value);
         }
     }
-    private static nint _DelayOffset = -1;
+    internal static readonly LazySchema _DelayOffset = new(0xF39B1D787D68FD6E);
 
     public ref float Delay
     {
         get
         {
-            if (_DelayOffset == -1) _DelayOffset = Schema.GetOffset(0xF39B1D787D68FD6E);
-            return ref _Handle.AsRef<float>(_DelayOffset);
+            return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static nint _OutputGainOffset = -1;
+    internal static readonly LazySchema _OutputGainOffset = new(0xF39B1D7873DB9445);
 
     public ref float OutputGain
     {
         get
         {
-            if (_OutputGainOffset == -1) _OutputGainOffset = Schema.GetOffset(0xF39B1D7873DB9445);
-            return ref _Handle.AsRef<float>(_OutputGainOffset);
+            return ref _Handle.AsRef<float>(_OutputGainOffset.Value);
         }
     }
-    private static nint _FeedbackGainOffset = -1;
+    internal static readonly LazySchema _FeedbackGainOffset = new(0xF39B1D787CACF477);
 
     public ref float FeedbackGain
     {
         get
         {
-            if (_FeedbackGainOffset == -1) _FeedbackGainOffset = Schema.GetOffset(0xF39B1D787CACF477);
-            return ref _Handle.AsRef<float>(_FeedbackGainOffset);
+            return ref _Handle.AsRef<float>(_FeedbackGainOffset.Value);
         }
     }
-    private static nint _FeedforwardGainOffset = -1;
+    internal static readonly LazySchema _FeedforwardGainOffset = new(0xF39B1D7847742563);
 
     public ref float FeedforwardGain
     {
         get
         {
-            if (_FeedforwardGainOffset == -1) _FeedforwardGainOffset = Schema.GetOffset(0xF39B1D7847742563);
-            return ref _Handle.AsRef<float>(_FeedforwardGainOffset);
+            return ref _Handle.AsRef<float>(_FeedforwardGainOffset.Value);
         }
     }
-    private static nint _ModRateOffset = -1;
+    internal static readonly LazySchema _ModRateOffset = new(0xF39B1D780EA039FF);
 
     public ref float ModRate
     {
         get
         {
-            if (_ModRateOffset == -1) _ModRateOffset = Schema.GetOffset(0xF39B1D780EA039FF);
-            return ref _Handle.AsRef<float>(_ModRateOffset);
+            return ref _Handle.AsRef<float>(_ModRateOffset.Value);
         }
     }
-    private static nint _ModDepthOffset = -1;
+    internal static readonly LazySchema _ModDepthOffset = new(0xF39B1D78F59E0B82);
 
     public ref float ModDepth
     {
         get
         {
-            if (_ModDepthOffset == -1) _ModDepthOffset = Schema.GetOffset(0xF39B1D78F59E0B82);
-            return ref _Handle.AsRef<float>(_ModDepthOffset);
+            return ref _Handle.AsRef<float>(_ModDepthOffset.Value);
         }
     }
-    private static nint _ApplyAntialiasingOffset = -1;
+    internal static readonly LazySchema _ApplyAntialiasingOffset = new(0xF39B1D786B0E9697);
 
     public ref bool ApplyAntialiasing
     {
         get
         {
-            if (_ApplyAntialiasingOffset == -1) _ApplyAntialiasingOffset = Schema.GetOffset(0xF39B1D786B0E9697);
-            return ref _Handle.AsRef<bool>(_ApplyAntialiasingOffset);
+            return ref _Handle.AsRef<bool>(_ApplyAntialiasingOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,261 +17,237 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
 {
     public CSchemaSystemInternalRegistrationImpl(nint handle) : base(handle) { }
 
-    private static nint _Vector2DOffset = -1;
+    internal static readonly LazySchema _Vector2DOffset = new(0xDDD6CA303570333C);
 
     public ref Vector2D Vector2D
     {
         get
         {
-            if (_Vector2DOffset == -1) _Vector2DOffset = Schema.GetOffset(0xDDD6CA303570333C);
-            return ref _Handle.AsRef<Vector2D>(_Vector2DOffset);
+            return ref _Handle.AsRef<Vector2D>(_Vector2DOffset.Value);
         }
     }
-    private static nint _VectorOffset = -1;
+    internal static readonly LazySchema _VectorOffset = new(0xDDD6CA30FE2AA082);
 
     public ref Vector Vector
     {
         get
         {
-            if (_VectorOffset == -1) _VectorOffset = Schema.GetOffset(0xDDD6CA30FE2AA082);
-            return ref _Handle.AsRef<Vector>(_VectorOffset);
+            return ref _Handle.AsRef<Vector>(_VectorOffset.Value);
         }
     }
-    private static nint _VectorWSOffset = -1;
+    internal static readonly LazySchema _VectorWSOffset = new(0xDDD6CA303CCB2914);
 
     public ref Vector VectorWS
     {
         get
         {
-            if (_VectorWSOffset == -1) _VectorWSOffset = Schema.GetOffset(0xDDD6CA303CCB2914);
-            return ref _Handle.AsRef<Vector>(_VectorWSOffset);
+            return ref _Handle.AsRef<Vector>(_VectorWSOffset.Value);
         }
     }
-    private static nint _VectorAlignedOffset = -1;
+    internal static readonly LazySchema _VectorAlignedOffset = new(0xDDD6CA3076A2F792);
 
     public ref Vector VectorAligned
     {
         get
         {
-            if (_VectorAlignedOffset == -1) _VectorAlignedOffset = Schema.GetOffset(0xDDD6CA3076A2F792);
-            return ref _Handle.AsRef<Vector>(_VectorAlignedOffset);
+            return ref _Handle.AsRef<Vector>(_VectorAlignedOffset.Value);
         }
     }
-    private static nint _QuaternionOffset = -1;
+    internal static readonly LazySchema _QuaternionOffset = new(0xDDD6CA308FFA070D);
 
     public ref Quaternion Quaternion
     {
         get
         {
-            if (_QuaternionOffset == -1) _QuaternionOffset = Schema.GetOffset(0xDDD6CA308FFA070D);
-            return ref _Handle.AsRef<Quaternion>(_QuaternionOffset);
+            return ref _Handle.AsRef<Quaternion>(_QuaternionOffset.Value);
         }
     }
-    private static nint _QAngleOffset = -1;
+    internal static readonly LazySchema _QAngleOffset = new(0xDDD6CA30D3989847);
 
     public ref QAngle QAngle
     {
         get
         {
-            if (_QAngleOffset == -1) _QAngleOffset = Schema.GetOffset(0xDDD6CA30D3989847);
-            return ref _Handle.AsRef<QAngle>(_QAngleOffset);
+            return ref _Handle.AsRef<QAngle>(_QAngleOffset.Value);
         }
     }
-    private static nint _RotationVectorOffset = -1;
+    internal static readonly LazySchema _RotationVectorOffset = new(0xDDD6CA30D5A2443C);
     private SchemaUntypedField? _RotationVectorInstance;
 
     public SchemaUntypedField RotationVector
     {
         get
         {
-            if (_RotationVectorOffset == -1) _RotationVectorOffset = Schema.GetOffset(0xDDD6CA30D5A2443C);
             var instance = _RotationVectorInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _RotationVectorOffset);
+            instance.DangerousSetHandle(_Handle + _RotationVectorOffset.Value);
             return instance;
         }
     }
-    private static nint _RadianEulerOffset = -1;
+    internal static readonly LazySchema _RadianEulerOffset = new(0xDDD6CA30E6A91A09);
 
     public ref RadianEuler RadianEuler
     {
         get
         {
-            if (_RadianEulerOffset == -1) _RadianEulerOffset = Schema.GetOffset(0xDDD6CA30E6A91A09);
-            return ref _Handle.AsRef<RadianEuler>(_RadianEulerOffset);
+            return ref _Handle.AsRef<RadianEuler>(_RadianEulerOffset.Value);
         }
     }
-    private static nint _DegreeEulerOffset = -1;
+    internal static readonly LazySchema _DegreeEulerOffset = new(0xDDD6CA30FCD6D92E);
     private SchemaUntypedField? _DegreeEulerInstance;
 
     public SchemaUntypedField DegreeEuler
     {
         get
         {
-            if (_DegreeEulerOffset == -1) _DegreeEulerOffset = Schema.GetOffset(0xDDD6CA30FCD6D92E);
             var instance = _DegreeEulerInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DegreeEulerOffset);
+            instance.DangerousSetHandle(_Handle + _DegreeEulerOffset.Value);
             return instance;
         }
     }
-    private static nint _QuaternionStorageOffset = -1;
+    internal static readonly LazySchema _QuaternionStorageOffset = new(0xDDD6CA303C6C2D0E);
 
     public ref QuaternionStorage QuaternionStorage
     {
         get
         {
-            if (_QuaternionStorageOffset == -1) _QuaternionStorageOffset = Schema.GetOffset(0xDDD6CA303C6C2D0E);
-            return ref _Handle.AsRef<QuaternionStorage>(_QuaternionStorageOffset);
+            return ref _Handle.AsRef<QuaternionStorage>(_QuaternionStorageOffset.Value);
         }
     }
-    private static nint _Matrix3x4_tOffset = -1;
+    internal static readonly LazySchema _Matrix3x4_tOffset = new(0xDDD6CA30EC15D3EA);
 
     public ref matrix3x4_t Matrix3x4_t
     {
         get
         {
-            if (_Matrix3x4_tOffset == -1) _Matrix3x4_tOffset = Schema.GetOffset(0xDDD6CA30EC15D3EA);
-            return ref _Handle.AsRef<matrix3x4_t>(_Matrix3x4_tOffset);
+            return ref _Handle.AsRef<matrix3x4_t>(_Matrix3x4_tOffset.Value);
         }
     }
-    private static nint _Matrix3x4a_tOffset = -1;
+    internal static readonly LazySchema _Matrix3x4a_tOffset = new(0xDDD6CA30E298503B);
 
     public ref matrix3x4_t Matrix3x4a_t
     {
         get
         {
-            if (_Matrix3x4a_tOffset == -1) _Matrix3x4a_tOffset = Schema.GetOffset(0xDDD6CA30E298503B);
-            return ref _Handle.AsRef<matrix3x4_t>(_Matrix3x4a_tOffset);
+            return ref _Handle.AsRef<matrix3x4_t>(_Matrix3x4a_tOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0xDDD6CA30D7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0xDDD6CA30D7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _Vector4DOffset = -1;
+    internal static readonly LazySchema _Vector4DOffset = new(0xDDD6CA30197F11B2);
 
     public ref Vector4D Vector4D
     {
         get
         {
-            if (_Vector4DOffset == -1) _Vector4DOffset = Schema.GetOffset(0xDDD6CA30197F11B2);
-            return ref _Handle.AsRef<Vector4D>(_Vector4DOffset);
+            return ref _Handle.AsRef<Vector4D>(_Vector4DOffset.Value);
         }
     }
-    private static nint _CTransformOffset = -1;
+    internal static readonly LazySchema _CTransformOffset = new(0xDDD6CA3045C7677A);
 
     public ref CTransform CTransform
     {
         get
         {
-            if (_CTransformOffset == -1) _CTransformOffset = Schema.GetOffset(0xDDD6CA3045C7677A);
-            return ref _Handle.AsRef<CTransform>(_CTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_CTransformOffset.Value);
         }
     }
-    private static nint _KeyValuesOffset = -1;
+    internal static readonly LazySchema _KeyValuesOffset = new(0xDDD6CA3011F5FBEC);
     private SchemaUntypedField? _KeyValuesInstance;
 
     public SchemaUntypedField? KeyValues
     {
         get
         {
-            if (_KeyValuesOffset == -1) _KeyValuesOffset = Schema.GetOffset(0xDDD6CA3011F5FBEC);
-            var ptr = _Handle.Read<nint>(_KeyValuesOffset);
+            var ptr = _Handle.Read<nint>(_KeyValuesOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _KeyValuesInstance ??= new SchemaUntypedField(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _CUtlBinaryBlockOffset = -1;
+    internal static readonly LazySchema _CUtlBinaryBlockOffset = new(0xDDD6CA307F63D33D);
 
     public ref CUtlBinaryBlock CUtlBinaryBlock
     {
         get
         {
-            if (_CUtlBinaryBlockOffset == -1) _CUtlBinaryBlockOffset = Schema.GetOffset(0xDDD6CA307F63D33D);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_CUtlBinaryBlockOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_CUtlBinaryBlockOffset.Value);
         }
     }
-    private static nint _CUtlStringOffset = -1;
+    internal static readonly LazySchema _CUtlStringOffset = new(0xDDD6CA3041577950);
 
     public string CUtlString
     {
         get
         {
-            if (_CUtlStringOffset == -1) _CUtlStringOffset = Schema.GetOffset(0xDDD6CA3041577950);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CUtlStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CUtlStringOffset.Value));
         }
         set
         {
-            if (_CUtlStringOffset == -1) _CUtlStringOffset = Schema.GetOffset(0xDDD6CA3041577950);
-            Schema.SetCUtlString(_Handle, _CUtlStringOffset, value);
+            Schema.SetCUtlString(_Handle, _CUtlStringOffset.Value, value);
         }
     }
-    private static nint _CUtlSymbolOffset = -1;
+    internal static readonly LazySchema _CUtlSymbolOffset = new(0xDDD6CA30EA008FA9);
     private SchemaUntypedField? _CUtlSymbolInstance;
 
     public SchemaUntypedField CUtlSymbol
     {
         get
         {
-            if (_CUtlSymbolOffset == -1) _CUtlSymbolOffset = Schema.GetOffset(0xDDD6CA30EA008FA9);
             var instance = _CUtlSymbolInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CUtlSymbolOffset);
+            instance.DangerousSetHandle(_Handle + _CUtlSymbolOffset.Value);
             return instance;
         }
     }
-    private static nint _StringTokenOffset = -1;
+    internal static readonly LazySchema _StringTokenOffset = new(0xDDD6CA3049D8C20D);
 
     public ref CUtlStringToken StringToken
     {
         get
         {
-            if (_StringTokenOffset == -1) _StringTokenOffset = Schema.GetOffset(0xDDD6CA3049D8C20D);
-            return ref _Handle.AsRef<CUtlStringToken>(_StringTokenOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_StringTokenOffset.Value);
         }
     }
-    private static nint _StringTokenWithStorageOffset = -1;
+    internal static readonly LazySchema _StringTokenWithStorageOffset = new(0xDDD6CA30A8DD475A);
     private SchemaUntypedField? _StringTokenWithStorageInstance;
 
     public SchemaUntypedField StringTokenWithStorage
     {
         get
         {
-            if (_StringTokenWithStorageOffset == -1) _StringTokenWithStorageOffset = Schema.GetOffset(0xDDD6CA30A8DD475A);
             var instance = _StringTokenWithStorageInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _StringTokenWithStorageOffset);
+            instance.DangerousSetHandle(_Handle + _StringTokenWithStorageOffset.Value);
             return instance;
         }
     }
-    private static nint _ResourceTypesOffset = -1;
+    internal static readonly LazySchema _ResourceTypesOffset = new(0xDDD6CA30410F830A);
     private SchemaUntypedField? _ResourceTypesInstance;
 
     public SchemaUntypedField ResourceTypes
     {
         get
         {
-            if (_ResourceTypesOffset == -1) _ResourceTypesOffset = Schema.GetOffset(0xDDD6CA30410F830A);
             var instance = _ResourceTypesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ResourceTypesOffset);
+            instance.DangerousSetHandle(_Handle + _ResourceTypesOffset.Value);
             return instance;
         }
     }
-    private static nint _KV3Offset = -1;
+    internal static readonly LazySchema _KV3Offset = new(0xDDD6CA302E1AEFC5);
     private SchemaUntypedField? _KV3Instance;
 
     public SchemaUntypedField KV3
     {
         get
         {
-            if (_KV3Offset == -1) _KV3Offset = Schema.GetOffset(0xDDD6CA302E1AEFC5);
             var instance = _KV3Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _KV3Offset);
+            instance.DangerousSetHandle(_Handle + _KV3Offset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CNmStateMachineNode__CDefinitionImpl : CNmPoseNode__CDefi
 {
     public CNmStateMachineNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _StateDefinitionsOffset = -1;
+    internal static readonly LazySchema _StateDefinitionsOffset = new(0xA73F392775230B54);
     private SchemaUntypedField? _StateDefinitionsInstance;
 
     public SchemaUntypedField StateDefinitions
     {
         get
         {
-            if (_StateDefinitionsOffset == -1) _StateDefinitionsOffset = Schema.GetOffset(0xA73F392775230B54);
             var instance = _StateDefinitionsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _StateDefinitionsOffset);
+            instance.DangerousSetHandle(_Handle + _StateDefinitionsOffset.Value);
             return instance;
         }
     }
-    private static nint _DefaultStateIndexOffset = -1;
+    internal static readonly LazySchema _DefaultStateIndexOffset = new(0xA73F39276C1EC5ED);
 
     public ref short DefaultStateIndex
     {
         get
         {
-            if (_DefaultStateIndexOffset == -1) _DefaultStateIndexOffset = Schema.GetOffset(0xA73F39276C1EC5ED);
-            return ref _Handle.AsRef<short>(_DefaultStateIndexOffset);
+            return ref _Handle.AsRef<short>(_DefaultStateIndexOffset.Value);
         }
     }
 

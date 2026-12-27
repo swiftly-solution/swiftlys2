@@ -13,25 +13,25 @@ internal class CGameInfo_CDotaGameInfoImpl : TypedProtobuf<CGameInfo_CDotaGameIn
     }
 
     public ulong MatchId
-    { get => Accessor.GetUInt64("match_id"); set => Accessor.SetUInt64("match_id", value); }
+    { get => Accessor.GetUInt64(1 /* match_id */); set => Accessor.SetUInt64(1 /* match_id */, value); }
     public int GameMode
-    { get => Accessor.GetInt32("game_mode"); set => Accessor.SetInt32("game_mode", value); }
+    { get => Accessor.GetInt32(2 /* game_mode */); set => Accessor.SetInt32(2 /* game_mode */, value); }
     public int GameWinner
-    { get => Accessor.GetInt32("game_winner"); set => Accessor.SetInt32("game_winner", value); }
+    { get => Accessor.GetInt32(3 /* game_winner */); set => Accessor.SetInt32(3 /* game_winner */, value); }
     public IProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo> PlayerInfo
-    { get => new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo>(Accessor, "player_info"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo>(Accessor, 4 /* player_info */); }
     public uint Leagueid
-    { get => Accessor.GetUInt32("leagueid"); set => Accessor.SetUInt32("leagueid", value); }
+    { get => Accessor.GetUInt32(5 /* leagueid */); set => Accessor.SetUInt32(5 /* leagueid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent> PicksBans
-    { get => new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent>(Accessor, "picks_bans"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent>(Accessor, 6 /* picks_bans */); }
     public uint RadiantTeamId
-    { get => Accessor.GetUInt32("radiant_team_id"); set => Accessor.SetUInt32("radiant_team_id", value); }
+    { get => Accessor.GetUInt32(7 /* radiant_team_id */); set => Accessor.SetUInt32(7 /* radiant_team_id */, value); }
     public uint DireTeamId
-    { get => Accessor.GetUInt32("dire_team_id"); set => Accessor.SetUInt32("dire_team_id", value); }
+    { get => Accessor.GetUInt32(8 /* dire_team_id */); set => Accessor.SetUInt32(8 /* dire_team_id */, value); }
     public string RadiantTeamTag
-    { get => Accessor.GetString("radiant_team_tag"); set => Accessor.SetString("radiant_team_tag", value); }
+    { get => Accessor.GetString(9 /* radiant_team_tag */); set => Accessor.SetString(9 /* radiant_team_tag */, value); }
     public string DireTeamTag
-    { get => Accessor.GetString("dire_team_tag"); set => Accessor.SetString("dire_team_tag", value); }
+    { get => Accessor.GetString(10 /* dire_team_tag */); set => Accessor.SetString(10 /* dire_team_tag */, value); }
     public uint EndTime
-    { get => Accessor.GetUInt32("end_time"); set => Accessor.SetUInt32("end_time", value); }
-}
+    { get => Accessor.GetUInt32(11 /* end_time */); set => Accessor.SetUInt32(11 /* end_time */, value); }
+}

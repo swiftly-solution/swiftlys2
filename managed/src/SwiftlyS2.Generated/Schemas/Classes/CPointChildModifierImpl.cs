@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPointChildModifierImpl : CPointEntityImpl, CPointChildMo
 {
     public CPointChildModifierImpl(nint handle) : base(handle) { }
 
-    private static nint _OrphanInsteadOfDeletingChildrenOnRemoveOffset = -1;
+    internal static readonly LazySchema _OrphanInsteadOfDeletingChildrenOnRemoveOffset = new(0xDA7544AF85891348);
 
     public ref bool OrphanInsteadOfDeletingChildrenOnRemove
     {
         get
         {
-            if (_OrphanInsteadOfDeletingChildrenOnRemoveOffset == -1) _OrphanInsteadOfDeletingChildrenOnRemoveOffset = Schema.GetOffset(0xDA7544AF85891348);
-            return ref _Handle.AsRef<bool>(_OrphanInsteadOfDeletingChildrenOnRemoveOffset);
+            return ref _Handle.AsRef<bool>(_OrphanInsteadOfDeletingChildrenOnRemoveOffset.Value);
         }
     }
 

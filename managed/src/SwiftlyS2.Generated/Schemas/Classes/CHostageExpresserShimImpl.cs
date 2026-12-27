@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,15 +17,14 @@ internal partial class CHostageExpresserShimImpl : CBaseCombatCharacterImpl, CHo
 {
     public CHostageExpresserShimImpl(nint handle) : base(handle) { }
 
-    private static nint _ExpresserOffset = -1;
+    internal static readonly LazySchema _ExpresserOffset = new(0xD6B3DCE7697CAC2A);
     private CAI_ExpresserImpl? _ExpresserInstance;
 
     public CAI_Expresser? Expresser
     {
         get
         {
-            if (_ExpresserOffset == -1) _ExpresserOffset = Schema.GetOffset(0xD6B3DCE7697CAC2A);
-            var ptr = _Handle.Read<nint>(_ExpresserOffset);
+            var ptr = _Handle.Read<nint>(_ExpresserOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _ExpresserInstance ??= new CAI_ExpresserImpl(0);
             instance.DangerousSetHandle(ptr);

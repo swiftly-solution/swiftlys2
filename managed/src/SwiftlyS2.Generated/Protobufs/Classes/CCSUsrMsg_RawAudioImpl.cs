@@ -13,11 +13,11 @@ internal class CCSUsrMsg_RawAudioImpl : NetMessage<CCSUsrMsg_RawAudio>, CCSUsrMs
     }
 
     public int Pitch
-    { get => Accessor.GetInt32("pitch"); set => Accessor.SetInt32("pitch", value); }
+    { get => Accessor.GetInt32(1 /* pitch */); set => Accessor.SetInt32(1 /* pitch */, value); }
     public int Entidx
-    { get => Accessor.GetInt32("entidx"); set => Accessor.SetInt32("entidx", value); }
+    { get => Accessor.GetInt32(2 /* entidx */); set => Accessor.SetInt32(2 /* entidx */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(3 /* duration */); set => Accessor.SetFloat(3 /* duration */, value); }
     public string VoiceFilename
-    { get => Accessor.GetString("voice_filename"); set => Accessor.SetString("voice_filename", value); }
-}
+    { get => Accessor.GetString(4 /* voice_filename */); set => Accessor.SetString(4 /* voice_filename */, value); }
+}

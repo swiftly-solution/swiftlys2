@@ -13,9 +13,9 @@ internal class CSVCMsg_PacketReliableImpl : NetMessage<CSVCMsg_PacketReliable>, 
     }
 
     public int Tick
-    { get => Accessor.GetInt32("tick"); set => Accessor.SetInt32("tick", value); }
+    { get => Accessor.GetInt32(1 /* tick */); set => Accessor.SetInt32(1 /* tick */, value); }
     public int Messagessize
-    { get => Accessor.GetInt32("messagessize"); set => Accessor.SetInt32("messagessize", value); }
+    { get => Accessor.GetInt32(2 /* messagessize */); set => Accessor.SetInt32(2 /* messagessize */, value); }
     public bool State
-    { get => Accessor.GetBool("state"); set => Accessor.SetBool("state", value); }
-}
+    { get => Accessor.GetBool(3 /* state */); set => Accessor.SetBool(3 /* state */, value); }
+}

@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_CreateSmokeGridImpl : TypedProtobuf<CUse
     }
 
     public string VdataName
-    { get => Accessor.GetString("vdata_name"); set => Accessor.SetString("vdata_name", value); }
-}
+    { get => Accessor.GetString(1 /* vdata_name */); set => Accessor.SetString(1 /* vdata_name */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CFootTrajectoriesImpl : SchemaClass, CFootTrajectories
 {
     public CFootTrajectoriesImpl(nint handle) : base(handle) { }
 
-    private static nint _TrajectoriesOffset = -1;
+    internal static readonly LazySchema _TrajectoriesOffset = new(0x5D019D277964C78C);
 
     public ref CUtlVector<CFootTrajectory> Trajectories
     {
         get
         {
-            if (_TrajectoriesOffset == -1) _TrajectoriesOffset = Schema.GetOffset(0x5D019D277964C78C);
-            return ref _Handle.AsRef<CUtlVector<CFootTrajectory>>(_TrajectoriesOffset);
+            return ref _Handle.AsRef<CUtlVector<CFootTrajectory>>(_TrajectoriesOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseButtonButtonSpark()
     {
-        CBaseButtonButtonSparkHookGuid = CBaseButtonButtonSparkGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonButtonSparkPipeline(a1, () => next()(a1)));
+        CBaseButtonButtonSparkHookGuid = CBaseButtonButtonSparkGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonButtonSparkPipeline(a1, next));
         return CBaseButtonButtonSparkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseButtonButtonSparkPipeline(nint a1, Action callOriginal)
+    private static void CBaseButtonButtonSparkPipeline(nint a1, Func<CBaseButtonButtonSparkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseButton>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseButton ?? Helper.AsSchema<CBaseButton>(a1);
 
             var preCtx = new CBaseButtonButtonSparkPreContext { SchemaObject = schemaObject };
             InvokeCBaseButtonButtonSparkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseButtonButtonSparkPostContext { SchemaObject = schemaObject };
             InvokeCBaseButtonButtonSparkPost(ref postCtx);

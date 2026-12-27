@@ -13,5 +13,5 @@ internal class CVacNet_GetReviewerInfo_RequestImpl : TypedProtobuf<CVacNet_GetRe
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
-}
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
+}

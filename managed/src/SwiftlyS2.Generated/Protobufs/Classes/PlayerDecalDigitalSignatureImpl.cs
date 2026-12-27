@@ -13,31 +13,31 @@ internal class PlayerDecalDigitalSignatureImpl : TypedProtobuf<PlayerDecalDigita
     }
 
     public byte[] Signature
-    { get => Accessor.GetBytes("signature"); set => Accessor.SetBytes("signature", value); }
+    { get => Accessor.GetBytes(1 /* signature */); set => Accessor.SetBytes(1 /* signature */, value); }
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(2 /* accountid */); set => Accessor.SetUInt32(2 /* accountid */, value); }
     public uint Rtime
-    { get => Accessor.GetUInt32("rtime"); set => Accessor.SetUInt32("rtime", value); }
+    { get => Accessor.GetUInt32(3 /* rtime */); set => Accessor.SetUInt32(3 /* rtime */, value); }
     public IProtobufRepeatedFieldValueType<float> Endpos
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, "endpos"); }
+    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 4 /* endpos */); }
     public IProtobufRepeatedFieldValueType<float> Startpos
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, "startpos"); }
+    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 5 /* startpos */); }
     public IProtobufRepeatedFieldValueType<float> Left
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, "left"); }
+    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 6 /* left */); }
     public uint TxDefidx
-    { get => Accessor.GetUInt32("tx_defidx"); set => Accessor.SetUInt32("tx_defidx", value); }
+    { get => Accessor.GetUInt32(7 /* tx_defidx */); set => Accessor.SetUInt32(7 /* tx_defidx */, value); }
     public int Entindex
-    { get => Accessor.GetInt32("entindex"); set => Accessor.SetInt32("entindex", value); }
+    { get => Accessor.GetInt32(8 /* entindex */); set => Accessor.SetInt32(8 /* entindex */, value); }
     public uint Hitbox
-    { get => Accessor.GetUInt32("hitbox"); set => Accessor.SetUInt32("hitbox", value); }
+    { get => Accessor.GetUInt32(9 /* hitbox */); set => Accessor.SetUInt32(9 /* hitbox */, value); }
     public float Creationtime
-    { get => Accessor.GetFloat("creationtime"); set => Accessor.SetFloat("creationtime", value); }
+    { get => Accessor.GetFloat(10 /* creationtime */); set => Accessor.SetFloat(10 /* creationtime */, value); }
     public uint Equipslot
-    { get => Accessor.GetUInt32("equipslot"); set => Accessor.SetUInt32("equipslot", value); }
+    { get => Accessor.GetUInt32(11 /* equipslot */); set => Accessor.SetUInt32(11 /* equipslot */, value); }
     public uint TraceId
-    { get => Accessor.GetUInt32("trace_id"); set => Accessor.SetUInt32("trace_id", value); }
+    { get => Accessor.GetUInt32(12 /* trace_id */); set => Accessor.SetUInt32(12 /* trace_id */, value); }
     public IProtobufRepeatedFieldValueType<float> Normal
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, "normal"); }
+    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 13 /* normal */); }
     public uint TintId
-    { get => Accessor.GetUInt32("tint_id"); set => Accessor.SetUInt32("tint_id", value); }
-}
+    { get => Accessor.GetUInt32(14 /* tint_id */); set => Accessor.SetUInt32(14 /* tint_id */, value); }
+}

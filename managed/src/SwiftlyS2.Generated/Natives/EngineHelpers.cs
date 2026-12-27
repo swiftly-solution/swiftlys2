@@ -41,10 +41,7 @@ internal static class NativeEngineHelpers
 
     public unsafe static void ExecuteCommand(string command)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var commandStr = new ScopedCString(command);
         fixed (byte* commandBufferPtr = commandStr)
         {
@@ -75,28 +72,6 @@ internal static class NativeEngineHelpers
         }
     }
 
-    private unsafe static delegate* unmanaged<int*, byte*> _GetCurrentGame;
-
-    public unsafe static string GetCurrentGame()
-    {
-        var length = 0;
-        var returnedPtr = _GetCurrentGame(&length);
-        var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
-        NativeAllocator.Free((nint)returnedPtr);
-        return outString;
-    }
-
-    private unsafe static delegate* unmanaged<int*, byte*> _GetNativeVersion;
-
-    public unsafe static string GetNativeVersion()
-    {
-        var length = 0;
-        var returnedPtr = _GetNativeVersion(&length);
-        var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
-        NativeAllocator.Free((nint)returnedPtr);
-        return outString;
-    }
-
     private unsafe static delegate* unmanaged<int*, byte*> _GetMenuSettings;
 
     public unsafe static string GetMenuSettings()
@@ -114,17 +89,6 @@ internal static class NativeEngineHelpers
     {
         var ret = _GetGlobalVars();
         return ret;
-    }
-
-    private unsafe static delegate* unmanaged<int*, byte*> _GetGameDirectoryPath;
-
-    public unsafe static string GetGameDirectoryPath()
-    {
-        var length = 0;
-        var returnedPtr = _GetGameDirectoryPath(&length);
-        var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
-        NativeAllocator.Free((nint)returnedPtr);
-        return outString;
     }
 
     private unsafe static delegate* unmanaged<byte*, uint, nint, byte, nint, byte, int, ulong, void> _DispatchParticleEffect;

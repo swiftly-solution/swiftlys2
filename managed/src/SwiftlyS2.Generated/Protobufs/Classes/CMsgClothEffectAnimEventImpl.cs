@@ -13,15 +13,15 @@ internal class CMsgClothEffectAnimEventImpl : NetMessage<CMsgClothEffectAnimEven
     }
 
     public int SourceEntityIndex
-    { get => Accessor.GetInt32("source_entity_index"); set => Accessor.SetInt32("source_entity_index", value); }
+    { get => Accessor.GetInt32(1 /* source_entity_index */); set => Accessor.SetInt32(1 /* source_entity_index */, value); }
     public int EffectNameHash
-    { get => Accessor.GetInt32("effect_name_hash"); set => Accessor.SetInt32("effect_name_hash", value); }
+    { get => Accessor.GetInt32(2 /* effect_name_hash */); set => Accessor.SetInt32(2 /* effect_name_hash */, value); }
     public int Operation
-    { get => Accessor.GetInt32("operation"); set => Accessor.SetInt32("operation", value); }
+    { get => Accessor.GetInt32(3 /* operation */); set => Accessor.SetInt32(3 /* operation */, value); }
     public int Flags
-    { get => Accessor.GetInt32("flags"); set => Accessor.SetInt32("flags", value); }
+    { get => Accessor.GetInt32(4 /* flags */); set => Accessor.SetInt32(4 /* flags */, value); }
     public string Tags
-    { get => Accessor.GetString("tags"); set => Accessor.SetString("tags", value); }
+    { get => Accessor.GetString(5 /* tags */); set => Accessor.SetString(5 /* tags */, value); }
     public Vector Pte
-    { get => Accessor.GetVector("pte"); set => Accessor.SetVector("pte", value); }
-}
+    { get => Accessor.GetVector(6 /* pte */); set => Accessor.SetVector(6 /* pte */, value); }
+}

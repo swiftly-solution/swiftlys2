@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CMixOutputImpl : CMixPropertyBaseImpl, CMixOutput
 {
     public CMixOutputImpl(nint handle) : base(handle) { }
 
-    private static nint _Volume1Offset = -1;
+    internal static readonly LazySchema _Volume1Offset = new(0x3EBDDFF12B272668);
 
     public ref float Volume1
     {
         get
         {
-            if (_Volume1Offset == -1) _Volume1Offset = Schema.GetOffset(0x3EBDDFF12B272668);
-            return ref _Handle.AsRef<float>(_Volume1Offset);
+            return ref _Handle.AsRef<float>(_Volume1Offset.Value);
         }
     }
-    private static nint _Volume2Offset = -1;
+    internal static readonly LazySchema _Volume2Offset = new(0x3EBDDFF12E272B21);
 
     public ref float Volume2
     {
         get
         {
-            if (_Volume2Offset == -1) _Volume2Offset = Schema.GetOffset(0x3EBDDFF12E272B21);
-            return ref _Handle.AsRef<float>(_Volume2Offset);
+            return ref _Handle.AsRef<float>(_Volume2Offset.Value);
         }
     }
-    private static nint _SendToOffset = -1;
+    internal static readonly LazySchema _SendToOffset = new(0x3EBDDFF138EFB5AA);
 
     public string SendTo
     {
         get
         {
-            if (_SendToOffset == -1) _SendToOffset = Schema.GetOffset(0x3EBDDFF138EFB5AA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SendToOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SendToOffset.Value));
         }
         set
         {
-            if (_SendToOffset == -1) _SendToOffset = Schema.GetOffset(0x3EBDDFF138EFB5AA);
-            Schema.SetCUtlString(_Handle, _SendToOffset, value);
+            Schema.SetCUtlString(_Handle, _SendToOffset.Value, value);
         }
     }
 

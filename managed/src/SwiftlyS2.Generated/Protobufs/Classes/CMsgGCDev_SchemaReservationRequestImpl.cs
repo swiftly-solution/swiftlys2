@@ -13,11 +13,11 @@ internal class CMsgGCDev_SchemaReservationRequestImpl : TypedProtobuf<CMsgGCDev_
     }
 
     public string SchemaTypename
-    { get => Accessor.GetString("schema_typename"); set => Accessor.SetString("schema_typename", value); }
+    { get => Accessor.GetString(1 /* schema_typename */); set => Accessor.SetString(1 /* schema_typename */, value); }
     public string InstanceName
-    { get => Accessor.GetString("instance_name"); set => Accessor.SetString("instance_name", value); }
+    { get => Accessor.GetString(2 /* instance_name */); set => Accessor.SetString(2 /* instance_name */, value); }
     public ulong Context
-    { get => Accessor.GetUInt64("context"); set => Accessor.SetUInt64("context", value); }
+    { get => Accessor.GetUInt64(3 /* context */); set => Accessor.SetUInt64(3 /* context */, value); }
     public ulong Id
-    { get => Accessor.GetUInt64("id"); set => Accessor.SetUInt64("id", value); }
-}
+    { get => Accessor.GetUInt64(4 /* id */); set => Accessor.SetUInt64(4 /* id */, value); }
+}

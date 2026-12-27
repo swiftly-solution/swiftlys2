@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class SellbackPurchaseEntry_tImpl : SchemaClass, SellbackPurcha
 {
     public SellbackPurchaseEntry_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DefIdxOffset = -1;
+    internal static readonly LazySchema _DefIdxOffset = new(0xAC9E0914F02DD274);
 
     public ref ushort DefIdx
     {
         get
         {
-            if (_DefIdxOffset == -1) _DefIdxOffset = Schema.GetOffset(0xAC9E0914F02DD274);
-            return ref _Handle.AsRef<ushort>(_DefIdxOffset);
+            return ref _Handle.AsRef<ushort>(_DefIdxOffset.Value);
         }
     }
-    private static nint _CostOffset = -1;
+    internal static readonly LazySchema _CostOffset = new(0xAC9E0914919660C4);
 
     public ref int Cost
     {
         get
         {
-            if (_CostOffset == -1) _CostOffset = Schema.GetOffset(0xAC9E0914919660C4);
-            return ref _Handle.AsRef<int>(_CostOffset);
+            return ref _Handle.AsRef<int>(_CostOffset.Value);
         }
     }
-    private static nint _PrevArmorOffset = -1;
+    internal static readonly LazySchema _PrevArmorOffset = new(0xAC9E09143A18A19B);
 
     public ref int PrevArmor
     {
         get
         {
-            if (_PrevArmorOffset == -1) _PrevArmorOffset = Schema.GetOffset(0xAC9E09143A18A19B);
-            return ref _Handle.AsRef<int>(_PrevArmorOffset);
+            return ref _Handle.AsRef<int>(_PrevArmorOffset.Value);
         }
     }
-    private static nint _PrevHelmetOffset = -1;
+    internal static readonly LazySchema _PrevHelmetOffset = new(0xAC9E0914DA638D65);
 
     public ref bool PrevHelmet
     {
         get
         {
-            if (_PrevHelmetOffset == -1) _PrevHelmetOffset = Schema.GetOffset(0xAC9E0914DA638D65);
-            return ref _Handle.AsRef<bool>(_PrevHelmetOffset);
+            return ref _Handle.AsRef<bool>(_PrevHelmetOffset.Value);
         }
     }
-    private static nint _ItemOffset = -1;
+    internal static readonly LazySchema _ItemOffset = new(0xAC9E091452FF0710);
 
     public ref CHandle<CEntityInstance> Item
     {
         get
         {
-            if (_ItemOffset == -1) _ItemOffset = Schema.GetOffset(0xAC9E091452FF0710);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ItemOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ItemOffset.Value);
         }
     }
 

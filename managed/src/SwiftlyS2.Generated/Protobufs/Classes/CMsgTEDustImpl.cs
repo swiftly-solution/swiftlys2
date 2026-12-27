@@ -13,11 +13,11 @@ internal class CMsgTEDustImpl : NetMessage<CMsgTEDust>, CMsgTEDust
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public float Size
-    { get => Accessor.GetFloat("size"); set => Accessor.SetFloat("size", value); }
+    { get => Accessor.GetFloat(2 /* size */); set => Accessor.SetFloat(2 /* size */, value); }
     public float Speed
-    { get => Accessor.GetFloat("speed"); set => Accessor.SetFloat("speed", value); }
+    { get => Accessor.GetFloat(3 /* speed */); set => Accessor.SetFloat(3 /* speed */, value); }
     public Vector Direction
-    { get => Accessor.GetVector("direction"); set => Accessor.SetVector("direction", value); }
-}
+    { get => Accessor.GetVector(4 /* direction */); set => Accessor.SetVector(4 /* direction */, value); }
+}

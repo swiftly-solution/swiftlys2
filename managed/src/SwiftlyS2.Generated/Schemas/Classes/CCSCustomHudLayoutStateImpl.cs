@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CCSCustomHudLayoutStateImpl : SchemaClass, CCSCustomHudLa
 {
     public CCSCustomHudLayoutStateImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayerSlotOffset = -1;
+    internal static readonly LazySchema _PlayerSlotOffset = new(0xC8CB4BDBD54E4C0C);
 
     public ref uint PlayerSlot
     {
         get
         {
-            if (_PlayerSlotOffset == -1) _PlayerSlotOffset = Schema.GetOffset(0xC8CB4BDBD54E4C0C);
-            return ref _Handle.AsRef<uint>(_PlayerSlotOffset);
+            return ref _Handle.AsRef<uint>(_PlayerSlotOffset.Value);
         }
     }
-    private static nint _InputCaptureEnabledOffset = -1;
+    internal static readonly LazySchema _InputCaptureEnabledOffset = new(0xC8CB4BDBF80CC158);
 
     public ref bool InputCaptureEnabled
     {
         get
         {
-            if (_InputCaptureEnabledOffset == -1) _InputCaptureEnabledOffset = Schema.GetOffset(0xC8CB4BDBF80CC158);
-            return ref _Handle.AsRef<bool>(_InputCaptureEnabledOffset);
+            return ref _Handle.AsRef<bool>(_InputCaptureEnabledOffset.Value);
         }
     }
-    private static nint _HasClassesOffset = -1;
+    internal static readonly LazySchema _HasClassesOffset = new(0xC8CB4BDB7B9A58B9);
 
     public ref CUtlVector<HUDPanelHasClass_t> HasClasses
     {
         get
         {
-            if (_HasClassesOffset == -1) _HasClassesOffset = Schema.GetOffset(0xC8CB4BDB7B9A58B9);
-            return ref _Handle.AsRef<CUtlVector<HUDPanelHasClass_t>>(_HasClassesOffset);
+            return ref _Handle.AsRef<CUtlVector<HUDPanelHasClass_t>>(_HasClassesOffset.Value);
         }
     }
-    private static nint _DialogVariableStringsOffset = -1;
+    internal static readonly LazySchema _DialogVariableStringsOffset = new(0xC8CB4BDB3A14E7FD);
 
     public ref CUtlVector<HUDPanelDialogVariableString_t> DialogVariableStrings
     {
         get
         {
-            if (_DialogVariableStringsOffset == -1) _DialogVariableStringsOffset = Schema.GetOffset(0xC8CB4BDB3A14E7FD);
-            return ref _Handle.AsRef<CUtlVector<HUDPanelDialogVariableString_t>>(_DialogVariableStringsOffset);
+            return ref _Handle.AsRef<CUtlVector<HUDPanelDialogVariableString_t>>(_DialogVariableStringsOffset.Value);
         }
     }
 

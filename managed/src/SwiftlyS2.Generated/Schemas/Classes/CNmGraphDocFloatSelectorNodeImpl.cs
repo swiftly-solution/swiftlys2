@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmGraphDocFloatSelectorNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocFloatSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionsOffset = -1;
+    internal static readonly LazySchema _OptionsOffset = new(0x4144E144DC407EC5);
 
     public ref CUtlVector<CNmGraphDocFloatSelectorNode__Option_t> Options
     {
         get
         {
-            if (_OptionsOffset == -1) _OptionsOffset = Schema.GetOffset(0x4144E144DC407EC5);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDocFloatSelectorNode__Option_t>>(_OptionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDocFloatSelectorNode__Option_t>>(_OptionsOffset.Value);
         }
     }
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0x4144E144700AB429);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x4144E144700AB429);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _EasingOffset = -1;
+    internal static readonly LazySchema _EasingOffset = new(0x4144E14411B219C8);
 
     public ref NmEasingOperation_t Easing
     {
         get
         {
-            if (_EasingOffset == -1) _EasingOffset = Schema.GetOffset(0x4144E14411B219C8);
-            return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOffset);
+            return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOffset.Value);
         }
     }
-    private static nint _EaseTimeOffset = -1;
+    internal static readonly LazySchema _EaseTimeOffset = new(0x4144E144DC9CAB2E);
 
     public ref float EaseTime
     {
         get
         {
-            if (_EaseTimeOffset == -1) _EaseTimeOffset = Schema.GetOffset(0x4144E144DC9CAB2E);
-            return ref _Handle.AsRef<float>(_EaseTimeOffset);
+            return ref _Handle.AsRef<float>(_EaseTimeOffset.Value);
         }
     }
 

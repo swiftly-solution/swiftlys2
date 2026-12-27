@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CAnimGraphDoc_NodeConnectionImpl : SchemaClass, CAnimGrap
 {
     public CAnimGraphDoc_NodeConnectionImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeIDOffset = -1;
+    internal static readonly LazySchema _NodeIDOffset = new(0x403BD7219AF5978);
     private AnimNodeIDImpl? _NodeIDInstance;
 
     public AnimNodeID NodeID
     {
         get
         {
-            if (_NodeIDOffset == -1) _NodeIDOffset = Schema.GetOffset(0x403BD7219AF5978);
             var instance = _NodeIDInstance ??= new AnimNodeIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _NodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _NodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputIDOffset = -1;
+    internal static readonly LazySchema _OutputIDOffset = new(0x403BD728456A4A9);
     private AnimNodeOutputIDImpl? _OutputIDInstance;
 
     public AnimNodeOutputID OutputID
     {
         get
         {
-            if (_OutputIDOffset == -1) _OutputIDOffset = Schema.GetOffset(0x403BD728456A4A9);
             var instance = _OutputIDInstance ??= new AnimNodeOutputIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputIDOffset);
+            instance.DangerousSetHandle(_Handle + _OutputIDOffset.Value);
             return instance;
         }
     }

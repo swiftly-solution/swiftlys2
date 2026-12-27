@@ -13,7 +13,7 @@ internal class CSOEconItemEquippedImpl : TypedProtobuf<CSOEconItemEquipped>, CSO
     }
 
     public uint NewClass
-    { get => Accessor.GetUInt32("new_class"); set => Accessor.SetUInt32("new_class", value); }
+    { get => Accessor.GetUInt32(1 /* new_class */); set => Accessor.SetUInt32(1 /* new_class */, value); }
     public uint NewSlot
-    { get => Accessor.GetUInt32("new_slot"); set => Accessor.SetUInt32("new_slot", value); }
-}
+    { get => Accessor.GetUInt32(2 /* new_slot */); set => Accessor.SetUInt32(2 /* new_slot */, value); }
+}

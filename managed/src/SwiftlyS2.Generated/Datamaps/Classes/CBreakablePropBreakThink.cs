@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBreakablePropBreakThink()
     {
-        CBreakablePropBreakThinkHookGuid = CBreakablePropBreakThinkGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropBreakThinkPipeline(a1, () => next()(a1)));
+        CBreakablePropBreakThinkHookGuid = CBreakablePropBreakThinkGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropBreakThinkPipeline(a1, next));
         return CBreakablePropBreakThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBreakablePropBreakThinkPipeline(nint a1, Action callOriginal)
+    private static void CBreakablePropBreakThinkPipeline(nint a1, Func<CBreakablePropBreakThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBreakableProp>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBreakableProp ?? Helper.AsSchema<CBreakableProp>(a1);
 
             var preCtx = new CBreakablePropBreakThinkPreContext { SchemaObject = schemaObject };
             InvokeCBreakablePropBreakThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBreakablePropBreakThinkPostContext { SchemaObject = schemaObject };
             InvokeCBreakablePropBreakThinkPost(ref postCtx);

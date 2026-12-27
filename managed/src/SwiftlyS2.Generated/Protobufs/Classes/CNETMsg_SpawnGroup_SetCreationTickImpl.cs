@@ -13,9 +13,9 @@ internal class CNETMsg_SpawnGroup_SetCreationTickImpl : NetMessage<CNETMsg_Spawn
     }
 
     public uint Spawngrouphandle
-    { get => Accessor.GetUInt32("spawngrouphandle"); set => Accessor.SetUInt32("spawngrouphandle", value); }
+    { get => Accessor.GetUInt32(1 /* spawngrouphandle */); set => Accessor.SetUInt32(1 /* spawngrouphandle */, value); }
     public int Tickcount
-    { get => Accessor.GetInt32("tickcount"); set => Accessor.SetInt32("tickcount", value); }
+    { get => Accessor.GetInt32(2 /* tickcount */); set => Accessor.SetInt32(2 /* tickcount */, value); }
     public uint Creationsequence
-    { get => Accessor.GetUInt32("creationsequence"); set => Accessor.SetUInt32("creationsequence", value); }
-}
+    { get => Accessor.GetUInt32(3 /* creationsequence */); set => Accessor.SetUInt32(3 /* creationsequence */, value); }
+}

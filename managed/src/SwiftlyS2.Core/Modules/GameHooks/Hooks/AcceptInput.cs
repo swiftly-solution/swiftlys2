@@ -1,5 +1,4 @@
 using SwiftlyS2.Core.EntitySystem;
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
@@ -59,27 +58,6 @@ internal static partial class GameHooksPublisher
                         OutputId = 0
                     }
                 };
-
-                if (EventPublisher.ListensToAcceptInput)
-                {
-                    var ev = new OnEntityIdentityAcceptInputHookEvent {
-                        Identity = preCtx.Params.Identity,
-                        EntityInstance = preCtx.Params.EntityInstance,
-                        DesignerName = preCtx.Params.DesignerName,
-                        InputName = preCtx.Params.InputName,
-                        Activator = preCtx.Params.Activator,
-                        Caller = preCtx.Params.Caller,
-                        _variant = preCtx.Params._variant,
-                        OutputId = preCtx.Params.OutputId,
-                        Result = HookResult.Continue
-                    };
-                    EventPublisher.InvokeOnEntityIdentityAcceptInputHook(ev);
-                    if (ev.Result == HookResult.Stop || ev.Result == HookResult.CancelOriginal)
-                    {
-                        _entityIdentityPool.Return(entityIdentity);
-                        return;
-                    }
-                }
 
                 InvokeAcceptInputPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal)

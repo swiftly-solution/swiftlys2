@@ -19,5 +19,5 @@ internal class EventBombBeepImpl : GameEvent<EventBombBeep>, EventBombBeep
 
     // c4 entity
     public int EntIndex
-    { get => Accessor.GetInt32("entindex"); set => Accessor.SetInt32("entindex", value); }
+    { get => Accessor.GetInt32(0xCDAC7FC9u /* entindex */); set => Accessor.SetInt32(0xCDAC7FC9u /* entindex */, value); }
 }

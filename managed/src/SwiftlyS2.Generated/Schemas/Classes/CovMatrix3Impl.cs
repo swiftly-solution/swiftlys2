@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CovMatrix3Impl : SchemaClass, CovMatrix3
 {
     public CovMatrix3Impl(nint handle) : base(handle) { }
 
-    private static nint _DiagOffset = -1;
+    internal static readonly LazySchema _DiagOffset = new(0xA222FA6F7CC0D332);
 
     public ref Vector Diag
     {
         get
         {
-            if (_DiagOffset == -1) _DiagOffset = Schema.GetOffset(0xA222FA6F7CC0D332);
-            return ref _Handle.AsRef<Vector>(_DiagOffset);
+            return ref _Handle.AsRef<Vector>(_DiagOffset.Value);
         }
     }
-    private static nint _XYOffset = -1;
+    internal static readonly LazySchema _XYOffset = new(0xA222FA6FA58DC304);
 
     public ref float XY
     {
         get
         {
-            if (_XYOffset == -1) _XYOffset = Schema.GetOffset(0xA222FA6FA58DC304);
-            return ref _Handle.AsRef<float>(_XYOffset);
+            return ref _Handle.AsRef<float>(_XYOffset.Value);
         }
     }
-    private static nint _XZOffset = -1;
+    internal static readonly LazySchema _XZOffset = new(0xA222FA6FA88DC7BD);
 
     public ref float XZ
     {
         get
         {
-            if (_XZOffset == -1) _XZOffset = Schema.GetOffset(0xA222FA6FA88DC7BD);
-            return ref _Handle.AsRef<float>(_XZOffset);
+            return ref _Handle.AsRef<float>(_XZOffset.Value);
         }
     }
-    private static nint _YZOffset = -1;
+    internal static readonly LazySchema _YZOffset = new(0xA222FA6F9E8B7968);
 
     public ref float YZ
     {
         get
         {
-            if (_YZOffset == -1) _YZOffset = Schema.GetOffset(0xA222FA6F9E8B7968);
-            return ref _Handle.AsRef<float>(_YZOffset);
+            return ref _Handle.AsRef<float>(_YZOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointCommentaryNodeUpdateViewPostThink()
     {
-        CPointCommentaryNodeUpdateViewPostThinkHookGuid = CPointCommentaryNodeUpdateViewPostThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointCommentaryNodeUpdateViewPostThinkPipeline(a1, () => next()(a1)));
+        CPointCommentaryNodeUpdateViewPostThinkHookGuid = CPointCommentaryNodeUpdateViewPostThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointCommentaryNodeUpdateViewPostThinkPipeline(a1, next));
         return CPointCommentaryNodeUpdateViewPostThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointCommentaryNodeUpdateViewPostThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointCommentaryNodeUpdateViewPostThinkPipeline(nint a1, Func<CPointCommentaryNodeUpdateViewPostThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPointCommentaryNode>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPointCommentaryNode ?? Helper.AsSchema<CPointCommentaryNode>(a1);
 
             var preCtx = new CPointCommentaryNodeUpdateViewPostThinkPreContext { SchemaObject = schemaObject };
             InvokeCPointCommentaryNodeUpdateViewPostThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointCommentaryNodeUpdateViewPostThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointCommentaryNodeUpdateViewPostThinkPost(ref postCtx);

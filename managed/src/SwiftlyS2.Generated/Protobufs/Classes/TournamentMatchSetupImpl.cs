@@ -13,11 +13,11 @@ internal class TournamentMatchSetupImpl : TypedProtobuf<TournamentMatchSetup>, T
     }
 
     public int EventId
-    { get => Accessor.GetInt32("event_id"); set => Accessor.SetInt32("event_id", value); }
+    { get => Accessor.GetInt32(1 /* event_id */); set => Accessor.SetInt32(1 /* event_id */, value); }
     public int TeamIdCt
-    { get => Accessor.GetInt32("team_id_ct"); set => Accessor.SetInt32("team_id_ct", value); }
+    { get => Accessor.GetInt32(2 /* team_id_ct */); set => Accessor.SetInt32(2 /* team_id_ct */, value); }
     public int TeamIdT
-    { get => Accessor.GetInt32("team_id_t"); set => Accessor.SetInt32("team_id_t", value); }
+    { get => Accessor.GetInt32(3 /* team_id_t */); set => Accessor.SetInt32(3 /* team_id_t */, value); }
     public int EventStageId
-    { get => Accessor.GetInt32("event_stage_id"); set => Accessor.SetInt32("event_stage_id", value); }
-}
+    { get => Accessor.GetInt32(4 /* event_stage_id */); set => Accessor.SetInt32(4 /* event_stage_id */, value); }
+}

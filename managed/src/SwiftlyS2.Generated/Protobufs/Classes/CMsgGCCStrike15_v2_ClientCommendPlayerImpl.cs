@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_ClientCommendPlayerImpl : TypedProtobuf<CMsgGC
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public ulong MatchId
-    { get => Accessor.GetUInt64("match_id"); set => Accessor.SetUInt64("match_id", value); }
+    { get => Accessor.GetUInt64(8 /* match_id */); set => Accessor.SetUInt64(8 /* match_id */, value); }
     public PlayerCommendationInfo Commendation
-    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, "commendation"), false); }
+    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, 9 /* commendation */), false); }
     public uint Tokens
-    { get => Accessor.GetUInt32("tokens"); set => Accessor.SetUInt32("tokens", value); }
-}
+    { get => Accessor.GetUInt32(10 /* tokens */); set => Accessor.SetUInt32(10 /* tokens */, value); }
+}

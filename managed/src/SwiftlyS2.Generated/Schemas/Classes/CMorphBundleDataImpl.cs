@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMorphBundleDataImpl : SchemaClass, CMorphBundleData
 {
     public CMorphBundleDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ULeftSrcOffset = -1;
+    internal static readonly LazySchema _ULeftSrcOffset = new(0x8F3A47DCADC9D147);
 
     public ref float ULeftSrc
     {
         get
         {
-            if (_ULeftSrcOffset == -1) _ULeftSrcOffset = Schema.GetOffset(0x8F3A47DCADC9D147);
-            return ref _Handle.AsRef<float>(_ULeftSrcOffset);
+            return ref _Handle.AsRef<float>(_ULeftSrcOffset.Value);
         }
     }
-    private static nint _VTopSrcOffset = -1;
+    internal static readonly LazySchema _VTopSrcOffset = new(0x8F3A47DCEF710ED0);
 
     public ref float VTopSrc
     {
         get
         {
-            if (_VTopSrcOffset == -1) _VTopSrcOffset = Schema.GetOffset(0x8F3A47DCEF710ED0);
-            return ref _Handle.AsRef<float>(_VTopSrcOffset);
+            return ref _Handle.AsRef<float>(_VTopSrcOffset.Value);
         }
     }
-    private static nint _OffsetsOffset = -1;
+    internal static readonly LazySchema _OffsetsOffset = new(0x8F3A47DCD6CBA75B);
 
     public ref CUtlVector<float> Offsets
     {
         get
         {
-            if (_OffsetsOffset == -1) _OffsetsOffset = Schema.GetOffset(0x8F3A47DCD6CBA75B);
-            return ref _Handle.AsRef<CUtlVector<float>>(_OffsetsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_OffsetsOffset.Value);
         }
     }
-    private static nint _RangesOffset = -1;
+    internal static readonly LazySchema _RangesOffset = new(0x8F3A47DC24CF5F13);
 
     public ref CUtlVector<float> Ranges
     {
         get
         {
-            if (_RangesOffset == -1) _RangesOffset = Schema.GetOffset(0x8F3A47DC24CF5F13);
-            return ref _Handle.AsRef<CUtlVector<float>>(_RangesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_RangesOffset.Value);
         }
     }
 

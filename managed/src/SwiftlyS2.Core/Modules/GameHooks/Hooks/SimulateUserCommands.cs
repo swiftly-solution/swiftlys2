@@ -1,5 +1,6 @@
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -20,10 +21,7 @@ internal static partial class GameHooksPublisher
         {
             return ( controller ) =>
             {
-                var dummy = _controllerPool.Rent();
-                dummy.DangerousSetHandle(controller);
-                var player = dummy.ToPlayer();
-                _controllerPool.Return(dummy);
+                var player = PlayerManagerService.ResolvePlayerFromControllerPtr(controller);
                 if (player == null) { next()(controller); return; }
 
                 var preCtx = new SimulateUserCommandsPreContext { Params = new SimulateUserCommandsParams { Player = player } };

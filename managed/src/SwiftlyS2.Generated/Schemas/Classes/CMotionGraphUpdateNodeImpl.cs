@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CMotionGraphUpdateNodeImpl : CLeafUpdateNodeImpl, CMotion
 {
     public CMotionGraphUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _MotionGraphOffset = -1;
+    internal static readonly LazySchema _MotionGraphOffset = new(0x69396A054F70C737);
     private SchemaUntypedField? _MotionGraphInstance;
 
     public SchemaUntypedField MotionGraph
     {
         get
         {
-            if (_MotionGraphOffset == -1) _MotionGraphOffset = Schema.GetOffset(0x69396A054F70C737);
             var instance = _MotionGraphInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MotionGraphOffset);
+            instance.DangerousSetHandle(_Handle + _MotionGraphOffset.Value);
             return instance;
         }
     }

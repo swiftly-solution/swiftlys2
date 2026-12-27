@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,38 @@ internal partial class CPathSimpleImpl : CBaseEntityImpl, CPathSimple
 {
     public CPathSimpleImpl(nint handle) : base(handle) { }
 
-    private static nint _CPathQueryComponentOffset = -1;
+    internal static readonly LazySchema _CPathQueryComponentOffset = new(0x10936CB34513F542);
     private CPathQueryComponentImpl? _CPathQueryComponentInstance;
 
     public CPathQueryComponent CPathQueryComponent
     {
         get
         {
-            if (_CPathQueryComponentOffset == -1) _CPathQueryComponentOffset = Schema.GetOffset(0x10936CB34513F542);
             var instance = _CPathQueryComponentInstance ??= new CPathQueryComponentImpl(0);
-            instance.DangerousSetHandle(_Handle + _CPathQueryComponentOffset);
+            instance.DangerousSetHandle(_Handle + _CPathQueryComponentOffset.Value);
             return instance;
         }
     }
-    private static nint _PathStringOffset = -1;
+    internal static readonly LazySchema _PathStringOffset = new(0x10936CB36EC51AA7);
 
     public string PathString
     {
         get
         {
-            if (_PathStringOffset == -1) _PathStringOffset = Schema.GetOffset(0x10936CB36EC51AA7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PathStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PathStringOffset.Value));
         }
         set
         {
-            if (_PathStringOffset == -1) _PathStringOffset = Schema.GetOffset(0x10936CB36EC51AA7);
-            Schema.SetCUtlString(_Handle, _PathStringOffset, value);
+            Schema.SetCUtlString(_Handle, _PathStringOffset.Value, value);
         }
     }
-    private static nint _ClosedLoopOffset = -1;
+    internal static readonly LazySchema _ClosedLoopOffset = new(0x10936CB37C20D1AB);
 
     public ref bool ClosedLoop
     {
         get
         {
-            if (_ClosedLoopOffset == -1) _ClosedLoopOffset = Schema.GetOffset(0x10936CB37C20D1AB);
-            return ref _Handle.AsRef<bool>(_ClosedLoopOffset);
+            return ref _Handle.AsRef<bool>(_ClosedLoopOffset.Value);
         }
     }
 

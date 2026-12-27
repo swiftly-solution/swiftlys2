@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CVMixAudioMeterImpl : SchemaClass, CVMixAudioMeter
 {
     public CVMixAudioMeterImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xE65785754D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE65785754D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE65785754D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _DisplayNameOffset = -1;
+    internal static readonly LazySchema _DisplayNameOffset = new(0xE65785752C04AE36);
 
     public string DisplayName
     {
         get
         {
-            if (_DisplayNameOffset == -1) _DisplayNameOffset = Schema.GetOffset(0xE65785752C04AE36);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DisplayNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DisplayNameOffset.Value));
         }
         set
         {
-            if (_DisplayNameOffset == -1) _DisplayNameOffset = Schema.GetOffset(0xE65785752C04AE36);
-            Schema.SetCUtlString(_Handle, _DisplayNameOffset, value);
+            Schema.SetCUtlString(_Handle, _DisplayNameOffset.Value, value);
         }
     }
-    private static nint _DebugIdOffset = -1;
+    internal static readonly LazySchema _DebugIdOffset = new(0xE65785750D1706B1);
 
     public ref uint DebugId
     {
         get
         {
-            if (_DebugIdOffset == -1) _DebugIdOffset = Schema.GetOffset(0xE65785750D1706B1);
-            return ref _Handle.AsRef<uint>(_DebugIdOffset);
+            return ref _Handle.AsRef<uint>(_DebugIdOffset.Value);
         }
     }
 

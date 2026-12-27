@@ -15,10 +15,7 @@ internal static class NativeConvars
 
     public unsafe static void QueryClientConvar(int playerid, string cvarName)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var cvarNameStr = new ScopedCString(cvarName);
         fixed (byte* cvarNameBufferPtr = cvarNameStr)
         {
@@ -149,10 +146,7 @@ internal static class NativeConvars
 
     public unsafe static void SetFlags(string cvarName, ulong flags)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var cvarNameStr = new ScopedCString(cvarName);
         fixed (byte* cvarNameBufferPtr = cvarNameStr)
         {
@@ -434,10 +428,7 @@ internal static class NativeConvars
 
     public unsafe static void SetFlagsByRef(nint cvarRef, ulong flags)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _SetFlagsByRef(cvarRef, flags);
     }
 
@@ -511,10 +502,7 @@ internal static class NativeConvars
 
     public unsafe static void ReplicateConvar(string cvarName, string value, ulong playerMask)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var cvarNameStr = new ScopedCString(cvarName);
         using var valueStr = new ScopedCString(value);
         fixed (byte* cvarNameBufferPtr = cvarNameStr)

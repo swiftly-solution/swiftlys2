@@ -363,7 +363,15 @@ void CEventManager::AddEngineListener(const std::string& event_name)
             KeyValues v("");
             v.LoadFromFile(g_pGameFileSystem, file.c_str());
             FOR_EACH_SUBKEY((&v), sub)
+            {
                 RegisterGameEventListenerID(sub->GetName(), g_gameEventManager->LookupEventId(sub->GetName()));
+                FOR_EACH_VALUE(sub, val)
+                {
+                    const char* keyName = val->GetName();
+                    if (keyName && keyName[0])
+                        RegisterGameEventKeyName(CUtlStringToken(keyName).GetHashCode(), keyName);
+                }
+            }
         }
     }
 }
@@ -399,4 +407,36 @@ void CEventManager::RegisterGameEventListenerID(std::string event_name, int id)
     auto* published = entry.get();
     m_eventListenerIDEntries.push_back(std::move(entry));
     bucket.store(published, std::memory_order_release);
+}
+
+void CEventManager::RegisterGameEventKeyName(uint32_t hash, std::string key_name)
+{
+    if (key_name.empty())
+        return;
+
+    std::lock_guard<std::mutex> lock(m_mtxRegisteredEvents);
+    auto& bucket = m_eventKeyNames[hash & (m_eventKeyNames.size() - 1)];
+    auto* head = bucket.load(std::memory_order_relaxed);
+    for (auto* entry = head; entry; entry = entry->next)
+    {
+        if (entry->hash == hash)
+            return;
+    }
+
+    auto entry = std::make_unique<EventKeyName>(hash, std::move(key_name), head);
+    auto* published = entry.get();
+    m_eventKeyNameEntries.push_back(std::move(entry));
+    bucket.store(published, std::memory_order_release);
+}
+
+const char* CEventManager::GetGameEventKeyName(uint32_t hash) const noexcept
+{
+    auto& bucket = m_eventKeyNames[hash & (m_eventKeyNames.size() - 1)];
+    for (auto* entry = bucket.load(std::memory_order_acquire); entry; entry = entry->next)
+    {
+        if (entry->hash == hash)
+            return entry->name.c_str();
+    }
+
+    return "";
 }

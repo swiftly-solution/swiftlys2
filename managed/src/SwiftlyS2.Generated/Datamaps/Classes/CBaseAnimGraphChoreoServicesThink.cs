@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseAnimGraphChoreoServicesThink()
     {
-        CBaseAnimGraphChoreoServicesThinkHookGuid = CBaseAnimGraphChoreoServicesThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseAnimGraphChoreoServicesThinkPipeline(a1, () => next()(a1)));
+        CBaseAnimGraphChoreoServicesThinkHookGuid = CBaseAnimGraphChoreoServicesThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseAnimGraphChoreoServicesThinkPipeline(a1, next));
         return CBaseAnimGraphChoreoServicesThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseAnimGraphChoreoServicesThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseAnimGraphChoreoServicesThinkPipeline(nint a1, Func<CBaseAnimGraphChoreoServicesThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseAnimGraph>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseAnimGraph ?? Helper.AsSchema<CBaseAnimGraph>(a1);
 
             var preCtx = new CBaseAnimGraphChoreoServicesThinkPreContext { SchemaObject = schemaObject };
             InvokeCBaseAnimGraphChoreoServicesThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseAnimGraphChoreoServicesThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseAnimGraphChoreoServicesThinkPost(ref postCtx);

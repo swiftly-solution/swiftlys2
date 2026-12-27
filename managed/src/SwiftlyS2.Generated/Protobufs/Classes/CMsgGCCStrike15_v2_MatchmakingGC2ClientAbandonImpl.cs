@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_MatchmakingGC2ClientAbandonImpl : TypedProtobu
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public CMsgGCCStrike15_v2_MatchmakingGC2ClientReserve AbandonedMatch
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, "abandoned_match"), false); }
+    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* abandoned_match */), false); }
     public uint PenaltySeconds
-    { get => Accessor.GetUInt32("penalty_seconds"); set => Accessor.SetUInt32("penalty_seconds", value); }
+    { get => Accessor.GetUInt32(3 /* penalty_seconds */); set => Accessor.SetUInt32(3 /* penalty_seconds */, value); }
     public uint PenaltyReason
-    { get => Accessor.GetUInt32("penalty_reason"); set => Accessor.SetUInt32("penalty_reason", value); }
-}
+    { get => Accessor.GetUInt32(4 /* penalty_reason */); set => Accessor.SetUInt32(4 /* penalty_reason */, value); }
+}

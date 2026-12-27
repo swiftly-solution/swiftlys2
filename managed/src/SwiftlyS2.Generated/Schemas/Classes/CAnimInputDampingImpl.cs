@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimInputDampingImpl : SchemaClass, CAnimInputDamping
 {
     public CAnimInputDampingImpl(nint handle) : base(handle) { }
 
-    private static nint _SpeedFunctionOffset = -1;
+    internal static readonly LazySchema _SpeedFunctionOffset = new(0xFAECFC318682F508);
 
     public ref DampingSpeedFunction SpeedFunction
     {
         get
         {
-            if (_SpeedFunctionOffset == -1) _SpeedFunctionOffset = Schema.GetOffset(0xFAECFC318682F508);
-            return ref _Handle.AsRef<DampingSpeedFunction>(_SpeedFunctionOffset);
+            return ref _Handle.AsRef<DampingSpeedFunction>(_SpeedFunctionOffset.Value);
         }
     }
-    private static nint _SpeedScaleOffset = -1;
+    internal static readonly LazySchema _SpeedScaleOffset = new(0xFAECFC31E70BB6FE);
 
     public ref float SpeedScale
     {
         get
         {
-            if (_SpeedScaleOffset == -1) _SpeedScaleOffset = Schema.GetOffset(0xFAECFC31E70BB6FE);
-            return ref _Handle.AsRef<float>(_SpeedScaleOffset);
+            return ref _Handle.AsRef<float>(_SpeedScaleOffset.Value);
         }
     }
-    private static nint _FallingSpeedScaleOffset = -1;
+    internal static readonly LazySchema _FallingSpeedScaleOffset = new(0xFAECFC31128A6857);
 
     public ref float FallingSpeedScale
     {
         get
         {
-            if (_FallingSpeedScaleOffset == -1) _FallingSpeedScaleOffset = Schema.GetOffset(0xFAECFC31128A6857);
-            return ref _Handle.AsRef<float>(_FallingSpeedScaleOffset);
+            return ref _Handle.AsRef<float>(_FallingSpeedScaleOffset.Value);
         }
     }
 

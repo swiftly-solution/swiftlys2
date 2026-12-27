@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_GlobalLightImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_GlobalLightImpl(nint handle) : base(handle) { }
 
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0xC02700C2B731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0xC02700C2B731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _ClampLowerRangeOffset = -1;
+    internal static readonly LazySchema _ClampLowerRangeOffset = new(0xC02700C20F690326);
 
     public ref bool ClampLowerRange
     {
         get
         {
-            if (_ClampLowerRangeOffset == -1) _ClampLowerRangeOffset = Schema.GetOffset(0xC02700C20F690326);
-            return ref _Handle.AsRef<bool>(_ClampLowerRangeOffset);
+            return ref _Handle.AsRef<bool>(_ClampLowerRangeOffset.Value);
         }
     }
-    private static nint _ClampUpperRangeOffset = -1;
+    internal static readonly LazySchema _ClampUpperRangeOffset = new(0xC02700C2815873B5);
 
     public ref bool ClampUpperRange
     {
         get
         {
-            if (_ClampUpperRangeOffset == -1) _ClampUpperRangeOffset = Schema.GetOffset(0xC02700C2815873B5);
-            return ref _Handle.AsRef<bool>(_ClampUpperRangeOffset);
+            return ref _Handle.AsRef<bool>(_ClampUpperRangeOffset.Value);
         }
     }
 

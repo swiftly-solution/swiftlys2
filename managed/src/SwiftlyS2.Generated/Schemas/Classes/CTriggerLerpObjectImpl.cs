@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,187 +17,167 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
 {
     public CTriggerLerpObjectImpl(nint handle) : base(handle) { }
 
-    private static nint _LerpTargetOffset = -1;
+    internal static readonly LazySchema _LerpTargetOffset = new(0x42FE8EA4853F2479);
 
     public string LerpTarget
     {
         get
         {
-            if (_LerpTargetOffset == -1) _LerpTargetOffset = Schema.GetOffset(0x42FE8EA4853F2479);
-            return Schema.GetString(_Handle.Read<nint>(_LerpTargetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LerpTargetOffset.Value));
         }
         set
         {
-            if (_LerpTargetOffset == -1) _LerpTargetOffset = Schema.GetOffset(0x42FE8EA4853F2479);
-            Schema.SetString(_Handle, _LerpTargetOffset, value);
+            Schema.SetString(_Handle, _LerpTargetOffset.Value, value);
         }
     }
-    private static nint _LerpTarget1Offset = -1;
+    internal static readonly LazySchema _LerpTarget1Offset = new(0x42FE8EA4BAB18AEF);
 
     public ref CHandle<CBaseEntity> LerpTarget1
     {
         get
         {
-            if (_LerpTarget1Offset == -1) _LerpTarget1Offset = Schema.GetOffset(0x42FE8EA4BAB18AEF);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LerpTarget1Offset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LerpTarget1Offset.Value);
         }
     }
-    private static nint _LerpTargetAttachmentOffset = -1;
+    internal static readonly LazySchema _LerpTargetAttachmentOffset = new(0x42FE8EA4C1E312BC);
 
     public string LerpTargetAttachment
     {
         get
         {
-            if (_LerpTargetAttachmentOffset == -1) _LerpTargetAttachmentOffset = Schema.GetOffset(0x42FE8EA4C1E312BC);
-            return Schema.GetString(_Handle.Read<nint>(_LerpTargetAttachmentOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LerpTargetAttachmentOffset.Value));
         }
         set
         {
-            if (_LerpTargetAttachmentOffset == -1) _LerpTargetAttachmentOffset = Schema.GetOffset(0x42FE8EA4C1E312BC);
-            Schema.SetString(_Handle, _LerpTargetAttachmentOffset, value);
+            Schema.SetString(_Handle, _LerpTargetAttachmentOffset.Value, value);
         }
     }
-    private static nint _LerpTargetAttachment2Offset = -1;
+    internal static readonly LazySchema _LerpTargetAttachment2Offset = new(0x42FE8EA4FC3162AA);
     private AttachmentHandle_tImpl? _LerpTargetAttachment2Instance;
 
     public AttachmentHandle_t LerpTargetAttachment2
     {
         get
         {
-            if (_LerpTargetAttachment2Offset == -1) _LerpTargetAttachment2Offset = Schema.GetOffset(0x42FE8EA4FC3162AA);
             var instance = _LerpTargetAttachment2Instance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LerpTargetAttachment2Offset);
+            instance.DangerousSetHandle(_Handle + _LerpTargetAttachment2Offset.Value);
             return instance;
         }
     }
-    private static nint _LerpDurationOffset = -1;
+    internal static readonly LazySchema _LerpDurationOffset = new(0x42FE8EA4B5F8D70A);
 
     public ref float LerpDuration
     {
         get
         {
-            if (_LerpDurationOffset == -1) _LerpDurationOffset = Schema.GetOffset(0x42FE8EA4B5F8D70A);
-            return ref _Handle.AsRef<float>(_LerpDurationOffset);
+            return ref _Handle.AsRef<float>(_LerpDurationOffset.Value);
         }
     }
-    private static nint _AttachedEntityWasParentedOffset = -1;
+    internal static readonly LazySchema _AttachedEntityWasParentedOffset = new(0x42FE8EA4C001B69A);
 
     public ref bool AttachedEntityWasParented
     {
         get
         {
-            if (_AttachedEntityWasParentedOffset == -1) _AttachedEntityWasParentedOffset = Schema.GetOffset(0x42FE8EA4C001B69A);
-            return ref _Handle.AsRef<bool>(_AttachedEntityWasParentedOffset);
+            return ref _Handle.AsRef<bool>(_AttachedEntityWasParentedOffset.Value);
         }
     }
-    private static nint _LerpRestoreMoveTypeOffset = -1;
+    internal static readonly LazySchema _LerpRestoreMoveTypeOffset = new(0x42FE8EA4C501C93F);
 
     public ref bool LerpRestoreMoveType
     {
         get
         {
-            if (_LerpRestoreMoveTypeOffset == -1) _LerpRestoreMoveTypeOffset = Schema.GetOffset(0x42FE8EA4C501C93F);
-            return ref _Handle.AsRef<bool>(_LerpRestoreMoveTypeOffset);
+            return ref _Handle.AsRef<bool>(_LerpRestoreMoveTypeOffset.Value);
         }
     }
-    private static nint _SingleLerpObjectOffset = -1;
+    internal static readonly LazySchema _SingleLerpObjectOffset = new(0x42FE8EA4EC72477B);
 
     public ref bool SingleLerpObject
     {
         get
         {
-            if (_SingleLerpObjectOffset == -1) _SingleLerpObjectOffset = Schema.GetOffset(0x42FE8EA4EC72477B);
-            return ref _Handle.AsRef<bool>(_SingleLerpObjectOffset);
+            return ref _Handle.AsRef<bool>(_SingleLerpObjectOffset.Value);
         }
     }
-    private static nint _LerpingObjectsOffset = -1;
+    internal static readonly LazySchema _LerpingObjectsOffset = new(0x42FE8EA40128714C);
 
     public ref CUtlVector<lerpdata_t> LerpingObjects
     {
         get
         {
-            if (_LerpingObjectsOffset == -1) _LerpingObjectsOffset = Schema.GetOffset(0x42FE8EA40128714C);
-            return ref _Handle.AsRef<CUtlVector<lerpdata_t>>(_LerpingObjectsOffset);
+            return ref _Handle.AsRef<CUtlVector<lerpdata_t>>(_LerpingObjectsOffset.Value);
         }
     }
-    private static nint _LerpEffectOffset = -1;
+    internal static readonly LazySchema _LerpEffectOffset = new(0x42FE8EA4EEECF881);
 
     public string LerpEffect
     {
         get
         {
-            if (_LerpEffectOffset == -1) _LerpEffectOffset = Schema.GetOffset(0x42FE8EA4EEECF881);
-            return Schema.GetString(_Handle.Read<nint>(_LerpEffectOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LerpEffectOffset.Value));
         }
         set
         {
-            if (_LerpEffectOffset == -1) _LerpEffectOffset = Schema.GetOffset(0x42FE8EA4EEECF881);
-            Schema.SetString(_Handle, _LerpEffectOffset, value);
+            Schema.SetString(_Handle, _LerpEffectOffset.Value, value);
         }
     }
-    private static nint _LerpSoundOffset = -1;
+    internal static readonly LazySchema _LerpSoundOffset = new(0x42FE8EA46CA9EE5F);
 
     public string LerpSound
     {
         get
         {
-            if (_LerpSoundOffset == -1) _LerpSoundOffset = Schema.GetOffset(0x42FE8EA46CA9EE5F);
-            return Schema.GetString(_Handle.Read<nint>(_LerpSoundOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LerpSoundOffset.Value));
         }
         set
         {
-            if (_LerpSoundOffset == -1) _LerpSoundOffset = Schema.GetOffset(0x42FE8EA46CA9EE5F);
-            Schema.SetString(_Handle, _LerpSoundOffset, value);
+            Schema.SetString(_Handle, _LerpSoundOffset.Value, value);
         }
     }
-    private static nint _AttachTouchingObjectOffset = -1;
+    internal static readonly LazySchema _AttachTouchingObjectOffset = new(0x42FE8EA4569C11D2);
 
     public ref bool AttachTouchingObject
     {
         get
         {
-            if (_AttachTouchingObjectOffset == -1) _AttachTouchingObjectOffset = Schema.GetOffset(0x42FE8EA4569C11D2);
-            return ref _Handle.AsRef<bool>(_AttachTouchingObjectOffset);
+            return ref _Handle.AsRef<bool>(_AttachTouchingObjectOffset.Value);
         }
     }
-    private static nint _EntityToWaitForDisconnectOffset = -1;
+    internal static readonly LazySchema _EntityToWaitForDisconnectOffset = new(0x42FE8EA4E8928591);
 
     public ref CHandle<CBaseEntity> EntityToWaitForDisconnect
     {
         get
         {
-            if (_EntityToWaitForDisconnectOffset == -1) _EntityToWaitForDisconnectOffset = Schema.GetOffset(0x42FE8EA4E8928591);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityToWaitForDisconnectOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityToWaitForDisconnectOffset.Value);
         }
     }
-    private static nint _OnLerpStartedOffset = -1;
+    internal static readonly LazySchema _OnLerpStartedOffset = new(0x42FE8EA4AE5EB5AA);
 
     public ref CEntityIOOutput OnLerpStarted
     {
         get
         {
-            if (_OnLerpStartedOffset == -1) _OnLerpStartedOffset = Schema.GetOffset(0x42FE8EA4AE5EB5AA);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpStartedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpStartedOffset.Value);
         }
     }
-    private static nint _OnLerpFinishedOffset = -1;
+    internal static readonly LazySchema _OnLerpFinishedOffset = new(0x42FE8EA4FBCC57F7);
 
     public ref CEntityIOOutput OnLerpFinished
     {
         get
         {
-            if (_OnLerpFinishedOffset == -1) _OnLerpFinishedOffset = Schema.GetOffset(0x42FE8EA4FBCC57F7);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpFinishedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpFinishedOffset.Value);
         }
     }
-    private static nint _OnDetachedOffset = -1;
+    internal static readonly LazySchema _OnDetachedOffset = new(0x42FE8EA465BAE906);
 
     public ref CEntityIOOutput OnDetached
     {
         get
         {
-            if (_OnDetachedOffset == -1) _OnDetachedOffset = Schema.GetOffset(0x42FE8EA465BAE906);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDetachedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDetachedOffset.Value);
         }
     }
 

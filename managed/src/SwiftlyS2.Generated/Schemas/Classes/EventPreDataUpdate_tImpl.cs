@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventPreDataUpdate_tImpl : SchemaClass, EventPreDataUpdat
 {
     public EventPreDataUpdate_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CountOffset = -1;
+    internal static readonly LazySchema _CountOffset = new(0xEDF6C5BA7D31AC08);
 
     public ref int Count
     {
         get
         {
-            if (_CountOffset == -1) _CountOffset = Schema.GetOffset(0xEDF6C5BA7D31AC08);
-            return ref _Handle.AsRef<int>(_CountOffset);
+            return ref _Handle.AsRef<int>(_CountOffset.Value);
         }
     }
 

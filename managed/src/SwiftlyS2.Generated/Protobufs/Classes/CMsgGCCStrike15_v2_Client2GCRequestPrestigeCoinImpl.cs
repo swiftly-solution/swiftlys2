@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_Client2GCRequestPrestigeCoinImpl : TypedProtob
     }
 
     public uint Defindex
-    { get => Accessor.GetUInt32("defindex"); set => Accessor.SetUInt32("defindex", value); }
+    { get => Accessor.GetUInt32(1 /* defindex */); set => Accessor.SetUInt32(1 /* defindex */, value); }
     public ulong Upgradeid
-    { get => Accessor.GetUInt64("upgradeid"); set => Accessor.SetUInt64("upgradeid", value); }
+    { get => Accessor.GetUInt64(2 /* upgradeid */); set => Accessor.SetUInt64(2 /* upgradeid */, value); }
     public uint Hours
-    { get => Accessor.GetUInt32("hours"); set => Accessor.SetUInt32("hours", value); }
+    { get => Accessor.GetUInt32(3 /* hours */); set => Accessor.SetUInt32(3 /* hours */, value); }
     public uint Prestigetime
-    { get => Accessor.GetUInt32("prestigetime"); set => Accessor.SetUInt32("prestigetime", value); }
-}
+    { get => Accessor.GetUInt32(4 /* prestigetime */); set => Accessor.SetUInt32(4 /* prestigetime */, value); }
+}

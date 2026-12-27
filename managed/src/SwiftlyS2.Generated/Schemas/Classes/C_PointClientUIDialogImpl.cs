@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_PointClientUIDialogImpl : C_BaseClientUIEntityImpl, C_P
 {
     public C_PointClientUIDialogImpl(nint handle) : base(handle) { }
 
-    private static nint _ActivatorOffset = -1;
+    internal static readonly LazySchema _ActivatorOffset = new(0xF77D7552AB093BB2);
 
     public ref CHandle<C_BaseEntity> Activator
     {
         get
         {
-            if (_ActivatorOffset == -1) _ActivatorOffset = Schema.GetOffset(0xF77D7552AB093BB2);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_ActivatorOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static nint _StartEnabledOffset = -1;
+    internal static readonly LazySchema _StartEnabledOffset = new(0xF77D7552500D5C24);
 
     public ref bool StartEnabled
     {
         get
         {
-            if (_StartEnabledOffset == -1) _StartEnabledOffset = Schema.GetOffset(0xF77D7552500D5C24);
-            return ref _Handle.AsRef<bool>(_StartEnabledOffset);
+            return ref _Handle.AsRef<bool>(_StartEnabledOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CnmGraphDocChainLookatNodeImpl : CNmGraphDocVariationData
 {
     public CnmGraphDocChainLookatNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _IsTargetInWorldSpaceOffset = -1;
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x30856EF85F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
         get
         {
-            if (_IsTargetInWorldSpaceOffset == -1) _IsTargetInWorldSpaceOffset = Schema.GetOffset(0x30856EF85F56E0C5);
-            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
 

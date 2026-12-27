@@ -13,7 +13,7 @@ internal class CMsgSosStopSoundEventHashImpl : NetMessage<CMsgSosStopSoundEventH
     }
 
     public uint SoundeventHash
-    { get => Accessor.GetUInt32("soundevent_hash"); set => Accessor.SetUInt32("soundevent_hash", value); }
+    { get => Accessor.GetUInt32(1 /* soundevent_hash */); set => Accessor.SetUInt32(1 /* soundevent_hash */, value); }
     public int SourceEntityIndex
-    { get => Accessor.GetInt32("source_entity_index"); set => Accessor.SetInt32("source_entity_index", value); }
-}
+    { get => Accessor.GetInt32(2 /* source_entity_index */); set => Accessor.SetInt32(2 /* source_entity_index */, value); }
+}

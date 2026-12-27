@@ -13,5 +13,5 @@ internal class CSVCMsg_PeerListImpl : NetMessage<CSVCMsg_PeerList>, CSVCMsg_Peer
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgServerPeer> Peer
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgServerPeer>(Accessor, "peer"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgServerPeer>(Accessor, 1 /* peer */); }
+}

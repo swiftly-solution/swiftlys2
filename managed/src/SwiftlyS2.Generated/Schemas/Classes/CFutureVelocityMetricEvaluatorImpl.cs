@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CFutureVelocityMetricEvaluatorImpl : CMotionMetricEvaluat
 {
     public CFutureVelocityMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _DistanceOffset = -1;
+    internal static readonly LazySchema _DistanceOffset = new(0xF0A3A8300DC4A68);
 
     public ref float Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0xF0A3A8300DC4A68);
-            return ref _Handle.AsRef<float>(_DistanceOffset);
+            return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static nint _StoppingDistanceOffset = -1;
+    internal static readonly LazySchema _StoppingDistanceOffset = new(0xF0A3A8324979434);
 
     public ref float StoppingDistance
     {
         get
         {
-            if (_StoppingDistanceOffset == -1) _StoppingDistanceOffset = Schema.GetOffset(0xF0A3A8324979434);
-            return ref _Handle.AsRef<float>(_StoppingDistanceOffset);
+            return ref _Handle.AsRef<float>(_StoppingDistanceOffset.Value);
         }
     }
-    private static nint _TargetSpeedOffset = -1;
+    internal static readonly LazySchema _TargetSpeedOffset = new(0xF0A3A839C627845);
 
     public ref float TargetSpeed
     {
         get
         {
-            if (_TargetSpeedOffset == -1) _TargetSpeedOffset = Schema.GetOffset(0xF0A3A839C627845);
-            return ref _Handle.AsRef<float>(_TargetSpeedOffset);
+            return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0xF0A3A831050A633);
 
     public ref VelocityMetricMode Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0xF0A3A831050A633);
-            return ref _Handle.AsRef<VelocityMetricMode>(_ModeOffset);
+            return ref _Handle.AsRef<VelocityMetricMode>(_ModeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,48 +17,44 @@ internal partial class CSkyCameraImpl : CBaseEntityImpl, CSkyCamera
 {
     public CSkyCameraImpl(nint handle) : base(handle) { }
 
-    private static nint _SkyboxDataOffset = -1;
+    internal static readonly LazySchema _SkyboxDataOffset = new(0xCD44EF44CDA0772B);
     private sky3dparams_tImpl? _SkyboxDataInstance;
 
     public sky3dparams_t SkyboxData
     {
         get
         {
-            if (_SkyboxDataOffset == -1) _SkyboxDataOffset = Schema.GetOffset(0xCD44EF44CDA0772B);
             var instance = _SkyboxDataInstance ??= new sky3dparams_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SkyboxDataOffset);
+            instance.DangerousSetHandle(_Handle + _SkyboxDataOffset.Value);
             return instance;
         }
     }
-    private static nint _SkyboxSlotTokenOffset = -1;
+    internal static readonly LazySchema _SkyboxSlotTokenOffset = new(0xCD44EF44413FD3A4);
 
     public ref CUtlStringToken SkyboxSlotToken
     {
         get
         {
-            if (_SkyboxSlotTokenOffset == -1) _SkyboxSlotTokenOffset = Schema.GetOffset(0xCD44EF44413FD3A4);
-            return ref _Handle.AsRef<CUtlStringToken>(_SkyboxSlotTokenOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_SkyboxSlotTokenOffset.Value);
         }
     }
-    private static nint _UseAnglesOffset = -1;
+    internal static readonly LazySchema _UseAnglesOffset = new(0xCD44EF44434C3DB4);
 
     public ref bool UseAngles
     {
         get
         {
-            if (_UseAnglesOffset == -1) _UseAnglesOffset = Schema.GetOffset(0xCD44EF44434C3DB4);
-            return ref _Handle.AsRef<bool>(_UseAnglesOffset);
+            return ref _Handle.AsRef<bool>(_UseAnglesOffset.Value);
         }
     }
-    private static nint _NextOffset = -1;
+    internal static readonly LazySchema _NextOffset = new(0xCD44EF4432B11E0E);
     private CSkyCameraImpl? _NextInstance;
 
     public CSkyCamera? Next
     {
         get
         {
-            if (_NextOffset == -1) _NextOffset = Schema.GetOffset(0xCD44EF4432B11E0E);
-            var ptr = _Handle.Read<nint>(_NextOffset);
+            var ptr = _Handle.Read<nint>(_NextOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _NextInstance ??= new CSkyCameraImpl(0);
             instance.DangerousSetHandle(ptr);

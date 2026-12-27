@@ -13,7 +13,7 @@ internal class CMsgSOCacheSubscribed_SubscribedTypeImpl : TypedProtobuf<CMsgSOCa
     }
 
     public int TypeId
-    { get => Accessor.GetInt32("type_id"); set => Accessor.SetInt32("type_id", value); }
+    { get => Accessor.GetInt32(1 /* type_id */); set => Accessor.SetInt32(1 /* type_id */, value); }
     public IProtobufRepeatedFieldValueType<byte[]> ObjectData
-    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, "object_data"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* object_data */); }
+}

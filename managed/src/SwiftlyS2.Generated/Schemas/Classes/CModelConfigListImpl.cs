@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CModelConfigListImpl : SchemaClass, CModelConfigList
 {
     public CModelConfigListImpl(nint handle) : base(handle) { }
 
-    private static nint _HideMaterialGroupInToolsOffset = -1;
+    internal static readonly LazySchema _HideMaterialGroupInToolsOffset = new(0x5291D8D9214E9E53);
 
     public ref bool HideMaterialGroupInTools
     {
         get
         {
-            if (_HideMaterialGroupInToolsOffset == -1) _HideMaterialGroupInToolsOffset = Schema.GetOffset(0x5291D8D9214E9E53);
-            return ref _Handle.AsRef<bool>(_HideMaterialGroupInToolsOffset);
+            return ref _Handle.AsRef<bool>(_HideMaterialGroupInToolsOffset.Value);
         }
     }
-    private static nint _HideRenderColorInToolsOffset = -1;
+    internal static readonly LazySchema _HideRenderColorInToolsOffset = new(0x5291D8D9C25B2716);
 
     public ref bool HideRenderColorInTools
     {
         get
         {
-            if (_HideRenderColorInToolsOffset == -1) _HideRenderColorInToolsOffset = Schema.GetOffset(0x5291D8D9C25B2716);
-            return ref _Handle.AsRef<bool>(_HideRenderColorInToolsOffset);
+            return ref _Handle.AsRef<bool>(_HideRenderColorInToolsOffset.Value);
         }
     }
-    private static nint _ConfigsOffset = -1;
+    internal static readonly LazySchema _ConfigsOffset = new(0x5291D8D906111EDC);
 
     public ref CUtlVector<PointerTo<CModelConfig>> Configs
     {
         get
         {
-            if (_ConfigsOffset == -1) _ConfigsOffset = Schema.GetOffset(0x5291D8D906111EDC);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfig>>>(_ConfigsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfig>>>(_ConfigsOffset.Value);
         }
     }
 

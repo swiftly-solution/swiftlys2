@@ -12,4 +12,4 @@ internal class CMsgRequestInventoryRefreshImpl : TypedProtobuf<CMsgRequestInvent
     {
     }
 
-}
+}

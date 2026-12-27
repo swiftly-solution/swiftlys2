@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CVoiceContainerAmpedDecayingSineWaveImpl : CVoiceContaine
 {
     public CVoiceContainerAmpedDecayingSineWaveImpl(nint handle) : base(handle) { }
 
-    private static nint _GainAmountOffset = -1;
+    internal static readonly LazySchema _GainAmountOffset = new(0x312CFD9CB3BC88F4);
 
     public ref float GainAmount
     {
         get
         {
-            if (_GainAmountOffset == -1) _GainAmountOffset = Schema.GetOffset(0x312CFD9CB3BC88F4);
-            return ref _Handle.AsRef<float>(_GainAmountOffset);
+            return ref _Handle.AsRef<float>(_GainAmountOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class CTestPulseIOComponentImpl : SchemaClass, CTestPulseIOComp
 {
     public CTestPulseIOComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _ComponentDataOffset = -1;
+    internal static readonly LazySchema _ComponentDataOffset = new(0x38B7AE6EF07BDB48);
 
     public string ComponentData
     {
         get
         {
-            if (_ComponentDataOffset == -1) _ComponentDataOffset = Schema.GetOffset(0x38B7AE6EF07BDB48);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComponentDataOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComponentDataOffset.Value));
         }
         set
         {
-            if (_ComponentDataOffset == -1) _ComponentDataOffset = Schema.GetOffset(0x38B7AE6EF07BDB48);
-            Schema.SetCUtlString(_Handle, _ComponentDataOffset, value);
+            Schema.SetCUtlString(_Handle, _ComponentDataOffset.Value, value);
         }
     }
-    private static nint _OnComponentTestFuncOffset = -1;
+    internal static readonly LazySchema _OnComponentTestFuncOffset = new(0x38B7AE6E61B44981);
     private SchemaUntypedField? _OnComponentTestFuncInstance;
 
     public SchemaUntypedField OnComponentTestFunc
     {
         get
         {
-            if (_OnComponentTestFuncOffset == -1) _OnComponentTestFuncOffset = Schema.GetOffset(0x38B7AE6E61B44981);
             var instance = _OnComponentTestFuncInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnComponentTestFuncOffset);
+            instance.DangerousSetHandle(_Handle + _OnComponentTestFuncOffset.Value);
             return instance;
         }
     }

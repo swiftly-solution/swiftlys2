@@ -13,9 +13,9 @@ internal class CCSUsrMsg_CloseCaptionDirectImpl : NetMessage<CCSUsrMsg_CloseCapt
     }
 
     public uint Hash
-    { get => Accessor.GetUInt32("hash"); set => Accessor.SetUInt32("hash", value); }
+    { get => Accessor.GetUInt32(1 /* hash */); set => Accessor.SetUInt32(1 /* hash */, value); }
     public int Duration
-    { get => Accessor.GetInt32("duration"); set => Accessor.SetInt32("duration", value); }
+    { get => Accessor.GetInt32(2 /* duration */); set => Accessor.SetInt32(2 /* duration */, value); }
     public bool FromPlayer
-    { get => Accessor.GetBool("from_player"); set => Accessor.SetBool("from_player", value); }
-}
+    { get => Accessor.GetBool(3 /* from_player */); set => Accessor.SetBool(3 /* from_player */, value); }
+}

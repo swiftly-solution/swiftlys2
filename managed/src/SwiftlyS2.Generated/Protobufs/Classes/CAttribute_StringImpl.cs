@@ -13,5 +13,5 @@ internal class CAttribute_StringImpl : TypedProtobuf<CAttribute_String>, CAttrib
     }
 
     public string Value
-    { get => Accessor.GetString("value"); set => Accessor.SetString("value", value); }
-}
+    { get => Accessor.GetString(1 /* value */); set => Accessor.SetString(1 /* value */, value); }
+}

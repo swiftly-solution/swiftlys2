@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMixControlInputImpl : CMixPropertyBaseImpl, CMixControlI
 {
     public CMixControlInputImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0x3FB297F7700AB429);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x3FB297F7700AB429);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _MinRangeOffset = -1;
+    internal static readonly LazySchema _MinRangeOffset = new(0x3FB297F77B259A36);
 
     public ref float MinRange
     {
         get
         {
-            if (_MinRangeOffset == -1) _MinRangeOffset = Schema.GetOffset(0x3FB297F77B259A36);
-            return ref _Handle.AsRef<float>(_MinRangeOffset);
+            return ref _Handle.AsRef<float>(_MinRangeOffset.Value);
         }
     }
-    private static nint _MaxRangeOffset = -1;
+    internal static readonly LazySchema _MaxRangeOffset = new(0x3FB297F7D163BBBC);
 
     public ref float MaxRange
     {
         get
         {
-            if (_MaxRangeOffset == -1) _MaxRangeOffset = Schema.GetOffset(0x3FB297F7D163BBBC);
-            return ref _Handle.AsRef<float>(_MaxRangeOffset);
+            return ref _Handle.AsRef<float>(_MaxRangeOffset.Value);
         }
     }
-    private static nint _UseDecibelsOffset = -1;
+    internal static readonly LazySchema _UseDecibelsOffset = new(0x3FB297F7C00AFAFF);
 
     public ref bool UseDecibels
     {
         get
         {
-            if (_UseDecibelsOffset == -1) _UseDecibelsOffset = Schema.GetOffset(0x3FB297F7C00AFAFF);
-            return ref _Handle.AsRef<bool>(_UseDecibelsOffset);
+            return ref _Handle.AsRef<bool>(_UseDecibelsOffset.Value);
         }
     }
 

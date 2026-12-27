@@ -30,10 +30,7 @@ internal static class NativeFileSystem
 
     public unsafe static void AddSearchPath(string path, string pathId, int searchPathAdd, int searchPathPriority)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var pathStr = new ScopedCString(path);
         using var pathIdStr = new ScopedCString(pathId);
         fixed (byte* pathBufferPtr = pathStr)
@@ -123,10 +120,7 @@ internal static class NativeFileSystem
 
     public unsafe static bool WriteFile(string fileName, string pathId, string content)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var fileNameStr = new ScopedCString(fileName);
         using var pathIdStr = new ScopedCString(pathId);
         using var contentStr = new ScopedCString(content);
@@ -195,10 +189,7 @@ internal static class NativeFileSystem
 
     public unsafe static bool SetFileWritable(string fileName, string pathId, bool writable)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         using var fileNameStr = new ScopedCString(fileName);
         using var pathIdStr = new ScopedCString(pathId);
         fixed (byte* fileNameBufferPtr = fileNameStr)

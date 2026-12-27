@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CFiringModeFloatImpl : SchemaClass, CFiringModeFloat
 {
     public CFiringModeFloatImpl(nint handle) : base(handle) { }
 
-    private static nint _ValuesOffset = -1;
+    internal static readonly LazySchema _ValuesOffset = new(0xB6918247BD8BFD5);
     private SchemaFixedArray<float>? _ValuesInstance;
 
     public ISchemaFixedArray<float> Values
     {
         get
         {
-            if (_ValuesOffset == -1) _ValuesOffset = Schema.GetOffset(0xB6918247BD8BFD5);
-            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 0xB6918247BD8BFD5, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ValuesOffset);
+            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 2, 4, 4);
+            instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimGraphDoc_StateMachineNodeImpl : CAnimGraphDoc_NodeIm
 {
     public CAnimGraphDoc_StateMachineNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _BlockWaningTagsOffset = -1;
+    internal static readonly LazySchema _BlockWaningTagsOffset = new(0x7EC18558B6999F75);
 
     public ref bool BlockWaningTags
     {
         get
         {
-            if (_BlockWaningTagsOffset == -1) _BlockWaningTagsOffset = Schema.GetOffset(0x7EC18558B6999F75);
-            return ref _Handle.AsRef<bool>(_BlockWaningTagsOffset);
+            return ref _Handle.AsRef<bool>(_BlockWaningTagsOffset.Value);
         }
     }
-    private static nint _LockStateWhenWaningOffset = -1;
+    internal static readonly LazySchema _LockStateWhenWaningOffset = new(0x7EC18558105A8C95);
 
     public ref bool LockStateWhenWaning
     {
         get
         {
-            if (_LockStateWhenWaningOffset == -1) _LockStateWhenWaningOffset = Schema.GetOffset(0x7EC18558105A8C95);
-            return ref _Handle.AsRef<bool>(_LockStateWhenWaningOffset);
+            return ref _Handle.AsRef<bool>(_LockStateWhenWaningOffset.Value);
         }
     }
-    private static nint _ResetWhenActivatedOffset = -1;
+    internal static readonly LazySchema _ResetWhenActivatedOffset = new(0x7EC18558E7055CF7);
 
     public ref bool ResetWhenActivated
     {
         get
         {
-            if (_ResetWhenActivatedOffset == -1) _ResetWhenActivatedOffset = Schema.GetOffset(0x7EC18558E7055CF7);
-            return ref _Handle.AsRef<bool>(_ResetWhenActivatedOffset);
+            return ref _Handle.AsRef<bool>(_ResetWhenActivatedOffset.Value);
         }
     }
 

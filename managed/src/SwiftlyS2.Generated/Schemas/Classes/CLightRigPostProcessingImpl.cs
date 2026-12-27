@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CLightRigPostProcessingImpl : SchemaClass, CLightRigPostP
 {
     public CLightRigPostProcessingImpl(nint handle) : base(handle) { }
 
-    private static nint _PostProcessingOffset = -1;
+    internal static readonly LazySchema _PostProcessingOffset = new(0xFBA0EFE9FEBF934A);
 
     public ref CStrongHandle<InfoForResourceTypeCPostProcessingResource> PostProcessing
     {
         get
         {
-            if (_PostProcessingOffset == -1) _PostProcessingOffset = Schema.GetOffset(0xFBA0EFE9FEBF934A);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCPostProcessingResource>>(_PostProcessingOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCPostProcessingResource>>(_PostProcessingOffset.Value);
         }
     }
 

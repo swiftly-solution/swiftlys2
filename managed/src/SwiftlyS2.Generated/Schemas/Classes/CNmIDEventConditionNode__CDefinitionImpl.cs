@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CNmIDEventConditionNode__CDefinitionImpl : CNmBoolValueNo
 {
     public CNmIDEventConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceStateNodeIdxOffset = -1;
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0xBD2C5F7563F0228C);
 
     public ref short SourceStateNodeIdx
     {
         get
         {
-            if (_SourceStateNodeIdxOffset == -1) _SourceStateNodeIdxOffset = Schema.GetOffset(0xBD2C5F7563F0228C);
-            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static nint _EventConditionRulesOffset = -1;
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0xBD2C5F75A904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
     {
         get
         {
-            if (_EventConditionRulesOffset == -1) _EventConditionRulesOffset = Schema.GetOffset(0xBD2C5F75A904315F);
             var instance = _EventConditionRulesInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset);
+            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset.Value);
             return instance;
         }
     }
-    private static nint _EventIDsOffset = -1;
+    internal static readonly LazySchema _EventIDsOffset = new(0xBD2C5F75E7543F93);
     private SchemaUntypedField? _EventIDsInstance;
 
     public SchemaUntypedField EventIDs
     {
         get
         {
-            if (_EventIDsOffset == -1) _EventIDsOffset = Schema.GetOffset(0xBD2C5F75E7543F93);
             var instance = _EventIDsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _EventIDsOffset);
+            instance.DangerousSetHandle(_Handle + _EventIDsOffset.Value);
             return instance;
         }
     }

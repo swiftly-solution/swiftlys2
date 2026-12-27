@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseGrenadeDangerSoundThink()
     {
-        CBaseGrenadeDangerSoundThinkHookGuid = CBaseGrenadeDangerSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeDangerSoundThinkPipeline(a1, () => next()(a1)));
+        CBaseGrenadeDangerSoundThinkHookGuid = CBaseGrenadeDangerSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeDangerSoundThinkPipeline(a1, next));
         return CBaseGrenadeDangerSoundThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseGrenadeDangerSoundThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseGrenadeDangerSoundThinkPipeline(nint a1, Func<CBaseGrenadeDangerSoundThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseGrenade>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseGrenade ?? Helper.AsSchema<CBaseGrenade>(a1);
 
             var preCtx = new CBaseGrenadeDangerSoundThinkPreContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeDangerSoundThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseGrenadeDangerSoundThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeDangerSoundThinkPost(ref postCtx);

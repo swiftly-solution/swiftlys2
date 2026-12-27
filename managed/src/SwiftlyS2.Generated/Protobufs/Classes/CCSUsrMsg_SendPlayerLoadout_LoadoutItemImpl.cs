@@ -13,9 +13,9 @@ internal class CCSUsrMsg_SendPlayerLoadout_LoadoutItemImpl : TypedProtobuf<CCSUs
     }
 
     public CEconItemPreviewDataBlock EconItem
-    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, "econ_item"), false); }
+    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* econ_item */), false); }
     public int Team
-    { get => Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => Accessor.GetInt32(2 /* team */); set => Accessor.SetInt32(2 /* team */, value); }
     public int Slot
-    { get => Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
-}
+    { get => Accessor.GetInt32(3 /* slot */); set => Accessor.SetInt32(3 /* slot */, value); }
+}

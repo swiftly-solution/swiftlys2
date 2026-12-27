@@ -13,9 +13,9 @@ internal class CUserMessageVoiceMaskImpl : NetMessage<CUserMessageVoiceMask>, CU
     }
 
     public IProtobufRepeatedFieldValueType<uint> GamerulesMasks
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "gamerules_masks"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* gamerules_masks */); }
     public IProtobufRepeatedFieldValueType<uint> BanMasks
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "ban_masks"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* ban_masks */); }
     public bool ModEnable
-    { get => Accessor.GetBool("mod_enable"); set => Accessor.SetBool("mod_enable", value); }
-}
+    { get => Accessor.GetBool(3 /* mod_enable */); set => Accessor.SetBool(3 /* mod_enable */, value); }
+}

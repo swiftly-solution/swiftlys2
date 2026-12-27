@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CMixAmpImpl : CMixPropertyBaseImpl, CMixAmp
 {
     public CMixAmpImpl(nint handle) : base(handle) { }
 
-    private static nint _VolumeOffset = -1;
+    internal static readonly LazySchema _VolumeOffset = new(0x44B66C4A7647E0C9);
 
     public ref float Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0x44B66C4A7647E0C9);
-            return ref _Handle.AsRef<float>(_VolumeOffset);
+            return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_PhysicsPropImpl : C_BreakablePropImpl, C_PhysicsProp
 {
     public C_PhysicsPropImpl(nint handle) : base(handle) { }
 
-    private static nint _AwakeOffset = -1;
+    internal static readonly LazySchema _AwakeOffset = new(0xAD839A2D9A5C15BC);
 
     public ref bool Awake
     {
         get
         {
-            if (_AwakeOffset == -1) _AwakeOffset = Schema.GetOffset(0xAD839A2D9A5C15BC);
-            return ref _Handle.AsRef<bool>(_AwakeOffset);
+            return ref _Handle.AsRef<bool>(_AwakeOffset.Value);
         }
     }
 

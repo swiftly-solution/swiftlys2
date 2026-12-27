@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_Client2GCTextMsgImpl : TypedProtobuf<CMsgGCCSt
     }
 
     public uint Id
-    { get => Accessor.GetUInt32("id"); set => Accessor.SetUInt32("id", value); }
+    { get => Accessor.GetUInt32(1 /* id */); set => Accessor.SetUInt32(1 /* id */, value); }
     public IProtobufRepeatedFieldValueType<byte[]> Args
-    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, "args"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* args */); }
+}

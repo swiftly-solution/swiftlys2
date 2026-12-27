@@ -13,9 +13,9 @@ internal class CMsgTEFizzImpl : NetMessage<CMsgTEFizz>, CMsgTEFizz
     }
 
     public int Entity
-    { get => Accessor.GetInt32("entity"); set => Accessor.SetInt32("entity", value); }
+    { get => Accessor.GetInt32(1 /* entity */); set => Accessor.SetInt32(1 /* entity */, value); }
     public uint Density
-    { get => Accessor.GetUInt32("density"); set => Accessor.SetUInt32("density", value); }
+    { get => Accessor.GetUInt32(2 /* density */); set => Accessor.SetUInt32(2 /* density */, value); }
     public int Current
-    { get => Accessor.GetInt32("current"); set => Accessor.SetInt32("current", value); }
-}
+    { get => Accessor.GetInt32(3 /* current */); set => Accessor.SetInt32(3 /* current */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMarkupVolumeWithRefImpl : CMarkupVolumeTaggedImpl, CMark
 {
     public CMarkupVolumeWithRefImpl(nint handle) : base(handle) { }
 
-    private static nint _UseRefOffset = -1;
+    internal static readonly LazySchema _UseRefOffset = new(0x12AA97857F572B29);
 
     public ref bool UseRef
     {
         get
         {
-            if (_UseRefOffset == -1) _UseRefOffset = Schema.GetOffset(0x12AA97857F572B29);
-            return ref _Handle.AsRef<bool>(_UseRefOffset);
+            return ref _Handle.AsRef<bool>(_UseRefOffset.Value);
         }
     }
-    private static nint _RefPosEntitySpaceOffset = -1;
+    internal static readonly LazySchema _RefPosEntitySpaceOffset = new(0x12AA978532BBDFAB);
 
     public ref Vector RefPosEntitySpace
     {
         get
         {
-            if (_RefPosEntitySpaceOffset == -1) _RefPosEntitySpaceOffset = Schema.GetOffset(0x12AA978532BBDFAB);
-            return ref _Handle.AsRef<Vector>(_RefPosEntitySpaceOffset);
+            return ref _Handle.AsRef<Vector>(_RefPosEntitySpaceOffset.Value);
         }
     }
-    private static nint _RefPosWorldSpaceOffset = -1;
+    internal static readonly LazySchema _RefPosWorldSpaceOffset = new(0x12AA97856139C236);
 
     public ref Vector RefPosWorldSpace
     {
         get
         {
-            if (_RefPosWorldSpaceOffset == -1) _RefPosWorldSpaceOffset = Schema.GetOffset(0x12AA97856139C236);
-            return ref _Handle.AsRef<Vector>(_RefPosWorldSpaceOffset);
+            return ref _Handle.AsRef<Vector>(_RefPosWorldSpaceOffset.Value);
         }
     }
-    private static nint _RefDotOffset = -1;
+    internal static readonly LazySchema _RefDotOffset = new(0x12AA9785584DB957);
 
     public ref float RefDot
     {
         get
         {
-            if (_RefDotOffset == -1) _RefDotOffset = Schema.GetOffset(0x12AA9785584DB957);
-            return ref _Handle.AsRef<float>(_RefDotOffset);
+            return ref _Handle.AsRef<float>(_RefDotOffset.Value);
         }
     }
 

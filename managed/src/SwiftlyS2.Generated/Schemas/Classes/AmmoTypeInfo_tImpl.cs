@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,54 @@ internal partial class AmmoTypeInfo_tImpl : SchemaClass, AmmoTypeInfo_t
 {
     public AmmoTypeInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxCarryOffset = -1;
+    internal static readonly LazySchema _MaxCarryOffset = new(0xFC774B09B708280);
 
     public ref int MaxCarry
     {
         get
         {
-            if (_MaxCarryOffset == -1) _MaxCarryOffset = Schema.GetOffset(0xFC774B09B708280);
-            return ref _Handle.AsRef<int>(_MaxCarryOffset);
+            return ref _Handle.AsRef<int>(_MaxCarryOffset.Value);
         }
     }
-    private static nint _SplashSizeOffset = -1;
+    internal static readonly LazySchema _SplashSizeOffset = new(0xFC774B045E320D3);
     private CRangeIntImpl? _SplashSizeInstance;
 
     public CRangeInt SplashSize
     {
         get
         {
-            if (_SplashSizeOffset == -1) _SplashSizeOffset = Schema.GetOffset(0xFC774B045E320D3);
             var instance = _SplashSizeInstance ??= new CRangeIntImpl(0);
-            instance.DangerousSetHandle(_Handle + _SplashSizeOffset);
+            instance.DangerousSetHandle(_Handle + _SplashSizeOffset.Value);
             return instance;
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0xFC774B0CE6E9C28);
 
     public ref AmmoFlags_t Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xFC774B0CE6E9C28);
-            return ref _Handle.AsRef<AmmoFlags_t>(_FlagsOffset);
+            return ref _Handle.AsRef<AmmoFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static nint _MassOffset = -1;
+    internal static readonly LazySchema _MassOffset = new(0xFC774B0CD83D263);
 
     public ref float Mass
     {
         get
         {
-            if (_MassOffset == -1) _MassOffset = Schema.GetOffset(0xFC774B0CD83D263);
-            return ref _Handle.AsRef<float>(_MassOffset);
+            return ref _Handle.AsRef<float>(_MassOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    internal static readonly LazySchema _SpeedOffset = new(0xFC774B0C631B7EA);
     private CRangeFloatImpl? _SpeedInstance;
 
     public CRangeFloat Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0xFC774B0C631B7EA);
             var instance = _SpeedInstance ??= new CRangeFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedOffset.Value);
             return instance;
         }
     }

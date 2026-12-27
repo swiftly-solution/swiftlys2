@@ -13,9 +13,9 @@ internal class CMsgApplyStatTrakSwapImpl : TypedProtobuf<CMsgApplyStatTrakSwap>,
     }
 
     public ulong ToolItemId
-    { get => Accessor.GetUInt64("tool_item_id"); set => Accessor.SetUInt64("tool_item_id", value); }
+    { get => Accessor.GetUInt64(1 /* tool_item_id */); set => Accessor.SetUInt64(1 /* tool_item_id */, value); }
     public ulong Item1ItemId
-    { get => Accessor.GetUInt64("item_1_item_id"); set => Accessor.SetUInt64("item_1_item_id", value); }
+    { get => Accessor.GetUInt64(2 /* item_1_item_id */); set => Accessor.SetUInt64(2 /* item_1_item_id */, value); }
     public ulong Item2ItemId
-    { get => Accessor.GetUInt64("item_2_item_id"); set => Accessor.SetUInt64("item_2_item_id", value); }
-}
+    { get => Accessor.GetUInt64(3 /* item_2_item_id */); set => Accessor.SetUInt64(3 /* item_2_item_id */, value); }
+}

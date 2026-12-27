@@ -13,5 +13,5 @@ internal class CSVCMsg_GameEventListImpl : TypedProtobuf<CSVCMsg_GameEventList>,
     }
 
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_GameEventList_descriptor_t> Descriptors
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_GameEventList_descriptor_t>(Accessor, "descriptors"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_GameEventList_descriptor_t>(Accessor, 1 /* descriptors */); }
+}

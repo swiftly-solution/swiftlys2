@@ -31,9 +31,12 @@ public interface EventBombPickup : IGameEvent<EventBombPickup>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player pawn who picked up the bomb
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player pawn who picked up the bomb
+    /// <br/>
+    /// type: player_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player pawn who picked up the bomb

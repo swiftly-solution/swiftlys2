@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class C_OP_MaxVelocityImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_MaxVelocityImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxVelocityOffset = -1;
+    internal static readonly LazySchema _MaxVelocityOffset = new(0xE7D67D7E281BD640);
     private CPerParticleFloatInputImpl? _MaxVelocityInstance;
 
     public CPerParticleFloatInput MaxVelocity
     {
         get
         {
-            if (_MaxVelocityOffset == -1) _MaxVelocityOffset = Schema.GetOffset(0xE7D67D7E281BD640);
             var instance = _MaxVelocityInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaxVelocityOffset);
+            instance.DangerousSetHandle(_Handle + _MaxVelocityOffset.Value);
             return instance;
         }
     }
-    private static nint _MinVelocityOffset = -1;
+    internal static readonly LazySchema _MinVelocityOffset = new(0xE7D67D7EAE8F0ADE);
     private CPerParticleFloatInputImpl? _MinVelocityInstance;
 
     public CPerParticleFloatInput MinVelocity
     {
         get
         {
-            if (_MinVelocityOffset == -1) _MinVelocityOffset = Schema.GetOffset(0xE7D67D7EAE8F0ADE);
             var instance = _MinVelocityInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MinVelocityOffset);
+            instance.DangerousSetHandle(_Handle + _MinVelocityOffset.Value);
             return instance;
         }
     }

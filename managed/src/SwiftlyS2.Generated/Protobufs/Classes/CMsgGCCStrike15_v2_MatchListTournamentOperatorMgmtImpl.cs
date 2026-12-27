@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_MatchListTournamentOperatorMgmtImpl : TypedPro
     }
 
     public int Eventid
-    { get => Accessor.GetInt32("eventid"); set => Accessor.SetInt32("eventid", value); }
+    { get => Accessor.GetInt32(1 /* eventid */); set => Accessor.SetInt32(1 /* eventid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo> Matches
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo>(Accessor, "matches"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo>(Accessor, 2 /* matches */); }
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
-}
+    { get => Accessor.GetUInt32(3 /* accountid */); set => Accessor.SetUInt32(3 /* accountid */, value); }
+}

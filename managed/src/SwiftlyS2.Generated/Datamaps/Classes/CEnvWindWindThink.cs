@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvWindWindThink()
     {
-        CEnvWindWindThinkHookGuid = CEnvWindWindThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvWindWindThinkPipeline(a1, () => next()(a1)));
+        CEnvWindWindThinkHookGuid = CEnvWindWindThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvWindWindThinkPipeline(a1, next));
         return CEnvWindWindThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvWindWindThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvWindWindThinkPipeline(nint a1, Func<CEnvWindWindThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CEnvWind>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CEnvWind ?? Helper.AsSchema<CEnvWind>(a1);
 
             var preCtx = new CEnvWindWindThinkPreContext { SchemaObject = schemaObject };
             InvokeCEnvWindWindThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvWindWindThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvWindWindThinkPost(ref postCtx);

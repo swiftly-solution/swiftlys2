@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class magnetted_objects_tImpl : SchemaClass, magnetted_objects_
 {
     public magnetted_objects_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0x494D696825B27FD0);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x494D696825B27FD0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
 

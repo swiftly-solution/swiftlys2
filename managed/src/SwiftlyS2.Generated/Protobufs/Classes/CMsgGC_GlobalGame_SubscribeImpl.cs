@@ -13,5 +13,5 @@ internal class CMsgGC_GlobalGame_SubscribeImpl : TypedProtobuf<CMsgGC_GlobalGame
     }
 
     public ulong Ticket
-    { get => Accessor.GetUInt64("ticket"); set => Accessor.SetUInt64("ticket", value); }
-}
+    { get => Accessor.GetUInt64(1 /* ticket */); set => Accessor.SetUInt64(1 /* ticket */, value); }
+}

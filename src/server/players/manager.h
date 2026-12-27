@@ -21,9 +21,10 @@
 
 #include "player.h"
 
-#include <public/steamworks/steam_api_common.h>
 #include <public/steamworks/isteamuser.h>
+#include <public/steamworks/steam_api_common.h>
 #include <public/steamworks/steamclientpublic.h>
+
 
 #include <array>
 #include <atomic>
@@ -41,14 +42,16 @@ public:
 
     CPlayer* GetPlayer(int playerid) noexcept
     {
-        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS) return nullptr;
+        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS)
+            return nullptr;
         auto& slot = m_players[playerid];
         return slot.IsConnected() ? &slot : nullptr;
     }
 
     CPlayer* GetPlayerSlot(int playerid) noexcept
     {
-        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS) return nullptr;
+        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS)
+            return nullptr;
         return &m_players[playerid];
     }
 
@@ -69,8 +72,7 @@ public:
 
     bool ConsumeButtonSyncRequest() noexcept
     {
-        return m_bNeedsButtonSync.load(std::memory_order_relaxed) &&
-               m_bNeedsButtonSync.exchange(false, std::memory_order_acquire);
+        return m_bNeedsButtonSync.load(std::memory_order_relaxed) && m_bNeedsButtonSync.exchange(false, std::memory_order_acquire);
     }
 
     void SyncAllPlayerButtons() noexcept;

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmGraphDocLayerBaseNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocLayerBaseNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _IsSynchronizedOffset = -1;
+    internal static readonly LazySchema _IsSynchronizedOffset = new(0x6E59A387C87AF9AB);
 
     public ref bool IsSynchronized
     {
         get
         {
-            if (_IsSynchronizedOffset == -1) _IsSynchronizedOffset = Schema.GetOffset(0x6E59A387C87AF9AB);
-            return ref _Handle.AsRef<bool>(_IsSynchronizedOffset);
+            return ref _Handle.AsRef<bool>(_IsSynchronizedOffset.Value);
         }
     }
-    private static nint _IgnoreEventsOffset = -1;
+    internal static readonly LazySchema _IgnoreEventsOffset = new(0x6E59A3877DACCDE6);
 
     public ref bool IgnoreEvents
     {
         get
         {
-            if (_IgnoreEventsOffset == -1) _IgnoreEventsOffset = Schema.GetOffset(0x6E59A3877DACCDE6);
-            return ref _Handle.AsRef<bool>(_IgnoreEventsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreEventsOffset.Value);
         }
     }
-    private static nint _BlendModeOffset = -1;
+    internal static readonly LazySchema _BlendModeOffset = new(0x6E59A3878D5006AB);
 
     public ref NmPoseBlendMode_t BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0x6E59A3878D5006AB);
-            return ref _Handle.AsRef<NmPoseBlendMode_t>(_BlendModeOffset);
+            return ref _Handle.AsRef<NmPoseBlendMode_t>(_BlendModeOffset.Value);
         }
     }
 

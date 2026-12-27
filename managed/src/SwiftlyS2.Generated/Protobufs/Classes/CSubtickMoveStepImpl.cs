@@ -13,17 +13,17 @@ internal class CSubtickMoveStepImpl : TypedProtobuf<CSubtickMoveStep>, CSubtickM
     }
 
     public ulong Button
-    { get => Accessor.GetUInt64("button"); set => Accessor.SetUInt64("button", value); }
+    { get => Accessor.GetUInt64(1 /* button */); set => Accessor.SetUInt64(1 /* button */, value); }
     public bool Pressed
-    { get => Accessor.GetBool("pressed"); set => Accessor.SetBool("pressed", value); }
+    { get => Accessor.GetBool(2 /* pressed */); set => Accessor.SetBool(2 /* pressed */, value); }
     public float When
-    { get => Accessor.GetFloat("when"); set => Accessor.SetFloat("when", value); }
+    { get => Accessor.GetFloat(3 /* when */); set => Accessor.SetFloat(3 /* when */, value); }
     public float AnalogForwardDelta
-    { get => Accessor.GetFloat("analog_forward_delta"); set => Accessor.SetFloat("analog_forward_delta", value); }
+    { get => Accessor.GetFloat(4 /* analog_forward_delta */); set => Accessor.SetFloat(4 /* analog_forward_delta */, value); }
     public float AnalogLeftDelta
-    { get => Accessor.GetFloat("analog_left_delta"); set => Accessor.SetFloat("analog_left_delta", value); }
+    { get => Accessor.GetFloat(5 /* analog_left_delta */); set => Accessor.SetFloat(5 /* analog_left_delta */, value); }
     public float PitchDelta
-    { get => Accessor.GetFloat("pitch_delta"); set => Accessor.SetFloat("pitch_delta", value); }
+    { get => Accessor.GetFloat(8 /* pitch_delta */); set => Accessor.SetFloat(8 /* pitch_delta */, value); }
     public float YawDelta
-    { get => Accessor.GetFloat("yaw_delta"); set => Accessor.SetFloat("yaw_delta", value); }
-}
+    { get => Accessor.GetFloat(9 /* yaw_delta */); set => Accessor.SetFloat(9 /* yaw_delta */, value); }
+}

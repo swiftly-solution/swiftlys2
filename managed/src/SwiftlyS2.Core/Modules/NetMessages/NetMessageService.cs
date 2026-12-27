@@ -116,15 +116,15 @@ internal class NetMessageService : INetMessageService, IDisposable
             throw;
         }
 
-        _ = SchedulerManager.QueueOrNow(() =>
+        _ = SchedulerManager.QueueOrNow(message, static m =>
         {
             try
             {
-                message.Send();
+                m.Send();
             }
             finally
             {
-                message.Dispose();
+                m.Dispose();
             }
         });
     }

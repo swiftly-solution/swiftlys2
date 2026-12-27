@@ -13,5 +13,5 @@ internal class CMsgGCMultiplexMessage_ResponseImpl : TypedProtobuf<CMsgGCMultipl
     }
 
     public uint Msgtype
-    { get => Accessor.GetUInt32("msgtype"); set => Accessor.SetUInt32("msgtype", value); }
-}
+    { get => Accessor.GetUInt32(1 /* msgtype */); set => Accessor.SetUInt32(1 /* msgtype */, value); }
+}

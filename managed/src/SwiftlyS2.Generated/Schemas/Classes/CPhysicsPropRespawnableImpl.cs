@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CPhysicsPropRespawnableImpl : CPhysicsPropImpl, CPhysicsP
 {
     public CPhysicsPropRespawnableImpl(nint handle) : base(handle) { }
 
-    private static nint _OriginalSpawnOriginOffset = -1;
+    internal static readonly LazySchema _OriginalSpawnOriginOffset = new(0x6C5980BAB6F410AF);
 
     public ref Vector OriginalSpawnOrigin
     {
         get
         {
-            if (_OriginalSpawnOriginOffset == -1) _OriginalSpawnOriginOffset = Schema.GetOffset(0x6C5980BAB6F410AF);
-            return ref _Handle.AsRef<Vector>(_OriginalSpawnOriginOffset);
+            return ref _Handle.AsRef<Vector>(_OriginalSpawnOriginOffset.Value);
         }
     }
-    private static nint _OriginalSpawnAnglesOffset = -1;
+    internal static readonly LazySchema _OriginalSpawnAnglesOffset = new(0x6C5980BAF7A16BD1);
 
     public ref QAngle OriginalSpawnAngles
     {
         get
         {
-            if (_OriginalSpawnAnglesOffset == -1) _OriginalSpawnAnglesOffset = Schema.GetOffset(0x6C5980BAF7A16BD1);
-            return ref _Handle.AsRef<QAngle>(_OriginalSpawnAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_OriginalSpawnAnglesOffset.Value);
         }
     }
-    private static nint _OriginalMinsOffset = -1;
+    internal static readonly LazySchema _OriginalMinsOffset = new(0x6C5980BAFBA3B1D3);
 
     public ref Vector OriginalMins
     {
         get
         {
-            if (_OriginalMinsOffset == -1) _OriginalMinsOffset = Schema.GetOffset(0x6C5980BAFBA3B1D3);
-            return ref _Handle.AsRef<Vector>(_OriginalMinsOffset);
+            return ref _Handle.AsRef<Vector>(_OriginalMinsOffset.Value);
         }
     }
-    private static nint _OriginalMaxsOffset = -1;
+    internal static readonly LazySchema _OriginalMaxsOffset = new(0x6C5980BAA4FDD991);
 
     public ref Vector OriginalMaxs
     {
         get
         {
-            if (_OriginalMaxsOffset == -1) _OriginalMaxsOffset = Schema.GetOffset(0x6C5980BAA4FDD991);
-            return ref _Handle.AsRef<Vector>(_OriginalMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_OriginalMaxsOffset.Value);
         }
     }
-    private static nint _RespawnDurationOffset = -1;
+    internal static readonly LazySchema _RespawnDurationOffset = new(0x6C5980BA476C78ED);
 
     public ref float RespawnDuration
     {
         get
         {
-            if (_RespawnDurationOffset == -1) _RespawnDurationOffset = Schema.GetOffset(0x6C5980BA476C78ED);
-            return ref _Handle.AsRef<float>(_RespawnDurationOffset);
+            return ref _Handle.AsRef<float>(_RespawnDurationOffset.Value);
         }
     }
 

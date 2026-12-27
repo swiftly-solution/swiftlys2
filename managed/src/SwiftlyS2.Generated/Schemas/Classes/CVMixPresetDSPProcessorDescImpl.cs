@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CVMixPresetDSPProcessorDescImpl : CVMixBaseProcessorDescI
 {
     public CVMixPresetDSPProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x9FACEE2127917BC0);
     private VMixPresetDSPDesc_tImpl? _DescInstance;
 
     public VMixPresetDSPDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x9FACEE2127917BC0);
             var instance = _DescInstance ??= new VMixPresetDSPDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamEffectNameOffset = -1;
+    internal static readonly LazySchema _ParamEffectNameOffset = new(0x9FACEE21CC86B95C);
     private CVMixParameterEffectNameImpl? _ParamEffectNameInstance;
 
     public CVMixParameterEffectName ParamEffectName
     {
         get
         {
-            if (_ParamEffectNameOffset == -1) _ParamEffectNameOffset = Schema.GetOffset(0x9FACEE21CC86B95C);
             var instance = _ParamEffectNameInstance ??= new CVMixParameterEffectNameImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamEffectNameOffset);
+            instance.DangerousSetHandle(_Handle + _ParamEffectNameOffset.Value);
             return instance;
         }
     }

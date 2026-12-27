@@ -13,9 +13,9 @@ internal class CCSUsrMsg_RumbleImpl : NetMessage<CCSUsrMsg_Rumble>, CCSUsrMsg_Ru
     }
 
     public int Index
-    { get => Accessor.GetInt32("index"); set => Accessor.SetInt32("index", value); }
+    { get => Accessor.GetInt32(1 /* index */); set => Accessor.SetInt32(1 /* index */, value); }
     public int Data
-    { get => Accessor.GetInt32("data"); set => Accessor.SetInt32("data", value); }
+    { get => Accessor.GetInt32(2 /* data */); set => Accessor.SetInt32(2 /* data */, value); }
     public int Flags
-    { get => Accessor.GetInt32("flags"); set => Accessor.SetInt32("flags", value); }
-}
+    { get => Accessor.GetInt32(3 /* flags */); set => Accessor.SetInt32(3 /* flags */, value); }
+}

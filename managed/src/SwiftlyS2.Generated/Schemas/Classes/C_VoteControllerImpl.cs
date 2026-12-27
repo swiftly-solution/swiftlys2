@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
 {
     public C_VoteControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _ActiveIssueIndexOffset = -1;
+    internal static readonly LazySchema _ActiveIssueIndexOffset = new(0x8F3361A3D557A463);
 
     public ref int ActiveIssueIndex
     {
         get
         {
-            if (_ActiveIssueIndexOffset == -1) _ActiveIssueIndexOffset = Schema.GetOffset(0x8F3361A3D557A463);
-            return ref _Handle.AsRef<int>(_ActiveIssueIndexOffset);
+            return ref _Handle.AsRef<int>(_ActiveIssueIndexOffset.Value);
         }
     }
-    private static nint _OnlyTeamToVoteOffset = -1;
+    internal static readonly LazySchema _OnlyTeamToVoteOffset = new(0x8F3361A3C957B8C6);
 
     public ref int OnlyTeamToVote
     {
         get
         {
-            if (_OnlyTeamToVoteOffset == -1) _OnlyTeamToVoteOffset = Schema.GetOffset(0x8F3361A3C957B8C6);
-            return ref _Handle.AsRef<int>(_OnlyTeamToVoteOffset);
+            return ref _Handle.AsRef<int>(_OnlyTeamToVoteOffset.Value);
         }
     }
-    private static nint _VoteOptionCountOffset = -1;
+    internal static readonly LazySchema _VoteOptionCountOffset = new(0x8F3361A314DBD0DF);
     private SchemaFixedArray<int>? _VoteOptionCountInstance;
 
     public ISchemaFixedArray<int> VoteOptionCount
     {
         get
         {
-            if (_VoteOptionCountOffset == -1) _VoteOptionCountOffset = Schema.GetOffset(0x8F3361A314DBD0DF);
-            var instance = _VoteOptionCountInstance ??= new SchemaFixedArray<int>(0, 0x8F3361A314DBD0DF, 5, 4, 4);
-            instance.DangerousSetHandle(_Handle + _VoteOptionCountOffset);
+            var instance = _VoteOptionCountInstance ??= new SchemaFixedArray<int>(0, 5, 4, 4);
+            instance.DangerousSetHandle(_Handle + _VoteOptionCountOffset.Value);
             return instance;
         }
     }
-    private static nint _PotentialVotesOffset = -1;
+    internal static readonly LazySchema _PotentialVotesOffset = new(0x8F3361A30198673E);
 
     public ref int PotentialVotes
     {
         get
         {
-            if (_PotentialVotesOffset == -1) _PotentialVotesOffset = Schema.GetOffset(0x8F3361A30198673E);
-            return ref _Handle.AsRef<int>(_PotentialVotesOffset);
+            return ref _Handle.AsRef<int>(_PotentialVotesOffset.Value);
         }
     }
-    private static nint _VotesDirtyOffset = -1;
+    internal static readonly LazySchema _VotesDirtyOffset = new(0x8F3361A38498534A);
 
     public ref bool VotesDirty
     {
         get
         {
-            if (_VotesDirtyOffset == -1) _VotesDirtyOffset = Schema.GetOffset(0x8F3361A38498534A);
-            return ref _Handle.AsRef<bool>(_VotesDirtyOffset);
+            return ref _Handle.AsRef<bool>(_VotesDirtyOffset.Value);
         }
     }
-    private static nint _TypeDirtyOffset = -1;
+    internal static readonly LazySchema _TypeDirtyOffset = new(0x8F3361A30E9F6E53);
 
     public ref bool TypeDirty
     {
         get
         {
-            if (_TypeDirtyOffset == -1) _TypeDirtyOffset = Schema.GetOffset(0x8F3361A30E9F6E53);
-            return ref _Handle.AsRef<bool>(_TypeDirtyOffset);
+            return ref _Handle.AsRef<bool>(_TypeDirtyOffset.Value);
         }
     }
-    private static nint _IsYesNoVoteOffset = -1;
+    internal static readonly LazySchema _IsYesNoVoteOffset = new(0x8F3361A39A553B97);
 
     public ref bool IsYesNoVote
     {
         get
         {
-            if (_IsYesNoVoteOffset == -1) _IsYesNoVoteOffset = Schema.GetOffset(0x8F3361A39A553B97);
-            return ref _Handle.AsRef<bool>(_IsYesNoVoteOffset);
+            return ref _Handle.AsRef<bool>(_IsYesNoVoteOffset.Value);
         }
     }
 

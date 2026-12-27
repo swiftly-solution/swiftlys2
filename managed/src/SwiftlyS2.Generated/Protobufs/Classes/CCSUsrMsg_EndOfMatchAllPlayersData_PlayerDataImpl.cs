@@ -13,19 +13,19 @@ internal class CCSUsrMsg_EndOfMatchAllPlayersData_PlayerDataImpl : TypedProtobuf
     }
 
     public int Slot
-    { get => Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
+    { get => Accessor.GetInt32(1 /* slot */); set => Accessor.SetInt32(1 /* slot */, value); }
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(2 /* xuid */); set => Accessor.SetUInt64(2 /* xuid */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(3 /* name */); set => Accessor.SetString(3 /* name */, value); }
     public int Teamnumber
-    { get => Accessor.GetInt32("teamnumber"); set => Accessor.SetInt32("teamnumber", value); }
+    { get => Accessor.GetInt32(4 /* teamnumber */); set => Accessor.SetInt32(4 /* teamnumber */, value); }
     public CCSUsrMsg_EndOfMatchAllPlayersData_Accolade Nomination
-    { get => new CCSUsrMsg_EndOfMatchAllPlayersData_AccoladeImpl(NativeNetMessages.GetNestedMessage(Address, "nomination"), false); }
+    { get => new CCSUsrMsg_EndOfMatchAllPlayersData_AccoladeImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* nomination */), false); }
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock> Items
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>(Accessor, "items"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>(Accessor, 6 /* items */); }
     public int Playercolor
-    { get => Accessor.GetInt32("playercolor"); set => Accessor.SetInt32("playercolor", value); }
+    { get => Accessor.GetInt32(7 /* playercolor */); set => Accessor.SetInt32(7 /* playercolor */, value); }
     public bool Isbot
-    { get => Accessor.GetBool("isbot"); set => Accessor.SetBool("isbot", value); }
-}
+    { get => Accessor.GetBool(8 /* isbot */); set => Accessor.SetBool(8 /* isbot */, value); }
+}

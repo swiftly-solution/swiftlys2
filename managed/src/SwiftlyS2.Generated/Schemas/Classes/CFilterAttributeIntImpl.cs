@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CFilterAttributeIntImpl : CBaseFilterImpl, CFilterAttribu
 {
     public CFilterAttributeIntImpl(nint handle) : base(handle) { }
 
-    private static nint _AttributeNameOffset = -1;
+    internal static readonly LazySchema _AttributeNameOffset = new(0x7CC26955E63BC84D);
 
     public string AttributeName
     {
         get
         {
-            if (_AttributeNameOffset == -1) _AttributeNameOffset = Schema.GetOffset(0x7CC26955E63BC84D);
-            return Schema.GetString(_Handle.Read<nint>(_AttributeNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_AttributeNameOffset.Value));
         }
         set
         {
-            if (_AttributeNameOffset == -1) _AttributeNameOffset = Schema.GetOffset(0x7CC26955E63BC84D);
-            Schema.SetString(_Handle, _AttributeNameOffset, value);
+            Schema.SetString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
 

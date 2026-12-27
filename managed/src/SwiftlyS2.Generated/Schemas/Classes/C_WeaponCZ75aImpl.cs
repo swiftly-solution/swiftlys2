@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_WeaponCZ75aImpl : C_CSWeaponBaseGunImpl, C_WeaponCZ75a
 {
     public C_WeaponCZ75aImpl(nint handle) : base(handle) { }
 
-    private static nint _MagazineRemovedOffset = -1;
+    internal static readonly LazySchema _MagazineRemovedOffset = new(0x114DDE4D9188A471);
 
     public ref bool MagazineRemoved
     {
         get
         {
-            if (_MagazineRemovedOffset == -1) _MagazineRemovedOffset = Schema.GetOffset(0x114DDE4D9188A471);
-            return ref _Handle.AsRef<bool>(_MagazineRemovedOffset);
+            return ref _Handle.AsRef<bool>(_MagazineRemovedOffset.Value);
         }
     }
 

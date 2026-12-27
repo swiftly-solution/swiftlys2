@@ -13,7 +13,7 @@ internal class CClientHeaderOverwatchEvidenceImpl : TypedProtobuf<CClientHeaderO
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public ulong Caseid
-    { get => Accessor.GetUInt64("caseid"); set => Accessor.SetUInt64("caseid", value); }
-}
+    { get => Accessor.GetUInt64(2 /* caseid */); set => Accessor.SetUInt64(2 /* caseid */, value); }
+}

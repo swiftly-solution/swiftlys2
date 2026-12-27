@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetControlPointModelImpl : TypedProtobuf
     }
 
     public int ControlPoint
-    { get => Accessor.GetInt32("control_point"); set => Accessor.SetInt32("control_point", value); }
+    { get => Accessor.GetInt32(1 /* control_point */); set => Accessor.SetInt32(1 /* control_point */, value); }
     public string ModelName
-    { get => Accessor.GetString("model_name"); set => Accessor.SetString("model_name", value); }
-}
+    { get => Accessor.GetString(2 /* model_name */); set => Accessor.SetString(2 /* model_name */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,137 +17,124 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
 {
     public C_IronSightControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _IronSightAvailableOffset = -1;
+    internal static readonly LazySchema _IronSightAvailableOffset = new(0x46AC8CFA31BCE9D3);
 
     public ref bool IronSightAvailable
     {
         get
         {
-            if (_IronSightAvailableOffset == -1) _IronSightAvailableOffset = Schema.GetOffset(0x46AC8CFA31BCE9D3);
-            return ref _Handle.AsRef<bool>(_IronSightAvailableOffset);
+            return ref _Handle.AsRef<bool>(_IronSightAvailableOffset.Value);
         }
     }
-    private static nint _IronSightAmountOffset = -1;
+    internal static readonly LazySchema _IronSightAmountOffset = new(0x46AC8CFAD64422F6);
 
     public ref float IronSightAmount
     {
         get
         {
-            if (_IronSightAmountOffset == -1) _IronSightAmountOffset = Schema.GetOffset(0x46AC8CFAD64422F6);
-            return ref _Handle.AsRef<float>(_IronSightAmountOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountOffset.Value);
         }
     }
-    private static nint _IronSightAmountGainedOffset = -1;
+    internal static readonly LazySchema _IronSightAmountGainedOffset = new(0x46AC8CFA6631E9A0);
 
     public ref float IronSightAmountGained
     {
         get
         {
-            if (_IronSightAmountGainedOffset == -1) _IronSightAmountGainedOffset = Schema.GetOffset(0x46AC8CFA6631E9A0);
-            return ref _Handle.AsRef<float>(_IronSightAmountGainedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountGainedOffset.Value);
         }
     }
-    private static nint _IronSightAmountBiasedOffset = -1;
+    internal static readonly LazySchema _IronSightAmountBiasedOffset = new(0x46AC8CFA526716FA);
 
     public ref float IronSightAmountBiased
     {
         get
         {
-            if (_IronSightAmountBiasedOffset == -1) _IronSightAmountBiasedOffset = Schema.GetOffset(0x46AC8CFA526716FA);
-            return ref _Handle.AsRef<float>(_IronSightAmountBiasedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountBiasedOffset.Value);
         }
     }
-    private static nint _IronSightAmount_InterpolatedOffset = -1;
+    internal static readonly LazySchema _IronSightAmount_InterpolatedOffset = new(0x46AC8CFAFA9E78FE);
 
     public ref float IronSightAmount_Interpolated
     {
         get
         {
-            if (_IronSightAmount_InterpolatedOffset == -1) _IronSightAmount_InterpolatedOffset = Schema.GetOffset(0x46AC8CFAFA9E78FE);
-            return ref _Handle.AsRef<float>(_IronSightAmount_InterpolatedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmount_InterpolatedOffset.Value);
         }
     }
-    private static nint _IronSightAmountGained_InterpolatedOffset = -1;
+    internal static readonly LazySchema _IronSightAmountGained_InterpolatedOffset = new(0x46AC8CFA05DA2EC4);
 
     public ref float IronSightAmountGained_Interpolated
     {
         get
         {
-            if (_IronSightAmountGained_InterpolatedOffset == -1) _IronSightAmountGained_InterpolatedOffset = Schema.GetOffset(0x46AC8CFA05DA2EC4);
-            return ref _Handle.AsRef<float>(_IronSightAmountGained_InterpolatedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountGained_InterpolatedOffset.Value);
         }
     }
-    private static nint _IronSightAmountBiased_InterpolatedOffset = -1;
+    internal static readonly LazySchema _IronSightAmountBiased_InterpolatedOffset = new(0x46AC8CFA94418BA2);
 
     public ref float IronSightAmountBiased_Interpolated
     {
         get
         {
-            if (_IronSightAmountBiased_InterpolatedOffset == -1) _IronSightAmountBiased_InterpolatedOffset = Schema.GetOffset(0x46AC8CFA94418BA2);
-            return ref _Handle.AsRef<float>(_IronSightAmountBiased_InterpolatedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountBiased_InterpolatedOffset.Value);
         }
     }
-    private static nint _InterpolationLastUpdatedOffset = -1;
+    internal static readonly LazySchema _InterpolationLastUpdatedOffset = new(0x46AC8CFA0CD9DB66);
 
     public ref float InterpolationLastUpdated
     {
         get
         {
-            if (_InterpolationLastUpdatedOffset == -1) _InterpolationLastUpdatedOffset = Schema.GetOffset(0x46AC8CFA0CD9DB66);
-            return ref _Handle.AsRef<float>(_InterpolationLastUpdatedOffset);
+            return ref _Handle.AsRef<float>(_InterpolationLastUpdatedOffset.Value);
         }
     }
-    private static nint _DeltaAverageOffset = -1;
+    internal static readonly LazySchema _DeltaAverageOffset = new(0x46AC8CFA27E04F4E);
     private SchemaFixedArray<QAngle>? _DeltaAverageInstance;
 
     public ISchemaFixedArray<QAngle> DeltaAverage
     {
         get
         {
-            if (_DeltaAverageOffset == -1) _DeltaAverageOffset = Schema.GetOffset(0x46AC8CFA27E04F4E);
-            var instance = _DeltaAverageInstance ??= new SchemaFixedArray<QAngle>(0, 0x46AC8CFA27E04F4E, 8, 12, 4);
-            instance.DangerousSetHandle(_Handle + _DeltaAverageOffset);
+            var instance = _DeltaAverageInstance ??= new SchemaFixedArray<QAngle>(0, 8, 12, 4);
+            instance.DangerousSetHandle(_Handle + _DeltaAverageOffset.Value);
             return instance;
         }
     }
-    private static nint _ViewLastOffset = -1;
+    internal static readonly LazySchema _ViewLastOffset = new(0x46AC8CFA2E2E8B9A);
 
     public ref QAngle ViewLast
     {
         get
         {
-            if (_ViewLastOffset == -1) _ViewLastOffset = Schema.GetOffset(0x46AC8CFA2E2E8B9A);
-            return ref _Handle.AsRef<QAngle>(_ViewLastOffset);
+            return ref _Handle.AsRef<QAngle>(_ViewLastOffset.Value);
         }
     }
-    private static nint _DotCoordsOffset = -1;
+    internal static readonly LazySchema _DotCoordsOffset = new(0x46AC8CFAB46CCC96);
 
     public ref Vector2D DotCoords
     {
         get
         {
-            if (_DotCoordsOffset == -1) _DotCoordsOffset = Schema.GetOffset(0x46AC8CFAB46CCC96);
-            return ref _Handle.AsRef<Vector2D>(_DotCoordsOffset);
+            return ref _Handle.AsRef<Vector2D>(_DotCoordsOffset.Value);
         }
     }
-    private static nint _FiringInaccuracyExtraWidthMultiplierOffset = -1;
+    internal static readonly LazySchema _FiringInaccuracyExtraWidthMultiplierOffset = new(0x46AC8CFA1B25F163);
 
     public ref float FiringInaccuracyExtraWidthMultiplier
     {
         get
         {
-            if (_FiringInaccuracyExtraWidthMultiplierOffset == -1) _FiringInaccuracyExtraWidthMultiplierOffset = Schema.GetOffset(0x46AC8CFA1B25F163);
-            return ref _Handle.AsRef<float>(_FiringInaccuracyExtraWidthMultiplierOffset);
+            return ref _Handle.AsRef<float>(_FiringInaccuracyExtraWidthMultiplierOffset.Value);
         }
     }
-    private static nint _SpeedRatioOffset = -1;
+    internal static readonly LazySchema _SpeedRatioOffset = new(0x46AC8CFA94AC6979);
 
     public ref float SpeedRatio
     {
         get
         {
-            if (_SpeedRatioOffset == -1) _SpeedRatioOffset = Schema.GetOffset(0x46AC8CFA94AC6979);
-            return ref _Handle.AsRef<float>(_SpeedRatioOffset);
+            return ref _Handle.AsRef<float>(_SpeedRatioOffset.Value);
         }
     }
 

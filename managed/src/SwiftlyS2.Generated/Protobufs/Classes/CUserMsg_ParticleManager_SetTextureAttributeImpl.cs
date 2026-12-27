@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetTextureAttributeImpl : TypedProtobuf<
     }
 
     public string AttributeName
-    { get => Accessor.GetString("attribute_name"); set => Accessor.SetString("attribute_name", value); }
+    { get => Accessor.GetString(1 /* attribute_name */); set => Accessor.SetString(1 /* attribute_name */, value); }
     public string TextureName
-    { get => Accessor.GetString("texture_name"); set => Accessor.SetString("texture_name", value); }
-}
+    { get => Accessor.GetString(2 /* texture_name */); set => Accessor.SetString(2 /* texture_name */, value); }
+}

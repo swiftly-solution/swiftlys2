@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,42 @@ internal partial class CAnimGraphDoc_ExpressionActionImpl : CAnimGraphDoc_Action
 {
     public CAnimGraphDoc_ExpressionActionImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamNameOffset = -1;
+    internal static readonly LazySchema _ParamNameOffset = new(0x4BB4EF32E87A9639);
 
     public string ParamName
     {
         get
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x4BB4EF32E87A9639);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset.Value));
         }
         set
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x4BB4EF32E87A9639);
-            Schema.SetCUtlString(_Handle, _ParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static nint _ParamOffset = -1;
+    internal static readonly LazySchema _ParamOffset = new(0x4BB4EF32BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
     {
         get
         {
-            if (_ParamOffset == -1) _ParamOffset = Schema.GetOffset(0x4BB4EF32BCD4D752);
             var instance = _ParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamOffset);
+            instance.DangerousSetHandle(_Handle + _ParamOffset.Value);
             return instance;
         }
     }
-    private static nint _ExpressionOffset = -1;
+    internal static readonly LazySchema _ExpressionOffset = new(0x4BB4EF3287957D8B);
 
     public string Expression
     {
         get
         {
-            if (_ExpressionOffset == -1) _ExpressionOffset = Schema.GetOffset(0x4BB4EF3287957D8B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ExpressionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ExpressionOffset.Value));
         }
         set
         {
-            if (_ExpressionOffset == -1) _ExpressionOffset = Schema.GetOffset(0x4BB4EF3287957D8B);
-            Schema.SetCUtlString(_Handle, _ExpressionOffset, value);
+            Schema.SetCUtlString(_Handle, _ExpressionOffset.Value, value);
         }
     }
 

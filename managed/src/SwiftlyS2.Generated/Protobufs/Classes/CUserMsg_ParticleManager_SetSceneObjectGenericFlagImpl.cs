@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_SetSceneObjectGenericFlagImpl : TypedPro
     }
 
     public bool FlagValue
-    { get => Accessor.GetBool("flag_value"); set => Accessor.SetBool("flag_value", value); }
-}
+    { get => Accessor.GetBool(1 /* flag_value */); set => Accessor.SetBool(1 /* flag_value */, value); }
+}

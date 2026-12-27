@@ -13,7 +13,7 @@ internal class CMsgSosSetSoundEventParamsImpl : NetMessage<CMsgSosSetSoundEventP
     }
 
     public int SoundeventGuid
-    { get => Accessor.GetInt32("soundevent_guid"); set => Accessor.SetInt32("soundevent_guid", value); }
+    { get => Accessor.GetInt32(1 /* soundevent_guid */); set => Accessor.SetInt32(1 /* soundevent_guid */, value); }
     public byte[] PackedParams
-    { get => Accessor.GetBytes("packed_params"); set => Accessor.SetBytes("packed_params", value); }
-}
+    { get => Accessor.GetBytes(5 /* packed_params */); set => Accessor.SetBytes(5 /* packed_params */, value); }
+}

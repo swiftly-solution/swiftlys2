@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,98 +17,90 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
 {
     public CVMixCommandImpl(nint handle) : base(handle) { }
 
-    private static nint _CommandOffset = -1;
+    internal static readonly LazySchema _CommandOffset = new(0x649AD283F33296FE);
 
     public ref VMixGraphCommandID_t Command
     {
         get
         {
-            if (_CommandOffset == -1) _CommandOffset = Schema.GetOffset(0x649AD283F33296FE);
-            return ref _Handle.AsRef<VMixGraphCommandID_t>(_CommandOffset);
+            return ref _Handle.AsRef<VMixGraphCommandID_t>(_CommandOffset.Value);
         }
     }
-    private static nint _ParameterNameHashOffset = -1;
+    internal static readonly LazySchema _ParameterNameHashOffset = new(0x649AD28324A4107F);
 
     public ref uint ParameterNameHash
     {
         get
         {
-            if (_ParameterNameHashOffset == -1) _ParameterNameHashOffset = Schema.GetOffset(0x649AD28324A4107F);
-            return ref _Handle.AsRef<uint>(_ParameterNameHashOffset);
+            return ref _Handle.AsRef<uint>(_ParameterNameHashOffset.Value);
         }
     }
-    private static nint _OutputSubmixOffset = -1;
+    internal static readonly LazySchema _OutputSubmixOffset = new(0x649AD283822DD794);
     private CVMixDataOffsetImpl? _OutputSubmixInstance;
 
     public CVMixDataOffset OutputSubmix
     {
         get
         {
-            if (_OutputSubmixOffset == -1) _OutputSubmixOffset = Schema.GetOffset(0x649AD283822DD794);
             var instance = _OutputSubmixInstance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputSubmixOffset);
+            instance.DangerousSetHandle(_Handle + _OutputSubmixOffset.Value);
             return instance;
         }
     }
-    private static nint _InputSubmix0Offset = -1;
+    internal static readonly LazySchema _InputSubmix0Offset = new(0x649AD2831FEEE711);
     private CVMixDataOffsetImpl? _InputSubmix0Instance;
 
     public CVMixDataOffset InputSubmix0
     {
         get
         {
-            if (_InputSubmix0Offset == -1) _InputSubmix0Offset = Schema.GetOffset(0x649AD2831FEEE711);
             var instance = _InputSubmix0Instance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputSubmix0Offset);
+            instance.DangerousSetHandle(_Handle + _InputSubmix0Offset.Value);
             return instance;
         }
     }
-    private static nint _InputSubmix1Offset = -1;
+    internal static readonly LazySchema _InputSubmix1Offset = new(0x649AD2831EEEE57E);
     private CVMixDataOffsetImpl? _InputSubmix1Instance;
 
     public CVMixDataOffset InputSubmix1
     {
         get
         {
-            if (_InputSubmix1Offset == -1) _InputSubmix1Offset = Schema.GetOffset(0x649AD2831EEEE57E);
             var instance = _InputSubmix1Instance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputSubmix1Offset);
+            instance.DangerousSetHandle(_Handle + _InputSubmix1Offset.Value);
             return instance;
         }
     }
-    private static nint _ProcessorOffset = -1;
+    internal static readonly LazySchema _ProcessorOffset = new(0x649AD28312BAA203);
 
     public ref int Processor
     {
         get
         {
-            if (_ProcessorOffset == -1) _ProcessorOffset = Schema.GetOffset(0x649AD28312BAA203);
-            return ref _Handle.AsRef<int>(_ProcessorOffset);
+            return ref _Handle.AsRef<int>(_ProcessorOffset.Value);
         }
     }
-    private static nint _InputValue0Offset = -1;
+    internal static readonly LazySchema _InputValue0Offset = new(0x649AD283754B10E4);
     private CVMixDataOffsetImpl? _InputValue0Instance;
 
     public CVMixDataOffset InputValue0
     {
         get
         {
-            if (_InputValue0Offset == -1) _InputValue0Offset = Schema.GetOffset(0x649AD283754B10E4);
             var instance = _InputValue0Instance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputValue0Offset);
+            instance.DangerousSetHandle(_Handle + _InputValue0Offset.Value);
             return instance;
         }
     }
-    private static nint _InputValue1Offset = -1;
+    internal static readonly LazySchema _InputValue1Offset = new(0x649AD283764B1277);
     private CVMixDataOffsetImpl? _InputValue1Instance;
 
     public CVMixDataOffset InputValue1
     {
         get
         {
-            if (_InputValue1Offset == -1) _InputValue1Offset = Schema.GetOffset(0x649AD283764B1277);
             var instance = _InputValue1Instance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputValue1Offset);
+            instance.DangerousSetHandle(_Handle + _InputValue1Offset.Value);
             return instance;
         }
     }

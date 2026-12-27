@@ -20,29 +20,29 @@ internal class EventPlayerScoreImpl : GameEvent<EventPlayerScore>, EventPlayerSc
 
     // user ID on server
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // user ID on server
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // user ID on server
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // user ID on server
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // # of kills
     public short Kills
-    { get => (short)Accessor.GetInt32("kills"); set => Accessor.SetInt32("kills", value); }
+    { get => (short)Accessor.GetInt32(0x5A43D453u /* kills */); set => Accessor.SetInt32(0x5A43D453u /* kills */, value); }
 
     // # of deaths
     public short Deaths
-    { get => (short)Accessor.GetInt32("deaths"); set => Accessor.SetInt32("deaths", value); }
+    { get => (short)Accessor.GetInt32(0x8B9B0622u /* deaths */); set => Accessor.SetInt32(0x8B9B0622u /* deaths */, value); }
 
     // total game score
     public short Score
-    { get => (short)Accessor.GetInt32("score"); set => Accessor.SetInt32("score", value); }
+    { get => (short)Accessor.GetInt32(0xB3A63036u /* score */); set => Accessor.SetInt32(0xB3A63036u /* score */, value); }
 }

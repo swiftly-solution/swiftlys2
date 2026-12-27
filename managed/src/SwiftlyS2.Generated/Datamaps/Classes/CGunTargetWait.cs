@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCGunTargetWait()
     {
-        CGunTargetWaitHookGuid = CGunTargetWaitGetUnmanagedFunction().AddHook(next => (a1) => CGunTargetWaitPipeline(a1, () => next()(a1)));
+        CGunTargetWaitHookGuid = CGunTargetWaitGetUnmanagedFunction().AddHook(next => (a1) => CGunTargetWaitPipeline(a1, next));
         return CGunTargetWaitHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CGunTargetWaitPipeline(nint a1, Action callOriginal)
+    private static void CGunTargetWaitPipeline(nint a1, Func<CGunTargetWaitDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CGunTarget>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CGunTarget ?? Helper.AsSchema<CGunTarget>(a1);
 
             var preCtx = new CGunTargetWaitPreContext { SchemaObject = schemaObject };
             InvokeCGunTargetWaitPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CGunTargetWaitPostContext { SchemaObject = schemaObject };
             InvokeCGunTargetWaitPost(ref postCtx);

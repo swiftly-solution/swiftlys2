@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
 {
     public CNmOrientationWarpNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipReferenceNodeIdxOffset = -1;
+    internal static readonly LazySchema _ClipReferenceNodeIdxOffset = new(0x1265525761EC8947);
 
     public ref short ClipReferenceNodeIdx
     {
         get
         {
-            if (_ClipReferenceNodeIdxOffset == -1) _ClipReferenceNodeIdxOffset = Schema.GetOffset(0x1265525761EC8947);
-            return ref _Handle.AsRef<short>(_ClipReferenceNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ClipReferenceNodeIdxOffset.Value);
         }
     }
-    private static nint _TargetValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _TargetValueNodeIdxOffset = new(0x12655257A040C7E8);
 
     public ref short TargetValueNodeIdx
     {
         get
         {
-            if (_TargetValueNodeIdxOffset == -1) _TargetValueNodeIdxOffset = Schema.GetOffset(0x12655257A040C7E8);
-            return ref _Handle.AsRef<short>(_TargetValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TargetValueNodeIdxOffset.Value);
         }
     }
-    private static nint _IsOffsetNodeOffset = -1;
+    internal static readonly LazySchema _IsOffsetNodeOffset = new(0x12655257174AF9D6);
 
     public ref bool IsOffsetNode
     {
         get
         {
-            if (_IsOffsetNodeOffset == -1) _IsOffsetNodeOffset = Schema.GetOffset(0x12655257174AF9D6);
-            return ref _Handle.AsRef<bool>(_IsOffsetNodeOffset);
+            return ref _Handle.AsRef<bool>(_IsOffsetNodeOffset.Value);
         }
     }
-    private static nint _IsOffsetRelativeToCharacterOffset = -1;
+    internal static readonly LazySchema _IsOffsetRelativeToCharacterOffset = new(0x1265525793271816);
 
     public ref bool IsOffsetRelativeToCharacter
     {
         get
         {
-            if (_IsOffsetRelativeToCharacterOffset == -1) _IsOffsetRelativeToCharacterOffset = Schema.GetOffset(0x1265525793271816);
-            return ref _Handle.AsRef<bool>(_IsOffsetRelativeToCharacterOffset);
+            return ref _Handle.AsRef<bool>(_IsOffsetRelativeToCharacterOffset.Value);
         }
     }
-    private static nint _WarpTranslationOffset = -1;
+    internal static readonly LazySchema _WarpTranslationOffset = new(0x12655257AF94D4C6);
 
     public ref bool WarpTranslation
     {
         get
         {
-            if (_WarpTranslationOffset == -1) _WarpTranslationOffset = Schema.GetOffset(0x12655257AF94D4C6);
-            return ref _Handle.AsRef<bool>(_WarpTranslationOffset);
+            return ref _Handle.AsRef<bool>(_WarpTranslationOffset.Value);
         }
     }
-    private static nint _AlignmentModeOffset = -1;
+    internal static readonly LazySchema _AlignmentModeOffset = new(0x12655257A76010A5);
 
     public ref CNmOrientationWarpNode__AlignmentMode_t AlignmentMode
     {
         get
         {
-            if (_AlignmentModeOffset == -1) _AlignmentModeOffset = Schema.GetOffset(0x12655257A76010A5);
-            return ref _Handle.AsRef<CNmOrientationWarpNode__AlignmentMode_t>(_AlignmentModeOffset);
+            return ref _Handle.AsRef<CNmOrientationWarpNode__AlignmentMode_t>(_AlignmentModeOffset.Value);
         }
     }
-    private static nint _SamplingModeOffset = -1;
+    internal static readonly LazySchema _SamplingModeOffset = new(0x12655257DDB31BE3);
 
     public ref CNmRootMotionData__SamplingMode_t SamplingMode
     {
         get
         {
-            if (_SamplingModeOffset == -1) _SamplingModeOffset = Schema.GetOffset(0x12655257DDB31BE3);
-            return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset);
+            return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset.Value);
         }
     }
 

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCLogicNPCCounterSetNPCCounterThink()
     {
-        CLogicNPCCounterSetNPCCounterThinkHookGuid = CLogicNPCCounterSetNPCCounterThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicNPCCounterSetNPCCounterThinkPipeline(a1, () => next()(a1)));
+        CLogicNPCCounterSetNPCCounterThinkHookGuid = CLogicNPCCounterSetNPCCounterThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicNPCCounterSetNPCCounterThinkPipeline(a1, next));
         return CLogicNPCCounterSetNPCCounterThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CLogicNPCCounterSetNPCCounterThinkPipeline(nint a1, Action callOriginal)
+    private static void CLogicNPCCounterSetNPCCounterThinkPipeline(nint a1, Func<CLogicNPCCounterSetNPCCounterThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CLogicNPCCounter>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CLogicNPCCounter ?? Helper.AsSchema<CLogicNPCCounter>(a1);
 
             var preCtx = new CLogicNPCCounterSetNPCCounterThinkPreContext { SchemaObject = schemaObject };
             InvokeCLogicNPCCounterSetNPCCounterThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CLogicNPCCounterSetNPCCounterThinkPostContext { SchemaObject = schemaObject };
             InvokeCLogicNPCCounterSetNPCCounterThinkPost(ref postCtx);

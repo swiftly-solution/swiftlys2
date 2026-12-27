@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class EngineLoopState_tImpl : SchemaClass, EngineLoopState_t
 {
     public EngineLoopState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PlatWindowWidthOffset = -1;
+    internal static readonly LazySchema _PlatWindowWidthOffset = new(0x8A7EC4513AF18278);
 
     public ref int PlatWindowWidth
     {
         get
         {
-            if (_PlatWindowWidthOffset == -1) _PlatWindowWidthOffset = Schema.GetOffset(0x8A7EC4513AF18278);
-            return ref _Handle.AsRef<int>(_PlatWindowWidthOffset);
+            return ref _Handle.AsRef<int>(_PlatWindowWidthOffset.Value);
         }
     }
-    private static nint _PlatWindowHeightOffset = -1;
+    internal static readonly LazySchema _PlatWindowHeightOffset = new(0x8A7EC45157A7B88F);
 
     public ref int PlatWindowHeight
     {
         get
         {
-            if (_PlatWindowHeightOffset == -1) _PlatWindowHeightOffset = Schema.GetOffset(0x8A7EC45157A7B88F);
-            return ref _Handle.AsRef<int>(_PlatWindowHeightOffset);
+            return ref _Handle.AsRef<int>(_PlatWindowHeightOffset.Value);
         }
     }
-    private static nint _RenderWidthOffset = -1;
+    internal static readonly LazySchema _RenderWidthOffset = new(0x8A7EC45179B0DC63);
 
     public ref int RenderWidth
     {
         get
         {
-            if (_RenderWidthOffset == -1) _RenderWidthOffset = Schema.GetOffset(0x8A7EC45179B0DC63);
-            return ref _Handle.AsRef<int>(_RenderWidthOffset);
+            return ref _Handle.AsRef<int>(_RenderWidthOffset.Value);
         }
     }
-    private static nint _RenderHeightOffset = -1;
+    internal static readonly LazySchema _RenderHeightOffset = new(0x8A7EC451A184E51E);
 
     public ref int RenderHeight
     {
         get
         {
-            if (_RenderHeightOffset == -1) _RenderHeightOffset = Schema.GetOffset(0x8A7EC451A184E51E);
-            return ref _Handle.AsRef<int>(_RenderHeightOffset);
+            return ref _Handle.AsRef<int>(_RenderHeightOffset.Value);
         }
     }
 

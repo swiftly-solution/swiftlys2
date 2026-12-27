@@ -13,17 +13,17 @@ internal class CMsgServerUserCmdImpl : TypedProtobuf<CMsgServerUserCmd>, CMsgSer
     }
 
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
+    { get => Accessor.GetBytes(1 /* data */); set => Accessor.SetBytes(1 /* data */, value); }
     public int CmdNumber
-    { get => Accessor.GetInt32("cmd_number"); set => Accessor.SetInt32("cmd_number", value); }
+    { get => Accessor.GetInt32(2 /* cmd_number */); set => Accessor.SetInt32(2 /* cmd_number */, value); }
     public int PlayerSlot
-    { get => Accessor.GetInt32("player_slot"); set => Accessor.SetInt32("player_slot", value); }
+    { get => Accessor.GetInt32(3 /* player_slot */); set => Accessor.SetInt32(3 /* player_slot */, value); }
     public int ServerTickExecuted
-    { get => Accessor.GetInt32("server_tick_executed"); set => Accessor.SetInt32("server_tick_executed", value); }
+    { get => Accessor.GetInt32(4 /* server_tick_executed */); set => Accessor.SetInt32(4 /* server_tick_executed */, value); }
     public int ClientTick
-    { get => Accessor.GetInt32("client_tick"); set => Accessor.SetInt32("client_tick", value); }
+    { get => Accessor.GetInt32(5 /* client_tick */); set => Accessor.SetInt32(5 /* client_tick */, value); }
     public byte[] DeltaData
-    { get => Accessor.GetBytes("delta_data"); set => Accessor.SetBytes("delta_data", value); }
+    { get => Accessor.GetBytes(6 /* delta_data */); set => Accessor.SetBytes(6 /* delta_data */, value); }
     public bool DeltaProcessed
-    { get => Accessor.GetBool("delta_processed"); set => Accessor.SetBool("delta_processed", value); }
-}
+    { get => Accessor.GetBool(7 /* delta_processed */); set => Accessor.SetBool(7 /* delta_processed */, value); }
+}

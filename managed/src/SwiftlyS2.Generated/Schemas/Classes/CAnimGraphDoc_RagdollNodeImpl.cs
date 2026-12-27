@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,41 +17,37 @@ internal partial class CAnimGraphDoc_RagdollNodeImpl : CAnimGraphDoc_NodeImpl, C
 {
     public CAnimGraphDoc_RagdollNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightListNameOffset = -1;
+    internal static readonly LazySchema _WeightListNameOffset = new(0x4E15E855C4E07306);
 
     public string WeightListName
     {
         get
         {
-            if (_WeightListNameOffset == -1) _WeightListNameOffset = Schema.GetOffset(0x4E15E855C4E07306);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_WeightListNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_WeightListNameOffset.Value));
         }
         set
         {
-            if (_WeightListNameOffset == -1) _WeightListNameOffset = Schema.GetOffset(0x4E15E855C4E07306);
-            Schema.SetCUtlString(_Handle, _WeightListNameOffset, value);
+            Schema.SetCUtlString(_Handle, _WeightListNameOffset.Value, value);
         }
     }
-    private static nint _PoseControlMethodOffset = -1;
+    internal static readonly LazySchema _PoseControlMethodOffset = new(0x4E15E85588DA12AC);
 
     public ref RagdollPoseControl PoseControlMethod
     {
         get
         {
-            if (_PoseControlMethodOffset == -1) _PoseControlMethodOffset = Schema.GetOffset(0x4E15E85588DA12AC);
-            return ref _Handle.AsRef<RagdollPoseControl>(_PoseControlMethodOffset);
+            return ref _Handle.AsRef<RagdollPoseControl>(_PoseControlMethodOffset.Value);
         }
     }
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0x4E15E8551F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0x4E15E8551F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }

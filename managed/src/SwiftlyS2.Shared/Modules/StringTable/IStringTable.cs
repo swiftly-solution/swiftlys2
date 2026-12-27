@@ -102,6 +102,14 @@ public interface IStringTable
     bool SetOrAddStringUserData(string str, StringTableUserData userData, bool forceOverride = true);
 
     /// <summary>
+    /// Gets the user data of the specified string. If the string does not exist or has no user data, it is added with the given user data.
+    /// </summary>
+    /// <param name="str">The string to get the user data for.</param>
+    /// <param name="userData">The user data to add if there is none. Existing user data is never replaced.</param>
+    /// <returns>The user data stored for the string. It is invalid if nothing could be stored.</returns>
+    StringTableOutUserData GetOrAddStringUserData(string str, StringTableUserData userData);
+
+    /// <summary>
     /// Gets the index of the specified string in the string table, or adds it if it does not exist.
     /// </summary>
     /// <param name="str">The string to get or add.</param>

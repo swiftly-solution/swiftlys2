@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,65 @@ internal partial class IKDemoCaptureSettings_tImpl : SchemaClass, IKDemoCaptureS
 {
     public IKDemoCaptureSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentBoneNameOffset = -1;
+    internal static readonly LazySchema _ParentBoneNameOffset = new(0x6D63001A95A4F804);
 
     public string ParentBoneName
     {
         get
         {
-            if (_ParentBoneNameOffset == -1) _ParentBoneNameOffset = Schema.GetOffset(0x6D63001A95A4F804);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParentBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParentBoneNameOffset.Value));
         }
         set
         {
-            if (_ParentBoneNameOffset == -1) _ParentBoneNameOffset = Schema.GetOffset(0x6D63001A95A4F804);
-            Schema.SetCUtlString(_Handle, _ParentBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParentBoneNameOffset.Value, value);
         }
     }
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0x6D63001A1050A633);
 
     public ref IKChannelMode Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0x6D63001A1050A633);
-            return ref _Handle.AsRef<IKChannelMode>(_ModeOffset);
+            return ref _Handle.AsRef<IKChannelMode>(_ModeOffset.Value);
         }
     }
-    private static nint _IkChainNameOffset = -1;
+    internal static readonly LazySchema _IkChainNameOffset = new(0x6D63001A50E152ED);
 
     public string IkChainName
     {
         get
         {
-            if (_IkChainNameOffset == -1) _IkChainNameOffset = Schema.GetOffset(0x6D63001A50E152ED);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_IkChainNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_IkChainNameOffset.Value));
         }
         set
         {
-            if (_IkChainNameOffset == -1) _IkChainNameOffset = Schema.GetOffset(0x6D63001A50E152ED);
-            Schema.SetCUtlString(_Handle, _IkChainNameOffset, value);
+            Schema.SetCUtlString(_Handle, _IkChainNameOffset.Value, value);
         }
     }
-    private static nint _OneBoneStartOffset = -1;
+    internal static readonly LazySchema _OneBoneStartOffset = new(0x6D63001A95ADD82F);
 
     public string OneBoneStart
     {
         get
         {
-            if (_OneBoneStartOffset == -1) _OneBoneStartOffset = Schema.GetOffset(0x6D63001A95ADD82F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OneBoneStartOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OneBoneStartOffset.Value));
         }
         set
         {
-            if (_OneBoneStartOffset == -1) _OneBoneStartOffset = Schema.GetOffset(0x6D63001A95ADD82F);
-            Schema.SetCUtlString(_Handle, _OneBoneStartOffset, value);
+            Schema.SetCUtlString(_Handle, _OneBoneStartOffset.Value, value);
         }
     }
-    private static nint _OneBoneEndOffset = -1;
+    internal static readonly LazySchema _OneBoneEndOffset = new(0x6D63001AE57D0DBA);
 
     public string OneBoneEnd
     {
         get
         {
-            if (_OneBoneEndOffset == -1) _OneBoneEndOffset = Schema.GetOffset(0x6D63001AE57D0DBA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OneBoneEndOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OneBoneEndOffset.Value));
         }
         set
         {
-            if (_OneBoneEndOffset == -1) _OneBoneEndOffset = Schema.GetOffset(0x6D63001AE57D0DBA);
-            Schema.SetCUtlString(_Handle, _OneBoneEndOffset, value);
+            Schema.SetCUtlString(_Handle, _OneBoneEndOffset.Value, value);
         }
     }
 

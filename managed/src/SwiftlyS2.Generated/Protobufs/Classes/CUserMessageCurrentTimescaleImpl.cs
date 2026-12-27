@@ -13,5 +13,5 @@ internal class CUserMessageCurrentTimescaleImpl : NetMessage<CUserMessageCurrent
     }
 
     public float Current
-    { get => Accessor.GetFloat("current"); set => Accessor.SetFloat("current", value); }
-}
+    { get => Accessor.GetFloat(1 /* current */); set => Accessor.SetFloat(1 /* current */, value); }
+}

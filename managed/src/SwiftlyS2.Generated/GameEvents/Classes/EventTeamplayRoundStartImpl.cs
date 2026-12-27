@@ -20,5 +20,5 @@ internal class EventTeamplayRoundStartImpl : GameEvent<EventTeamplayRoundStart>,
 
     // is this a full reset of the map
     public bool FullReset
-    { get => Accessor.GetBool("full_reset"); set => Accessor.SetBool("full_reset", value); }
+    { get => Accessor.GetBool(0x8F63F191u /* full_reset */); set => Accessor.SetBool(0x8F63F191u /* full_reset */, value); }
 }

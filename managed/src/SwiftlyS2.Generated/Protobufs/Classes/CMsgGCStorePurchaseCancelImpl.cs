@@ -13,5 +13,5 @@ internal class CMsgGCStorePurchaseCancelImpl : TypedProtobuf<CMsgGCStorePurchase
     }
 
     public ulong TxnId
-    { get => Accessor.GetUInt64("txn_id"); set => Accessor.SetUInt64("txn_id", value); }
-}
+    { get => Accessor.GetUInt64(1 /* txn_id */); set => Accessor.SetUInt64(1 /* txn_id */, value); }
+}

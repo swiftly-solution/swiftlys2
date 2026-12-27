@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,52 +17,47 @@ internal partial class CLogicLineToEntityImpl : CLogicalEntityImpl, CLogicLineTo
 {
     public CLogicLineToEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _LineOffset = -1;
+    internal static readonly LazySchema _LineOffset = new(0x61067DC85589FAA7);
     private SchemaUntypedField? _LineInstance;
 
     public SchemaUntypedField Line
     {
         get
         {
-            if (_LineOffset == -1) _LineOffset = Schema.GetOffset(0x61067DC85589FAA7);
             var instance = _LineInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LineOffset);
+            instance.DangerousSetHandle(_Handle + _LineOffset.Value);
             return instance;
         }
     }
-    private static nint _SourceNameOffset = -1;
+    internal static readonly LazySchema _SourceNameOffset = new(0x61067DC82F9BA2DB);
 
     public string SourceName
     {
         get
         {
-            if (_SourceNameOffset == -1) _SourceNameOffset = Schema.GetOffset(0x61067DC82F9BA2DB);
-            return Schema.GetString(_Handle.Read<nint>(_SourceNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SourceNameOffset.Value));
         }
         set
         {
-            if (_SourceNameOffset == -1) _SourceNameOffset = Schema.GetOffset(0x61067DC82F9BA2DB);
-            Schema.SetString(_Handle, _SourceNameOffset, value);
+            Schema.SetString(_Handle, _SourceNameOffset.Value, value);
         }
     }
-    private static nint _StartEntityOffset = -1;
+    internal static readonly LazySchema _StartEntityOffset = new(0x61067DC8904F2828);
 
     public ref CHandle<CBaseEntity> StartEntity
     {
         get
         {
-            if (_StartEntityOffset == -1) _StartEntityOffset = Schema.GetOffset(0x61067DC8904F2828);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_StartEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_StartEntityOffset.Value);
         }
     }
-    private static nint _EndEntityOffset = -1;
+    internal static readonly LazySchema _EndEntityOffset = new(0x61067DC89114A219);
 
     public ref CHandle<CBaseEntity> EndEntity
     {
         get
         {
-            if (_EndEntityOffset == -1) _EndEntityOffset = Schema.GetOffset(0x61067DC89114A219);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EndEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EndEntityOffset.Value);
         }
     }
 

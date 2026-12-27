@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CNmCameraDOFEventImpl : CNmEventImpl, CNmCameraDOFEvent
 {
     public CNmCameraDOFEventImpl(nint handle) : base(handle) { }
 
-    private static nint _CurveOffset = -1;
+    internal static readonly LazySchema _CurveOffset = new(0xF0FD5743BFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve
     {
         get
         {
-            if (_CurveOffset == -1) _CurveOffset = Schema.GetOffset(0xF0FD5743BFFA0B34);
             var instance = _CurveInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CurveOffset);
+            instance.DangerousSetHandle(_Handle + _CurveOffset.Value);
             return instance;
         }
     }

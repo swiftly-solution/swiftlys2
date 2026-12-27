@@ -13,7 +13,7 @@ internal class C2S_CONNECT_SameProcessCheckImpl : TypedProtobuf<C2S_CONNECT_Same
     }
 
     public ulong LocalhostProcessId
-    { get => Accessor.GetUInt64("localhost_process_id"); set => Accessor.SetUInt64("localhost_process_id", value); }
+    { get => Accessor.GetUInt64(1 /* localhost_process_id */); set => Accessor.SetUInt64(1 /* localhost_process_id */, value); }
     public ulong Key
-    { get => Accessor.GetUInt64("key"); set => Accessor.SetUInt64("key", value); }
-}
+    { get => Accessor.GetUInt64(2 /* key */); set => Accessor.SetUInt64(2 /* key */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,105 +17,95 @@ internal partial class C_ColorCorrectionVolumeImpl : C_BaseTriggerImpl, C_ColorC
 {
     public C_ColorCorrectionVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _LastEnterWeightOffset = -1;
+    internal static readonly LazySchema _LastEnterWeightOffset = new(0xF61E5F042F53D64D);
 
     public ref float LastEnterWeight
     {
         get
         {
-            if (_LastEnterWeightOffset == -1) _LastEnterWeightOffset = Schema.GetOffset(0xF61E5F042F53D64D);
-            return ref _Handle.AsRef<float>(_LastEnterWeightOffset);
+            return ref _Handle.AsRef<float>(_LastEnterWeightOffset.Value);
         }
     }
-    private static nint _LastEnterTimeOffset = -1;
+    internal static readonly LazySchema _LastEnterTimeOffset = new(0xF61E5F0401977F10);
     private GameTime_tImpl? _LastEnterTimeInstance;
 
     public GameTime_t LastEnterTime
     {
         get
         {
-            if (_LastEnterTimeOffset == -1) _LastEnterTimeOffset = Schema.GetOffset(0xF61E5F0401977F10);
             var instance = _LastEnterTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastEnterTimeOffset);
+            instance.DangerousSetHandle(_Handle + _LastEnterTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _LastExitWeightOffset = -1;
+    internal static readonly LazySchema _LastExitWeightOffset = new(0xF61E5F0459C9642D);
 
     public ref float LastExitWeight
     {
         get
         {
-            if (_LastExitWeightOffset == -1) _LastExitWeightOffset = Schema.GetOffset(0xF61E5F0459C9642D);
-            return ref _Handle.AsRef<float>(_LastExitWeightOffset);
+            return ref _Handle.AsRef<float>(_LastExitWeightOffset.Value);
         }
     }
-    private static nint _LastExitTimeOffset = -1;
+    internal static readonly LazySchema _LastExitTimeOffset = new(0xF61E5F04183C8DF0);
     private GameTime_tImpl? _LastExitTimeInstance;
 
     public GameTime_t LastExitTime
     {
         get
         {
-            if (_LastExitTimeOffset == -1) _LastExitTimeOffset = Schema.GetOffset(0xF61E5F04183C8DF0);
             var instance = _LastExitTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastExitTimeOffset);
+            instance.DangerousSetHandle(_Handle + _LastExitTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0xF61E5F046154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0xF61E5F046154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _MaxWeightOffset = -1;
+    internal static readonly LazySchema _MaxWeightOffset = new(0xF61E5F04EE8A2F2D);
 
     public ref float MaxWeight
     {
         get
         {
-            if (_MaxWeightOffset == -1) _MaxWeightOffset = Schema.GetOffset(0xF61E5F04EE8A2F2D);
-            return ref _Handle.AsRef<float>(_MaxWeightOffset);
+            return ref _Handle.AsRef<float>(_MaxWeightOffset.Value);
         }
     }
-    private static nint _FadeDurationOffset = -1;
+    internal static readonly LazySchema _FadeDurationOffset = new(0xF61E5F0446550027);
 
     public ref float FadeDuration
     {
         get
         {
-            if (_FadeDurationOffset == -1) _FadeDurationOffset = Schema.GetOffset(0xF61E5F0446550027);
-            return ref _Handle.AsRef<float>(_FadeDurationOffset);
+            return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static nint _WeightOffset = -1;
+    internal static readonly LazySchema _WeightOffset = new(0xF61E5F04BF415739);
 
     public ref float Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0xF61E5F04BF415739);
-            return ref _Handle.AsRef<float>(_WeightOffset);
+            return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static nint _LookupFilenameOffset = -1;
+    internal static readonly LazySchema _LookupFilenameOffset = new(0xF61E5F042611A2C6);
 
     public string LookupFilename
     {
         get
         {
-            if (_LookupFilenameOffset == -1) _LookupFilenameOffset = Schema.GetOffset(0xF61E5F042611A2C6);
-            return Schema.GetString(_Handle + _LookupFilenameOffset);
+            return Schema.GetString(_Handle + _LookupFilenameOffset.Value);
         }
         set
         {
-            if (_LookupFilenameOffset == -1) _LookupFilenameOffset = Schema.GetOffset(0xF61E5F042611A2C6);
-            Schema.SetFixedString(_Handle, _LookupFilenameOffset, value, 512);
+            Schema.SetFixedString(_Handle, _LookupFilenameOffset.Value, value, 512);
         }
     }
 

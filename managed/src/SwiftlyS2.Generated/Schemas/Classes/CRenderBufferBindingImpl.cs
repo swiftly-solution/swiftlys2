@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CRenderBufferBindingImpl : SchemaClass, CRenderBufferBind
 {
     public CRenderBufferBindingImpl(nint handle) : base(handle) { }
 
-    private static nint _BufferOffset = -1;
+    internal static readonly LazySchema _BufferOffset = new(0xFC8416C144D3898D);
 
     public ref ulong Buffer
     {
         get
         {
-            if (_BufferOffset == -1) _BufferOffset = Schema.GetOffset(0xFC8416C144D3898D);
-            return ref _Handle.AsRef<ulong>(_BufferOffset);
+            return ref _Handle.AsRef<ulong>(_BufferOffset.Value);
         }
     }
-    private static nint _BindOffsetBytesOffset = -1;
+    internal static readonly LazySchema _BindOffsetBytesOffset = new(0xFC8416C1AD9A201C);
 
     public ref uint BindOffsetBytes
     {
         get
         {
-            if (_BindOffsetBytesOffset == -1) _BindOffsetBytesOffset = Schema.GetOffset(0xFC8416C1AD9A201C);
-            return ref _Handle.AsRef<uint>(_BindOffsetBytesOffset);
+            return ref _Handle.AsRef<uint>(_BindOffsetBytesOffset.Value);
         }
     }
 

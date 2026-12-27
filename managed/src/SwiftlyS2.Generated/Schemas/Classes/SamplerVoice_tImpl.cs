@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class SamplerVoice_tImpl : SchemaClass, SamplerVoice_t
 {
     public SamplerVoice_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NoteNumOffset = -1;
+    internal static readonly LazySchema _NoteNumOffset = new(0x406618906990C347);
 
     public ref byte NoteNum
     {
         get
         {
-            if (_NoteNumOffset == -1) _NoteNumOffset = Schema.GetOffset(0x406618906990C347);
-            return ref _Handle.AsRef<byte>(_NoteNumOffset);
+            return ref _Handle.AsRef<byte>(_NoteNumOffset.Value);
         }
     }
 

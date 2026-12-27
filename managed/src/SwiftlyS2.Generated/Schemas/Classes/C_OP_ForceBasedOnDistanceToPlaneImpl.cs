@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
 {
     public C_OP_ForceBasedOnDistanceToPlaneImpl(nint handle) : base(handle) { }
 
-    private static nint _MinDistOffset = -1;
+    internal static readonly LazySchema _MinDistOffset = new(0x41A5EAC25219494D);
 
     public ref float MinDist
     {
         get
         {
-            if (_MinDistOffset == -1) _MinDistOffset = Schema.GetOffset(0x41A5EAC25219494D);
-            return ref _Handle.AsRef<float>(_MinDistOffset);
+            return ref _Handle.AsRef<float>(_MinDistOffset.Value);
         }
     }
-    private static nint _ForceAtMinDistOffset = -1;
+    internal static readonly LazySchema _ForceAtMinDistOffset = new(0x41A5EAC23BD9C5EB);
 
     public ref Vector ForceAtMinDist
     {
         get
         {
-            if (_ForceAtMinDistOffset == -1) _ForceAtMinDistOffset = Schema.GetOffset(0x41A5EAC23BD9C5EB);
-            return ref _Handle.AsRef<Vector>(_ForceAtMinDistOffset);
+            return ref _Handle.AsRef<Vector>(_ForceAtMinDistOffset.Value);
         }
     }
-    private static nint _MaxDistOffset = -1;
+    internal static readonly LazySchema _MaxDistOffset = new(0x41A5EAC2EFFD23F7);
 
     public ref float MaxDist
     {
         get
         {
-            if (_MaxDistOffset == -1) _MaxDistOffset = Schema.GetOffset(0x41A5EAC2EFFD23F7);
-            return ref _Handle.AsRef<float>(_MaxDistOffset);
+            return ref _Handle.AsRef<float>(_MaxDistOffset.Value);
         }
     }
-    private static nint _ForceAtMaxDistOffset = -1;
+    internal static readonly LazySchema _ForceAtMaxDistOffset = new(0x41A5EAC24119AAF9);
 
     public ref Vector ForceAtMaxDist
     {
         get
         {
-            if (_ForceAtMaxDistOffset == -1) _ForceAtMaxDistOffset = Schema.GetOffset(0x41A5EAC24119AAF9);
-            return ref _Handle.AsRef<Vector>(_ForceAtMaxDistOffset);
+            return ref _Handle.AsRef<Vector>(_ForceAtMaxDistOffset.Value);
         }
     }
-    private static nint _PlaneNormalOffset = -1;
+    internal static readonly LazySchema _PlaneNormalOffset = new(0x41A5EAC221103682);
 
     public ref Vector PlaneNormal
     {
         get
         {
-            if (_PlaneNormalOffset == -1) _PlaneNormalOffset = Schema.GetOffset(0x41A5EAC221103682);
-            return ref _Handle.AsRef<Vector>(_PlaneNormalOffset);
+            return ref _Handle.AsRef<Vector>(_PlaneNormalOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x41A5EAC23F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x41A5EAC23F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _ExponentOffset = -1;
+    internal static readonly LazySchema _ExponentOffset = new(0x41A5EAC220A7BCBC);
 
     public ref float Exponent
     {
         get
         {
-            if (_ExponentOffset == -1) _ExponentOffset = Schema.GetOffset(0x41A5EAC220A7BCBC);
-            return ref _Handle.AsRef<float>(_ExponentOffset);
+            return ref _Handle.AsRef<float>(_ExponentOffset.Value);
         }
     }
 

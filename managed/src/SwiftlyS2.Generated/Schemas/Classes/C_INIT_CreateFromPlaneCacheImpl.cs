@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_CreateFromPlaneCacheImpl : CParticleFunctionInitia
 {
     public C_INIT_CreateFromPlaneCacheImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetMinOffset = -1;
+    internal static readonly LazySchema _OffsetMinOffset = new(0x349002765EE9C8FE);
 
     public ref Vector OffsetMin
     {
         get
         {
-            if (_OffsetMinOffset == -1) _OffsetMinOffset = Schema.GetOffset(0x349002765EE9C8FE);
-            return ref _Handle.AsRef<Vector>(_OffsetMinOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetMinOffset.Value);
         }
     }
-    private static nint _OffsetMaxOffset = -1;
+    internal static readonly LazySchema _OffsetMaxOffset = new(0x3490027670D65D9C);
 
     public ref Vector OffsetMax
     {
         get
         {
-            if (_OffsetMaxOffset == -1) _OffsetMaxOffset = Schema.GetOffset(0x3490027670D65D9C);
-            return ref _Handle.AsRef<Vector>(_OffsetMaxOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetMaxOffset.Value);
         }
     }
-    private static nint _UseNormalOffset = -1;
+    internal static readonly LazySchema _UseNormalOffset = new(0x349002769FA2D197);
 
     public ref bool UseNormal
     {
         get
         {
-            if (_UseNormalOffset == -1) _UseNormalOffset = Schema.GetOffset(0x349002769FA2D197);
-            return ref _Handle.AsRef<bool>(_UseNormalOffset);
+            return ref _Handle.AsRef<bool>(_UseNormalOffset.Value);
         }
     }
 

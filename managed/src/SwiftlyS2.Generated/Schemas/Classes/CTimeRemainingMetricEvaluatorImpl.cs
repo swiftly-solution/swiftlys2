@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CTimeRemainingMetricEvaluatorImpl : CMotionMetricEvaluato
 {
     public CTimeRemainingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _MatchByTimeRemainingOffset = -1;
+    internal static readonly LazySchema _MatchByTimeRemainingOffset = new(0xAB802C86BB70462E);
 
     public ref bool MatchByTimeRemaining
     {
         get
         {
-            if (_MatchByTimeRemainingOffset == -1) _MatchByTimeRemainingOffset = Schema.GetOffset(0xAB802C86BB70462E);
-            return ref _Handle.AsRef<bool>(_MatchByTimeRemainingOffset);
+            return ref _Handle.AsRef<bool>(_MatchByTimeRemainingOffset.Value);
         }
     }
-    private static nint _MaxTimeRemainingOffset = -1;
+    internal static readonly LazySchema _MaxTimeRemainingOffset = new(0xAB802C8686818AD6);
 
     public ref float MaxTimeRemaining
     {
         get
         {
-            if (_MaxTimeRemainingOffset == -1) _MaxTimeRemainingOffset = Schema.GetOffset(0xAB802C8686818AD6);
-            return ref _Handle.AsRef<float>(_MaxTimeRemainingOffset);
+            return ref _Handle.AsRef<float>(_MaxTimeRemainingOffset.Value);
         }
     }
-    private static nint _FilterByTimeRemainingOffset = -1;
+    internal static readonly LazySchema _FilterByTimeRemainingOffset = new(0xAB802C8668E9E5BD);
 
     public ref bool FilterByTimeRemaining
     {
         get
         {
-            if (_FilterByTimeRemainingOffset == -1) _FilterByTimeRemainingOffset = Schema.GetOffset(0xAB802C8668E9E5BD);
-            return ref _Handle.AsRef<bool>(_FilterByTimeRemainingOffset);
+            return ref _Handle.AsRef<bool>(_FilterByTimeRemainingOffset.Value);
         }
     }
-    private static nint _MinTimeRemainingOffset = -1;
+    internal static readonly LazySchema _MinTimeRemainingOffset = new(0xAB802C8604DD377C);
 
     public ref float MinTimeRemaining
     {
         get
         {
-            if (_MinTimeRemainingOffset == -1) _MinTimeRemainingOffset = Schema.GetOffset(0xAB802C8604DD377C);
-            return ref _Handle.AsRef<float>(_MinTimeRemainingOffset);
+            return ref _Handle.AsRef<float>(_MinTimeRemainingOffset.Value);
         }
     }
 

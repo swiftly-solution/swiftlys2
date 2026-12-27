@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class C_OP_RemapVectorToRotationsImpl : CParticleFunctionOperat
 {
     public C_OP_RemapVectorToRotationsImpl(nint handle) : base(handle) { }
 
-    private static nint _InputOffset = -1;
+    internal static readonly LazySchema _InputOffset = new(0x2587C21B1EA0ED5B);
     private CPerParticleVecInputImpl? _InputInstance;
 
     public CPerParticleVecInput Input
     {
         get
         {
-            if (_InputOffset == -1) _InputOffset = Schema.GetOffset(0x2587C21B1EA0ED5B);
             var instance = _InputInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputOffset);
+            instance.DangerousSetHandle(_Handle + _InputOffset.Value);
             return instance;
         }
     }
-    private static nint _RotationOffset = -1;
+    internal static readonly LazySchema _RotationOffset = new(0x2587C21B1992E6BF);
     private CPerParticleVecInputImpl? _RotationInstance;
 
     public CPerParticleVecInput Rotation
     {
         get
         {
-            if (_RotationOffset == -1) _RotationOffset = Schema.GetOffset(0x2587C21B1992E6BF);
             var instance = _RotationInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RotationOffset);
+            instance.DangerousSetHandle(_Handle + _RotationOffset.Value);
             return instance;
         }
     }

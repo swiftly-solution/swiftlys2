@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysImpactPointAtEntity()
     {
-        CPhysImpactPointAtEntityHookGuid = CPhysImpactPointAtEntityGetUnmanagedFunction().AddHook(next => (a1) => CPhysImpactPointAtEntityPipeline(a1, () => next()(a1)));
+        CPhysImpactPointAtEntityHookGuid = CPhysImpactPointAtEntityGetUnmanagedFunction().AddHook(next => (a1) => CPhysImpactPointAtEntityPipeline(a1, next));
         return CPhysImpactPointAtEntityHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysImpactPointAtEntityPipeline(nint a1, Action callOriginal)
+    private static void CPhysImpactPointAtEntityPipeline(nint a1, Func<CPhysImpactPointAtEntityDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPhysImpact>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPhysImpact ?? Helper.AsSchema<CPhysImpact>(a1);
 
             var preCtx = new CPhysImpactPointAtEntityPreContext { SchemaObject = schemaObject };
             InvokeCPhysImpactPointAtEntityPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysImpactPointAtEntityPostContext { SchemaObject = schemaObject };
             InvokeCPhysImpactPointAtEntityPost(ref postCtx);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CPulseCell_ApplyDynamicAttributeBase__CursorState_tImpl :
 {
     public CPulseCell_ApplyDynamicAttributeBase__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0x91CD5BA26EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x91CD5BA26EBADCB0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _AttributeKeyOffset = -1;
+    internal static readonly LazySchema _AttributeKeyOffset = new(0x91CD5BA2562E1337);
 
     public string AttributeKey
     {
         get
         {
-            if (_AttributeKeyOffset == -1) _AttributeKeyOffset = Schema.GetOffset(0x91CD5BA2562E1337);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttributeKeyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttributeKeyOffset.Value));
         }
         set
         {
-            if (_AttributeKeyOffset == -1) _AttributeKeyOffset = Schema.GetOffset(0x91CD5BA2562E1337);
-            Schema.SetCUtlString(_Handle, _AttributeKeyOffset, value);
+            Schema.SetCUtlString(_Handle, _AttributeKeyOffset.Value, value);
         }
     }
 

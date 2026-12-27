@@ -13,13 +13,13 @@ internal class CMsgTEBubbleTrailImpl : NetMessage<CMsgTEBubbleTrail>, CMsgTEBubb
     }
 
     public Vector Mins
-    { get => Accessor.GetVector("mins"); set => Accessor.SetVector("mins", value); }
+    { get => Accessor.GetVector(1 /* mins */); set => Accessor.SetVector(1 /* mins */, value); }
     public Vector Maxs
-    { get => Accessor.GetVector("maxs"); set => Accessor.SetVector("maxs", value); }
+    { get => Accessor.GetVector(2 /* maxs */); set => Accessor.SetVector(2 /* maxs */, value); }
     public float Waterz
-    { get => Accessor.GetFloat("waterz"); set => Accessor.SetFloat("waterz", value); }
+    { get => Accessor.GetFloat(3 /* waterz */); set => Accessor.SetFloat(3 /* waterz */, value); }
     public uint Count
-    { get => Accessor.GetUInt32("count"); set => Accessor.SetUInt32("count", value); }
+    { get => Accessor.GetUInt32(4 /* count */); set => Accessor.SetUInt32(4 /* count */, value); }
     public float Speed
-    { get => Accessor.GetFloat("speed"); set => Accessor.SetFloat("speed", value); }
-}
+    { get => Accessor.GetFloat(5 /* speed */); set => Accessor.SetFloat(5 /* speed */, value); }
+}

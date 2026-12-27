@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class MotionIndexImpl : SchemaClass, MotionIndex
 {
     public MotionIndexImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupOffset = -1;
+    internal static readonly LazySchema _GroupOffset = new(0x5914302D0CD16308);
 
     public ref ushort Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x5914302D0CD16308);
-            return ref _Handle.AsRef<ushort>(_GroupOffset);
+            return ref _Handle.AsRef<ushort>(_GroupOffset.Value);
         }
     }
-    private static nint _MotionOffset = -1;
+    internal static readonly LazySchema _MotionOffset = new(0x5914302DBB2E0DCB);
 
     public ref ushort Motion
     {
         get
         {
-            if (_MotionOffset == -1) _MotionOffset = Schema.GetOffset(0x5914302DBB2E0DCB);
-            return ref _Handle.AsRef<ushort>(_MotionOffset);
+            return ref _Handle.AsRef<ushort>(_MotionOffset.Value);
         }
     }
 

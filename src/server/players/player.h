@@ -63,8 +63,10 @@ struct BlockedTransmitInfo
 
     void Block(int entityidx)
     {
-        if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
-        if (blockedTransmitBits.IsBitSet(entityidx)) return;
+        if (entityidx < 0 || entityidx >= MAX_EDICTS)
+            return;
+        if (blockedTransmitBits.IsBitSet(entityidx))
+            return;
         blockedTransmitBits.Set(entityidx);
         activeQWords.Set(entityidx >> 6);
         const int prev = blockedCount.fetch_add(1, std::memory_order_release);
@@ -76,8 +78,10 @@ struct BlockedTransmitInfo
 
     void Unblock(int entityidx)
     {
-        if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
-        if (!blockedTransmitBits.IsBitSet(entityidx)) return;
+        if (entityidx < 0 || entityidx >= MAX_EDICTS)
+            return;
+        if (!blockedTransmitBits.IsBitSet(entityidx))
+            return;
         blockedTransmitBits.Clear(entityidx);
         const int qword = entityidx >> 6;
         if (blockedTransmitBits.GetQWordUnchecked(qword) == 0ULL)
@@ -93,9 +97,7 @@ struct BlockedTransmitInfo
 
     void UnblockAll()
     {
-        activeQWords.ForEachSetBit([this](int qword) {
-            blockedTransmitBits.ClearQWordUnchecked(qword);
-        });
+        activeQWords.ForEachSetBit([this](int qword) { blockedTransmitBits.ClearQWordUnchecked(qword); });
         activeQWords.ClearAll();
         blockedCount.store(0, std::memory_order_release);
         if (static_cast<uint32_t>(ownerSlot) < 64u)
@@ -104,11 +106,15 @@ struct BlockedTransmitInfo
         }
     }
 
-    void Filter(CBitVector<MAX_EDICTS>& target) const noexcept
+    void Filter(CBitVector<MAX_EDICTS>& transmit, CBitVector<MAX_EDICTS>& nonTransmit) const noexcept
     {
-        activeQWords.ForEachSetBit([&](int qword) {
-            target.MaskOutQWordUnchecked(qword, blockedTransmitBits.GetQWordUnchecked(qword));
-        });
+        activeQWords.ForEachSetBit(
+            [&](int qword)
+            {
+                const uint64_t blocked = blockedTransmitBits.GetQWordUnchecked(qword);
+                nonTransmit.OrQWordUnchecked(qword, transmit.GetQWordUnchecked(qword) & blocked);
+                transmit.MaskOutQWordUnchecked(qword, blocked);
+            });
     }
 };
 
@@ -145,11 +151,21 @@ public:
     }
     void SetListenOverride(int targetid, ListenOverride value) noexcept
     {
-        if (static_cast<uint32_t>(targetid) < 66u) m_uListenMap[targetid] = value;
+        if (static_cast<uint32_t>(targetid) < 66u)
+            m_uListenMap[targetid] = value;
     }
-    VoiceFlagValue& GetVoiceFlags() noexcept { return m_uVoiceFlags; }
-    VoiceFlagValue GetVoiceFlags() const noexcept { return m_uVoiceFlags; }
-    CPlayerBitVec& GetSelfMutes() noexcept { return m_bvSelfMutes; }
+    VoiceFlagValue& GetVoiceFlags() noexcept
+    {
+        return m_uVoiceFlags;
+    }
+    VoiceFlagValue GetVoiceFlags() const noexcept
+    {
+        return m_uVoiceFlags;
+    }
+    CPlayerBitVec& GetSelfMutes() noexcept
+    {
+        return m_bvSelfMutes;
+    }
     bool IsSelfMuted(int targetid) const noexcept
     {
         return static_cast<uint32_t>(targetid) < 64u && m_bvSelfMutes.IsBitSet(targetid);
@@ -165,11 +181,20 @@ public:
     void SetUnauthorizedSteamID(uint64_t steamID);
     uint64_t GetUnauthorizedSteamID();
     bool TryTransitionSteamAuthState(bool authorized);
-    void SetFakeClient(bool fake) noexcept { m_bFakeClient = fake; }
-    bool IsFakeClient() const noexcept { return m_bFakeClient; }
+    void SetFakeClient(bool fake) noexcept
+    {
+        m_bFakeClient = fake;
+    }
+    bool IsFakeClient() const noexcept
+    {
+        return m_bFakeClient;
+    }
 
     /** Transmit Stuff **/
-    BlockedTransmitInfo& GetBlockedTransmittingBits() noexcept { return m_bvBlockedTransmittingEntities; }
+    BlockedTransmitInfo& GetBlockedTransmittingBits() noexcept
+    {
+        return m_bvBlockedTransmittingEntities;
+    }
 
     void Think(bool hasKeyStateListeners = true);
     void SyncButtonsSnapshot() noexcept;

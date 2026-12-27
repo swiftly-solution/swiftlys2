@@ -25,6 +25,7 @@
 
 #include <core/entrypoint.h>
 #include <engine/coreevents/coreevents.h>
+#include <engine/entities/listener.h>
 #include <extension/impl/event/event_manager.h>
 
 #include <public/tier0/recipientfilter.h>
@@ -207,7 +208,8 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
         std::lock_guard lock(blockedBits.mutex);
 
         auto* transmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pTransmitEntity);
-        blockedBits.Filter(*transmitEntity);
+        auto* nonTransmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pNonTransmitEntity);
+        blockedBits.Filter(*transmitEntity, *nonTransmitEntity);
     }
 }
 

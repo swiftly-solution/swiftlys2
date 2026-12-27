@@ -13,5 +13,5 @@ internal class CUserMessageServerFrameTimeImpl : NetMessage<CUserMessageServerFr
     }
 
     public float FrameTime
-    { get => Accessor.GetFloat("frame_time"); set => Accessor.SetFloat("frame_time", value); }
-}
+    { get => Accessor.GetFloat(1 /* frame_time */); set => Accessor.SetFloat(1 /* frame_time */, value); }
+}

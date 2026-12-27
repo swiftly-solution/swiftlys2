@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CBlendCurveImpl : SchemaClass, CBlendCurve
 {
     public CBlendCurveImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPoint1Offset = -1;
+    internal static readonly LazySchema _ControlPoint1Offset = new(0x837A0008CD928165);
 
     public ref float ControlPoint1
     {
         get
         {
-            if (_ControlPoint1Offset == -1) _ControlPoint1Offset = Schema.GetOffset(0x837A0008CD928165);
-            return ref _Handle.AsRef<float>(_ControlPoint1Offset);
+            return ref _Handle.AsRef<float>(_ControlPoint1Offset.Value);
         }
     }
-    private static nint _ControlPoint2Offset = -1;
+    internal static readonly LazySchema _ControlPoint2Offset = new(0x837A0008CA927CAC);
 
     public ref float ControlPoint2
     {
         get
         {
-            if (_ControlPoint2Offset == -1) _ControlPoint2Offset = Schema.GetOffset(0x837A0008CA927CAC);
-            return ref _Handle.AsRef<float>(_ControlPoint2Offset);
+            return ref _Handle.AsRef<float>(_ControlPoint2Offset.Value);
         }
     }
 

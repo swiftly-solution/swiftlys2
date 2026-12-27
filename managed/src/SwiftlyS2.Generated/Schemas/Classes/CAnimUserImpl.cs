@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CAnimUserImpl : SchemaClass, CAnimUser
 {
     public CAnimUserImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xA77D4C084D8F5786);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xA77D4C084D8F5786);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0xA77D4C0818853D59);
 
     public ref int Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xA77D4C0818853D59);
-            return ref _Handle.AsRef<int>(_TypeOffset);
+            return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
 

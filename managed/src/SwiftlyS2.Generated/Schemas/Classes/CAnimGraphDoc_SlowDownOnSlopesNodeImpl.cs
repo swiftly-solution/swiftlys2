@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CAnimGraphDoc_SlowDownOnSlopesNodeImpl : CAnimGraphDoc_No
 {
     public CAnimGraphDoc_SlowDownOnSlopesNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0xCA5B62CE1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0xCA5B62CE1F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _SlowDownStrengthOffset = -1;
+    internal static readonly LazySchema _SlowDownStrengthOffset = new(0xCA5B62CE8D85E247);
 
     public ref float SlowDownStrength
     {
         get
         {
-            if (_SlowDownStrengthOffset == -1) _SlowDownStrengthOffset = Schema.GetOffset(0xCA5B62CE8D85E247);
-            return ref _Handle.AsRef<float>(_SlowDownStrengthOffset);
+            return ref _Handle.AsRef<float>(_SlowDownStrengthOffset.Value);
         }
     }
 

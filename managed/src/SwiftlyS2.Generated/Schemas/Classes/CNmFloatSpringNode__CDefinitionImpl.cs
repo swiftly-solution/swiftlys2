@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmFloatSpringNode__CDefinitionImpl : CNmFloatValueNode__
 {
     public CNmFloatSpringNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _StartValueOffset = -1;
+    internal static readonly LazySchema _StartValueOffset = new(0x21EDEC5251C82C2A);
 
     public ref float StartValue
     {
         get
         {
-            if (_StartValueOffset == -1) _StartValueOffset = Schema.GetOffset(0x21EDEC5251C82C2A);
-            return ref _Handle.AsRef<float>(_StartValueOffset);
+            return ref _Handle.AsRef<float>(_StartValueOffset.Value);
         }
     }
-    private static nint _HertzOffset = -1;
+    internal static readonly LazySchema _HertzOffset = new(0x21EDEC52310B9C74);
 
     public ref float Hertz
     {
         get
         {
-            if (_HertzOffset == -1) _HertzOffset = Schema.GetOffset(0x21EDEC52310B9C74);
-            return ref _Handle.AsRef<float>(_HertzOffset);
+            return ref _Handle.AsRef<float>(_HertzOffset.Value);
         }
     }
-    private static nint _DampingRatioOffset = -1;
+    internal static readonly LazySchema _DampingRatioOffset = new(0x21EDEC52B40C859E);
 
     public ref float DampingRatio
     {
         get
         {
-            if (_DampingRatioOffset == -1) _DampingRatioOffset = Schema.GetOffset(0x21EDEC52B40C859E);
-            return ref _Handle.AsRef<float>(_DampingRatioOffset);
+            return ref _Handle.AsRef<float>(_DampingRatioOffset.Value);
         }
     }
-    private static nint _InputValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x21EDEC5295E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x21EDEC5295E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _UseStartValueOffset = -1;
+    internal static readonly LazySchema _UseStartValueOffset = new(0x21EDEC5206DE6089);
 
     public ref bool UseStartValue
     {
         get
         {
-            if (_UseStartValueOffset == -1) _UseStartValueOffset = Schema.GetOffset(0x21EDEC5206DE6089);
-            return ref _Handle.AsRef<bool>(_UseStartValueOffset);
+            return ref _Handle.AsRef<bool>(_UseStartValueOffset.Value);
         }
     }
 

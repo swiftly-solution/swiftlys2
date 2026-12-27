@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class DebugDrawBoneTransforms_tImpl : DebugSnapshotBaseStructur
 {
     public DebugDrawBoneTransforms_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BonesOffset = -1;
+    internal static readonly LazySchema _BonesOffset = new(0xADDDBF0A41BA18B4);
     private SchemaUntypedField? _BonesInstance;
 
     public SchemaUntypedField Bones
     {
         get
         {
-            if (_BonesOffset == -1) _BonesOffset = Schema.GetOffset(0xADDDBF0A41BA18B4);
             var instance = _BonesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _BonesOffset);
+            instance.DangerousSetHandle(_Handle + _BonesOffset.Value);
             return instance;
         }
     }

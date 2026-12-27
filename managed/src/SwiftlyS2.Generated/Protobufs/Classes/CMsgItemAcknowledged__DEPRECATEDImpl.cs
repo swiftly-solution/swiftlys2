@@ -13,17 +13,17 @@ internal class CMsgItemAcknowledged__DEPRECATEDImpl : TypedProtobuf<CMsgItemAckn
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint Inventory
-    { get => Accessor.GetUInt32("inventory"); set => Accessor.SetUInt32("inventory", value); }
+    { get => Accessor.GetUInt32(2 /* inventory */); set => Accessor.SetUInt32(2 /* inventory */, value); }
     public uint DefIndex
-    { get => Accessor.GetUInt32("def_index"); set => Accessor.SetUInt32("def_index", value); }
+    { get => Accessor.GetUInt32(3 /* def_index */); set => Accessor.SetUInt32(3 /* def_index */, value); }
     public uint Quality
-    { get => Accessor.GetUInt32("quality"); set => Accessor.SetUInt32("quality", value); }
+    { get => Accessor.GetUInt32(4 /* quality */); set => Accessor.SetUInt32(4 /* quality */, value); }
     public uint Rarity
-    { get => Accessor.GetUInt32("rarity"); set => Accessor.SetUInt32("rarity", value); }
+    { get => Accessor.GetUInt32(5 /* rarity */); set => Accessor.SetUInt32(5 /* rarity */, value); }
     public uint Origin
-    { get => Accessor.GetUInt32("origin"); set => Accessor.SetUInt32("origin", value); }
+    { get => Accessor.GetUInt32(6 /* origin */); set => Accessor.SetUInt32(6 /* origin */, value); }
     public ulong ItemId
-    { get => Accessor.GetUInt64("item_id"); set => Accessor.SetUInt64("item_id", value); }
-}
+    { get => Accessor.GetUInt64(7 /* item_id */); set => Accessor.SetUInt64(7 /* item_id */, value); }
+}

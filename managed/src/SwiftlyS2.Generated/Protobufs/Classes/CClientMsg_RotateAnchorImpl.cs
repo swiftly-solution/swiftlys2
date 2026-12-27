@@ -13,5 +13,5 @@ internal class CClientMsg_RotateAnchorImpl : TypedProtobuf<CClientMsg_RotateAnch
     }
 
     public float Angle
-    { get => Accessor.GetFloat("angle"); set => Accessor.SetFloat("angle", value); }
-}
+    { get => Accessor.GetFloat(1 /* angle */); set => Accessor.SetFloat(1 /* angle */, value); }
+}

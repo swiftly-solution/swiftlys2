@@ -13,11 +13,11 @@ internal class CDemoFileInfoImpl : TypedProtobuf<CDemoFileInfo>, CDemoFileInfo
     }
 
     public float PlaybackTime
-    { get => Accessor.GetFloat("playback_time"); set => Accessor.SetFloat("playback_time", value); }
+    { get => Accessor.GetFloat(1 /* playback_time */); set => Accessor.SetFloat(1 /* playback_time */, value); }
     public int PlaybackTicks
-    { get => Accessor.GetInt32("playback_ticks"); set => Accessor.SetInt32("playback_ticks", value); }
+    { get => Accessor.GetInt32(2 /* playback_ticks */); set => Accessor.SetInt32(2 /* playback_ticks */, value); }
     public int PlaybackFrames
-    { get => Accessor.GetInt32("playback_frames"); set => Accessor.SetInt32("playback_frames", value); }
+    { get => Accessor.GetInt32(3 /* playback_frames */); set => Accessor.SetInt32(3 /* playback_frames */, value); }
     public CGameInfo GameInfo
-    { get => new CGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, "game_info"), false); }
-}
+    { get => new CGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* game_info */), false); }
+}

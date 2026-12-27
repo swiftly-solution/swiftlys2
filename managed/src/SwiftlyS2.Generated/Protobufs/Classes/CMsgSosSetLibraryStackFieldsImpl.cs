@@ -13,7 +13,7 @@ internal class CMsgSosSetLibraryStackFieldsImpl : NetMessage<CMsgSosSetLibrarySt
     }
 
     public uint StackHash
-    { get => Accessor.GetUInt32("stack_hash"); set => Accessor.SetUInt32("stack_hash", value); }
+    { get => Accessor.GetUInt32(1 /* stack_hash */); set => Accessor.SetUInt32(1 /* stack_hash */, value); }
     public byte[] PackedFields
-    { get => Accessor.GetBytes("packed_fields"); set => Accessor.SetBytes("packed_fields", value); }
-}
+    { get => Accessor.GetBytes(5 /* packed_fields */); set => Accessor.SetBytes(5 /* packed_fields */, value); }
+}

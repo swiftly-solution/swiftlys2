@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,60 @@ internal partial class CAnimGraphDoc_FollowAttachmentNodeImpl : CAnimGraphDoc_No
 {
     public CAnimGraphDoc_FollowAttachmentNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0x152EC64E1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0x152EC64E1F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _BoneNameOffset = -1;
+    internal static readonly LazySchema _BoneNameOffset = new(0x152EC64EFDEE0E0C);
 
     public string BoneName
     {
         get
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0x152EC64EFDEE0E0C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset.Value));
         }
         set
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0x152EC64EFDEE0E0C);
-            Schema.SetCUtlString(_Handle, _BoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x152EC64E295DA9CB);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x152EC64E295DA9CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x152EC64E295DA9CB);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _MatchTranslationOffset = -1;
+    internal static readonly LazySchema _MatchTranslationOffset = new(0x152EC64E96FCC779);
 
     public ref bool MatchTranslation
     {
         get
         {
-            if (_MatchTranslationOffset == -1) _MatchTranslationOffset = Schema.GetOffset(0x152EC64E96FCC779);
-            return ref _Handle.AsRef<bool>(_MatchTranslationOffset);
+            return ref _Handle.AsRef<bool>(_MatchTranslationOffset.Value);
         }
     }
-    private static nint _MatchRotationOffset = -1;
+    internal static readonly LazySchema _MatchRotationOffset = new(0x152EC64EA4FB561C);
 
     public ref bool MatchRotation
     {
         get
         {
-            if (_MatchRotationOffset == -1) _MatchRotationOffset = Schema.GetOffset(0x152EC64EA4FB561C);
-            return ref _Handle.AsRef<bool>(_MatchRotationOffset);
+            return ref _Handle.AsRef<bool>(_MatchRotationOffset.Value);
         }
     }
 

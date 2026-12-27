@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointOrientReorientThink()
     {
-        CPointOrientReorientThinkHookGuid = CPointOrientReorientThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointOrientReorientThinkPipeline(a1, () => next()(a1)));
+        CPointOrientReorientThinkHookGuid = CPointOrientReorientThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointOrientReorientThinkPipeline(a1, next));
         return CPointOrientReorientThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointOrientReorientThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointOrientReorientThinkPipeline(nint a1, Func<CPointOrientReorientThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPointOrient>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPointOrient ?? Helper.AsSchema<CPointOrient>(a1);
 
             var preCtx = new CPointOrientReorientThinkPreContext { SchemaObject = schemaObject };
             InvokeCPointOrientReorientThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointOrientReorientThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointOrientReorientThinkPost(ref postCtx);

@@ -13,11 +13,11 @@ internal class CSVCMsg_HLTVStatusImpl : NetMessage<CSVCMsg_HLTVStatus>, CSVCMsg_
     }
 
     public string Master
-    { get => Accessor.GetString("master"); set => Accessor.SetString("master", value); }
+    { get => Accessor.GetString(1 /* master */); set => Accessor.SetString(1 /* master */, value); }
     public int Clients
-    { get => Accessor.GetInt32("clients"); set => Accessor.SetInt32("clients", value); }
+    { get => Accessor.GetInt32(2 /* clients */); set => Accessor.SetInt32(2 /* clients */, value); }
     public int Slots
-    { get => Accessor.GetInt32("slots"); set => Accessor.SetInt32("slots", value); }
+    { get => Accessor.GetInt32(3 /* slots */); set => Accessor.SetInt32(3 /* slots */, value); }
     public int Proxies
-    { get => Accessor.GetInt32("proxies"); set => Accessor.SetInt32("proxies", value); }
-}
+    { get => Accessor.GetInt32(4 /* proxies */); set => Accessor.SetInt32(4 /* proxies */, value); }
+}

@@ -13,9 +13,9 @@ internal class CDataGCCStrike15_v2_TournamentInfoImpl : TypedProtobuf<CDataGCCSt
     }
 
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection> Sections
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection>(Accessor, "sections"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection>(Accessor, 1 /* sections */); }
     public TournamentEvent TournamentEvent
-    { get => new TournamentEventImpl(NativeNetMessages.GetNestedMessage(Address, "tournament_event"), false); }
+    { get => new TournamentEventImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* tournament_event */), false); }
     public IProtobufRepeatedFieldSubMessageType<TournamentTeam> TournamentTeams
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, "tournament_teams"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 3 /* tournament_teams */); }
+}

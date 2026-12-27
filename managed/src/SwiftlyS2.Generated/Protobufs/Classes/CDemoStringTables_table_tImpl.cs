@@ -13,11 +13,11 @@ internal class CDemoStringTables_table_tImpl : TypedProtobuf<CDemoStringTables_t
     }
 
     public string TableName
-    { get => Accessor.GetString("table_name"); set => Accessor.SetString("table_name", value); }
+    { get => Accessor.GetString(1 /* table_name */); set => Accessor.SetString(1 /* table_name */, value); }
     public IProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t> Items
-    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, "items"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, 2 /* items */); }
     public IProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t> ItemsClientside
-    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, "items_clientside"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, 3 /* items_clientside */); }
     public int TableFlags
-    { get => Accessor.GetInt32("table_flags"); set => Accessor.SetInt32("table_flags", value); }
-}
+    { get => Accessor.GetInt32(4 /* table_flags */); set => Accessor.SetInt32(4 /* table_flags */, value); }
+}

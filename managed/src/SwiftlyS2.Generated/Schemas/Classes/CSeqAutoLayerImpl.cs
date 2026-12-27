@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
 {
     public CSeqAutoLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _LocalReferenceOffset = -1;
+    internal static readonly LazySchema _LocalReferenceOffset = new(0x1506328FC8D571D9);
 
     public ref short LocalReference
     {
         get
         {
-            if (_LocalReferenceOffset == -1) _LocalReferenceOffset = Schema.GetOffset(0x1506328FC8D571D9);
-            return ref _Handle.AsRef<short>(_LocalReferenceOffset);
+            return ref _Handle.AsRef<short>(_LocalReferenceOffset.Value);
         }
     }
-    private static nint _LocalPoseOffset = -1;
+    internal static readonly LazySchema _LocalPoseOffset = new(0x1506328F70BF8111);
 
     public ref short LocalPose
     {
         get
         {
-            if (_LocalPoseOffset == -1) _LocalPoseOffset = Schema.GetOffset(0x1506328F70BF8111);
-            return ref _Handle.AsRef<short>(_LocalPoseOffset);
+            return ref _Handle.AsRef<short>(_LocalPoseOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x1506328FDC74A14C);
     private CSeqAutoLayerFlagImpl? _FlagsInstance;
 
     public CSeqAutoLayerFlag Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x1506328FDC74A14C);
             var instance = _FlagsInstance ??= new CSeqAutoLayerFlagImpl(0);
-            instance.DangerousSetHandle(_Handle + _FlagsOffset);
+            instance.DangerousSetHandle(_Handle + _FlagsOffset.Value);
             return instance;
         }
     }
-    private static nint _StartOffset = -1;
+    internal static readonly LazySchema _StartOffset = new(0x1506328FA539BEFF);
 
     public ref float Start
     {
         get
         {
-            if (_StartOffset == -1) _StartOffset = Schema.GetOffset(0x1506328FA539BEFF);
-            return ref _Handle.AsRef<float>(_StartOffset);
+            return ref _Handle.AsRef<float>(_StartOffset.Value);
         }
     }
-    private static nint _PeakOffset = -1;
+    internal static readonly LazySchema _PeakOffset = new(0x1506328F5BAE16B2);
 
     public ref float Peak
     {
         get
         {
-            if (_PeakOffset == -1) _PeakOffset = Schema.GetOffset(0x1506328F5BAE16B2);
-            return ref _Handle.AsRef<float>(_PeakOffset);
+            return ref _Handle.AsRef<float>(_PeakOffset.Value);
         }
     }
-    private static nint _TailOffset = -1;
+    internal static readonly LazySchema _TailOffset = new(0x1506328FCF8F4203);
 
     public ref float Tail
     {
         get
         {
-            if (_TailOffset == -1) _TailOffset = Schema.GetOffset(0x1506328FCF8F4203);
-            return ref _Handle.AsRef<float>(_TailOffset);
+            return ref _Handle.AsRef<float>(_TailOffset.Value);
         }
     }
-    private static nint _EndOffset = -1;
+    internal static readonly LazySchema _EndOffset = new(0x1506328F5B29CFCA);
 
     public ref float End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0x1506328F5B29CFCA);
-            return ref _Handle.AsRef<float>(_EndOffset);
+            return ref _Handle.AsRef<float>(_EndOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
 {
     public CCSPlayer_WaterServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _NextDrownDamageTimeOffset = -1;
+    internal static readonly LazySchema _NextDrownDamageTimeOffset = new(0x81EE3221161B7836);
     private GameTime_tImpl? _NextDrownDamageTimeInstance;
 
     public GameTime_t NextDrownDamageTime
     {
         get
         {
-            if (_NextDrownDamageTimeOffset == -1) _NextDrownDamageTimeOffset = Schema.GetOffset(0x81EE3221161B7836);
             var instance = _NextDrownDamageTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextDrownDamageTimeOffset);
+            instance.DangerousSetHandle(_Handle + _NextDrownDamageTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _DrownDmgRateOffset = -1;
+    internal static readonly LazySchema _DrownDmgRateOffset = new(0x81EE3221DB1DC111);
 
     public ref int DrownDmgRate
     {
         get
         {
-            if (_DrownDmgRateOffset == -1) _DrownDmgRateOffset = Schema.GetOffset(0x81EE3221DB1DC111);
-            return ref _Handle.AsRef<int>(_DrownDmgRateOffset);
+            return ref _Handle.AsRef<int>(_DrownDmgRateOffset.Value);
         }
     }
-    private static nint _AirFinishedTimeOffset = -1;
+    internal static readonly LazySchema _AirFinishedTimeOffset = new(0x81EE3221F32CD208);
     private GameTime_tImpl? _AirFinishedTimeInstance;
 
     public GameTime_t AirFinishedTime
     {
         get
         {
-            if (_AirFinishedTimeOffset == -1) _AirFinishedTimeOffset = Schema.GetOffset(0x81EE3221F32CD208);
             var instance = _AirFinishedTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AirFinishedTimeOffset);
+            instance.DangerousSetHandle(_Handle + _AirFinishedTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _WaterJumpTimeOffset = -1;
+    internal static readonly LazySchema _WaterJumpTimeOffset = new(0x81EE3221E7A7489F);
 
     public ref float WaterJumpTime
     {
         get
         {
-            if (_WaterJumpTimeOffset == -1) _WaterJumpTimeOffset = Schema.GetOffset(0x81EE3221E7A7489F);
-            return ref _Handle.AsRef<float>(_WaterJumpTimeOffset);
+            return ref _Handle.AsRef<float>(_WaterJumpTimeOffset.Value);
         }
     }
-    private static nint _WaterJumpVelOffset = -1;
+    internal static readonly LazySchema _WaterJumpVelOffset = new(0x81EE3221B3333137);
 
     public ref Vector WaterJumpVel
     {
         get
         {
-            if (_WaterJumpVelOffset == -1) _WaterJumpVelOffset = Schema.GetOffset(0x81EE3221B3333137);
-            return ref _Handle.AsRef<Vector>(_WaterJumpVelOffset);
+            return ref _Handle.AsRef<Vector>(_WaterJumpVelOffset.Value);
         }
     }
-    private static nint _SwimSoundTimeOffset = -1;
+    internal static readonly LazySchema _SwimSoundTimeOffset = new(0x81EE32218B6E62D7);
 
     public ref float SwimSoundTime
     {
         get
         {
-            if (_SwimSoundTimeOffset == -1) _SwimSoundTimeOffset = Schema.GetOffset(0x81EE32218B6E62D7);
-            return ref _Handle.AsRef<float>(_SwimSoundTimeOffset);
+            return ref _Handle.AsRef<float>(_SwimSoundTimeOffset.Value);
         }
     }
 

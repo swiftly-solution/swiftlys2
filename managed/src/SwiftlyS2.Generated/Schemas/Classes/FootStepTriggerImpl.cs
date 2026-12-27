@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class FootStepTriggerImpl : SchemaClass, FootStepTrigger
 {
     public FootStepTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _TagsOffset = -1;
+    internal static readonly LazySchema _TagsOffset = new(0xD1D326CDB46C8540);
 
     public ref CUtlVector<int> Tags
     {
         get
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0xD1D326CDB46C8540);
-            return ref _Handle.AsRef<CUtlVector<int>>(_TagsOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_TagsOffset.Value);
         }
     }
-    private static nint _FootIndexOffset = -1;
+    internal static readonly LazySchema _FootIndexOffset = new(0xD1D326CD67D56BAB);
 
     public ref int FootIndex
     {
         get
         {
-            if (_FootIndexOffset == -1) _FootIndexOffset = Schema.GetOffset(0xD1D326CD67D56BAB);
-            return ref _Handle.AsRef<int>(_FootIndexOffset);
+            return ref _Handle.AsRef<int>(_FootIndexOffset.Value);
         }
     }
-    private static nint _TriggerPhaseOffset = -1;
+    internal static readonly LazySchema _TriggerPhaseOffset = new(0xD1D326CD486B84EE);
 
     public ref StepPhase TriggerPhase
     {
         get
         {
-            if (_TriggerPhaseOffset == -1) _TriggerPhaseOffset = Schema.GetOffset(0xD1D326CD486B84EE);
-            return ref _Handle.AsRef<StepPhase>(_TriggerPhaseOffset);
+            return ref _Handle.AsRef<StepPhase>(_TriggerPhaseOffset.Value);
         }
     }
 

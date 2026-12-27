@@ -25,7 +25,6 @@ internal sealed class SubscriberRouter<TKind, TOwner>( Action<TKind>? onFirst = 
     private static readonly int KindCount = Enum.GetValues<TKind>().Length;
 
     private readonly List<TOwner>[] owners = [.. Enumerable.Range(0, KindCount).Select(_ => new List<TOwner>())];
-    private readonly int[] externalRefs = new int[KindCount];
     private readonly AtomicArray<TOwner[]> snapshots = CreateSnapshots();
 
     private static AtomicArray<TOwner[]> CreateSnapshots()
@@ -65,28 +64,7 @@ internal sealed class SubscriberRouter<TKind, TOwner>( Action<TKind>? onFirst = 
         }
     }
 
-    internal void AddExternal( TKind kind )
-    {
-        lock (Gate)
-        {
-            var i = Index(kind);
-            if (!HasRefs(i)) onFirst?.Invoke(kind);
-            externalRefs[i]++;
-        }
-    }
-
-    internal void RemoveExternal( TKind kind )
-    {
-        lock (Gate)
-        {
-            var i = Index(kind);
-            if (externalRefs[i] == 0) return;
-            externalRefs[i]--;
-            if (!HasRefs(i)) onLast?.Invoke(kind);
-        }
-    }
-
-    private bool HasRefs( int i ) => owners[i].Count + externalRefs[i] > 0;
+    private bool HasRefs( int i ) => owners[i].Count > 0;
 
     private void Publish( int i ) => snapshots.Store(i, [.. owners[i].Distinct()]);
 }

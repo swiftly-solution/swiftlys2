@@ -5,7 +5,7 @@ using SwiftlyS2.Shared.GameHooks;
 
 namespace SwiftlyS2.Core.GameHooks;
 
-internal sealed class DummyEntityPool<T> where T : class
+internal sealed class DummyPool<T> where T : class
 {
     private const int ThreadLocalCapacity = 64;
 
@@ -18,7 +18,7 @@ internal sealed class DummyEntityPool<T> where T : class
     private readonly ConcurrentQueue<T> _queue = new();
     private readonly Func<T> _factory;
 
-    internal DummyEntityPool( int initialWarmCount, Func<T> factory )
+    internal DummyPool( int initialWarmCount, Func<T> factory )
     {
         _factory = factory;
         for (var i = 0; i < initialWarmCount; i++)
@@ -66,27 +66,18 @@ internal static partial class GameHooksPublisher
     private const int WarmPoolSize = 8;
     private const int WarmUserCmdPoolSize = 64;
 
-    private static readonly DummyEntityPool<CPlayerPawnComponentImpl> _pawnComponentPool =
-        new(WarmPoolSize, static () => new CPlayerPawnComponentImpl(0));
-
-    private static readonly DummyEntityPool<CCSPlayerControllerImpl> _controllerPool =
-        new(WarmPoolSize, static () => new CCSPlayerControllerImpl(0));
-
-    private static readonly DummyEntityPool<CCSPlayerPawnImpl> _pawnPool =
-        new(WarmPoolSize, static () => new CCSPlayerPawnImpl(0));
-
-    private static readonly DummyEntityPool<CEntityIdentityImpl> _entityIdentityPool =
+    private static readonly DummyPool<CEntityIdentityImpl> _entityIdentityPool =
         new(WarmPoolSize, static () => new CEntityIdentityImpl(0));
 
-    private static readonly DummyEntityPool<CMoveDataImpl> _moveDataPool =
+    private static readonly DummyPool<CMoveDataImpl> _moveDataPool =
         new(WarmPoolSize, static () => new CMoveDataImpl());
 
-    private static readonly DummyEntityPool<CEconItemViewImpl> _econItemViewPool =
+    private static readonly DummyPool<CEconItemViewImpl> _econItemViewPool =
         new(WarmPoolSize, static () => new CEconItemViewImpl(0));
 
-    private static readonly DummyEntityPool<CUserCmd> _userCmdPool =
+    private static readonly DummyPool<CUserCmd> _userCmdPool =
         new(WarmUserCmdPoolSize, static () => new() { Address = 0 });
 
-    private static readonly DummyEntityPool<List<IUserCmd>> _usercmdsListPool =
+    private static readonly DummyPool<List<IUserCmd>> _usercmdsListPool =
         new(WarmPoolSize, static () => new(32));
 }

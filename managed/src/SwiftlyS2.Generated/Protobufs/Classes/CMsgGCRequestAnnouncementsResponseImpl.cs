@@ -13,11 +13,11 @@ internal class CMsgGCRequestAnnouncementsResponseImpl : TypedProtobuf<CMsgGCRequ
     }
 
     public string AnnouncementTitle
-    { get => Accessor.GetString("announcement_title"); set => Accessor.SetString("announcement_title", value); }
+    { get => Accessor.GetString(1 /* announcement_title */); set => Accessor.SetString(1 /* announcement_title */, value); }
     public string Announcement
-    { get => Accessor.GetString("announcement"); set => Accessor.SetString("announcement", value); }
+    { get => Accessor.GetString(2 /* announcement */); set => Accessor.SetString(2 /* announcement */, value); }
     public string NextmatchTitle
-    { get => Accessor.GetString("nextmatch_title"); set => Accessor.SetString("nextmatch_title", value); }
+    { get => Accessor.GetString(3 /* nextmatch_title */); set => Accessor.SetString(3 /* nextmatch_title */, value); }
     public string Nextmatch
-    { get => Accessor.GetString("nextmatch"); set => Accessor.SetString("nextmatch", value); }
-}
+    { get => Accessor.GetString(4 /* nextmatch */); set => Accessor.SetString(4 /* nextmatch */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
 {
     public CRemapValueUpdateItemImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamInOffset = -1;
+    internal static readonly LazySchema _ParamInOffset = new(0x93C5E8D6ED40E37B);
     private CAnimParamHandleImpl? _ParamInInstance;
 
     public CAnimParamHandle ParamIn
     {
         get
         {
-            if (_ParamInOffset == -1) _ParamInOffset = Schema.GetOffset(0x93C5E8D6ED40E37B);
             var instance = _ParamInInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamInOffset);
+            instance.DangerousSetHandle(_Handle + _ParamInOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamOutOffset = -1;
+    internal static readonly LazySchema _ParamOutOffset = new(0x93C5E8D6AA5799A8);
     private CAnimParamHandleImpl? _ParamOutInstance;
 
     public CAnimParamHandle ParamOut
     {
         get
         {
-            if (_ParamOutOffset == -1) _ParamOutOffset = Schema.GetOffset(0x93C5E8D6AA5799A8);
             var instance = _ParamOutInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamOutOffset);
+            instance.DangerousSetHandle(_Handle + _ParamOutOffset.Value);
             return instance;
         }
     }
-    private static nint _MinInputValueOffset = -1;
+    internal static readonly LazySchema _MinInputValueOffset = new(0x93C5E8D6BDB4BC64);
 
     public ref float MinInputValue
     {
         get
         {
-            if (_MinInputValueOffset == -1) _MinInputValueOffset = Schema.GetOffset(0x93C5E8D6BDB4BC64);
-            return ref _Handle.AsRef<float>(_MinInputValueOffset);
+            return ref _Handle.AsRef<float>(_MinInputValueOffset.Value);
         }
     }
-    private static nint _MaxInputValueOffset = -1;
+    internal static readonly LazySchema _MaxInputValueOffset = new(0x93C5E8D63EF75C2A);
 
     public ref float MaxInputValue
     {
         get
         {
-            if (_MaxInputValueOffset == -1) _MaxInputValueOffset = Schema.GetOffset(0x93C5E8D63EF75C2A);
-            return ref _Handle.AsRef<float>(_MaxInputValueOffset);
+            return ref _Handle.AsRef<float>(_MaxInputValueOffset.Value);
         }
     }
-    private static nint _MinOutputValueOffset = -1;
+    internal static readonly LazySchema _MinOutputValueOffset = new(0x93C5E8D6F63C7011);
 
     public ref float MinOutputValue
     {
         get
         {
-            if (_MinOutputValueOffset == -1) _MinOutputValueOffset = Schema.GetOffset(0x93C5E8D6F63C7011);
-            return ref _Handle.AsRef<float>(_MinOutputValueOffset);
+            return ref _Handle.AsRef<float>(_MinOutputValueOffset.Value);
         }
     }
-    private static nint _MaxOutputValueOffset = -1;
+    internal static readonly LazySchema _MaxOutputValueOffset = new(0x93C5E8D6A91B71B3);
 
     public ref float MaxOutputValue
     {
         get
         {
-            if (_MaxOutputValueOffset == -1) _MaxOutputValueOffset = Schema.GetOffset(0x93C5E8D6A91B71B3);
-            return ref _Handle.AsRef<float>(_MaxOutputValueOffset);
+            return ref _Handle.AsRef<float>(_MaxOutputValueOffset.Value);
         }
     }
 

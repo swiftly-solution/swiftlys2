@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_UpdateEntityPositionImpl : TypedProtobuf
     }
 
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
+    { get => Accessor.GetUInt32(1 /* entity_handle */); set => Accessor.SetUInt32(1 /* entity_handle */, value); }
     public Vector Position
-    { get => Accessor.GetVector("position"); set => Accessor.SetVector("position", value); }
-}
+    { get => Accessor.GetVector(2 /* position */); set => Accessor.SetVector(2 /* position */, value); }
+}

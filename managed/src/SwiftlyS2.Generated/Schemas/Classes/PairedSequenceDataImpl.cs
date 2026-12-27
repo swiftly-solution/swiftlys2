@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class PairedSequenceDataImpl : SchemaClass, PairedSequenceData
 {
     public PairedSequenceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _PairedSequencesOffset = -1;
+    internal static readonly LazySchema _PairedSequencesOffset = new(0x8EAA5275E703C552);
     private SchemaClassFixedArray<PairedSequence_t>? _PairedSequencesInstance;
 
     public ISchemaClassFixedArray<PairedSequence_t> PairedSequences
     {
         get
         {
-            if (_PairedSequencesOffset == -1) _PairedSequencesOffset = Schema.GetOffset(0x8EAA5275E703C552);
-            var instance = _PairedSequencesInstance ??= new SchemaClassFixedArray<PairedSequence_t>(0, 0x8EAA5275E703C552, 8, 32, 8);
-            instance.DangerousSetHandle(_Handle + _PairedSequencesOffset);
+            var instance = _PairedSequencesInstance ??= new SchemaClassFixedArray<PairedSequence_t>(0, 8, 32, 8);
+            instance.DangerousSetHandle(_Handle + _PairedSequencesOffset.Value);
             return instance;
         }
     }

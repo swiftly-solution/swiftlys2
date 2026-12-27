@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNavVolumeVectorImpl : CNavVolumeImpl, CNavVolumeVector
 {
     public CNavVolumeVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _HasBeenPreFilteredOffset = -1;
+    internal static readonly LazySchema _HasBeenPreFilteredOffset = new(0x29D8C0A2454B59CD);
 
     public ref bool HasBeenPreFiltered
     {
         get
         {
-            if (_HasBeenPreFilteredOffset == -1) _HasBeenPreFilteredOffset = Schema.GetOffset(0x29D8C0A2454B59CD);
-            return ref _Handle.AsRef<bool>(_HasBeenPreFilteredOffset);
+            return ref _Handle.AsRef<bool>(_HasBeenPreFilteredOffset.Value);
         }
     }
 

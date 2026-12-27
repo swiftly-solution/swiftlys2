@@ -13,7 +13,7 @@ internal class CSVCMsg_NextMsgPredictedImpl : NetMessage<CSVCMsg_NextMsgPredicte
     }
 
     public int PredictedByPlayerSlot
-    { get => Accessor.GetInt32("predicted_by_player_slot"); set => Accessor.SetInt32("predicted_by_player_slot", value); }
+    { get => Accessor.GetInt32(1 /* predicted_by_player_slot */); set => Accessor.SetInt32(1 /* predicted_by_player_slot */, value); }
     public uint MessageTypeId
-    { get => Accessor.GetUInt32("message_type_id"); set => Accessor.SetUInt32("message_type_id", value); }
-}
+    { get => Accessor.GetUInt32(2 /* message_type_id */); set => Accessor.SetUInt32(2 /* message_type_id */, value); }
+}

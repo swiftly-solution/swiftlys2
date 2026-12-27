@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CVoiceContainerTapePlayerImpl : CVoiceContainerAsyncGener
 {
     public CVoiceContainerTapePlayerImpl(nint handle) : base(handle) { }
 
-    private static nint _ShouldWraparoundOffset = -1;
+    internal static readonly LazySchema _ShouldWraparoundOffset = new(0x47089DCA5F9E45A3);
 
     public ref bool ShouldWraparound
     {
         get
         {
-            if (_ShouldWraparoundOffset == -1) _ShouldWraparoundOffset = Schema.GetOffset(0x47089DCA5F9E45A3);
-            return ref _Handle.AsRef<bool>(_ShouldWraparoundOffset);
+            return ref _Handle.AsRef<bool>(_ShouldWraparoundOffset.Value);
         }
     }
-    private static nint _SourceAudioOffset = -1;
+    internal static readonly LazySchema _SourceAudioOffset = new(0x47089DCAE5E00DE2);
 
     public ref CStrongHandle<InfoForResourceTypeCVoiceContainerBase> SourceAudio
     {
         get
         {
-            if (_SourceAudioOffset == -1) _SourceAudioOffset = Schema.GetOffset(0x47089DCAE5E00DE2);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SourceAudioOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SourceAudioOffset.Value);
         }
     }
-    private static nint _TapeSpeedAttackTimeOffset = -1;
+    internal static readonly LazySchema _TapeSpeedAttackTimeOffset = new(0x47089DCA795068DF);
 
     public ref float TapeSpeedAttackTime
     {
         get
         {
-            if (_TapeSpeedAttackTimeOffset == -1) _TapeSpeedAttackTimeOffset = Schema.GetOffset(0x47089DCA795068DF);
-            return ref _Handle.AsRef<float>(_TapeSpeedAttackTimeOffset);
+            return ref _Handle.AsRef<float>(_TapeSpeedAttackTimeOffset.Value);
         }
     }
-    private static nint _TapeSpeedReleaseTimeOffset = -1;
+    internal static readonly LazySchema _TapeSpeedReleaseTimeOffset = new(0x47089DCA2B3533C2);
 
     public ref float TapeSpeedReleaseTime
     {
         get
         {
-            if (_TapeSpeedReleaseTimeOffset == -1) _TapeSpeedReleaseTimeOffset = Schema.GetOffset(0x47089DCA2B3533C2);
-            return ref _Handle.AsRef<float>(_TapeSpeedReleaseTimeOffset);
+            return ref _Handle.AsRef<float>(_TapeSpeedReleaseTimeOffset.Value);
         }
     }
 

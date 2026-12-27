@@ -13,11 +13,11 @@ internal class CUserMessageCloseCaptionPlaceholderImpl : NetMessage<CUserMessage
     }
 
     public string String
-    { get => Accessor.GetString("string"); set => Accessor.SetString("string", value); }
+    { get => Accessor.GetString(1 /* string */); set => Accessor.SetString(1 /* string */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(2 /* duration */); set => Accessor.SetFloat(2 /* duration */, value); }
     public bool FromPlayer
-    { get => Accessor.GetBool("from_player"); set => Accessor.SetBool("from_player", value); }
+    { get => Accessor.GetBool(3 /* from_player */); set => Accessor.SetBool(3 /* from_player */, value); }
     public int EntIndex
-    { get => Accessor.GetInt32("ent_index"); set => Accessor.SetInt32("ent_index", value); }
-}
+    { get => Accessor.GetInt32(4 /* ent_index */); set => Accessor.SetInt32(4 /* ent_index */, value); }
+}

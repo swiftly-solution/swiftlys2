@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,66 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
 {
     public CMixPropertyBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xF774B5804D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF774B5804D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF774B5804D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _CommentOffset = -1;
+    internal static readonly LazySchema _CommentOffset = new(0xF774B5800EA935DE);
 
     public string Comment
     {
         get
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0xF774B5800EA935DE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset.Value));
         }
         set
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0xF774B5800EA935DE);
-            Schema.SetCUtlString(_Handle, _CommentOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static nint _ActiveOffset = -1;
+    internal static readonly LazySchema _ActiveOffset = new(0xF774B5808334208F);
 
     public ref bool Active
     {
         get
         {
-            if (_ActiveOffset == -1) _ActiveOffset = Schema.GetOffset(0xF774B5808334208F);
-            return ref _Handle.AsRef<bool>(_ActiveOffset);
+            return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static nint _SoloOffset = -1;
+    internal static readonly LazySchema _SoloOffset = new(0xF774B580CF623EAA);
 
     public ref bool Solo
     {
         get
         {
-            if (_SoloOffset == -1) _SoloOffset = Schema.GetOffset(0xF774B580CF623EAA);
-            return ref _Handle.AsRef<bool>(_SoloOffset);
+            return ref _Handle.AsRef<bool>(_SoloOffset.Value);
         }
     }
-    private static nint _EditPropertiesOffset = -1;
+    internal static readonly LazySchema _EditPropertiesOffset = new(0xF774B580D1E0B058);
 
     public ref bool EditProperties
     {
         get
         {
-            if (_EditPropertiesOffset == -1) _EditPropertiesOffset = Schema.GetOffset(0xF774B580D1E0B058);
-            return ref _Handle.AsRef<bool>(_EditPropertiesOffset);
+            return ref _Handle.AsRef<bool>(_EditPropertiesOffset.Value);
         }
     }
-    private static nint _GenerationIdOffset = -1;
+    internal static readonly LazySchema _GenerationIdOffset = new(0xF774B580C91578D6);
 
     public ref int GenerationId
     {
         get
         {
-            if (_GenerationIdOffset == -1) _GenerationIdOffset = Schema.GetOffset(0xF774B580C91578D6);
-            return ref _Handle.AsRef<int>(_GenerationIdOffset);
+            return ref _Handle.AsRef<int>(_GenerationIdOffset.Value);
         }
     }
 

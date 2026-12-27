@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_INIT_SequenceLifeTimeImpl : CParticleFunctionInitialize
 {
     public C_INIT_SequenceLifeTimeImpl(nint handle) : base(handle) { }
 
-    private static nint _FramerateOffset = -1;
+    internal static readonly LazySchema _FramerateOffset = new(0xC4BD3FF8F4EAA666);
 
     public ref float Framerate
     {
         get
         {
-            if (_FramerateOffset == -1) _FramerateOffset = Schema.GetOffset(0xC4BD3FF8F4EAA666);
-            return ref _Handle.AsRef<float>(_FramerateOffset);
+            return ref _Handle.AsRef<float>(_FramerateOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CFuseProgramImpl : SchemaClass, CFuseProgram
 {
     public CFuseProgramImpl(nint handle) : base(handle) { }
 
-    private static nint _ProgramBufferOffset = -1;
+    internal static readonly LazySchema _ProgramBufferOffset = new(0x81E69119349962E1);
 
     public ref CUtlVector<byte> ProgramBuffer
     {
         get
         {
-            if (_ProgramBufferOffset == -1) _ProgramBufferOffset = Schema.GetOffset(0x81E69119349962E1);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_ProgramBufferOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_ProgramBufferOffset.Value);
         }
     }
-    private static nint _VariablesReadOffset = -1;
+    internal static readonly LazySchema _VariablesReadOffset = new(0x81E691194C160BEA);
 
     public ref CUtlVector<FuseVariableIndex_t> VariablesRead
     {
         get
         {
-            if (_VariablesReadOffset == -1) _VariablesReadOffset = Schema.GetOffset(0x81E691194C160BEA);
-            return ref _Handle.AsRef<CUtlVector<FuseVariableIndex_t>>(_VariablesReadOffset);
+            return ref _Handle.AsRef<CUtlVector<FuseVariableIndex_t>>(_VariablesReadOffset.Value);
         }
     }
-    private static nint _VariablesWrittenOffset = -1;
+    internal static readonly LazySchema _VariablesWrittenOffset = new(0x81E69119E9491C49);
 
     public ref CUtlVector<FuseVariableIndex_t> VariablesWritten
     {
         get
         {
-            if (_VariablesWrittenOffset == -1) _VariablesWrittenOffset = Schema.GetOffset(0x81E69119E9491C49);
-            return ref _Handle.AsRef<CUtlVector<FuseVariableIndex_t>>(_VariablesWrittenOffset);
+            return ref _Handle.AsRef<CUtlVector<FuseVariableIndex_t>>(_VariablesWrittenOffset.Value);
         }
     }
-    private static nint _MaxTempVarsUsedOffset = -1;
+    internal static readonly LazySchema _MaxTempVarsUsedOffset = new(0x81E69119981A1518);
 
     public ref int MaxTempVarsUsed
     {
         get
         {
-            if (_MaxTempVarsUsedOffset == -1) _MaxTempVarsUsedOffset = Schema.GetOffset(0x81E69119981A1518);
-            return ref _Handle.AsRef<int>(_MaxTempVarsUsedOffset);
+            return ref _Handle.AsRef<int>(_MaxTempVarsUsedOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphEventConditionNode__Condition_tImpl : SchemaClass
 {
     public CNmGraphEventConditionNode__Condition_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EventIDOffset = -1;
+    internal static readonly LazySchema _EventIDOffset = new(0xA3252A829D798A72);
 
     public ref CGlobalSymbol EventID
     {
         get
         {
-            if (_EventIDOffset == -1) _EventIDOffset = Schema.GetOffset(0xA3252A829D798A72);
-            return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset.Value);
         }
     }
-    private static nint _EventTypeConditionOffset = -1;
+    internal static readonly LazySchema _EventTypeConditionOffset = new(0xA3252A829BED2960);
 
     public ref NmGraphEventTypeCondition_t EventTypeCondition
     {
         get
         {
-            if (_EventTypeConditionOffset == -1) _EventTypeConditionOffset = Schema.GetOffset(0xA3252A829BED2960);
-            return ref _Handle.AsRef<NmGraphEventTypeCondition_t>(_EventTypeConditionOffset);
+            return ref _Handle.AsRef<NmGraphEventTypeCondition_t>(_EventTypeConditionOffset.Value);
         }
     }
 

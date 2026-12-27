@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class StanceInfo_tImpl : SchemaClass, StanceInfo_t
 {
     public StanceInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PositionOffset = -1;
+    internal static readonly LazySchema _PositionOffset = new(0x5DBAB98EBD6A6C9E);
 
     public ref Vector Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0x5DBAB98EBD6A6C9E);
-            return ref _Handle.AsRef<Vector>(_PositionOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static nint _DirectionOffset = -1;
+    internal static readonly LazySchema _DirectionOffset = new(0x5DBAB98E28D81988);
 
     public ref float Direction
     {
         get
         {
-            if (_DirectionOffset == -1) _DirectionOffset = Schema.GetOffset(0x5DBAB98E28D81988);
-            return ref _Handle.AsRef<float>(_DirectionOffset);
+            return ref _Handle.AsRef<float>(_DirectionOffset.Value);
         }
     }
 

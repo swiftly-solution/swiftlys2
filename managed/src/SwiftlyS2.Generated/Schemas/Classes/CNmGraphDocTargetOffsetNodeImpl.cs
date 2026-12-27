@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmGraphDocTargetOffsetNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocTargetOffsetNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _IsBoneSpaceOffsetOffset = -1;
+    internal static readonly LazySchema _IsBoneSpaceOffsetOffset = new(0xF44BB17F7B33F588);
 
     public ref bool IsBoneSpaceOffset
     {
         get
         {
-            if (_IsBoneSpaceOffsetOffset == -1) _IsBoneSpaceOffsetOffset = Schema.GetOffset(0xF44BB17F7B33F588);
-            return ref _Handle.AsRef<bool>(_IsBoneSpaceOffsetOffset);
+            return ref _Handle.AsRef<bool>(_IsBoneSpaceOffsetOffset.Value);
         }
     }
-    private static nint _RotationOffsetOffset = -1;
+    internal static readonly LazySchema _RotationOffsetOffset = new(0xF44BB17FD70314A4);
 
     public ref QAngle RotationOffset
     {
         get
         {
-            if (_RotationOffsetOffset == -1) _RotationOffsetOffset = Schema.GetOffset(0xF44BB17FD70314A4);
-            return ref _Handle.AsRef<QAngle>(_RotationOffsetOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOffsetOffset.Value);
         }
     }
-    private static nint _TranslationOffsetOffset = -1;
+    internal static readonly LazySchema _TranslationOffsetOffset = new(0xF44BB17F1ABA9777);
 
     public ref Vector TranslationOffset
     {
         get
         {
-            if (_TranslationOffsetOffset == -1) _TranslationOffsetOffset = Schema.GetOffset(0xF44BB17F1ABA9777);
-            return ref _Handle.AsRef<Vector>(_TranslationOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_TranslationOffsetOffset.Value);
         }
     }
 

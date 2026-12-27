@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,135 +17,120 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
 {
     public ConstraintSoundInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _SamplerOffset = -1;
+    internal static readonly LazySchema _SamplerOffset = new(0x79068C49FCCD6193);
     private VelocitySamplerImpl? _SamplerInstance;
 
     public VelocitySampler Sampler
     {
         get
         {
-            if (_SamplerOffset == -1) _SamplerOffset = Schema.GetOffset(0x79068C49FCCD6193);
             var instance = _SamplerInstance ??= new VelocitySamplerImpl(0);
-            instance.DangerousSetHandle(_Handle + _SamplerOffset);
+            instance.DangerousSetHandle(_Handle + _SamplerOffset.Value);
             return instance;
         }
     }
-    private static nint _SoundProfileOffset = -1;
+    internal static readonly LazySchema _SoundProfileOffset = new(0x79068C49D9300921);
     private SimpleConstraintSoundProfileImpl? _SoundProfileInstance;
 
     public SimpleConstraintSoundProfile SoundProfile
     {
         get
         {
-            if (_SoundProfileOffset == -1) _SoundProfileOffset = Schema.GetOffset(0x79068C49D9300921);
             var instance = _SoundProfileInstance ??= new SimpleConstraintSoundProfileImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundProfileOffset);
+            instance.DangerousSetHandle(_Handle + _SoundProfileOffset.Value);
             return instance;
         }
     }
-    private static nint _ForwardAxisOffset = -1;
+    internal static readonly LazySchema _ForwardAxisOffset = new(0x79068C49DC95B25F);
 
     public ref Vector ForwardAxis
     {
         get
         {
-            if (_ForwardAxisOffset == -1) _ForwardAxisOffset = Schema.GetOffset(0x79068C49DC95B25F);
-            return ref _Handle.AsRef<Vector>(_ForwardAxisOffset);
+            return ref _Handle.AsRef<Vector>(_ForwardAxisOffset.Value);
         }
     }
-    private static nint _TravelSoundFwdOffset = -1;
+    internal static readonly LazySchema _TravelSoundFwdOffset = new(0x79068C497A65F069);
 
     public string TravelSoundFwd
     {
         get
         {
-            if (_TravelSoundFwdOffset == -1) _TravelSoundFwdOffset = Schema.GetOffset(0x79068C497A65F069);
-            return Schema.GetString(_Handle.Read<nint>(_TravelSoundFwdOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TravelSoundFwdOffset.Value));
         }
         set
         {
-            if (_TravelSoundFwdOffset == -1) _TravelSoundFwdOffset = Schema.GetOffset(0x79068C497A65F069);
-            Schema.SetString(_Handle, _TravelSoundFwdOffset, value);
+            Schema.SetString(_Handle, _TravelSoundFwdOffset.Value, value);
         }
     }
-    private static nint _TravelSoundBackOffset = -1;
+    internal static readonly LazySchema _TravelSoundBackOffset = new(0x79068C49506B73E3);
 
     public string TravelSoundBack
     {
         get
         {
-            if (_TravelSoundBackOffset == -1) _TravelSoundBackOffset = Schema.GetOffset(0x79068C49506B73E3);
-            return Schema.GetString(_Handle.Read<nint>(_TravelSoundBackOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TravelSoundBackOffset.Value));
         }
         set
         {
-            if (_TravelSoundBackOffset == -1) _TravelSoundBackOffset = Schema.GetOffset(0x79068C49506B73E3);
-            Schema.SetString(_Handle, _TravelSoundBackOffset, value);
+            Schema.SetString(_Handle, _TravelSoundBackOffset.Value, value);
         }
     }
-    private static nint _ReversalSoundSmallOffset = -1;
+    internal static readonly LazySchema _ReversalSoundSmallOffset = new(0x79068C4920E822CD);
 
     public string ReversalSoundSmall
     {
         get
         {
-            if (_ReversalSoundSmallOffset == -1) _ReversalSoundSmallOffset = Schema.GetOffset(0x79068C4920E822CD);
-            return Schema.GetString(_Handle.Read<nint>(_ReversalSoundSmallOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ReversalSoundSmallOffset.Value));
         }
         set
         {
-            if (_ReversalSoundSmallOffset == -1) _ReversalSoundSmallOffset = Schema.GetOffset(0x79068C4920E822CD);
-            Schema.SetString(_Handle, _ReversalSoundSmallOffset, value);
+            Schema.SetString(_Handle, _ReversalSoundSmallOffset.Value, value);
         }
     }
-    private static nint _ReversalSoundMediumOffset = -1;
+    internal static readonly LazySchema _ReversalSoundMediumOffset = new(0x79068C49B6EF1B25);
 
     public string ReversalSoundMedium
     {
         get
         {
-            if (_ReversalSoundMediumOffset == -1) _ReversalSoundMediumOffset = Schema.GetOffset(0x79068C49B6EF1B25);
-            return Schema.GetString(_Handle.Read<nint>(_ReversalSoundMediumOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ReversalSoundMediumOffset.Value));
         }
         set
         {
-            if (_ReversalSoundMediumOffset == -1) _ReversalSoundMediumOffset = Schema.GetOffset(0x79068C49B6EF1B25);
-            Schema.SetString(_Handle, _ReversalSoundMediumOffset, value);
+            Schema.SetString(_Handle, _ReversalSoundMediumOffset.Value, value);
         }
     }
-    private static nint _ReversalSoundLargeOffset = -1;
+    internal static readonly LazySchema _ReversalSoundLargeOffset = new(0x79068C493C3D3869);
 
     public string ReversalSoundLarge
     {
         get
         {
-            if (_ReversalSoundLargeOffset == -1) _ReversalSoundLargeOffset = Schema.GetOffset(0x79068C493C3D3869);
-            return Schema.GetString(_Handle.Read<nint>(_ReversalSoundLargeOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ReversalSoundLargeOffset.Value));
         }
         set
         {
-            if (_ReversalSoundLargeOffset == -1) _ReversalSoundLargeOffset = Schema.GetOffset(0x79068C493C3D3869);
-            Schema.SetString(_Handle, _ReversalSoundLargeOffset, value);
+            Schema.SetString(_Handle, _ReversalSoundLargeOffset.Value, value);
         }
     }
-    private static nint _PlayTravelSoundOffset = -1;
+    internal static readonly LazySchema _PlayTravelSoundOffset = new(0x79068C49FF3432DE);
 
     public ref bool PlayTravelSound
     {
         get
         {
-            if (_PlayTravelSoundOffset == -1) _PlayTravelSoundOffset = Schema.GetOffset(0x79068C49FF3432DE);
-            return ref _Handle.AsRef<bool>(_PlayTravelSoundOffset);
+            return ref _Handle.AsRef<bool>(_PlayTravelSoundOffset.Value);
         }
     }
-    private static nint _PlayReversalSoundOffset = -1;
+    internal static readonly LazySchema _PlayReversalSoundOffset = new(0x79068C4941EF4324);
 
     public ref bool PlayReversalSound
     {
         get
         {
-            if (_PlayReversalSoundOffset == -1) _PlayReversalSoundOffset = Schema.GetOffset(0x79068C4941EF4324);
-            return ref _Handle.AsRef<bool>(_PlayReversalSoundOffset);
+            return ref _Handle.AsRef<bool>(_PlayReversalSoundOffset.Value);
         }
     }
 

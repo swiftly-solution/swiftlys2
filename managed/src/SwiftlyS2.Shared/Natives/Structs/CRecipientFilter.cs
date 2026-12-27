@@ -1,5 +1,6 @@
 ﻿using System.Numerics;
 using System.Runtime.InteropServices;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Players;
 
 namespace SwiftlyS2.Shared.Natives;
@@ -184,7 +185,7 @@ internal static class CRecipientFilterVtable
         vtable[1] = (nint)(delegate* unmanaged< CRecipientFilter*, NetChannelBufType_t >)(&GetNetworkBufType);
         vtable[2] = (nint)(delegate* unmanaged< CRecipientFilter*, bool >)(&IsInitMessage);
         vtable[3] = (nint)(delegate* unmanaged< CRecipientFilter*, ulong* >)(&GetRecipients);
-        vtable[4] = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+        vtable[4] = RuntimeInfo.IsWindows
             ? (nint)(delegate* unmanaged< CRecipientFilter*, int*, int* >)(&GetPredictedSlotWindows)
             : (nint)(delegate* unmanaged< CRecipientFilter*, int >)(&GetPredictedSlotLinux);
     }

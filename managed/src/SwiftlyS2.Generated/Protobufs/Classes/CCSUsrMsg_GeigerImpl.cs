@@ -13,5 +13,5 @@ internal class CCSUsrMsg_GeigerImpl : NetMessage<CCSUsrMsg_Geiger>, CCSUsrMsg_Ge
     }
 
     public int Range
-    { get => Accessor.GetInt32("range"); set => Accessor.SetInt32("range", value); }
-}
+    { get => Accessor.GetInt32(1 /* range */); set => Accessor.SetInt32(1 /* range */, value); }
+}

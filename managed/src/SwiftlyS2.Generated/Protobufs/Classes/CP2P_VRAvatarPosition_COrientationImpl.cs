@@ -13,7 +13,7 @@ internal class CP2P_VRAvatarPosition_COrientationImpl : TypedProtobuf<CP2P_VRAva
     }
 
     public Vector Pos
-    { get => Accessor.GetVector("pos"); set => Accessor.SetVector("pos", value); }
+    { get => Accessor.GetVector(1 /* pos */); set => Accessor.SetVector(1 /* pos */, value); }
     public QAngle Ang
-    { get => Accessor.GetQAngle("ang"); set => Accessor.SetQAngle("ang", value); }
-}
+    { get => Accessor.GetQAngle(2 /* ang */); set => Accessor.SetQAngle(2 /* ang */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,56 @@ internal partial class CSosGroupActionSoundeventPrioritySchemaImpl : CSosGroupAc
 {
     public CSosGroupActionSoundeventPrioritySchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _PriorityValueOffset = -1;
+    internal static readonly LazySchema _PriorityValueOffset = new(0x1E84D860257F7BF6);
 
     public string PriorityValue
     {
         get
         {
-            if (_PriorityValueOffset == -1) _PriorityValueOffset = Schema.GetOffset(0x1E84D860257F7BF6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityValueOffset.Value));
         }
         set
         {
-            if (_PriorityValueOffset == -1) _PriorityValueOffset = Schema.GetOffset(0x1E84D860257F7BF6);
-            Schema.SetCUtlString(_Handle, _PriorityValueOffset, value);
+            Schema.SetCUtlString(_Handle, _PriorityValueOffset.Value, value);
         }
     }
-    private static nint _PriorityVolumeScalarOffset = -1;
+    internal static readonly LazySchema _PriorityVolumeScalarOffset = new(0x1E84D860F21824AF);
 
     public string PriorityVolumeScalar
     {
         get
         {
-            if (_PriorityVolumeScalarOffset == -1) _PriorityVolumeScalarOffset = Schema.GetOffset(0x1E84D860F21824AF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityVolumeScalarOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityVolumeScalarOffset.Value));
         }
         set
         {
-            if (_PriorityVolumeScalarOffset == -1) _PriorityVolumeScalarOffset = Schema.GetOffset(0x1E84D860F21824AF);
-            Schema.SetCUtlString(_Handle, _PriorityVolumeScalarOffset, value);
+            Schema.SetCUtlString(_Handle, _PriorityVolumeScalarOffset.Value, value);
         }
     }
-    private static nint _PriorityContributeButDontReadOffset = -1;
+    internal static readonly LazySchema _PriorityContributeButDontReadOffset = new(0x1E84D8608078C7B6);
 
     public string PriorityContributeButDontRead
     {
         get
         {
-            if (_PriorityContributeButDontReadOffset == -1) _PriorityContributeButDontReadOffset = Schema.GetOffset(0x1E84D8608078C7B6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityContributeButDontReadOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityContributeButDontReadOffset.Value));
         }
         set
         {
-            if (_PriorityContributeButDontReadOffset == -1) _PriorityContributeButDontReadOffset = Schema.GetOffset(0x1E84D8608078C7B6);
-            Schema.SetCUtlString(_Handle, _PriorityContributeButDontReadOffset, value);
+            Schema.SetCUtlString(_Handle, _PriorityContributeButDontReadOffset.Value, value);
         }
     }
-    private static nint _PriorityReadButDontContributeOffset = -1;
+    internal static readonly LazySchema _PriorityReadButDontContributeOffset = new(0x1E84D860112DDB84);
 
     public string PriorityReadButDontContribute
     {
         get
         {
-            if (_PriorityReadButDontContributeOffset == -1) _PriorityReadButDontContributeOffset = Schema.GetOffset(0x1E84D860112DDB84);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityReadButDontContributeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PriorityReadButDontContributeOffset.Value));
         }
         set
         {
-            if (_PriorityReadButDontContributeOffset == -1) _PriorityReadButDontContributeOffset = Schema.GetOffset(0x1E84D860112DDB84);
-            Schema.SetCUtlString(_Handle, _PriorityReadButDontContributeOffset, value);
+            Schema.SetCUtlString(_Handle, _PriorityReadButDontContributeOffset.Value, value);
         }
     }
 

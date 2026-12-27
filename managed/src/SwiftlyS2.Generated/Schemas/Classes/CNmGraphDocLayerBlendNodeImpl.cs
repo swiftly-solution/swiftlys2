@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocLayerBlendNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocLayerBlendNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OnlySampleBaseRootMotionOffset = -1;
+    internal static readonly LazySchema _OnlySampleBaseRootMotionOffset = new(0xACCC311929BC8CF2);
 
     public ref bool OnlySampleBaseRootMotion
     {
         get
         {
-            if (_OnlySampleBaseRootMotionOffset == -1) _OnlySampleBaseRootMotionOffset = Schema.GetOffset(0xACCC311929BC8CF2);
-            return ref _Handle.AsRef<bool>(_OnlySampleBaseRootMotionOffset);
+            return ref _Handle.AsRef<bool>(_OnlySampleBaseRootMotionOffset.Value);
         }
     }
 

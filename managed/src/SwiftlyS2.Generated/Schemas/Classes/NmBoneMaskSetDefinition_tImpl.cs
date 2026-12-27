@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class NmBoneMaskSetDefinition_tImpl : SchemaClass, NmBoneMaskSe
 {
     public NmBoneMaskSetDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xEA12116095066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xEA12116095066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _PrimaryWeightListOffset = -1;
+    internal static readonly LazySchema _PrimaryWeightListOffset = new(0xEA1211603AF7FF49);
     private CNmBoneWeightListImpl? _PrimaryWeightListInstance;
 
     public CNmBoneWeightList PrimaryWeightList
     {
         get
         {
-            if (_PrimaryWeightListOffset == -1) _PrimaryWeightListOffset = Schema.GetOffset(0xEA1211603AF7FF49);
             var instance = _PrimaryWeightListInstance ??= new CNmBoneWeightListImpl(0);
-            instance.DangerousSetHandle(_Handle + _PrimaryWeightListOffset);
+            instance.DangerousSetHandle(_Handle + _PrimaryWeightListOffset.Value);
             return instance;
         }
     }
-    private static nint _SecondaryWeightListsOffset = -1;
+    internal static readonly LazySchema _SecondaryWeightListsOffset = new(0xEA12116021DB2776);
 
     public ref CUtlLeanVector<CNmBoneWeightList, int> SecondaryWeightLists
     {
         get
         {
-            if (_SecondaryWeightListsOffset == -1) _SecondaryWeightListsOffset = Schema.GetOffset(0xEA12116021DB2776);
-            return ref _Handle.AsRef<CUtlLeanVector<CNmBoneWeightList, int>>(_SecondaryWeightListsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CNmBoneWeightList, int>>(_SecondaryWeightListsOffset.Value);
         }
     }
 

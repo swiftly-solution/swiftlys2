@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_FadeAndKillForTracersImpl : CParticleFunctionOperato
 {
     public C_OP_FadeAndKillForTracersImpl(nint handle) : base(handle) { }
 
-    private static nint _StartFadeInTimeOffset = -1;
+    internal static readonly LazySchema _StartFadeInTimeOffset = new(0x776267EF39639779);
 
     public ref float StartFadeInTime
     {
         get
         {
-            if (_StartFadeInTimeOffset == -1) _StartFadeInTimeOffset = Schema.GetOffset(0x776267EF39639779);
-            return ref _Handle.AsRef<float>(_StartFadeInTimeOffset);
+            return ref _Handle.AsRef<float>(_StartFadeInTimeOffset.Value);
         }
     }
-    private static nint _EndFadeInTimeOffset = -1;
+    internal static readonly LazySchema _EndFadeInTimeOffset = new(0x776267EF36A35C84);
 
     public ref float EndFadeInTime
     {
         get
         {
-            if (_EndFadeInTimeOffset == -1) _EndFadeInTimeOffset = Schema.GetOffset(0x776267EF36A35C84);
-            return ref _Handle.AsRef<float>(_EndFadeInTimeOffset);
+            return ref _Handle.AsRef<float>(_EndFadeInTimeOffset.Value);
         }
     }
-    private static nint _StartFadeOutTimeOffset = -1;
+    internal static readonly LazySchema _StartFadeOutTimeOffset = new(0x776267EF6ABCF324);
 
     public ref float StartFadeOutTime
     {
         get
         {
-            if (_StartFadeOutTimeOffset == -1) _StartFadeOutTimeOffset = Schema.GetOffset(0x776267EF6ABCF324);
-            return ref _Handle.AsRef<float>(_StartFadeOutTimeOffset);
+            return ref _Handle.AsRef<float>(_StartFadeOutTimeOffset.Value);
         }
     }
-    private static nint _EndFadeOutTimeOffset = -1;
+    internal static readonly LazySchema _EndFadeOutTimeOffset = new(0x776267EFFE87D7E7);
 
     public ref float EndFadeOutTime
     {
         get
         {
-            if (_EndFadeOutTimeOffset == -1) _EndFadeOutTimeOffset = Schema.GetOffset(0x776267EFFE87D7E7);
-            return ref _Handle.AsRef<float>(_EndFadeOutTimeOffset);
+            return ref _Handle.AsRef<float>(_EndFadeOutTimeOffset.Value);
         }
     }
-    private static nint _StartAlphaOffset = -1;
+    internal static readonly LazySchema _StartAlphaOffset = new(0x776267EF6A7A5D0B);
 
     public ref float StartAlpha
     {
         get
         {
-            if (_StartAlphaOffset == -1) _StartAlphaOffset = Schema.GetOffset(0x776267EF6A7A5D0B);
-            return ref _Handle.AsRef<float>(_StartAlphaOffset);
+            return ref _Handle.AsRef<float>(_StartAlphaOffset.Value);
         }
     }
-    private static nint _EndAlphaOffset = -1;
+    internal static readonly LazySchema _EndAlphaOffset = new(0x776267EF7A639CC0);
 
     public ref float EndAlpha
     {
         get
         {
-            if (_EndAlphaOffset == -1) _EndAlphaOffset = Schema.GetOffset(0x776267EF7A639CC0);
-            return ref _Handle.AsRef<float>(_EndAlphaOffset);
+            return ref _Handle.AsRef<float>(_EndAlphaOffset.Value);
         }
     }
 

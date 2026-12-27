@@ -13,9 +13,9 @@ internal class MLTickImpl : TypedProtobuf<MLTick>, MLTick
     }
 
     public int TickCount
-    { get => Accessor.GetInt32("tick_count"); set => Accessor.SetInt32("tick_count", value); }
+    { get => Accessor.GetInt32(1 /* tick_count */); set => Accessor.SetInt32(1 /* tick_count */, value); }
     public MLGameState State
-    { get => new MLGameStateImpl(NativeNetMessages.GetNestedMessage(Address, "state"), false); }
+    { get => new MLGameStateImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* state */), false); }
     public IProtobufRepeatedFieldSubMessageType<MLEvent> Events
-    { get => new ProtobufRepeatedFieldSubMessageType<MLEvent>(Accessor, "events"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<MLEvent>(Accessor, 3 /* events */); }
+}

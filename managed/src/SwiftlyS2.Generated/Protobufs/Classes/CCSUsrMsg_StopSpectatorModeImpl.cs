@@ -13,5 +13,5 @@ internal class CCSUsrMsg_StopSpectatorModeImpl : NetMessage<CCSUsrMsg_StopSpecta
     }
 
     public int Dummy
-    { get => Accessor.GetInt32("dummy"); set => Accessor.SetInt32("dummy", value); }
-}
+    { get => Accessor.GetInt32(1 /* dummy */); set => Accessor.SetInt32(1 /* dummy */, value); }
+}

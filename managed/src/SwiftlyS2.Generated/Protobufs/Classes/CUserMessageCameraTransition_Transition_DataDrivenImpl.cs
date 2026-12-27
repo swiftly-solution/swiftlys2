@@ -13,9 +13,9 @@ internal class CUserMessageCameraTransition_Transition_DataDrivenImpl : TypedPro
     }
 
     public string Filename
-    { get => Accessor.GetString("filename"); set => Accessor.SetString("filename", value); }
+    { get => Accessor.GetString(1 /* filename */); set => Accessor.SetString(1 /* filename */, value); }
     public int AttachEntIndex
-    { get => Accessor.GetInt32("attach_ent_index"); set => Accessor.SetInt32("attach_ent_index", value); }
+    { get => Accessor.GetInt32(2 /* attach_ent_index */); set => Accessor.SetInt32(2 /* attach_ent_index */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
-}
+    { get => Accessor.GetFloat(3 /* duration */); set => Accessor.SetFloat(3 /* duration */, value); }
+}

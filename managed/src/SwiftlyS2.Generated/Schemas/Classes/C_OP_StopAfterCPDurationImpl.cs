@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_OP_StopAfterCPDurationImpl : CParticleFunctionPreEmissi
 {
     public C_OP_StopAfterCPDurationImpl(nint handle) : base(handle) { }
 
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0xFC2AFAC6BC5E3BAB);
     private CParticleCollectionFloatInputImpl? _DurationInstance;
 
     public CParticleCollectionFloatInput Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0xFC2AFAC6BC5E3BAB);
             var instance = _DurationInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DurationOffset);
+            instance.DangerousSetHandle(_Handle + _DurationOffset.Value);
             return instance;
         }
     }
-    private static nint _DestroyImmediatelyOffset = -1;
+    internal static readonly LazySchema _DestroyImmediatelyOffset = new(0xFC2AFAC675F43101);
 
     public ref bool DestroyImmediately
     {
         get
         {
-            if (_DestroyImmediatelyOffset == -1) _DestroyImmediatelyOffset = Schema.GetOffset(0xFC2AFAC675F43101);
-            return ref _Handle.AsRef<bool>(_DestroyImmediatelyOffset);
+            return ref _Handle.AsRef<bool>(_DestroyImmediatelyOffset.Value);
         }
     }
-    private static nint _PlayEndCapOffset = -1;
+    internal static readonly LazySchema _PlayEndCapOffset = new(0xFC2AFAC6A7AB4A38);
 
     public ref bool PlayEndCap
     {
         get
         {
-            if (_PlayEndCapOffset == -1) _PlayEndCapOffset = Schema.GetOffset(0xFC2AFAC6A7AB4A38);
-            return ref _Handle.AsRef<bool>(_PlayEndCapOffset);
+            return ref _Handle.AsRef<bool>(_PlayEndCapOffset.Value);
         }
     }
 

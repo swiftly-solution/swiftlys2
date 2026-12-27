@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CEnumAnimParameterImpl : CConcreteAnimParameterImpl, CEnu
 {
     public CEnumAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0xCCD4BF1DBBE0341F);
 
     public ref byte DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xCCD4BF1DBBE0341F);
-            return ref _Handle.AsRef<byte>(_DefaultValueOffset);
+            return ref _Handle.AsRef<byte>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _EnumOptionsOffset = -1;
+    internal static readonly LazySchema _EnumOptionsOffset = new(0xCCD4BF1D5A08D71E);
 
     public ref CUtlVector<CUtlString> EnumOptions
     {
         get
         {
-            if (_EnumOptionsOffset == -1) _EnumOptionsOffset = Schema.GetOffset(0xCCD4BF1D5A08D71E);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_EnumOptionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_EnumOptionsOffset.Value);
         }
     }
-    private static nint _EnumReferencedOffset = -1;
+    internal static readonly LazySchema _EnumReferencedOffset = new(0xCCD4BF1D5C66779B);
 
     public ref CUtlVector<ulong> EnumReferenced
     {
         get
         {
-            if (_EnumReferencedOffset == -1) _EnumReferencedOffset = Schema.GetOffset(0xCCD4BF1D5C66779B);
-            return ref _Handle.AsRef<CUtlVector<ulong>>(_EnumReferencedOffset);
+            return ref _Handle.AsRef<CUtlVector<ulong>>(_EnumReferencedOffset.Value);
         }
     }
 

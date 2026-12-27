@@ -13,5 +13,5 @@ internal class CMsgRecurringMissionSchemaImpl : TypedProtobuf<CMsgRecurringMissi
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgRecurringMissionSchema_MissionTemplateList> Missions
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgRecurringMissionSchema_MissionTemplateList>(Accessor, "missions"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgRecurringMissionSchema_MissionTemplateList>(Accessor, 1 /* missions */); }
+}

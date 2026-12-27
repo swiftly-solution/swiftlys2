@@ -13,9 +13,9 @@ internal class CUserMsg_ParticleManager_ChangeControlPointAttachmentImpl : Typed
     }
 
     public int AttachmentOld
-    { get => Accessor.GetInt32("attachment_old"); set => Accessor.SetInt32("attachment_old", value); }
+    { get => Accessor.GetInt32(1 /* attachment_old */); set => Accessor.SetInt32(1 /* attachment_old */, value); }
     public int AttachmentNew
-    { get => Accessor.GetInt32("attachment_new"); set => Accessor.SetInt32("attachment_new", value); }
+    { get => Accessor.GetInt32(2 /* attachment_new */); set => Accessor.SetInt32(2 /* attachment_new */, value); }
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
-}
+    { get => Accessor.GetUInt32(3 /* entity_handle */); set => Accessor.SetUInt32(3 /* entity_handle */, value); }
+}

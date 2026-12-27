@@ -1,4 +1,5 @@
 using SwiftlyS2.Core.EntitySystem;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.SchemaDefinitions;
 using SwiftlyS2.Shared.Trace;
 using System.Runtime.InteropServices;
@@ -8,8 +9,6 @@ namespace SwiftlyS2.Shared.Natives;
 [StructLayout(LayoutKind.Explicit, Pack = 8, Size = 72)]
 public struct CTraceFilter
 {
-    private static bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-
     [FieldOffset(0x0)] private nint _pVTable;
     [FieldOffset(0x8)] public RnQueryShapeAttr_t QueryShapeAttributes;
 
@@ -36,7 +35,7 @@ public struct CTraceFilter
     {
         _pVTable = CTraceFilterVTable.pCTraceFilterCustomHitFunctionCall;
 
-        if (!IsWindows)
+        if (!RuntimeInfo.IsWindows)
         {
             _IterateEntitiesLinux = IterateEntities;
         }
@@ -111,7 +110,7 @@ internal static class CTraceFilterVTable
 
     static unsafe CTraceFilterVTable()
     {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        if (RuntimeInfo.IsWindows)
         {
             pCTraceFilterVTable = Marshal.AllocHGlobal(sizeof(nint) * 2);
             Span<nint> vtable = new((void*)pCTraceFilterVTable, 2);

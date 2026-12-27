@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_MultimeterImpl : CBaseAnimGraphImpl, C_Multimeter
 {
     public C_MultimeterImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetC4Offset = -1;
+    internal static readonly LazySchema _TargetC4Offset = new(0x4DE5F6818574BDFD);
 
     public ref CHandle<C_PlantedC4> TargetC4
     {
         get
         {
-            if (_TargetC4Offset == -1) _TargetC4Offset = Schema.GetOffset(0x4DE5F6818574BDFD);
-            return ref _Handle.AsRef<CHandle<C_PlantedC4>>(_TargetC4Offset);
+            return ref _Handle.AsRef<CHandle<C_PlantedC4>>(_TargetC4Offset.Value);
         }
     }
 

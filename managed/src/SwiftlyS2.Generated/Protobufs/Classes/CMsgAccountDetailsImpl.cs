@@ -13,39 +13,39 @@ internal class CMsgAccountDetailsImpl : TypedProtobuf<CMsgAccountDetails>, CMsgA
     }
 
     public bool Valid
-    { get => Accessor.GetBool("valid"); set => Accessor.SetBool("valid", value); }
+    { get => Accessor.GetBool(1 /* valid */); set => Accessor.SetBool(1 /* valid */, value); }
     public string AccountName
-    { get => Accessor.GetString("account_name"); set => Accessor.SetString("account_name", value); }
+    { get => Accessor.GetString(2 /* account_name */); set => Accessor.SetString(2 /* account_name */, value); }
     public bool PublicProfile
-    { get => Accessor.GetBool("public_profile"); set => Accessor.SetBool("public_profile", value); }
+    { get => Accessor.GetBool(4 /* public_profile */); set => Accessor.SetBool(4 /* public_profile */, value); }
     public bool PublicInventory
-    { get => Accessor.GetBool("public_inventory"); set => Accessor.SetBool("public_inventory", value); }
+    { get => Accessor.GetBool(5 /* public_inventory */); set => Accessor.SetBool(5 /* public_inventory */, value); }
     public bool VacBanned
-    { get => Accessor.GetBool("vac_banned"); set => Accessor.SetBool("vac_banned", value); }
+    { get => Accessor.GetBool(6 /* vac_banned */); set => Accessor.SetBool(6 /* vac_banned */, value); }
     public bool CyberCafe
-    { get => Accessor.GetBool("cyber_cafe"); set => Accessor.SetBool("cyber_cafe", value); }
+    { get => Accessor.GetBool(7 /* cyber_cafe */); set => Accessor.SetBool(7 /* cyber_cafe */, value); }
     public bool SchoolAccount
-    { get => Accessor.GetBool("school_account"); set => Accessor.SetBool("school_account", value); }
+    { get => Accessor.GetBool(8 /* school_account */); set => Accessor.SetBool(8 /* school_account */, value); }
     public bool FreeTrialAccount
-    { get => Accessor.GetBool("free_trial_account"); set => Accessor.SetBool("free_trial_account", value); }
+    { get => Accessor.GetBool(9 /* free_trial_account */); set => Accessor.SetBool(9 /* free_trial_account */, value); }
     public bool Subscribed
-    { get => Accessor.GetBool("subscribed"); set => Accessor.SetBool("subscribed", value); }
+    { get => Accessor.GetBool(10 /* subscribed */); set => Accessor.SetBool(10 /* subscribed */, value); }
     public bool LowViolence
-    { get => Accessor.GetBool("low_violence"); set => Accessor.SetBool("low_violence", value); }
+    { get => Accessor.GetBool(11 /* low_violence */); set => Accessor.SetBool(11 /* low_violence */, value); }
     public bool Limited
-    { get => Accessor.GetBool("limited"); set => Accessor.SetBool("limited", value); }
+    { get => Accessor.GetBool(12 /* limited */); set => Accessor.SetBool(12 /* limited */, value); }
     public bool Trusted
-    { get => Accessor.GetBool("trusted"); set => Accessor.SetBool("trusted", value); }
+    { get => Accessor.GetBool(13 /* trusted */); set => Accessor.SetBool(13 /* trusted */, value); }
     public uint Package
-    { get => Accessor.GetUInt32("package"); set => Accessor.SetUInt32("package", value); }
+    { get => Accessor.GetUInt32(14 /* package */); set => Accessor.SetUInt32(14 /* package */, value); }
     public uint TimeCached
-    { get => Accessor.GetUInt32("time_cached"); set => Accessor.SetUInt32("time_cached", value); }
+    { get => Accessor.GetUInt32(15 /* time_cached */); set => Accessor.SetUInt32(15 /* time_cached */, value); }
     public bool AccountLocked
-    { get => Accessor.GetBool("account_locked"); set => Accessor.SetBool("account_locked", value); }
+    { get => Accessor.GetBool(16 /* account_locked */); set => Accessor.SetBool(16 /* account_locked */, value); }
     public bool CommunityBanned
-    { get => Accessor.GetBool("community_banned"); set => Accessor.SetBool("community_banned", value); }
+    { get => Accessor.GetBool(17 /* community_banned */); set => Accessor.SetBool(17 /* community_banned */, value); }
     public bool TradeBanned
-    { get => Accessor.GetBool("trade_banned"); set => Accessor.SetBool("trade_banned", value); }
+    { get => Accessor.GetBool(18 /* trade_banned */); set => Accessor.SetBool(18 /* trade_banned */, value); }
     public bool EligibleForCommunityMarket
-    { get => Accessor.GetBool("eligible_for_community_market"); set => Accessor.SetBool("eligible_for_community_market", value); }
-}
+    { get => Accessor.GetBool(19 /* eligible_for_community_market */); set => Accessor.SetBool(19 /* eligible_for_community_market */, value); }
+}

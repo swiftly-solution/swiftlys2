@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class CMixSubgraphSwitchImpl : CMixPropertyBaseImpl, CMixSubgra
 {
     public CMixSubgraphSwitchImpl(nint handle) : base(handle) { }
 
-    private static nint _UseDetailedPlugNamesOffset = -1;
+    internal static readonly LazySchema _UseDetailedPlugNamesOffset = new(0x9850E2BE84204EB0);
 
     public ref bool UseDetailedPlugNames
     {
         get
         {
-            if (_UseDetailedPlugNamesOffset == -1) _UseDetailedPlugNamesOffset = Schema.GetOffset(0x9850E2BE84204EB0);
-            return ref _Handle.AsRef<bool>(_UseDetailedPlugNamesOffset);
+            return ref _Handle.AsRef<bool>(_UseDetailedPlugNamesOffset.Value);
         }
     }
-    private static nint _DefaultSubgraphOffset = -1;
+    internal static readonly LazySchema _DefaultSubgraphOffset = new(0x9850E2BE2E31D900);
     private CSelectableSubgraphImpl? _DefaultSubgraphInstance;
 
     public CSelectableSubgraph DefaultSubgraph
     {
         get
         {
-            if (_DefaultSubgraphOffset == -1) _DefaultSubgraphOffset = Schema.GetOffset(0x9850E2BE2E31D900);
             var instance = _DefaultSubgraphInstance ??= new CSelectableSubgraphImpl(0);
-            instance.DangerousSetHandle(_Handle + _DefaultSubgraphOffset);
+            instance.DangerousSetHandle(_Handle + _DefaultSubgraphOffset.Value);
             return instance;
         }
     }
-    private static nint _InterpolationModeOffset = -1;
+    internal static readonly LazySchema _InterpolationModeOffset = new(0x9850E2BE4F5C8CAA);
 
     public ref VMixSubgraphSwitchInterpolationType_t InterpolationMode
     {
         get
         {
-            if (_InterpolationModeOffset == -1) _InterpolationModeOffset = Schema.GetOffset(0x9850E2BE4F5C8CAA);
-            return ref _Handle.AsRef<VMixSubgraphSwitchInterpolationType_t>(_InterpolationModeOffset);
+            return ref _Handle.AsRef<VMixSubgraphSwitchInterpolationType_t>(_InterpolationModeOffset.Value);
         }
     }
-    private static nint _OnlyTailsOnFadeOutOffset = -1;
+    internal static readonly LazySchema _OnlyTailsOnFadeOutOffset = new(0x9850E2BE1CE7CEF7);
 
     public ref bool OnlyTailsOnFadeOut
     {
         get
         {
-            if (_OnlyTailsOnFadeOutOffset == -1) _OnlyTailsOnFadeOutOffset = Schema.GetOffset(0x9850E2BE1CE7CEF7);
-            return ref _Handle.AsRef<bool>(_OnlyTailsOnFadeOutOffset);
+            return ref _Handle.AsRef<bool>(_OnlyTailsOnFadeOutOffset.Value);
         }
     }
-    private static nint _TransitionTimeOffset = -1;
+    internal static readonly LazySchema _TransitionTimeOffset = new(0x9850E2BE40DADD99);
 
     public ref float TransitionTime
     {
         get
         {
-            if (_TransitionTimeOffset == -1) _TransitionTimeOffset = Schema.GetOffset(0x9850E2BE40DADD99);
-            return ref _Handle.AsRef<float>(_TransitionTimeOffset);
+            return ref _Handle.AsRef<float>(_TransitionTimeOffset.Value);
         }
     }
-    private static nint _ChannelsOffset = -1;
+    internal static readonly LazySchema _ChannelsOffset = new(0x9850E2BE4D304B71);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0x9850E2BE4D304B71);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _SubgraphsOffset = -1;
+    internal static readonly LazySchema _SubgraphsOffset = new(0x9850E2BE9166DECC);
 
     public ref CUtlVector<CSelectableSubgraph> Subgraphs
     {
         get
         {
-            if (_SubgraphsOffset == -1) _SubgraphsOffset = Schema.GetOffset(0x9850E2BE9166DECC);
-            return ref _Handle.AsRef<CUtlVector<CSelectableSubgraph>>(_SubgraphsOffset);
+            return ref _Handle.AsRef<CUtlVector<CSelectableSubgraph>>(_SubgraphsOffset.Value);
         }
     }
 

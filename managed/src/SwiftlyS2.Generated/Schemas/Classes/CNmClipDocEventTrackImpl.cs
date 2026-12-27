@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CNmClipDocEventTrackImpl : SchemaClass, CNmClipDocEventTr
 {
     public CNmClipDocEventTrackImpl(nint handle) : base(handle) { }
 
-    private static nint _EventsOffset = -1;
+    internal static readonly LazySchema _EventsOffset = new(0xCB9358966ED4D924);
 
     public ref CUtlVector<PointerTo<CNmClipDocEvent>> Events
     {
         get
         {
-            if (_EventsOffset == -1) _EventsOffset = Schema.GetOffset(0xCB9358966ED4D924);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CNmClipDocEvent>>>(_EventsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CNmClipDocEvent>>>(_EventsOffset.Value);
         }
     }
-    private static nint _EventClassNameOffset = -1;
+    internal static readonly LazySchema _EventClassNameOffset = new(0xCB935896BD9C8BDA);
 
     public string EventClassName
     {
         get
         {
-            if (_EventClassNameOffset == -1) _EventClassNameOffset = Schema.GetOffset(0xCB935896BD9C8BDA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EventClassNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EventClassNameOffset.Value));
         }
         set
         {
-            if (_EventClassNameOffset == -1) _EventClassNameOffset = Schema.GetOffset(0xCB935896BD9C8BDA);
-            Schema.SetCUtlString(_Handle, _EventClassNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EventClassNameOffset.Value, value);
         }
     }
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0xCB9358960F04B4ED);
 
     public ref CNmClipDocEventTrack__Type_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xCB9358960F04B4ED);
-            return ref _Handle.AsRef<CNmClipDocEventTrack__Type_t>(_TypeOffset);
+            return ref _Handle.AsRef<CNmClipDocEventTrack__Type_t>(_TypeOffset.Value);
         }
     }
-    private static nint _IsSyncTrackOffset = -1;
+    internal static readonly LazySchema _IsSyncTrackOffset = new(0xCB935896CF1AE879);
 
     public ref bool IsSyncTrack
     {
         get
         {
-            if (_IsSyncTrackOffset == -1) _IsSyncTrackOffset = Schema.GetOffset(0xCB935896CF1AE879);
-            return ref _Handle.AsRef<bool>(_IsSyncTrackOffset);
+            return ref _Handle.AsRef<bool>(_IsSyncTrackOffset.Value);
         }
     }
-    private static nint _IsDisabledOffset = -1;
+    internal static readonly LazySchema _IsDisabledOffset = new(0xCB9358961816F6B5);
 
     public ref bool IsDisabled
     {
         get
         {
-            if (_IsDisabledOffset == -1) _IsDisabledOffset = Schema.GetOffset(0xCB9358961816F6B5);
-            return ref _Handle.AsRef<bool>(_IsDisabledOffset);
+            return ref _Handle.AsRef<bool>(_IsDisabledOffset.Value);
         }
     }
 

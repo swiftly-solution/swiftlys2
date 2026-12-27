@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,32 +17,29 @@ internal partial class CTestPulseIO__EntityNameStringArgs_tImpl : SchemaClass, C
 {
     public CTestPulseIO__EntityNameStringArgs_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameAOffset = -1;
+    internal static readonly LazySchema _NameAOffset = new(0xD922F2E0F8E58DE5);
     private SchemaUntypedField? _NameAInstance;
 
     public SchemaUntypedField NameA
     {
         get
         {
-            if (_NameAOffset == -1) _NameAOffset = Schema.GetOffset(0xD922F2E0F8E58DE5);
             var instance = _NameAInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NameAOffset);
+            instance.DangerousSetHandle(_Handle + _NameAOffset.Value);
             return instance;
         }
     }
-    private static nint _StrValueBOffset = -1;
+    internal static readonly LazySchema _StrValueBOffset = new(0xD922F2E08F89A299);
 
     public string StrValueB
     {
         get
         {
-            if (_StrValueBOffset == -1) _StrValueBOffset = Schema.GetOffset(0xD922F2E08F89A299);
-            return Schema.GetString(_Handle.Read<nint>(_StrValueBOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrValueBOffset.Value));
         }
         set
         {
-            if (_StrValueBOffset == -1) _StrValueBOffset = Schema.GetOffset(0xD922F2E08F89A299);
-            Schema.SetString(_Handle, _StrValueBOffset, value);
+            Schema.SetString(_Handle, _StrValueBOffset.Value, value);
         }
     }
 

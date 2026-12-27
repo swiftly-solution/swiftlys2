@@ -13,9 +13,9 @@ internal class CMsgSerializedSOCache_TypeCacheImpl : TypedProtobuf<CMsgSerialize
     }
 
     public uint Type
-    { get => Accessor.GetUInt32("type"); set => Accessor.SetUInt32("type", value); }
+    { get => Accessor.GetUInt32(1 /* type */); set => Accessor.SetUInt32(1 /* type */, value); }
     public IProtobufRepeatedFieldValueType<byte[]> Objects
-    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, "objects"); }
+    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* objects */); }
     public uint ServiceId
-    { get => Accessor.GetUInt32("service_id"); set => Accessor.SetUInt32("service_id", value); }
-}
+    { get => Accessor.GetUInt32(3 /* service_id */); set => Accessor.SetUInt32(3 /* service_id */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CSosGroupActionSoundeventCountSchemaImpl : CSosGroupActio
 {
     public CSosGroupActionSoundeventCountSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _ExcludeStoppedSoundsOffset = -1;
+    internal static readonly LazySchema _ExcludeStoppedSoundsOffset = new(0x6A0D82691BDF6FB6);
 
     public ref bool ExcludeStoppedSounds
     {
         get
         {
-            if (_ExcludeStoppedSoundsOffset == -1) _ExcludeStoppedSoundsOffset = Schema.GetOffset(0x6A0D82691BDF6FB6);
-            return ref _Handle.AsRef<bool>(_ExcludeStoppedSoundsOffset);
+            return ref _Handle.AsRef<bool>(_ExcludeStoppedSoundsOffset.Value);
         }
     }
-    private static nint _StrCountKeyNameOffset = -1;
+    internal static readonly LazySchema _StrCountKeyNameOffset = new(0x6A0D8269463A7AA5);
 
     public string StrCountKeyName
     {
         get
         {
-            if (_StrCountKeyNameOffset == -1) _StrCountKeyNameOffset = Schema.GetOffset(0x6A0D8269463A7AA5);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCountKeyNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrCountKeyNameOffset.Value));
         }
         set
         {
-            if (_StrCountKeyNameOffset == -1) _StrCountKeyNameOffset = Schema.GetOffset(0x6A0D8269463A7AA5);
-            Schema.SetCUtlString(_Handle, _StrCountKeyNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrCountKeyNameOffset.Value, value);
         }
     }
 

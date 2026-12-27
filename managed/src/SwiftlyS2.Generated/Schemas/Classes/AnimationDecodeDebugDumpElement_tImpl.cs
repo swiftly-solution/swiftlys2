@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,62 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
 {
     public AnimationDecodeDebugDumpElement_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityIndexOffset = -1;
+    internal static readonly LazySchema _EntityIndexOffset = new(0x4CAFE8F7BDB9BC5A);
 
     public ref int EntityIndex
     {
         get
         {
-            if (_EntityIndexOffset == -1) _EntityIndexOffset = Schema.GetOffset(0x4CAFE8F7BDB9BC5A);
-            return ref _Handle.AsRef<int>(_EntityIndexOffset);
+            return ref _Handle.AsRef<int>(_EntityIndexOffset.Value);
         }
     }
-    private static nint _ModelNameOffset = -1;
+    internal static readonly LazySchema _ModelNameOffset = new(0x4CAFE8F75D35B6E1);
 
     public string ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x4CAFE8F75D35B6E1);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset.Value));
         }
         set
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x4CAFE8F75D35B6E1);
-            Schema.SetCUtlString(_Handle, _ModelNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static nint _PoseParamsOffset = -1;
+    internal static readonly LazySchema _PoseParamsOffset = new(0x4CAFE8F7B4A27762);
 
     public ref CUtlVector<CUtlString> PoseParams
     {
         get
         {
-            if (_PoseParamsOffset == -1) _PoseParamsOffset = Schema.GetOffset(0x4CAFE8F7B4A27762);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PoseParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PoseParamsOffset.Value);
         }
     }
-    private static nint _DecodeOpsOffset = -1;
+    internal static readonly LazySchema _DecodeOpsOffset = new(0x4CAFE8F7D39502F9);
 
     public ref CUtlVector<CUtlString> DecodeOps
     {
         get
         {
-            if (_DecodeOpsOffset == -1) _DecodeOpsOffset = Schema.GetOffset(0x4CAFE8F7D39502F9);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DecodeOpsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DecodeOpsOffset.Value);
         }
     }
-    private static nint _InternalOpsOffset = -1;
+    internal static readonly LazySchema _InternalOpsOffset = new(0x4CAFE8F775823E0C);
 
     public ref CUtlVector<CUtlString> InternalOps
     {
         get
         {
-            if (_InternalOpsOffset == -1) _InternalOpsOffset = Schema.GetOffset(0x4CAFE8F775823E0C);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InternalOpsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InternalOpsOffset.Value);
         }
     }
-    private static nint _DecodedAnimsOffset = -1;
+    internal static readonly LazySchema _DecodedAnimsOffset = new(0x4CAFE8F7B20FFAAD);
 
     public ref CUtlVector<CUtlString> DecodedAnims
     {
         get
         {
-            if (_DecodedAnimsOffset == -1) _DecodedAnimsOffset = Schema.GetOffset(0x4CAFE8F7B20FFAAD);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DecodedAnimsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DecodedAnimsOffset.Value);
         }
     }
 

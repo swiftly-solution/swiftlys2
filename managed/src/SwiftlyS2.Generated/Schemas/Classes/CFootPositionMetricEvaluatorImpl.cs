@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFootPositionMetricEvaluatorImpl : CMotionMetricEvaluator
 {
     public CFootPositionMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _FootIndicesOffset = -1;
+    internal static readonly LazySchema _FootIndicesOffset = new(0x67E807C64C840316);
 
     public ref CUtlVector<int> FootIndices
     {
         get
         {
-            if (_FootIndicesOffset == -1) _FootIndicesOffset = Schema.GetOffset(0x67E807C64C840316);
-            return ref _Handle.AsRef<CUtlVector<int>>(_FootIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_FootIndicesOffset.Value);
         }
     }
-    private static nint _IgnoreSlopeOffset = -1;
+    internal static readonly LazySchema _IgnoreSlopeOffset = new(0x67E807C6541E43F2);
 
     public ref bool IgnoreSlope
     {
         get
         {
-            if (_IgnoreSlopeOffset == -1) _IgnoreSlopeOffset = Schema.GetOffset(0x67E807C6541E43F2);
-            return ref _Handle.AsRef<bool>(_IgnoreSlopeOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreSlopeOffset.Value);
         }
     }
 

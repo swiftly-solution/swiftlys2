@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_OP_RenderScreenVelocityRotateImpl : CParticleFunctionRe
 {
     public C_OP_RenderScreenVelocityRotateImpl(nint handle) : base(handle) { }
 
-    private static nint _RotateRateDegreesOffset = -1;
+    internal static readonly LazySchema _RotateRateDegreesOffset = new(0x6288600D11A21BC7);
 
     public ref float RotateRateDegrees
     {
         get
         {
-            if (_RotateRateDegreesOffset == -1) _RotateRateDegreesOffset = Schema.GetOffset(0x6288600D11A21BC7);
-            return ref _Handle.AsRef<float>(_RotateRateDegreesOffset);
+            return ref _Handle.AsRef<float>(_RotateRateDegreesOffset.Value);
         }
     }
-    private static nint _ForwardDegreesOffset = -1;
+    internal static readonly LazySchema _ForwardDegreesOffset = new(0x6288600D44D44C45);
 
     public ref float ForwardDegrees
     {
         get
         {
-            if (_ForwardDegreesOffset == -1) _ForwardDegreesOffset = Schema.GetOffset(0x6288600D44D44C45);
-            return ref _Handle.AsRef<float>(_ForwardDegreesOffset);
+            return ref _Handle.AsRef<float>(_ForwardDegreesOffset.Value);
         }
     }
 

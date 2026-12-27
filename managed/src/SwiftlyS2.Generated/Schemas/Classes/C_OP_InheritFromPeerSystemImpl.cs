@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class C_OP_InheritFromPeerSystemImpl : CParticleFunctionOperato
 {
     public C_OP_InheritFromPeerSystemImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0x8105C85DE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x8105C85DE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldInputOffset = -1;
+    internal static readonly LazySchema _FieldInputOffset = new(0x8105C85DAE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
     {
         get
         {
-            if (_FieldInputOffset == -1) _FieldInputOffset = Schema.GetOffset(0x8105C85DAE775669);
             var instance = _FieldInputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldInputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldInputOffset.Value);
             return instance;
         }
     }
-    private static nint _IncrementOffset = -1;
+    internal static readonly LazySchema _IncrementOffset = new(0x8105C85D2359F182);
 
     public ref int Increment
     {
         get
         {
-            if (_IncrementOffset == -1) _IncrementOffset = Schema.GetOffset(0x8105C85D2359F182);
-            return ref _Handle.AsRef<int>(_IncrementOffset);
+            return ref _Handle.AsRef<int>(_IncrementOffset.Value);
         }
     }
-    private static nint _GroupIDOffset = -1;
+    internal static readonly LazySchema _GroupIDOffset = new(0x8105C85D3BB05135);
 
     public ref int GroupID
     {
         get
         {
-            if (_GroupIDOffset == -1) _GroupIDOffset = Schema.GetOffset(0x8105C85D3BB05135);
-            return ref _Handle.AsRef<int>(_GroupIDOffset);
+            return ref _Handle.AsRef<int>(_GroupIDOffset.Value);
         }
     }
 

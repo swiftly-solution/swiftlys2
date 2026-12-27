@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class C_OP_RampScalarLinearSimpleImpl : CParticleFunctionOperat
 {
     public C_OP_RampScalarLinearSimpleImpl(nint handle) : base(handle) { }
 
-    private static nint _RateOffset = -1;
+    internal static readonly LazySchema _RateOffset = new(0xCD04073EEC3280E7);
 
     public ref float Rate
     {
         get
         {
-            if (_RateOffset == -1) _RateOffset = Schema.GetOffset(0xCD04073EEC3280E7);
-            return ref _Handle.AsRef<float>(_RateOffset);
+            return ref _Handle.AsRef<float>(_RateOffset.Value);
         }
     }
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0xCD04073E67FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xCD04073E67FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _EndTimeOffset = -1;
+    internal static readonly LazySchema _EndTimeOffset = new(0xCD04073E2041DF9D);
 
     public ref float EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0xCD04073E2041DF9D);
-            return ref _Handle.AsRef<float>(_EndTimeOffset);
+            return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static nint _FieldOffset = -1;
+    internal static readonly LazySchema _FieldOffset = new(0xCD04073EC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
     {
         get
         {
-            if (_FieldOffset == -1) _FieldOffset = Schema.GetOffset(0xCD04073EC257B93B);
             var instance = _FieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOffset.Value);
             return instance;
         }
     }

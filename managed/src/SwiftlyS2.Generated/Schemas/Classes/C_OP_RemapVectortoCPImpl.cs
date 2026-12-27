@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_OP_RemapVectortoCPImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_RemapVectortoCPImpl(nint handle) : base(handle) { }
 
-    private static nint _OutControlPointNumberOffset = -1;
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0xADC661D7D021D73F);
 
     public ref int OutControlPointNumber
     {
         get
         {
-            if (_OutControlPointNumberOffset == -1) _OutControlPointNumberOffset = Schema.GetOffset(0xADC661D7D021D73F);
-            return ref _Handle.AsRef<int>(_OutControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static nint _FieldInputOffset = -1;
+    internal static readonly LazySchema _FieldInputOffset = new(0xADC661D7AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
     {
         get
         {
-            if (_FieldInputOffset == -1) _FieldInputOffset = Schema.GetOffset(0xADC661D7AE775669);
             var instance = _FieldInputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldInputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldInputOffset.Value);
             return instance;
         }
     }
-    private static nint _ParticleNumberOffset = -1;
+    internal static readonly LazySchema _ParticleNumberOffset = new(0xADC661D712F26402);
 
     public ref int ParticleNumber
     {
         get
         {
-            if (_ParticleNumberOffset == -1) _ParticleNumberOffset = Schema.GetOffset(0xADC661D712F26402);
-            return ref _Handle.AsRef<int>(_ParticleNumberOffset);
+            return ref _Handle.AsRef<int>(_ParticleNumberOffset.Value);
         }
     }
 

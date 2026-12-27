@@ -18,11 +18,11 @@ internal class EventVotePassedImpl : GameEvent<EventVotePassed>, EventVotePassed
     }
 
     public string Details
-    { get => Accessor.GetString("details"); set => Accessor.SetString("details", value); }
+    { get => Accessor.GetString(0x6E879537u /* details */); set => Accessor.SetString(0x6E879537u /* details */, value); }
 
     public string Param1
-    { get => Accessor.GetString("param1"); set => Accessor.SetString("param1", value); }
+    { get => Accessor.GetString(0x56D08E99u /* param1 */); set => Accessor.SetString(0x56D08E99u /* param1 */, value); }
 
     public byte Team
-    { get => (byte)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (byte)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 }

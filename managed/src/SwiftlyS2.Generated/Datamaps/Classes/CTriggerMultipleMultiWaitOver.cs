@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerMultipleMultiWaitOver()
     {
-        CTriggerMultipleMultiWaitOverHookGuid = CTriggerMultipleMultiWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerMultipleMultiWaitOverPipeline(a1, () => next()(a1)));
+        CTriggerMultipleMultiWaitOverHookGuid = CTriggerMultipleMultiWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerMultipleMultiWaitOverPipeline(a1, next));
         return CTriggerMultipleMultiWaitOverHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerMultipleMultiWaitOverPipeline(nint a1, Action callOriginal)
+    private static void CTriggerMultipleMultiWaitOverPipeline(nint a1, Func<CTriggerMultipleMultiWaitOverDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerMultiple>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerMultiple ?? Helper.AsSchema<CTriggerMultiple>(a1);
 
             var preCtx = new CTriggerMultipleMultiWaitOverPreContext { SchemaObject = schemaObject };
             InvokeCTriggerMultipleMultiWaitOverPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerMultipleMultiWaitOverPostContext { SchemaObject = schemaObject };
             InvokeCTriggerMultipleMultiWaitOverPost(ref postCtx);

@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_ClientDeepStats_DeepStatsRangeImpl : TypedProtobu
     }
 
     public uint Begin
-    { get => Accessor.GetUInt32("begin"); set => Accessor.SetUInt32("begin", value); }
+    { get => Accessor.GetUInt32(1 /* begin */); set => Accessor.SetUInt32(1 /* begin */, value); }
     public uint End
-    { get => Accessor.GetUInt32("end"); set => Accessor.SetUInt32("end", value); }
+    { get => Accessor.GetUInt32(2 /* end */); set => Accessor.SetUInt32(2 /* end */, value); }
     public bool Frozen
-    { get => Accessor.GetBool("frozen"); set => Accessor.SetBool("frozen", value); }
-}
+    { get => Accessor.GetBool(3 /* frozen */); set => Accessor.SetBool(3 /* frozen */, value); }
+}

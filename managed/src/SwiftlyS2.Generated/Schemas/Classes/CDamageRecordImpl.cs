@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,164 +17,147 @@ internal partial class CDamageRecordImpl : SchemaClass, CDamageRecord
 {
     public CDamageRecordImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayerDamagerOffset = -1;
+    internal static readonly LazySchema _PlayerDamagerOffset = new(0x149283162F5812D9);
 
     public ref CHandle<CCSPlayerPawn> PlayerDamager
     {
         get
         {
-            if (_PlayerDamagerOffset == -1) _PlayerDamagerOffset = Schema.GetOffset(0x149283162F5812D9);
-            return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_PlayerDamagerOffset);
+            return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_PlayerDamagerOffset.Value);
         }
     }
-    private static nint _PlayerRecipientOffset = -1;
+    internal static readonly LazySchema _PlayerRecipientOffset = new(0x14928316EB48351F);
 
     public ref CHandle<CCSPlayerPawn> PlayerRecipient
     {
         get
         {
-            if (_PlayerRecipientOffset == -1) _PlayerRecipientOffset = Schema.GetOffset(0x14928316EB48351F);
-            return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_PlayerRecipientOffset);
+            return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_PlayerRecipientOffset.Value);
         }
     }
-    private static nint _PlayerControllerDamagerOffset = -1;
+    internal static readonly LazySchema _PlayerControllerDamagerOffset = new(0x14928316285F9023);
 
     public ref CHandle<CCSPlayerController> PlayerControllerDamager
     {
         get
         {
-            if (_PlayerControllerDamagerOffset == -1) _PlayerControllerDamagerOffset = Schema.GetOffset(0x14928316285F9023);
-            return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_PlayerControllerDamagerOffset);
+            return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_PlayerControllerDamagerOffset.Value);
         }
     }
-    private static nint _PlayerControllerRecipientOffset = -1;
+    internal static readonly LazySchema _PlayerControllerRecipientOffset = new(0x14928316033B0B25);
 
     public ref CHandle<CCSPlayerController> PlayerControllerRecipient
     {
         get
         {
-            if (_PlayerControllerRecipientOffset == -1) _PlayerControllerRecipientOffset = Schema.GetOffset(0x14928316033B0B25);
-            return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_PlayerControllerRecipientOffset);
+            return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_PlayerControllerRecipientOffset.Value);
         }
     }
-    private static nint _PlayerDamagerNameOffset = -1;
+    internal static readonly LazySchema _PlayerDamagerNameOffset = new(0x149283165AB278AD);
 
     public string PlayerDamagerName
     {
         get
         {
-            if (_PlayerDamagerNameOffset == -1) _PlayerDamagerNameOffset = Schema.GetOffset(0x149283165AB278AD);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PlayerDamagerNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PlayerDamagerNameOffset.Value));
         }
         set
         {
-            if (_PlayerDamagerNameOffset == -1) _PlayerDamagerNameOffset = Schema.GetOffset(0x149283165AB278AD);
-            Schema.SetCUtlString(_Handle, _PlayerDamagerNameOffset, value);
+            Schema.SetCUtlString(_Handle, _PlayerDamagerNameOffset.Value, value);
         }
     }
-    private static nint _PlayerRecipientNameOffset = -1;
+    internal static readonly LazySchema _PlayerRecipientNameOffset = new(0x14928316E6015313);
 
     public string PlayerRecipientName
     {
         get
         {
-            if (_PlayerRecipientNameOffset == -1) _PlayerRecipientNameOffset = Schema.GetOffset(0x14928316E6015313);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PlayerRecipientNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PlayerRecipientNameOffset.Value));
         }
         set
         {
-            if (_PlayerRecipientNameOffset == -1) _PlayerRecipientNameOffset = Schema.GetOffset(0x14928316E6015313);
-            Schema.SetCUtlString(_Handle, _PlayerRecipientNameOffset, value);
+            Schema.SetCUtlString(_Handle, _PlayerRecipientNameOffset.Value, value);
         }
     }
-    private static nint _DamagerXuidOffset = -1;
+    internal static readonly LazySchema _DamagerXuidOffset = new(0x14928316DAD4D818);
 
     public ref ulong DamagerXuid
     {
         get
         {
-            if (_DamagerXuidOffset == -1) _DamagerXuidOffset = Schema.GetOffset(0x14928316DAD4D818);
-            return ref _Handle.AsRef<ulong>(_DamagerXuidOffset);
+            return ref _Handle.AsRef<ulong>(_DamagerXuidOffset.Value);
         }
     }
-    private static nint _RecipientXuidOffset = -1;
+    internal static readonly LazySchema _RecipientXuidOffset = new(0x1492831684A232C2);
 
     public ref ulong RecipientXuid
     {
         get
         {
-            if (_RecipientXuidOffset == -1) _RecipientXuidOffset = Schema.GetOffset(0x1492831684A232C2);
-            return ref _Handle.AsRef<ulong>(_RecipientXuidOffset);
+            return ref _Handle.AsRef<ulong>(_RecipientXuidOffset.Value);
         }
     }
-    private static nint _BulletsDamageOffset = -1;
+    internal static readonly LazySchema _BulletsDamageOffset = new(0x149283163641E11D);
 
     public ref float BulletsDamage
     {
         get
         {
-            if (_BulletsDamageOffset == -1) _BulletsDamageOffset = Schema.GetOffset(0x149283163641E11D);
-            return ref _Handle.AsRef<float>(_BulletsDamageOffset);
+            return ref _Handle.AsRef<float>(_BulletsDamageOffset.Value);
         }
     }
-    private static nint _DamageOffset = -1;
+    internal static readonly LazySchema _DamageOffset = new(0x14928316DC60E53E);
 
     public ref float Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0x14928316DC60E53E);
-            return ref _Handle.AsRef<float>(_DamageOffset);
+            return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static nint _ActualHealthRemovedOffset = -1;
+    internal static readonly LazySchema _ActualHealthRemovedOffset = new(0x14928316F8DC2935);
 
     public ref float ActualHealthRemoved
     {
         get
         {
-            if (_ActualHealthRemovedOffset == -1) _ActualHealthRemovedOffset = Schema.GetOffset(0x14928316F8DC2935);
-            return ref _Handle.AsRef<float>(_ActualHealthRemovedOffset);
+            return ref _Handle.AsRef<float>(_ActualHealthRemovedOffset.Value);
         }
     }
-    private static nint _NumHitsOffset = -1;
+    internal static readonly LazySchema _NumHitsOffset = new(0x149283162EC9980E);
 
     public ref int NumHits
     {
         get
         {
-            if (_NumHitsOffset == -1) _NumHitsOffset = Schema.GetOffset(0x149283162EC9980E);
-            return ref _Handle.AsRef<int>(_NumHitsOffset);
+            return ref _Handle.AsRef<int>(_NumHitsOffset.Value);
         }
     }
-    private static nint _LastBulletUpdateOffset = -1;
+    internal static readonly LazySchema _LastBulletUpdateOffset = new(0x14928316D5ABC11D);
 
     public ref int LastBulletUpdate
     {
         get
         {
-            if (_LastBulletUpdateOffset == -1) _LastBulletUpdateOffset = Schema.GetOffset(0x14928316D5ABC11D);
-            return ref _Handle.AsRef<int>(_LastBulletUpdateOffset);
+            return ref _Handle.AsRef<int>(_LastBulletUpdateOffset.Value);
         }
     }
-    private static nint _IsOtherEnemyOffset = -1;
+    internal static readonly LazySchema _IsOtherEnemyOffset = new(0x149283164F1F40EB);
 
     public ref bool IsOtherEnemy
     {
         get
         {
-            if (_IsOtherEnemyOffset == -1) _IsOtherEnemyOffset = Schema.GetOffset(0x149283164F1F40EB);
-            return ref _Handle.AsRef<bool>(_IsOtherEnemyOffset);
+            return ref _Handle.AsRef<bool>(_IsOtherEnemyOffset.Value);
         }
     }
-    private static nint _KillTypeOffset = -1;
+    internal static readonly LazySchema _KillTypeOffset = new(0x14928316C2ADBB11);
 
     public ref EKillTypes_t KillType
     {
         get
         {
-            if (_KillTypeOffset == -1) _KillTypeOffset = Schema.GetOffset(0x14928316C2ADBB11);
-            return ref _Handle.AsRef<EKillTypes_t>(_KillTypeOffset);
+            return ref _Handle.AsRef<EKillTypes_t>(_KillTypeOffset.Value);
         }
     }
 

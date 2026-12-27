@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
 {
     public C_OP_OscillateVectorSimpleImpl(nint handle) : base(handle) { }
 
-    private static nint _RateOffset = -1;
+    internal static readonly LazySchema _RateOffset = new(0xB4CA468EC3280E7);
 
     public ref Vector Rate
     {
         get
         {
-            if (_RateOffset == -1) _RateOffset = Schema.GetOffset(0xB4CA468EC3280E7);
-            return ref _Handle.AsRef<Vector>(_RateOffset);
+            return ref _Handle.AsRef<Vector>(_RateOffset.Value);
         }
     }
-    private static nint _FrequencyOffset = -1;
+    internal static readonly LazySchema _FrequencyOffset = new(0xB4CA468BCCAA981);
 
     public ref Vector Frequency
     {
         get
         {
-            if (_FrequencyOffset == -1) _FrequencyOffset = Schema.GetOffset(0xB4CA468BCCAA981);
-            return ref _Handle.AsRef<Vector>(_FrequencyOffset);
+            return ref _Handle.AsRef<Vector>(_FrequencyOffset.Value);
         }
     }
-    private static nint _FieldOffset = -1;
+    internal static readonly LazySchema _FieldOffset = new(0xB4CA468C257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
     {
         get
         {
-            if (_FieldOffset == -1) _FieldOffset = Schema.GetOffset(0xB4CA468C257B93B);
             var instance = _FieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOffset.Value);
             return instance;
         }
     }
-    private static nint _OscMultOffset = -1;
+    internal static readonly LazySchema _OscMultOffset = new(0xB4CA46816278E94);
 
     public ref float OscMult
     {
         get
         {
-            if (_OscMultOffset == -1) _OscMultOffset = Schema.GetOffset(0xB4CA46816278E94);
-            return ref _Handle.AsRef<float>(_OscMultOffset);
+            return ref _Handle.AsRef<float>(_OscMultOffset.Value);
         }
     }
-    private static nint _OscAddOffset = -1;
+    internal static readonly LazySchema _OscAddOffset = new(0xB4CA4687B38A63D);
 
     public ref float OscAdd
     {
         get
         {
-            if (_OscAddOffset == -1) _OscAddOffset = Schema.GetOffset(0xB4CA4687B38A63D);
-            return ref _Handle.AsRef<float>(_OscAddOffset);
+            return ref _Handle.AsRef<float>(_OscAddOffset.Value);
         }
     }
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0xB4CA46817412B2A);
 
     public ref bool Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xB4CA46817412B2A);
-            return ref _Handle.AsRef<bool>(_OffsetOffset);
+            return ref _Handle.AsRef<bool>(_OffsetOffset.Value);
         }
     }
 

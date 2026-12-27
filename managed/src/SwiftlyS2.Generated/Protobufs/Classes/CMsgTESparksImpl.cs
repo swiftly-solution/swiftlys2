@@ -13,11 +13,11 @@ internal class CMsgTESparksImpl : NetMessage<CMsgTESparks>, CMsgTESparks
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public uint Magnitude
-    { get => Accessor.GetUInt32("magnitude"); set => Accessor.SetUInt32("magnitude", value); }
+    { get => Accessor.GetUInt32(2 /* magnitude */); set => Accessor.SetUInt32(2 /* magnitude */, value); }
     public uint Length
-    { get => Accessor.GetUInt32("length"); set => Accessor.SetUInt32("length", value); }
+    { get => Accessor.GetUInt32(3 /* length */); set => Accessor.SetUInt32(3 /* length */, value); }
     public Vector Direction
-    { get => Accessor.GetVector("direction"); set => Accessor.SetVector("direction", value); }
-}
+    { get => Accessor.GetVector(4 /* direction */); set => Accessor.SetVector(4 /* direction */, value); }
+}

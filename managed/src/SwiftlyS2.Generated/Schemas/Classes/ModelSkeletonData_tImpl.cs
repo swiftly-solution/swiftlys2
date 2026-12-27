@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
 {
     public ModelSkeletonData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneNameOffset = -1;
+    internal static readonly LazySchema _BoneNameOffset = new(0x8349B622FDEE0E0C);
 
     public ref CUtlVector<CUtlString> BoneName
     {
         get
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0x8349B622FDEE0E0C);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNameOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNameOffset.Value);
         }
     }
-    private static nint _ParentOffset = -1;
+    internal static readonly LazySchema _ParentOffset = new(0x8349B6220AABB9D1);
 
     public ref CUtlVector<short> Parent
     {
         get
         {
-            if (_ParentOffset == -1) _ParentOffset = Schema.GetOffset(0x8349B6220AABB9D1);
-            return ref _Handle.AsRef<CUtlVector<short>>(_ParentOffset);
+            return ref _Handle.AsRef<CUtlVector<short>>(_ParentOffset.Value);
         }
     }
-    private static nint _BoneSphereOffset = -1;
+    internal static readonly LazySchema _BoneSphereOffset = new(0x8349B6222F22FB5A);
 
     public ref CUtlVector<float> BoneSphere
     {
         get
         {
-            if (_BoneSphereOffset == -1) _BoneSphereOffset = Schema.GetOffset(0x8349B6222F22FB5A);
-            return ref _Handle.AsRef<CUtlVector<float>>(_BoneSphereOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_BoneSphereOffset.Value);
         }
     }
-    private static nint _FlagOffset = -1;
+    internal static readonly LazySchema _FlagOffset = new(0x8349B622CED32C4B);
 
     public ref CUtlVector<uint> Flag
     {
         get
         {
-            if (_FlagOffset == -1) _FlagOffset = Schema.GetOffset(0x8349B622CED32C4B);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_FlagOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_FlagOffset.Value);
         }
     }
-    private static nint _BonePosParentOffset = -1;
+    internal static readonly LazySchema _BonePosParentOffset = new(0x8349B622E59E127F);
 
     public ref CUtlVector<Vector> BonePosParent
     {
         get
         {
-            if (_BonePosParentOffset == -1) _BonePosParentOffset = Schema.GetOffset(0x8349B622E59E127F);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_BonePosParentOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_BonePosParentOffset.Value);
         }
     }
-    private static nint _BoneRotParentOffset = -1;
+    internal static readonly LazySchema _BoneRotParentOffset = new(0x8349B622A6E3A10C);
 
     public ref CUtlVector<QuaternionStorage> BoneRotParent
     {
         get
         {
-            if (_BoneRotParentOffset == -1) _BoneRotParentOffset = Schema.GetOffset(0x8349B622A6E3A10C);
-            return ref _Handle.AsRef<CUtlVector<QuaternionStorage>>(_BoneRotParentOffset);
+            return ref _Handle.AsRef<CUtlVector<QuaternionStorage>>(_BoneRotParentOffset.Value);
         }
     }
-    private static nint _BoneScaleParentOffset = -1;
+    internal static readonly LazySchema _BoneScaleParentOffset = new(0x8349B622FA2ED87F);
 
     public ref CUtlVector<float> BoneScaleParent
     {
         get
         {
-            if (_BoneScaleParentOffset == -1) _BoneScaleParentOffset = Schema.GetOffset(0x8349B622FA2ED87F);
-            return ref _Handle.AsRef<CUtlVector<float>>(_BoneScaleParentOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_BoneScaleParentOffset.Value);
         }
     }
 

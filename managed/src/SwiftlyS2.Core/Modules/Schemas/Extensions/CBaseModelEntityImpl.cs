@@ -24,7 +24,7 @@ internal partial class CBaseModelEntityImpl : CBaseModelEntity
 
     public Task SetModelAsync(string model)
     {
-        return SchedulerManager.QueueOrNow(() => SetModel(model));
+        return SchedulerManager.QueueOrNow((self: this, model), static s => s.self.SetModel(s.model));
     }
 
     public void SetBodygroupByName(string group, int value)
@@ -35,7 +35,7 @@ internal partial class CBaseModelEntityImpl : CBaseModelEntity
 
     public Task SetBodygroupByNameAsync(string group, int value)
     {
-        return SchedulerManager.QueueOrNow(() => SetBodygroupByName(group, value));
+        return SchedulerManager.QueueOrNow((self: this, group, value), static s => s.self.SetBodygroupByName(s.group, s.value));
     }
 
     public ulong? GetMeshGroupMask()
@@ -64,7 +64,7 @@ internal partial class CBaseModelEntityImpl : CBaseModelEntity
 
     public Task SetScaleAsync(float scale)
     {
-        return SchedulerManager.QueueOrNow(() => SetScale(scale));
+        return SchedulerManager.QueueOrNow((self: this, scale), static s => s.self.SetScale(s.scale));
     }
 
     public void ChangeSubclass(ushort itemDefinitionIndex)
@@ -74,6 +74,6 @@ internal partial class CBaseModelEntityImpl : CBaseModelEntity
 
     public Task ChangeSubclassAsync(ushort itemDefinitionIndex)
     {
-        return SchedulerManager.QueueOrNow(() => ChangeSubclass(itemDefinitionIndex));
+        return SchedulerManager.QueueOrNow((self: this, itemDefinitionIndex), static s => s.self.ChangeSubclass(s.itemDefinitionIndex));
     }
 }

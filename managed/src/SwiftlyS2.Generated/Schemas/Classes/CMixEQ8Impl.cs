@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CMixEQ8Impl : CMixPropertyBaseImpl, CMixEQ8
 {
     public CMixEQ8Impl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    internal static readonly LazySchema _ChannelsOffset = new(0xCA761F325A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0xCA761F325A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _StagesOffset = -1;
+    internal static readonly LazySchema _StagesOffset = new(0xCA761F32B955349A);
     private SchemaClassFixedArray<CFilterStage>? _StagesInstance;
 
     public ISchemaClassFixedArray<CFilterStage> Stages
     {
         get
         {
-            if (_StagesOffset == -1) _StagesOffset = Schema.GetOffset(0xCA761F32B955349A);
-            var instance = _StagesInstance ??= new SchemaClassFixedArray<CFilterStage>(0, 0xCA761F32B955349A, 8, 24, 8);
-            instance.DangerousSetHandle(_Handle + _StagesOffset);
+            var instance = _StagesInstance ??= new SchemaClassFixedArray<CFilterStage>(0, 8, 24, 8);
+            instance.DangerousSetHandle(_Handle + _StagesOffset.Value);
             return instance;
         }
     }

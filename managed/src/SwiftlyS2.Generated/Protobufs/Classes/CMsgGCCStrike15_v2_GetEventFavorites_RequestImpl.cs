@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_GetEventFavorites_RequestImpl : TypedProtobuf<
     }
 
     public bool AllEvents
-    { get => Accessor.GetBool("all_events"); set => Accessor.SetBool("all_events", value); }
-}
+    { get => Accessor.GetBool(1 /* all_events */); set => Accessor.SetBool(1 /* all_events */, value); }
+}

@@ -13,9 +13,9 @@ internal class CSOEconCouponImpl : TypedProtobuf<CSOEconCoupon>, CSOEconCoupon
     }
 
     public uint Entryid
-    { get => Accessor.GetUInt32("entryid"); set => Accessor.SetUInt32("entryid", value); }
+    { get => Accessor.GetUInt32(1 /* entryid */); set => Accessor.SetUInt32(1 /* entryid */, value); }
     public uint Defidx
-    { get => Accessor.GetUInt32("defidx"); set => Accessor.SetUInt32("defidx", value); }
+    { get => Accessor.GetUInt32(2 /* defidx */); set => Accessor.SetUInt32(2 /* defidx */, value); }
     public uint ExpirationDate
-    { get => Accessor.GetUInt32("expiration_date"); set => Accessor.SetUInt32("expiration_date", value); }
-}
+    { get => Accessor.GetUInt32(3 /* expiration_date */); set => Accessor.SetUInt32(3 /* expiration_date */, value); }
+}

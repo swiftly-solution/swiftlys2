@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CBlend2DInstanceDataImpl : SchemaClass, CBlend2DInstanceD
 {
     public CBlend2DInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _DampedValueOffset = -1;
+    internal static readonly LazySchema _DampedValueOffset = new(0x479D67640EAD75CB);
 
     public ref Vector2D DampedValue
     {
         get
         {
-            if (_DampedValueOffset == -1) _DampedValueOffset = Schema.GetOffset(0x479D67640EAD75CB);
-            return ref _Handle.AsRef<Vector2D>(_DampedValueOffset);
+            return ref _Handle.AsRef<Vector2D>(_DampedValueOffset.Value);
         }
     }
-    private static nint _CycleOffset = -1;
+    internal static readonly LazySchema _CycleOffset = new(0x479D67640C77829F);
 
     public ref float Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0x479D67640C77829F);
-            return ref _Handle.AsRef<float>(_CycleOffset);
+            return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static nint _PrevCycleOffset = -1;
+    internal static readonly LazySchema _PrevCycleOffset = new(0x479D6764AA0F5CF4);
 
     public ref float PrevCycle
     {
         get
         {
-            if (_PrevCycleOffset == -1) _PrevCycleOffset = Schema.GetOffset(0x479D6764AA0F5CF4);
-            return ref _Handle.AsRef<float>(_PrevCycleOffset);
+            return ref _Handle.AsRef<float>(_PrevCycleOffset.Value);
         }
     }
 

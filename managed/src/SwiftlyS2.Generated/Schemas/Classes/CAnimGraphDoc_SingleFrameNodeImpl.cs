@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CAnimGraphDoc_SingleFrameNodeImpl : CAnimGraphDoc_NodeImp
 {
     public CAnimGraphDoc_SingleFrameNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceNameOffset = -1;
+    internal static readonly LazySchema _SequenceNameOffset = new(0x47C509C32B4A24CB);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x47C509C32B4A24CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset.Value));
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x47C509C32B4A24CB);
-            Schema.SetCUtlString(_Handle, _SequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static nint _FrameSelectionOffset = -1;
+    internal static readonly LazySchema _FrameSelectionOffset = new(0x47C509C33188AC2D);
 
     public ref SingleFrameSelection FrameSelection
     {
         get
         {
-            if (_FrameSelectionOffset == -1) _FrameSelectionOffset = Schema.GetOffset(0x47C509C33188AC2D);
-            return ref _Handle.AsRef<SingleFrameSelection>(_FrameSelectionOffset);
+            return ref _Handle.AsRef<SingleFrameSelection>(_FrameSelectionOffset.Value);
         }
     }
-    private static nint _FrameIndexOffset = -1;
+    internal static readonly LazySchema _FrameIndexOffset = new(0x47C509C3A816E9B6);
 
     public ref int FrameIndex
     {
         get
         {
-            if (_FrameIndexOffset == -1) _FrameIndexOffset = Schema.GetOffset(0x47C509C3A816E9B6);
-            return ref _Handle.AsRef<int>(_FrameIndexOffset);
+            return ref _Handle.AsRef<int>(_FrameIndexOffset.Value);
         }
     }
-    private static nint _ActionsOffset = -1;
+    internal static readonly LazySchema _ActionsOffset = new(0x47C509C38D622684);
 
     public ref CUtlVector<SchemaUntypedField> Actions
     {
         get
         {
-            if (_ActionsOffset == -1) _ActionsOffset = Schema.GetOffset(0x47C509C38D622684);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ActionsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ActionsOffset.Value);
         }
     }
 

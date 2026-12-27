@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
 {
     public CAnimBoneImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x891F6AB94D8F5786);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x891F6AB94D8F5786);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _ParentOffset = -1;
+    internal static readonly LazySchema _ParentOffset = new(0x891F6AB92FF7A69D);
 
     public ref int Parent
     {
         get
         {
-            if (_ParentOffset == -1) _ParentOffset = Schema.GetOffset(0x891F6AB92FF7A69D);
-            return ref _Handle.AsRef<int>(_ParentOffset);
+            return ref _Handle.AsRef<int>(_ParentOffset.Value);
         }
     }
-    private static nint _PosOffset = -1;
+    internal static readonly LazySchema _PosOffset = new(0x891F6AB944CEBEA9);
 
     public ref Vector Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0x891F6AB944CEBEA9);
-            return ref _Handle.AsRef<Vector>(_PosOffset);
+            return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
-    private static nint _QuatOffset = -1;
+    internal static readonly LazySchema _QuatOffset = new(0x891F6AB9157658BE);
 
     public ref QuaternionStorage Quat
     {
         get
         {
-            if (_QuatOffset == -1) _QuatOffset = Schema.GetOffset(0x891F6AB9157658BE);
-            return ref _Handle.AsRef<QuaternionStorage>(_QuatOffset);
+            return ref _Handle.AsRef<QuaternionStorage>(_QuatOffset.Value);
         }
     }
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0x891F6AB9C2A44391);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x891F6AB9C2A44391);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _AlignmentOffset = -1;
+    internal static readonly LazySchema _AlignmentOffset = new(0x891F6AB9CA0E45D1);
 
     public ref QuaternionStorage Alignment
     {
         get
         {
-            if (_AlignmentOffset == -1) _AlignmentOffset = Schema.GetOffset(0x891F6AB9CA0E45D1);
-            return ref _Handle.AsRef<QuaternionStorage>(_AlignmentOffset);
+            return ref _Handle.AsRef<QuaternionStorage>(_AlignmentOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x891F6AB9DC74A14C);
 
     public ref int Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x891F6AB9DC74A14C);
-            return ref _Handle.AsRef<int>(_FlagsOffset);
+            return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
 

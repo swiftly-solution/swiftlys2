@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class RagdollCreationParams_tImpl : SchemaClass, RagdollCreatio
 {
     public RagdollCreationParams_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceOffset = -1;
+    internal static readonly LazySchema _ForceOffset = new(0xAF0FCC44E530B0A8);
 
     public ref Vector Force
     {
         get
         {
-            if (_ForceOffset == -1) _ForceOffset = Schema.GetOffset(0xAF0FCC44E530B0A8);
-            return ref _Handle.AsRef<Vector>(_ForceOffset);
+            return ref _Handle.AsRef<Vector>(_ForceOffset.Value);
         }
     }
-    private static nint _ForceBoneOffset = -1;
+    internal static readonly LazySchema _ForceBoneOffset = new(0xAF0FCC44DDAC019E);
 
     public ref int ForceBone
     {
         get
         {
-            if (_ForceBoneOffset == -1) _ForceBoneOffset = Schema.GetOffset(0xAF0FCC44DDAC019E);
-            return ref _Handle.AsRef<int>(_ForceBoneOffset);
+            return ref _Handle.AsRef<int>(_ForceBoneOffset.Value);
         }
     }
-    private static nint _ForceCurrentWorldTransformOffset = -1;
+    internal static readonly LazySchema _ForceCurrentWorldTransformOffset = new(0xAF0FCC443FC20379);
 
     public ref bool ForceCurrentWorldTransform
     {
         get
         {
-            if (_ForceCurrentWorldTransformOffset == -1) _ForceCurrentWorldTransformOffset = Schema.GetOffset(0xAF0FCC443FC20379);
-            return ref _Handle.AsRef<bool>(_ForceCurrentWorldTransformOffset);
+            return ref _Handle.AsRef<bool>(_ForceCurrentWorldTransformOffset.Value);
         }
     }
-    private static nint _HealthToGrantOffset = -1;
+    internal static readonly LazySchema _HealthToGrantOffset = new(0xAF0FCC4414E28C5C);
 
     public ref int HealthToGrant
     {
         get
         {
-            if (_HealthToGrantOffset == -1) _HealthToGrantOffset = Schema.GetOffset(0xAF0FCC4414E28C5C);
-            return ref _Handle.AsRef<int>(_HealthToGrantOffset);
+            return ref _Handle.AsRef<int>(_HealthToGrantOffset.Value);
         }
     }
 

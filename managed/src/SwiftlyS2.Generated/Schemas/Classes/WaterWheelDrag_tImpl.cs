@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class WaterWheelDrag_tImpl : SchemaClass, WaterWheelDrag_t
 {
     public WaterWheelDrag_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FractionOfWheelSubmergedOffset = -1;
+    internal static readonly LazySchema _FractionOfWheelSubmergedOffset = new(0x51DDFA66F2D4C09B);
 
     public ref float FractionOfWheelSubmerged
     {
         get
         {
-            if (_FractionOfWheelSubmergedOffset == -1) _FractionOfWheelSubmergedOffset = Schema.GetOffset(0x51DDFA66F2D4C09B);
-            return ref _Handle.AsRef<float>(_FractionOfWheelSubmergedOffset);
+            return ref _Handle.AsRef<float>(_FractionOfWheelSubmergedOffset.Value);
         }
     }
-    private static nint _WheelDragOffset = -1;
+    internal static readonly LazySchema _WheelDragOffset = new(0x51DDFA66B996F340);
 
     public ref float WheelDrag
     {
         get
         {
-            if (_WheelDragOffset == -1) _WheelDragOffset = Schema.GetOffset(0x51DDFA66B996F340);
-            return ref _Handle.AsRef<float>(_WheelDragOffset);
+            return ref _Handle.AsRef<float>(_WheelDragOffset.Value);
         }
     }
 

@@ -13,11 +13,11 @@ internal class CMsgGCMultiplexMessageImpl : TypedProtobuf<CMsgGCMultiplexMessage
     }
 
     public uint Msgtype
-    { get => Accessor.GetUInt32("msgtype"); set => Accessor.SetUInt32("msgtype", value); }
+    { get => Accessor.GetUInt32(1 /* msgtype */); set => Accessor.SetUInt32(1 /* msgtype */, value); }
     public byte[] Payload
-    { get => Accessor.GetBytes("payload"); set => Accessor.SetBytes("payload", value); }
+    { get => Accessor.GetBytes(2 /* payload */); set => Accessor.SetBytes(2 /* payload */, value); }
     public IProtobufRepeatedFieldValueType<ulong> Steamids
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "steamids"); }
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 3 /* steamids */); }
     public bool Replytogc
-    { get => Accessor.GetBool("replytogc"); set => Accessor.SetBool("replytogc", value); }
-}
+    { get => Accessor.GetBool(4 /* replytogc */); set => Accessor.SetBool(4 /* replytogc */, value); }
+}

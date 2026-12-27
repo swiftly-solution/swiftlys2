@@ -13,5 +13,5 @@ internal class CCSUsrMsg_CurrentTimescaleImpl : NetMessage<CCSUsrMsg_CurrentTime
     }
 
     public float CurTimescale
-    { get => Accessor.GetFloat("cur_timescale"); set => Accessor.SetFloat("cur_timescale", value); }
-}
+    { get => Accessor.GetFloat(1 /* cur_timescale */); set => Accessor.SetFloat(1 /* cur_timescale */, value); }
+}

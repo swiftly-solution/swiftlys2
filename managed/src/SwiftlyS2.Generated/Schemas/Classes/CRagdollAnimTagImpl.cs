@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CRagdollAnimTagImpl : CAnimTagBaseImpl, CRagdollAnimTag
 {
     public CRagdollAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _ProfileNameOffset = -1;
+    internal static readonly LazySchema _ProfileNameOffset = new(0xC5917190285D878D);
 
     public ref CGlobalSymbol ProfileName
     {
         get
         {
-            if (_ProfileNameOffset == -1) _ProfileNameOffset = Schema.GetOffset(0xC5917190285D878D);
-            return ref _Handle.AsRef<CGlobalSymbol>(_ProfileNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_ProfileNameOffset.Value);
         }
     }
 

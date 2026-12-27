@@ -13,7 +13,7 @@ internal class CSVCMsg_PacketEntities_outofpvs_entity_updates_tImpl : TypedProto
     }
 
     public int Count
-    { get => Accessor.GetInt32("count"); set => Accessor.SetInt32("count", value); }
+    { get => Accessor.GetInt32(1 /* count */); set => Accessor.SetInt32(1 /* count */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(2 /* data */); set => Accessor.SetBytes(2 /* data */, value); }
+}

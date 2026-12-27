@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class PulseSelectorOutflowList_tImpl : SchemaClass, PulseSelect
 {
     public PulseSelectorOutflowList_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OutflowsOffset = -1;
+    internal static readonly LazySchema _OutflowsOffset = new(0x2A880DD28F0AFDF8);
 
     public ref CUtlVector<OutflowWithRequirements_t> Outflows
     {
         get
         {
-            if (_OutflowsOffset == -1) _OutflowsOffset = Schema.GetOffset(0x2A880DD28F0AFDF8);
-            return ref _Handle.AsRef<CUtlVector<OutflowWithRequirements_t>>(_OutflowsOffset);
+            return ref _Handle.AsRef<CUtlVector<OutflowWithRequirements_t>>(_OutflowsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CollisionGroupContext_tImpl : SchemaClass, CollisionGroup
 {
     public CollisionGroupContext_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CollisionGroupNumberOffset = -1;
+    internal static readonly LazySchema _CollisionGroupNumberOffset = new(0xF923B00A9115013F);
 
     public ref int CollisionGroupNumber
     {
         get
         {
-            if (_CollisionGroupNumberOffset == -1) _CollisionGroupNumberOffset = Schema.GetOffset(0xF923B00A9115013F);
-            return ref _Handle.AsRef<int>(_CollisionGroupNumberOffset);
+            return ref _Handle.AsRef<int>(_CollisionGroupNumberOffset.Value);
         }
     }
 

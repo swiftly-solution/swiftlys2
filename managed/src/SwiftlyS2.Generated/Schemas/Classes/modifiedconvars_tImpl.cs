@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,43 @@ internal partial class modifiedconvars_tImpl : SchemaClass, modifiedconvars_t
 {
     public modifiedconvars_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ConvarOffset = -1;
+    internal static readonly LazySchema _ConvarOffset = new(0x4A915ED3401607E3);
 
     public string Convar
     {
         get
         {
-            if (_ConvarOffset == -1) _ConvarOffset = Schema.GetOffset(0x4A915ED3401607E3);
-            return Schema.GetString(_Handle + _ConvarOffset);
+            return Schema.GetString(_Handle + _ConvarOffset.Value);
         }
         set
         {
-            if (_ConvarOffset == -1) _ConvarOffset = Schema.GetOffset(0x4A915ED3401607E3);
-            Schema.SetFixedString(_Handle, _ConvarOffset, value, 128);
+            Schema.SetFixedString(_Handle, _ConvarOffset.Value, value, 128);
         }
     }
-    private static nint _CurrentValueOffset = -1;
+    internal static readonly LazySchema _CurrentValueOffset = new(0x4A915ED378B8D6C8);
 
     public string CurrentValue
     {
         get
         {
-            if (_CurrentValueOffset == -1) _CurrentValueOffset = Schema.GetOffset(0x4A915ED378B8D6C8);
-            return Schema.GetString(_Handle + _CurrentValueOffset);
+            return Schema.GetString(_Handle + _CurrentValueOffset.Value);
         }
         set
         {
-            if (_CurrentValueOffset == -1) _CurrentValueOffset = Schema.GetOffset(0x4A915ED378B8D6C8);
-            Schema.SetFixedString(_Handle, _CurrentValueOffset, value, 128);
+            Schema.SetFixedString(_Handle, _CurrentValueOffset.Value, value, 128);
         }
     }
-    private static nint _OrgValueOffset = -1;
+    internal static readonly LazySchema _OrgValueOffset = new(0x4A915ED38A403EC1);
 
     public string OrgValue
     {
         get
         {
-            if (_OrgValueOffset == -1) _OrgValueOffset = Schema.GetOffset(0x4A915ED38A403EC1);
-            return Schema.GetString(_Handle + _OrgValueOffset);
+            return Schema.GetString(_Handle + _OrgValueOffset.Value);
         }
         set
         {
-            if (_OrgValueOffset == -1) _OrgValueOffset = Schema.GetOffset(0x4A915ED38A403EC1);
-            Schema.SetFixedString(_Handle, _OrgValueOffset, value, 128);
+            Schema.SetFixedString(_Handle, _OrgValueOffset.Value, value, 128);
         }
     }
 

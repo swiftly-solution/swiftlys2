@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class EntitySpottedState_tImpl : SchemaClass, EntitySpottedStat
 {
     public EntitySpottedState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SpottedOffset = -1;
+    internal static readonly LazySchema _SpottedOffset = new(0x6E33B0176DE4F1CA);
 
     public ref bool Spotted
     {
         get
         {
-            if (_SpottedOffset == -1) _SpottedOffset = Schema.GetOffset(0x6E33B0176DE4F1CA);
-            return ref _Handle.AsRef<bool>(_SpottedOffset);
+            return ref _Handle.AsRef<bool>(_SpottedOffset.Value);
         }
     }
-    private static nint _SpottedByMaskOffset = -1;
+    internal static readonly LazySchema _SpottedByMaskOffset = new(0x6E33B0170BD77207);
     private SchemaFixedArray<uint>? _SpottedByMaskInstance;
 
     public ISchemaFixedArray<uint> SpottedByMask
     {
         get
         {
-            if (_SpottedByMaskOffset == -1) _SpottedByMaskOffset = Schema.GetOffset(0x6E33B0170BD77207);
-            var instance = _SpottedByMaskInstance ??= new SchemaFixedArray<uint>(0, 0x6E33B0170BD77207, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _SpottedByMaskOffset);
+            var instance = _SpottedByMaskInstance ??= new SchemaFixedArray<uint>(0, 2, 4, 4);
+            instance.DangerousSetHandle(_Handle + _SpottedByMaskOffset.Value);
             return instance;
         }
     }

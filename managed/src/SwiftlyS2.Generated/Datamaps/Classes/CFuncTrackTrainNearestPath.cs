@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncTrackTrainNearestPath()
     {
-        CFuncTrackTrainNearestPathHookGuid = CFuncTrackTrainNearestPathGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainNearestPathPipeline(a1, () => next()(a1)));
+        CFuncTrackTrainNearestPathHookGuid = CFuncTrackTrainNearestPathGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainNearestPathPipeline(a1, next));
         return CFuncTrackTrainNearestPathHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncTrackTrainNearestPathPipeline(nint a1, Action callOriginal)
+    private static void CFuncTrackTrainNearestPathPipeline(nint a1, Func<CFuncTrackTrainNearestPathDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncTrackTrain>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncTrackTrain ?? Helper.AsSchema<CFuncTrackTrain>(a1);
 
             var preCtx = new CFuncTrackTrainNearestPathPreContext { SchemaObject = schemaObject };
             InvokeCFuncTrackTrainNearestPathPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncTrackTrainNearestPathPostContext { SchemaObject = schemaObject };
             InvokeCFuncTrackTrainNearestPathPost(ref postCtx);

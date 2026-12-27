@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
 {
     public CRagdollConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _XminOffset = -1;
+    internal static readonly LazySchema _XminOffset = new(0xF36946DA76E67DC1);
 
     public ref float Xmin
     {
         get
         {
-            if (_XminOffset == -1) _XminOffset = Schema.GetOffset(0xF36946DA76E67DC1);
-            return ref _Handle.AsRef<float>(_XminOffset);
+            return ref _Handle.AsRef<float>(_XminOffset.Value);
         }
     }
-    private static nint _XmaxOffset = -1;
+    internal static readonly LazySchema _XmaxOffset = new(0xF36946DA68F9EF6F);
 
     public ref float Xmax
     {
         get
         {
-            if (_XmaxOffset == -1) _XmaxOffset = Schema.GetOffset(0xF36946DA68F9EF6F);
-            return ref _Handle.AsRef<float>(_XmaxOffset);
+            return ref _Handle.AsRef<float>(_XmaxOffset.Value);
         }
     }
-    private static nint _YminOffset = -1;
+    internal static readonly LazySchema _YminOffset = new(0xF36946DACE2F1828);
 
     public ref float Ymin
     {
         get
         {
-            if (_YminOffset == -1) _YminOffset = Schema.GetOffset(0xF36946DACE2F1828);
-            return ref _Handle.AsRef<float>(_YminOffset);
+            return ref _Handle.AsRef<float>(_YminOffset.Value);
         }
     }
-    private static nint _YmaxOffset = -1;
+    internal static readonly LazySchema _YmaxOffset = new(0xF36946DAC4429022);
 
     public ref float Ymax
     {
         get
         {
-            if (_YmaxOffset == -1) _YmaxOffset = Schema.GetOffset(0xF36946DAC4429022);
-            return ref _Handle.AsRef<float>(_YmaxOffset);
+            return ref _Handle.AsRef<float>(_YmaxOffset.Value);
         }
     }
-    private static nint _ZminOffset = -1;
+    internal static readonly LazySchema _ZminOffset = new(0xF36946DAC34E881F);
 
     public ref float Zmin
     {
         get
         {
-            if (_ZminOffset == -1) _ZminOffset = Schema.GetOffset(0xF36946DAC34E881F);
-            return ref _Handle.AsRef<float>(_ZminOffset);
+            return ref _Handle.AsRef<float>(_ZminOffset.Value);
         }
     }
-    private static nint _ZmaxOffset = -1;
+    internal static readonly LazySchema _ZmaxOffset = new(0xF36946DAD13B1671);
 
     public ref float Zmax
     {
         get
         {
-            if (_ZmaxOffset == -1) _ZmaxOffset = Schema.GetOffset(0xF36946DAD13B1671);
-            return ref _Handle.AsRef<float>(_ZmaxOffset);
+            return ref _Handle.AsRef<float>(_ZmaxOffset.Value);
         }
     }
-    private static nint _XfrictionOffset = -1;
+    internal static readonly LazySchema _XfrictionOffset = new(0xF36946DA08758E19);
 
     public ref float Xfriction
     {
         get
         {
-            if (_XfrictionOffset == -1) _XfrictionOffset = Schema.GetOffset(0xF36946DA08758E19);
-            return ref _Handle.AsRef<float>(_XfrictionOffset);
+            return ref _Handle.AsRef<float>(_XfrictionOffset.Value);
         }
     }
-    private static nint _YfrictionOffset = -1;
+    internal static readonly LazySchema _YfrictionOffset = new(0xF36946DAEFC8C6C6);
 
     public ref float Yfriction
     {
         get
         {
-            if (_YfrictionOffset == -1) _YfrictionOffset = Schema.GetOffset(0xF36946DAEFC8C6C6);
-            return ref _Handle.AsRef<float>(_YfrictionOffset);
+            return ref _Handle.AsRef<float>(_YfrictionOffset.Value);
         }
     }
-    private static nint _ZfrictionOffset = -1;
+    internal static readonly LazySchema _ZfrictionOffset = new(0xF36946DA5587BDC3);
 
     public ref float Zfriction
     {
         get
         {
-            if (_ZfrictionOffset == -1) _ZfrictionOffset = Schema.GetOffset(0xF36946DA5587BDC3);
-            return ref _Handle.AsRef<float>(_ZfrictionOffset);
+            return ref _Handle.AsRef<float>(_ZfrictionOffset.Value);
         }
     }
 

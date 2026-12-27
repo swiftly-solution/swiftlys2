@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,164 +17,148 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
 {
     public C_GradientFogImpl(nint handle) : base(handle) { }
 
-    private static nint _GradientFogTextureOffset = -1;
+    internal static readonly LazySchema _GradientFogTextureOffset = new(0xE82608AD547F825C);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> GradientFogTexture
     {
         get
         {
-            if (_GradientFogTextureOffset == -1) _GradientFogTextureOffset = Schema.GetOffset(0xE82608AD547F825C);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_GradientFogTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_GradientFogTextureOffset.Value);
         }
     }
-    private static nint _FogStartDistanceOffset = -1;
+    internal static readonly LazySchema _FogStartDistanceOffset = new(0xE82608AD4B5A1DBC);
 
     public ref float FogStartDistance
     {
         get
         {
-            if (_FogStartDistanceOffset == -1) _FogStartDistanceOffset = Schema.GetOffset(0xE82608AD4B5A1DBC);
-            return ref _Handle.AsRef<float>(_FogStartDistanceOffset);
+            return ref _Handle.AsRef<float>(_FogStartDistanceOffset.Value);
         }
     }
-    private static nint _FogEndDistanceOffset = -1;
+    internal static readonly LazySchema _FogEndDistanceOffset = new(0xE82608AD27F71D5D);
 
     public ref float FogEndDistance
     {
         get
         {
-            if (_FogEndDistanceOffset == -1) _FogEndDistanceOffset = Schema.GetOffset(0xE82608AD27F71D5D);
-            return ref _Handle.AsRef<float>(_FogEndDistanceOffset);
+            return ref _Handle.AsRef<float>(_FogEndDistanceOffset.Value);
         }
     }
-    private static nint _HeightFogEnabledOffset = -1;
+    internal static readonly LazySchema _HeightFogEnabledOffset = new(0xE82608ADFB7ED9F7);
 
     public ref bool HeightFogEnabled
     {
         get
         {
-            if (_HeightFogEnabledOffset == -1) _HeightFogEnabledOffset = Schema.GetOffset(0xE82608ADFB7ED9F7);
-            return ref _Handle.AsRef<bool>(_HeightFogEnabledOffset);
+            return ref _Handle.AsRef<bool>(_HeightFogEnabledOffset.Value);
         }
     }
-    private static nint _FogStartHeightOffset = -1;
+    internal static readonly LazySchema _FogStartHeightOffset = new(0xE82608AD34EA384C);
 
     public ref float FogStartHeight
     {
         get
         {
-            if (_FogStartHeightOffset == -1) _FogStartHeightOffset = Schema.GetOffset(0xE82608AD34EA384C);
-            return ref _Handle.AsRef<float>(_FogStartHeightOffset);
+            return ref _Handle.AsRef<float>(_FogStartHeightOffset.Value);
         }
     }
-    private static nint _FogEndHeightOffset = -1;
+    internal static readonly LazySchema _FogEndHeightOffset = new(0xE82608AD6644141D);
 
     public ref float FogEndHeight
     {
         get
         {
-            if (_FogEndHeightOffset == -1) _FogEndHeightOffset = Schema.GetOffset(0xE82608AD6644141D);
-            return ref _Handle.AsRef<float>(_FogEndHeightOffset);
+            return ref _Handle.AsRef<float>(_FogEndHeightOffset.Value);
         }
     }
-    private static nint _FarZOffset = -1;
+    internal static readonly LazySchema _FarZOffset = new(0xE82608AD38F5E41A);
 
     public ref float FarZ
     {
         get
         {
-            if (_FarZOffset == -1) _FarZOffset = Schema.GetOffset(0xE82608AD38F5E41A);
-            return ref _Handle.AsRef<float>(_FarZOffset);
+            return ref _Handle.AsRef<float>(_FarZOffset.Value);
         }
     }
-    private static nint _FogMaxOpacityOffset = -1;
+    internal static readonly LazySchema _FogMaxOpacityOffset = new(0xE82608AD7BF7FD56);
 
     public ref float FogMaxOpacity
     {
         get
         {
-            if (_FogMaxOpacityOffset == -1) _FogMaxOpacityOffset = Schema.GetOffset(0xE82608AD7BF7FD56);
-            return ref _Handle.AsRef<float>(_FogMaxOpacityOffset);
+            return ref _Handle.AsRef<float>(_FogMaxOpacityOffset.Value);
         }
     }
-    private static nint _FogFalloffExponentOffset = -1;
+    internal static readonly LazySchema _FogFalloffExponentOffset = new(0xE82608AD2068A39A);
 
     public ref float FogFalloffExponent
     {
         get
         {
-            if (_FogFalloffExponentOffset == -1) _FogFalloffExponentOffset = Schema.GetOffset(0xE82608AD2068A39A);
-            return ref _Handle.AsRef<float>(_FogFalloffExponentOffset);
+            return ref _Handle.AsRef<float>(_FogFalloffExponentOffset.Value);
         }
     }
-    private static nint _FogVerticalExponentOffset = -1;
+    internal static readonly LazySchema _FogVerticalExponentOffset = new(0xE82608ADBBE3E0C4);
 
     public ref float FogVerticalExponent
     {
         get
         {
-            if (_FogVerticalExponentOffset == -1) _FogVerticalExponentOffset = Schema.GetOffset(0xE82608ADBBE3E0C4);
-            return ref _Handle.AsRef<float>(_FogVerticalExponentOffset);
+            return ref _Handle.AsRef<float>(_FogVerticalExponentOffset.Value);
         }
     }
-    private static nint _FogColorOffset = -1;
+    internal static readonly LazySchema _FogColorOffset = new(0xE82608AD200EEE0E);
 
     public ref Color FogColor
     {
         get
         {
-            if (_FogColorOffset == -1) _FogColorOffset = Schema.GetOffset(0xE82608AD200EEE0E);
-            return ref _Handle.AsRef<Color>(_FogColorOffset);
+            return ref _Handle.AsRef<Color>(_FogColorOffset.Value);
         }
     }
-    private static nint _FogStrengthOffset = -1;
+    internal static readonly LazySchema _FogStrengthOffset = new(0xE82608AD2DCA8F14);
 
     public ref float FogStrength
     {
         get
         {
-            if (_FogStrengthOffset == -1) _FogStrengthOffset = Schema.GetOffset(0xE82608AD2DCA8F14);
-            return ref _Handle.AsRef<float>(_FogStrengthOffset);
+            return ref _Handle.AsRef<float>(_FogStrengthOffset.Value);
         }
     }
-    private static nint _FadeTimeOffset = -1;
+    internal static readonly LazySchema _FadeTimeOffset = new(0xE82608AD00BEDB08);
 
     public ref float FadeTime
     {
         get
         {
-            if (_FadeTimeOffset == -1) _FadeTimeOffset = Schema.GetOffset(0xE82608AD00BEDB08);
-            return ref _Handle.AsRef<float>(_FadeTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    internal static readonly LazySchema _StartDisabledOffset = new(0xE82608AD61ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0xE82608AD61ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static nint _IsEnabledOffset = -1;
+    internal static readonly LazySchema _IsEnabledOffset = new(0xE82608AD5360D70E);
 
     public ref bool IsEnabled
     {
         get
         {
-            if (_IsEnabledOffset == -1) _IsEnabledOffset = Schema.GetOffset(0xE82608AD5360D70E);
-            return ref _Handle.AsRef<bool>(_IsEnabledOffset);
+            return ref _Handle.AsRef<bool>(_IsEnabledOffset.Value);
         }
     }
-    private static nint _GradientFogNeedsTexturesOffset = -1;
+    internal static readonly LazySchema _GradientFogNeedsTexturesOffset = new(0xE82608AD55F47008);
 
     public ref bool GradientFogNeedsTextures
     {
         get
         {
-            if (_GradientFogNeedsTexturesOffset == -1) _GradientFogNeedsTexturesOffset = Schema.GetOffset(0xE82608AD55F47008);
-            return ref _Handle.AsRef<bool>(_GradientFogNeedsTexturesOffset);
+            return ref _Handle.AsRef<bool>(_GradientFogNeedsTexturesOffset.Value);
         }
     }
 

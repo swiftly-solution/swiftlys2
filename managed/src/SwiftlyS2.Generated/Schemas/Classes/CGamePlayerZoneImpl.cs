@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class CGamePlayerZoneImpl : CRuleBrushEntityImpl, CGamePlayerZo
 {
     public CGamePlayerZoneImpl(nint handle) : base(handle) { }
 
-    private static nint _OnPlayerInZoneOffset = -1;
+    internal static readonly LazySchema _OnPlayerInZoneOffset = new(0x35811C97FBD22730);
 
     public ref CEntityIOOutput OnPlayerInZone
     {
         get
         {
-            if (_OnPlayerInZoneOffset == -1) _OnPlayerInZoneOffset = Schema.GetOffset(0x35811C97FBD22730);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerInZoneOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerInZoneOffset.Value);
         }
     }
-    private static nint _OnPlayerOutZoneOffset = -1;
+    internal static readonly LazySchema _OnPlayerOutZoneOffset = new(0x35811C97E3DE880D);
 
     public ref CEntityIOOutput OnPlayerOutZone
     {
         get
         {
-            if (_OnPlayerOutZoneOffset == -1) _OnPlayerOutZoneOffset = Schema.GetOffset(0x35811C97E3DE880D);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerOutZoneOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerOutZoneOffset.Value);
         }
     }
-    private static nint _PlayersInCountOffset = -1;
+    internal static readonly LazySchema _PlayersInCountOffset = new(0x35811C9706A59501);
     private SchemaUntypedField? _PlayersInCountInstance;
 
     public SchemaUntypedField PlayersInCount
     {
         get
         {
-            if (_PlayersInCountOffset == -1) _PlayersInCountOffset = Schema.GetOffset(0x35811C9706A59501);
             var instance = _PlayersInCountInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PlayersInCountOffset);
+            instance.DangerousSetHandle(_Handle + _PlayersInCountOffset.Value);
             return instance;
         }
     }
-    private static nint _PlayersOutCountOffset = -1;
+    internal static readonly LazySchema _PlayersOutCountOffset = new(0x35811C976894D862);
     private SchemaUntypedField? _PlayersOutCountInstance;
 
     public SchemaUntypedField PlayersOutCount
     {
         get
         {
-            if (_PlayersOutCountOffset == -1) _PlayersOutCountOffset = Schema.GetOffset(0x35811C976894D862);
             var instance = _PlayersOutCountInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PlayersOutCountOffset);
+            instance.DangerousSetHandle(_Handle + _PlayersOutCountOffset.Value);
             return instance;
         }
     }

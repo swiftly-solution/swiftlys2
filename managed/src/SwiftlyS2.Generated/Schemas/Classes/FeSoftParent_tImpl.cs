@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FeSoftParent_tImpl : SchemaClass, FeSoftParent_t
 {
     public FeSoftParent_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentOffset = -1;
+    internal static readonly LazySchema _ParentOffset = new(0x2404393716640171);
 
     public ref int Parent
     {
         get
         {
-            if (_ParentOffset == -1) _ParentOffset = Schema.GetOffset(0x2404393716640171);
-            return ref _Handle.AsRef<int>(_ParentOffset);
+            return ref _Handle.AsRef<int>(_ParentOffset.Value);
         }
     }
-    private static nint _AlphaOffset = -1;
+    internal static readonly LazySchema _AlphaOffset = new(0x24043937684C8871);
 
     public ref float Alpha
     {
         get
         {
-            if (_AlphaOffset == -1) _AlphaOffset = Schema.GetOffset(0x24043937684C8871);
-            return ref _Handle.AsRef<float>(_AlphaOffset);
+            return ref _Handle.AsRef<float>(_AlphaOffset.Value);
         }
     }
 

@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_PredictionsImpl : TypedProtobuf<CMsgGCCStrike1
     }
 
     public uint EventId
-    { get => Accessor.GetUInt32("event_id"); set => Accessor.SetUInt32("event_id", value); }
+    { get => Accessor.GetUInt32(1 /* event_id */); set => Accessor.SetUInt32(1 /* event_id */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Predictions_GroupMatchTeamPick> GroupMatchTeamPicks
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Predictions_GroupMatchTeamPick>(Accessor, "group_match_team_picks"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Predictions_GroupMatchTeamPick>(Accessor, 2 /* group_match_team_picks */); }
+}

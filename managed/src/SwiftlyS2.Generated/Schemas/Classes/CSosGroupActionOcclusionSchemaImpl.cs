@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
 {
     public CSosGroupActionOcclusionSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _CalculationIntervalOffset = -1;
+    internal static readonly LazySchema _CalculationIntervalOffset = new(0x4ED94014C8AEEA3D);
 
     public ref float CalculationInterval
     {
         get
         {
-            if (_CalculationIntervalOffset == -1) _CalculationIntervalOffset = Schema.GetOffset(0x4ED94014C8AEEA3D);
-            return ref _Handle.AsRef<float>(_CalculationIntervalOffset);
+            return ref _Handle.AsRef<float>(_CalculationIntervalOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x4ED940145ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x4ED940145ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _OcclusionScaleOffset = -1;
+    internal static readonly LazySchema _OcclusionScaleOffset = new(0x4ED94014FF8BE452);
 
     public ref float OcclusionScale
     {
         get
         {
-            if (_OcclusionScaleOffset == -1) _OcclusionScaleOffset = Schema.GetOffset(0x4ED94014FF8BE452);
-            return ref _Handle.AsRef<float>(_OcclusionScaleOffset);
+            return ref _Handle.AsRef<float>(_OcclusionScaleOffset.Value);
         }
     }
-    private static nint _OcclusionMinOffset = -1;
+    internal static readonly LazySchema _OcclusionMinOffset = new(0x4ED9401462E6EDCC);
 
     public ref float OcclusionMin
     {
         get
         {
-            if (_OcclusionMinOffset == -1) _OcclusionMinOffset = Schema.GetOffset(0x4ED9401462E6EDCC);
-            return ref _Handle.AsRef<float>(_OcclusionMinOffset);
+            return ref _Handle.AsRef<float>(_OcclusionMinOffset.Value);
         }
     }
-    private static nint _OcclusionMaxOffset = -1;
+    internal static readonly LazySchema _OcclusionMaxOffset = new(0x4ED9401470D37C1E);
 
     public ref float OcclusionMax
     {
         get
         {
-            if (_OcclusionMaxOffset == -1) _OcclusionMaxOffset = Schema.GetOffset(0x4ED9401470D37C1E);
-            return ref _Handle.AsRef<float>(_OcclusionMaxOffset);
+            return ref _Handle.AsRef<float>(_OcclusionMaxOffset.Value);
         }
     }
-    private static nint _TestDepthOffset = -1;
+    internal static readonly LazySchema _TestDepthOffset = new(0x4ED94014DD26B024);
 
     public ref float TestDepth
     {
         get
         {
-            if (_TestDepthOffset == -1) _TestDepthOffset = Schema.GetOffset(0x4ED94014DD26B024);
-            return ref _Handle.AsRef<float>(_TestDepthOffset);
+            return ref _Handle.AsRef<float>(_TestDepthOffset.Value);
         }
     }
 

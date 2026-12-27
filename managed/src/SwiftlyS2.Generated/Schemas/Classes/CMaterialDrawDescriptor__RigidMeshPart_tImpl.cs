@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMaterialDrawDescriptor__RigidMeshPart_tImpl : SchemaClas
 {
     public CMaterialDrawDescriptor__RigidMeshPart_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RigidBLASIndexOffset = -1;
+    internal static readonly LazySchema _RigidBLASIndexOffset = new(0xD375EED8EE87873E);
 
     public ref ushort RigidBLASIndex
     {
         get
         {
-            if (_RigidBLASIndexOffset == -1) _RigidBLASIndexOffset = Schema.GetOffset(0xD375EED8EE87873E);
-            return ref _Handle.AsRef<ushort>(_RigidBLASIndexOffset);
+            return ref _Handle.AsRef<ushort>(_RigidBLASIndexOffset.Value);
         }
     }
-    private static nint _BoneIndexOffset = -1;
+    internal static readonly LazySchema _BoneIndexOffset = new(0xD375EED89F407B79);
 
     public ref short BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0xD375EED89F407B79);
-            return ref _Handle.AsRef<short>(_BoneIndexOffset);
+            return ref _Handle.AsRef<short>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _StartIndexOffsetOffset = -1;
+    internal static readonly LazySchema _StartIndexOffsetOffset = new(0xD375EED891EF1626);
 
     public ref uint StartIndexOffset
     {
         get
         {
-            if (_StartIndexOffsetOffset == -1) _StartIndexOffsetOffset = Schema.GetOffset(0xD375EED891EF1626);
-            return ref _Handle.AsRef<uint>(_StartIndexOffsetOffset);
+            return ref _Handle.AsRef<uint>(_StartIndexOffsetOffset.Value);
         }
     }
-    private static nint _PrimitiveCountOffset = -1;
+    internal static readonly LazySchema _PrimitiveCountOffset = new(0xD375EED8B627A621);
 
     public ref uint PrimitiveCount
     {
         get
         {
-            if (_PrimitiveCountOffset == -1) _PrimitiveCountOffset = Schema.GetOffset(0xD375EED8B627A621);
-            return ref _Handle.AsRef<uint>(_PrimitiveCountOffset);
+            return ref _Handle.AsRef<uint>(_PrimitiveCountOffset.Value);
         }
     }
 

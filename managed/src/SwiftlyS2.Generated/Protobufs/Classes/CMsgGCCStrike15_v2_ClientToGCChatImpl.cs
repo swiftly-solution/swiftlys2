@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_ClientToGCChatImpl : TypedProtobuf<CMsgGCCStri
     }
 
     public ulong MatchId
-    { get => Accessor.GetUInt64("match_id"); set => Accessor.SetUInt64("match_id", value); }
+    { get => Accessor.GetUInt64(1 /* match_id */); set => Accessor.SetUInt64(1 /* match_id */, value); }
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
-}
+    { get => Accessor.GetString(2 /* text */); set => Accessor.SetString(2 /* text */, value); }
+}

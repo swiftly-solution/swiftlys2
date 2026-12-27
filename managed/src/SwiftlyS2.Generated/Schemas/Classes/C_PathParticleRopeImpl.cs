@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,186 +17,169 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
 {
     public C_PathParticleRopeImpl(nint handle) : base(handle) { }
 
-    private static nint _StartActiveOffset = -1;
+    internal static readonly LazySchema _StartActiveOffset = new(0xA27E5B6E953CBC21);
 
     public ref bool StartActive
     {
         get
         {
-            if (_StartActiveOffset == -1) _StartActiveOffset = Schema.GetOffset(0xA27E5B6E953CBC21);
-            return ref _Handle.AsRef<bool>(_StartActiveOffset);
+            return ref _Handle.AsRef<bool>(_StartActiveOffset.Value);
         }
     }
-    private static nint _MaxSimulationTimeOffset = -1;
+    internal static readonly LazySchema _MaxSimulationTimeOffset = new(0xA27E5B6E80F036E5);
 
     public ref float MaxSimulationTime
     {
         get
         {
-            if (_MaxSimulationTimeOffset == -1) _MaxSimulationTimeOffset = Schema.GetOffset(0xA27E5B6E80F036E5);
-            return ref _Handle.AsRef<float>(_MaxSimulationTimeOffset);
+            return ref _Handle.AsRef<float>(_MaxSimulationTimeOffset.Value);
         }
     }
-    private static nint _EffectNameOffset = -1;
+    internal static readonly LazySchema _EffectNameOffset = new(0xA27E5B6E82D2BFC7);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0xA27E5B6E82D2BFC7);
-            return Schema.GetString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0xA27E5B6E82D2BFC7);
-            Schema.SetString(_Handle, _EffectNameOffset, value);
+            Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static nint _PathNodes_NameOffset = -1;
+    internal static readonly LazySchema _PathNodes_NameOffset = new(0xA27E5B6EFFAFA92F);
 
     public ref CUtlVector<SchemaUntypedField> PathNodes_Name
     {
         get
         {
-            if (_PathNodes_NameOffset == -1) _PathNodes_NameOffset = Schema.GetOffset(0xA27E5B6EFFAFA92F);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_PathNodes_NameOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_PathNodes_NameOffset.Value);
         }
     }
-    private static nint _ParticleSpacingOffset = -1;
+    internal static readonly LazySchema _ParticleSpacingOffset = new(0xA27E5B6E66CCF542);
 
     public ref float ParticleSpacing
     {
         get
         {
-            if (_ParticleSpacingOffset == -1) _ParticleSpacingOffset = Schema.GetOffset(0xA27E5B6E66CCF542);
-            return ref _Handle.AsRef<float>(_ParticleSpacingOffset);
+            return ref _Handle.AsRef<float>(_ParticleSpacingOffset.Value);
         }
     }
-    private static nint _SlackOffset = -1;
+    internal static readonly LazySchema _SlackOffset = new(0xA27E5B6E183285C9);
 
     public ref float Slack
     {
         get
         {
-            if (_SlackOffset == -1) _SlackOffset = Schema.GetOffset(0xA27E5B6E183285C9);
-            return ref _Handle.AsRef<float>(_SlackOffset);
+            return ref _Handle.AsRef<float>(_SlackOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0xA27E5B6E5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xA27E5B6E5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ColorTintOffset = -1;
+    internal static readonly LazySchema _ColorTintOffset = new(0xA27E5B6ED55CDDFD);
 
     public ref Color ColorTint
     {
         get
         {
-            if (_ColorTintOffset == -1) _ColorTintOffset = Schema.GetOffset(0xA27E5B6ED55CDDFD);
-            return ref _Handle.AsRef<Color>(_ColorTintOffset);
+            return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static nint _EffectStateOffset = -1;
+    internal static readonly LazySchema _EffectStateOffset = new(0xA27E5B6E4188A2AD);
 
     public ref int EffectState
     {
         get
         {
-            if (_EffectStateOffset == -1) _EffectStateOffset = Schema.GetOffset(0xA27E5B6E4188A2AD);
-            return ref _Handle.AsRef<int>(_EffectStateOffset);
+            return ref _Handle.AsRef<int>(_EffectStateOffset.Value);
         }
     }
-    private static nint _EffectIndexOffset = -1;
+    internal static readonly LazySchema _EffectIndexOffset = new(0xA27E5B6E3C93DC73);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> EffectIndex
     {
         get
         {
-            if (_EffectIndexOffset == -1) _EffectIndexOffset = Schema.GetOffset(0xA27E5B6E3C93DC73);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_EffectIndexOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_EffectIndexOffset.Value);
         }
     }
-    private static nint _PathNodes_PositionOffset = -1;
+    internal static readonly LazySchema _PathNodes_PositionOffset = new(0xA27E5B6EC84253C7);
     private SchemaUntypedField? _PathNodes_PositionInstance;
 
     public SchemaUntypedField PathNodes_Position
     {
         get
         {
-            if (_PathNodes_PositionOffset == -1) _PathNodes_PositionOffset = Schema.GetOffset(0xA27E5B6EC84253C7);
             var instance = _PathNodes_PositionInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PathNodes_PositionOffset);
+            instance.DangerousSetHandle(_Handle + _PathNodes_PositionOffset.Value);
             return instance;
         }
     }
-    private static nint _PathNodes_TangentInOffset = -1;
+    internal static readonly LazySchema _PathNodes_TangentInOffset = new(0xA27E5B6E4CEA7F8E);
     private SchemaUntypedField? _PathNodes_TangentInInstance;
 
     public SchemaUntypedField PathNodes_TangentIn
     {
         get
         {
-            if (_PathNodes_TangentInOffset == -1) _PathNodes_TangentInOffset = Schema.GetOffset(0xA27E5B6E4CEA7F8E);
             var instance = _PathNodes_TangentInInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PathNodes_TangentInOffset);
+            instance.DangerousSetHandle(_Handle + _PathNodes_TangentInOffset.Value);
             return instance;
         }
     }
-    private static nint _PathNodes_TangentOutOffset = -1;
+    internal static readonly LazySchema _PathNodes_TangentOutOffset = new(0xA27E5B6E218FA6AF);
     private SchemaUntypedField? _PathNodes_TangentOutInstance;
 
     public SchemaUntypedField PathNodes_TangentOut
     {
         get
         {
-            if (_PathNodes_TangentOutOffset == -1) _PathNodes_TangentOutOffset = Schema.GetOffset(0xA27E5B6E218FA6AF);
             var instance = _PathNodes_TangentOutInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PathNodes_TangentOutOffset);
+            instance.DangerousSetHandle(_Handle + _PathNodes_TangentOutOffset.Value);
             return instance;
         }
     }
-    private static nint _PathNodes_ColorOffset = -1;
+    internal static readonly LazySchema _PathNodes_ColorOffset = new(0xA27E5B6E6DB8C1DB);
     private SchemaUntypedField? _PathNodes_ColorInstance;
 
     public SchemaUntypedField PathNodes_Color
     {
         get
         {
-            if (_PathNodes_ColorOffset == -1) _PathNodes_ColorOffset = Schema.GetOffset(0xA27E5B6E6DB8C1DB);
             var instance = _PathNodes_ColorInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PathNodes_ColorOffset);
+            instance.DangerousSetHandle(_Handle + _PathNodes_ColorOffset.Value);
             return instance;
         }
     }
-    private static nint _PathNodes_PinEnabledOffset = -1;
+    internal static readonly LazySchema _PathNodes_PinEnabledOffset = new(0xA27E5B6E830E8AD8);
     private SchemaUntypedField? _PathNodes_PinEnabledInstance;
 
     public SchemaUntypedField PathNodes_PinEnabled
     {
         get
         {
-            if (_PathNodes_PinEnabledOffset == -1) _PathNodes_PinEnabledOffset = Schema.GetOffset(0xA27E5B6E830E8AD8);
             var instance = _PathNodes_PinEnabledInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PathNodes_PinEnabledOffset);
+            instance.DangerousSetHandle(_Handle + _PathNodes_PinEnabledOffset.Value);
             return instance;
         }
     }
-    private static nint _PathNodes_RadiusScaleOffset = -1;
+    internal static readonly LazySchema _PathNodes_RadiusScaleOffset = new(0xA27E5B6E593CB340);
     private SchemaUntypedField? _PathNodes_RadiusScaleInstance;
 
     public SchemaUntypedField PathNodes_RadiusScale
     {
         get
         {
-            if (_PathNodes_RadiusScaleOffset == -1) _PathNodes_RadiusScaleOffset = Schema.GetOffset(0xA27E5B6E593CB340);
             var instance = _PathNodes_RadiusScaleInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PathNodes_RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _PathNodes_RadiusScaleOffset.Value);
             return instance;
         }
     }

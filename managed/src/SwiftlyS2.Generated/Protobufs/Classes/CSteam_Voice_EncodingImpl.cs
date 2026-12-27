@@ -13,5 +13,5 @@ internal class CSteam_Voice_EncodingImpl : TypedProtobuf<CSteam_Voice_Encoding>,
     }
 
     public byte[] VoiceData
-    { get => Accessor.GetBytes("voice_data"); set => Accessor.SetBytes("voice_data", value); }
-}
+    { get => Accessor.GetBytes(1 /* voice_data */); set => Accessor.SetBytes(1 /* voice_data */, value); }
+}

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMomentaryRotButtonUpdateThink()
     {
-        CMomentaryRotButtonUpdateThinkHookGuid = CMomentaryRotButtonUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CMomentaryRotButtonUpdateThinkPipeline(a1, () => next()(a1)));
+        CMomentaryRotButtonUpdateThinkHookGuid = CMomentaryRotButtonUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CMomentaryRotButtonUpdateThinkPipeline(a1, next));
         return CMomentaryRotButtonUpdateThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMomentaryRotButtonUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CMomentaryRotButtonUpdateThinkPipeline(nint a1, Func<CMomentaryRotButtonUpdateThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CMomentaryRotButton>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CMomentaryRotButton ?? Helper.AsSchema<CMomentaryRotButton>(a1);
 
             var preCtx = new CMomentaryRotButtonUpdateThinkPreContext { SchemaObject = schemaObject };
             InvokeCMomentaryRotButtonUpdateThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMomentaryRotButtonUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCMomentaryRotButtonUpdateThinkPost(ref postCtx);

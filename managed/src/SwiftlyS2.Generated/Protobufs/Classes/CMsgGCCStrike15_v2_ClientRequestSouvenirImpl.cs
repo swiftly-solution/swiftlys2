@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_ClientRequestSouvenirImpl : TypedProtobuf<CMsg
     }
 
     public ulong Itemid
-    { get => Accessor.GetUInt64("itemid"); set => Accessor.SetUInt64("itemid", value); }
+    { get => Accessor.GetUInt64(1 /* itemid */); set => Accessor.SetUInt64(1 /* itemid */, value); }
     public ulong Matchid
-    { get => Accessor.GetUInt64("matchid"); set => Accessor.SetUInt64("matchid", value); }
+    { get => Accessor.GetUInt64(2 /* matchid */); set => Accessor.SetUInt64(2 /* matchid */, value); }
     public int Eventid
-    { get => Accessor.GetInt32("eventid"); set => Accessor.SetInt32("eventid", value); }
-}
+    { get => Accessor.GetInt32(3 /* eventid */); set => Accessor.SetInt32(3 /* eventid */, value); }
+}

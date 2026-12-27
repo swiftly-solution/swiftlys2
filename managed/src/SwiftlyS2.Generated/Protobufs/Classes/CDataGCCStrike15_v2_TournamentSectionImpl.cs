@@ -13,11 +13,11 @@ internal class CDataGCCStrike15_v2_TournamentSectionImpl : TypedProtobuf<CDataGC
     }
 
     public uint Sectionid
-    { get => Accessor.GetUInt32("sectionid"); set => Accessor.SetUInt32("sectionid", value); }
+    { get => Accessor.GetUInt32(1 /* sectionid */); set => Accessor.SetUInt32(1 /* sectionid */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
     public string Desc
-    { get => Accessor.GetString("desc"); set => Accessor.SetString("desc", value); }
+    { get => Accessor.GetString(3 /* desc */); set => Accessor.SetString(3 /* desc */, value); }
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup> Groups
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup>(Accessor, "groups"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup>(Accessor, 4 /* groups */); }
+}

@@ -13,19 +13,19 @@ internal class CSGOUserCmdPBImpl : TypedProtobuf<CSGOUserCmdPB>, CSGOUserCmdPB
     }
 
     public CBaseUserCmdPB Base
-    { get => new CBaseUserCmdPBImpl(NativeNetMessages.GetNestedMessage(Address, "base"), false); }
+    { get => new CBaseUserCmdPBImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* base */), false); }
     public IProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB> InputHistory
-    { get => new ProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB>(Accessor, "input_history"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB>(Accessor, 2 /* input_history */); }
     public int Attack1StartHistoryIndex
-    { get => Accessor.GetInt32("attack1_start_history_index"); set => Accessor.SetInt32("attack1_start_history_index", value); }
+    { get => Accessor.GetInt32(6 /* attack1_start_history_index */); set => Accessor.SetInt32(6 /* attack1_start_history_index */, value); }
     public int Attack2StartHistoryIndex
-    { get => Accessor.GetInt32("attack2_start_history_index"); set => Accessor.SetInt32("attack2_start_history_index", value); }
+    { get => Accessor.GetInt32(7 /* attack2_start_history_index */); set => Accessor.SetInt32(7 /* attack2_start_history_index */, value); }
     public bool LeftHandDesired
-    { get => Accessor.GetBool("left_hand_desired"); set => Accessor.SetBool("left_hand_desired", value); }
+    { get => Accessor.GetBool(9 /* left_hand_desired */); set => Accessor.SetBool(9 /* left_hand_desired */, value); }
     public bool IsPredictingBodyShotFx
-    { get => Accessor.GetBool("is_predicting_body_shot_fx"); set => Accessor.SetBool("is_predicting_body_shot_fx", value); }
+    { get => Accessor.GetBool(11 /* is_predicting_body_shot_fx */); set => Accessor.SetBool(11 /* is_predicting_body_shot_fx */, value); }
     public bool IsPredictingHeadShotFx
-    { get => Accessor.GetBool("is_predicting_head_shot_fx"); set => Accessor.SetBool("is_predicting_head_shot_fx", value); }
+    { get => Accessor.GetBool(12 /* is_predicting_head_shot_fx */); set => Accessor.SetBool(12 /* is_predicting_head_shot_fx */, value); }
     public bool IsPredictingKillRagdolls
-    { get => Accessor.GetBool("is_predicting_kill_ragdolls"); set => Accessor.SetBool("is_predicting_kill_ragdolls", value); }
-}
+    { get => Accessor.GetBool(13 /* is_predicting_kill_ragdolls */); set => Accessor.SetBool(13 /* is_predicting_kill_ragdolls */, value); }
+}

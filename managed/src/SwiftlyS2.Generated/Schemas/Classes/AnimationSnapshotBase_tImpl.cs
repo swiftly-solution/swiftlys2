@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,96 +17,87 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
 {
     public AnimationSnapshotBase_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RealTimeOffset = -1;
+    internal static readonly LazySchema _RealTimeOffset = new(0x608F9331168EC02);
 
     public ref float RealTime
     {
         get
         {
-            if (_RealTimeOffset == -1) _RealTimeOffset = Schema.GetOffset(0x608F9331168EC02);
-            return ref _Handle.AsRef<float>(_RealTimeOffset);
+            return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static nint _RootToWorldOffset = -1;
+    internal static readonly LazySchema _RootToWorldOffset = new(0x608F9331F80AFC0);
 
     public ref matrix3x4_t RootToWorld
     {
         get
         {
-            if (_RootToWorldOffset == -1) _RootToWorldOffset = Schema.GetOffset(0x608F9331F80AFC0);
-            return ref _Handle.AsRef<matrix3x4_t>(_RootToWorldOffset);
+            return ref _Handle.AsRef<matrix3x4_t>(_RootToWorldOffset.Value);
         }
     }
-    private static nint _BonesInWorldSpaceOffset = -1;
+    internal static readonly LazySchema _BonesInWorldSpaceOffset = new(0x608F933BDD22AA1);
 
     public ref bool BonesInWorldSpace
     {
         get
         {
-            if (_BonesInWorldSpaceOffset == -1) _BonesInWorldSpaceOffset = Schema.GetOffset(0x608F933BDD22AA1);
-            return ref _Handle.AsRef<bool>(_BonesInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_BonesInWorldSpaceOffset.Value);
         }
     }
-    private static nint _BoneSetupMaskOffset = -1;
+    internal static readonly LazySchema _BoneSetupMaskOffset = new(0x608F9334B3C48C8);
 
     public ref CUtlVector<uint> BoneSetupMask
     {
         get
         {
-            if (_BoneSetupMaskOffset == -1) _BoneSetupMaskOffset = Schema.GetOffset(0x608F9334B3C48C8);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_BoneSetupMaskOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_BoneSetupMaskOffset.Value);
         }
     }
-    private static nint _BoneTransformsOffset = -1;
+    internal static readonly LazySchema _BoneTransformsOffset = new(0x608F933ED000DE6);
 
     public ref CUtlVector<matrix3x4_t> BoneTransforms
     {
         get
         {
-            if (_BoneTransformsOffset == -1) _BoneTransformsOffset = Schema.GetOffset(0x608F933ED000DE6);
-            return ref _Handle.AsRef<CUtlVector<matrix3x4_t>>(_BoneTransformsOffset);
+            return ref _Handle.AsRef<CUtlVector<matrix3x4_t>>(_BoneTransformsOffset.Value);
         }
     }
-    private static nint _FlexControllersOffset = -1;
+    internal static readonly LazySchema _FlexControllersOffset = new(0x608F9337742939B);
 
     public ref CUtlVector<float> FlexControllers
     {
         get
         {
-            if (_FlexControllersOffset == -1) _FlexControllersOffset = Schema.GetOffset(0x608F9337742939B);
-            return ref _Handle.AsRef<CUtlVector<float>>(_FlexControllersOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_FlexControllersOffset.Value);
         }
     }
-    private static nint _SnapshotTypeOffset = -1;
+    internal static readonly LazySchema _SnapshotTypeOffset = new(0x608F933533E5725);
 
     public ref AnimationSnapshotType_t SnapshotType
     {
         get
         {
-            if (_SnapshotTypeOffset == -1) _SnapshotTypeOffset = Schema.GetOffset(0x608F933533E5725);
-            return ref _Handle.AsRef<AnimationSnapshotType_t>(_SnapshotTypeOffset);
+            return ref _Handle.AsRef<AnimationSnapshotType_t>(_SnapshotTypeOffset.Value);
         }
     }
-    private static nint _HasDecodeDumpOffset = -1;
+    internal static readonly LazySchema _HasDecodeDumpOffset = new(0x608F933BECD8B97);
 
     public ref bool HasDecodeDump
     {
         get
         {
-            if (_HasDecodeDumpOffset == -1) _HasDecodeDumpOffset = Schema.GetOffset(0x608F933BECD8B97);
-            return ref _Handle.AsRef<bool>(_HasDecodeDumpOffset);
+            return ref _Handle.AsRef<bool>(_HasDecodeDumpOffset.Value);
         }
     }
-    private static nint _DecodeDumpOffset = -1;
+    internal static readonly LazySchema _DecodeDumpOffset = new(0x608F9332577A819);
     private AnimationDecodeDebugDumpElement_tImpl? _DecodeDumpInstance;
 
     public AnimationDecodeDebugDumpElement_t DecodeDump
     {
         get
         {
-            if (_DecodeDumpOffset == -1) _DecodeDumpOffset = Schema.GetOffset(0x608F9332577A819);
             var instance = _DecodeDumpInstance ??= new AnimationDecodeDebugDumpElement_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DecodeDumpOffset);
+            instance.DangerousSetHandle(_Handle + _DecodeDumpOffset.Value);
             return instance;
         }
     }

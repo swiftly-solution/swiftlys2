@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
 {
     public CConcreteAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _PreviewButtonOffset = -1;
+    internal static readonly LazySchema _PreviewButtonOffset = new(0xFB67B7E37D0352C7);
 
     public ref AnimParamButton_t PreviewButton
     {
         get
         {
-            if (_PreviewButtonOffset == -1) _PreviewButtonOffset = Schema.GetOffset(0xFB67B7E37D0352C7);
-            return ref _Handle.AsRef<AnimParamButton_t>(_PreviewButtonOffset);
+            return ref _Handle.AsRef<AnimParamButton_t>(_PreviewButtonOffset.Value);
         }
     }
-    private static nint _NetworkSettingOffset = -1;
+    internal static readonly LazySchema _NetworkSettingOffset = new(0xFB67B7E3EEBF9DD2);
 
     public ref AnimParamNetworkSetting NetworkSetting
     {
         get
         {
-            if (_NetworkSettingOffset == -1) _NetworkSettingOffset = Schema.GetOffset(0xFB67B7E3EEBF9DD2);
-            return ref _Handle.AsRef<AnimParamNetworkSetting>(_NetworkSettingOffset);
+            return ref _Handle.AsRef<AnimParamNetworkSetting>(_NetworkSettingOffset.Value);
         }
     }
-    private static nint _UseMostRecentValueOffset = -1;
+    internal static readonly LazySchema _UseMostRecentValueOffset = new(0xFB67B7E37693B669);
 
     public ref bool UseMostRecentValue
     {
         get
         {
-            if (_UseMostRecentValueOffset == -1) _UseMostRecentValueOffset = Schema.GetOffset(0xFB67B7E37693B669);
-            return ref _Handle.AsRef<bool>(_UseMostRecentValueOffset);
+            return ref _Handle.AsRef<bool>(_UseMostRecentValueOffset.Value);
         }
     }
-    private static nint _AutoResetOffset = -1;
+    internal static readonly LazySchema _AutoResetOffset = new(0xFB67B7E3EBC32499);
 
     public ref bool AutoReset
     {
         get
         {
-            if (_AutoResetOffset == -1) _AutoResetOffset = Schema.GetOffset(0xFB67B7E3EBC32499);
-            return ref _Handle.AsRef<bool>(_AutoResetOffset);
+            return ref _Handle.AsRef<bool>(_AutoResetOffset.Value);
         }
     }
-    private static nint _GameWritableOffset = -1;
+    internal static readonly LazySchema _GameWritableOffset = new(0xFB67B7E3FB2CA7F7);
 
     public ref bool GameWritable
     {
         get
         {
-            if (_GameWritableOffset == -1) _GameWritableOffset = Schema.GetOffset(0xFB67B7E3FB2CA7F7);
-            return ref _Handle.AsRef<bool>(_GameWritableOffset);
+            return ref _Handle.AsRef<bool>(_GameWritableOffset.Value);
         }
     }
-    private static nint _GraphWritableOffset = -1;
+    internal static readonly LazySchema _GraphWritableOffset = new(0xFB67B7E30633E7B7);
 
     public ref bool GraphWritable
     {
         get
         {
-            if (_GraphWritableOffset == -1) _GraphWritableOffset = Schema.GetOffset(0xFB67B7E30633E7B7);
-            return ref _Handle.AsRef<bool>(_GraphWritableOffset);
+            return ref _Handle.AsRef<bool>(_GraphWritableOffset.Value);
         }
     }
 

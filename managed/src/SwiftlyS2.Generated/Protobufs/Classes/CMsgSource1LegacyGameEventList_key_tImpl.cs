@@ -13,7 +13,7 @@ internal class CMsgSource1LegacyGameEventList_key_tImpl : TypedProtobuf<CMsgSour
     }
 
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
+    { get => Accessor.GetInt32(1 /* type */); set => Accessor.SetInt32(1 /* type */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
-}
+    { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,97 +17,88 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
 {
     public CNmChainLookatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _EndEffectorBoneIDOffset = -1;
+    internal static readonly LazySchema _EndEffectorBoneIDOffset = new(0x3D3669027429BFC5);
 
     public ref CGlobalSymbol EndEffectorBoneID
     {
         get
         {
-            if (_EndEffectorBoneIDOffset == -1) _EndEffectorBoneIDOffset = Schema.GetOffset(0x3D3669027429BFC5);
-            return ref _Handle.AsRef<CGlobalSymbol>(_EndEffectorBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_EndEffectorBoneIDOffset.Value);
         }
     }
-    private static nint _EndEffectorForwardAxisOffset = -1;
+    internal static readonly LazySchema _EndEffectorForwardAxisOffset = new(0x3D366902FB45FDBE);
 
     public ref Vector EndEffectorForwardAxis
     {
         get
         {
-            if (_EndEffectorForwardAxisOffset == -1) _EndEffectorForwardAxisOffset = Schema.GetOffset(0x3D366902FB45FDBE);
-            return ref _Handle.AsRef<Vector>(_EndEffectorForwardAxisOffset);
+            return ref _Handle.AsRef<Vector>(_EndEffectorForwardAxisOffset.Value);
         }
     }
-    private static nint _EndEffectorOffsetOffset = -1;
+    internal static readonly LazySchema _EndEffectorOffsetOffset = new(0x3D3669029CBCDDD9);
 
     public ref Vector EndEffectorOffset
     {
         get
         {
-            if (_EndEffectorOffsetOffset == -1) _EndEffectorOffsetOffset = Schema.GetOffset(0x3D3669029CBCDDD9);
-            return ref _Handle.AsRef<Vector>(_EndEffectorOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_EndEffectorOffsetOffset.Value);
         }
     }
-    private static nint _LookatTargetNodeIdxOffset = -1;
+    internal static readonly LazySchema _LookatTargetNodeIdxOffset = new(0x3D36690221A633B1);
 
     public ref short LookatTargetNodeIdx
     {
         get
         {
-            if (_LookatTargetNodeIdxOffset == -1) _LookatTargetNodeIdxOffset = Schema.GetOffset(0x3D36690221A633B1);
-            return ref _Handle.AsRef<short>(_LookatTargetNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_LookatTargetNodeIdxOffset.Value);
         }
     }
-    private static nint _EnabledNodeIdxOffset = -1;
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x3D366902F7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
         get
         {
-            if (_EnabledNodeIdxOffset == -1) _EnabledNodeIdxOffset = Schema.GetOffset(0x3D366902F7CDF5E9);
-            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0x3D3669026D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0x3D3669026D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _ChainWeightsOffset = -1;
+    internal static readonly LazySchema _ChainWeightsOffset = new(0x3D36690261882157);
     private SchemaUntypedField? _ChainWeightsInstance;
 
     public SchemaUntypedField ChainWeights
     {
         get
         {
-            if (_ChainWeightsOffset == -1) _ChainWeightsOffset = Schema.GetOffset(0x3D36690261882157);
             var instance = _ChainWeightsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ChainWeightsOffset);
+            instance.DangerousSetHandle(_Handle + _ChainWeightsOffset.Value);
             return instance;
         }
     }
-    private static nint _ChainLengthOffset = -1;
+    internal static readonly LazySchema _ChainLengthOffset = new(0x3D366902ACB94336);
 
     public ref byte ChainLength
     {
         get
         {
-            if (_ChainLengthOffset == -1) _ChainLengthOffset = Schema.GetOffset(0x3D366902ACB94336);
-            return ref _Handle.AsRef<byte>(_ChainLengthOffset);
+            return ref _Handle.AsRef<byte>(_ChainLengthOffset.Value);
         }
     }
-    private static nint _IsTargetInWorldSpaceOffset = -1;
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x3D3669025F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
         get
         {
-            if (_IsTargetInWorldSpaceOffset == -1) _IsTargetInWorldSpaceOffset = Schema.GetOffset(0x3D3669025F56E0C5);
-            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
 

@@ -13,7 +13,7 @@ internal class CCSUsrMsg_ServerRankRevealAllImpl : NetMessage<CCSUsrMsg_ServerRa
     }
 
     public int SecondsTillShutdown
-    { get => Accessor.GetInt32("seconds_till_shutdown"); set => Accessor.SetInt32("seconds_till_shutdown", value); }
+    { get => Accessor.GetInt32(1 /* seconds_till_shutdown */); set => Accessor.SetInt32(1 /* seconds_till_shutdown */, value); }
     public CMsgGCCStrike15_v2_MatchmakingGC2ServerReserve Reservation
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl(NativeNetMessages.GetNestedMessage(Address, "reservation"), false); }
-}
+    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* reservation */), false); }
+}

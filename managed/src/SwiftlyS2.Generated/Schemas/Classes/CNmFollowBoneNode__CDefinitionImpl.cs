@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmFollowBoneNode__CDefinitionImpl : CNmPassthroughNode__
 {
     public CNmFollowBoneNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneOffset = -1;
+    internal static readonly LazySchema _BoneOffset = new(0x51BD725C8020F02F);
 
     public ref CGlobalSymbol Bone
     {
         get
         {
-            if (_BoneOffset == -1) _BoneOffset = Schema.GetOffset(0x51BD725C8020F02F);
-            return ref _Handle.AsRef<CGlobalSymbol>(_BoneOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_BoneOffset.Value);
         }
     }
-    private static nint _FollowTargetBoneOffset = -1;
+    internal static readonly LazySchema _FollowTargetBoneOffset = new(0x51BD725C38216D8B);
 
     public ref CGlobalSymbol FollowTargetBone
     {
         get
         {
-            if (_FollowTargetBoneOffset == -1) _FollowTargetBoneOffset = Schema.GetOffset(0x51BD725C38216D8B);
-            return ref _Handle.AsRef<CGlobalSymbol>(_FollowTargetBoneOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_FollowTargetBoneOffset.Value);
         }
     }
-    private static nint _EnabledNodeIdxOffset = -1;
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x51BD725CF7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
         get
         {
-            if (_EnabledNodeIdxOffset == -1) _EnabledNodeIdxOffset = Schema.GetOffset(0x51BD725CF7CDF5E9);
-            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0x51BD725C90FD5BB2);
 
     public ref NmFollowBoneMode_t Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0x51BD725C90FD5BB2);
-            return ref _Handle.AsRef<NmFollowBoneMode_t>(_ModeOffset);
+            return ref _Handle.AsRef<NmFollowBoneMode_t>(_ModeOffset.Value);
         }
     }
 

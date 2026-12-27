@@ -13,7 +13,7 @@ internal class CMsgCraftItemsRequestImpl : TypedProtobuf<CMsgCraftItemsRequest>,
     }
 
     public uint RecipeDef
-    { get => Accessor.GetUInt32("recipe_def"); set => Accessor.SetUInt32("recipe_def", value); }
+    { get => Accessor.GetUInt32(1 /* recipe_def */); set => Accessor.SetUInt32(1 /* recipe_def */, value); }
     public IProtobufRepeatedFieldValueType<ulong> CraftItems
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "craft_items"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* craft_items */); }
+}

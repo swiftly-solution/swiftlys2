@@ -13,9 +13,9 @@ internal class CMsgInviteToPartyImpl : TypedProtobuf<CMsgInviteToParty>, CMsgInv
     }
 
     public ulong SteamId
-    { get => Accessor.GetUInt64("steam_id"); set => Accessor.SetUInt64("steam_id", value); }
+    { get => Accessor.GetUInt64(1 /* steam_id */); set => Accessor.SetUInt64(1 /* steam_id */, value); }
     public uint ClientVersion
-    { get => Accessor.GetUInt32("client_version"); set => Accessor.SetUInt32("client_version", value); }
+    { get => Accessor.GetUInt32(2 /* client_version */); set => Accessor.SetUInt32(2 /* client_version */, value); }
     public uint TeamInvite
-    { get => Accessor.GetUInt32("team_invite"); set => Accessor.SetUInt32("team_invite", value); }
-}
+    { get => Accessor.GetUInt32(3 /* team_invite */); set => Accessor.SetUInt32(3 /* team_invite */, value); }
+}

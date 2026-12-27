@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class C_OP_ControlPointToRadialScreenSpaceImpl : CParticleFunct
 {
     public C_OP_ControlPointToRadialScreenSpaceImpl(nint handle) : base(handle) { }
 
-    private static nint _CPInOffset = -1;
+    internal static readonly LazySchema _CPInOffset = new(0xF5E82FE8CAF7E91D);
 
     public ref int CPIn
     {
         get
         {
-            if (_CPInOffset == -1) _CPInOffset = Schema.GetOffset(0xF5E82FE8CAF7E91D);
-            return ref _Handle.AsRef<int>(_CPInOffset);
+            return ref _Handle.AsRef<int>(_CPInOffset.Value);
         }
     }
-    private static nint _CP1PosOffset = -1;
+    internal static readonly LazySchema _CP1PosOffset = new(0xF5E82FE8408288D9);
 
     public ref Vector CP1Pos
     {
         get
         {
-            if (_CP1PosOffset == -1) _CP1PosOffset = Schema.GetOffset(0xF5E82FE8408288D9);
-            return ref _Handle.AsRef<Vector>(_CP1PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static nint _CPOutOffset = -1;
+    internal static readonly LazySchema _CPOutOffset = new(0xF5E82FE8BAE50826);
 
     public ref int CPOut
     {
         get
         {
-            if (_CPOutOffset == -1) _CPOutOffset = Schema.GetOffset(0xF5E82FE8BAE50826);
-            return ref _Handle.AsRef<int>(_CPOutOffset);
+            return ref _Handle.AsRef<int>(_CPOutOffset.Value);
         }
     }
-    private static nint _CPOutFieldOffset = -1;
+    internal static readonly LazySchema _CPOutFieldOffset = new(0xF5E82FE8A29393C2);
 
     public ref int CPOutField
     {
         get
         {
-            if (_CPOutFieldOffset == -1) _CPOutFieldOffset = Schema.GetOffset(0xF5E82FE8A29393C2);
-            return ref _Handle.AsRef<int>(_CPOutFieldOffset);
+            return ref _Handle.AsRef<int>(_CPOutFieldOffset.Value);
         }
     }
-    private static nint _CPSSPosOutOffset = -1;
+    internal static readonly LazySchema _CPSSPosOutOffset = new(0xF5E82FE881CD01AE);
 
     public ref int CPSSPosOut
     {
         get
         {
-            if (_CPSSPosOutOffset == -1) _CPSSPosOutOffset = Schema.GetOffset(0xF5E82FE881CD01AE);
-            return ref _Handle.AsRef<int>(_CPSSPosOutOffset);
+            return ref _Handle.AsRef<int>(_CPSSPosOutOffset.Value);
         }
     }
 

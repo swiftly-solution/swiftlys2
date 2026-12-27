@@ -193,12 +193,12 @@ internal class GameEventService : IGameEventService, IDisposable
 
     public Task FireAsync<T>() where T : IGameEvent<T>
     {
-        return SchedulerManager.QueueOrNow(Fire<T>);
+        return SchedulerManager.QueueOrNow(this, static s => s.Fire<T>());
     }
 
     public Task FireAsync<T>( Action<T> configureEvent ) where T : IGameEvent<T>
     {
-        return SchedulerManager.QueueOrNow(() => Fire(configureEvent));
+        return SchedulerManager.QueueOrNow((self: this, configureEvent), static s => s.self.Fire(s.configureEvent));
     }
 
     public void FireToPlayer<T>( int slot ) where T : IGameEvent<T>
@@ -240,12 +240,12 @@ internal class GameEventService : IGameEventService, IDisposable
 
     public Task FireToPlayerAsync<T>( int slot ) where T : IGameEvent<T>
     {
-        return SchedulerManager.QueueOrNow(() => FireToPlayer<T>(slot));
+        return SchedulerManager.QueueOrNow((self: this, slot), static s => s.self.FireToPlayer<T>(s.slot));
     }
 
     public Task FireToPlayerAsync<T>( int slot, Action<T> configureEvent ) where T : IGameEvent<T>
     {
-        return SchedulerManager.QueueOrNow(() => FireToPlayer(slot, configureEvent));
+        return SchedulerManager.QueueOrNow((self: this, slot, configureEvent), static s => s.self.FireToPlayer(s.slot, s.configureEvent));
     }
 
     public void FireToServer<T>() where T : IGameEvent<T>
@@ -285,12 +285,12 @@ internal class GameEventService : IGameEventService, IDisposable
 
     public Task FireToServerAsync<T>() where T : IGameEvent<T>
     {
-        return SchedulerManager.QueueOrNow(FireToServer<T>);
+        return SchedulerManager.QueueOrNow(this, static s => s.FireToServer<T>());
     }
 
     public Task FireToServerAsync<T>( Action<T> configureEvent ) where T : IGameEvent<T>
     {
-        return SchedulerManager.QueueOrNow(() => FireToServer(configureEvent));
+        return SchedulerManager.QueueOrNow((self: this, configureEvent), static s => s.self.FireToServer(s.configureEvent));
     }
 
     public bool IsListeningToEvent( int slot, string eventName )

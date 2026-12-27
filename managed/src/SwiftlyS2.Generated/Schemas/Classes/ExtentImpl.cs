@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class ExtentImpl : SchemaClass, Extent
 {
     public ExtentImpl(nint handle) : base(handle) { }
 
-    private static nint _LoOffset = -1;
+    internal static readonly LazySchema _LoOffset = new(0x6E8BE8394231C06C);
 
     public ref Vector Lo
     {
         get
         {
-            if (_LoOffset == -1) _LoOffset = Schema.GetOffset(0x6E8BE8394231C06C);
-            return ref _Handle.AsRef<Vector>(_LoOffset);
+            return ref _Handle.AsRef<Vector>(_LoOffset.Value);
         }
     }
-    private static nint _HiOffset = -1;
+    internal static readonly LazySchema _HiOffset = new(0x6E8BE839683AF69A);
 
     public ref Vector Hi
     {
         get
         {
-            if (_HiOffset == -1) _HiOffset = Schema.GetOffset(0x6E8BE839683AF69A);
-            return ref _Handle.AsRef<Vector>(_HiOffset);
+            return ref _Handle.AsRef<Vector>(_HiOffset.Value);
         }
     }
 

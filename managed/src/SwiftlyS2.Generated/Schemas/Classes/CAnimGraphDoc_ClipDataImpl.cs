@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CAnimGraphDoc_ClipDataImpl : SchemaClass, CAnimGraphDoc_C
 {
     public CAnimGraphDoc_ClipDataImpl(nint handle) : base(handle) { }
 
-    private static nint _TagSpansOffset = -1;
+    internal static readonly LazySchema _TagSpansOffset = new(0x867ABAF4A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
         get
         {
-            if (_TagSpansOffset == -1) _TagSpansOffset = Schema.GetOffset(0x867ABAF4A56106AC);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static nint _ClipNameOffset = -1;
+    internal static readonly LazySchema _ClipNameOffset = new(0x867ABAF477D84420);
 
     public string ClipName
     {
         get
         {
-            if (_ClipNameOffset == -1) _ClipNameOffset = Schema.GetOffset(0x867ABAF477D84420);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipNameOffset.Value));
         }
         set
         {
-            if (_ClipNameOffset == -1) _ClipNameOffset = Schema.GetOffset(0x867ABAF477D84420);
-            Schema.SetCUtlString(_Handle, _ClipNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ClipNameOffset.Value, value);
         }
     }
 

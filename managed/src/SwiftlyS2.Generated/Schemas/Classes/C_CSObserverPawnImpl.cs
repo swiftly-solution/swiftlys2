@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_CSObserverPawnImpl : C_CSPlayerPawnBaseImpl, C_CSObserv
 {
     public C_CSObserverPawnImpl(nint handle) : base(handle) { }
 
-    private static nint _DetectParentChangeOffset = -1;
+    internal static readonly LazySchema _DetectParentChangeOffset = new(0xE5BA529506EC7868);
 
     public ref CHandle<CEntityInstance> DetectParentChange
     {
         get
         {
-            if (_DetectParentChangeOffset == -1) _DetectParentChangeOffset = Schema.GetOffset(0xE5BA529506EC7868);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_DetectParentChangeOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_DetectParentChangeOffset.Value);
         }
     }
 

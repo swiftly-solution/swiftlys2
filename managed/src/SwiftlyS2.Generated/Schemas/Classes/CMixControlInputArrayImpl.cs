@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CMixControlInputArrayImpl : CMixPropertyBaseImpl, CMixCon
 {
     public CMixControlInputArrayImpl(nint handle) : base(handle) { }
 
-    private static nint _VflDataOffset = -1;
+    internal static readonly LazySchema _VflDataOffset = new(0x8C56A3D4B6310F6B);
 
     public ref CUtlVector<float> VflData
     {
         get
         {
-            if (_VflDataOffset == -1) _VflDataOffset = Schema.GetOffset(0x8C56A3D4B6310F6B);
-            return ref _Handle.AsRef<CUtlVector<float>>(_VflDataOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_VflDataOffset.Value);
         }
     }
 

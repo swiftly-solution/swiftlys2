@@ -30,8 +30,11 @@ public interface EventPlayerSpawn : IGameEvent<EventPlayerSpawn>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// <br/>

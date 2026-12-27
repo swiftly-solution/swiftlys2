@@ -18,29 +18,29 @@ internal class EventRoundMvpImpl : GameEvent<EventRoundMvp>, EventRoundMvp
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short Reason
-    { get => (short)Accessor.GetInt32("reason"); set => Accessor.SetInt32("reason", value); }
+    { get => (short)Accessor.GetInt32(0x41FE9153u /* reason */); set => Accessor.SetInt32(0x41FE9153u /* reason */, value); }
 
     public int Value
-    { get => Accessor.GetInt32("value"); set => Accessor.SetInt32("value", value); }
+    { get => Accessor.GetInt32(0x25D0527Cu /* value */); set => Accessor.SetInt32(0x25D0527Cu /* value */, value); }
 
     public int MusickItMvps
-    { get => Accessor.GetInt32("musickitmvps"); set => Accessor.SetInt32("musickitmvps", value); }
+    { get => Accessor.GetInt32(0x15DAFFD7u /* musickitmvps */); set => Accessor.SetInt32(0x15DAFFD7u /* musickitmvps */, value); }
 
     public byte NoMusic
-    { get => (byte)Accessor.GetInt32("nomusic"); set => Accessor.SetInt32("nomusic", value); }
+    { get => (byte)Accessor.GetInt32(0xDB88CE2Bu /* nomusic */); set => Accessor.SetInt32(0xDB88CE2Bu /* nomusic */, value); }
 
     public int MusickItID
-    { get => Accessor.GetInt32("musickitid"); set => Accessor.SetInt32("musickitid", value); }
+    { get => Accessor.GetInt32(0x80CB4C8Bu /* musickitid */); set => Accessor.SetInt32(0x80CB4C8Bu /* musickitid */, value); }
 }

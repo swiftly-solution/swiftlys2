@@ -13,7 +13,7 @@ internal class CSVCMsg_PacketEntities_non_transmitted_entities_tImpl : TypedProt
     }
 
     public int HeaderCount
-    { get => Accessor.GetInt32("header_count"); set => Accessor.SetInt32("header_count", value); }
+    { get => Accessor.GetInt32(1 /* header_count */); set => Accessor.SetInt32(1 /* header_count */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(2 /* data */); set => Accessor.SetBytes(2 /* data */, value); }
+}

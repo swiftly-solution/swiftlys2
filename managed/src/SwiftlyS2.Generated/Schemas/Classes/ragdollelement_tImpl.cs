@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class ragdollelement_tImpl : SchemaClass, ragdollelement_t
 {
     public ragdollelement_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OriginParentSpaceOffset = -1;
+    internal static readonly LazySchema _OriginParentSpaceOffset = new(0x6DFDA0AB476AA8AB);
 
     public ref Vector OriginParentSpace
     {
         get
         {
-            if (_OriginParentSpaceOffset == -1) _OriginParentSpaceOffset = Schema.GetOffset(0x6DFDA0AB476AA8AB);
-            return ref _Handle.AsRef<Vector>(_OriginParentSpaceOffset);
+            return ref _Handle.AsRef<Vector>(_OriginParentSpaceOffset.Value);
         }
     }
-    private static nint _ParentIndexOffset = -1;
+    internal static readonly LazySchema _ParentIndexOffset = new(0x6DFDA0ABFE49C863);
 
     public ref int ParentIndex
     {
         get
         {
-            if (_ParentIndexOffset == -1) _ParentIndexOffset = Schema.GetOffset(0x6DFDA0ABFE49C863);
-            return ref _Handle.AsRef<int>(_ParentIndexOffset);
+            return ref _Handle.AsRef<int>(_ParentIndexOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x6DFDA0AB5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x6DFDA0AB5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _HeightOffset = -1;
+    internal static readonly LazySchema _HeightOffset = new(0x6DFDA0ABCAB61C56);
 
     public ref int Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0x6DFDA0ABCAB61C56);
-            return ref _Handle.AsRef<int>(_HeightOffset);
+            return ref _Handle.AsRef<int>(_HeightOffset.Value);
         }
     }
 

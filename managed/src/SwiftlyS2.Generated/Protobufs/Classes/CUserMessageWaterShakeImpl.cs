@@ -13,11 +13,11 @@ internal class CUserMessageWaterShakeImpl : NetMessage<CUserMessageWaterShake>, 
     }
 
     public uint Command
-    { get => Accessor.GetUInt32("command"); set => Accessor.SetUInt32("command", value); }
+    { get => Accessor.GetUInt32(1 /* command */); set => Accessor.SetUInt32(1 /* command */, value); }
     public float Amplitude
-    { get => Accessor.GetFloat("amplitude"); set => Accessor.SetFloat("amplitude", value); }
+    { get => Accessor.GetFloat(2 /* amplitude */); set => Accessor.SetFloat(2 /* amplitude */, value); }
     public float Frequency
-    { get => Accessor.GetFloat("frequency"); set => Accessor.SetFloat("frequency", value); }
+    { get => Accessor.GetFloat(3 /* frequency */); set => Accessor.SetFloat(3 /* frequency */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
-}
+    { get => Accessor.GetFloat(4 /* duration */); set => Accessor.SetFloat(4 /* duration */, value); }
+}

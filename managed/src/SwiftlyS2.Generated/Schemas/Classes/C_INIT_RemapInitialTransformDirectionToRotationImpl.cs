@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class C_INIT_RemapInitialTransformDirectionToRotationImpl : CPa
 {
     public C_INIT_RemapInitialTransformDirectionToRotationImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformInputOffset = -1;
+    internal static readonly LazySchema _TransformInputOffset = new(0x5301B477B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x5301B477B3FDC289);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0x5301B477E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x5301B477E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _OffsetRotOffset = -1;
+    internal static readonly LazySchema _OffsetRotOffset = new(0x5301B477B414F849);
 
     public ref float OffsetRot
     {
         get
         {
-            if (_OffsetRotOffset == -1) _OffsetRotOffset = Schema.GetOffset(0x5301B477B414F849);
-            return ref _Handle.AsRef<float>(_OffsetRotOffset);
+            return ref _Handle.AsRef<float>(_OffsetRotOffset.Value);
         }
     }
-    private static nint _ComponentOffset = -1;
+    internal static readonly LazySchema _ComponentOffset = new(0x5301B477BFD0952C);
 
     public ref int Component
     {
         get
         {
-            if (_ComponentOffset == -1) _ComponentOffset = Schema.GetOffset(0x5301B477BFD0952C);
-            return ref _Handle.AsRef<int>(_ComponentOffset);
+            return ref _Handle.AsRef<int>(_ComponentOffset.Value);
         }
     }
 

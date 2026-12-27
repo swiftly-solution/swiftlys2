@@ -13,9 +13,9 @@ internal class CSOEconItemEventTicketImpl : TypedProtobuf<CSOEconItemEventTicket
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint EventId
-    { get => Accessor.GetUInt32("event_id"); set => Accessor.SetUInt32("event_id", value); }
+    { get => Accessor.GetUInt32(2 /* event_id */); set => Accessor.SetUInt32(2 /* event_id */, value); }
     public ulong ItemId
-    { get => Accessor.GetUInt64("item_id"); set => Accessor.SetUInt64("item_id", value); }
-}
+    { get => Accessor.GetUInt64(3 /* item_id */); set => Accessor.SetUInt64(3 /* item_id */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class C_INIT_NormalAlignToCPImpl : CParticleFunctionInitializer
 {
     public C_INIT_NormalAlignToCPImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformInputOffset = -1;
+    internal static readonly LazySchema _TransformInputOffset = new(0xFA0441643A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0xFA0441643A9ED669);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _ControlPointAxisOffset = -1;
+    internal static readonly LazySchema _ControlPointAxisOffset = new(0xFA04416471763CFD);
 
     public ref ParticleControlPointAxis_t ControlPointAxis
     {
         get
         {
-            if (_ControlPointAxisOffset == -1) _ControlPointAxisOffset = Schema.GetOffset(0xFA04416471763CFD);
-            return ref _Handle.AsRef<ParticleControlPointAxis_t>(_ControlPointAxisOffset);
+            return ref _Handle.AsRef<ParticleControlPointAxis_t>(_ControlPointAxisOffset.Value);
         }
     }
 

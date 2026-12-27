@@ -31,9 +31,12 @@ public interface EventEntityVisible : IGameEvent<EventEntityVisible>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // The player who sees the entity
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// The player who sees the entity
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// The player who sees the entity

@@ -12,4 +12,4 @@ internal class CMsgGCCStrike15_v2_GiftsLeaderboardRequestImpl : TypedProtobuf<CM
     {
     }
 
-}
+}

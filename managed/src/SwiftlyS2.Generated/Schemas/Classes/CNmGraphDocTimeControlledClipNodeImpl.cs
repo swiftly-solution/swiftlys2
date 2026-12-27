@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDocTimeControlledClipNodeImpl : CNmGraphDocVariat
 {
     public CNmGraphDocTimeControlledClipNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SampleRootMotionOffset = -1;
+    internal static readonly LazySchema _SampleRootMotionOffset = new(0x49D5B2B09443A5E9);
 
     public ref bool SampleRootMotion
     {
         get
         {
-            if (_SampleRootMotionOffset == -1) _SampleRootMotionOffset = Schema.GetOffset(0x49D5B2B09443A5E9);
-            return ref _Handle.AsRef<bool>(_SampleRootMotionOffset);
+            return ref _Handle.AsRef<bool>(_SampleRootMotionOffset.Value);
         }
     }
-    private static nint _GraphEventsOffset = -1;
+    internal static readonly LazySchema _GraphEventsOffset = new(0x49D5B2B014A73162);
 
     public ref CUtlVector<CGlobalSymbol> GraphEvents
     {
         get
         {
-            if (_GraphEventsOffset == -1) _GraphEventsOffset = Schema.GetOffset(0x49D5B2B014A73162);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GraphEventsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GraphEventsOffset.Value);
         }
     }
 

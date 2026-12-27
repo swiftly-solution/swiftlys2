@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CCPPScriptComponentUpdaterImpl : CAnimComponentUpdaterImp
 {
     public CCPPScriptComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _ScriptsToRunOffset = -1;
+    internal static readonly LazySchema _ScriptsToRunOffset = new(0x4785DAC8378F3E0F);
 
     public ref CUtlVector<CGlobalSymbol> ScriptsToRun
     {
         get
         {
-            if (_ScriptsToRunOffset == -1) _ScriptsToRunOffset = Schema.GetOffset(0x4785DAC8378F3E0F);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ScriptsToRunOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ScriptsToRunOffset.Value);
         }
     }
 

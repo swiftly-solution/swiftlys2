@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,56 @@ internal partial class CAnimGraphDoc_ComponentImpl : SchemaClass, CAnimGraphDoc_
 {
     public CAnimGraphDoc_ComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupOffset = -1;
+    internal static readonly LazySchema _GroupOffset = new(0x3AA5DE799FC645AC);
 
     public string Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x3AA5DE799FC645AC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupOffset.Value));
         }
         set
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x3AA5DE799FC645AC);
-            Schema.SetCUtlString(_Handle, _GroupOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupOffset.Value, value);
         }
     }
-    private static nint _IdOffset = -1;
+    internal static readonly LazySchema _IdOffset = new(0x3AA5DE79B4B6E980);
     private AnimComponentIDImpl? _IdInstance;
 
     public AnimComponentID Id
     {
         get
         {
-            if (_IdOffset == -1) _IdOffset = Schema.GetOffset(0x3AA5DE79B4B6E980);
             var instance = _IdInstance ??= new AnimComponentIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _IdOffset);
+            instance.DangerousSetHandle(_Handle + _IdOffset.Value);
             return instance;
         }
     }
-    private static nint _StartEnabledOffset = -1;
+    internal static readonly LazySchema _StartEnabledOffset = new(0x3AA5DE79500D5C24);
 
     public ref bool StartEnabled
     {
         get
         {
-            if (_StartEnabledOffset == -1) _StartEnabledOffset = Schema.GetOffset(0x3AA5DE79500D5C24);
-            return ref _Handle.AsRef<bool>(_StartEnabledOffset);
+            return ref _Handle.AsRef<bool>(_StartEnabledOffset.Value);
         }
     }
-    private static nint _PriorityOffset = -1;
+    internal static readonly LazySchema _PriorityOffset = new(0x3AA5DE79E7EFB335);
 
     public ref int Priority
     {
         get
         {
-            if (_PriorityOffset == -1) _PriorityOffset = Schema.GetOffset(0x3AA5DE79E7EFB335);
-            return ref _Handle.AsRef<int>(_PriorityOffset);
+            return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static nint _NetworkModeOffset = -1;
+    internal static readonly LazySchema _NetworkModeOffset = new(0x3AA5DE79E3307112);
 
     public ref AnimNodeNetworkMode NetworkMode
     {
         get
         {
-            if (_NetworkModeOffset == -1) _NetworkModeOffset = Schema.GetOffset(0x3AA5DE79E3307112);
-            return ref _Handle.AsRef<AnimNodeNetworkMode>(_NetworkModeOffset);
+            return ref _Handle.AsRef<AnimNodeNetworkMode>(_NetworkModeOffset.Value);
         }
     }
 

@@ -13,19 +13,19 @@ internal class CMsgTEFireBullets_ExtraImpl : TypedProtobuf<CMsgTEFireBullets_Ext
     }
 
     public QAngle AimPunch
-    { get => Accessor.GetQAngle("aim_punch"); set => Accessor.SetQAngle("aim_punch", value); }
+    { get => Accessor.GetQAngle(1 /* aim_punch */); set => Accessor.SetQAngle(1 /* aim_punch */, value); }
     public int AttackTickCount
-    { get => Accessor.GetInt32("attack_tick_count"); set => Accessor.SetInt32("attack_tick_count", value); }
+    { get => Accessor.GetInt32(2 /* attack_tick_count */); set => Accessor.SetInt32(2 /* attack_tick_count */, value); }
     public float AttackTickFrac
-    { get => Accessor.GetFloat("attack_tick_frac"); set => Accessor.SetFloat("attack_tick_frac", value); }
+    { get => Accessor.GetFloat(3 /* attack_tick_frac */); set => Accessor.SetFloat(3 /* attack_tick_frac */, value); }
     public int RenderTickCount
-    { get => Accessor.GetInt32("render_tick_count"); set => Accessor.SetInt32("render_tick_count", value); }
+    { get => Accessor.GetInt32(4 /* render_tick_count */); set => Accessor.SetInt32(4 /* render_tick_count */, value); }
     public float RenderTickFrac
-    { get => Accessor.GetFloat("render_tick_frac"); set => Accessor.SetFloat("render_tick_frac", value); }
+    { get => Accessor.GetFloat(5 /* render_tick_frac */); set => Accessor.SetFloat(5 /* render_tick_frac */, value); }
     public float InaccuracyMove
-    { get => Accessor.GetFloat("inaccuracy_move"); set => Accessor.SetFloat("inaccuracy_move", value); }
+    { get => Accessor.GetFloat(6 /* inaccuracy_move */); set => Accessor.SetFloat(6 /* inaccuracy_move */, value); }
     public float InaccuracyAir
-    { get => Accessor.GetFloat("inaccuracy_air"); set => Accessor.SetFloat("inaccuracy_air", value); }
+    { get => Accessor.GetFloat(7 /* inaccuracy_air */); set => Accessor.SetFloat(7 /* inaccuracy_air */, value); }
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
-}
+    { get => Accessor.GetInt32(8 /* type */); set => Accessor.SetInt32(8 /* type */, value); }
+}

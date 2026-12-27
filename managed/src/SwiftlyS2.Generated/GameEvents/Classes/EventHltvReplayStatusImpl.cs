@@ -19,5 +19,5 @@ internal class EventHltvReplayStatusImpl : GameEvent<EventHltvReplayStatus>, Eve
 
     // reason for hltv replay status change ()
     public int Reason
-    { get => Accessor.GetInt32("reason"); set => Accessor.SetInt32("reason", value); }
+    { get => Accessor.GetInt32(0x41FE9153u /* reason */); set => Accessor.SetInt32(0x41FE9153u /* reason */, value); }
 }

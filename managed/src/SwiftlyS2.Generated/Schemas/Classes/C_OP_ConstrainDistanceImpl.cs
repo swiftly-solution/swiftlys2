@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,66 +17,61 @@ internal partial class C_OP_ConstrainDistanceImpl : CParticleFunctionConstraintI
 {
     public C_OP_ConstrainDistanceImpl(nint handle) : base(handle) { }
 
-    private static nint _MinDistanceOffset = -1;
+    internal static readonly LazySchema _MinDistanceOffset = new(0xDF3E3FA1F016B7AC);
     private CParticleCollectionFloatInputImpl? _MinDistanceInstance;
 
     public CParticleCollectionFloatInput MinDistance
     {
         get
         {
-            if (_MinDistanceOffset == -1) _MinDistanceOffset = Schema.GetOffset(0xDF3E3FA1F016B7AC);
             var instance = _MinDistanceInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MinDistanceOffset);
+            instance.DangerousSetHandle(_Handle + _MinDistanceOffset.Value);
             return instance;
         }
     }
-    private static nint _MaxDistanceOffset = -1;
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xDF3E3FA1844E396A);
     private CParticleCollectionFloatInputImpl? _MaxDistanceInstance;
 
     public CParticleCollectionFloatInput MaxDistance
     {
         get
         {
-            if (_MaxDistanceOffset == -1) _MaxDistanceOffset = Schema.GetOffset(0xDF3E3FA1844E396A);
             var instance = _MaxDistanceInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaxDistanceOffset);
+            instance.DangerousSetHandle(_Handle + _MaxDistanceOffset.Value);
             return instance;
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xDF3E3FA13F31A6BD);
     private CParticleTransformInputImpl? _ControlPointNumberInstance;
 
     public CParticleTransformInput ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xDF3E3FA13F31A6BD);
             var instance = _ControlPointNumberInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ControlPointNumberOffset);
+            instance.DangerousSetHandle(_Handle + _ControlPointNumberOffset.Value);
             return instance;
         }
     }
-    private static nint _CenterOffsetOffset = -1;
+    internal static readonly LazySchema _CenterOffsetOffset = new(0xDF3E3FA108F7D41F);
     private CParticleCollectionVecInputImpl? _CenterOffsetInstance;
 
     public CParticleCollectionVecInput CenterOffset
     {
         get
         {
-            if (_CenterOffsetOffset == -1) _CenterOffsetOffset = Schema.GetOffset(0xDF3E3FA108F7D41F);
             var instance = _CenterOffsetInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _CenterOffsetOffset);
+            instance.DangerousSetHandle(_Handle + _CenterOffsetOffset.Value);
             return instance;
         }
     }
-    private static nint _GlobalCenterOffset = -1;
+    internal static readonly LazySchema _GlobalCenterOffset = new(0xDF3E3FA1196669C3);
 
     public ref bool GlobalCenter
     {
         get
         {
-            if (_GlobalCenterOffset == -1) _GlobalCenterOffset = Schema.GetOffset(0xDF3E3FA1196669C3);
-            return ref _Handle.AsRef<bool>(_GlobalCenterOffset);
+            return ref _Handle.AsRef<bool>(_GlobalCenterOffset.Value);
         }
     }
 

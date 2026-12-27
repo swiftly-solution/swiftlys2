@@ -13,11 +13,11 @@ internal class CCSUsrMsg_CloseCaptionImpl : NetMessage<CCSUsrMsg_CloseCaption>, 
     }
 
     public uint Hash
-    { get => Accessor.GetUInt32("hash"); set => Accessor.SetUInt32("hash", value); }
+    { get => Accessor.GetUInt32(1 /* hash */); set => Accessor.SetUInt32(1 /* hash */, value); }
     public int Duration
-    { get => Accessor.GetInt32("duration"); set => Accessor.SetInt32("duration", value); }
+    { get => Accessor.GetInt32(2 /* duration */); set => Accessor.SetInt32(2 /* duration */, value); }
     public bool FromPlayer
-    { get => Accessor.GetBool("from_player"); set => Accessor.SetBool("from_player", value); }
+    { get => Accessor.GetBool(3 /* from_player */); set => Accessor.SetBool(3 /* from_player */, value); }
     public string Cctoken
-    { get => Accessor.GetString("cctoken"); set => Accessor.SetString("cctoken", value); }
-}
+    { get => Accessor.GetString(4 /* cctoken */); set => Accessor.SetString(4 /* cctoken */, value); }
+}

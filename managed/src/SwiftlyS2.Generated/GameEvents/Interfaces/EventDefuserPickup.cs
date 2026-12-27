@@ -38,9 +38,12 @@ public interface EventDefuserPickup : IGameEvent<EventDefuserPickup>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who picked up the defuser
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// player who picked up the defuser
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who picked up the defuser

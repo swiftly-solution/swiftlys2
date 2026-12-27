@@ -13,9 +13,9 @@ internal class CEntityMessageFixAngleImpl : TypedProtobuf<CEntityMessageFixAngle
     }
 
     public bool Relative
-    { get => Accessor.GetBool("relative"); set => Accessor.SetBool("relative", value); }
+    { get => Accessor.GetBool(1 /* relative */); set => Accessor.SetBool(1 /* relative */, value); }
     public QAngle Angle
-    { get => Accessor.GetQAngle("angle"); set => Accessor.SetQAngle("angle", value); }
+    { get => Accessor.GetQAngle(2 /* angle */); set => Accessor.SetQAngle(2 /* angle */, value); }
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, "entity_msg"), false); }
-}
+    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* entity_msg */), false); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class CPulseCell_TestWaitWithAutoTracepointsImpl : CPulseCell_B
 {
     public CPulseCell_TestWaitWithAutoTracepointsImpl(nint handle) : base(handle) { }
 
-    private static nint _TracePrefixOffset = -1;
+    internal static readonly LazySchema _TracePrefixOffset = new(0x3624544CB2D78C02);
 
     public string TracePrefix
     {
         get
         {
-            if (_TracePrefixOffset == -1) _TracePrefixOffset = Schema.GetOffset(0x3624544CB2D78C02);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TracePrefixOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TracePrefixOffset.Value));
         }
         set
         {
-            if (_TracePrefixOffset == -1) _TracePrefixOffset = Schema.GetOffset(0x3624544CB2D78C02);
-            Schema.SetCUtlString(_Handle, _TracePrefixOffset, value);
+            Schema.SetCUtlString(_Handle, _TracePrefixOffset.Value, value);
         }
     }
-    private static nint _WakeResumeOffset = -1;
+    internal static readonly LazySchema _WakeResumeOffset = new(0x3624544C31F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume
     {
         get
         {
-            if (_WakeResumeOffset == -1) _WakeResumeOffset = Schema.GetOffset(0x3624544C31F86DC2);
             var instance = _WakeResumeInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _WakeResumeOffset);
+            instance.DangerousSetHandle(_Handle + _WakeResumeOffset.Value);
             return instance;
         }
     }

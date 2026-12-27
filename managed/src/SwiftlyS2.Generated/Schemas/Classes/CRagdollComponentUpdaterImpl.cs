@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,104 +17,94 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
 {
     public CRagdollComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _RagdollNodePathsOffset = -1;
+    internal static readonly LazySchema _RagdollNodePathsOffset = new(0xDD5F05A990E04B90);
 
     public ref CUtlVector<CAnimNodePath> RagdollNodePaths
     {
         get
         {
-            if (_RagdollNodePathsOffset == -1) _RagdollNodePathsOffset = Schema.GetOffset(0xDD5F05A990E04B90);
-            return ref _Handle.AsRef<CUtlVector<CAnimNodePath>>(_RagdollNodePathsOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimNodePath>>(_RagdollNodePathsOffset.Value);
         }
     }
-    private static nint _FollowAttachmentNodePathsOffset = -1;
+    internal static readonly LazySchema _FollowAttachmentNodePathsOffset = new(0xDD5F05A95F8325EF);
 
     public ref CUtlVector<CAnimNodePath> FollowAttachmentNodePaths
     {
         get
         {
-            if (_FollowAttachmentNodePathsOffset == -1) _FollowAttachmentNodePathsOffset = Schema.GetOffset(0xDD5F05A95F8325EF);
-            return ref _Handle.AsRef<CUtlVector<CAnimNodePath>>(_FollowAttachmentNodePathsOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimNodePath>>(_FollowAttachmentNodePathsOffset.Value);
         }
     }
-    private static nint _BoneIndicesOffset = -1;
+    internal static readonly LazySchema _BoneIndicesOffset = new(0xDD5F05A9E93AB60C);
 
     public ref CUtlVector<int> BoneIndices
     {
         get
         {
-            if (_BoneIndicesOffset == -1) _BoneIndicesOffset = Schema.GetOffset(0xDD5F05A9E93AB60C);
-            return ref _Handle.AsRef<CUtlVector<int>>(_BoneIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_BoneIndicesOffset.Value);
         }
     }
-    private static nint _BoneNamesOffset = -1;
+    internal static readonly LazySchema _BoneNamesOffset = new(0xDD5F05A93CC0D1ED);
 
     public ref CUtlVector<CUtlString> BoneNames
     {
         get
         {
-            if (_BoneNamesOffset == -1) _BoneNamesOffset = Schema.GetOffset(0xDD5F05A93CC0D1ED);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset.Value);
         }
     }
-    private static nint _WeightListsOffset = -1;
+    internal static readonly LazySchema _WeightListsOffset = new(0xDD5F05A9F50C4582);
 
     public ref CUtlVector<WeightList> WeightLists
     {
         get
         {
-            if (_WeightListsOffset == -1) _WeightListsOffset = Schema.GetOffset(0xDD5F05A9F50C4582);
-            return ref _Handle.AsRef<CUtlVector<WeightList>>(_WeightListsOffset);
+            return ref _Handle.AsRef<CUtlVector<WeightList>>(_WeightListsOffset.Value);
         }
     }
-    private static nint _BoneToWeightIndicesOffset = -1;
+    internal static readonly LazySchema _BoneToWeightIndicesOffset = new(0xDD5F05A9CA322B97);
 
     public ref CUtlVector<int> BoneToWeightIndices
     {
         get
         {
-            if (_BoneToWeightIndicesOffset == -1) _BoneToWeightIndicesOffset = Schema.GetOffset(0xDD5F05A9CA322B97);
-            return ref _Handle.AsRef<CUtlVector<int>>(_BoneToWeightIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_BoneToWeightIndicesOffset.Value);
         }
     }
-    private static nint _SpringFrequencyMinOffset = -1;
+    internal static readonly LazySchema _SpringFrequencyMinOffset = new(0xDD5F05A937C769A4);
 
     public ref float SpringFrequencyMin
     {
         get
         {
-            if (_SpringFrequencyMinOffset == -1) _SpringFrequencyMinOffset = Schema.GetOffset(0xDD5F05A937C769A4);
-            return ref _Handle.AsRef<float>(_SpringFrequencyMinOffset);
+            return ref _Handle.AsRef<float>(_SpringFrequencyMinOffset.Value);
         }
     }
-    private static nint _SpringFrequencyMaxOffset = -1;
+    internal static readonly LazySchema _SpringFrequencyMaxOffset = new(0xDD5F05A945DB0766);
 
     public ref float SpringFrequencyMax
     {
         get
         {
-            if (_SpringFrequencyMaxOffset == -1) _SpringFrequencyMaxOffset = Schema.GetOffset(0xDD5F05A945DB0766);
-            return ref _Handle.AsRef<float>(_SpringFrequencyMaxOffset);
+            return ref _Handle.AsRef<float>(_SpringFrequencyMaxOffset.Value);
         }
     }
-    private static nint _MaxStretchOffset = -1;
+    internal static readonly LazySchema _MaxStretchOffset = new(0xDD5F05A9BCF894C4);
 
     public ref float MaxStretch
     {
         get
         {
-            if (_MaxStretchOffset == -1) _MaxStretchOffset = Schema.GetOffset(0xDD5F05A9BCF894C4);
-            return ref _Handle.AsRef<float>(_MaxStretchOffset);
+            return ref _Handle.AsRef<float>(_MaxStretchOffset.Value);
         }
     }
-    private static nint _SolidCollisionAtZeroWeightOffset = -1;
+    internal static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0xDD5F05A983AB44C3);
 
     public ref bool SolidCollisionAtZeroWeight
     {
         get
         {
-            if (_SolidCollisionAtZeroWeightOffset == -1) _SolidCollisionAtZeroWeightOffset = Schema.GetOffset(0xDD5F05A983AB44C3);
-            return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset);
+            return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset.Value);
         }
     }
 

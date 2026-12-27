@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,79 @@ internal partial class RenderHairStrandInfo_tImpl : SchemaClass, RenderHairStran
 {
     public RenderHairStrandInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _GuideHairIndices_nSurfaceTriIndexOffset = -1;
+    internal static readonly LazySchema _GuideHairIndices_nSurfaceTriIndexOffset = new(0x9037AEC699AC7193);
     private SchemaFixedArray<uint>? _GuideHairIndices_nSurfaceTriIndexInstance;
 
     public ISchemaFixedArray<uint> GuideHairIndices_nSurfaceTriIndex
     {
         get
         {
-            if (_GuideHairIndices_nSurfaceTriIndexOffset == -1) _GuideHairIndices_nSurfaceTriIndexOffset = Schema.GetOffset(0x9037AEC699AC7193);
-            var instance = _GuideHairIndices_nSurfaceTriIndexInstance ??= new SchemaFixedArray<uint>(0, 0x9037AEC699AC7193, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _GuideHairIndices_nSurfaceTriIndexOffset);
+            var instance = _GuideHairIndices_nSurfaceTriIndexInstance ??= new SchemaFixedArray<uint>(0, 2, 4, 4);
+            instance.DangerousSetHandle(_Handle + _GuideHairIndices_nSurfaceTriIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _GuideBary_vBaseBaryOffset = -1;
+    internal static readonly LazySchema _GuideBary_vBaseBaryOffset = new(0x9037AEC6B3848BF7);
     private SchemaFixedArray<ushort>? _GuideBary_vBaseBaryInstance;
 
     public ISchemaFixedArray<ushort> GuideBary_vBaseBary
     {
         get
         {
-            if (_GuideBary_vBaseBaryOffset == -1) _GuideBary_vBaseBaryOffset = Schema.GetOffset(0x9037AEC6B3848BF7);
-            var instance = _GuideBary_vBaseBaryInstance ??= new SchemaFixedArray<ushort>(0, 0x9037AEC6B3848BF7, 4, 2, 2);
-            instance.DangerousSetHandle(_Handle + _GuideBary_vBaseBaryOffset);
+            var instance = _GuideBary_vBaseBaryInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
+            instance.DangerousSetHandle(_Handle + _GuideBary_vBaseBaryOffset.Value);
             return instance;
         }
     }
-    private static nint _RootOffset_flLengthScaleOffset = -1;
+    internal static readonly LazySchema _RootOffset_flLengthScaleOffset = new(0x9037AEC67324D845);
     private SchemaFixedArray<ushort>? _RootOffset_flLengthScaleInstance;
 
     public ISchemaFixedArray<ushort> RootOffset_flLengthScale
     {
         get
         {
-            if (_RootOffset_flLengthScaleOffset == -1) _RootOffset_flLengthScaleOffset = Schema.GetOffset(0x9037AEC67324D845);
-            var instance = _RootOffset_flLengthScaleInstance ??= new SchemaFixedArray<ushort>(0, 0x9037AEC67324D845, 4, 2, 2);
-            instance.DangerousSetHandle(_Handle + _RootOffset_flLengthScaleOffset);
+            var instance = _RootOffset_flLengthScaleInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
+            instance.DangerousSetHandle(_Handle + _RootOffset_flLengthScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _PackedBaseUvOffset = -1;
+    internal static readonly LazySchema _PackedBaseUvOffset = new(0x9037AEC6D5457D8B);
     private SchemaFixedArray<ushort>? _PackedBaseUvInstance;
 
     public ISchemaFixedArray<ushort> PackedBaseUv
     {
         get
         {
-            if (_PackedBaseUvOffset == -1) _PackedBaseUvOffset = Schema.GetOffset(0x9037AEC6D5457D8B);
-            var instance = _PackedBaseUvInstance ??= new SchemaFixedArray<ushort>(0, 0x9037AEC6D5457D8B, 2, 2, 2);
-            instance.DangerousSetHandle(_Handle + _PackedBaseUvOffset);
+            var instance = _PackedBaseUvInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
+            instance.DangerousSetHandle(_Handle + _PackedBaseUvOffset.Value);
             return instance;
         }
     }
-    private static nint _PackedSurfaceNormalOsOffset = -1;
+    internal static readonly LazySchema _PackedSurfaceNormalOsOffset = new(0x9037AEC605444631);
 
     public ref uint PackedSurfaceNormalOs
     {
         get
         {
-            if (_PackedSurfaceNormalOsOffset == -1) _PackedSurfaceNormalOsOffset = Schema.GetOffset(0x9037AEC605444631);
-            return ref _Handle.AsRef<uint>(_PackedSurfaceNormalOsOffset);
+            return ref _Handle.AsRef<uint>(_PackedSurfaceNormalOsOffset.Value);
         }
     }
-    private static nint _PackedSurfaceTangentOsOffset = -1;
+    internal static readonly LazySchema _PackedSurfaceTangentOsOffset = new(0x9037AEC6FD9896F7);
 
     public ref uint PackedSurfaceTangentOs
     {
         get
         {
-            if (_PackedSurfaceTangentOsOffset == -1) _PackedSurfaceTangentOsOffset = Schema.GetOffset(0x9037AEC6FD9896F7);
-            return ref _Handle.AsRef<uint>(_PackedSurfaceTangentOsOffset);
+            return ref _Handle.AsRef<uint>(_PackedSurfaceTangentOsOffset.Value);
         }
     }
-    private static nint _DataOffset_SegmentsOffset = -1;
+    internal static readonly LazySchema _DataOffset_SegmentsOffset = new(0x9037AEC6BB31BC1D);
 
     public ref uint DataOffset_Segments
     {
         get
         {
-            if (_DataOffset_SegmentsOffset == -1) _DataOffset_SegmentsOffset = Schema.GetOffset(0x9037AEC6BB31BC1D);
-            return ref _Handle.AsRef<uint>(_DataOffset_SegmentsOffset);
+            return ref _Handle.AsRef<uint>(_DataOffset_SegmentsOffset.Value);
         }
     }
 

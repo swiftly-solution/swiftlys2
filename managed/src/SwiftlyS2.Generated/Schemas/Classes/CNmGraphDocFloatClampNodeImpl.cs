@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CNmGraphDocFloatClampNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocFloatClampNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ClampRangeOffset = -1;
+    internal static readonly LazySchema _ClampRangeOffset = new(0x88954A14FED5C4A1);
     private SchemaUntypedField? _ClampRangeInstance;
 
     public SchemaUntypedField ClampRange
     {
         get
         {
-            if (_ClampRangeOffset == -1) _ClampRangeOffset = Schema.GetOffset(0x88954A14FED5C4A1);
             var instance = _ClampRangeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ClampRangeOffset);
+            instance.DangerousSetHandle(_Handle + _ClampRangeOffset.Value);
             return instance;
         }
     }

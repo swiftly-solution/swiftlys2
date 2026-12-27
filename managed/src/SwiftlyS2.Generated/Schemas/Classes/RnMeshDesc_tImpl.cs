@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class RnMeshDesc_tImpl : RnShapeDesc_tImpl, RnMeshDesc_t
 {
     public RnMeshDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MeshOffset = -1;
+    internal static readonly LazySchema _MeshOffset = new(0xB236F002DEAFA33C);
     private RnMesh_tImpl? _MeshInstance;
 
     public RnMesh_t Mesh
     {
         get
         {
-            if (_MeshOffset == -1) _MeshOffset = Schema.GetOffset(0xB236F002DEAFA33C);
             var instance = _MeshInstance ??= new RnMesh_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _MeshOffset);
+            instance.DangerousSetHandle(_Handle + _MeshOffset.Value);
             return instance;
         }
     }

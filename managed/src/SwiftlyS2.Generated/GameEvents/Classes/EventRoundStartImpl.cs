@@ -19,13 +19,13 @@ internal class EventRoundStartImpl : GameEvent<EventRoundStart>, EventRoundStart
 
     // round time limit in seconds
     public int TimeLimit
-    { get => Accessor.GetInt32("timelimit"); set => Accessor.SetInt32("timelimit", value); }
+    { get => Accessor.GetInt32(0x75DB3EB2u /* timelimit */); set => Accessor.SetInt32(0x75DB3EB2u /* timelimit */, value); }
 
     // frag limit in seconds
     public int FragLimit
-    { get => Accessor.GetInt32("fraglimit"); set => Accessor.SetInt32("fraglimit", value); }
+    { get => Accessor.GetInt32(0x8F50D957u /* fraglimit */); set => Accessor.SetInt32(0x8F50D957u /* fraglimit */, value); }
 
     // round objective
     public string Objective
-    { get => Accessor.GetString("objective"); set => Accessor.SetString("objective", value); }
+    { get => Accessor.GetString(0xE9CB6A0Bu /* objective */); set => Accessor.SetString(0xE9CB6A0Bu /* objective */, value); }
 }

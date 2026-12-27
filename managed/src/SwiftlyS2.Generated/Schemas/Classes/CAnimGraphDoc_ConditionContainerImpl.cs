@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimGraphDoc_ConditionContainerImpl : SchemaClass, CAnim
 {
     public CAnimGraphDoc_ConditionContainerImpl(nint handle) : base(handle) { }
 
-    private static nint _ConditionsOffset = -1;
+    internal static readonly LazySchema _ConditionsOffset = new(0xD2AFD1CAEDDF6757);
 
     public ref CUtlVector<SchemaUntypedField> Conditions
     {
         get
         {
-            if (_ConditionsOffset == -1) _ConditionsOffset = Schema.GetOffset(0xD2AFD1CAEDDF6757);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ConditionsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ConditionsOffset.Value);
         }
     }
 

@@ -13,11 +13,11 @@ internal class CMsgGCHInviteUserToLobbyImpl : TypedProtobuf<CMsgGCHInviteUserToL
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(2 /* appid */); set => Accessor.SetUInt32(2 /* appid */, value); }
     public ulong SteamidInvited
-    { get => Accessor.GetUInt64("steamid_invited"); set => Accessor.SetUInt64("steamid_invited", value); }
+    { get => Accessor.GetUInt64(3 /* steamid_invited */); set => Accessor.SetUInt64(3 /* steamid_invited */, value); }
     public ulong SteamidLobby
-    { get => Accessor.GetUInt64("steamid_lobby"); set => Accessor.SetUInt64("steamid_lobby", value); }
-}
+    { get => Accessor.GetUInt64(4 /* steamid_lobby */); set => Accessor.SetUInt64(4 /* steamid_lobby */, value); }
+}

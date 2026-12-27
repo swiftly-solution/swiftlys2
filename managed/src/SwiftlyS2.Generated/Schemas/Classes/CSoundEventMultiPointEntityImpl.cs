@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CSoundEventMultiPointEntityImpl : CSoundEventEntityImpl, 
 {
     public CSoundEventMultiPointEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _CountMaxOffset = -1;
+    internal static readonly LazySchema _CountMaxOffset = new(0x7F09B5996A1AD493);
 
     public ref int CountMax
     {
         get
         {
-            if (_CountMaxOffset == -1) _CountMaxOffset = Schema.GetOffset(0x7F09B5996A1AD493);
-            return ref _Handle.AsRef<int>(_CountMaxOffset);
+            return ref _Handle.AsRef<int>(_CountMaxOffset.Value);
         }
     }
-    private static nint _DistanceMaxOffset = -1;
+    internal static readonly LazySchema _DistanceMaxOffset = new(0x7F09B599FDEBADA6);
 
     public ref float DistanceMax
     {
         get
         {
-            if (_DistanceMaxOffset == -1) _DistanceMaxOffset = Schema.GetOffset(0x7F09B599FDEBADA6);
-            return ref _Handle.AsRef<float>(_DistanceMaxOffset);
+            return ref _Handle.AsRef<float>(_DistanceMaxOffset.Value);
         }
     }
-    private static nint _DistMaxSqrOffset = -1;
+    internal static readonly LazySchema _DistMaxSqrOffset = new(0x7F09B599993EE3BF);
 
     public ref float DistMaxSqr
     {
         get
         {
-            if (_DistMaxSqrOffset == -1) _DistMaxSqrOffset = Schema.GetOffset(0x7F09B599993EE3BF);
-            return ref _Handle.AsRef<float>(_DistMaxSqrOffset);
+            return ref _Handle.AsRef<float>(_DistMaxSqrOffset.Value);
         }
     }
-    private static nint _DotProductMaxOffset = -1;
+    internal static readonly LazySchema _DotProductMaxOffset = new(0x7F09B599F9DEDD1D);
 
     public ref float DotProductMax
     {
         get
         {
-            if (_DotProductMaxOffset == -1) _DotProductMaxOffset = Schema.GetOffset(0x7F09B599F9DEDD1D);
-            return ref _Handle.AsRef<float>(_DotProductMaxOffset);
+            return ref _Handle.AsRef<float>(_DotProductMaxOffset.Value);
         }
     }
-    private static nint _PlayingOffset = -1;
+    internal static readonly LazySchema _PlayingOffset = new(0x7F09B5994B594215);
 
     public ref bool Playing
     {
         get
         {
-            if (_PlayingOffset == -1) _PlayingOffset = Schema.GetOffset(0x7F09B5994B594215);
-            return ref _Handle.AsRef<bool>(_PlayingOffset);
+            return ref _Handle.AsRef<bool>(_PlayingOffset.Value);
         }
     }
 

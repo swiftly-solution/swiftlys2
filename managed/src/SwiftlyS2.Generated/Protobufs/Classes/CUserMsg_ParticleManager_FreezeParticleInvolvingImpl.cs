@@ -13,9 +13,9 @@ internal class CUserMsg_ParticleManager_FreezeParticleInvolvingImpl : TypedProto
     }
 
     public bool SetFrozen
-    { get => Accessor.GetBool("set_frozen"); set => Accessor.SetBool("set_frozen", value); }
+    { get => Accessor.GetBool(1 /* set_frozen */); set => Accessor.SetBool(1 /* set_frozen */, value); }
     public float TransitionDuration
-    { get => Accessor.GetFloat("transition_duration"); set => Accessor.SetFloat("transition_duration", value); }
+    { get => Accessor.GetFloat(2 /* transition_duration */); set => Accessor.SetFloat(2 /* transition_duration */, value); }
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
-}
+    { get => Accessor.GetUInt32(3 /* entity_handle */); set => Accessor.SetUInt32(3 /* entity_handle */, value); }
+}

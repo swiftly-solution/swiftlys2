@@ -13,5 +13,5 @@ internal class CCSUsrMsg_ItemPickupImpl : NetMessage<CCSUsrMsg_ItemPickup>, CCSU
     }
 
     public string Item
-    { get => Accessor.GetString("item"); set => Accessor.SetString("item", value); }
-}
+    { get => Accessor.GetString(1 /* item */); set => Accessor.SetString(1 /* item */, value); }
+}

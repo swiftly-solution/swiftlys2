@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
 {
     public C_BaseModelEntity__BodyGroupRequest_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RequestIDOffset = -1;
+    internal static readonly LazySchema _RequestIDOffset = new(0x2CC25EFF1BC4D364);
 
     public ref uint RequestID
     {
         get
         {
-            if (_RequestIDOffset == -1) _RequestIDOffset = Schema.GetOffset(0x2CC25EFF1BC4D364);
-            return ref _Handle.AsRef<uint>(_RequestIDOffset);
+            return ref _Handle.AsRef<uint>(_RequestIDOffset.Value);
         }
     }
-    private static nint _GroupNameOffset = -1;
+    internal static readonly LazySchema _GroupNameOffset = new(0x2CC25EFFCC5E69CB);
 
     public ref CUtlStringToken GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0x2CC25EFFCC5E69CB);
-            return ref _Handle.AsRef<CUtlStringToken>(_GroupNameOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_GroupNameOffset.Value);
         }
     }
-    private static nint _ChoiceNameOffset = -1;
+    internal static readonly LazySchema _ChoiceNameOffset = new(0x2CC25EFFABFD09EA);
 
     public ref CGlobalSymbol ChoiceName
     {
         get
         {
-            if (_ChoiceNameOffset == -1) _ChoiceNameOffset = Schema.GetOffset(0x2CC25EFFABFD09EA);
-            return ref _Handle.AsRef<CGlobalSymbol>(_ChoiceNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_ChoiceNameOffset.Value);
         }
     }
-    private static nint _GroupOffset = -1;
+    internal static readonly LazySchema _GroupOffset = new(0x2CC25EFF0CD16308);
 
     public ref int Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x2CC25EFF0CD16308);
-            return ref _Handle.AsRef<int>(_GroupOffset);
+            return ref _Handle.AsRef<int>(_GroupOffset.Value);
         }
     }
-    private static nint _ChoiceOffset = -1;
+    internal static readonly LazySchema _ChoiceOffset = new(0x2CC25EFF07C3192B);
 
     public ref ushort Choice
     {
         get
         {
-            if (_ChoiceOffset == -1) _ChoiceOffset = Schema.GetOffset(0x2CC25EFF07C3192B);
-            return ref _Handle.AsRef<ushort>(_ChoiceOffset);
+            return ref _Handle.AsRef<ushort>(_ChoiceOffset.Value);
         }
     }
-    private static nint _RefCountOffset = -1;
+    internal static readonly LazySchema _RefCountOffset = new(0x2CC25EFF07EF0FAC);
 
     public ref ushort RefCount
     {
         get
         {
-            if (_RefCountOffset == -1) _RefCountOffset = Schema.GetOffset(0x2CC25EFF07EF0FAC);
-            return ref _Handle.AsRef<ushort>(_RefCountOffset);
+            return ref _Handle.AsRef<ushort>(_RefCountOffset.Value);
         }
     }
 

@@ -13,19 +13,19 @@ internal class CMsgGCCStrike15_v2_MatchmakingStartImpl : TypedProtobuf<CMsgGCCSt
     }
 
     public IProtobufRepeatedFieldValueType<uint> AccountIds
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "account_ids"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* account_ids */); }
     public uint GameType
-    { get => Accessor.GetUInt32("game_type"); set => Accessor.SetUInt32("game_type", value); }
+    { get => Accessor.GetUInt32(2 /* game_type */); set => Accessor.SetUInt32(2 /* game_type */, value); }
     public string TicketData
-    { get => Accessor.GetString("ticket_data"); set => Accessor.SetString("ticket_data", value); }
+    { get => Accessor.GetString(3 /* ticket_data */); set => Accessor.SetString(3 /* ticket_data */, value); }
     public uint ClientVersion
-    { get => Accessor.GetUInt32("client_version"); set => Accessor.SetUInt32("client_version", value); }
+    { get => Accessor.GetUInt32(4 /* client_version */); set => Accessor.SetUInt32(4 /* client_version */, value); }
     public TournamentMatchSetup TournamentMatch
-    { get => new TournamentMatchSetupImpl(NativeNetMessages.GetNestedMessage(Address, "tournament_match"), false); }
+    { get => new TournamentMatchSetupImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* tournament_match */), false); }
     public bool PrimeOnly
-    { get => Accessor.GetBool("prime_only"); set => Accessor.SetBool("prime_only", value); }
+    { get => Accessor.GetBool(6 /* prime_only */); set => Accessor.SetBool(6 /* prime_only */, value); }
     public uint TvControl
-    { get => Accessor.GetUInt32("tv_control"); set => Accessor.SetUInt32("tv_control", value); }
+    { get => Accessor.GetUInt32(7 /* tv_control */); set => Accessor.SetUInt32(7 /* tv_control */, value); }
     public ulong LobbyId
-    { get => Accessor.GetUInt64("lobby_id"); set => Accessor.SetUInt64("lobby_id", value); }
-}
+    { get => Accessor.GetUInt64(8 /* lobby_id */); set => Accessor.SetUInt64(8 /* lobby_id */, value); }
+}

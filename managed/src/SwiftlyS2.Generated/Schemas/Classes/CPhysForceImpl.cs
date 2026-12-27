@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,78 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
 {
     public CPhysForceImpl(nint handle) : base(handle) { }
 
-    private static nint _ControllerOffset = -1;
+    internal static readonly LazySchema _ControllerOffset = new(0x29E850D58F2DD553);
     private IPhysicsMotionControllerImpl? _ControllerInstance;
 
     public IPhysicsMotionController? Controller
     {
         get
         {
-            if (_ControllerOffset == -1) _ControllerOffset = Schema.GetOffset(0x29E850D58F2DD553);
-            var ptr = _Handle.Read<nint>(_ControllerOffset);
+            var ptr = _Handle.Read<nint>(_ControllerOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _ControllerInstance ??= new IPhysicsMotionControllerImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _NameAttachOffset = -1;
+    internal static readonly LazySchema _NameAttachOffset = new(0x29E850D5BECAEF3F);
 
     public string NameAttach
     {
         get
         {
-            if (_NameAttachOffset == -1) _NameAttachOffset = Schema.GetOffset(0x29E850D5BECAEF3F);
-            return Schema.GetString(_Handle.Read<nint>(_NameAttachOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NameAttachOffset.Value));
         }
         set
         {
-            if (_NameAttachOffset == -1) _NameAttachOffset = Schema.GetOffset(0x29E850D5BECAEF3F);
-            Schema.SetString(_Handle, _NameAttachOffset, value);
+            Schema.SetString(_Handle, _NameAttachOffset.Value, value);
         }
     }
-    private static nint _ForceOffset = -1;
+    internal static readonly LazySchema _ForceOffset = new(0x29E850D5B9B6AFA4);
 
     public ref float Force
     {
         get
         {
-            if (_ForceOffset == -1) _ForceOffset = Schema.GetOffset(0x29E850D5B9B6AFA4);
-            return ref _Handle.AsRef<float>(_ForceOffset);
+            return ref _Handle.AsRef<float>(_ForceOffset.Value);
         }
     }
-    private static nint _ForceTimeOffset = -1;
+    internal static readonly LazySchema _ForceTimeOffset = new(0x29E850D58835FD05);
 
     public ref float ForceTime
     {
         get
         {
-            if (_ForceTimeOffset == -1) _ForceTimeOffset = Schema.GetOffset(0x29E850D58835FD05);
-            return ref _Handle.AsRef<float>(_ForceTimeOffset);
+            return ref _Handle.AsRef<float>(_ForceTimeOffset.Value);
         }
     }
-    private static nint _AttachedObjectOffset = -1;
+    internal static readonly LazySchema _AttachedObjectOffset = new(0x29E850D51AE8F30A);
 
     public ref CHandle<CBaseEntity> AttachedObject
     {
         get
         {
-            if (_AttachedObjectOffset == -1) _AttachedObjectOffset = Schema.GetOffset(0x29E850D51AE8F30A);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedObjectOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedObjectOffset.Value);
         }
     }
-    private static nint _WasRestoredOffset = -1;
+    internal static readonly LazySchema _WasRestoredOffset = new(0x29E850D500C1E774);
 
     public ref bool WasRestored
     {
         get
         {
-            if (_WasRestoredOffset == -1) _WasRestoredOffset = Schema.GetOffset(0x29E850D500C1E774);
-            return ref _Handle.AsRef<bool>(_WasRestoredOffset);
+            return ref _Handle.AsRef<bool>(_WasRestoredOffset.Value);
         }
     }
-    private static nint _IntegratorOffset = -1;
+    internal static readonly LazySchema _IntegratorOffset = new(0x29E850D5BC2E3924);
     private CConstantForceControllerImpl? _IntegratorInstance;
 
     public CConstantForceController Integrator
     {
         get
         {
-            if (_IntegratorOffset == -1) _IntegratorOffset = Schema.GetOffset(0x29E850D5BC2E3924);
             var instance = _IntegratorInstance ??= new CConstantForceControllerImpl(0);
-            instance.DangerousSetHandle(_Handle + _IntegratorOffset);
+            instance.DangerousSetHandle(_Handle + _IntegratorOffset.Value);
             return instance;
         }
     }

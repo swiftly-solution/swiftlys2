@@ -13,7 +13,7 @@ internal class CMsgCasketItemImpl : TypedProtobuf<CMsgCasketItem>, CMsgCasketIte
     }
 
     public ulong CasketItemId
-    { get => Accessor.GetUInt64("casket_item_id"); set => Accessor.SetUInt64("casket_item_id", value); }
+    { get => Accessor.GetUInt64(1 /* casket_item_id */); set => Accessor.SetUInt64(1 /* casket_item_id */, value); }
     public ulong ItemItemId
-    { get => Accessor.GetUInt64("item_item_id"); set => Accessor.SetUInt64("item_item_id", value); }
-}
+    { get => Accessor.GetUInt64(2 /* item_item_id */); set => Accessor.SetUInt64(2 /* item_item_id */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class C_BaseModelEntity__Emphasized_PhonemeImpl : SchemaClass, 
 {
     public C_BaseModelEntity__Emphasized_PhonemeImpl(nint handle) : base(handle) { }
 
-    private static nint _ClassNameOffset = -1;
+    internal static readonly LazySchema _ClassNameOffset = new(0x18A72D3D01F01439);
 
     public string ClassName
     {
         get
         {
-            if (_ClassNameOffset == -1) _ClassNameOffset = Schema.GetOffset(0x18A72D3D01F01439);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ClassNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ClassNameOffset.Value));
         }
         set
         {
-            if (_ClassNameOffset == -1) _ClassNameOffset = Schema.GetOffset(0x18A72D3D01F01439);
-            Schema.SetCUtlString(_Handle, _ClassNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ClassNameOffset.Value, value);
         }
     }
-    private static nint _AmountOffset = -1;
+    internal static readonly LazySchema _AmountOffset = new(0x18A72D3D187D1B1B);
 
     public ref float Amount
     {
         get
         {
-            if (_AmountOffset == -1) _AmountOffset = Schema.GetOffset(0x18A72D3D187D1B1B);
-            return ref _Handle.AsRef<float>(_AmountOffset);
+            return ref _Handle.AsRef<float>(_AmountOffset.Value);
         }
     }
-    private static nint _RequiredOffset = -1;
+    internal static readonly LazySchema _RequiredOffset = new(0x18A72D3D4F039780);
 
     public ref bool Required
     {
         get
         {
-            if (_RequiredOffset == -1) _RequiredOffset = Schema.GetOffset(0x18A72D3D4F039780);
-            return ref _Handle.AsRef<bool>(_RequiredOffset);
+            return ref _Handle.AsRef<bool>(_RequiredOffset.Value);
         }
     }
-    private static nint _BasecheckedOffset = -1;
+    internal static readonly LazySchema _BasecheckedOffset = new(0x18A72D3D507FC301);
 
     public ref bool Basechecked
     {
         get
         {
-            if (_BasecheckedOffset == -1) _BasecheckedOffset = Schema.GetOffset(0x18A72D3D507FC301);
-            return ref _Handle.AsRef<bool>(_BasecheckedOffset);
+            return ref _Handle.AsRef<bool>(_BasecheckedOffset.Value);
         }
     }
-    private static nint _ValidOffset = -1;
+    internal static readonly LazySchema _ValidOffset = new(0x18A72D3D06C73851);
 
     public ref bool Valid
     {
         get
         {
-            if (_ValidOffset == -1) _ValidOffset = Schema.GetOffset(0x18A72D3D06C73851);
-            return ref _Handle.AsRef<bool>(_ValidOffset);
+            return ref _Handle.AsRef<bool>(_ValidOffset.Value);
         }
     }
 

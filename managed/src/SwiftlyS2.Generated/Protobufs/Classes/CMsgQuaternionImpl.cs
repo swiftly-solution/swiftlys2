@@ -13,11 +13,11 @@ internal class CMsgQuaternionImpl : TypedProtobuf<CMsgQuaternion>, CMsgQuaternio
     }
 
     public float X
-    { get => Accessor.GetFloat("x"); set => Accessor.SetFloat("x", value); }
+    { get => Accessor.GetFloat(1 /* x */); set => Accessor.SetFloat(1 /* x */, value); }
     public float Y
-    { get => Accessor.GetFloat("y"); set => Accessor.SetFloat("y", value); }
+    { get => Accessor.GetFloat(2 /* y */); set => Accessor.SetFloat(2 /* y */, value); }
     public float Z
-    { get => Accessor.GetFloat("z"); set => Accessor.SetFloat("z", value); }
+    { get => Accessor.GetFloat(3 /* z */); set => Accessor.SetFloat(3 /* z */, value); }
     public float W
-    { get => Accessor.GetFloat("w"); set => Accessor.SetFloat("w", value); }
-}
+    { get => Accessor.GetFloat(4 /* w */); set => Accessor.SetFloat(4 /* w */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
 {
     public PhysSoftbodyDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParticleBoneHashOffset = -1;
+    internal static readonly LazySchema _ParticleBoneHashOffset = new(0xD390C8BBCC44F471);
 
     public ref CUtlVector<uint> ParticleBoneHash
     {
         get
         {
-            if (_ParticleBoneHashOffset == -1) _ParticleBoneHashOffset = Schema.GetOffset(0xD390C8BBCC44F471);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_ParticleBoneHashOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_ParticleBoneHashOffset.Value);
         }
     }
-    private static nint _ParticlesOffset = -1;
+    internal static readonly LazySchema _ParticlesOffset = new(0xD390C8BB6C0747A4);
 
     public ref CUtlVector<RnSoftbodyParticle_t> Particles
     {
         get
         {
-            if (_ParticlesOffset == -1) _ParticlesOffset = Schema.GetOffset(0xD390C8BB6C0747A4);
-            return ref _Handle.AsRef<CUtlVector<RnSoftbodyParticle_t>>(_ParticlesOffset);
+            return ref _Handle.AsRef<CUtlVector<RnSoftbodyParticle_t>>(_ParticlesOffset.Value);
         }
     }
-    private static nint _SpringsOffset = -1;
+    internal static readonly LazySchema _SpringsOffset = new(0xD390C8BB1AB5EB4D);
 
     public ref CUtlVector<RnSoftbodySpring_t> Springs
     {
         get
         {
-            if (_SpringsOffset == -1) _SpringsOffset = Schema.GetOffset(0xD390C8BB1AB5EB4D);
-            return ref _Handle.AsRef<CUtlVector<RnSoftbodySpring_t>>(_SpringsOffset);
+            return ref _Handle.AsRef<CUtlVector<RnSoftbodySpring_t>>(_SpringsOffset.Value);
         }
     }
-    private static nint _CapsulesOffset = -1;
+    internal static readonly LazySchema _CapsulesOffset = new(0xD390C8BBFC27BB2D);
 
     public ref CUtlVector<RnSoftbodyCapsule_t> Capsules
     {
         get
         {
-            if (_CapsulesOffset == -1) _CapsulesOffset = Schema.GetOffset(0xD390C8BBFC27BB2D);
-            return ref _Handle.AsRef<CUtlVector<RnSoftbodyCapsule_t>>(_CapsulesOffset);
+            return ref _Handle.AsRef<CUtlVector<RnSoftbodyCapsule_t>>(_CapsulesOffset.Value);
         }
     }
-    private static nint _InitPoseOffset = -1;
+    internal static readonly LazySchema _InitPoseOffset = new(0xD390C8BB5E468732);
 
     public ref CUtlVector<CTransform> InitPose
     {
         get
         {
-            if (_InitPoseOffset == -1) _InitPoseOffset = Schema.GetOffset(0xD390C8BB5E468732);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_InitPoseOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_InitPoseOffset.Value);
         }
     }
-    private static nint _ParticleBoneNameOffset = -1;
+    internal static readonly LazySchema _ParticleBoneNameOffset = new(0xD390C8BB8D321086);
 
     public ref CUtlVector<CUtlString> ParticleBoneName
     {
         get
         {
-            if (_ParticleBoneNameOffset == -1) _ParticleBoneNameOffset = Schema.GetOffset(0xD390C8BB8D321086);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ParticleBoneNameOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ParticleBoneNameOffset.Value);
         }
     }
 

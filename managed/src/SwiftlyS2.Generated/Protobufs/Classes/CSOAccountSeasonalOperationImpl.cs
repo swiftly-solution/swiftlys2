@@ -13,17 +13,17 @@ internal class CSOAccountSeasonalOperationImpl : TypedProtobuf<CSOAccountSeasona
     }
 
     public uint SeasonValue
-    { get => Accessor.GetUInt32("season_value"); set => Accessor.SetUInt32("season_value", value); }
+    { get => Accessor.GetUInt32(1 /* season_value */); set => Accessor.SetUInt32(1 /* season_value */, value); }
     public uint TierUnlocked
-    { get => Accessor.GetUInt32("tier_unlocked"); set => Accessor.SetUInt32("tier_unlocked", value); }
+    { get => Accessor.GetUInt32(2 /* tier_unlocked */); set => Accessor.SetUInt32(2 /* tier_unlocked */, value); }
     public uint PremiumTiers
-    { get => Accessor.GetUInt32("premium_tiers"); set => Accessor.SetUInt32("premium_tiers", value); }
+    { get => Accessor.GetUInt32(3 /* premium_tiers */); set => Accessor.SetUInt32(3 /* premium_tiers */, value); }
     public uint MissionId
-    { get => Accessor.GetUInt32("mission_id"); set => Accessor.SetUInt32("mission_id", value); }
+    { get => Accessor.GetUInt32(4 /* mission_id */); set => Accessor.SetUInt32(4 /* mission_id */, value); }
     public uint MissionsCompleted
-    { get => Accessor.GetUInt32("missions_completed"); set => Accessor.SetUInt32("missions_completed", value); }
+    { get => Accessor.GetUInt32(5 /* missions_completed */); set => Accessor.SetUInt32(5 /* missions_completed */, value); }
     public uint RedeemableBalance
-    { get => Accessor.GetUInt32("redeemable_balance"); set => Accessor.SetUInt32("redeemable_balance", value); }
+    { get => Accessor.GetUInt32(6 /* redeemable_balance */); set => Accessor.SetUInt32(6 /* redeemable_balance */, value); }
     public uint SeasonPassTime
-    { get => Accessor.GetUInt32("season_pass_time"); set => Accessor.SetUInt32("season_pass_time", value); }
-}
+    { get => Accessor.GetUInt32(7 /* season_pass_time */); set => Accessor.SetUInt32(7 /* season_pass_time */, value); }
+}

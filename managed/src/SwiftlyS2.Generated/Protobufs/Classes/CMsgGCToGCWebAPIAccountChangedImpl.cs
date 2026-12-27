@@ -12,4 +12,4 @@ internal class CMsgGCToGCWebAPIAccountChangedImpl : TypedProtobuf<CMsgGCToGCWebA
     {
     }
 
-}
+}

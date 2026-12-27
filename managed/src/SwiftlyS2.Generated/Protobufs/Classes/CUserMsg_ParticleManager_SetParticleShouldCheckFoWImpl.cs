@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_SetParticleShouldCheckFoWImpl : TypedPro
     }
 
     public bool CheckFow
-    { get => Accessor.GetBool("check_fow"); set => Accessor.SetBool("check_fow", value); }
-}
+    { get => Accessor.GetBool(1 /* check_fow */); set => Accessor.SetBool(1 /* check_fow */, value); }
+}

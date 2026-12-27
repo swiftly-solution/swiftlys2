@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_Client2GCEconPreviewDataBlockRequestImpl : Typ
     }
 
     public ulong ParamS
-    { get => Accessor.GetUInt64("param_s"); set => Accessor.SetUInt64("param_s", value); }
+    { get => Accessor.GetUInt64(1 /* param_s */); set => Accessor.SetUInt64(1 /* param_s */, value); }
     public ulong ParamA
-    { get => Accessor.GetUInt64("param_a"); set => Accessor.SetUInt64("param_a", value); }
+    { get => Accessor.GetUInt64(2 /* param_a */); set => Accessor.SetUInt64(2 /* param_a */, value); }
     public ulong ParamD
-    { get => Accessor.GetUInt64("param_d"); set => Accessor.SetUInt64("param_d", value); }
+    { get => Accessor.GetUInt64(3 /* param_d */); set => Accessor.SetUInt64(3 /* param_d */, value); }
     public ulong ParamM
-    { get => Accessor.GetUInt64("param_m"); set => Accessor.SetUInt64("param_m", value); }
-}
+    { get => Accessor.GetUInt64(4 /* param_m */); set => Accessor.SetUInt64(4 /* param_m */, value); }
+}

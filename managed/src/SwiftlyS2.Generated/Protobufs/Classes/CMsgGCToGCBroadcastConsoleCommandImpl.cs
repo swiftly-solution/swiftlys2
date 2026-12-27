@@ -13,5 +13,5 @@ internal class CMsgGCToGCBroadcastConsoleCommandImpl : TypedProtobuf<CMsgGCToGCB
     }
 
     public string ConCommand
-    { get => Accessor.GetString("con_command"); set => Accessor.SetString("con_command", value); }
-}
+    { get => Accessor.GetString(1 /* con_command */); set => Accessor.SetString(1 /* con_command */, value); }
+}

@@ -13,7 +13,7 @@ internal class CCLCMsg_BaselineAckImpl : NetMessage<CCLCMsg_BaselineAck>, CCLCMs
     }
 
     public int BaselineTick
-    { get => Accessor.GetInt32("baseline_tick"); set => Accessor.SetInt32("baseline_tick", value); }
+    { get => Accessor.GetInt32(1 /* baseline_tick */); set => Accessor.SetInt32(1 /* baseline_tick */, value); }
     public int BaselineNr
-    { get => Accessor.GetInt32("baseline_nr"); set => Accessor.SetInt32("baseline_nr", value); }
-}
+    { get => Accessor.GetInt32(2 /* baseline_nr */); set => Accessor.SetInt32(2 /* baseline_nr */, value); }
+}

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSpriteBeginFadeOutThink()
     {
-        CSpriteBeginFadeOutThinkHookGuid = CSpriteBeginFadeOutThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteBeginFadeOutThinkPipeline(a1, () => next()(a1)));
+        CSpriteBeginFadeOutThinkHookGuid = CSpriteBeginFadeOutThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteBeginFadeOutThinkPipeline(a1, next));
         return CSpriteBeginFadeOutThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSpriteBeginFadeOutThinkPipeline(nint a1, Action callOriginal)
+    private static void CSpriteBeginFadeOutThinkPipeline(nint a1, Func<CSpriteBeginFadeOutThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CSprite>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CSprite ?? Helper.AsSchema<CSprite>(a1);
 
             var preCtx = new CSpriteBeginFadeOutThinkPreContext { SchemaObject = schemaObject };
             InvokeCSpriteBeginFadeOutThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSpriteBeginFadeOutThinkPostContext { SchemaObject = schemaObject };
             InvokeCSpriteBeginFadeOutThinkPost(ref postCtx);

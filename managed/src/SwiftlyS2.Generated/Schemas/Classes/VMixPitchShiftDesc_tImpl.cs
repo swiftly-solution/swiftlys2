@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class VMixPitchShiftDesc_tImpl : SchemaClass, VMixPitchShiftDes
 {
     public VMixPitchShiftDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _GrainSampleCountOffset = -1;
+    internal static readonly LazySchema _GrainSampleCountOffset = new(0xE7EEA08D6AA1D059);
 
     public ref int GrainSampleCount
     {
         get
         {
-            if (_GrainSampleCountOffset == -1) _GrainSampleCountOffset = Schema.GetOffset(0xE7EEA08D6AA1D059);
-            return ref _Handle.AsRef<int>(_GrainSampleCountOffset);
+            return ref _Handle.AsRef<int>(_GrainSampleCountOffset.Value);
         }
     }
-    private static nint _PitchShiftOffset = -1;
+    internal static readonly LazySchema _PitchShiftOffset = new(0xE7EEA08DD8E35569);
 
     public ref float PitchShift
     {
         get
         {
-            if (_PitchShiftOffset == -1) _PitchShiftOffset = Schema.GetOffset(0xE7EEA08DD8E35569);
-            return ref _Handle.AsRef<float>(_PitchShiftOffset);
+            return ref _Handle.AsRef<float>(_PitchShiftOffset.Value);
         }
     }
-    private static nint _QualityOffset = -1;
+    internal static readonly LazySchema _QualityOffset = new(0xE7EEA08D60857B42);
 
     public ref int Quality
     {
         get
         {
-            if (_QualityOffset == -1) _QualityOffset = Schema.GetOffset(0xE7EEA08D60857B42);
-            return ref _Handle.AsRef<int>(_QualityOffset);
+            return ref _Handle.AsRef<int>(_QualityOffset.Value);
         }
     }
-    private static nint _ProcTypeOffset = -1;
+    internal static readonly LazySchema _ProcTypeOffset = new(0xE7EEA08DB256235D);
 
     public ref int ProcType
     {
         get
         {
-            if (_ProcTypeOffset == -1) _ProcTypeOffset = Schema.GetOffset(0xE7EEA08DB256235D);
-            return ref _Handle.AsRef<int>(_ProcTypeOffset);
+            return ref _Handle.AsRef<int>(_ProcTypeOffset.Value);
         }
     }
 

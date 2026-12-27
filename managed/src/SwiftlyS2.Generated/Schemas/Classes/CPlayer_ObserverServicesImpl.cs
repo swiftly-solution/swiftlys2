@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPlayer_ObserverServicesImpl : CPlayerPawnComponentImpl, 
 {
     public CPlayer_ObserverServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _ObserverModeOffset = -1;
+    internal static readonly LazySchema _ObserverModeOffset = new(0x1611315ADAB57B35);
 
     public ref byte ObserverMode
     {
         get
         {
-            if (_ObserverModeOffset == -1) _ObserverModeOffset = Schema.GetOffset(0x1611315ADAB57B35);
-            return ref _Handle.AsRef<byte>(_ObserverModeOffset);
+            return ref _Handle.AsRef<byte>(_ObserverModeOffset.Value);
         }
     }
-    private static nint _ObserverTargetOffset = -1;
+    internal static readonly LazySchema _ObserverTargetOffset = new(0x1611315A24779C4C);
 
     public ref CHandle<CBaseEntity> ObserverTarget
     {
         get
         {
-            if (_ObserverTargetOffset == -1) _ObserverTargetOffset = Schema.GetOffset(0x1611315A24779C4C);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObserverTargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObserverTargetOffset.Value);
         }
     }
-    private static nint _ObserverLastModeOffset = -1;
+    internal static readonly LazySchema _ObserverLastModeOffset = new(0x1611315A555EDA49);
 
     public ref ObserverMode_t ObserverLastMode
     {
         get
         {
-            if (_ObserverLastModeOffset == -1) _ObserverLastModeOffset = Schema.GetOffset(0x1611315A555EDA49);
-            return ref _Handle.AsRef<ObserverMode_t>(_ObserverLastModeOffset);
+            return ref _Handle.AsRef<ObserverMode_t>(_ObserverLastModeOffset.Value);
         }
     }
-    private static nint _ForcedObserverModeOffset = -1;
+    internal static readonly LazySchema _ForcedObserverModeOffset = new(0x1611315A276632E1);
 
     public ref bool ForcedObserverMode
     {
         get
         {
-            if (_ForcedObserverModeOffset == -1) _ForcedObserverModeOffset = Schema.GetOffset(0x1611315A276632E1);
-            return ref _Handle.AsRef<bool>(_ForcedObserverModeOffset);
+            return ref _Handle.AsRef<bool>(_ForcedObserverModeOffset.Value);
         }
     }
 

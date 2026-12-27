@@ -18,8 +18,8 @@ internal class EventInventoryUpdatedImpl : GameEvent<EventInventoryUpdated>, Eve
     }
 
     public short ItemDef
-    { get => (short)Accessor.GetInt32("itemdef"); set => Accessor.SetInt32("itemdef", value); }
+    { get => (short)Accessor.GetInt32(0x3CF75B50u /* itemdef */); set => Accessor.SetInt32(0x3CF75B50u /* itemdef */, value); }
 
     public int Itemid
-    { get => Accessor.GetInt32("itemid"); set => Accessor.SetInt32("itemid", value); }
+    { get => Accessor.GetInt32(0x24DCACCCu /* itemid */); set => Accessor.SetInt32(0x24DCACCCu /* itemid */, value); }
 }

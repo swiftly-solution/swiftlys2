@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
 {
     public AI_FacingServices_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _Npc_positionOffset = -1;
+    internal static readonly LazySchema _Npc_positionOffset = new(0x397C35ADFD95A752);
 
     public ref Vector Npc_position
     {
         get
         {
-            if (_Npc_positionOffset == -1) _Npc_positionOffset = Schema.GetOffset(0x397C35ADFD95A752);
-            return ref _Handle.AsRef<Vector>(_Npc_positionOffset);
+            return ref _Handle.AsRef<Vector>(_Npc_positionOffset.Value);
         }
     }
-    private static nint _Facing_target_sourceOffset = -1;
+    internal static readonly LazySchema _Facing_target_sourceOffset = new(0x397C35AD97C4210F);
 
     public ref CGlobalSymbol Facing_target_source
     {
         get
         {
-            if (_Facing_target_sourceOffset == -1) _Facing_target_sourceOffset = Schema.GetOffset(0x397C35AD97C4210F);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Facing_target_sourceOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Facing_target_sourceOffset.Value);
         }
     }
-    private static nint _Facing_targetOffset = -1;
+    internal static readonly LazySchema _Facing_targetOffset = new(0x397C35ADC53AE599);
 
     public ref Vector Facing_target
     {
         get
         {
-            if (_Facing_targetOffset == -1) _Facing_targetOffset = Schema.GetOffset(0x397C35ADC53AE599);
-            return ref _Handle.AsRef<Vector>(_Facing_targetOffset);
+            return ref _Handle.AsRef<Vector>(_Facing_targetOffset.Value);
         }
     }
-    private static nint _Schedule_facing_priorityOffset = -1;
+    internal static readonly LazySchema _Schedule_facing_priorityOffset = new(0x397C35ADF0034084);
 
     public ref CGlobalSymbol Schedule_facing_priority
     {
         get
         {
-            if (_Schedule_facing_priorityOffset == -1) _Schedule_facing_priorityOffset = Schema.GetOffset(0x397C35ADF0034084);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Schedule_facing_priorityOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Schedule_facing_priorityOffset.Value);
         }
     }
-    private static nint _Strafing_sourceOffset = -1;
+    internal static readonly LazySchema _Strafing_sourceOffset = new(0x397C35AD37EC77CF);
 
     public ref CGlobalSymbol Strafing_source
     {
         get
         {
-            if (_Strafing_sourceOffset == -1) _Strafing_sourceOffset = Schema.GetOffset(0x397C35AD37EC77CF);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Strafing_sourceOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Strafing_sourceOffset.Value);
         }
     }
-    private static nint _Strafing_enabledOffset = -1;
+    internal static readonly LazySchema _Strafing_enabledOffset = new(0x397C35AD31C5187F);
 
     public ref bool Strafing_enabled
     {
         get
         {
-            if (_Strafing_enabledOffset == -1) _Strafing_enabledOffset = Schema.GetOffset(0x397C35AD31C5187F);
-            return ref _Handle.AsRef<bool>(_Strafing_enabledOffset);
+            return ref _Handle.AsRef<bool>(_Strafing_enabledOffset.Value);
         }
     }
-    private static nint _Movement_idOffset = -1;
+    internal static readonly LazySchema _Movement_idOffset = new(0x397C35AD85B83220);
 
     public ref CGlobalSymbol Movement_id
     {
         get
         {
-            if (_Movement_idOffset == -1) _Movement_idOffset = Schema.GetOffset(0x397C35AD85B83220);
-            return ref _Handle.AsRef<CGlobalSymbol>(_Movement_idOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_Movement_idOffset.Value);
         }
     }
 

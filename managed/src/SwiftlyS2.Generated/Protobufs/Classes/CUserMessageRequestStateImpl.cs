@@ -12,4 +12,4 @@ internal class CUserMessageRequestStateImpl : NetMessage<CUserMessageRequestStat
     {
     }
 
-}
+}

@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_UpdateParticleShouldDrawImpl : TypedProt
     }
 
     public bool ShouldDraw
-    { get => Accessor.GetBool("should_draw"); set => Accessor.SetBool("should_draw", value); }
-}
+    { get => Accessor.GetBool(1 /* should_draw */); set => Accessor.SetBool(1 /* should_draw */, value); }
+}

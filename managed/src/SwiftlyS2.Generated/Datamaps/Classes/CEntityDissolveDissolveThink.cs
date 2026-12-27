@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEntityDissolveDissolveThink()
     {
-        CEntityDissolveDissolveThinkHookGuid = CEntityDissolveDissolveThinkGetUnmanagedFunction().AddHook(next => (a1) => CEntityDissolveDissolveThinkPipeline(a1, () => next()(a1)));
+        CEntityDissolveDissolveThinkHookGuid = CEntityDissolveDissolveThinkGetUnmanagedFunction().AddHook(next => (a1) => CEntityDissolveDissolveThinkPipeline(a1, next));
         return CEntityDissolveDissolveThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEntityDissolveDissolveThinkPipeline(nint a1, Action callOriginal)
+    private static void CEntityDissolveDissolveThinkPipeline(nint a1, Func<CEntityDissolveDissolveThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CEntityDissolve>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CEntityDissolve ?? Helper.AsSchema<CEntityDissolve>(a1);
 
             var preCtx = new CEntityDissolveDissolveThinkPreContext { SchemaObject = schemaObject };
             InvokeCEntityDissolveDissolveThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEntityDissolveDissolveThinkPostContext { SchemaObject = schemaObject };
             InvokeCEntityDissolveDissolveThinkPost(ref postCtx);

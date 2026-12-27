@@ -1,5 +1,4 @@
 using SwiftlyS2.Core.EntitySystem;
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.Natives;
@@ -36,17 +35,6 @@ internal static partial class GameHooksPublisher
                         _resultPtr = damageResult
                     }
                 };
-
-                if (EventPublisher.ListensToTakeDamage)
-                {
-                    var ev = new OnEntityTakeDamageEvent {
-                        Entity = preCtx.Params.Entity,
-                        _infoPtr = (nint)preCtx.Params._infoPtr,
-                        _resultPtr = (nint)preCtx.Params.DamageResult
-                    };
-                    EventPublisher.InvokeOnEntityTakeDamage(ref ev);
-                    if (ev.Result == HookResult.Stop || ev.Result == HookResult.CancelOriginal) return;
-                }
 
                 InvokeTakeDamagePre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return;

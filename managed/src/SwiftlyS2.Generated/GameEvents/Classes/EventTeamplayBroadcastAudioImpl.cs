@@ -20,9 +20,9 @@ internal class EventTeamplayBroadcastAudioImpl : GameEvent<EventTeamplayBroadcas
 
     // unique team id
     public byte Team
-    { get => (byte)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (byte)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 
     // name of the sound to emit
     public string Sound
-    { get => Accessor.GetString("sound"); set => Accessor.SetString("sound", value); }
+    { get => Accessor.GetString(0xE606D4EDu /* sound */); set => Accessor.SetString(0xE606D4EDu /* sound */, value); }
 }

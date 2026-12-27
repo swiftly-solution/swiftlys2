@@ -18,5 +18,5 @@ internal class EventCsPrevNextSpectatorImpl : GameEvent<EventCsPrevNextSpectator
     }
 
     public bool Next
-    { get => Accessor.GetBool("next"); set => Accessor.SetBool("next", value); }
+    { get => Accessor.GetBool(0x2A1C0E65u /* next */); set => Accessor.SetBool(0x2A1C0E65u /* next */, value); }
 }

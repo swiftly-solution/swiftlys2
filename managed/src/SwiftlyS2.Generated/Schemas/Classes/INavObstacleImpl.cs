@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class INavObstacleImpl : SchemaClass, INavObstacle
 {
     public INavObstacleImpl(nint handle) : base(handle) { }
 
-    private static nint _IdOffset = -1;
+    internal static readonly LazySchema _IdOffset = new(0xD6337050037544C4);
 
     public ref ulong Id
     {
         get
         {
-            if (_IdOffset == -1) _IdOffset = Schema.GetOffset(0xD6337050037544C4);
-            return ref _Handle.AsRef<ulong>(_IdOffset);
+            return ref _Handle.AsRef<ulong>(_IdOffset.Value);
         }
     }
 

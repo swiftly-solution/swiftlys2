@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class NmFloatCurveCompressionSettings_tImpl : SchemaClass, NmFl
 {
     public NmFloatCurveCompressionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RangeOffset = -1;
+    internal static readonly LazySchema _RangeOffset = new(0x5BD5686F3D639CF2);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _RangeInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t Range
     {
         get
         {
-            if (_RangeOffset == -1) _RangeOffset = Schema.GetOffset(0x5BD5686F3D639CF2);
             var instance = _RangeInstance ??= new NmCompressionSettings_t__QuantizationRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _RangeOffset);
+            instance.DangerousSetHandle(_Handle + _RangeOffset.Value);
             return instance;
         }
     }
-    private static nint _IsStaticOffset = -1;
+    internal static readonly LazySchema _IsStaticOffset = new(0x5BD5686F57ECC7EB);
 
     public ref bool IsStatic
     {
         get
         {
-            if (_IsStaticOffset == -1) _IsStaticOffset = Schema.GetOffset(0x5BD5686F57ECC7EB);
-            return ref _Handle.AsRef<bool>(_IsStaticOffset);
+            return ref _Handle.AsRef<bool>(_IsStaticOffset.Value);
         }
     }
 

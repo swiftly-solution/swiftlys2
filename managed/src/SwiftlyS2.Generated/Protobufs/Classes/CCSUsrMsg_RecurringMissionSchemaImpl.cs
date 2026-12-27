@@ -13,7 +13,7 @@ internal class CCSUsrMsg_RecurringMissionSchemaImpl : NetMessage<CCSUsrMsg_Recur
     }
 
     public uint Period
-    { get => Accessor.GetUInt32("period"); set => Accessor.SetUInt32("period", value); }
+    { get => Accessor.GetUInt32(1 /* period */); set => Accessor.SetUInt32(1 /* period */, value); }
     public byte[] MissionSchema
-    { get => Accessor.GetBytes("mission_schema"); set => Accessor.SetBytes("mission_schema", value); }
-}
+    { get => Accessor.GetBytes(2 /* mission_schema */); set => Accessor.SetBytes(2 /* mission_schema */, value); }
+}

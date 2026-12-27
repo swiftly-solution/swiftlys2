@@ -13,27 +13,27 @@ internal class CMsgTEBaseBeamImpl : TypedProtobuf<CMsgTEBaseBeam>, CMsgTEBaseBea
     }
 
     public ulong Modelindex
-    { get => Accessor.GetUInt64("modelindex"); set => Accessor.SetUInt64("modelindex", value); }
+    { get => Accessor.GetUInt64(1 /* modelindex */); set => Accessor.SetUInt64(1 /* modelindex */, value); }
     public ulong Haloindex
-    { get => Accessor.GetUInt64("haloindex"); set => Accessor.SetUInt64("haloindex", value); }
+    { get => Accessor.GetUInt64(2 /* haloindex */); set => Accessor.SetUInt64(2 /* haloindex */, value); }
     public uint Startframe
-    { get => Accessor.GetUInt32("startframe"); set => Accessor.SetUInt32("startframe", value); }
+    { get => Accessor.GetUInt32(3 /* startframe */); set => Accessor.SetUInt32(3 /* startframe */, value); }
     public uint Framerate
-    { get => Accessor.GetUInt32("framerate"); set => Accessor.SetUInt32("framerate", value); }
+    { get => Accessor.GetUInt32(4 /* framerate */); set => Accessor.SetUInt32(4 /* framerate */, value); }
     public float Life
-    { get => Accessor.GetFloat("life"); set => Accessor.SetFloat("life", value); }
+    { get => Accessor.GetFloat(5 /* life */); set => Accessor.SetFloat(5 /* life */, value); }
     public float Width
-    { get => Accessor.GetFloat("width"); set => Accessor.SetFloat("width", value); }
+    { get => Accessor.GetFloat(6 /* width */); set => Accessor.SetFloat(6 /* width */, value); }
     public float Endwidth
-    { get => Accessor.GetFloat("endwidth"); set => Accessor.SetFloat("endwidth", value); }
+    { get => Accessor.GetFloat(7 /* endwidth */); set => Accessor.SetFloat(7 /* endwidth */, value); }
     public uint Fadelength
-    { get => Accessor.GetUInt32("fadelength"); set => Accessor.SetUInt32("fadelength", value); }
+    { get => Accessor.GetUInt32(8 /* fadelength */); set => Accessor.SetUInt32(8 /* fadelength */, value); }
     public float Amplitude
-    { get => Accessor.GetFloat("amplitude"); set => Accessor.SetFloat("amplitude", value); }
+    { get => Accessor.GetFloat(9 /* amplitude */); set => Accessor.SetFloat(9 /* amplitude */, value); }
     public uint Color
-    { get => Accessor.GetUInt32("color"); set => Accessor.SetUInt32("color", value); }
+    { get => Accessor.GetUInt32(10 /* color */); set => Accessor.SetUInt32(10 /* color */, value); }
     public uint Speed
-    { get => Accessor.GetUInt32("speed"); set => Accessor.SetUInt32("speed", value); }
+    { get => Accessor.GetUInt32(11 /* speed */); set => Accessor.SetUInt32(11 /* speed */, value); }
     public uint Flags
-    { get => Accessor.GetUInt32("flags"); set => Accessor.SetUInt32("flags", value); }
-}
+    { get => Accessor.GetUInt32(12 /* flags */); set => Accessor.SetUInt32(12 /* flags */, value); }
+}

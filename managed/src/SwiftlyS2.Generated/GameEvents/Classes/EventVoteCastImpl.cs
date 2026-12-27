@@ -19,24 +19,24 @@ internal class EventVoteCastImpl : GameEvent<EventVoteCast>, EventVoteCast
 
     // which option the player voted on
     public byte VoteOption
-    { get => (byte)Accessor.GetInt32("vote_option"); set => Accessor.SetInt32("vote_option", value); }
+    { get => (byte)Accessor.GetInt32(0xECE283F1u /* vote_option */); set => Accessor.SetInt32(0xECE283F1u /* vote_option */, value); }
 
     public short Team
-    { get => (short)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (short)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 
     // player who voted
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // player who voted
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // player who voted
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // player who voted
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 }

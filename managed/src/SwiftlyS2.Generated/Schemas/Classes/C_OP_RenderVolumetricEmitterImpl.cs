@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,191 +17,175 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
 {
     public C_OP_RenderVolumetricEmitterImpl(nint handle) : base(handle) { }
 
-    private static nint _StrChannelTypeOffset = -1;
+    internal static readonly LazySchema _StrChannelTypeOffset = new(0x93EEEB29445B3CA3);
 
     public string StrChannelType
     {
         get
         {
-            if (_StrChannelTypeOffset == -1) _StrChannelTypeOffset = Schema.GetOffset(0x93EEEB29445B3CA3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrChannelTypeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrChannelTypeOffset.Value));
         }
         set
         {
-            if (_StrChannelTypeOffset == -1) _StrChannelTypeOffset = Schema.GetOffset(0x93EEEB29445B3CA3);
-            Schema.SetCUtlString(_Handle, _StrChannelTypeOffset, value);
+            Schema.SetCUtlString(_Handle, _StrChannelTypeOffset.Value, value);
         }
     }
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0x93EEEB2918853D59);
 
     public ref ParticleVolumetricSmokeType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x93EEEB2918853D59);
-            return ref _Handle.AsRef<ParticleVolumetricSmokeType_t>(_TypeOffset);
+            return ref _Handle.AsRef<ParticleVolumetricSmokeType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _CreationTypeOffset = -1;
+    internal static readonly LazySchema _CreationTypeOffset = new(0x93EEEB29608F8648);
 
     public ref ParticleVolumetricSmokeCreationType_t CreationType
     {
         get
         {
-            if (_CreationTypeOffset == -1) _CreationTypeOffset = Schema.GetOffset(0x93EEEB29608F8648);
-            return ref _Handle.AsRef<ParticleVolumetricSmokeCreationType_t>(_CreationTypeOffset);
+            return ref _Handle.AsRef<ParticleVolumetricSmokeCreationType_t>(_CreationTypeOffset.Value);
         }
     }
-    private static nint _EventTypeOffset = -1;
+    internal static readonly LazySchema _EventTypeOffset = new(0x93EEEB29E1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {
         get
         {
-            if (_EventTypeOffset == -1) _EventTypeOffset = Schema.GetOffset(0x93EEEB29E1F9AA93);
-            return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset);
+            return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset.Value);
         }
     }
-    private static nint _PosOffset = -1;
+    internal static readonly LazySchema _PosOffset = new(0x93EEEB293B18EB69);
     private CPerParticleVecInputImpl? _PosInstance;
 
     public CPerParticleVecInput Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0x93EEEB293B18EB69);
             var instance = _PosInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _PosOffset);
+            instance.DangerousSetHandle(_Handle + _PosOffset.Value);
             return instance;
         }
     }
-    private static nint _VelocityOffset = -1;
+    internal static readonly LazySchema _VelocityOffset = new(0x93EEEB297CF77892);
     private CPerParticleVecInputImpl? _VelocityInstance;
 
     public CPerParticleVecInput Velocity
     {
         get
         {
-            if (_VelocityOffset == -1) _VelocityOffset = Schema.GetOffset(0x93EEEB297CF77892);
             var instance = _VelocityInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _VelocityOffset);
+            instance.DangerousSetHandle(_Handle + _VelocityOffset.Value);
             return instance;
         }
     }
-    private static nint _PrevPositionOffset = -1;
+    internal static readonly LazySchema _PrevPositionOffset = new(0x93EEEB29299B2C27);
     private CPerParticleVecInputImpl? _PrevPositionInstance;
 
     public CPerParticleVecInput PrevPosition
     {
         get
         {
-            if (_PrevPositionOffset == -1) _PrevPositionOffset = Schema.GetOffset(0x93EEEB29299B2C27);
             var instance = _PrevPositionInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _PrevPositionOffset);
+            instance.DangerousSetHandle(_Handle + _PrevPositionOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedOffset = -1;
+    internal static readonly LazySchema _SpeedOffset = new(0x93EEEB29C631B7EA);
     private CPerParticleFloatInputImpl? _SpeedInstance;
 
     public CPerParticleFloatInput Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x93EEEB29C631B7EA);
             var instance = _SpeedInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x93EEEB295ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x93EEEB295ACFC08D);
             var instance = _RadiusInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _DensityOffset = -1;
+    internal static readonly LazySchema _DensityOffset = new(0x93EEEB29A7E7CAA1);
     private CPerParticleFloatInputImpl? _DensityInstance;
 
     public CPerParticleFloatInput Density
     {
         get
         {
-            if (_DensityOffset == -1) _DensityOffset = Schema.GetOffset(0x93EEEB29A7E7CAA1);
             var instance = _DensityInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DensityOffset);
+            instance.DangerousSetHandle(_Handle + _DensityOffset.Value);
             return instance;
         }
     }
-    private static nint _TemperatureOffset = -1;
+    internal static readonly LazySchema _TemperatureOffset = new(0x93EEEB294EBF15AB);
     private CPerParticleFloatInputImpl? _TemperatureInstance;
 
     public CPerParticleFloatInput Temperature
     {
         get
         {
-            if (_TemperatureOffset == -1) _TemperatureOffset = Schema.GetOffset(0x93EEEB294EBF15AB);
             var instance = _TemperatureInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TemperatureOffset);
+            instance.DangerousSetHandle(_Handle + _TemperatureOffset.Value);
             return instance;
         }
     }
-    private static nint _MagnitudeOffset = -1;
+    internal static readonly LazySchema _MagnitudeOffset = new(0x93EEEB29ED0A1D8B);
     private CPerParticleFloatInputImpl? _MagnitudeInstance;
 
     public CPerParticleFloatInput Magnitude
     {
         get
         {
-            if (_MagnitudeOffset == -1) _MagnitudeOffset = Schema.GetOffset(0x93EEEB29ED0A1D8B);
             var instance = _MagnitudeInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MagnitudeOffset);
+            instance.DangerousSetHandle(_Handle + _MagnitudeOffset.Value);
             return instance;
         }
     }
-    private static nint _KillRadiusOffset = -1;
+    internal static readonly LazySchema _KillRadiusOffset = new(0x93EEEB29A0D462BD);
     private CPerParticleFloatInputImpl? _KillRadiusInstance;
 
     public CPerParticleFloatInput KillRadius
     {
         get
         {
-            if (_KillRadiusOffset == -1) _KillRadiusOffset = Schema.GetOffset(0x93EEEB29A0D462BD);
             var instance = _KillRadiusInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _KillRadiusOffset);
+            instance.DangerousSetHandle(_Handle + _KillRadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _KillDensityScaleOffset = -1;
+    internal static readonly LazySchema _KillDensityScaleOffset = new(0x93EEEB29852F9405);
     private CPerParticleFloatInputImpl? _KillDensityScaleInstance;
 
     public CPerParticleFloatInput KillDensityScale
     {
         get
         {
-            if (_KillDensityScaleOffset == -1) _KillDensityScaleOffset = Schema.GetOffset(0x93EEEB29852F9405);
             var instance = _KillDensityScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _KillDensityScaleOffset);
+            instance.DangerousSetHandle(_Handle + _KillDensityScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _FalloffOffset = -1;
+    internal static readonly LazySchema _FalloffOffset = new(0x93EEEB29FA143DCB);
     private CPerParticleFloatInputImpl? _FalloffInstance;
 
     public CPerParticleFloatInput Falloff
     {
         get
         {
-            if (_FalloffOffset == -1) _FalloffOffset = Schema.GetOffset(0x93EEEB29FA143DCB);
             var instance = _FalloffInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FalloffOffset);
+            instance.DangerousSetHandle(_Handle + _FalloffOffset.Value);
             return instance;
         }
     }

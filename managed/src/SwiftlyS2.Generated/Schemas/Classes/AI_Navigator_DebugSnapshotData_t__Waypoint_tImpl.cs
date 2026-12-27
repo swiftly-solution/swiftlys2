@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl : Schema
 {
     public AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PositionOffset = -1;
+    internal static readonly LazySchema _PositionOffset = new(0x891DD4E6934F4E0A);
 
     public ref Vector Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0x891DD4E6934F4E0A);
-            return ref _Handle.AsRef<Vector>(_PositionOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static nint _Nav_typeOffset = -1;
+    internal static readonly LazySchema _Nav_typeOffset = new(0x891DD4E6DE1A548F);
 
     public ref uint Nav_type
     {
         get
         {
-            if (_Nav_typeOffset == -1) _Nav_typeOffset = Schema.GetOffset(0x891DD4E6DE1A548F);
-            return ref _Handle.AsRef<uint>(_Nav_typeOffset);
+            return ref _Handle.AsRef<uint>(_Nav_typeOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x891DD4E69C677A2C);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x891DD4E69C677A2C);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _Is_pathcornerOffset = -1;
+    internal static readonly LazySchema _Is_pathcornerOffset = new(0x891DD4E661B3A520);
 
     public ref bool Is_pathcorner
     {
         get
         {
-            if (_Is_pathcornerOffset == -1) _Is_pathcornerOffset = Schema.GetOffset(0x891DD4E661B3A520);
-            return ref _Handle.AsRef<bool>(_Is_pathcornerOffset);
+            return ref _Handle.AsRef<bool>(_Is_pathcornerOffset.Value);
         }
     }
 

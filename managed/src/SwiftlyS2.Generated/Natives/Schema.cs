@@ -26,14 +26,6 @@ internal static class NativeSchema
         return ret;
     }
 
-    private unsafe static delegate* unmanaged<nint, nint> _GetVData;
-
-    public unsafe static nint GetVData(nint entity)
-    {
-        var ret = _GetVData(entity);
-        return ret;
-    }
-
     private unsafe static delegate* unmanaged<byte*, byte*, nint> _GetDatamapFunction;
 
     public unsafe static nint GetDatamapFunction(string className, string functionName)

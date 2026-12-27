@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
 {
     public PostProcessingVignetteParameters_tImpl(nint handle) : base(handle) { }
 
-    private static nint _VignetteStrengthOffset = -1;
+    internal static readonly LazySchema _VignetteStrengthOffset = new(0xC31FEB45110C062C);
 
     public ref float VignetteStrength
     {
         get
         {
-            if (_VignetteStrengthOffset == -1) _VignetteStrengthOffset = Schema.GetOffset(0xC31FEB45110C062C);
-            return ref _Handle.AsRef<float>(_VignetteStrengthOffset);
+            return ref _Handle.AsRef<float>(_VignetteStrengthOffset.Value);
         }
     }
-    private static nint _CenterOffset = -1;
+    internal static readonly LazySchema _CenterOffset = new(0xC31FEB45C82A5908);
 
     public ref Vector2D Center
     {
         get
         {
-            if (_CenterOffset == -1) _CenterOffset = Schema.GetOffset(0xC31FEB45C82A5908);
-            return ref _Handle.AsRef<Vector2D>(_CenterOffset);
+            return ref _Handle.AsRef<Vector2D>(_CenterOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0xC31FEB455ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xC31FEB455ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _RoundnessOffset = -1;
+    internal static readonly LazySchema _RoundnessOffset = new(0xC31FEB453987DB42);
 
     public ref float Roundness
     {
         get
         {
-            if (_RoundnessOffset == -1) _RoundnessOffset = Schema.GetOffset(0xC31FEB453987DB42);
-            return ref _Handle.AsRef<float>(_RoundnessOffset);
+            return ref _Handle.AsRef<float>(_RoundnessOffset.Value);
         }
     }
-    private static nint _FeatherOffset = -1;
+    internal static readonly LazySchema _FeatherOffset = new(0xC31FEB455070E146);
 
     public ref float Feather
     {
         get
         {
-            if (_FeatherOffset == -1) _FeatherOffset = Schema.GetOffset(0xC31FEB455070E146);
-            return ref _Handle.AsRef<float>(_FeatherOffset);
+            return ref _Handle.AsRef<float>(_FeatherOffset.Value);
         }
     }
-    private static nint _ColorTintOffset = -1;
+    internal static readonly LazySchema _ColorTintOffset = new(0xC31FEB45569A6EA9);
 
     public ref Vector ColorTint
     {
         get
         {
-            if (_ColorTintOffset == -1) _ColorTintOffset = Schema.GetOffset(0xC31FEB45569A6EA9);
-            return ref _Handle.AsRef<Vector>(_ColorTintOffset);
+            return ref _Handle.AsRef<Vector>(_ColorTintOffset.Value);
         }
     }
 

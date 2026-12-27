@@ -13,17 +13,17 @@ internal class CGameServers_AggregationQuery_Response_GroupImpl : TypedProtobuf<
     }
 
     public IProtobufRepeatedFieldValueType<string> GroupValues
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "group_values"); }
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* group_values */); }
     public uint ServersEmpty
-    { get => Accessor.GetUInt32("servers_empty"); set => Accessor.SetUInt32("servers_empty", value); }
+    { get => Accessor.GetUInt32(2 /* servers_empty */); set => Accessor.SetUInt32(2 /* servers_empty */, value); }
     public uint ServersFull
-    { get => Accessor.GetUInt32("servers_full"); set => Accessor.SetUInt32("servers_full", value); }
+    { get => Accessor.GetUInt32(3 /* servers_full */); set => Accessor.SetUInt32(3 /* servers_full */, value); }
     public uint ServersTotal
-    { get => Accessor.GetUInt32("servers_total"); set => Accessor.SetUInt32("servers_total", value); }
+    { get => Accessor.GetUInt32(4 /* servers_total */); set => Accessor.SetUInt32(4 /* servers_total */, value); }
     public uint PlayersHumans
-    { get => Accessor.GetUInt32("players_humans"); set => Accessor.SetUInt32("players_humans", value); }
+    { get => Accessor.GetUInt32(5 /* players_humans */); set => Accessor.SetUInt32(5 /* players_humans */, value); }
     public uint PlayersBots
-    { get => Accessor.GetUInt32("players_bots"); set => Accessor.SetUInt32("players_bots", value); }
+    { get => Accessor.GetUInt32(6 /* players_bots */); set => Accessor.SetUInt32(6 /* players_bots */, value); }
     public uint PlayerCapacity
-    { get => Accessor.GetUInt32("player_capacity"); set => Accessor.SetUInt32("player_capacity", value); }
-}
+    { get => Accessor.GetUInt32(7 /* player_capacity */); set => Accessor.SetUInt32(7 /* player_capacity */, value); }
+}

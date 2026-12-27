@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_ParentVorticesImpl : CParticleFunctionForceImpl, C_O
 {
     public C_OP_ParentVorticesImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceScaleOffset = -1;
+    internal static readonly LazySchema _ForceScaleOffset = new(0xBB2B6F884817F390);
 
     public ref float ForceScale
     {
         get
         {
-            if (_ForceScaleOffset == -1) _ForceScaleOffset = Schema.GetOffset(0xBB2B6F884817F390);
-            return ref _Handle.AsRef<float>(_ForceScaleOffset);
+            return ref _Handle.AsRef<float>(_ForceScaleOffset.Value);
         }
     }
-    private static nint _TwistAxisOffset = -1;
+    internal static readonly LazySchema _TwistAxisOffset = new(0xBB2B6F8808970741);
 
     public ref Vector TwistAxis
     {
         get
         {
-            if (_TwistAxisOffset == -1) _TwistAxisOffset = Schema.GetOffset(0xBB2B6F8808970741);
-            return ref _Handle.AsRef<Vector>(_TwistAxisOffset);
+            return ref _Handle.AsRef<Vector>(_TwistAxisOffset.Value);
         }
     }
-    private static nint _FlipBasedOnYawOffset = -1;
+    internal static readonly LazySchema _FlipBasedOnYawOffset = new(0xBB2B6F88BCFD5843);
 
     public ref bool FlipBasedOnYaw
     {
         get
         {
-            if (_FlipBasedOnYawOffset == -1) _FlipBasedOnYawOffset = Schema.GetOffset(0xBB2B6F88BCFD5843);
-            return ref _Handle.AsRef<bool>(_FlipBasedOnYawOffset);
+            return ref _Handle.AsRef<bool>(_FlipBasedOnYawOffset.Value);
         }
     }
 

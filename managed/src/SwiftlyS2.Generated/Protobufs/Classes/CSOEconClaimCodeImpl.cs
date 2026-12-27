@@ -13,11 +13,11 @@ internal class CSOEconClaimCodeImpl : TypedProtobuf<CSOEconClaimCode>, CSOEconCl
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint CodeType
-    { get => Accessor.GetUInt32("code_type"); set => Accessor.SetUInt32("code_type", value); }
+    { get => Accessor.GetUInt32(2 /* code_type */); set => Accessor.SetUInt32(2 /* code_type */, value); }
     public uint TimeAcquired
-    { get => Accessor.GetUInt32("time_acquired"); set => Accessor.SetUInt32("time_acquired", value); }
+    { get => Accessor.GetUInt32(3 /* time_acquired */); set => Accessor.SetUInt32(3 /* time_acquired */, value); }
     public string Code
-    { get => Accessor.GetString("code"); set => Accessor.SetString("code", value); }
-}
+    { get => Accessor.GetString(4 /* code */); set => Accessor.SetString(4 /* code */, value); }
+}

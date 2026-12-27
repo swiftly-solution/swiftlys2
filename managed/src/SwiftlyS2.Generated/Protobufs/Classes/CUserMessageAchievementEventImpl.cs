@@ -13,5 +13,5 @@ internal class CUserMessageAchievementEventImpl : NetMessage<CUserMessageAchieve
     }
 
     public uint Achievement
-    { get => Accessor.GetUInt32("achievement"); set => Accessor.SetUInt32("achievement", value); }
-}
+    { get => Accessor.GetUInt32(1 /* achievement */); set => Accessor.SetUInt32(1 /* achievement */, value); }
+}

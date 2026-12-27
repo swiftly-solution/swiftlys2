@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,164 +17,148 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
 {
     public CMixBlendVsndsToImpulseResponseImpl(nint handle) : base(handle) { }
 
-    private static nint _Weight0Offset = -1;
+    internal static readonly LazySchema _Weight0Offset = new(0x1826A262087F9901);
 
     public ref float Weight0
     {
         get
         {
-            if (_Weight0Offset == -1) _Weight0Offset = Schema.GetOffset(0x1826A262087F9901);
-            return ref _Handle.AsRef<float>(_Weight0Offset);
+            return ref _Handle.AsRef<float>(_Weight0Offset.Value);
         }
     }
-    private static nint _Weight1Offset = -1;
+    internal static readonly LazySchema _Weight1Offset = new(0x1826A262077F976E);
 
     public ref float Weight1
     {
         get
         {
-            if (_Weight1Offset == -1) _Weight1Offset = Schema.GetOffset(0x1826A262077F976E);
-            return ref _Handle.AsRef<float>(_Weight1Offset);
+            return ref _Handle.AsRef<float>(_Weight1Offset.Value);
         }
     }
-    private static nint _Weight2Offset = -1;
+    internal static readonly LazySchema _Weight2Offset = new(0x1826A262067F95DB);
 
     public ref float Weight2
     {
         get
         {
-            if (_Weight2Offset == -1) _Weight2Offset = Schema.GetOffset(0x1826A262067F95DB);
-            return ref _Handle.AsRef<float>(_Weight2Offset);
+            return ref _Handle.AsRef<float>(_Weight2Offset.Value);
         }
     }
-    private static nint _Weight3Offset = -1;
+    internal static readonly LazySchema _Weight3Offset = new(0x1826A262057F9448);
 
     public ref float Weight3
     {
         get
         {
-            if (_Weight3Offset == -1) _Weight3Offset = Schema.GetOffset(0x1826A262057F9448);
-            return ref _Handle.AsRef<float>(_Weight3Offset);
+            return ref _Handle.AsRef<float>(_Weight3Offset.Value);
         }
     }
-    private static nint _Weight4Offset = -1;
+    internal static readonly LazySchema _Weight4Offset = new(0x1826A2620C7F9F4D);
 
     public ref float Weight4
     {
         get
         {
-            if (_Weight4Offset == -1) _Weight4Offset = Schema.GetOffset(0x1826A2620C7F9F4D);
-            return ref _Handle.AsRef<float>(_Weight4Offset);
+            return ref _Handle.AsRef<float>(_Weight4Offset.Value);
         }
     }
-    private static nint _Weight5Offset = -1;
+    internal static readonly LazySchema _Weight5Offset = new(0x1826A2620B7F9DBA);
 
     public ref float Weight5
     {
         get
         {
-            if (_Weight5Offset == -1) _Weight5Offset = Schema.GetOffset(0x1826A2620B7F9DBA);
-            return ref _Handle.AsRef<float>(_Weight5Offset);
+            return ref _Handle.AsRef<float>(_Weight5Offset.Value);
         }
     }
-    private static nint _Weight6Offset = -1;
+    internal static readonly LazySchema _Weight6Offset = new(0x1826A2620A7F9C27);
 
     public ref float Weight6
     {
         get
         {
-            if (_Weight6Offset == -1) _Weight6Offset = Schema.GetOffset(0x1826A2620A7F9C27);
-            return ref _Handle.AsRef<float>(_Weight6Offset);
+            return ref _Handle.AsRef<float>(_Weight6Offset.Value);
         }
     }
-    private static nint _Weight7Offset = -1;
+    internal static readonly LazySchema _Weight7Offset = new(0x1826A262097F9A94);
 
     public ref float Weight7
     {
         get
         {
-            if (_Weight7Offset == -1) _Weight7Offset = Schema.GetOffset(0x1826A262097F9A94);
-            return ref _Handle.AsRef<float>(_Weight7Offset);
+            return ref _Handle.AsRef<float>(_Weight7Offset.Value);
         }
     }
-    private static nint _PreDelayMS0Offset = -1;
+    internal static readonly LazySchema _PreDelayMS0Offset = new(0x1826A26232162A75);
 
     public ref float PreDelayMS0
     {
         get
         {
-            if (_PreDelayMS0Offset == -1) _PreDelayMS0Offset = Schema.GetOffset(0x1826A26232162A75);
-            return ref _Handle.AsRef<float>(_PreDelayMS0Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS0Offset.Value);
         }
     }
-    private static nint _PreDelayMS1Offset = -1;
+    internal static readonly LazySchema _PreDelayMS1Offset = new(0x1826A262311628E2);
 
     public ref float PreDelayMS1
     {
         get
         {
-            if (_PreDelayMS1Offset == -1) _PreDelayMS1Offset = Schema.GetOffset(0x1826A262311628E2);
-            return ref _Handle.AsRef<float>(_PreDelayMS1Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS1Offset.Value);
         }
     }
-    private static nint _PreDelayMS2Offset = -1;
+    internal static readonly LazySchema _PreDelayMS2Offset = new(0x1826A2623016274F);
 
     public ref float PreDelayMS2
     {
         get
         {
-            if (_PreDelayMS2Offset == -1) _PreDelayMS2Offset = Schema.GetOffset(0x1826A2623016274F);
-            return ref _Handle.AsRef<float>(_PreDelayMS2Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS2Offset.Value);
         }
     }
-    private static nint _PreDelayMS3Offset = -1;
+    internal static readonly LazySchema _PreDelayMS3Offset = new(0x1826A2622F1625BC);
 
     public ref float PreDelayMS3
     {
         get
         {
-            if (_PreDelayMS3Offset == -1) _PreDelayMS3Offset = Schema.GetOffset(0x1826A2622F1625BC);
-            return ref _Handle.AsRef<float>(_PreDelayMS3Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS3Offset.Value);
         }
     }
-    private static nint _PreDelayMS4Offset = -1;
+    internal static readonly LazySchema _PreDelayMS4Offset = new(0x1826A2622E162429);
 
     public ref float PreDelayMS4
     {
         get
         {
-            if (_PreDelayMS4Offset == -1) _PreDelayMS4Offset = Schema.GetOffset(0x1826A2622E162429);
-            return ref _Handle.AsRef<float>(_PreDelayMS4Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS4Offset.Value);
         }
     }
-    private static nint _PreDelayMS5Offset = -1;
+    internal static readonly LazySchema _PreDelayMS5Offset = new(0x1826A2622D162296);
 
     public ref float PreDelayMS5
     {
         get
         {
-            if (_PreDelayMS5Offset == -1) _PreDelayMS5Offset = Schema.GetOffset(0x1826A2622D162296);
-            return ref _Handle.AsRef<float>(_PreDelayMS5Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS5Offset.Value);
         }
     }
-    private static nint _PreDelayMS6Offset = -1;
+    internal static readonly LazySchema _PreDelayMS6Offset = new(0x1826A2622C162103);
 
     public ref float PreDelayMS6
     {
         get
         {
-            if (_PreDelayMS6Offset == -1) _PreDelayMS6Offset = Schema.GetOffset(0x1826A2622C162103);
-            return ref _Handle.AsRef<float>(_PreDelayMS6Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS6Offset.Value);
         }
     }
-    private static nint _PreDelayMS7Offset = -1;
+    internal static readonly LazySchema _PreDelayMS7Offset = new(0x1826A2622B161F70);
 
     public ref float PreDelayMS7
     {
         get
         {
-            if (_PreDelayMS7Offset == -1) _PreDelayMS7Offset = Schema.GetOffset(0x1826A2622B161F70);
-            return ref _Handle.AsRef<float>(_PreDelayMS7Offset);
+            return ref _Handle.AsRef<float>(_PreDelayMS7Offset.Value);
         }
     }
 

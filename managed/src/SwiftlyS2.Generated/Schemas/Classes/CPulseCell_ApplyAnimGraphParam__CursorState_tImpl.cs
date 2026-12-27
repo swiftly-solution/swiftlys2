@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CPulseCell_ApplyAnimGraphParam__CursorState_tImpl : Schem
 {
     public CPulseCell_ApplyAnimGraphParam__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    internal static readonly LazySchema _EntityOffset = new(0x4872527825B27FD0);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x4872527825B27FD0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _ParamNameOffset = -1;
+    internal static readonly LazySchema _ParamNameOffset = new(0x487252782F4AD498);
 
     public string ParamName
     {
         get
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x487252782F4AD498);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset.Value));
         }
         set
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x487252782F4AD498);
-            Schema.SetCUtlString(_Handle, _ParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static nint _ApplyToExternalGraphsOffset = -1;
+    internal static readonly LazySchema _ApplyToExternalGraphsOffset = new(0x48725278311DECEC);
 
     public ref bool ApplyToExternalGraphs
     {
         get
         {
-            if (_ApplyToExternalGraphsOffset == -1) _ApplyToExternalGraphsOffset = Schema.GetOffset(0x48725278311DECEC);
-            return ref _Handle.AsRef<bool>(_ApplyToExternalGraphsOffset);
+            return ref _Handle.AsRef<bool>(_ApplyToExternalGraphsOffset.Value);
         }
     }
 

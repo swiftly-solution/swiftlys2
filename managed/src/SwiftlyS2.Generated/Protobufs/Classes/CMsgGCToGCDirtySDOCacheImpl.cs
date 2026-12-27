@@ -13,7 +13,7 @@ internal class CMsgGCToGCDirtySDOCacheImpl : TypedProtobuf<CMsgGCToGCDirtySDOCac
     }
 
     public uint SdoType
-    { get => Accessor.GetUInt32("sdo_type"); set => Accessor.SetUInt32("sdo_type", value); }
+    { get => Accessor.GetUInt32(1 /* sdo_type */); set => Accessor.SetUInt32(1 /* sdo_type */, value); }
     public ulong KeyUint64
-    { get => Accessor.GetUInt64("key_uint64"); set => Accessor.SetUInt64("key_uint64", value); }
-}
+    { get => Accessor.GetUInt64(2 /* key_uint64 */); set => Accessor.SetUInt64(2 /* key_uint64 */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,99 +17,89 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
 {
     public C_OP_SetCPOrientationToGroundNormalImpl(nint handle) : base(handle) { }
 
-    private static nint _InterpRateOffset = -1;
+    internal static readonly LazySchema _InterpRateOffset = new(0x7BC52DA3D3B705A7);
 
     public ref float InterpRate
     {
         get
         {
-            if (_InterpRateOffset == -1) _InterpRateOffset = Schema.GetOffset(0x7BC52DA3D3B705A7);
-            return ref _Handle.AsRef<float>(_InterpRateOffset);
+            return ref _Handle.AsRef<float>(_InterpRateOffset.Value);
         }
     }
-    private static nint _MaxTraceLengthOffset = -1;
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x7BC52DA3543C3798);
 
     public ref float MaxTraceLength
     {
         get
         {
-            if (_MaxTraceLengthOffset == -1) _MaxTraceLengthOffset = Schema.GetOffset(0x7BC52DA3543C3798);
-            return ref _Handle.AsRef<float>(_MaxTraceLengthOffset);
+            return ref _Handle.AsRef<float>(_MaxTraceLengthOffset.Value);
         }
     }
-    private static nint _ToleranceOffset = -1;
+    internal static readonly LazySchema _ToleranceOffset = new(0x7BC52DA38C29728E);
 
     public ref float Tolerance
     {
         get
         {
-            if (_ToleranceOffset == -1) _ToleranceOffset = Schema.GetOffset(0x7BC52DA38C29728E);
-            return ref _Handle.AsRef<float>(_ToleranceOffset);
+            return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
-    private static nint _TraceOffsetOffset = -1;
+    internal static readonly LazySchema _TraceOffsetOffset = new(0x7BC52DA37EF6C397);
 
     public ref float TraceOffset
     {
         get
         {
-            if (_TraceOffsetOffset == -1) _TraceOffsetOffset = Schema.GetOffset(0x7BC52DA37EF6C397);
-            return ref _Handle.AsRef<float>(_TraceOffsetOffset);
+            return ref _Handle.AsRef<float>(_TraceOffsetOffset.Value);
         }
     }
-    private static nint _CollisionGroupNameOffset = -1;
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x7BC52DA3D58A3195);
 
     public string CollisionGroupName
     {
         get
         {
-            if (_CollisionGroupNameOffset == -1) _CollisionGroupNameOffset = Schema.GetOffset(0x7BC52DA3D58A3195);
-            return Schema.GetString(_Handle + _CollisionGroupNameOffset);
+            return Schema.GetString(_Handle + _CollisionGroupNameOffset.Value);
         }
         set
         {
-            if (_CollisionGroupNameOffset == -1) _CollisionGroupNameOffset = Schema.GetOffset(0x7BC52DA3D58A3195);
-            Schema.SetFixedString(_Handle, _CollisionGroupNameOffset, value, 128);
+            Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static nint _TraceSetOffset = -1;
+    internal static readonly LazySchema _TraceSetOffset = new(0x7BC52DA3BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
         get
         {
-            if (_TraceSetOffset == -1) _TraceSetOffset = Schema.GetOffset(0x7BC52DA3BD26C5B2);
-            return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset);
+            return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static nint _InputCPOffset = -1;
+    internal static readonly LazySchema _InputCPOffset = new(0x7BC52DA3F39A3C14);
 
     public ref int InputCP
     {
         get
         {
-            if (_InputCPOffset == -1) _InputCPOffset = Schema.GetOffset(0x7BC52DA3F39A3C14);
-            return ref _Handle.AsRef<int>(_InputCPOffset);
+            return ref _Handle.AsRef<int>(_InputCPOffset.Value);
         }
     }
-    private static nint _OutputCPOffset = -1;
+    internal static readonly LazySchema _OutputCPOffset = new(0x7BC52DA350DF5703);
 
     public ref int OutputCP
     {
         get
         {
-            if (_OutputCPOffset == -1) _OutputCPOffset = Schema.GetOffset(0x7BC52DA350DF5703);
-            return ref _Handle.AsRef<int>(_OutputCPOffset);
+            return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static nint _IncludeWaterOffset = -1;
+    internal static readonly LazySchema _IncludeWaterOffset = new(0x7BC52DA3EB8D4646);
 
     public ref bool IncludeWater
     {
         get
         {
-            if (_IncludeWaterOffset == -1) _IncludeWaterOffset = Schema.GetOffset(0x7BC52DA3EB8D4646);
-            return ref _Handle.AsRef<bool>(_IncludeWaterOffset);
+            return ref _Handle.AsRef<bool>(_IncludeWaterOffset.Value);
         }
     }
 

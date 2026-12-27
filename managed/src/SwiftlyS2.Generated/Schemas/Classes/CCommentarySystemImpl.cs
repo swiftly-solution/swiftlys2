@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,107 +17,97 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
 {
     public CCommentarySystemImpl(nint handle) : base(handle) { }
 
-    private static nint _CommentaryEnabledMidGameOffset = -1;
+    internal static readonly LazySchema _CommentaryEnabledMidGameOffset = new(0x87CBBE6A45558B4F);
 
     public ref bool CommentaryEnabledMidGame
     {
         get
         {
-            if (_CommentaryEnabledMidGameOffset == -1) _CommentaryEnabledMidGameOffset = Schema.GetOffset(0x87CBBE6A45558B4F);
-            return ref _Handle.AsRef<bool>(_CommentaryEnabledMidGameOffset);
+            return ref _Handle.AsRef<bool>(_CommentaryEnabledMidGameOffset.Value);
         }
     }
-    private static nint _NextTeleportTimeOffset = -1;
+    internal static readonly LazySchema _NextTeleportTimeOffset = new(0x87CBBE6A92701808);
     private GameTime_tImpl? _NextTeleportTimeInstance;
 
     public GameTime_t NextTeleportTime
     {
         get
         {
-            if (_NextTeleportTimeOffset == -1) _NextTeleportTimeOffset = Schema.GetOffset(0x87CBBE6A92701808);
             var instance = _NextTeleportTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextTeleportTimeOffset);
+            instance.DangerousSetHandle(_Handle + _NextTeleportTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _TeleportStageOffset = -1;
+    internal static readonly LazySchema _TeleportStageOffset = new(0x87CBBE6A75C25D8B);
 
     public ref int TeleportStage
     {
         get
         {
-            if (_TeleportStageOffset == -1) _TeleportStageOffset = Schema.GetOffset(0x87CBBE6A75C25D8B);
-            return ref _Handle.AsRef<int>(_TeleportStageOffset);
+            return ref _Handle.AsRef<int>(_TeleportStageOffset.Value);
         }
     }
-    private static nint _CheatStateOffset = -1;
+    internal static readonly LazySchema _CheatStateOffset = new(0x87CBBE6AA9DE3831);
 
     public ref bool CheatState
     {
         get
         {
-            if (_CheatStateOffset == -1) _CheatStateOffset = Schema.GetOffset(0x87CBBE6AA9DE3831);
-            return ref _Handle.AsRef<bool>(_CheatStateOffset);
+            return ref _Handle.AsRef<bool>(_CheatStateOffset.Value);
         }
     }
-    private static nint _IsFirstSpawnGroupToLoadOffset = -1;
+    internal static readonly LazySchema _IsFirstSpawnGroupToLoadOffset = new(0x87CBBE6A1BDE1032);
 
     public ref bool IsFirstSpawnGroupToLoad
     {
         get
         {
-            if (_IsFirstSpawnGroupToLoadOffset == -1) _IsFirstSpawnGroupToLoadOffset = Schema.GetOffset(0x87CBBE6A1BDE1032);
-            return ref _Handle.AsRef<bool>(_IsFirstSpawnGroupToLoadOffset);
+            return ref _Handle.AsRef<bool>(_IsFirstSpawnGroupToLoadOffset.Value);
         }
     }
-    private static nint _ModifiedConvarsOffset = -1;
+    internal static readonly LazySchema _ModifiedConvarsOffset = new(0x87CBBE6A28C8A4E8);
 
     public ref CUtlVector<modifiedconvars_t> ModifiedConvars
     {
         get
         {
-            if (_ModifiedConvarsOffset == -1) _ModifiedConvarsOffset = Schema.GetOffset(0x87CBBE6A28C8A4E8);
-            return ref _Handle.AsRef<CUtlVector<modifiedconvars_t>>(_ModifiedConvarsOffset);
+            return ref _Handle.AsRef<CUtlVector<modifiedconvars_t>>(_ModifiedConvarsOffset.Value);
         }
     }
-    private static nint _CurrentNodeOffset = -1;
+    internal static readonly LazySchema _CurrentNodeOffset = new(0x87CBBE6A5C1029D4);
 
     public ref CHandle<CPointCommentaryNode> CurrentNode
     {
         get
         {
-            if (_CurrentNodeOffset == -1) _CurrentNodeOffset = Schema.GetOffset(0x87CBBE6A5C1029D4);
-            return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_CurrentNodeOffset);
+            return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_CurrentNodeOffset.Value);
         }
     }
-    private static nint _ActiveCommentaryNodeOffset = -1;
+    internal static readonly LazySchema _ActiveCommentaryNodeOffset = new(0x87CBBE6AEA08BE3C);
 
     public ref CHandle<CPointCommentaryNode> ActiveCommentaryNode
     {
         get
         {
-            if (_ActiveCommentaryNodeOffset == -1) _ActiveCommentaryNodeOffset = Schema.GetOffset(0x87CBBE6AEA08BE3C);
-            return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_ActiveCommentaryNodeOffset);
+            return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_ActiveCommentaryNodeOffset.Value);
         }
     }
-    private static nint _LastCommentaryNodeOffset = -1;
+    internal static readonly LazySchema _LastCommentaryNodeOffset = new(0x87CBBE6A33A2318A);
 
     public ref CHandle<CPointCommentaryNode> LastCommentaryNode
     {
         get
         {
-            if (_LastCommentaryNodeOffset == -1) _LastCommentaryNodeOffset = Schema.GetOffset(0x87CBBE6A33A2318A);
-            return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_LastCommentaryNodeOffset);
+            return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_LastCommentaryNodeOffset.Value);
         }
     }
-    private static nint _NodesOffset = -1;
+    internal static readonly LazySchema _NodesOffset = new(0x87CBBE6A5CCA593A);
 
     public ref CUtlVector<CHandle<CPointCommentaryNode>> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0x87CBBE6A5CCA593A);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CPointCommentaryNode>>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CPointCommentaryNode>>>(_NodesOffset.Value);
         }
     }
 

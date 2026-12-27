@@ -194,29 +194,52 @@ internal sealed class MenuRuntime(
     {
         var instance = session.Instance;
         return RegionWantsRedraw(instance.Snapshot(MenuRegion.Header, session), session, now)
-            || RegionWantsRedraw(instance.Snapshot(MenuRegion.Body, session), session, now)
+            || BodyWantsRedraw(instance, session, now)
             || RegionWantsRedraw(instance.Snapshot(MenuRegion.Footer, session), session, now);
     }
 
-    private bool RegionWantsRedraw( IMenuComponent[] components, MenuSession session, DateTime now )
+    private bool BodyWantsRedraw( MenuInstance instance, MenuSession session, DateTime now )
     {
-        for (var i = 0; i < components.Length; i++)
+        var body = instance.BodyComponents;
+        for (var i = 0; i < body.Length; i++)
         {
-            var component = components[i];
-            try
+            var wants = body[i] is IMenuRowSource rowSource
+                ? RegionWantsRedraw(instance.RowsOf(rowSource, session), session, now)
+                : ComponentWantsRedraw(body[i], session, now);
+
+            if (wants)
             {
-                if (component.IsVisible(session) && component.NeedsRedraw(session, now))
-                {
-                    return true;
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "Menu component '{ComponentId}' threw while reporting redraw.", component.Id);
+                return true;
             }
         }
 
         return false;
+    }
+
+    private bool RegionWantsRedraw( IReadOnlyList<IMenuComponent> components, MenuSession session, DateTime now )
+    {
+        for (var i = 0; i < components.Count; i++)
+        {
+            if (ComponentWantsRedraw(components[i], session, now))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool ComponentWantsRedraw( IMenuComponent component, MenuSession session, DateTime now )
+    {
+        try
+        {
+            return component.IsVisible(session) && component.NeedsRedraw(session, now);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Menu component '{ComponentId}' threw while reporting redraw.", component.Id);
+            return false;
+        }
     }
 
     public void OnClientDisconnected( int playerId )

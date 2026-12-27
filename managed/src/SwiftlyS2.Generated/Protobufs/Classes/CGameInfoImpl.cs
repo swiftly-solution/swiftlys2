@@ -13,7 +13,7 @@ internal class CGameInfoImpl : TypedProtobuf<CGameInfo>, CGameInfo
     }
 
     public CGameInfo_CDotaGameInfo Dota
-    { get => new CGameInfo_CDotaGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, "dota"), false); }
+    { get => new CGameInfo_CDotaGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* dota */), false); }
     public CGameInfo_CCSGameInfo Cs
-    { get => new CGameInfo_CCSGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, "cs"), false); }
-}
+    { get => new CGameInfo_CCSGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* cs */), false); }
+}

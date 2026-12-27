@@ -102,10 +102,7 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
         }
         else if (!shouldHook && hooked)
         {
-            if (commands is not null)
-            {
-                commands.UnhookClientChat(hook);
-            }
+            commands?.UnhookClientChat(hook);
 
             hook = Guid.Empty;
             hooked = false;
@@ -116,12 +113,9 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
     {
         try
         {
-            if (handlers.TryGetValue(playerId, out var handler) && handler(text))
-            {
-                return HookResult.Stop;
-            }
-
-            return selector?.Invoke(playerId, text) == true ? HookResult.Stop : HookResult.Continue;
+            return handlers.TryGetValue(playerId, out var handler) && handler(text)
+                ? HookResult.Stop
+                : selector?.Invoke(playerId, text) == true ? HookResult.Stop : HookResult.Continue;
         }
         catch (Exception ex)
         {

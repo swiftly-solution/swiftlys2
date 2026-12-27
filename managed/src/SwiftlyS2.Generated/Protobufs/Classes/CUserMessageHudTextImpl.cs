@@ -13,5 +13,5 @@ internal class CUserMessageHudTextImpl : NetMessage<CUserMessageHudText>, CUserM
     }
 
     public string Message
-    { get => Accessor.GetString("message"); set => Accessor.SetString("message", value); }
-}
+    { get => Accessor.GetString(1 /* message */); set => Accessor.SetString(1 /* message */, value); }
+}

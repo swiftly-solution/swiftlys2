@@ -10,13 +10,19 @@ internal class SchemaClassFixedArray<T> : SchemaField, ISchemaClassFixedArray<T>
 
     public int ElementSize { get; set; }
 
-    public SchemaClassFixedArray( nint handle, ulong hash, int elementCount, int elementSize, int elementAlignment ) :
-        base(handle, hash)
+    public SchemaClassFixedArray( nint handle, int elementCount, int elementSize, int elementAlignment ) :
+        base(handle)
     {
         ElementAlignment = elementAlignment;
         ElementCount = elementCount;
         ElementSize = elementSize;
     }
 
-    public T this[int index] => T.From(_Handle + index * ElementSize);
+    public T this[int index] {
+        get {
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, ElementCount);
+            return T.From(_Handle + (index * ElementSize));
+        }
+    }
 }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CAnimFootImpl : SchemaClass, CAnimFoot
 {
     public CAnimFootImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x583A05E34D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x583A05E34D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x583A05E34D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _BallOffsetOffset = -1;
+    internal static readonly LazySchema _BallOffsetOffset = new(0x583A05E3E3376F1B);
 
     public ref Vector BallOffset
     {
         get
         {
-            if (_BallOffsetOffset == -1) _BallOffsetOffset = Schema.GetOffset(0x583A05E3E3376F1B);
-            return ref _Handle.AsRef<Vector>(_BallOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_BallOffsetOffset.Value);
         }
     }
-    private static nint _HeelOffsetOffset = -1;
+    internal static readonly LazySchema _HeelOffsetOffset = new(0x583A05E3306AE608);
 
     public ref Vector HeelOffset
     {
         get
         {
-            if (_HeelOffsetOffset == -1) _HeelOffsetOffset = Schema.GetOffset(0x583A05E3306AE608);
-            return ref _Handle.AsRef<Vector>(_HeelOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_HeelOffsetOffset.Value);
         }
     }
-    private static nint _AnkleBoneIndexOffset = -1;
+    internal static readonly LazySchema _AnkleBoneIndexOffset = new(0x583A05E31E89F146);
 
     public ref int AnkleBoneIndex
     {
         get
         {
-            if (_AnkleBoneIndexOffset == -1) _AnkleBoneIndexOffset = Schema.GetOffset(0x583A05E31E89F146);
-            return ref _Handle.AsRef<int>(_AnkleBoneIndexOffset);
+            return ref _Handle.AsRef<int>(_AnkleBoneIndexOffset.Value);
         }
     }
-    private static nint _ToeBoneIndexOffset = -1;
+    internal static readonly LazySchema _ToeBoneIndexOffset = new(0x583A05E3EEF7CC57);
 
     public ref int ToeBoneIndex
     {
         get
         {
-            if (_ToeBoneIndexOffset == -1) _ToeBoneIndexOffset = Schema.GetOffset(0x583A05E3EEF7CC57);
-            return ref _Handle.AsRef<int>(_ToeBoneIndexOffset);
+            return ref _Handle.AsRef<int>(_ToeBoneIndexOffset.Value);
         }
     }
 

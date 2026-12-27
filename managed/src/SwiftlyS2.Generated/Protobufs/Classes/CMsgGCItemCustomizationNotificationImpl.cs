@@ -13,9 +13,9 @@ internal class CMsgGCItemCustomizationNotificationImpl : TypedProtobuf<CMsgGCIte
     }
 
     public IProtobufRepeatedFieldValueType<ulong> ItemId
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "item_id"); }
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 1 /* item_id */); }
     public uint Request
-    { get => Accessor.GetUInt32("request"); set => Accessor.SetUInt32("request", value); }
+    { get => Accessor.GetUInt32(2 /* request */); set => Accessor.SetUInt32(2 /* request */, value); }
     public IProtobufRepeatedFieldValueType<ulong> ExtraData
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "extra_data"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 3 /* extra_data */); }
+}

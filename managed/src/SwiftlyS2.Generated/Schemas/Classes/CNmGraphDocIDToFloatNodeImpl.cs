@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDocIDToFloatNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocIDToFloatNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0xFEE5FBC5BBE0341F);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xFEE5FBC5BBE0341F);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _MappingsOffset = -1;
+    internal static readonly LazySchema _MappingsOffset = new(0xFEE5FBC5896152E2);
 
     public ref CUtlVector<CNmGraphDocIDToFloatNode__Mapping_t> Mappings
     {
         get
         {
-            if (_MappingsOffset == -1) _MappingsOffset = Schema.GetOffset(0xFEE5FBC5896152E2);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDocIDToFloatNode__Mapping_t>>(_MappingsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDocIDToFloatNode__Mapping_t>>(_MappingsOffset.Value);
         }
     }
 

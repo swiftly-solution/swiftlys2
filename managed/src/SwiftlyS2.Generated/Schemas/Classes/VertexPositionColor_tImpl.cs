@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class VertexPositionColor_tImpl : SchemaClass, VertexPositionCo
 {
     public VertexPositionColor_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PositionOffset = -1;
+    internal static readonly LazySchema _PositionOffset = new(0x9E531188BD6A6C9E);
 
     public ref Vector Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0x9E531188BD6A6C9E);
-            return ref _Handle.AsRef<Vector>(_PositionOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
 

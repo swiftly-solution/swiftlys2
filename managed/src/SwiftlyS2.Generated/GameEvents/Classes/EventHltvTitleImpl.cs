@@ -18,5 +18,5 @@ internal class EventHltvTitleImpl : GameEvent<EventHltvTitle>, EventHltvTitle
     }
 
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(0x1DA5E0B4u /* text */); set => Accessor.SetString(0x1DA5E0B4u /* text */, value); }
 }

@@ -18,5 +18,5 @@ internal class EventUgcMapInfoReceivedImpl : GameEvent<EventUgcMapInfoReceived>,
     }
 
     public ulong PublishedFileId
-    { get => Accessor.GetUInt64("published_file_id"); set => Accessor.SetUInt64("published_file_id", value); }
+    { get => Accessor.GetUInt64(0x990FC898u /* published_file_id */); set => Accessor.SetUInt64(0x990FC898u /* published_file_id */, value); }
 }

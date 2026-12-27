@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,110 +17,100 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
 {
     public C_OP_RenderTreeShakeImpl(nint handle) : base(handle) { }
 
-    private static nint _PeakStrengthOffset = -1;
+    internal static readonly LazySchema _PeakStrengthOffset = new(0x8EB4A28DA6BB3CD1);
 
     public ref float PeakStrength
     {
         get
         {
-            if (_PeakStrengthOffset == -1) _PeakStrengthOffset = Schema.GetOffset(0x8EB4A28DA6BB3CD1);
-            return ref _Handle.AsRef<float>(_PeakStrengthOffset);
+            return ref _Handle.AsRef<float>(_PeakStrengthOffset.Value);
         }
     }
-    private static nint _PeakStrengthFieldOverrideOffset = -1;
+    internal static readonly LazySchema _PeakStrengthFieldOverrideOffset = new(0x8EB4A28D78E18331);
     private ParticleAttributeIndex_tImpl? _PeakStrengthFieldOverrideInstance;
 
     public ParticleAttributeIndex_t PeakStrengthFieldOverride
     {
         get
         {
-            if (_PeakStrengthFieldOverrideOffset == -1) _PeakStrengthFieldOverrideOffset = Schema.GetOffset(0x8EB4A28D78E18331);
             var instance = _PeakStrengthFieldOverrideInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PeakStrengthFieldOverrideOffset);
+            instance.DangerousSetHandle(_Handle + _PeakStrengthFieldOverrideOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x8EB4A28D5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x8EB4A28D5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _RadiusFieldOverrideOffset = -1;
+    internal static readonly LazySchema _RadiusFieldOverrideOffset = new(0x8EB4A28D53B0BAA1);
     private ParticleAttributeIndex_tImpl? _RadiusFieldOverrideInstance;
 
     public ParticleAttributeIndex_t RadiusFieldOverride
     {
         get
         {
-            if (_RadiusFieldOverrideOffset == -1) _RadiusFieldOverrideOffset = Schema.GetOffset(0x8EB4A28D53B0BAA1);
             var instance = _RadiusFieldOverrideInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusFieldOverrideOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusFieldOverrideOffset.Value);
             return instance;
         }
     }
-    private static nint _ShakeDurationOffset = -1;
+    internal static readonly LazySchema _ShakeDurationOffset = new(0x8EB4A28D941D986F);
 
     public ref float ShakeDuration
     {
         get
         {
-            if (_ShakeDurationOffset == -1) _ShakeDurationOffset = Schema.GetOffset(0x8EB4A28D941D986F);
-            return ref _Handle.AsRef<float>(_ShakeDurationOffset);
+            return ref _Handle.AsRef<float>(_ShakeDurationOffset.Value);
         }
     }
-    private static nint _TransitionTimeOffset = -1;
+    internal static readonly LazySchema _TransitionTimeOffset = new(0x8EB4A28D8D4BFC39);
 
     public ref float TransitionTime
     {
         get
         {
-            if (_TransitionTimeOffset == -1) _TransitionTimeOffset = Schema.GetOffset(0x8EB4A28D8D4BFC39);
-            return ref _Handle.AsRef<float>(_TransitionTimeOffset);
+            return ref _Handle.AsRef<float>(_TransitionTimeOffset.Value);
         }
     }
-    private static nint _TwistAmountOffset = -1;
+    internal static readonly LazySchema _TwistAmountOffset = new(0x8EB4A28DB299B9CA);
 
     public ref float TwistAmount
     {
         get
         {
-            if (_TwistAmountOffset == -1) _TwistAmountOffset = Schema.GetOffset(0x8EB4A28DB299B9CA);
-            return ref _Handle.AsRef<float>(_TwistAmountOffset);
+            return ref _Handle.AsRef<float>(_TwistAmountOffset.Value);
         }
     }
-    private static nint _RadialAmountOffset = -1;
+    internal static readonly LazySchema _RadialAmountOffset = new(0x8EB4A28DA8611998);
 
     public ref float RadialAmount
     {
         get
         {
-            if (_RadialAmountOffset == -1) _RadialAmountOffset = Schema.GetOffset(0x8EB4A28DA8611998);
-            return ref _Handle.AsRef<float>(_RadialAmountOffset);
+            return ref _Handle.AsRef<float>(_RadialAmountOffset.Value);
         }
     }
-    private static nint _ControlPointOrientationAmountOffset = -1;
+    internal static readonly LazySchema _ControlPointOrientationAmountOffset = new(0x8EB4A28D3D28AFF4);
 
     public ref float ControlPointOrientationAmount
     {
         get
         {
-            if (_ControlPointOrientationAmountOffset == -1) _ControlPointOrientationAmountOffset = Schema.GetOffset(0x8EB4A28D3D28AFF4);
-            return ref _Handle.AsRef<float>(_ControlPointOrientationAmountOffset);
+            return ref _Handle.AsRef<float>(_ControlPointOrientationAmountOffset.Value);
         }
     }
-    private static nint _ControlPointForLinearDirectionOffset = -1;
+    internal static readonly LazySchema _ControlPointForLinearDirectionOffset = new(0x8EB4A28D80958783);
 
     public ref int ControlPointForLinearDirection
     {
         get
         {
-            if (_ControlPointForLinearDirectionOffset == -1) _ControlPointForLinearDirectionOffset = Schema.GetOffset(0x8EB4A28D80958783);
-            return ref _Handle.AsRef<int>(_ControlPointForLinearDirectionOffset);
+            return ref _Handle.AsRef<int>(_ControlPointForLinearDirectionOffset.Value);
         }
     }
 

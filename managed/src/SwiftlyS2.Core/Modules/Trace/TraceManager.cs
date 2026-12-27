@@ -122,11 +122,11 @@ internal class TraceManager : ITraceManager
     public TraceResult TracePlayerBBox( in Vector start, in Vector end, in BBox_t bounds, in TraceParams? options = default )
     {
         var resolvedOptions = ResolveOptionsOrDefault(in options);
-    
+
         var ray = resolvedOptions.Ray;
         ray.Init(bounds.Mins, bounds.Maxs);
         resolvedOptions.Ray = ray;
-    
+
         return TraceShapeLine(in start, in end, resolvedOptions);
     }
 
@@ -141,14 +141,8 @@ internal class TraceManager : ITraceManager
             var oldCustomTraceFilter = CTraceFilterVTable.CustomTraceFilter;
             CTraceFilterVTable.CustomTraceFilter = callbackFilter;
 
-            try
-            {
-                GameFunctions.TraceShape(&ray, start, end, &traceFilter, &traceResult);
-            }
-            finally
-            {
-                CTraceFilterVTable.CustomTraceFilter = oldCustomTraceFilter;
-            }
+            GameFunctions.TraceShape(&ray, start, end, &traceFilter, &traceResult);
+            CTraceFilterVTable.CustomTraceFilter = oldCustomTraceFilter;
         }
 
         return FromCGameTrace(ref traceResult);

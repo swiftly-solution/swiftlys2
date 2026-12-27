@@ -13,13 +13,13 @@ internal class CUserMessageScreenTiltImpl : NetMessage<CUserMessageScreenTilt>, 
     }
 
     public uint Command
-    { get => Accessor.GetUInt32("command"); set => Accessor.SetUInt32("command", value); }
+    { get => Accessor.GetUInt32(1 /* command */); set => Accessor.SetUInt32(1 /* command */, value); }
     public bool EaseInOut
-    { get => Accessor.GetBool("ease_in_out"); set => Accessor.SetBool("ease_in_out", value); }
+    { get => Accessor.GetBool(2 /* ease_in_out */); set => Accessor.SetBool(2 /* ease_in_out */, value); }
     public Vector Angle
-    { get => Accessor.GetVector("angle"); set => Accessor.SetVector("angle", value); }
+    { get => Accessor.GetVector(3 /* angle */); set => Accessor.SetVector(3 /* angle */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(4 /* duration */); set => Accessor.SetFloat(4 /* duration */, value); }
     public float Time
-    { get => Accessor.GetFloat("time"); set => Accessor.SetFloat("time", value); }
-}
+    { get => Accessor.GetFloat(5 /* time */); set => Accessor.SetFloat(5 /* time */, value); }
+}

@@ -13,9 +13,9 @@ internal class CSOQuestProgressImpl : TypedProtobuf<CSOQuestProgress>, CSOQuestP
     }
 
     public uint Questid
-    { get => Accessor.GetUInt32("questid"); set => Accessor.SetUInt32("questid", value); }
+    { get => Accessor.GetUInt32(1 /* questid */); set => Accessor.SetUInt32(1 /* questid */, value); }
     public uint PointsRemaining
-    { get => Accessor.GetUInt32("points_remaining"); set => Accessor.SetUInt32("points_remaining", value); }
+    { get => Accessor.GetUInt32(2 /* points_remaining */); set => Accessor.SetUInt32(2 /* points_remaining */, value); }
     public uint BonusPoints
-    { get => Accessor.GetUInt32("bonus_points"); set => Accessor.SetUInt32("bonus_points", value); }
-}
+    { get => Accessor.GetUInt32(3 /* bonus_points */); set => Accessor.SetUInt32(3 /* bonus_points */, value); }
+}

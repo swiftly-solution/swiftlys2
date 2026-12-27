@@ -13,9 +13,9 @@ internal class CChinaAgreementSessions_StartAgreementSessionInGame_RequestImpl :
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(2 /* steamid */); set => Accessor.SetUInt64(2 /* steamid */, value); }
     public string ClientIpaddress
-    { get => Accessor.GetString("client_ipaddress"); set => Accessor.SetString("client_ipaddress", value); }
-}
+    { get => Accessor.GetString(3 /* client_ipaddress */); set => Accessor.SetString(3 /* client_ipaddress */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CModelConfigElement_SetMaterialGroupImpl : CModelConfigEl
 {
     public CModelConfigElement_SetMaterialGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _MaterialGroupNameOffset = -1;
+    internal static readonly LazySchema _MaterialGroupNameOffset = new(0xFF9AED50C2DD3048);
 
     public string MaterialGroupName
     {
         get
         {
-            if (_MaterialGroupNameOffset == -1) _MaterialGroupNameOffset = Schema.GetOffset(0xFF9AED50C2DD3048);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_MaterialGroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_MaterialGroupNameOffset.Value));
         }
         set
         {
-            if (_MaterialGroupNameOffset == -1) _MaterialGroupNameOffset = Schema.GetOffset(0xFF9AED50C2DD3048);
-            Schema.SetCUtlString(_Handle, _MaterialGroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _MaterialGroupNameOffset.Value, value);
         }
     }
 

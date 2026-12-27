@@ -13,11 +13,11 @@ internal class CCSUsrMsg_ShakeImpl : NetMessage<CCSUsrMsg_Shake>, CCSUsrMsg_Shak
     }
 
     public int Command
-    { get => Accessor.GetInt32("command"); set => Accessor.SetInt32("command", value); }
+    { get => Accessor.GetInt32(1 /* command */); set => Accessor.SetInt32(1 /* command */, value); }
     public float LocalAmplitude
-    { get => Accessor.GetFloat("local_amplitude"); set => Accessor.SetFloat("local_amplitude", value); }
+    { get => Accessor.GetFloat(2 /* local_amplitude */); set => Accessor.SetFloat(2 /* local_amplitude */, value); }
     public float Frequency
-    { get => Accessor.GetFloat("frequency"); set => Accessor.SetFloat("frequency", value); }
+    { get => Accessor.GetFloat(3 /* frequency */); set => Accessor.SetFloat(3 /* frequency */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
-}
+    { get => Accessor.GetFloat(4 /* duration */); set => Accessor.SetFloat(4 /* duration */, value); }
+}

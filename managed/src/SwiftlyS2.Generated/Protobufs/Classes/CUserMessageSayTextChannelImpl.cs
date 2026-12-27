@@ -13,9 +13,9 @@ internal class CUserMessageSayTextChannelImpl : NetMessage<CUserMessageSayTextCh
     }
 
     public int Player
-    { get => Accessor.GetInt32("player"); set => Accessor.SetInt32("player", value); }
+    { get => Accessor.GetInt32(1 /* player */); set => Accessor.SetInt32(1 /* player */, value); }
     public int Channel
-    { get => Accessor.GetInt32("channel"); set => Accessor.SetInt32("channel", value); }
+    { get => Accessor.GetInt32(2 /* channel */); set => Accessor.SetInt32(2 /* channel */, value); }
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
-}
+    { get => Accessor.GetString(3 /* text */); set => Accessor.SetString(3 /* text */, value); }
+}

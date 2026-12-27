@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,102 +17,92 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
 {
     public CAnimGraphDoc_JumpHelperNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetParamNameOffset = -1;
+    internal static readonly LazySchema _TargetParamNameOffset = new(0x5A3C2252BF8E8ED2);
 
     public string TargetParamName
     {
         get
         {
-            if (_TargetParamNameOffset == -1) _TargetParamNameOffset = Schema.GetOffset(0x5A3C2252BF8E8ED2);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetParamNameOffset.Value));
         }
         set
         {
-            if (_TargetParamNameOffset == -1) _TargetParamNameOffset = Schema.GetOffset(0x5A3C2252BF8E8ED2);
-            Schema.SetCUtlString(_Handle, _TargetParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _TargetParamNameOffset.Value, value);
         }
     }
-    private static nint _TargetParamIDOffset = -1;
+    internal static readonly LazySchema _TargetParamIDOffset = new(0x5A3C2252EB28315C);
     private AnimParamIDImpl? _TargetParamIDInstance;
 
     public AnimParamID TargetParamID
     {
         get
         {
-            if (_TargetParamIDOffset == -1) _TargetParamIDOffset = Schema.GetOffset(0x5A3C2252EB28315C);
             var instance = _TargetParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _TargetParamIDOffset.Value);
             return instance;
         }
     }
-    private static nint _JumpStartCycleOffset = -1;
+    internal static readonly LazySchema _JumpStartCycleOffset = new(0x5A3C22525B46CD7D);
 
     public ref float JumpStartCycle
     {
         get
         {
-            if (_JumpStartCycleOffset == -1) _JumpStartCycleOffset = Schema.GetOffset(0x5A3C22525B46CD7D);
-            return ref _Handle.AsRef<float>(_JumpStartCycleOffset);
+            return ref _Handle.AsRef<float>(_JumpStartCycleOffset.Value);
         }
     }
-    private static nint _JumpDurationOffset = -1;
+    internal static readonly LazySchema _JumpDurationOffset = new(0x5A3C2252960FA25F);
 
     public ref float JumpDuration
     {
         get
         {
-            if (_JumpDurationOffset == -1) _JumpDurationOffset = Schema.GetOffset(0x5A3C2252960FA25F);
-            return ref _Handle.AsRef<float>(_JumpDurationOffset);
+            return ref _Handle.AsRef<float>(_JumpDurationOffset.Value);
         }
     }
-    private static nint _TranslateXOffset = -1;
+    internal static readonly LazySchema _TranslateXOffset = new(0x5A3C2252B3FD2B17);
 
     public ref bool TranslateX
     {
         get
         {
-            if (_TranslateXOffset == -1) _TranslateXOffset = Schema.GetOffset(0x5A3C2252B3FD2B17);
-            return ref _Handle.AsRef<bool>(_TranslateXOffset);
+            return ref _Handle.AsRef<bool>(_TranslateXOffset.Value);
         }
     }
-    private static nint _TranslateYOffset = -1;
+    internal static readonly LazySchema _TranslateYOffset = new(0x5A3C2252B2FD2984);
 
     public ref bool TranslateY
     {
         get
         {
-            if (_TranslateYOffset == -1) _TranslateYOffset = Schema.GetOffset(0x5A3C2252B2FD2984);
-            return ref _Handle.AsRef<bool>(_TranslateYOffset);
+            return ref _Handle.AsRef<bool>(_TranslateYOffset.Value);
         }
     }
-    private static nint _TranslateZOffset = -1;
+    internal static readonly LazySchema _TranslateZOffset = new(0x5A3C2252B5FD2E3D);
 
     public ref bool TranslateZ
     {
         get
         {
-            if (_TranslateZOffset == -1) _TranslateZOffset = Schema.GetOffset(0x5A3C2252B5FD2E3D);
-            return ref _Handle.AsRef<bool>(_TranslateZOffset);
+            return ref _Handle.AsRef<bool>(_TranslateZOffset.Value);
         }
     }
-    private static nint _ScaleSpeedOffset = -1;
+    internal static readonly LazySchema _ScaleSpeedOffset = new(0x5A3C22522776330C);
 
     public ref bool ScaleSpeed
     {
         get
         {
-            if (_ScaleSpeedOffset == -1) _ScaleSpeedOffset = Schema.GetOffset(0x5A3C22522776330C);
-            return ref _Handle.AsRef<bool>(_ScaleSpeedOffset);
+            return ref _Handle.AsRef<bool>(_ScaleSpeedOffset.Value);
         }
     }
-    private static nint _CorrectionMethodOffset = -1;
+    internal static readonly LazySchema _CorrectionMethodOffset = new(0x5A3C22521E19BA51);
 
     public ref JumpCorrectionMethod CorrectionMethod
     {
         get
         {
-            if (_CorrectionMethodOffset == -1) _CorrectionMethodOffset = Schema.GetOffset(0x5A3C22521E19BA51);
-            return ref _Handle.AsRef<JumpCorrectionMethod>(_CorrectionMethodOffset);
+            return ref _Handle.AsRef<JumpCorrectionMethod>(_CorrectionMethodOffset.Value);
         }
     }
 

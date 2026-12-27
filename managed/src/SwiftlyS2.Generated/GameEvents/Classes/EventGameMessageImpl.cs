@@ -20,9 +20,9 @@ internal class EventGameMessageImpl : GameEvent<EventGameMessage>, EventGameMess
 
     // 0 = console, 1 = HUD
     public byte Target
-    { get => (byte)Accessor.GetInt32("target"); set => Accessor.SetInt32("target", value); }
+    { get => (byte)Accessor.GetInt32(0x6096A62Fu /* target */); set => Accessor.SetInt32(0x6096A62Fu /* target */, value); }
 
     // the message text
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(0x1DA5E0B4u /* text */); set => Accessor.SetString(0x1DA5E0B4u /* text */, value); }
 }

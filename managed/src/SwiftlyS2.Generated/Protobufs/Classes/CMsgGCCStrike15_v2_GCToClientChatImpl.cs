@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_GCToClientChatImpl : TypedProtobuf<CMsgGCCStri
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
-}
+    { get => Accessor.GetString(2 /* text */); set => Accessor.SetString(2 /* text */, value); }
+}

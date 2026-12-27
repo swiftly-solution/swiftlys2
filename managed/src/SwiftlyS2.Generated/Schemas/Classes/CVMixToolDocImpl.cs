@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,52 +17,48 @@ internal partial class CVMixToolDocImpl : SchemaClass, CVMixToolDoc
 {
     public CVMixToolDocImpl(nint handle) : base(handle) { }
 
-    private static nint _DspPresetsOffset = -1;
+    internal static readonly LazySchema _DspPresetsOffset = new(0xBA29AD82F0C71004);
     private CVMixToolEffectsListImpl? _DspPresetsInstance;
 
     public CVMixToolEffectsList DspPresets
     {
         get
         {
-            if (_DspPresetsOffset == -1) _DspPresetsOffset = Schema.GetOffset(0xBA29AD82F0C71004);
             var instance = _DspPresetsInstance ??= new CVMixToolEffectsListImpl(0);
-            instance.DangerousSetHandle(_Handle + _DspPresetsOffset);
+            instance.DangerousSetHandle(_Handle + _DspPresetsOffset.Value);
             return instance;
         }
     }
-    private static nint _EffectsPreviewOffset = -1;
+    internal static readonly LazySchema _EffectsPreviewOffset = new(0xBA29AD8242B7ADB7);
     private CEffectsPreviewListImpl? _EffectsPreviewInstance;
 
     public CEffectsPreviewList EffectsPreview
     {
         get
         {
-            if (_EffectsPreviewOffset == -1) _EffectsPreviewOffset = Schema.GetOffset(0xBA29AD8242B7ADB7);
             var instance = _EffectsPreviewInstance ??= new CEffectsPreviewListImpl(0);
-            instance.DangerousSetHandle(_Handle + _EffectsPreviewOffset);
+            instance.DangerousSetHandle(_Handle + _EffectsPreviewOffset.Value);
             return instance;
         }
     }
-    private static nint _GraphsOffset = -1;
+    internal static readonly LazySchema _GraphsOffset = new(0xBA29AD82E0A5F67C);
 
     public ref CUtlVector<CVMixToolGraphEntry> Graphs
     {
         get
         {
-            if (_GraphsOffset == -1) _GraphsOffset = Schema.GetOffset(0xBA29AD82E0A5F67C);
-            return ref _Handle.AsRef<CUtlVector<CVMixToolGraphEntry>>(_GraphsOffset);
+            return ref _Handle.AsRef<CUtlVector<CVMixToolGraphEntry>>(_GraphsOffset.Value);
         }
     }
-    private static nint _EditorDataOffset = -1;
+    internal static readonly LazySchema _EditorDataOffset = new(0xBA29AD8245505720);
     private CVMixToolEditorDataImpl? _EditorDataInstance;
 
     public CVMixToolEditorData EditorData
     {
         get
         {
-            if (_EditorDataOffset == -1) _EditorDataOffset = Schema.GetOffset(0xBA29AD8245505720);
             var instance = _EditorDataInstance ??= new CVMixToolEditorDataImpl(0);
-            instance.DangerousSetHandle(_Handle + _EditorDataOffset);
+            instance.DangerousSetHandle(_Handle + _EditorDataOffset.Value);
             return instance;
         }
     }

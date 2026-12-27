@@ -18,11 +18,11 @@ internal class EventHltvChangedModeImpl : GameEvent<EventHltvChangedMode>, Event
     }
 
     public int OldMode
-    { get => Accessor.GetInt32("oldmode"); set => Accessor.SetInt32("oldmode", value); }
+    { get => Accessor.GetInt32(0x1AF8363Eu /* oldmode */); set => Accessor.SetInt32(0x1AF8363Eu /* oldmode */, value); }
 
     public int NewMode
-    { get => Accessor.GetInt32("newmode"); set => Accessor.SetInt32("newmode", value); }
+    { get => Accessor.GetInt32(0xE8B610D9u /* newmode */); set => Accessor.SetInt32(0xE8B610D9u /* newmode */, value); }
 
     public int ObsTarget
-    { get => Accessor.GetInt32("obs_target"); set => Accessor.SetInt32("obs_target", value); }
+    { get => Accessor.GetInt32(0xCBA57254u /* obs_target */); set => Accessor.SetInt32(0xCBA57254u /* obs_target */, value); }
 }

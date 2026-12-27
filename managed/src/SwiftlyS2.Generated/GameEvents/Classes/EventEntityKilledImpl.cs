@@ -18,14 +18,14 @@ internal class EventEntityKilledImpl : GameEvent<EventEntityKilled>, EventEntity
     }
 
     public int EntindexKilled
-    { get => Accessor.GetInt32("entindex_killed"); set => Accessor.SetInt32("entindex_killed", value); }
+    { get => Accessor.GetInt32(0x9F9C40DDu /* entindex_killed */); set => Accessor.SetInt32(0x9F9C40DDu /* entindex_killed */, value); }
 
     public int EntindexAttacker
-    { get => Accessor.GetInt32("entindex_attacker"); set => Accessor.SetInt32("entindex_attacker", value); }
+    { get => Accessor.GetInt32(0xEFCBE917u /* entindex_attacker */); set => Accessor.SetInt32(0xEFCBE917u /* entindex_attacker */, value); }
 
     public int EntindexInflictor
-    { get => Accessor.GetInt32("entindex_inflictor"); set => Accessor.SetInt32("entindex_inflictor", value); }
+    { get => Accessor.GetInt32(0x867B49B4u /* entindex_inflictor */); set => Accessor.SetInt32(0x867B49B4u /* entindex_inflictor */, value); }
 
     public int DamageBits
-    { get => Accessor.GetInt32("damagebits"); set => Accessor.SetInt32("damagebits", value); }
+    { get => Accessor.GetInt32(0x1960C1B6u /* damagebits */); set => Accessor.SetInt32(0x1960C1B6u /* damagebits */, value); }
 }

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSoundOpvarSetOBBWindEntitySetOpvarThink()
     {
-        CSoundOpvarSetOBBWindEntitySetOpvarThinkHookGuid = CSoundOpvarSetOBBWindEntitySetOpvarThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundOpvarSetOBBWindEntitySetOpvarThinkPipeline(a1, () => next()(a1)));
+        CSoundOpvarSetOBBWindEntitySetOpvarThinkHookGuid = CSoundOpvarSetOBBWindEntitySetOpvarThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundOpvarSetOBBWindEntitySetOpvarThinkPipeline(a1, next));
         return CSoundOpvarSetOBBWindEntitySetOpvarThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSoundOpvarSetOBBWindEntitySetOpvarThinkPipeline(nint a1, Action callOriginal)
+    private static void CSoundOpvarSetOBBWindEntitySetOpvarThinkPipeline(nint a1, Func<CSoundOpvarSetOBBWindEntitySetOpvarThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CSoundOpvarSetOBBWindEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CSoundOpvarSetOBBWindEntity ?? Helper.AsSchema<CSoundOpvarSetOBBWindEntity>(a1);
 
             var preCtx = new CSoundOpvarSetOBBWindEntitySetOpvarThinkPreContext { SchemaObject = schemaObject };
             InvokeCSoundOpvarSetOBBWindEntitySetOpvarThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSoundOpvarSetOBBWindEntitySetOpvarThinkPostContext { SchemaObject = schemaObject };
             InvokeCSoundOpvarSetOBBWindEntitySetOpvarThinkPost(ref postCtx);

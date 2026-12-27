@@ -39,9 +39,12 @@ public interface EventPlayerConnect : IGameEvent<EventPlayerConnect>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // user ID on server (unique on server)
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// user ID on server (unique on server)
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// user ID on server (unique on server)

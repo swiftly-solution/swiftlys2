@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class SummaryTakeDamageInfo_tImpl : SchemaClass, SummaryTakeDam
 {
     public SummaryTakeDamageInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SummarisedCountOffset = -1;
+    internal static readonly LazySchema _SummarisedCountOffset = new(0x8A8061E2B62D7D04);
 
     public ref int SummarisedCount
     {
         get
         {
-            if (_SummarisedCountOffset == -1) _SummarisedCountOffset = Schema.GetOffset(0x8A8061E2B62D7D04);
-            return ref _Handle.AsRef<int>(_SummarisedCountOffset);
+            return ref _Handle.AsRef<int>(_SummarisedCountOffset.Value);
         }
     }
-    private static nint _InfoOffset = -1;
+    internal static readonly LazySchema _InfoOffset = new(0x8A8061E20FB40705);
 
     public ref CTakeDamageInfo Info
     {
         get
         {
-            if (_InfoOffset == -1) _InfoOffset = Schema.GetOffset(0x8A8061E20FB40705);
-            return ref _Handle.AsRef<CTakeDamageInfo>(_InfoOffset);
+            return ref _Handle.AsRef<CTakeDamageInfo>(_InfoOffset.Value);
         }
     }
-    private static nint _ResultOffset = -1;
+    internal static readonly LazySchema _ResultOffset = new(0x8A8061E20A377624);
 
     public ref CTakeDamageResult Result
     {
         get
         {
-            if (_ResultOffset == -1) _ResultOffset = Schema.GetOffset(0x8A8061E20A377624);
-            return ref _Handle.AsRef<CTakeDamageResult>(_ResultOffset);
+            return ref _Handle.AsRef<CTakeDamageResult>(_ResultOffset.Value);
         }
     }
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0x8A8061E295A3933A);
 
     public ref CHandle<C_BaseEntity> Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x8A8061E295A3933A);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_TargetOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_TargetOffset.Value);
         }
     }
 

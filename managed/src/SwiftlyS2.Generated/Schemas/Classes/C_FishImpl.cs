@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,240 +17,217 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
 {
     public C_FishImpl(nint handle) : base(handle) { }
 
-    private static nint _PosOffset = -1;
+    internal static readonly LazySchema _PosOffset = new(0x6D5CD2ED44CEBEA9);
 
     public ref Vector Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0x6D5CD2ED44CEBEA9);
-            return ref _Handle.AsRef<Vector>(_PosOffset);
+            return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
-    private static nint _VelOffset = -1;
+    internal static readonly LazySchema _VelOffset = new(0x6D5CD2ED62514398);
 
     public ref Vector Vel
     {
         get
         {
-            if (_VelOffset == -1) _VelOffset = Schema.GetOffset(0x6D5CD2ED62514398);
-            return ref _Handle.AsRef<Vector>(_VelOffset);
+            return ref _Handle.AsRef<Vector>(_VelOffset.Value);
         }
     }
-    private static nint _AnglesOffset = -1;
+    internal static readonly LazySchema _AnglesOffset = new(0x6D5CD2ED2A156111);
 
     public ref QAngle Angles
     {
         get
         {
-            if (_AnglesOffset == -1) _AnglesOffset = Schema.GetOffset(0x6D5CD2ED2A156111);
-            return ref _Handle.AsRef<QAngle>(_AnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_AnglesOffset.Value);
         }
     }
-    private static nint _LocalLifeStateOffset = -1;
+    internal static readonly LazySchema _LocalLifeStateOffset = new(0x6D5CD2ED009F2CCF);
 
     public ref int LocalLifeState
     {
         get
         {
-            if (_LocalLifeStateOffset == -1) _LocalLifeStateOffset = Schema.GetOffset(0x6D5CD2ED009F2CCF);
-            return ref _Handle.AsRef<int>(_LocalLifeStateOffset);
+            return ref _Handle.AsRef<int>(_LocalLifeStateOffset.Value);
         }
     }
-    private static nint _DeathDepthOffset = -1;
+    internal static readonly LazySchema _DeathDepthOffset = new(0x6D5CD2ED3FF442B2);
 
     public ref float DeathDepth
     {
         get
         {
-            if (_DeathDepthOffset == -1) _DeathDepthOffset = Schema.GetOffset(0x6D5CD2ED3FF442B2);
-            return ref _Handle.AsRef<float>(_DeathDepthOffset);
+            return ref _Handle.AsRef<float>(_DeathDepthOffset.Value);
         }
     }
-    private static nint _DeathAngleOffset = -1;
+    internal static readonly LazySchema _DeathAngleOffset = new(0x6D5CD2ED20AA95F0);
 
     public ref float DeathAngle
     {
         get
         {
-            if (_DeathAngleOffset == -1) _DeathAngleOffset = Schema.GetOffset(0x6D5CD2ED20AA95F0);
-            return ref _Handle.AsRef<float>(_DeathAngleOffset);
+            return ref _Handle.AsRef<float>(_DeathAngleOffset.Value);
         }
     }
-    private static nint _BuoyancyOffset = -1;
+    internal static readonly LazySchema _BuoyancyOffset = new(0x6D5CD2ED9CDF3AF3);
 
     public ref float Buoyancy
     {
         get
         {
-            if (_BuoyancyOffset == -1) _BuoyancyOffset = Schema.GetOffset(0x6D5CD2ED9CDF3AF3);
-            return ref _Handle.AsRef<float>(_BuoyancyOffset);
+            return ref _Handle.AsRef<float>(_BuoyancyOffset.Value);
         }
     }
-    private static nint _WiggleTimerOffset = -1;
+    internal static readonly LazySchema _WiggleTimerOffset = new(0x6D5CD2EDEDBA9421);
     private CountdownTimerImpl? _WiggleTimerInstance;
 
     public CountdownTimer WiggleTimer
     {
         get
         {
-            if (_WiggleTimerOffset == -1) _WiggleTimerOffset = Schema.GetOffset(0x6D5CD2EDEDBA9421);
             var instance = _WiggleTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _WiggleTimerOffset);
+            instance.DangerousSetHandle(_Handle + _WiggleTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _WigglePhaseOffset = -1;
+    internal static readonly LazySchema _WigglePhaseOffset = new(0x6D5CD2ED5F4A5DE7);
 
     public ref float WigglePhase
     {
         get
         {
-            if (_WigglePhaseOffset == -1) _WigglePhaseOffset = Schema.GetOffset(0x6D5CD2ED5F4A5DE7);
-            return ref _Handle.AsRef<float>(_WigglePhaseOffset);
+            return ref _Handle.AsRef<float>(_WigglePhaseOffset.Value);
         }
     }
-    private static nint _WiggleRateOffset = -1;
+    internal static readonly LazySchema _WiggleRateOffset = new(0x6D5CD2EDA4956132);
 
     public ref float WiggleRate
     {
         get
         {
-            if (_WiggleRateOffset == -1) _WiggleRateOffset = Schema.GetOffset(0x6D5CD2EDA4956132);
-            return ref _Handle.AsRef<float>(_WiggleRateOffset);
+            return ref _Handle.AsRef<float>(_WiggleRateOffset.Value);
         }
     }
-    private static nint _ActualPosOffset = -1;
+    internal static readonly LazySchema _ActualPosOffset = new(0x6D5CD2ED8F84BB17);
 
     public ref Vector ActualPos
     {
         get
         {
-            if (_ActualPosOffset == -1) _ActualPosOffset = Schema.GetOffset(0x6D5CD2ED8F84BB17);
-            return ref _Handle.AsRef<Vector>(_ActualPosOffset);
+            return ref _Handle.AsRef<Vector>(_ActualPosOffset.Value);
         }
     }
-    private static nint _ActualAnglesOffset = -1;
+    internal static readonly LazySchema _ActualAnglesOffset = new(0x6D5CD2ED974EEE17);
 
     public ref QAngle ActualAngles
     {
         get
         {
-            if (_ActualAnglesOffset == -1) _ActualAnglesOffset = Schema.GetOffset(0x6D5CD2ED974EEE17);
-            return ref _Handle.AsRef<QAngle>(_ActualAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_ActualAnglesOffset.Value);
         }
     }
-    private static nint _PoolOriginOffset = -1;
+    internal static readonly LazySchema _PoolOriginOffset = new(0x6D5CD2ED42AD682D);
 
     public ref Vector PoolOrigin
     {
         get
         {
-            if (_PoolOriginOffset == -1) _PoolOriginOffset = Schema.GetOffset(0x6D5CD2ED42AD682D);
-            return ref _Handle.AsRef<Vector>(_PoolOriginOffset);
+            return ref _Handle.AsRef<Vector>(_PoolOriginOffset.Value);
         }
     }
-    private static nint _WaterLevelOffset = -1;
+    internal static readonly LazySchema _WaterLevelOffset = new(0x6D5CD2EDE63A21D6);
 
     public ref float WaterLevel
     {
         get
         {
-            if (_WaterLevelOffset == -1) _WaterLevelOffset = Schema.GetOffset(0x6D5CD2EDE63A21D6);
-            return ref _Handle.AsRef<float>(_WaterLevelOffset);
+            return ref _Handle.AsRef<float>(_WaterLevelOffset.Value);
         }
     }
-    private static nint _GotUpdateOffset = -1;
+    internal static readonly LazySchema _GotUpdateOffset = new(0x6D5CD2ED805BE3FC);
 
     public ref bool GotUpdate
     {
         get
         {
-            if (_GotUpdateOffset == -1) _GotUpdateOffset = Schema.GetOffset(0x6D5CD2ED805BE3FC);
-            return ref _Handle.AsRef<bool>(_GotUpdateOffset);
+            return ref _Handle.AsRef<bool>(_GotUpdateOffset.Value);
         }
     }
-    private static nint _XOffset = -1;
+    internal static readonly LazySchema _XOffset = new(0x6D5CD2EDDBC57BA7);
 
     public ref float X
     {
         get
         {
-            if (_XOffset == -1) _XOffset = Schema.GetOffset(0x6D5CD2EDDBC57BA7);
-            return ref _Handle.AsRef<float>(_XOffset);
+            return ref _Handle.AsRef<float>(_XOffset.Value);
         }
     }
-    private static nint _YOffset = -1;
+    internal static readonly LazySchema _YOffset = new(0x6D5CD2EDDAC57A14);
 
     public ref float Y
     {
         get
         {
-            if (_YOffset == -1) _YOffset = Schema.GetOffset(0x6D5CD2EDDAC57A14);
-            return ref _Handle.AsRef<float>(_YOffset);
+            return ref _Handle.AsRef<float>(_YOffset.Value);
         }
     }
-    private static nint _ZOffset = -1;
+    internal static readonly LazySchema _ZOffset = new(0x6D5CD2EDDDC57ECD);
 
     public ref float Z
     {
         get
         {
-            if (_ZOffset == -1) _ZOffset = Schema.GetOffset(0x6D5CD2EDDDC57ECD);
-            return ref _Handle.AsRef<float>(_ZOffset);
+            return ref _Handle.AsRef<float>(_ZOffset.Value);
         }
     }
-    private static nint _AngleOffset = -1;
+    internal static readonly LazySchema _AngleOffset = new(0x6D5CD2EDD4164938);
 
     public ref float Angle
     {
         get
         {
-            if (_AngleOffset == -1) _AngleOffset = Schema.GetOffset(0x6D5CD2EDD4164938);
-            return ref _Handle.AsRef<float>(_AngleOffset);
+            return ref _Handle.AsRef<float>(_AngleOffset.Value);
         }
     }
-    private static nint _ErrorHistoryOffset = -1;
+    internal static readonly LazySchema _ErrorHistoryOffset = new(0x6D5CD2ED545CFE53);
     private SchemaFixedArray<float>? _ErrorHistoryInstance;
 
     public ISchemaFixedArray<float> ErrorHistory
     {
         get
         {
-            if (_ErrorHistoryOffset == -1) _ErrorHistoryOffset = Schema.GetOffset(0x6D5CD2ED545CFE53);
-            var instance = _ErrorHistoryInstance ??= new SchemaFixedArray<float>(0, 0x6D5CD2ED545CFE53, 20, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ErrorHistoryOffset);
+            var instance = _ErrorHistoryInstance ??= new SchemaFixedArray<float>(0, 20, 4, 4);
+            instance.DangerousSetHandle(_Handle + _ErrorHistoryOffset.Value);
             return instance;
         }
     }
-    private static nint _ErrorHistoryIndexOffset = -1;
+    internal static readonly LazySchema _ErrorHistoryIndexOffset = new(0x6D5CD2ED806A9C29);
 
     public ref int ErrorHistoryIndex
     {
         get
         {
-            if (_ErrorHistoryIndexOffset == -1) _ErrorHistoryIndexOffset = Schema.GetOffset(0x6D5CD2ED806A9C29);
-            return ref _Handle.AsRef<int>(_ErrorHistoryIndexOffset);
+            return ref _Handle.AsRef<int>(_ErrorHistoryIndexOffset.Value);
         }
     }
-    private static nint _ErrorHistoryCountOffset = -1;
+    internal static readonly LazySchema _ErrorHistoryCountOffset = new(0x6D5CD2ED3354F472);
 
     public ref int ErrorHistoryCount
     {
         get
         {
-            if (_ErrorHistoryCountOffset == -1) _ErrorHistoryCountOffset = Schema.GetOffset(0x6D5CD2ED3354F472);
-            return ref _Handle.AsRef<int>(_ErrorHistoryCountOffset);
+            return ref _Handle.AsRef<int>(_ErrorHistoryCountOffset.Value);
         }
     }
-    private static nint _AverageErrorOffset = -1;
+    internal static readonly LazySchema _AverageErrorOffset = new(0x6D5CD2ED64C543AE);
 
     public ref float AverageError
     {
         get
         {
-            if (_AverageErrorOffset == -1) _AverageErrorOffset = Schema.GetOffset(0x6D5CD2ED64C543AE);
-            return ref _Handle.AsRef<float>(_AverageErrorOffset);
+            return ref _Handle.AsRef<float>(_AverageErrorOffset.Value);
         }
     }
 

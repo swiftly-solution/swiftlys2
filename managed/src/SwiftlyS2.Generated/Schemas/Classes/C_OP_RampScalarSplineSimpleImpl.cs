@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class C_OP_RampScalarSplineSimpleImpl : CParticleFunctionOperat
 {
     public C_OP_RampScalarSplineSimpleImpl(nint handle) : base(handle) { }
 
-    private static nint _RateOffset = -1;
+    internal static readonly LazySchema _RateOffset = new(0xA8BA5EF2EC3280E7);
 
     public ref float Rate
     {
         get
         {
-            if (_RateOffset == -1) _RateOffset = Schema.GetOffset(0xA8BA5EF2EC3280E7);
-            return ref _Handle.AsRef<float>(_RateOffset);
+            return ref _Handle.AsRef<float>(_RateOffset.Value);
         }
     }
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0xA8BA5EF267FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xA8BA5EF267FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _EndTimeOffset = -1;
+    internal static readonly LazySchema _EndTimeOffset = new(0xA8BA5EF22041DF9D);
 
     public ref float EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0xA8BA5EF22041DF9D);
-            return ref _Handle.AsRef<float>(_EndTimeOffset);
+            return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static nint _FieldOffset = -1;
+    internal static readonly LazySchema _FieldOffset = new(0xA8BA5EF2C257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
     {
         get
         {
-            if (_FieldOffset == -1) _FieldOffset = Schema.GetOffset(0xA8BA5EF2C257B93B);
             var instance = _FieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOffset.Value);
             return instance;
         }
     }
-    private static nint _EaseOutOffset = -1;
+    internal static readonly LazySchema _EaseOutOffset = new(0xA8BA5EF28E58B9D1);
 
     public ref bool EaseOut
     {
         get
         {
-            if (_EaseOutOffset == -1) _EaseOutOffset = Schema.GetOffset(0xA8BA5EF28E58B9D1);
-            return ref _Handle.AsRef<bool>(_EaseOutOffset);
+            return ref _Handle.AsRef<bool>(_EaseOutOffset.Value);
         }
     }
 

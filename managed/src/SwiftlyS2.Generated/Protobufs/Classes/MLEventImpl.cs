@@ -13,7 +13,7 @@ internal class MLEventImpl : TypedProtobuf<MLEvent>, MLEvent
     }
 
     public string EventName
-    { get => Accessor.GetString("event_name"); set => Accessor.SetString("event_name", value); }
+    { get => Accessor.GetString(1 /* event_name */); set => Accessor.SetString(1 /* event_name */, value); }
     public IProtobufRepeatedFieldSubMessageType<MLDict> Data
-    { get => new ProtobufRepeatedFieldSubMessageType<MLDict>(Accessor, "data"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<MLDict>(Accessor, 2 /* data */); }
+}

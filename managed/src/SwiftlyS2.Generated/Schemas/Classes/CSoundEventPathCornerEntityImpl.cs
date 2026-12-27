@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CSoundEventPathCornerEntityImpl : CSoundEventMultiPointEn
 {
     public CSoundEventPathCornerEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _PathCornerOffset = -1;
+    internal static readonly LazySchema _PathCornerOffset = new(0x9EED262E0243CF47);
 
     public string PathCorner
     {
         get
         {
-            if (_PathCornerOffset == -1) _PathCornerOffset = Schema.GetOffset(0x9EED262E0243CF47);
-            return Schema.GetString(_Handle.Read<nint>(_PathCornerOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PathCornerOffset.Value));
         }
         set
         {
-            if (_PathCornerOffset == -1) _PathCornerOffset = Schema.GetOffset(0x9EED262E0243CF47);
-            Schema.SetString(_Handle, _PathCornerOffset, value);
+            Schema.SetString(_Handle, _PathCornerOffset.Value, value);
         }
     }
-    private static nint _CornerPairsNetworkedOffset = -1;
+    internal static readonly LazySchema _CornerPairsNetworkedOffset = new(0x9EED262E4C7A9B2C);
 
     public ref CUtlVector<SoundeventPathCornerPairNetworked_t> CornerPairsNetworked
     {
         get
         {
-            if (_CornerPairsNetworkedOffset == -1) _CornerPairsNetworkedOffset = Schema.GetOffset(0x9EED262E4C7A9B2C);
-            return ref _Handle.AsRef<CUtlVector<SoundeventPathCornerPairNetworked_t>>(_CornerPairsNetworkedOffset);
+            return ref _Handle.AsRef<CUtlVector<SoundeventPathCornerPairNetworked_t>>(_CornerPairsNetworkedOffset.Value);
         }
     }
 

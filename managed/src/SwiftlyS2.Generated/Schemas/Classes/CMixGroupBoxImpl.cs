@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CMixGroupBoxImpl : CMixPropertyBaseImpl, CMixGroupBox
 {
     public CMixGroupBoxImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0x93FCA3508005F278);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x93FCA3508005F278);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _MovesNodesOffset = -1;
+    internal static readonly LazySchema _MovesNodesOffset = new(0x93FCA350322EE33A);
 
     public ref bool MovesNodes
     {
         get
         {
-            if (_MovesNodesOffset == -1) _MovesNodesOffset = Schema.GetOffset(0x93FCA350322EE33A);
-            return ref _Handle.AsRef<bool>(_MovesNodesOffset);
+            return ref _Handle.AsRef<bool>(_MovesNodesOffset.Value);
         }
     }
 

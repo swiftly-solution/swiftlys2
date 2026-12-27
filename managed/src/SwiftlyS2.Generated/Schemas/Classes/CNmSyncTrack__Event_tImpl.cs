@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CNmSyncTrack__Event_tImpl : SchemaClass, CNmSyncTrack__Ev
 {
     public CNmSyncTrack__Event_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0x8B8C5B0A95066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x8B8C5B0A95066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _StartTimeOffset = -1;
+    internal static readonly LazySchema _StartTimeOffset = new(0x8B8C5B0A6330E7EE);
     private NmPercent_tImpl? _StartTimeInstance;
 
     public NmPercent_t StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0x8B8C5B0A6330E7EE);
             var instance = _StartTimeInstance ??= new NmPercent_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0x8B8C5B0A3D9FF5AD);
     private NmPercent_tImpl? _DurationInstance;
 
     public NmPercent_t Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x8B8C5B0A3D9FF5AD);
             var instance = _DurationInstance ??= new NmPercent_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DurationOffset);
+            instance.DangerousSetHandle(_Handle + _DurationOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class VMixShaperDesc_tImpl : SchemaClass, VMixShaperDesc_t
 {
     public VMixShaperDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ShapeOffset = -1;
+    internal static readonly LazySchema _ShapeOffset = new(0x80E2A73621208A02);
 
     public ref int Shape
     {
         get
         {
-            if (_ShapeOffset == -1) _ShapeOffset = Schema.GetOffset(0x80E2A73621208A02);
-            return ref _Handle.AsRef<int>(_ShapeOffset);
+            return ref _Handle.AsRef<int>(_ShapeOffset.Value);
         }
     }
-    private static nint _FldbDriveOffset = -1;
+    internal static readonly LazySchema _FldbDriveOffset = new(0x80E2A7360E12679B);
 
     public ref float FldbDrive
     {
         get
         {
-            if (_FldbDriveOffset == -1) _FldbDriveOffset = Schema.GetOffset(0x80E2A7360E12679B);
-            return ref _Handle.AsRef<float>(_FldbDriveOffset);
+            return ref _Handle.AsRef<float>(_FldbDriveOffset.Value);
         }
     }
-    private static nint _FldbOutputGainOffset = -1;
+    internal static readonly LazySchema _FldbOutputGainOffset = new(0x80E2A73667F97C23);
 
     public ref float FldbOutputGain
     {
         get
         {
-            if (_FldbOutputGainOffset == -1) _FldbOutputGainOffset = Schema.GetOffset(0x80E2A73667F97C23);
-            return ref _Handle.AsRef<float>(_FldbOutputGainOffset);
+            return ref _Handle.AsRef<float>(_FldbOutputGainOffset.Value);
         }
     }
-    private static nint _WetMixOffset = -1;
+    internal static readonly LazySchema _WetMixOffset = new(0x80E2A736D5453C15);
 
     public ref float WetMix
     {
         get
         {
-            if (_WetMixOffset == -1) _WetMixOffset = Schema.GetOffset(0x80E2A736D5453C15);
-            return ref _Handle.AsRef<float>(_WetMixOffset);
+            return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static nint _OversampleFactorOffset = -1;
+    internal static readonly LazySchema _OversampleFactorOffset = new(0x80E2A736142D0AF2);
 
     public ref int OversampleFactor
     {
         get
         {
-            if (_OversampleFactorOffset == -1) _OversampleFactorOffset = Schema.GetOffset(0x80E2A736142D0AF2);
-            return ref _Handle.AsRef<int>(_OversampleFactorOffset);
+            return ref _Handle.AsRef<int>(_OversampleFactorOffset.Value);
         }
     }
 

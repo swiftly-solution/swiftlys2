@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
 {
     public CTextureSheetDoc_SequenceDecalParamsImpl(nint handle) : base(handle) { }
 
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0x18C78BF5B731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x18C78BF5B731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _DepthOffset = -1;
+    internal static readonly LazySchema _DepthOffset = new(0x18C78BF5D3AD54E8);
 
     public ref float Depth
     {
         get
         {
-            if (_DepthOffset == -1) _DepthOffset = Schema.GetOffset(0x18C78BF5D3AD54E8);
-            return ref _Handle.AsRef<float>(_DepthOffset);
+            return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static nint _ScaleVariationOffset = -1;
+    internal static readonly LazySchema _ScaleVariationOffset = new(0x18C78BF5D1D56AEC);
 
     public ref float ScaleVariation
     {
         get
         {
-            if (_ScaleVariationOffset == -1) _ScaleVariationOffset = Schema.GetOffset(0x18C78BF5D1D56AEC);
-            return ref _Handle.AsRef<float>(_ScaleVariationOffset);
+            return ref _Handle.AsRef<float>(_ScaleVariationOffset.Value);
         }
     }
-    private static nint _StartFadeTimeOffset = -1;
+    internal static readonly LazySchema _StartFadeTimeOffset = new(0x18C78BF5064D5CCA);
 
     public ref float StartFadeTime
     {
         get
         {
-            if (_StartFadeTimeOffset == -1) _StartFadeTimeOffset = Schema.GetOffset(0x18C78BF5064D5CCA);
-            return ref _Handle.AsRef<float>(_StartFadeTimeOffset);
+            return ref _Handle.AsRef<float>(_StartFadeTimeOffset.Value);
         }
     }
-    private static nint _FadeDurationOffset = -1;
+    internal static readonly LazySchema _FadeDurationOffset = new(0x18C78BF5C4E6DEE1);
 
     public ref float FadeDuration
     {
         get
         {
-            if (_FadeDurationOffset == -1) _FadeDurationOffset = Schema.GetOffset(0x18C78BF5C4E6DEE1);
-            return ref _Handle.AsRef<float>(_FadeDurationOffset);
+            return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static nint _AnimationScaleOffset = -1;
+    internal static readonly LazySchema _AnimationScaleOffset = new(0x18C78BF5E03B2F87);
 
     public ref float AnimationScale
     {
         get
         {
-            if (_AnimationScaleOffset == -1) _AnimationScaleOffset = Schema.GetOffset(0x18C78BF5E03B2F87);
-            return ref _Handle.AsRef<float>(_AnimationScaleOffset);
+            return ref _Handle.AsRef<float>(_AnimationScaleOffset.Value);
         }
     }
-    private static nint _AnimationStartTimeOffset = -1;
+    internal static readonly LazySchema _AnimationStartTimeOffset = new(0x18C78BF5DC58A88C);
 
     public ref float AnimationStartTime
     {
         get
         {
-            if (_AnimationStartTimeOffset == -1) _AnimationStartTimeOffset = Schema.GetOffset(0x18C78BF5DC58A88C);
-            return ref _Handle.AsRef<float>(_AnimationStartTimeOffset);
+            return ref _Handle.AsRef<float>(_AnimationStartTimeOffset.Value);
         }
     }
-    private static nint _AlignWithGravityFactorOffset = -1;
+    internal static readonly LazySchema _AlignWithGravityFactorOffset = new(0x18C78BF5AAC514AD);
 
     public ref float AlignWithGravityFactor
     {
         get
         {
-            if (_AlignWithGravityFactorOffset == -1) _AlignWithGravityFactorOffset = Schema.GetOffset(0x18C78BF5AAC514AD);
-            return ref _Handle.AsRef<float>(_AlignWithGravityFactorOffset);
+            return ref _Handle.AsRef<float>(_AlignWithGravityFactorOffset.Value);
         }
     }
-    private static nint _DecalRtEncodingOffset = -1;
+    internal static readonly LazySchema _DecalRtEncodingOffset = new(0x18C78BF5192CDE51);
 
     public ref DecalRtEncoding_t DecalRtEncoding
     {
         get
         {
-            if (_DecalRtEncodingOffset == -1) _DecalRtEncodingOffset = Schema.GetOffset(0x18C78BF5192CDE51);
-            return ref _Handle.AsRef<DecalRtEncoding_t>(_DecalRtEncodingOffset);
+            return ref _Handle.AsRef<DecalRtEncoding_t>(_DecalRtEncodingOffset.Value);
         }
     }
 

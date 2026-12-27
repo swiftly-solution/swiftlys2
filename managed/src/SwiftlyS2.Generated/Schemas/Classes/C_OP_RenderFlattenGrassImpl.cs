@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_OP_RenderFlattenGrassImpl : CParticleFunctionRendererIm
 {
     public C_OP_RenderFlattenGrassImpl(nint handle) : base(handle) { }
 
-    private static nint _FlattenStrengthOffset = -1;
+    internal static readonly LazySchema _FlattenStrengthOffset = new(0x81877FD959D69362);
 
     public ref float FlattenStrength
     {
         get
         {
-            if (_FlattenStrengthOffset == -1) _FlattenStrengthOffset = Schema.GetOffset(0x81877FD959D69362);
-            return ref _Handle.AsRef<float>(_FlattenStrengthOffset);
+            return ref _Handle.AsRef<float>(_FlattenStrengthOffset.Value);
         }
     }
-    private static nint _StrengthFieldOverrideOffset = -1;
+    internal static readonly LazySchema _StrengthFieldOverrideOffset = new(0x81877FD91996F4F8);
     private ParticleAttributeIndex_tImpl? _StrengthFieldOverrideInstance;
 
     public ParticleAttributeIndex_t StrengthFieldOverride
     {
         get
         {
-            if (_StrengthFieldOverrideOffset == -1) _StrengthFieldOverrideOffset = Schema.GetOffset(0x81877FD91996F4F8);
             var instance = _StrengthFieldOverrideInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StrengthFieldOverrideOffset);
+            instance.DangerousSetHandle(_Handle + _StrengthFieldOverrideOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x81877FD9A7A20159);
 
     public ref float RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x81877FD9A7A20159);
-            return ref _Handle.AsRef<float>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
 

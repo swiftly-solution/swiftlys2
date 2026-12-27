@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,48 +17,44 @@ internal partial class CVoiceContainerBaseImpl : SchemaClass, CVoiceContainerBas
 {
     public CVoiceContainerBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _RegisteredVMixOffset = -1;
+    internal static readonly LazySchema _RegisteredVMixOffset = new(0x9D65DC36B4239C51);
 
     public ref bool RegisteredVMix
     {
         get
         {
-            if (_RegisteredVMixOffset == -1) _RegisteredVMixOffset = Schema.GetOffset(0x9D65DC36B4239C51);
-            return ref _Handle.AsRef<bool>(_RegisteredVMixOffset);
+            return ref _Handle.AsRef<bool>(_RegisteredVMixOffset.Value);
         }
     }
-    private static nint _ResourceNameOffset = -1;
+    internal static readonly LazySchema _ResourceNameOffset = new(0x9D65DC360EA6374A);
 
     public ref CUtlStringToken ResourceName
     {
         get
         {
-            if (_ResourceNameOffset == -1) _ResourceNameOffset = Schema.GetOffset(0x9D65DC360EA6374A);
-            return ref _Handle.AsRef<CUtlStringToken>(_ResourceNameOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_ResourceNameOffset.Value);
         }
     }
-    private static nint _SoundOffset = -1;
+    internal static readonly LazySchema _SoundOffset = new(0x9D65DC3663C1A950);
     private CVSoundImpl? _SoundInstance;
 
     public CVSound Sound
     {
         get
         {
-            if (_SoundOffset == -1) _SoundOffset = Schema.GetOffset(0x9D65DC3663C1A950);
             var instance = _SoundInstance ??= new CVSoundImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundOffset);
+            instance.DangerousSetHandle(_Handle + _SoundOffset.Value);
             return instance;
         }
     }
-    private static nint _EnvelopeAnalyzerOffset = -1;
+    internal static readonly LazySchema _EnvelopeAnalyzerOffset = new(0x9D65DC362102947D);
     private CVoiceContainerAnalysisBaseImpl? _EnvelopeAnalyzerInstance;
 
     public CVoiceContainerAnalysisBase? EnvelopeAnalyzer
     {
         get
         {
-            if (_EnvelopeAnalyzerOffset == -1) _EnvelopeAnalyzerOffset = Schema.GetOffset(0x9D65DC362102947D);
-            var ptr = _Handle.Read<nint>(_EnvelopeAnalyzerOffset);
+            var ptr = _Handle.Read<nint>(_EnvelopeAnalyzerOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _EnvelopeAnalyzerInstance ??= new CVoiceContainerAnalysisBaseImpl(0);
             instance.DangerousSetHandle(ptr);

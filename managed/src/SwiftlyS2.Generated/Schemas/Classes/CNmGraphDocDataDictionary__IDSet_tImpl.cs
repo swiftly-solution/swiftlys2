@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,38 @@ internal partial class CNmGraphDocDataDictionary__IDSet_tImpl : SchemaClass, CNm
 {
     public CNmGraphDocDataDictionary__IDSet_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0x7842FBB795066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x7842FBB795066900);
             var instance = _IDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IDOffset);
+            instance.DangerousSetHandle(_Handle + _IDOffset.Value);
             return instance;
         }
     }
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x7842FBB74D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x7842FBB74D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x7842FBB74D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _GraphIDsOffset = -1;
+    internal static readonly LazySchema _GraphIDsOffset = new(0x7842FBB7BA5A365B);
 
     public ref CUtlVector<CGlobalSymbol> GraphIDs
     {
         get
         {
-            if (_GraphIDsOffset == -1) _GraphIDsOffset = Schema.GetOffset(0x7842FBB7BA5A365B);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GraphIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GraphIDsOffset.Value);
         }
     }
 

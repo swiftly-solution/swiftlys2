@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class C_OP_SetControlPointToHandImpl : CParticleFunctionPreEmis
 {
     public C_OP_SetControlPointToHandImpl(nint handle) : base(handle) { }
 
-    private static nint _CP1Offset = -1;
+    internal static readonly LazySchema _CP1Offset = new(0x5D527B26D4B1E579);
 
     public ref int CP1
     {
         get
         {
-            if (_CP1Offset == -1) _CP1Offset = Schema.GetOffset(0x5D527B26D4B1E579);
-            return ref _Handle.AsRef<int>(_CP1Offset);
+            return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static nint _HandOffset = -1;
+    internal static readonly LazySchema _HandOffset = new(0x5D527B26D49ECB4C);
 
     public ref int Hand
     {
         get
         {
-            if (_HandOffset == -1) _HandOffset = Schema.GetOffset(0x5D527B26D49ECB4C);
-            return ref _Handle.AsRef<int>(_HandOffset);
+            return ref _Handle.AsRef<int>(_HandOffset.Value);
         }
     }
-    private static nint _CP1PosOffset = -1;
+    internal static readonly LazySchema _CP1PosOffset = new(0x5D527B26408288D9);
 
     public ref Vector CP1Pos
     {
         get
         {
-            if (_CP1PosOffset == -1) _CP1PosOffset = Schema.GetOffset(0x5D527B26408288D9);
-            return ref _Handle.AsRef<Vector>(_CP1PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static nint _OrientToHandOffset = -1;
+    internal static readonly LazySchema _OrientToHandOffset = new(0x5D527B26372CF7D8);
 
     public ref bool OrientToHand
     {
         get
         {
-            if (_OrientToHandOffset == -1) _OrientToHandOffset = Schema.GetOffset(0x5D527B26372CF7D8);
-            return ref _Handle.AsRef<bool>(_OrientToHandOffset);
+            return ref _Handle.AsRef<bool>(_OrientToHandOffset.Value);
         }
     }
 

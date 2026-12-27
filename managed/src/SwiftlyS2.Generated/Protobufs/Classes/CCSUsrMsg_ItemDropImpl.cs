@@ -13,7 +13,7 @@ internal class CCSUsrMsg_ItemDropImpl : NetMessage<CCSUsrMsg_ItemDrop>, CCSUsrMs
     }
 
     public long Itemid
-    { get => Accessor.GetInt64("itemid"); set => Accessor.SetInt64("itemid", value); }
+    { get => Accessor.GetInt64(1 /* itemid */); set => Accessor.SetInt64(1 /* itemid */, value); }
     public bool Death
-    { get => Accessor.GetBool("death"); set => Accessor.SetBool("death", value); }
-}
+    { get => Accessor.GetBool(2 /* death */); set => Accessor.SetBool(2 /* death */, value); }
+}

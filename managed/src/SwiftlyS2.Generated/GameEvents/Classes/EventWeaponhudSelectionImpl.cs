@@ -19,25 +19,25 @@ internal class EventWeaponhudSelectionImpl : GameEvent<EventWeaponhudSelection>,
 
     // Player who this event applies to
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // Player who this event applies to
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // Player who this event applies to
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // Player who this event applies to
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // EWeaponHudSelectionMode (switch / pickup / drop)
     public byte Mode
-    { get => (byte)Accessor.GetInt32("mode"); set => Accessor.SetInt32("mode", value); }
+    { get => (byte)Accessor.GetInt32(0xE90A819Cu /* mode */); set => Accessor.SetInt32(0xE90A819Cu /* mode */, value); }
 
     // Weapon entity index
     public int EntIndex
-    { get => Accessor.GetInt32("entindex"); set => Accessor.SetInt32("entindex", value); }
+    { get => Accessor.GetInt32(0xCDAC7FC9u /* entindex */); set => Accessor.SetInt32(0xCDAC7FC9u /* entindex */, value); }
 }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CControlMeterNodeDescImpl : CVControlNodeBaseDescImpl, CC
 {
     public CControlMeterNodeDescImpl(nint handle) : base(handle) { }
 
-    private static nint _IsSubgraphOffset = -1;
+    internal static readonly LazySchema _IsSubgraphOffset = new(0xAED1C831D74FF007);
 
     public ref bool IsSubgraph
     {
         get
         {
-            if (_IsSubgraphOffset == -1) _IsSubgraphOffset = Schema.GetOffset(0xAED1C831D74FF007);
-            return ref _Handle.AsRef<bool>(_IsSubgraphOffset);
+            return ref _Handle.AsRef<bool>(_IsSubgraphOffset.Value);
         }
     }
 

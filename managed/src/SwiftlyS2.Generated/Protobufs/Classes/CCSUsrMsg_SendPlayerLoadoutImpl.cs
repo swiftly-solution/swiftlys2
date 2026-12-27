@@ -13,7 +13,7 @@ internal class CCSUsrMsg_SendPlayerLoadoutImpl : NetMessage<CCSUsrMsg_SendPlayer
     }
 
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SendPlayerLoadout_LoadoutItem> Loadout
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SendPlayerLoadout_LoadoutItem>(Accessor, "loadout"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SendPlayerLoadout_LoadoutItem>(Accessor, 1 /* loadout */); }
     public int Playerslot
-    { get => Accessor.GetInt32("playerslot"); set => Accessor.SetInt32("playerslot", value); }
-}
+    { get => Accessor.GetInt32(2 /* playerslot */); set => Accessor.SetInt32(2 /* playerslot */, value); }
+}

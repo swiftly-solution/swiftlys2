@@ -12,4 +12,4 @@ internal class CMsgGCRequestAnnouncementsImpl : TypedProtobuf<CMsgGCRequestAnnou
     {
     }
 
-}
+}

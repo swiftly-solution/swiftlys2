@@ -12,4 +12,4 @@ internal class NetMessagePacketStartImpl : TypedProtobuf<NetMessagePacketStart>,
     {
     }
 
-}
+}

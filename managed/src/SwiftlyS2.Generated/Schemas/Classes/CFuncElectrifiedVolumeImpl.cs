@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,56 @@ internal partial class CFuncElectrifiedVolumeImpl : CFuncBrushImpl, CFuncElectri
 {
     public CFuncElectrifiedVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _EffectNameOffset = -1;
+    internal static readonly LazySchema _EffectNameOffset = new(0x51A0E59866CD81EF);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x51A0E59866CD81EF);
-            return Schema.GetString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x51A0E59866CD81EF);
-            Schema.SetString(_Handle, _EffectNameOffset, value);
+            Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static nint _EffectInterpenetrateNameOffset = -1;
+    internal static readonly LazySchema _EffectInterpenetrateNameOffset = new(0x51A0E5987691FB19);
 
     public string EffectInterpenetrateName
     {
         get
         {
-            if (_EffectInterpenetrateNameOffset == -1) _EffectInterpenetrateNameOffset = Schema.GetOffset(0x51A0E5987691FB19);
-            return Schema.GetString(_Handle.Read<nint>(_EffectInterpenetrateNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EffectInterpenetrateNameOffset.Value));
         }
         set
         {
-            if (_EffectInterpenetrateNameOffset == -1) _EffectInterpenetrateNameOffset = Schema.GetOffset(0x51A0E5987691FB19);
-            Schema.SetString(_Handle, _EffectInterpenetrateNameOffset, value);
+            Schema.SetString(_Handle, _EffectInterpenetrateNameOffset.Value, value);
         }
     }
-    private static nint _EffectZapNameOffset = -1;
+    internal static readonly LazySchema _EffectZapNameOffset = new(0x51A0E598BE142B78);
 
     public string EffectZapName
     {
         get
         {
-            if (_EffectZapNameOffset == -1) _EffectZapNameOffset = Schema.GetOffset(0x51A0E598BE142B78);
-            return Schema.GetString(_Handle.Read<nint>(_EffectZapNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EffectZapNameOffset.Value));
         }
         set
         {
-            if (_EffectZapNameOffset == -1) _EffectZapNameOffset = Schema.GetOffset(0x51A0E598BE142B78);
-            Schema.SetString(_Handle, _EffectZapNameOffset, value);
+            Schema.SetString(_Handle, _EffectZapNameOffset.Value, value);
         }
     }
-    private static nint _EffectSourceOffset = -1;
+    internal static readonly LazySchema _EffectSourceOffset = new(0x51A0E598300F4ED9);
 
     public string EffectSource
     {
         get
         {
-            if (_EffectSourceOffset == -1) _EffectSourceOffset = Schema.GetOffset(0x51A0E598300F4ED9);
-            return Schema.GetString(_Handle.Read<nint>(_EffectSourceOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EffectSourceOffset.Value));
         }
         set
         {
-            if (_EffectSourceOffset == -1) _EffectSourceOffset = Schema.GetOffset(0x51A0E598300F4ED9);
-            Schema.SetString(_Handle, _EffectSourceOffset, value);
+            Schema.SetString(_Handle, _EffectSourceOffset.Value, value);
         }
     }
 

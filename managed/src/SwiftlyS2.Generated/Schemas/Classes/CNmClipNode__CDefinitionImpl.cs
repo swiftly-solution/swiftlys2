@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
 {
     public CNmClipNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayInReverseValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _PlayInReverseValueNodeIdxOffset = new(0x9BA44A131BE16D82);
 
     public ref short PlayInReverseValueNodeIdx
     {
         get
         {
-            if (_PlayInReverseValueNodeIdxOffset == -1) _PlayInReverseValueNodeIdxOffset = Schema.GetOffset(0x9BA44A131BE16D82);
-            return ref _Handle.AsRef<short>(_PlayInReverseValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_PlayInReverseValueNodeIdxOffset.Value);
         }
     }
-    private static nint _SampleRootMotionOffset = -1;
+    internal static readonly LazySchema _SampleRootMotionOffset = new(0x9BA44A139443A5E9);
 
     public ref bool SampleRootMotion
     {
         get
         {
-            if (_SampleRootMotionOffset == -1) _SampleRootMotionOffset = Schema.GetOffset(0x9BA44A139443A5E9);
-            return ref _Handle.AsRef<bool>(_SampleRootMotionOffset);
+            return ref _Handle.AsRef<bool>(_SampleRootMotionOffset.Value);
         }
     }
-    private static nint _AllowLoopingOffset = -1;
+    internal static readonly LazySchema _AllowLoopingOffset = new(0x9BA44A13FEB26D98);
 
     public ref bool AllowLooping
     {
         get
         {
-            if (_AllowLoopingOffset == -1) _AllowLoopingOffset = Schema.GetOffset(0x9BA44A13FEB26D98);
-            return ref _Handle.AsRef<bool>(_AllowLoopingOffset);
+            return ref _Handle.AsRef<bool>(_AllowLoopingOffset.Value);
         }
     }
-    private static nint _DataSlotIdxOffset = -1;
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0x9BA44A13B1C15B68);
 
     public ref short DataSlotIdx
     {
         get
         {
-            if (_DataSlotIdxOffset == -1) _DataSlotIdxOffset = Schema.GetOffset(0x9BA44A13B1C15B68);
-            return ref _Handle.AsRef<short>(_DataSlotIdxOffset);
+            return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
-    private static nint _ResetTimeValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _ResetTimeValueNodeIdxOffset = new(0x9BA44A13698930E1);
 
     public ref short ResetTimeValueNodeIdx
     {
         get
         {
-            if (_ResetTimeValueNodeIdxOffset == -1) _ResetTimeValueNodeIdxOffset = Schema.GetOffset(0x9BA44A13698930E1);
-            return ref _Handle.AsRef<short>(_ResetTimeValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ResetTimeValueNodeIdxOffset.Value);
         }
     }
-    private static nint _GraphEventsOffset = -1;
+    internal static readonly LazySchema _GraphEventsOffset = new(0x9BA44A1314A73162);
     private SchemaUntypedField? _GraphEventsInstance;
 
     public SchemaUntypedField GraphEvents
     {
         get
         {
-            if (_GraphEventsOffset == -1) _GraphEventsOffset = Schema.GetOffset(0x9BA44A1314A73162);
             var instance = _GraphEventsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _GraphEventsOffset);
+            instance.DangerousSetHandle(_Handle + _GraphEventsOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedMultiplierOffset = -1;
+    internal static readonly LazySchema _SpeedMultiplierOffset = new(0x9BA44A135D5B304D);
 
     public ref float SpeedMultiplier
     {
         get
         {
-            if (_SpeedMultiplierOffset == -1) _SpeedMultiplierOffset = Schema.GetOffset(0x9BA44A135D5B304D);
-            return ref _Handle.AsRef<float>(_SpeedMultiplierOffset);
+            return ref _Handle.AsRef<float>(_SpeedMultiplierOffset.Value);
         }
     }
-    private static nint _StartSyncEventOffsetOffset = -1;
+    internal static readonly LazySchema _StartSyncEventOffsetOffset = new(0x9BA44A138A6F2A97);
 
     public ref int StartSyncEventOffset
     {
         get
         {
-            if (_StartSyncEventOffsetOffset == -1) _StartSyncEventOffsetOffset = Schema.GetOffset(0x9BA44A138A6F2A97);
-            return ref _Handle.AsRef<int>(_StartSyncEventOffsetOffset);
+            return ref _Handle.AsRef<int>(_StartSyncEventOffsetOffset.Value);
         }
     }
 

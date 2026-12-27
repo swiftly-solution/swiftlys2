@@ -13,11 +13,11 @@ internal class CPredictionEvent_TeleportImpl : TypedProtobuf<CPredictionEvent_Te
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public QAngle Angles
-    { get => Accessor.GetQAngle("angles"); set => Accessor.SetQAngle("angles", value); }
+    { get => Accessor.GetQAngle(2 /* angles */); set => Accessor.SetQAngle(2 /* angles */, value); }
     public float DropToGroundRange
-    { get => Accessor.GetFloat("drop_to_ground_range"); set => Accessor.SetFloat("drop_to_ground_range", value); }
+    { get => Accessor.GetFloat(3 /* drop_to_ground_range */); set => Accessor.SetFloat(3 /* drop_to_ground_range */, value); }
     public Vector Velocity
-    { get => Accessor.GetVector("velocity"); set => Accessor.SetVector("velocity", value); }
-}
+    { get => Accessor.GetVector(4 /* velocity */); set => Accessor.SetVector(4 /* velocity */, value); }
+}

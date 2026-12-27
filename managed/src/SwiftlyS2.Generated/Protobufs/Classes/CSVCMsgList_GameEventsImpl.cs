@@ -13,5 +13,5 @@ internal class CSVCMsgList_GameEventsImpl : TypedProtobuf<CSVCMsgList_GameEvents
     }
 
     public IProtobufRepeatedFieldSubMessageType<CSVCMsgList_GameEvents_event_t> Events
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsgList_GameEvents_event_t>(Accessor, "events"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsgList_GameEvents_event_t>(Accessor, 1 /* events */); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_OP_SetCPOrientationToDirectionImpl : CParticleFunctionO
 {
     public C_OP_SetCPOrientationToDirectionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputControlPointOffset = -1;
+    internal static readonly LazySchema _InputControlPointOffset = new(0x761C6D886A869E3E);
 
     public ref int InputControlPoint
     {
         get
         {
-            if (_InputControlPointOffset == -1) _InputControlPointOffset = Schema.GetOffset(0x761C6D886A869E3E);
-            return ref _Handle.AsRef<int>(_InputControlPointOffset);
+            return ref _Handle.AsRef<int>(_InputControlPointOffset.Value);
         }
     }
-    private static nint _OutputControlPointOffset = -1;
+    internal static readonly LazySchema _OutputControlPointOffset = new(0x761C6D88266B0FD9);
 
     public ref int OutputControlPoint
     {
         get
         {
-            if (_OutputControlPointOffset == -1) _OutputControlPointOffset = Schema.GetOffset(0x761C6D88266B0FD9);
-            return ref _Handle.AsRef<int>(_OutputControlPointOffset);
+            return ref _Handle.AsRef<int>(_OutputControlPointOffset.Value);
         }
     }
 

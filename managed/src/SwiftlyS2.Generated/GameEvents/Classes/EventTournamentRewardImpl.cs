@@ -18,11 +18,11 @@ internal class EventTournamentRewardImpl : GameEvent<EventTournamentReward>, Eve
     }
 
     public int DefIndex
-    { get => Accessor.GetInt32("defindex"); set => Accessor.SetInt32("defindex", value); }
+    { get => Accessor.GetInt32(0xC0E05D0Cu /* defindex */); set => Accessor.SetInt32(0xC0E05D0Cu /* defindex */, value); }
 
     public int TotalRewards
-    { get => Accessor.GetInt32("totalrewards"); set => Accessor.SetInt32("totalrewards", value); }
+    { get => Accessor.GetInt32(0xF9811D09u /* totalrewards */); set => Accessor.SetInt32(0xF9811D09u /* totalrewards */, value); }
 
     public int AccountID
-    { get => Accessor.GetInt32("accountid"); set => Accessor.SetInt32("accountid", value); }
+    { get => Accessor.GetInt32(0x7F70FE23u /* accountid */); set => Accessor.SetInt32(0x7F70FE23u /* accountid */, value); }
 }

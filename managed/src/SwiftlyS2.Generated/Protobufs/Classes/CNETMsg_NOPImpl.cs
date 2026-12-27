@@ -12,4 +12,4 @@ internal class CNETMsg_NOPImpl : NetMessage<CNETMsg_NOP>, CNETMsg_NOP
     {
     }
 
-}
+}

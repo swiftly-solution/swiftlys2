@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
 {
     public CSoundOpvarSetBoxEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _DistanceInnerMinsOffset = -1;
+    internal static readonly LazySchema _DistanceInnerMinsOffset = new(0xF8CE3A9DC7540883);
 
     public ref Vector DistanceInnerMins
     {
         get
         {
-            if (_DistanceInnerMinsOffset == -1) _DistanceInnerMinsOffset = Schema.GetOffset(0xF8CE3A9DC7540883);
-            return ref _Handle.AsRef<Vector>(_DistanceInnerMinsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceInnerMinsOffset.Value);
         }
     }
-    private static nint _DistanceInnerMaxsOffset = -1;
+    internal static readonly LazySchema _DistanceInnerMaxsOffset = new(0xF8CE3A9D705E7E61);
 
     public ref Vector DistanceInnerMaxs
     {
         get
         {
-            if (_DistanceInnerMaxsOffset == -1) _DistanceInnerMaxsOffset = Schema.GetOffset(0xF8CE3A9D705E7E61);
-            return ref _Handle.AsRef<Vector>(_DistanceInnerMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceInnerMaxsOffset.Value);
         }
     }
-    private static nint _DistanceOuterMinsOffset = -1;
+    internal static readonly LazySchema _DistanceOuterMinsOffset = new(0xF8CE3A9D185EC6F4);
 
     public ref Vector DistanceOuterMins
     {
         get
         {
-            if (_DistanceOuterMinsOffset == -1) _DistanceOuterMinsOffset = Schema.GetOffset(0xF8CE3A9D185EC6F4);
-            return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset.Value);
         }
     }
-    private static nint _DistanceOuterMaxsOffset = -1;
+    internal static readonly LazySchema _DistanceOuterMaxsOffset = new(0xF8CE3A9D99738B36);
 
     public ref Vector DistanceOuterMaxs
     {
         get
         {
-            if (_DistanceOuterMaxsOffset == -1) _DistanceOuterMaxsOffset = Schema.GetOffset(0xF8CE3A9D99738B36);
-            return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset.Value);
         }
     }
-    private static nint _BoxDirectionOffset = -1;
+    internal static readonly LazySchema _BoxDirectionOffset = new(0xF8CE3A9D89616543);
 
     public ref int BoxDirection
     {
         get
         {
-            if (_BoxDirectionOffset == -1) _BoxDirectionOffset = Schema.GetOffset(0xF8CE3A9D89616543);
-            return ref _Handle.AsRef<int>(_BoxDirectionOffset);
+            return ref _Handle.AsRef<int>(_BoxDirectionOffset.Value);
         }
     }
-    private static nint _InnerMinsOffset = -1;
+    internal static readonly LazySchema _InnerMinsOffset = new(0xF8CE3A9D4C5EAC7A);
 
     public ref Vector InnerMins
     {
         get
         {
-            if (_InnerMinsOffset == -1) _InnerMinsOffset = Schema.GetOffset(0xF8CE3A9D4C5EAC7A);
-            return ref _Handle.AsRef<Vector>(_InnerMinsOffset);
+            return ref _Handle.AsRef<Vector>(_InnerMinsOffset.Value);
         }
     }
-    private static nint _InnerMaxsOffset = -1;
+    internal static readonly LazySchema _InnerMaxsOffset = new(0xF8CE3A9DCD68E360);
 
     public ref Vector InnerMaxs
     {
         get
         {
-            if (_InnerMaxsOffset == -1) _InnerMaxsOffset = Schema.GetOffset(0xF8CE3A9DCD68E360);
-            return ref _Handle.AsRef<Vector>(_InnerMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_InnerMaxsOffset.Value);
         }
     }
-    private static nint _OuterMinsOffset = -1;
+    internal static readonly LazySchema _OuterMinsOffset = new(0xF8CE3A9D30928F3D);
 
     public ref Vector OuterMins
     {
         get
         {
-            if (_OuterMinsOffset == -1) _OuterMinsOffset = Schema.GetOffset(0xF8CE3A9D30928F3D);
-            return ref _Handle.AsRef<Vector>(_OuterMinsOffset);
+            return ref _Handle.AsRef<Vector>(_OuterMinsOffset.Value);
         }
     }
-    private static nint _OuterMaxsOffset = -1;
+    internal static readonly LazySchema _OuterMaxsOffset = new(0xF8CE3A9DC9A77947);
 
     public ref Vector OuterMaxs
     {
         get
         {
-            if (_OuterMaxsOffset == -1) _OuterMaxsOffset = Schema.GetOffset(0xF8CE3A9DC9A77947);
-            return ref _Handle.AsRef<Vector>(_OuterMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_OuterMaxsOffset.Value);
         }
     }
 

@@ -13,11 +13,11 @@ internal class CCSUsrMsg_FadeImpl : NetMessage<CCSUsrMsg_Fade>, CCSUsrMsg_Fade
     }
 
     public int Duration
-    { get => Accessor.GetInt32("duration"); set => Accessor.SetInt32("duration", value); }
+    { get => Accessor.GetInt32(1 /* duration */); set => Accessor.SetInt32(1 /* duration */, value); }
     public int HoldTime
-    { get => Accessor.GetInt32("hold_time"); set => Accessor.SetInt32("hold_time", value); }
+    { get => Accessor.GetInt32(2 /* hold_time */); set => Accessor.SetInt32(2 /* hold_time */, value); }
     public int Flags
-    { get => Accessor.GetInt32("flags"); set => Accessor.SetInt32("flags", value); }
+    { get => Accessor.GetInt32(3 /* flags */); set => Accessor.SetInt32(3 /* flags */, value); }
     public Color Clr
-    { get => Accessor.GetColor("clr"); set => Accessor.SetColor("clr", value); }
-}
+    { get => Accessor.GetColor(4 /* clr */); set => Accessor.SetColor(4 /* clr */, value); }
+}

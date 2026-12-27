@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class PointDefinitionWithTimeValues_tImpl : PointDefinition_tIm
 {
     public PointDefinitionWithTimeValues_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeDurationOffset = -1;
+    internal static readonly LazySchema _TimeDurationOffset = new(0xF2BE4F108B84C052);
 
     public ref float TimeDuration
     {
         get
         {
-            if (_TimeDurationOffset == -1) _TimeDurationOffset = Schema.GetOffset(0xF2BE4F108B84C052);
-            return ref _Handle.AsRef<float>(_TimeDurationOffset);
+            return ref _Handle.AsRef<float>(_TimeDurationOffset.Value);
         }
     }
 

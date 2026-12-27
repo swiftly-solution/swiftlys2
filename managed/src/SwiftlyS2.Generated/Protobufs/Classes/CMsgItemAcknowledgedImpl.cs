@@ -13,5 +13,5 @@ internal class CMsgItemAcknowledgedImpl : TypedProtobuf<CMsgItemAcknowledged>, C
     }
 
     public CEconItemPreviewDataBlock Iteminfo
-    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, "iteminfo"), false); }
-}
+    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* iteminfo */), false); }
+}

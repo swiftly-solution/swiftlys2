@@ -18,5 +18,5 @@ internal class EventGamePhaseChangedImpl : GameEvent<EventGamePhaseChanged>, Eve
     }
 
     public short NewPhase
-    { get => (short)Accessor.GetInt32("new_phase"); set => Accessor.SetInt32("new_phase", value); }
+    { get => (short)Accessor.GetInt32(0x40C82982u /* new_phase */); set => Accessor.SetInt32(0x40C82982u /* new_phase */, value); }
 }

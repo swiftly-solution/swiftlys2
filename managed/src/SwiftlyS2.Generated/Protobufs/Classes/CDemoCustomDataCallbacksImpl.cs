@@ -13,5 +13,5 @@ internal class CDemoCustomDataCallbacksImpl : TypedProtobuf<CDemoCustomDataCallb
     }
 
     public IProtobufRepeatedFieldValueType<string> SaveId
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "save_id"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* save_id */); }
+}

@@ -20,9 +20,9 @@ internal class EventServerCvarImpl : GameEvent<EventServerCvar>, EventServerCvar
 
     // cvar name, eg "mp_roundtime"
     public string CVarName
-    { get => Accessor.GetString("cvarname"); set => Accessor.SetString("cvarname", value); }
+    { get => Accessor.GetString(0xA3B2D55Cu /* cvarname */); set => Accessor.SetString(0xA3B2D55Cu /* cvarname */, value); }
 
     // new cvar value
     public string CVarValue
-    { get => Accessor.GetString("cvarvalue"); set => Accessor.SetString("cvarvalue", value); }
+    { get => Accessor.GetString(0xA244C7EFu /* cvarvalue */); set => Accessor.SetString(0xA244C7EFu /* cvarvalue */, value); }
 }

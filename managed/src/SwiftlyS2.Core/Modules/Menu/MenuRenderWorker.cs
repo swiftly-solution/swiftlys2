@@ -6,7 +6,7 @@ namespace SwiftlyS2.Core.Menu;
 
 internal sealed class MenuRenderWorker( ILogger<MenuRenderWorker> logger ) : IDisposable
 {
-    private readonly BlockingCollection<Job> jobs = new();
+    private readonly BlockingCollection<Job> jobs = [];
     private readonly Lock startLock = new();
 
     private Thread? thread;

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,56 +17,51 @@ internal partial class VMixDualCompressorDesc_tImpl : SchemaClass, VMixDualCompr
 {
     public VMixDualCompressorDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RMSTimeMSOffset = -1;
+    internal static readonly LazySchema _RMSTimeMSOffset = new(0x6B9BDFD8FB749526);
 
     public ref float RMSTimeMS
     {
         get
         {
-            if (_RMSTimeMSOffset == -1) _RMSTimeMSOffset = Schema.GetOffset(0x6B9BDFD8FB749526);
-            return ref _Handle.AsRef<float>(_RMSTimeMSOffset);
+            return ref _Handle.AsRef<float>(_RMSTimeMSOffset.Value);
         }
     }
-    private static nint _FldbKneeWidthOffset = -1;
+    internal static readonly LazySchema _FldbKneeWidthOffset = new(0x6B9BDFD835532FF2);
 
     public ref float FldbKneeWidth
     {
         get
         {
-            if (_FldbKneeWidthOffset == -1) _FldbKneeWidthOffset = Schema.GetOffset(0x6B9BDFD835532FF2);
-            return ref _Handle.AsRef<float>(_FldbKneeWidthOffset);
+            return ref _Handle.AsRef<float>(_FldbKneeWidthOffset.Value);
         }
     }
-    private static nint _WetMixOffset = -1;
+    internal static readonly LazySchema _WetMixOffset = new(0x6B9BDFD8D5453C15);
 
     public ref float WetMix
     {
         get
         {
-            if (_WetMixOffset == -1) _WetMixOffset = Schema.GetOffset(0x6B9BDFD8D5453C15);
-            return ref _Handle.AsRef<float>(_WetMixOffset);
+            return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static nint _PeakModeOffset = -1;
+    internal static readonly LazySchema _PeakModeOffset = new(0x6B9BDFD887DF35F9);
 
     public ref bool PeakMode
     {
         get
         {
-            if (_PeakModeOffset == -1) _PeakModeOffset = Schema.GetOffset(0x6B9BDFD887DF35F9);
-            return ref _Handle.AsRef<bool>(_PeakModeOffset);
+            return ref _Handle.AsRef<bool>(_PeakModeOffset.Value);
         }
     }
-    private static nint _BandDescOffset = -1;
+    internal static readonly LazySchema _BandDescOffset = new(0x6B9BDFD804203F47);
     private VMixDynamicsBand_tImpl? _BandDescInstance;
 
     public VMixDynamicsBand_t BandDesc
     {
         get
         {
-            if (_BandDescOffset == -1) _BandDescOffset = Schema.GetOffset(0x6B9BDFD804203F47);
             var instance = _BandDescInstance ??= new VMixDynamicsBand_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BandDescOffset);
+            instance.DangerousSetHandle(_Handle + _BandDescOffset.Value);
             return instance;
         }
     }

@@ -13,9 +13,9 @@ internal class CSOPartyInviteImpl : TypedProtobuf<CSOPartyInvite>, CSOPartyInvit
     }
 
     public ulong GroupId
-    { get => Accessor.GetUInt64("group_id"); set => Accessor.SetUInt64("group_id", value); }
+    { get => Accessor.GetUInt64(1 /* group_id */); set => Accessor.SetUInt64(1 /* group_id */, value); }
     public ulong SenderId
-    { get => Accessor.GetUInt64("sender_id"); set => Accessor.SetUInt64("sender_id", value); }
+    { get => Accessor.GetUInt64(2 /* sender_id */); set => Accessor.SetUInt64(2 /* sender_id */, value); }
     public string SenderName
-    { get => Accessor.GetString("sender_name"); set => Accessor.SetString("sender_name", value); }
-}
+    { get => Accessor.GetString(3 /* sender_name */); set => Accessor.SetString(3 /* sender_name */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,39 @@ internal partial class CVMixOscProcessorDescImpl : CVMixBaseProcessorDescImpl, C
 {
     public CVMixOscProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    internal static readonly LazySchema _DescOffset = new(0x18D0F65A27917BC0);
     private VMixOscDesc_tImpl? _DescInstance;
 
     public VMixOscDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x18D0F65A27917BC0);
             var instance = _DescInstance ??= new VMixOscDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamFrequencyOffset = -1;
+    internal static readonly LazySchema _ParamFrequencyOffset = new(0x18D0F65A8137D364);
     private CVMixParameterFloatImpl? _ParamFrequencyInstance;
 
     public CVMixParameterFloat ParamFrequency
     {
         get
         {
-            if (_ParamFrequencyOffset == -1) _ParamFrequencyOffset = Schema.GetOffset(0x18D0F65A8137D364);
             var instance = _ParamFrequencyInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamFrequencyOffset);
+            instance.DangerousSetHandle(_Handle + _ParamFrequencyOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamPhaseOffset = -1;
+    internal static readonly LazySchema _ParamPhaseOffset = new(0x18D0F65AB832FE39);
     private CVMixParameterFloatImpl? _ParamPhaseInstance;
 
     public CVMixParameterFloat ParamPhase
     {
         get
         {
-            if (_ParamPhaseOffset == -1) _ParamPhaseOffset = Schema.GetOffset(0x18D0F65AB832FE39);
             var instance = _ParamPhaseInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamPhaseOffset);
+            instance.DangerousSetHandle(_Handle + _ParamPhaseOffset.Value);
             return instance;
         }
     }

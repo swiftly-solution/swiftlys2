@@ -13,17 +13,17 @@ internal class CMsgGCCStrike15_v2_Party_SearchResults_EntryImpl : TypedProtobuf<
     }
 
     public uint Id
-    { get => Accessor.GetUInt32("id"); set => Accessor.SetUInt32("id", value); }
+    { get => Accessor.GetUInt32(1 /* id */); set => Accessor.SetUInt32(1 /* id */, value); }
     public uint Grp
-    { get => Accessor.GetUInt32("grp"); set => Accessor.SetUInt32("grp", value); }
+    { get => Accessor.GetUInt32(2 /* grp */); set => Accessor.SetUInt32(2 /* grp */, value); }
     public uint GameType
-    { get => Accessor.GetUInt32("game_type"); set => Accessor.SetUInt32("game_type", value); }
+    { get => Accessor.GetUInt32(3 /* game_type */); set => Accessor.SetUInt32(3 /* game_type */, value); }
     public uint Apr
-    { get => Accessor.GetUInt32("apr"); set => Accessor.SetUInt32("apr", value); }
+    { get => Accessor.GetUInt32(4 /* apr */); set => Accessor.SetUInt32(4 /* apr */, value); }
     public uint Ark
-    { get => Accessor.GetUInt32("ark"); set => Accessor.SetUInt32("ark", value); }
+    { get => Accessor.GetUInt32(5 /* ark */); set => Accessor.SetUInt32(5 /* ark */, value); }
     public uint Loc
-    { get => Accessor.GetUInt32("loc"); set => Accessor.SetUInt32("loc", value); }
+    { get => Accessor.GetUInt32(6 /* loc */); set => Accessor.SetUInt32(6 /* loc */, value); }
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
-}
+    { get => Accessor.GetUInt32(7 /* accountid */); set => Accessor.SetUInt32(7 /* accountid */, value); }
+}

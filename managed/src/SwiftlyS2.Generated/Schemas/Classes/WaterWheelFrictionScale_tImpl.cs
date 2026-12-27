@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class WaterWheelFrictionScale_tImpl : SchemaClass, WaterWheelFr
 {
     public WaterWheelFrictionScale_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FractionOfWheelSubmergedOffset = -1;
+    internal static readonly LazySchema _FractionOfWheelSubmergedOffset = new(0x79315E8EF2D4C09B);
 
     public ref float FractionOfWheelSubmerged
     {
         get
         {
-            if (_FractionOfWheelSubmergedOffset == -1) _FractionOfWheelSubmergedOffset = Schema.GetOffset(0x79315E8EF2D4C09B);
-            return ref _Handle.AsRef<float>(_FractionOfWheelSubmergedOffset);
+            return ref _Handle.AsRef<float>(_FractionOfWheelSubmergedOffset.Value);
         }
     }
-    private static nint _FrictionScaleOffset = -1;
+    internal static readonly LazySchema _FrictionScaleOffset = new(0x79315E8ECB7D1875);
 
     public ref float FrictionScale
     {
         get
         {
-            if (_FrictionScaleOffset == -1) _FrictionScaleOffset = Schema.GetOffset(0x79315E8ECB7D1875);
-            return ref _Handle.AsRef<float>(_FrictionScaleOffset);
+            return ref _Handle.AsRef<float>(_FrictionScaleOffset.Value);
         }
     }
 

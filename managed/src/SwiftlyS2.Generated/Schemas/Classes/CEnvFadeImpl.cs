@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CEnvFadeImpl : CLogicalEntityImpl, CEnvFade
 {
     public CEnvFadeImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeColorOffset = -1;
+    internal static readonly LazySchema _FadeColorOffset = new(0xEFBFC063C1517BF2);
 
     public ref Color FadeColor
     {
         get
         {
-            if (_FadeColorOffset == -1) _FadeColorOffset = Schema.GetOffset(0xEFBFC063C1517BF2);
-            return ref _Handle.AsRef<Color>(_FadeColorOffset);
+            return ref _Handle.AsRef<Color>(_FadeColorOffset.Value);
         }
     }
-    private static nint _DurationOffset = -1;
+    internal static readonly LazySchema _DurationOffset = new(0xEFBFC0639879A98D);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0xEFBFC0639879A98D);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static nint _HoldDurationOffset = -1;
+    internal static readonly LazySchema _HoldDurationOffset = new(0xEFBFC0631D577A68);
 
     public ref float HoldDuration
     {
         get
         {
-            if (_HoldDurationOffset == -1) _HoldDurationOffset = Schema.GetOffset(0xEFBFC0631D577A68);
-            return ref _Handle.AsRef<float>(_HoldDurationOffset);
+            return ref _Handle.AsRef<float>(_HoldDurationOffset.Value);
         }
     }
-    private static nint _OnBeginFadeOffset = -1;
+    internal static readonly LazySchema _OnBeginFadeOffset = new(0xEFBFC0633308BA63);
 
     public ref CEntityIOOutput OnBeginFade
     {
         get
         {
-            if (_OnBeginFadeOffset == -1) _OnBeginFadeOffset = Schema.GetOffset(0xEFBFC0633308BA63);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBeginFadeOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBeginFadeOffset.Value);
         }
     }
 

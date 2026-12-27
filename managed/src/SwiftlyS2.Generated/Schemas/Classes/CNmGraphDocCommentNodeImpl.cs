@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CNmGraphDocCommentNodeImpl : CNmGraphDocNodeImpl, CNmGrap
 {
     public CNmGraphDocCommentNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SizeOffset = -1;
+    internal static readonly LazySchema _SizeOffset = new(0x1961982EE3F672FC);
 
     public ref Vector2D Size
     {
         get
         {
-            if (_SizeOffset == -1) _SizeOffset = Schema.GetOffset(0x1961982EE3F672FC);
-            return ref _Handle.AsRef<Vector2D>(_SizeOffset);
+            return ref _Handle.AsRef<Vector2D>(_SizeOffset.Value);
         }
     }
-    private static nint _CommentOffset = -1;
+    internal static readonly LazySchema _CommentOffset = new(0x1961982E3F52117E);
 
     public string Comment
     {
         get
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0x1961982E3F52117E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset.Value));
         }
         set
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0x1961982E3F52117E);
-            Schema.SetCUtlString(_Handle, _CommentOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static nint _NodeColorOffset = -1;
+    internal static readonly LazySchema _NodeColorOffset = new(0x1961982ED74C1AA0);
 
     public ref Color NodeColor
     {
         get
         {
-            if (_NodeColorOffset == -1) _NodeColorOffset = Schema.GetOffset(0x1961982ED74C1AA0);
-            return ref _Handle.AsRef<Color>(_NodeColorOffset);
+            return ref _Handle.AsRef<Color>(_NodeColorOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CEconWearableImpl : CEconEntityImpl, CEconWearable
 {
     public CEconWearableImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceSkinOffset = -1;
+    internal static readonly LazySchema _ForceSkinOffset = new(0x491C03F4E5817B39);
 
     public ref int ForceSkin
     {
         get
         {
-            if (_ForceSkinOffset == -1) _ForceSkinOffset = Schema.GetOffset(0x491C03F4E5817B39);
-            return ref _Handle.AsRef<int>(_ForceSkinOffset);
+            return ref _Handle.AsRef<int>(_ForceSkinOffset.Value);
         }
     }
-    private static nint _AlwaysAllowOffset = -1;
+    internal static readonly LazySchema _AlwaysAllowOffset = new(0x491C03F4AD06B805);
 
     public ref bool AlwaysAllow
     {
         get
         {
-            if (_AlwaysAllowOffset == -1) _AlwaysAllowOffset = Schema.GetOffset(0x491C03F4AD06B805);
-            return ref _Handle.AsRef<bool>(_AlwaysAllowOffset);
+            return ref _Handle.AsRef<bool>(_AlwaysAllowOffset.Value);
         }
     }
 

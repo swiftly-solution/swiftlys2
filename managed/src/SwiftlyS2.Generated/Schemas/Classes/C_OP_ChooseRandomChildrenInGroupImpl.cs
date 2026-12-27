@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class C_OP_ChooseRandomChildrenInGroupImpl : CParticleFunctionP
 {
     public C_OP_ChooseRandomChildrenInGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildGroupIDOffset = -1;
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0xF79CD816E3F3C965);
 
     public ref int ChildGroupID
     {
         get
         {
-            if (_ChildGroupIDOffset == -1) _ChildGroupIDOffset = Schema.GetOffset(0xF79CD816E3F3C965);
-            return ref _Handle.AsRef<int>(_ChildGroupIDOffset);
+            return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static nint _NumberOfChildrenOffset = -1;
+    internal static readonly LazySchema _NumberOfChildrenOffset = new(0xF79CD8160275D868);
     private CParticleCollectionFloatInputImpl? _NumberOfChildrenInstance;
 
     public CParticleCollectionFloatInput NumberOfChildren
     {
         get
         {
-            if (_NumberOfChildrenOffset == -1) _NumberOfChildrenOffset = Schema.GetOffset(0xF79CD8160275D868);
             var instance = _NumberOfChildrenInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _NumberOfChildrenOffset);
+            instance.DangerousSetHandle(_Handle + _NumberOfChildrenOffset.Value);
             return instance;
         }
     }

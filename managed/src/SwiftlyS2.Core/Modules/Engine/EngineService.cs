@@ -44,7 +44,7 @@ internal class EngineService : IEngineService
 
     public Task ExecuteCommandAsync( string command )
     {
-        return SchedulerManager.QueueOrNow(() => ExecuteCommand(command));
+        return SchedulerManager.QueueOrNow((self: this, command), static s => s.self.ExecuteCommand(s.command));
     }
 
     public bool IsMapValid( string map )
@@ -84,6 +84,7 @@ internal class EngineService : IEngineService
         CBaseEntity? entity = null
     )
     {
-        return SchedulerManager.QueueOrNow(() => DispatchParticleEffect(particleName, attachmentType, attachmentPoint, attachmentName, filter, resetAllParticlesOnEntity, splitScreenSlot, entity));
+        return SchedulerManager.QueueOrNow((self: this, particleName, attachmentType, attachmentPoint, attachmentName, filter, resetAllParticlesOnEntity, splitScreenSlot, entity),
+            static s => s.self.DispatchParticleEffect(s.particleName, s.attachmentType, s.attachmentPoint, s.attachmentName, s.filter, s.resetAllParticlesOnEntity, s.splitScreenSlot, s.entity));
     }
 }

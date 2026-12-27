@@ -13,7 +13,7 @@ internal class CMsgSerializedSOCache_Cache_VersionImpl : TypedProtobuf<CMsgSeria
     }
 
     public uint Service
-    { get => Accessor.GetUInt32("service"); set => Accessor.SetUInt32("service", value); }
+    { get => Accessor.GetUInt32(1 /* service */); set => Accessor.SetUInt32(1 /* service */, value); }
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
-}
+    { get => Accessor.GetUInt64(2 /* version */); set => Accessor.SetUInt64(2 /* version */, value); }
+}

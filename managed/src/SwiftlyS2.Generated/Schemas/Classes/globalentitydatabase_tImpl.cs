@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class globalentitydatabase_tImpl : SchemaClass, globalentitydat
 {
     public globalentitydatabase_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ListOffset = -1;
+    internal static readonly LazySchema _ListOffset = new(0x89D6E31BCAD81C21);
 
     public ref CUtlVector<globalentity_t> List
     {
         get
         {
-            if (_ListOffset == -1) _ListOffset = Schema.GetOffset(0x89D6E31BCAD81C21);
-            return ref _Handle.AsRef<CUtlVector<globalentity_t>>(_ListOffset);
+            return ref _Handle.AsRef<CUtlVector<globalentity_t>>(_ListOffset.Value);
         }
     }
 

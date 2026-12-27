@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class FeNodeStrayBox_tImpl : SchemaClass, FeNodeStrayBox_t
 {
     public FeNodeStrayBox_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    internal static readonly LazySchema _MinOffset = new(0x6809134DFBEAA903);
 
     public ref Vector Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x6809134DFBEAA903);
-            return ref _Handle.AsRef<Vector>(_MinOffset);
+            return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x6809134DB8D52E48);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x6809134DB8D52E48);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    internal static readonly LazySchema _MaxOffset = new(0x6809134DF1FE20FD);
 
     public ref Vector Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x6809134DF1FE20FD);
-            return ref _Handle.AsRef<Vector>(_MaxOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static nint _NodeOffset = -1;
+    internal static readonly LazySchema _NodeOffset = new(0x6809134DCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0x6809134DCD6694B9);
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x6809134DCD6694B9, 2, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntityFakeScriptThinkFunc()
     {
-        CBaseEntityFakeScriptThinkFuncHookGuid = CBaseEntityFakeScriptThinkFuncGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityFakeScriptThinkFuncPipeline(a1, () => next()(a1)));
+        CBaseEntityFakeScriptThinkFuncHookGuid = CBaseEntityFakeScriptThinkFuncGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityFakeScriptThinkFuncPipeline(a1, next));
         return CBaseEntityFakeScriptThinkFuncHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntityFakeScriptThinkFuncPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntityFakeScriptThinkFuncPipeline(nint a1, Func<CBaseEntityFakeScriptThinkFuncDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseEntity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseEntity ?? Helper.AsSchema<CBaseEntity>(a1);
 
             var preCtx = new CBaseEntityFakeScriptThinkFuncPreContext { SchemaObject = schemaObject };
             InvokeCBaseEntityFakeScriptThinkFuncPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntityFakeScriptThinkFuncPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntityFakeScriptThinkFuncPost(ref postCtx);

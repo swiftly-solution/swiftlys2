@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class VMixEnvelopeDesc_tImpl : SchemaClass, VMixEnvelopeDesc_t
 {
     public VMixEnvelopeDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AttackTimeMSOffset = -1;
+    internal static readonly LazySchema _AttackTimeMSOffset = new(0xEF93602BD4A28216);
 
     public ref float AttackTimeMS
     {
         get
         {
-            if (_AttackTimeMSOffset == -1) _AttackTimeMSOffset = Schema.GetOffset(0xEF93602BD4A28216);
-            return ref _Handle.AsRef<float>(_AttackTimeMSOffset);
+            return ref _Handle.AsRef<float>(_AttackTimeMSOffset.Value);
         }
     }
-    private static nint _HoldTimeMSOffset = -1;
+    internal static readonly LazySchema _HoldTimeMSOffset = new(0xEF93602B028BA44F);
 
     public ref float HoldTimeMS
     {
         get
         {
-            if (_HoldTimeMSOffset == -1) _HoldTimeMSOffset = Schema.GetOffset(0xEF93602B028BA44F);
-            return ref _Handle.AsRef<float>(_HoldTimeMSOffset);
+            return ref _Handle.AsRef<float>(_HoldTimeMSOffset.Value);
         }
     }
-    private static nint _ReleaseTimeMSOffset = -1;
+    internal static readonly LazySchema _ReleaseTimeMSOffset = new(0xEF93602BEBB62791);
 
     public ref float ReleaseTimeMS
     {
         get
         {
-            if (_ReleaseTimeMSOffset == -1) _ReleaseTimeMSOffset = Schema.GetOffset(0xEF93602BEBB62791);
-            return ref _Handle.AsRef<float>(_ReleaseTimeMSOffset);
+            return ref _Handle.AsRef<float>(_ReleaseTimeMSOffset.Value);
         }
     }
 

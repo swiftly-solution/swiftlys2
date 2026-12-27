@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_GC2ServerReservationUpdateImpl : TypedProtobuf
     }
 
     public uint ViewersExternalTotal
-    { get => Accessor.GetUInt32("viewers_external_total"); set => Accessor.SetUInt32("viewers_external_total", value); }
+    { get => Accessor.GetUInt32(1 /* viewers_external_total */); set => Accessor.SetUInt32(1 /* viewers_external_total */, value); }
     public uint ViewersExternalSteam
-    { get => Accessor.GetUInt32("viewers_external_steam"); set => Accessor.SetUInt32("viewers_external_steam", value); }
-}
+    { get => Accessor.GetUInt32(2 /* viewers_external_steam */); set => Accessor.SetUInt32(2 /* viewers_external_steam */, value); }
+}

@@ -129,6 +129,9 @@ internal static class GameEventDispatcher
                 case HookResult.CancelOriginal:
                     cancelOriginal = true;
                     break;
+                case HookResult.Continue:
+                default:
+                    break;
             }
         }
 

@@ -13,7 +13,7 @@ internal class CCSUsrMsg_CustomHudClickedImpl : NetMessage<CCSUsrMsg_CustomHudCl
     }
 
     public uint CustomHudLayout
-    { get => Accessor.GetUInt32("custom_hud_layout"); set => Accessor.SetUInt32("custom_hud_layout", value); }
+    { get => Accessor.GetUInt32(1 /* custom_hud_layout */); set => Accessor.SetUInt32(1 /* custom_hud_layout */, value); }
     public string ButtonId
-    { get => Accessor.GetString("button_id"); set => Accessor.SetString("button_id", value); }
-}
+    { get => Accessor.GetString(2 /* button_id */); set => Accessor.SetString(2 /* button_id */, value); }
+}

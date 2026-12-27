@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,107 +17,97 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
 {
     public CEntityFlameImpl(nint handle) : base(handle) { }
 
-    private static nint _EntAttachedOffset = -1;
+    internal static readonly LazySchema _EntAttachedOffset = new(0x386F199409F89DF0);
 
     public ref CHandle<CBaseEntity> EntAttached
     {
         get
         {
-            if (_EntAttachedOffset == -1) _EntAttachedOffset = Schema.GetOffset(0x386F199409F89DF0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntAttachedOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntAttachedOffset.Value);
         }
     }
-    private static nint _CheapEffectOffset = -1;
+    internal static readonly LazySchema _CheapEffectOffset = new(0x386F1994DF421B51);
 
     public ref bool CheapEffect
     {
         get
         {
-            if (_CheapEffectOffset == -1) _CheapEffectOffset = Schema.GetOffset(0x386F1994DF421B51);
-            return ref _Handle.AsRef<bool>(_CheapEffectOffset);
+            return ref _Handle.AsRef<bool>(_CheapEffectOffset.Value);
         }
     }
-    private static nint _SizeOffset = -1;
+    internal static readonly LazySchema _SizeOffset = new(0x386F19944CF0EBC6);
 
     public ref float Size
     {
         get
         {
-            if (_SizeOffset == -1) _SizeOffset = Schema.GetOffset(0x386F19944CF0EBC6);
-            return ref _Handle.AsRef<float>(_SizeOffset);
+            return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static nint _UseHitboxesOffset = -1;
+    internal static readonly LazySchema _UseHitboxesOffset = new(0x386F19948C5BFEBE);
 
     public ref bool UseHitboxes
     {
         get
         {
-            if (_UseHitboxesOffset == -1) _UseHitboxesOffset = Schema.GetOffset(0x386F19948C5BFEBE);
-            return ref _Handle.AsRef<bool>(_UseHitboxesOffset);
+            return ref _Handle.AsRef<bool>(_UseHitboxesOffset.Value);
         }
     }
-    private static nint _NumHitboxFiresOffset = -1;
+    internal static readonly LazySchema _NumHitboxFiresOffset = new(0x386F199457E3580B);
 
     public ref int NumHitboxFires
     {
         get
         {
-            if (_NumHitboxFiresOffset == -1) _NumHitboxFiresOffset = Schema.GetOffset(0x386F199457E3580B);
-            return ref _Handle.AsRef<int>(_NumHitboxFiresOffset);
+            return ref _Handle.AsRef<int>(_NumHitboxFiresOffset.Value);
         }
     }
-    private static nint _HitboxFireScaleOffset = -1;
+    internal static readonly LazySchema _HitboxFireScaleOffset = new(0x386F19942AD17519);
 
     public ref float HitboxFireScale
     {
         get
         {
-            if (_HitboxFireScaleOffset == -1) _HitboxFireScaleOffset = Schema.GetOffset(0x386F19942AD17519);
-            return ref _Handle.AsRef<float>(_HitboxFireScaleOffset);
+            return ref _Handle.AsRef<float>(_HitboxFireScaleOffset.Value);
         }
     }
-    private static nint _LifetimeOffset = -1;
+    internal static readonly LazySchema _LifetimeOffset = new(0x386F199439B35564);
     private GameTime_tImpl? _LifetimeInstance;
 
     public GameTime_t Lifetime
     {
         get
         {
-            if (_LifetimeOffset == -1) _LifetimeOffset = Schema.GetOffset(0x386F199439B35564);
             var instance = _LifetimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LifetimeOffset);
+            instance.DangerousSetHandle(_Handle + _LifetimeOffset.Value);
             return instance;
         }
     }
-    private static nint _AttackerOffset = -1;
+    internal static readonly LazySchema _AttackerOffset = new(0x386F199468573D54);
 
     public ref CHandle<CBaseEntity> Attacker
     {
         get
         {
-            if (_AttackerOffset == -1) _AttackerOffset = Schema.GetOffset(0x386F199468573D54);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttackerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttackerOffset.Value);
         }
     }
-    private static nint _DirectDamagePerSecondOffset = -1;
+    internal static readonly LazySchema _DirectDamagePerSecondOffset = new(0x386F199482A435AE);
 
     public ref float DirectDamagePerSecond
     {
         get
         {
-            if (_DirectDamagePerSecondOffset == -1) _DirectDamagePerSecondOffset = Schema.GetOffset(0x386F199482A435AE);
-            return ref _Handle.AsRef<float>(_DirectDamagePerSecondOffset);
+            return ref _Handle.AsRef<float>(_DirectDamagePerSecondOffset.Value);
         }
     }
-    private static nint _CustomDamageTypeOffset = -1;
+    internal static readonly LazySchema _CustomDamageTypeOffset = new(0x386F1994E0A58F6E);
 
     public ref int CustomDamageType
     {
         get
         {
-            if (_CustomDamageTypeOffset == -1) _CustomDamageTypeOffset = Schema.GetOffset(0x386F1994E0A58F6E);
-            return ref _Handle.AsRef<int>(_CustomDamageTypeOffset);
+            return ref _Handle.AsRef<int>(_CustomDamageTypeOffset.Value);
         }
     }
 

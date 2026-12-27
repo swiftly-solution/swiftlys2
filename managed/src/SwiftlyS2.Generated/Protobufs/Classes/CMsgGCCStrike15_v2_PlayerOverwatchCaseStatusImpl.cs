@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_PlayerOverwatchCaseStatusImpl : TypedProtobuf<
     }
 
     public ulong Caseid
-    { get => Accessor.GetUInt64("caseid"); set => Accessor.SetUInt64("caseid", value); }
+    { get => Accessor.GetUInt64(1 /* caseid */); set => Accessor.SetUInt64(1 /* caseid */, value); }
     public uint Statusid
-    { get => Accessor.GetUInt32("statusid"); set => Accessor.SetUInt32("statusid", value); }
-}
+    { get => Accessor.GetUInt32(2 /* statusid */); set => Accessor.SetUInt32(2 /* statusid */, value); }
+}

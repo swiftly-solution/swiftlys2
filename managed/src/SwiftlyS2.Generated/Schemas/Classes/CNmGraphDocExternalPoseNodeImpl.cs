@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocExternalPoseNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocExternalPoseNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ShouldSampleRootMotionOffset = -1;
+    internal static readonly LazySchema _ShouldSampleRootMotionOffset = new(0xAAD2AEE352E61F0A);
 
     public ref bool ShouldSampleRootMotion
     {
         get
         {
-            if (_ShouldSampleRootMotionOffset == -1) _ShouldSampleRootMotionOffset = Schema.GetOffset(0xAAD2AEE352E61F0A);
-            return ref _Handle.AsRef<bool>(_ShouldSampleRootMotionOffset);
+            return ref _Handle.AsRef<bool>(_ShouldSampleRootMotionOffset.Value);
         }
     }
 

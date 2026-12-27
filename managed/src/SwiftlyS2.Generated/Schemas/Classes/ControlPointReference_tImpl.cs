@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class ControlPointReference_tImpl : SchemaClass, ControlPointRe
 {
     public ControlPointReference_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNameStringOffset = -1;
+    internal static readonly LazySchema _ControlPointNameStringOffset = new(0x83CD020625F4E2B6);
 
     public ref int ControlPointNameString
     {
         get
         {
-            if (_ControlPointNameStringOffset == -1) _ControlPointNameStringOffset = Schema.GetOffset(0x83CD020625F4E2B6);
-            return ref _Handle.AsRef<int>(_ControlPointNameStringOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNameStringOffset.Value);
         }
     }
-    private static nint _OffsetFromControlPointOffset = -1;
+    internal static readonly LazySchema _OffsetFromControlPointOffset = new(0x83CD0206C9E39FFF);
 
     public ref Vector OffsetFromControlPoint
     {
         get
         {
-            if (_OffsetFromControlPointOffset == -1) _OffsetFromControlPointOffset = Schema.GetOffset(0x83CD0206C9E39FFF);
-            return ref _Handle.AsRef<Vector>(_OffsetFromControlPointOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetFromControlPointOffset.Value);
         }
     }
-    private static nint _OffsetInLocalSpaceOffset = -1;
+    internal static readonly LazySchema _OffsetInLocalSpaceOffset = new(0x83CD02064ADEF5FE);
 
     public ref bool OffsetInLocalSpace
     {
         get
         {
-            if (_OffsetInLocalSpaceOffset == -1) _OffsetInLocalSpaceOffset = Schema.GetOffset(0x83CD02064ADEF5FE);
-            return ref _Handle.AsRef<bool>(_OffsetInLocalSpaceOffset);
+            return ref _Handle.AsRef<bool>(_OffsetInLocalSpaceOffset.Value);
         }
     }
 

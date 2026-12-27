@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_SetOverrideTextureImpl : TypedProtobuf<C
     }
 
     public string TextureName
-    { get => Accessor.GetString("texture_name"); set => Accessor.SetString("texture_name", value); }
-}
+    { get => Accessor.GetString(1 /* texture_name */); set => Accessor.SetString(1 /* texture_name */, value); }
+}

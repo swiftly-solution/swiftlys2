@@ -13,7 +13,7 @@ internal class CSVCMsg_PrefetchImpl : NetMessage<CSVCMsg_Prefetch>, CSVCMsg_Pref
     }
 
     public int SoundIndex
-    { get => Accessor.GetInt32("sound_index"); set => Accessor.SetInt32("sound_index", value); }
+    { get => Accessor.GetInt32(1 /* sound_index */); set => Accessor.SetInt32(1 /* sound_index */, value); }
     public PrefetchType ResourceType
-    { get => (PrefetchType)Accessor.GetInt32("resource_type"); set => Accessor.SetInt32("resource_type", (int)value); }
-}
+    { get => (PrefetchType)Accessor.GetInt32(2 /* resource_type */); set => Accessor.SetInt32(2 /* resource_type */, (int)value); }
+}

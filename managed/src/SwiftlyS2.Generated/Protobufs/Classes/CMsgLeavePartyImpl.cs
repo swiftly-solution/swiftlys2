@@ -12,4 +12,4 @@ internal class CMsgLeavePartyImpl : TypedProtobuf<CMsgLeaveParty>, CMsgLeavePart
     {
     }
 
-}
+}

@@ -18,26 +18,26 @@ internal class EventPlayerAvengedTeammateImpl : GameEvent<EventPlayerAvengedTeam
     }
 
     public CCSPlayerController AvengerIdController
-    { get => Accessor.GetPlayerController("avenger_id"); }
+    { get => Accessor.GetPlayerController(0x65B321F1u /* avenger_id */); }
 
     public CCSPlayerPawn AvengerIdPawn
-    { get => Accessor.GetPlayerPawn("avenger_id"); }
+    { get => Accessor.GetPlayerPawn(0x65B321F1u /* avenger_id */); }
 
     public IPlayer? AvengerIdPlayer
-    { get => Accessor.GetPlayer("avenger_id"); }
+    { get => Accessor.GetPlayer(0x65B321F1u /* avenger_id */); }
 
     public int AvengerId
-    { get => Accessor.GetInt32("avenger_id"); set => Accessor.SetInt32("avenger_id", value); }
+    { get => Accessor.GetInt32(0x65B321F1u /* avenger_id */); set => Accessor.SetInt32(0x65B321F1u /* avenger_id */, value); }
 
     public CCSPlayerController AvengedPlayerIdController
-    { get => Accessor.GetPlayerController("avenged_player_id"); }
+    { get => Accessor.GetPlayerController(0xD95CFA15u /* avenged_player_id */); }
 
     public CCSPlayerPawn AvengedPlayerIdPawn
-    { get => Accessor.GetPlayerPawn("avenged_player_id"); }
+    { get => Accessor.GetPlayerPawn(0xD95CFA15u /* avenged_player_id */); }
 
     public IPlayer? AvengedPlayerIdPlayer
-    { get => Accessor.GetPlayer("avenged_player_id"); }
+    { get => Accessor.GetPlayer(0xD95CFA15u /* avenged_player_id */); }
 
     public int AvengedPlayerId
-    { get => Accessor.GetInt32("avenged_player_id"); set => Accessor.SetInt32("avenged_player_id", value); }
+    { get => Accessor.GetInt32(0xD95CFA15u /* avenged_player_id */); set => Accessor.SetInt32(0xD95CFA15u /* avenged_player_id */, value); }
 }

@@ -19,20 +19,20 @@ internal class EventBombBegindefuseImpl : GameEvent<EventBombBegindefuse>, Event
 
     // player who is defusing
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // player who is defusing
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // player who is defusing
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // player who is defusing
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public bool HasKit
-    { get => Accessor.GetBool("haskit"); set => Accessor.SetBool("haskit", value); }
+    { get => Accessor.GetBool(0xC8B9D834u /* haskit */); set => Accessor.SetBool(0xC8B9D834u /* haskit */, value); }
 }

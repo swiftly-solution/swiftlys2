@@ -12,4 +12,4 @@ internal class CMsgServerAvailableImpl : TypedProtobuf<CMsgServerAvailable>, CMs
     {
     }
 
-}
+}

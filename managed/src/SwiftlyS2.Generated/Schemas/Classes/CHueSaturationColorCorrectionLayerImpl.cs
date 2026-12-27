@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,214 +17,193 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
 {
     public CHueSaturationColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _HueMasterOffset = -1;
+    internal static readonly LazySchema _HueMasterOffset = new(0xB4F61654B9C01C1B);
 
     public ref int HueMaster
     {
         get
         {
-            if (_HueMasterOffset == -1) _HueMasterOffset = Schema.GetOffset(0xB4F61654B9C01C1B);
-            return ref _Handle.AsRef<int>(_HueMasterOffset);
+            return ref _Handle.AsRef<int>(_HueMasterOffset.Value);
         }
     }
-    private static nint _HueRedOffset = -1;
+    internal static readonly LazySchema _HueRedOffset = new(0xB4F61654E2992224);
 
     public ref int HueRed
     {
         get
         {
-            if (_HueRedOffset == -1) _HueRedOffset = Schema.GetOffset(0xB4F61654E2992224);
-            return ref _Handle.AsRef<int>(_HueRedOffset);
+            return ref _Handle.AsRef<int>(_HueRedOffset.Value);
         }
     }
-    private static nint _HueYellowOffset = -1;
+    internal static readonly LazySchema _HueYellowOffset = new(0xB4F61654E1396D21);
 
     public ref int HueYellow
     {
         get
         {
-            if (_HueYellowOffset == -1) _HueYellowOffset = Schema.GetOffset(0xB4F61654E1396D21);
-            return ref _Handle.AsRef<int>(_HueYellowOffset);
+            return ref _Handle.AsRef<int>(_HueYellowOffset.Value);
         }
     }
-    private static nint _HueGreenOffset = -1;
+    internal static readonly LazySchema _HueGreenOffset = new(0xB4F61654793FF554);
 
     public ref int HueGreen
     {
         get
         {
-            if (_HueGreenOffset == -1) _HueGreenOffset = Schema.GetOffset(0xB4F61654793FF554);
-            return ref _Handle.AsRef<int>(_HueGreenOffset);
+            return ref _Handle.AsRef<int>(_HueGreenOffset.Value);
         }
     }
-    private static nint _HueCyanOffset = -1;
+    internal static readonly LazySchema _HueCyanOffset = new(0xB4F6165407B73292);
 
     public ref int HueCyan
     {
         get
         {
-            if (_HueCyanOffset == -1) _HueCyanOffset = Schema.GetOffset(0xB4F6165407B73292);
-            return ref _Handle.AsRef<int>(_HueCyanOffset);
+            return ref _Handle.AsRef<int>(_HueCyanOffset.Value);
         }
     }
-    private static nint _HueBlueOffset = -1;
+    internal static readonly LazySchema _HueBlueOffset = new(0xB4F6165437B58775);
 
     public ref int HueBlue
     {
         get
         {
-            if (_HueBlueOffset == -1) _HueBlueOffset = Schema.GetOffset(0xB4F6165437B58775);
-            return ref _Handle.AsRef<int>(_HueBlueOffset);
+            return ref _Handle.AsRef<int>(_HueBlueOffset.Value);
         }
     }
-    private static nint _HueMagentaOffset = -1;
+    internal static readonly LazySchema _HueMagentaOffset = new(0xB4F61654D06C8F70);
 
     public ref int HueMagenta
     {
         get
         {
-            if (_HueMagentaOffset == -1) _HueMagentaOffset = Schema.GetOffset(0xB4F61654D06C8F70);
-            return ref _Handle.AsRef<int>(_HueMagentaOffset);
+            return ref _Handle.AsRef<int>(_HueMagentaOffset.Value);
         }
     }
-    private static nint _SaturationMasterOffset = -1;
+    internal static readonly LazySchema _SaturationMasterOffset = new(0xB4F61654BB76147B);
 
     public ref int SaturationMaster
     {
         get
         {
-            if (_SaturationMasterOffset == -1) _SaturationMasterOffset = Schema.GetOffset(0xB4F61654BB76147B);
-            return ref _Handle.AsRef<int>(_SaturationMasterOffset);
+            return ref _Handle.AsRef<int>(_SaturationMasterOffset.Value);
         }
     }
-    private static nint _SaturationRedOffset = -1;
+    internal static readonly LazySchema _SaturationRedOffset = new(0xB4F616546270D304);
 
     public ref int SaturationRed
     {
         get
         {
-            if (_SaturationRedOffset == -1) _SaturationRedOffset = Schema.GetOffset(0xB4F616546270D304);
-            return ref _Handle.AsRef<int>(_SaturationRedOffset);
+            return ref _Handle.AsRef<int>(_SaturationRedOffset.Value);
         }
     }
-    private static nint _SaturationYellowOffset = -1;
+    internal static readonly LazySchema _SaturationYellowOffset = new(0xB4F6165422595A81);
 
     public ref int SaturationYellow
     {
         get
         {
-            if (_SaturationYellowOffset == -1) _SaturationYellowOffset = Schema.GetOffset(0xB4F6165422595A81);
-            return ref _Handle.AsRef<int>(_SaturationYellowOffset);
+            return ref _Handle.AsRef<int>(_SaturationYellowOffset.Value);
         }
     }
-    private static nint _SaturationGreenOffset = -1;
+    internal static readonly LazySchema _SaturationGreenOffset = new(0xB4F6165415614034);
 
     public ref int SaturationGreen
     {
         get
         {
-            if (_SaturationGreenOffset == -1) _SaturationGreenOffset = Schema.GetOffset(0xB4F6165415614034);
-            return ref _Handle.AsRef<int>(_SaturationGreenOffset);
+            return ref _Handle.AsRef<int>(_SaturationGreenOffset.Value);
         }
     }
-    private static nint _SaturationCyanOffset = -1;
+    internal static readonly LazySchema _SaturationCyanOffset = new(0xB4F61654684174F2);
 
     public ref int SaturationCyan
     {
         get
         {
-            if (_SaturationCyanOffset == -1) _SaturationCyanOffset = Schema.GetOffset(0xB4F61654684174F2);
-            return ref _Handle.AsRef<int>(_SaturationCyanOffset);
+            return ref _Handle.AsRef<int>(_SaturationCyanOffset.Value);
         }
     }
-    private static nint _SaturationBlueOffset = -1;
+    internal static readonly LazySchema _SaturationBlueOffset = new(0xB4F61654B18E11D5);
 
     public ref int SaturationBlue
     {
         get
         {
-            if (_SaturationBlueOffset == -1) _SaturationBlueOffset = Schema.GetOffset(0xB4F61654B18E11D5);
-            return ref _Handle.AsRef<int>(_SaturationBlueOffset);
+            return ref _Handle.AsRef<int>(_SaturationBlueOffset.Value);
         }
     }
-    private static nint _SaturationMagentaOffset = -1;
+    internal static readonly LazySchema _SaturationMagentaOffset = new(0xB4F616544E220450);
 
     public ref int SaturationMagenta
     {
         get
         {
-            if (_SaturationMagentaOffset == -1) _SaturationMagentaOffset = Schema.GetOffset(0xB4F616544E220450);
-            return ref _Handle.AsRef<int>(_SaturationMagentaOffset);
+            return ref _Handle.AsRef<int>(_SaturationMagentaOffset.Value);
         }
     }
-    private static nint _BrightnessMasterOffset = -1;
+    internal static readonly LazySchema _BrightnessMasterOffset = new(0xB4F616543A7FF96C);
 
     public ref int BrightnessMaster
     {
         get
         {
-            if (_BrightnessMasterOffset == -1) _BrightnessMasterOffset = Schema.GetOffset(0xB4F616543A7FF96C);
-            return ref _Handle.AsRef<int>(_BrightnessMasterOffset);
+            return ref _Handle.AsRef<int>(_BrightnessMasterOffset.Value);
         }
     }
-    private static nint _BrightnessRedOffset = -1;
+    internal static readonly LazySchema _BrightnessRedOffset = new(0xB4F616549CF29B0D);
 
     public ref int BrightnessRed
     {
         get
         {
-            if (_BrightnessRedOffset == -1) _BrightnessRedOffset = Schema.GetOffset(0xB4F616549CF29B0D);
-            return ref _Handle.AsRef<int>(_BrightnessRedOffset);
+            return ref _Handle.AsRef<int>(_BrightnessRedOffset.Value);
         }
     }
-    private static nint _BrightnessYellowOffset = -1;
+    internal static readonly LazySchema _BrightnessYellowOffset = new(0xB4F61654D15A8FEE);
 
     public ref int BrightnessYellow
     {
         get
         {
-            if (_BrightnessYellowOffset == -1) _BrightnessYellowOffset = Schema.GetOffset(0xB4F61654D15A8FEE);
-            return ref _Handle.AsRef<int>(_BrightnessYellowOffset);
+            return ref _Handle.AsRef<int>(_BrightnessYellowOffset.Value);
         }
     }
-    private static nint _BrightnessGreenOffset = -1;
+    internal static readonly LazySchema _BrightnessGreenOffset = new(0xB4F6165443F0A951);
 
     public ref int BrightnessGreen
     {
         get
         {
-            if (_BrightnessGreenOffset == -1) _BrightnessGreenOffset = Schema.GetOffset(0xB4F6165443F0A951);
-            return ref _Handle.AsRef<int>(_BrightnessGreenOffset);
+            return ref _Handle.AsRef<int>(_BrightnessGreenOffset.Value);
         }
     }
-    private static nint _BrightnessCyanOffset = -1;
+    internal static readonly LazySchema _BrightnessCyanOffset = new(0xB4F616546A248DC5);
 
     public ref int BrightnessCyan
     {
         get
         {
-            if (_BrightnessCyanOffset == -1) _BrightnessCyanOffset = Schema.GetOffset(0xB4F616546A248DC5);
-            return ref _Handle.AsRef<int>(_BrightnessCyanOffset);
+            return ref _Handle.AsRef<int>(_BrightnessCyanOffset.Value);
         }
     }
-    private static nint _BrightnessBlueOffset = -1;
+    internal static readonly LazySchema _BrightnessBlueOffset = new(0xB4F616544041913E);
 
     public ref int BrightnessBlue
     {
         get
         {
-            if (_BrightnessBlueOffset == -1) _BrightnessBlueOffset = Schema.GetOffset(0xB4F616544041913E);
-            return ref _Handle.AsRef<int>(_BrightnessBlueOffset);
+            return ref _Handle.AsRef<int>(_BrightnessBlueOffset.Value);
         }
     }
-    private static nint _BrightnessMagentaOffset = -1;
+    internal static readonly LazySchema _BrightnessMagentaOffset = new(0xB4F61654B5F2B631);
 
     public ref int BrightnessMagenta
     {
         get
         {
-            if (_BrightnessMagentaOffset == -1) _BrightnessMagentaOffset = Schema.GetOffset(0xB4F61654B5F2B631);
-            return ref _Handle.AsRef<int>(_BrightnessMagentaOffset);
+            return ref _Handle.AsRef<int>(_BrightnessMagentaOffset.Value);
         }
     }
 

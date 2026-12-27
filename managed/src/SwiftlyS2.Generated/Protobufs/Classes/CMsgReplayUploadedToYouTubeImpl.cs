@@ -13,9 +13,9 @@ internal class CMsgReplayUploadedToYouTubeImpl : TypedProtobuf<CMsgReplayUploade
     }
 
     public string YoutubeUrl
-    { get => Accessor.GetString("youtube_url"); set => Accessor.SetString("youtube_url", value); }
+    { get => Accessor.GetString(1 /* youtube_url */); set => Accessor.SetString(1 /* youtube_url */, value); }
     public string YoutubeAccountName
-    { get => Accessor.GetString("youtube_account_name"); set => Accessor.SetString("youtube_account_name", value); }
+    { get => Accessor.GetString(2 /* youtube_account_name */); set => Accessor.SetString(2 /* youtube_account_name */, value); }
     public ulong SessionId
-    { get => Accessor.GetUInt64("session_id"); set => Accessor.SetUInt64("session_id", value); }
-}
+    { get => Accessor.GetUInt64(3 /* session_id */); set => Accessor.SetUInt64(3 /* session_id */, value); }
+}

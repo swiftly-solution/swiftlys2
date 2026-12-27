@@ -13,5 +13,5 @@ internal class CChinaAgreementSessions_StartAgreementSessionInGame_ResponseImpl 
     }
 
     public string AgreementUrl
-    { get => Accessor.GetString("agreement_url"); set => Accessor.SetString("agreement_url", value); }
-}
+    { get => Accessor.GetString(1 /* agreement_url */); set => Accessor.SetString(1 /* agreement_url */, value); }
+}

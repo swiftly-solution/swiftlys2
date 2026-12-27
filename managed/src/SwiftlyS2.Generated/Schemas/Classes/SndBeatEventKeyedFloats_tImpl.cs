@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class SndBeatEventKeyedFloats_tImpl : SndBeatEventKeys_tImpl, S
 {
     public SndBeatEventKeyedFloats_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FloatOffset = -1;
+    internal static readonly LazySchema _FloatOffset = new(0x6E607A0AEC464F5B);
 
     public ref float Float
     {
         get
         {
-            if (_FloatOffset == -1) _FloatOffset = Schema.GetOffset(0x6E607A0AEC464F5B);
-            return ref _Handle.AsRef<float>(_FloatOffset);
+            return ref _Handle.AsRef<float>(_FloatOffset.Value);
         }
     }
 

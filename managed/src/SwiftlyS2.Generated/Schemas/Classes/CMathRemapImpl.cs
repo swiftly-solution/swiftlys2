@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,117 +17,106 @@ internal partial class CMathRemapImpl : CLogicalEntityImpl, CMathRemap
 {
     public CMathRemapImpl(nint handle) : base(handle) { }
 
-    private static nint _InMinOffset = -1;
+    internal static readonly LazySchema _InMinOffset = new(0xDE4BD86D7506C6C8);
 
     public ref float InMin
     {
         get
         {
-            if (_InMinOffset == -1) _InMinOffset = Schema.GetOffset(0xDE4BD86D7506C6C8);
-            return ref _Handle.AsRef<float>(_InMinOffset);
+            return ref _Handle.AsRef<float>(_InMinOffset.Value);
         }
     }
-    private static nint _InMaxOffset = -1;
+    internal static readonly LazySchema _InMaxOffset = new(0xDE4BD86D6B1BD1C2);
 
     public ref float InMax
     {
         get
         {
-            if (_InMaxOffset == -1) _InMaxOffset = Schema.GetOffset(0xDE4BD86D6B1BD1C2);
-            return ref _Handle.AsRef<float>(_InMaxOffset);
+            return ref _Handle.AsRef<float>(_InMaxOffset.Value);
         }
     }
-    private static nint _Out1Offset = -1;
+    internal static readonly LazySchema _Out1Offset = new(0xDE4BD86D536FFA50);
 
     public ref float Out1
     {
         get
         {
-            if (_Out1Offset == -1) _Out1Offset = Schema.GetOffset(0xDE4BD86D536FFA50);
-            return ref _Handle.AsRef<float>(_Out1Offset);
+            return ref _Handle.AsRef<float>(_Out1Offset.Value);
         }
     }
-    private static nint _Out2Offset = -1;
+    internal static readonly LazySchema _Out2Offset = new(0xDE4BD86D566FFF09);
 
     public ref float Out2
     {
         get
         {
-            if (_Out2Offset == -1) _Out2Offset = Schema.GetOffset(0xDE4BD86D566FFF09);
-            return ref _Handle.AsRef<float>(_Out2Offset);
+            return ref _Handle.AsRef<float>(_Out2Offset.Value);
         }
     }
-    private static nint _OldInValueOffset = -1;
+    internal static readonly LazySchema _OldInValueOffset = new(0xDE4BD86D36ED0B54);
 
     public ref float OldInValue
     {
         get
         {
-            if (_OldInValueOffset == -1) _OldInValueOffset = Schema.GetOffset(0xDE4BD86D36ED0B54);
-            return ref _Handle.AsRef<float>(_OldInValueOffset);
+            return ref _Handle.AsRef<float>(_OldInValueOffset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0xDE4BD86D6154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0xDE4BD86D6154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _OutValueOffset = -1;
+    internal static readonly LazySchema _OutValueOffset = new(0xDE4BD86DB5358CB4);
     private SchemaUntypedField? _OutValueInstance;
 
     public SchemaUntypedField OutValue
     {
         get
         {
-            if (_OutValueOffset == -1) _OutValueOffset = Schema.GetOffset(0xDE4BD86DB5358CB4);
             var instance = _OutValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OutValueOffset);
+            instance.DangerousSetHandle(_Handle + _OutValueOffset.Value);
             return instance;
         }
     }
-    private static nint _OnRoseAboveMinOffset = -1;
+    internal static readonly LazySchema _OnRoseAboveMinOffset = new(0xDE4BD86D814C5D50);
 
     public ref CEntityIOOutput OnRoseAboveMin
     {
         get
         {
-            if (_OnRoseAboveMinOffset == -1) _OnRoseAboveMinOffset = Schema.GetOffset(0xDE4BD86D814C5D50);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnRoseAboveMinOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnRoseAboveMinOffset.Value);
         }
     }
-    private static nint _OnRoseAboveMaxOffset = -1;
+    internal static readonly LazySchema _OnRoseAboveMaxOffset = new(0xDE4BD86D7738C5DA);
 
     public ref CEntityIOOutput OnRoseAboveMax
     {
         get
         {
-            if (_OnRoseAboveMaxOffset == -1) _OnRoseAboveMaxOffset = Schema.GetOffset(0xDE4BD86D7738C5DA);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnRoseAboveMaxOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnRoseAboveMaxOffset.Value);
         }
     }
-    private static nint _OnFellBelowMinOffset = -1;
+    internal static readonly LazySchema _OnFellBelowMinOffset = new(0xDE4BD86DBF740886);
 
     public ref CEntityIOOutput OnFellBelowMin
     {
         get
         {
-            if (_OnFellBelowMinOffset == -1) _OnFellBelowMinOffset = Schema.GetOffset(0xDE4BD86DBF740886);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnFellBelowMinOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnFellBelowMinOffset.Value);
         }
     }
-    private static nint _OnFellBelowMaxOffset = -1;
+    internal static readonly LazySchema _OnFellBelowMaxOffset = new(0xDE4BD86DD187AC94);
 
     public ref CEntityIOOutput OnFellBelowMax
     {
         get
         {
-            if (_OnFellBelowMaxOffset == -1) _OnFellBelowMaxOffset = Schema.GetOffset(0xDE4BD86DD187AC94);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnFellBelowMaxOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnFellBelowMaxOffset.Value);
         }
     }
 

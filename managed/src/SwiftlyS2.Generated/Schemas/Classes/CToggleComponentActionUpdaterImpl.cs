@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CToggleComponentActionUpdaterImpl : CAnimActionUpdaterImp
 {
     public CToggleComponentActionUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _ComponentIDOffset = -1;
+    internal static readonly LazySchema _ComponentIDOffset = new(0x4641AA28C1B9267D);
     private AnimComponentIDImpl? _ComponentIDInstance;
 
     public AnimComponentID ComponentID
     {
         get
         {
-            if (_ComponentIDOffset == -1) _ComponentIDOffset = Schema.GetOffset(0x4641AA28C1B9267D);
             var instance = _ComponentIDInstance ??= new AnimComponentIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _ComponentIDOffset);
+            instance.DangerousSetHandle(_Handle + _ComponentIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SetEnabledOffset = -1;
+    internal static readonly LazySchema _SetEnabledOffset = new(0x4641AA28BC6294B8);
 
     public ref bool SetEnabled
     {
         get
         {
-            if (_SetEnabledOffset == -1) _SetEnabledOffset = Schema.GetOffset(0x4641AA28BC6294B8);
-            return ref _Handle.AsRef<bool>(_SetEnabledOffset);
+            return ref _Handle.AsRef<bool>(_SetEnabledOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,274 +17,247 @@ internal partial class C_EnvCombinedLightProbeVolumeImpl : C_BaseEntityImpl, C_E
 {
     public C_EnvCombinedLightProbeVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _Entity_ColorOffset = -1;
+    internal static readonly LazySchema _Entity_ColorOffset = new(0x47E195297B17F98E);
 
     public ref Color Entity_Color
     {
         get
         {
-            if (_Entity_ColorOffset == -1) _Entity_ColorOffset = Schema.GetOffset(0x47E195297B17F98E);
-            return ref _Handle.AsRef<Color>(_Entity_ColorOffset);
+            return ref _Handle.AsRef<Color>(_Entity_ColorOffset.Value);
         }
     }
-    private static nint _Entity_flBrightnessOffset = -1;
+    internal static readonly LazySchema _Entity_flBrightnessOffset = new(0x47E19529917416BA);
 
     public ref float Entity_flBrightness
     {
         get
         {
-            if (_Entity_flBrightnessOffset == -1) _Entity_flBrightnessOffset = Schema.GetOffset(0x47E19529917416BA);
-            return ref _Handle.AsRef<float>(_Entity_flBrightnessOffset);
+            return ref _Handle.AsRef<float>(_Entity_flBrightnessOffset.Value);
         }
     }
-    private static nint _Entity_hCubemapTextureOffset = -1;
+    internal static readonly LazySchema _Entity_hCubemapTextureOffset = new(0x47E195294906C709);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hCubemapTexture
     {
         get
         {
-            if (_Entity_hCubemapTextureOffset == -1) _Entity_hCubemapTextureOffset = Schema.GetOffset(0x47E195294906C709);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hCubemapTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hCubemapTextureOffset.Value);
         }
     }
-    private static nint _Entity_bCustomCubemapTextureOffset = -1;
+    internal static readonly LazySchema _Entity_bCustomCubemapTextureOffset = new(0x47E195291E6DC6A4);
 
     public ref bool Entity_bCustomCubemapTexture
     {
         get
         {
-            if (_Entity_bCustomCubemapTextureOffset == -1) _Entity_bCustomCubemapTextureOffset = Schema.GetOffset(0x47E195291E6DC6A4);
-            return ref _Handle.AsRef<bool>(_Entity_bCustomCubemapTextureOffset);
+            return ref _Handle.AsRef<bool>(_Entity_bCustomCubemapTextureOffset.Value);
         }
     }
-    private static nint _Entity_hLightProbeTexture_AmbientCubeOffset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeTexture_AmbientCubeOffset = new(0x47E19529148FA944);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_AmbientCube
     {
         get
         {
-            if (_Entity_hLightProbeTexture_AmbientCubeOffset == -1) _Entity_hLightProbeTexture_AmbientCubeOffset = Schema.GetOffset(0x47E19529148FA944);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_AmbientCubeOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_AmbientCubeOffset.Value);
         }
     }
-    private static nint _Entity_hLightProbeTexture_SDFOffset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeTexture_SDFOffset = new(0x47E19529B0D8BE62);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_SDF
     {
         get
         {
-            if (_Entity_hLightProbeTexture_SDFOffset == -1) _Entity_hLightProbeTexture_SDFOffset = Schema.GetOffset(0x47E19529B0D8BE62);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SDFOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SDFOffset.Value);
         }
     }
-    private static nint _Entity_hLightProbeTexture_SH2_DCOffset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeTexture_SH2_DCOffset = new(0x47E19529C9357F5E);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_SH2_DC
     {
         get
         {
-            if (_Entity_hLightProbeTexture_SH2_DCOffset == -1) _Entity_hLightProbeTexture_SH2_DCOffset = Schema.GetOffset(0x47E19529C9357F5E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SH2_DCOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SH2_DCOffset.Value);
         }
     }
-    private static nint _Entity_hLightProbeTexture_SH2_L1Offset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeTexture_SH2_L1Offset = new(0x47E19529E7493650);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_SH2_L1
     {
         get
         {
-            if (_Entity_hLightProbeTexture_SH2_L1Offset == -1) _Entity_hLightProbeTexture_SH2_L1Offset = Schema.GetOffset(0x47E19529E7493650);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SH2_L1Offset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SH2_L1Offset.Value);
         }
     }
-    private static nint _Entity_hLightProbeDirectLightIndicesTextureOffset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeDirectLightIndicesTextureOffset = new(0x47E195292251ACF2);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeDirectLightIndicesTexture
     {
         get
         {
-            if (_Entity_hLightProbeDirectLightIndicesTextureOffset == -1) _Entity_hLightProbeDirectLightIndicesTextureOffset = Schema.GetOffset(0x47E195292251ACF2);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightIndicesTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightIndicesTextureOffset.Value);
         }
     }
-    private static nint _Entity_hLightProbeDirectLightScalarsTextureOffset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeDirectLightScalarsTextureOffset = new(0x47E19529A463880E);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeDirectLightScalarsTexture
     {
         get
         {
-            if (_Entity_hLightProbeDirectLightScalarsTextureOffset == -1) _Entity_hLightProbeDirectLightScalarsTextureOffset = Schema.GetOffset(0x47E19529A463880E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightScalarsTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightScalarsTextureOffset.Value);
         }
     }
-    private static nint _Entity_hLightProbeDirectLightShadowsTextureOffset = -1;
+    internal static readonly LazySchema _Entity_hLightProbeDirectLightShadowsTextureOffset = new(0x47E1952994B00D56);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeDirectLightShadowsTexture
     {
         get
         {
-            if (_Entity_hLightProbeDirectLightShadowsTextureOffset == -1) _Entity_hLightProbeDirectLightShadowsTextureOffset = Schema.GetOffset(0x47E1952994B00D56);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightShadowsTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightShadowsTextureOffset.Value);
         }
     }
-    private static nint _Entity_vBoxMinsOffset = -1;
+    internal static readonly LazySchema _Entity_vBoxMinsOffset = new(0x47E19529D35AD599);
 
     public ref Vector Entity_vBoxMins
     {
         get
         {
-            if (_Entity_vBoxMinsOffset == -1) _Entity_vBoxMinsOffset = Schema.GetOffset(0x47E19529D35AD599);
-            return ref _Handle.AsRef<Vector>(_Entity_vBoxMinsOffset);
+            return ref _Handle.AsRef<Vector>(_Entity_vBoxMinsOffset.Value);
         }
     }
-    private static nint _Entity_vBoxMaxsOffset = -1;
+    internal static readonly LazySchema _Entity_vBoxMaxsOffset = new(0x47E195297C83608B);
 
     public ref Vector Entity_vBoxMaxs
     {
         get
         {
-            if (_Entity_vBoxMaxsOffset == -1) _Entity_vBoxMaxsOffset = Schema.GetOffset(0x47E195297C83608B);
-            return ref _Handle.AsRef<Vector>(_Entity_vBoxMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_Entity_vBoxMaxsOffset.Value);
         }
     }
-    private static nint _Entity_bMoveableOffset = -1;
+    internal static readonly LazySchema _Entity_bMoveableOffset = new(0x47E1952954059592);
 
     public ref bool Entity_bMoveable
     {
         get
         {
-            if (_Entity_bMoveableOffset == -1) _Entity_bMoveableOffset = Schema.GetOffset(0x47E1952954059592);
-            return ref _Handle.AsRef<bool>(_Entity_bMoveableOffset);
+            return ref _Handle.AsRef<bool>(_Entity_bMoveableOffset.Value);
         }
     }
-    private static nint _Entity_nHandshakeOffset = -1;
+    internal static readonly LazySchema _Entity_nHandshakeOffset = new(0x47E19529069A2774);
 
     public ref int Entity_nHandshake
     {
         get
         {
-            if (_Entity_nHandshakeOffset == -1) _Entity_nHandshakeOffset = Schema.GetOffset(0x47E19529069A2774);
-            return ref _Handle.AsRef<int>(_Entity_nHandshakeOffset);
+            return ref _Handle.AsRef<int>(_Entity_nHandshakeOffset.Value);
         }
     }
-    private static nint _Entity_nEnvCubeMapArrayIndexOffset = -1;
+    internal static readonly LazySchema _Entity_nEnvCubeMapArrayIndexOffset = new(0x47E1952921687DA4);
 
     public ref int Entity_nEnvCubeMapArrayIndex
     {
         get
         {
-            if (_Entity_nEnvCubeMapArrayIndexOffset == -1) _Entity_nEnvCubeMapArrayIndexOffset = Schema.GetOffset(0x47E1952921687DA4);
-            return ref _Handle.AsRef<int>(_Entity_nEnvCubeMapArrayIndexOffset);
+            return ref _Handle.AsRef<int>(_Entity_nEnvCubeMapArrayIndexOffset.Value);
         }
     }
-    private static nint _Entity_nPriorityOffset = -1;
+    internal static readonly LazySchema _Entity_nPriorityOffset = new(0x47E19529BAACBFAB);
 
     public ref int Entity_nPriority
     {
         get
         {
-            if (_Entity_nPriorityOffset == -1) _Entity_nPriorityOffset = Schema.GetOffset(0x47E19529BAACBFAB);
-            return ref _Handle.AsRef<int>(_Entity_nPriorityOffset);
+            return ref _Handle.AsRef<int>(_Entity_nPriorityOffset.Value);
         }
     }
-    private static nint _Entity_bStartDisabledOffset = -1;
+    internal static readonly LazySchema _Entity_bStartDisabledOffset = new(0x47E19529D04F520D);
 
     public ref bool Entity_bStartDisabled
     {
         get
         {
-            if (_Entity_bStartDisabledOffset == -1) _Entity_bStartDisabledOffset = Schema.GetOffset(0x47E19529D04F520D);
-            return ref _Handle.AsRef<bool>(_Entity_bStartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_Entity_bStartDisabledOffset.Value);
         }
     }
-    private static nint _Entity_flEdgeFadeDistOffset = -1;
+    internal static readonly LazySchema _Entity_flEdgeFadeDistOffset = new(0x47E19529B6CBA4FE);
 
     public ref float Entity_flEdgeFadeDist
     {
         get
         {
-            if (_Entity_flEdgeFadeDistOffset == -1) _Entity_flEdgeFadeDistOffset = Schema.GetOffset(0x47E19529B6CBA4FE);
-            return ref _Handle.AsRef<float>(_Entity_flEdgeFadeDistOffset);
+            return ref _Handle.AsRef<float>(_Entity_flEdgeFadeDistOffset.Value);
         }
     }
-    private static nint _Entity_vEdgeFadeDistsOffset = -1;
+    internal static readonly LazySchema _Entity_vEdgeFadeDistsOffset = new(0x47E19529B07D9139);
 
     public ref Vector Entity_vEdgeFadeDists
     {
         get
         {
-            if (_Entity_vEdgeFadeDistsOffset == -1) _Entity_vEdgeFadeDistsOffset = Schema.GetOffset(0x47E19529B07D9139);
-            return ref _Handle.AsRef<Vector>(_Entity_vEdgeFadeDistsOffset);
+            return ref _Handle.AsRef<Vector>(_Entity_vEdgeFadeDistsOffset.Value);
         }
     }
-    private static nint _Entity_nLightProbeSizeXOffset = -1;
+    internal static readonly LazySchema _Entity_nLightProbeSizeXOffset = new(0x47E195299A840E10);
 
     public ref int Entity_nLightProbeSizeX
     {
         get
         {
-            if (_Entity_nLightProbeSizeXOffset == -1) _Entity_nLightProbeSizeXOffset = Schema.GetOffset(0x47E195299A840E10);
-            return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeXOffset);
+            return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeXOffset.Value);
         }
     }
-    private static nint _Entity_nLightProbeSizeYOffset = -1;
+    internal static readonly LazySchema _Entity_nLightProbeSizeYOffset = new(0x47E195299B840FA3);
 
     public ref int Entity_nLightProbeSizeY
     {
         get
         {
-            if (_Entity_nLightProbeSizeYOffset == -1) _Entity_nLightProbeSizeYOffset = Schema.GetOffset(0x47E195299B840FA3);
-            return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeYOffset);
+            return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeYOffset.Value);
         }
     }
-    private static nint _Entity_nLightProbeSizeZOffset = -1;
+    internal static readonly LazySchema _Entity_nLightProbeSizeZOffset = new(0x47E195299C841136);
 
     public ref int Entity_nLightProbeSizeZ
     {
         get
         {
-            if (_Entity_nLightProbeSizeZOffset == -1) _Entity_nLightProbeSizeZOffset = Schema.GetOffset(0x47E195299C841136);
-            return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeZOffset);
+            return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeZOffset.Value);
         }
     }
-    private static nint _Entity_nLightProbeAtlasXOffset = -1;
+    internal static readonly LazySchema _Entity_nLightProbeAtlasXOffset = new(0x47E1952953C9E610);
 
     public ref int Entity_nLightProbeAtlasX
     {
         get
         {
-            if (_Entity_nLightProbeAtlasXOffset == -1) _Entity_nLightProbeAtlasXOffset = Schema.GetOffset(0x47E1952953C9E610);
-            return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasXOffset);
+            return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasXOffset.Value);
         }
     }
-    private static nint _Entity_nLightProbeAtlasYOffset = -1;
+    internal static readonly LazySchema _Entity_nLightProbeAtlasYOffset = new(0x47E1952954C9E7A3);
 
     public ref int Entity_nLightProbeAtlasY
     {
         get
         {
-            if (_Entity_nLightProbeAtlasYOffset == -1) _Entity_nLightProbeAtlasYOffset = Schema.GetOffset(0x47E1952954C9E7A3);
-            return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasYOffset);
+            return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasYOffset.Value);
         }
     }
-    private static nint _Entity_nLightProbeAtlasZOffset = -1;
+    internal static readonly LazySchema _Entity_nLightProbeAtlasZOffset = new(0x47E1952955C9E936);
 
     public ref int Entity_nLightProbeAtlasZ
     {
         get
         {
-            if (_Entity_nLightProbeAtlasZOffset == -1) _Entity_nLightProbeAtlasZOffset = Schema.GetOffset(0x47E1952955C9E936);
-            return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasZOffset);
+            return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasZOffset.Value);
         }
     }
-    private static nint _Entity_bEnabledOffset = -1;
+    internal static readonly LazySchema _Entity_bEnabledOffset = new(0x47E19529453FD9DC);
 
     public ref bool Entity_bEnabled
     {
         get
         {
-            if (_Entity_bEnabledOffset == -1) _Entity_bEnabledOffset = Schema.GetOffset(0x47E19529453FD9DC);
-            return ref _Handle.AsRef<bool>(_Entity_bEnabledOffset);
+            return ref _Handle.AsRef<bool>(_Entity_bEnabledOffset.Value);
         }
     }
 

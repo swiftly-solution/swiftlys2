@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FourVectors2DImpl : SchemaClass, FourVectors2D
 {
     public FourVectors2DImpl(nint handle) : base(handle) { }
 
-    private static nint _XOffset = -1;
+    internal static readonly LazySchema _XOffset = new(0x7A817FA5FD0C5087);
 
     public ref fltx4 X
     {
         get
         {
-            if (_XOffset == -1) _XOffset = Schema.GetOffset(0x7A817FA5FD0C5087);
-            return ref _Handle.AsRef<fltx4>(_XOffset);
+            return ref _Handle.AsRef<fltx4>(_XOffset.Value);
         }
     }
-    private static nint _YOffset = -1;
+    internal static readonly LazySchema _YOffset = new(0x7A817FA5FC0C4EF4);
 
     public ref fltx4 Y
     {
         get
         {
-            if (_YOffset == -1) _YOffset = Schema.GetOffset(0x7A817FA5FC0C4EF4);
-            return ref _Handle.AsRef<fltx4>(_YOffset);
+            return ref _Handle.AsRef<fltx4>(_YOffset.Value);
         }
     }
 

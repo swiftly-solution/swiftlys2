@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class CNmGraphDocGraphImpl : SchemaClass, CNmGraphDocGraph
 {
     public CNmGraphDocGraphImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xDCDC103395066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xDCDC103395066900);
             var instance = _IDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IDOffset);
+            instance.DangerousSetHandle(_Handle + _IDOffset.Value);
             return instance;
         }
     }
-    private static nint _NodesOffset = -1;
+    internal static readonly LazySchema _NodesOffset = new(0xDCDC1033780F027A);
 
     public ref CUtlVector<PointerTo<CNmGraphDocNode>> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0xDCDC1033780F027A);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CNmGraphDocNode>>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CNmGraphDocNode>>>(_NodesOffset.Value);
         }
     }
-    private static nint _GraphTypeOffset = -1;
+    internal static readonly LazySchema _GraphTypeOffset = new(0xDCDC1033EDFA861F);
 
     public ref NmGraphDocGraphType_t GraphType
     {
         get
         {
-            if (_GraphTypeOffset == -1) _GraphTypeOffset = Schema.GetOffset(0xDCDC1033EDFA861F);
-            return ref _Handle.AsRef<NmGraphDocGraphType_t>(_GraphTypeOffset);
+            return ref _Handle.AsRef<NmGraphDocGraphType_t>(_GraphTypeOffset.Value);
         }
     }
-    private static nint _ViewOffsetOffset = -1;
+    internal static readonly LazySchema _ViewOffsetOffset = new(0xDCDC10337DABD58B);
 
     public ref Vector2D ViewOffset
     {
         get
         {
-            if (_ViewOffsetOffset == -1) _ViewOffsetOffset = Schema.GetOffset(0xDCDC10337DABD58B);
-            return ref _Handle.AsRef<Vector2D>(_ViewOffsetOffset);
+            return ref _Handle.AsRef<Vector2D>(_ViewOffsetOffset.Value);
         }
     }
-    private static nint _ViewZoomOffset = -1;
+    internal static readonly LazySchema _ViewZoomOffset = new(0xDCDC1033FCC38C81);
 
     public ref float ViewZoom
     {
         get
         {
-            if (_ViewZoomOffset == -1) _ViewZoomOffset = Schema.GetOffset(0xDCDC1033FCC38C81);
-            return ref _Handle.AsRef<float>(_ViewZoomOffset);
+            return ref _Handle.AsRef<float>(_ViewZoomOffset.Value);
         }
     }
 

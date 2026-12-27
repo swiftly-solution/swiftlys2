@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_DensityForceImpl : CParticleFunctionForceImpl, C_OP_
 {
     public C_OP_DensityForceImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x7846D656A7A20159);
 
     public ref float RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x7846D656A7A20159);
-            return ref _Handle.AsRef<float>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static nint _ForceScaleOffset = -1;
+    internal static readonly LazySchema _ForceScaleOffset = new(0x7846D6564817F390);
 
     public ref float ForceScale
     {
         get
         {
-            if (_ForceScaleOffset == -1) _ForceScaleOffset = Schema.GetOffset(0x7846D6564817F390);
-            return ref _Handle.AsRef<float>(_ForceScaleOffset);
+            return ref _Handle.AsRef<float>(_ForceScaleOffset.Value);
         }
     }
-    private static nint _TargetDensityOffset = -1;
+    internal static readonly LazySchema _TargetDensityOffset = new(0x7846D656157E0796);
 
     public ref float TargetDensity
     {
         get
         {
-            if (_TargetDensityOffset == -1) _TargetDensityOffset = Schema.GetOffset(0x7846D656157E0796);
-            return ref _Handle.AsRef<float>(_TargetDensityOffset);
+            return ref _Handle.AsRef<float>(_TargetDensityOffset.Value);
         }
     }
 

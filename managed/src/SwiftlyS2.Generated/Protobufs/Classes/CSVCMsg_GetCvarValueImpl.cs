@@ -13,7 +13,7 @@ internal class CSVCMsg_GetCvarValueImpl : NetMessage<CSVCMsg_GetCvarValue>, CSVC
     }
 
     public int Cookie
-    { get => Accessor.GetInt32("cookie"); set => Accessor.SetInt32("cookie", value); }
+    { get => Accessor.GetInt32(1 /* cookie */); set => Accessor.SetInt32(1 /* cookie */, value); }
     public string CvarName
-    { get => Accessor.GetString("cvar_name"); set => Accessor.SetString("cvar_name", value); }
-}
+    { get => Accessor.GetString(2 /* cvar_name */); set => Accessor.SetString(2 /* cvar_name */, value); }
+}

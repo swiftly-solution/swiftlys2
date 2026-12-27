@@ -13,5 +13,5 @@ internal class CUserMessage_UsageReportImpl : NetMessage<CUserMessage_UsageRepor
     }
 
     public string Usage
-    { get => Accessor.GetString("usage"); set => Accessor.SetString("usage", value); }
-}
+    { get => Accessor.GetString(1 /* usage */); set => Accessor.SetString(1 /* usage */, value); }
+}

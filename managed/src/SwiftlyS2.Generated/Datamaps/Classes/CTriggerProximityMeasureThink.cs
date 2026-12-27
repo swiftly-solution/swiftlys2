@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerProximityMeasureThink()
     {
-        CTriggerProximityMeasureThinkHookGuid = CTriggerProximityMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerProximityMeasureThinkPipeline(a1, () => next()(a1)));
+        CTriggerProximityMeasureThinkHookGuid = CTriggerProximityMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerProximityMeasureThinkPipeline(a1, next));
         return CTriggerProximityMeasureThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerProximityMeasureThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerProximityMeasureThinkPipeline(nint a1, Func<CTriggerProximityMeasureThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerProximity>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerProximity ?? Helper.AsSchema<CTriggerProximity>(a1);
 
             var preCtx = new CTriggerProximityMeasureThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerProximityMeasureThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerProximityMeasureThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerProximityMeasureThinkPost(ref postCtx);

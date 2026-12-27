@@ -20,5 +20,5 @@ internal class EventGameEndImpl : GameEvent<EventGameEnd>, EventGameEnd
 
     // winner team/user id
     public byte Winner
-    { get => (byte)Accessor.GetInt32("winner"); set => Accessor.SetInt32("winner", value); }
+    { get => (byte)Accessor.GetInt32(0x63412619u /* winner */); set => Accessor.SetInt32(0x63412619u /* winner */, value); }
 }

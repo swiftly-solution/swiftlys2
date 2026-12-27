@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_ForceControlPointStubImpl : CParticleFunctionPreEmis
 {
     public C_OP_ForceControlPointStubImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointOffset = -1;
+    internal static readonly LazySchema _ControlPointOffset = new(0xE0FD255D5EDF730);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0xE0FD255D5EDF730);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
 

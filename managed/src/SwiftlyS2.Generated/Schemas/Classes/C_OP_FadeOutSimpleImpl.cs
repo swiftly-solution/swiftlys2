@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class C_OP_FadeOutSimpleImpl : CParticleFunctionOperatorImpl, C
 {
     public C_OP_FadeOutSimpleImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeOutTimeOffset = -1;
+    internal static readonly LazySchema _FadeOutTimeOffset = new(0xD439658FE86D2FC2);
 
     public ref float FadeOutTime
     {
         get
         {
-            if (_FadeOutTimeOffset == -1) _FadeOutTimeOffset = Schema.GetOffset(0xD439658FE86D2FC2);
-            return ref _Handle.AsRef<float>(_FadeOutTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeOutTimeOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0xD439658FE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xD439658FE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }

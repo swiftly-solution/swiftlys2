@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class C_OP_SetSimulationRateImpl : CParticleFunctionPreEmission
 {
     public C_OP_SetSimulationRateImpl(nint handle) : base(handle) { }
 
-    private static nint _SimulationScaleOffset = -1;
+    internal static readonly LazySchema _SimulationScaleOffset = new(0x6C806DC2994DAEC6);
     private CParticleCollectionFloatInputImpl? _SimulationScaleInstance;
 
     public CParticleCollectionFloatInput SimulationScale
     {
         get
         {
-            if (_SimulationScaleOffset == -1) _SimulationScaleOffset = Schema.GetOffset(0x6C806DC2994DAEC6);
             var instance = _SimulationScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SimulationScaleOffset);
+            instance.DangerousSetHandle(_Handle + _SimulationScaleOffset.Value);
             return instance;
         }
     }

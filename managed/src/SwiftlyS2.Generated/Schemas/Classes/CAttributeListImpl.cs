@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,25 +17,23 @@ internal partial class CAttributeListImpl : SchemaClass, CAttributeList
 {
     public CAttributeListImpl(nint handle) : base(handle) { }
 
-    private static nint _AttributesOffset = -1;
+    internal static readonly LazySchema _AttributesOffset = new(0x1028A18A7E139C14);
 
     public ref CUtlVector<CEconItemAttribute> Attributes
     {
         get
         {
-            if (_AttributesOffset == -1) _AttributesOffset = Schema.GetOffset(0x1028A18A7E139C14);
-            return ref _Handle.AsRef<CUtlVector<CEconItemAttribute>>(_AttributesOffset);
+            return ref _Handle.AsRef<CUtlVector<CEconItemAttribute>>(_AttributesOffset.Value);
         }
     }
-    private static nint _ManagerOffset = -1;
+    internal static readonly LazySchema _ManagerOffset = new(0x1028A18AB9A09BE6);
     private CAttributeManagerImpl? _ManagerInstance;
 
     public CAttributeManager? Manager
     {
         get
         {
-            if (_ManagerOffset == -1) _ManagerOffset = Schema.GetOffset(0x1028A18AB9A09BE6);
-            var ptr = _Handle.Read<nint>(_ManagerOffset);
+            var ptr = _Handle.Read<nint>(_ManagerOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _ManagerInstance ??= new CAttributeManagerImpl(0);
             instance.DangerousSetHandle(ptr);

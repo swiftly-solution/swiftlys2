@@ -13,7 +13,7 @@ internal class CMsgInvitationCreatedImpl : TypedProtobuf<CMsgInvitationCreated>,
     }
 
     public ulong GroupId
-    { get => Accessor.GetUInt64("group_id"); set => Accessor.SetUInt64("group_id", value); }
+    { get => Accessor.GetUInt64(1 /* group_id */); set => Accessor.SetUInt64(1 /* group_id */, value); }
     public ulong SteamId
-    { get => Accessor.GetUInt64("steam_id"); set => Accessor.SetUInt64("steam_id", value); }
-}
+    { get => Accessor.GetUInt64(2 /* steam_id */); set => Accessor.SetUInt64(2 /* steam_id */, value); }
+}

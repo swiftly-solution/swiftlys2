@@ -64,7 +64,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
 
     public Task SetDialogVariableStringForPlayerAsync( int playerId, string panelId, string variableName, string value )
     {
-        return SchedulerManager.QueueOrNow(() => SetDialogVariableStringForPlayer(playerId, panelId, variableName, value));
+        return SchedulerManager.QueueOrNow((self: this, playerId, panelId, variableName, value), static s => s.self.SetDialogVariableStringForPlayer(s.playerId, s.panelId, s.variableName, s.value));
     }
 
     public void RemoveDialogVariableStringForPlayer( int playerId, string panelId, string variableName )
@@ -80,7 +80,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
 
     public Task RemoveDialogVariableStringForPlayerAsync( int playerId, string panelId, string variableName )
     {
-        return SchedulerManager.QueueOrNow(() => RemoveDialogVariableStringForPlayer(playerId, panelId, variableName));
+        return SchedulerManager.QueueOrNow((self: this, playerId, panelId, variableName), static s => s.self.RemoveDialogVariableStringForPlayer(s.playerId, s.panelId, s.variableName));
     }
 
     public string? GetDialogVariableStringForPlayer( int playerId, string panelId, string variableName )
@@ -112,7 +112,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
 
     public Task SetDialogVariableStringAsync( string panelId, string variableName, string value )
     {
-        return SchedulerManager.QueueOrNow(() => SetDialogVariableString(panelId, variableName, value));
+        return SchedulerManager.QueueOrNow((self: this, panelId, variableName, value), static s => s.self.SetDialogVariableString(s.panelId, s.variableName, s.value));
     }
 
     public string? GetDialogVariableString( string panelId, string variableName )
@@ -155,7 +155,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
         EHudPanelClassStatus_t classStatus
     )
     {
-        return SchedulerManager.QueueOrNow(() => SetHasClassForPlayer(playerId, panelId, className, classStatus));
+        return SchedulerManager.QueueOrNow((self: this, playerId, panelId, className, classStatus), static s => s.self.SetHasClassForPlayer(s.playerId, s.panelId, s.className, s.classStatus));
     }
 
     public EHudPanelClassStatus_t GetHasClassForPlayer( int playerId, string panelId, string className )
@@ -187,7 +187,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
 
     public Task SetHasClassAsync( string panelId, string className, EHudPanelClassStatus_t classStatus )
     {
-        return SchedulerManager.QueueOrNow(() => SetHasClass(panelId, className, classStatus));
+        return SchedulerManager.QueueOrNow((self: this, panelId, className, classStatus), static s => s.self.SetHasClass(s.panelId, s.className, s.classStatus));
     }
 
     public EHudPanelClassStatus_t GetHasClass( string panelId, string className )
@@ -218,7 +218,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
 
     public Task SetInputCaptureEnabledForPlayerAsync( int playerId, bool enabled )
     {
-        return SchedulerManager.QueueOrNow(() => SetInputCaptureEnabledForPlayer(playerId, enabled));
+        return SchedulerManager.QueueOrNow((self: this, playerId, enabled), static s => s.self.SetInputCaptureEnabledForPlayer(s.playerId, s.enabled));
     }
 
     public void SetInputCaptureEnabled( bool enabled )
@@ -230,7 +230,7 @@ internal partial class CCSCustomHudLayoutImpl : CCSCustomHudLayout
 
     public Task SetInputCaptureEnabledAsync( bool enabled )
     {
-        return SchedulerManager.QueueOrNow(() => SetInputCaptureEnabled(enabled));
+        return SchedulerManager.QueueOrNow((self: this, enabled), static s => s.self.SetInputCaptureEnabled(s.enabled));
     }
 
     public bool IsInputCaptureEnabledForPlayer( int playerId )

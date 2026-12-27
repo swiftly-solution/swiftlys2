@@ -13,5 +13,5 @@ internal class CNETMsg_SplitScreenUserImpl : NetMessage<CNETMsg_SplitScreenUser>
     }
 
     public int Slot
-    { get => Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
-}
+    { get => Accessor.GetInt32(1 /* slot */); set => Accessor.SetInt32(1 /* slot */, value); }
+}

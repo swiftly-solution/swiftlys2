@@ -13,7 +13,7 @@ internal class CDemoFullPacketImpl : TypedProtobuf<CDemoFullPacket>, CDemoFullPa
     }
 
     public CDemoStringTables StringTable
-    { get => new CDemoStringTablesImpl(NativeNetMessages.GetNestedMessage(Address, "string_table"), false); }
+    { get => new CDemoStringTablesImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* string_table */), false); }
     public CDemoPacket Packet
-    { get => new CDemoPacketImpl(NativeNetMessages.GetNestedMessage(Address, "packet"), false); }
-}
+    { get => new CDemoPacketImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* packet */), false); }
+}

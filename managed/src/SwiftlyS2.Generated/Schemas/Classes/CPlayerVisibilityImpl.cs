@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CPlayerVisibilityImpl : CBaseEntityImpl, CPlayerVisibilit
 {
     public CPlayerVisibilityImpl(nint handle) : base(handle) { }
 
-    private static nint _VisibilityStrengthOffset = -1;
+    internal static readonly LazySchema _VisibilityStrengthOffset = new(0x695BAF9B9E8E4E);
 
     public ref float VisibilityStrength
     {
         get
         {
-            if (_VisibilityStrengthOffset == -1) _VisibilityStrengthOffset = Schema.GetOffset(0x695BAF9B9E8E4E);
-            return ref _Handle.AsRef<float>(_VisibilityStrengthOffset);
+            return ref _Handle.AsRef<float>(_VisibilityStrengthOffset.Value);
         }
     }
-    private static nint _FogDistanceMultiplierOffset = -1;
+    internal static readonly LazySchema _FogDistanceMultiplierOffset = new(0x695BAFDB1CD031);
 
     public ref float FogDistanceMultiplier
     {
         get
         {
-            if (_FogDistanceMultiplierOffset == -1) _FogDistanceMultiplierOffset = Schema.GetOffset(0x695BAFDB1CD031);
-            return ref _Handle.AsRef<float>(_FogDistanceMultiplierOffset);
+            return ref _Handle.AsRef<float>(_FogDistanceMultiplierOffset.Value);
         }
     }
-    private static nint _FogMaxDensityMultiplierOffset = -1;
+    internal static readonly LazySchema _FogMaxDensityMultiplierOffset = new(0x695BAF7F993C70);
 
     public ref float FogMaxDensityMultiplier
     {
         get
         {
-            if (_FogMaxDensityMultiplierOffset == -1) _FogMaxDensityMultiplierOffset = Schema.GetOffset(0x695BAF7F993C70);
-            return ref _Handle.AsRef<float>(_FogMaxDensityMultiplierOffset);
+            return ref _Handle.AsRef<float>(_FogMaxDensityMultiplierOffset.Value);
         }
     }
-    private static nint _FadeTimeOffset = -1;
+    internal static readonly LazySchema _FadeTimeOffset = new(0x695BAF00BEDB08);
 
     public ref float FadeTime
     {
         get
         {
-            if (_FadeTimeOffset == -1) _FadeTimeOffset = Schema.GetOffset(0x695BAF00BEDB08);
-            return ref _Handle.AsRef<float>(_FadeTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    internal static readonly LazySchema _StartDisabledOffset = new(0x695BAF61ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0x695BAF61ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static nint _IsEnabledOffset = -1;
+    internal static readonly LazySchema _IsEnabledOffset = new(0x695BAF5360D70E);
 
     public ref bool IsEnabled
     {
         get
         {
-            if (_IsEnabledOffset == -1) _IsEnabledOffset = Schema.GetOffset(0x695BAF5360D70E);
-            return ref _Handle.AsRef<bool>(_IsEnabledOffset);
+            return ref _Handle.AsRef<bool>(_IsEnabledOffset.Value);
         }
     }
 

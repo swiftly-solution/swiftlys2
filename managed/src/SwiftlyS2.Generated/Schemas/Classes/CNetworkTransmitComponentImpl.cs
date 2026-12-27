@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNetworkTransmitComponentImpl : SchemaClass, CNetworkTran
 {
     public CNetworkTransmitComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _TransmitStateOwnedCounterOffset = -1;
+    internal static readonly LazySchema _TransmitStateOwnedCounterOffset = new(0x2D6BD23F6BC30751);
 
     public ref byte TransmitStateOwnedCounter
     {
         get
         {
-            if (_TransmitStateOwnedCounterOffset == -1) _TransmitStateOwnedCounterOffset = Schema.GetOffset(0x2D6BD23F6BC30751);
-            return ref _Handle.AsRef<byte>(_TransmitStateOwnedCounterOffset);
+            return ref _Handle.AsRef<byte>(_TransmitStateOwnedCounterOffset.Value);
         }
     }
 

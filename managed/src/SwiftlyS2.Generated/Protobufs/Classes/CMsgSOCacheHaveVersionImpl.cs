@@ -13,7 +13,7 @@ internal class CMsgSOCacheHaveVersionImpl : TypedProtobuf<CMsgSOCacheHaveVersion
     }
 
     public CMsgSOIDOwner Soid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, "soid"), false); }
+    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* soid */), false); }
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
-}
+    { get => Accessor.GetUInt64(2 /* version */); set => Accessor.SetUInt64(2 /* version */, value); }
+}

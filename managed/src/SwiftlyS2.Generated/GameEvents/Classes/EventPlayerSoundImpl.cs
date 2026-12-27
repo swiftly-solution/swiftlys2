@@ -18,23 +18,23 @@ internal class EventPlayerSoundImpl : GameEvent<EventPlayerSound>, EventPlayerSo
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public int Radius
-    { get => Accessor.GetInt32("radius"); set => Accessor.SetInt32("radius", value); }
+    { get => Accessor.GetInt32(0x6DABCDDCu /* radius */); set => Accessor.SetInt32(0x6DABCDDCu /* radius */, value); }
 
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(0x596322E2u /* duration */); set => Accessor.SetFloat(0x596322E2u /* duration */, value); }
 
     public bool Step
-    { get => Accessor.GetBool("step"); set => Accessor.SetBool("step", value); }
+    { get => Accessor.GetBool(0x15002351u /* step */); set => Accessor.SetBool(0x15002351u /* step */, value); }
 }

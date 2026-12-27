@@ -12,4 +12,4 @@ internal class CUserMessageGameTitleImpl : NetMessage<CUserMessageGameTitle>, CU
     {
     }
 
-}
+}

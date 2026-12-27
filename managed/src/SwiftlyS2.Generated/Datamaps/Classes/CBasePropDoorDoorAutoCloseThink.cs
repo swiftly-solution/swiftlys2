@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBasePropDoorDoorAutoCloseThink()
     {
-        CBasePropDoorDoorAutoCloseThinkHookGuid = CBasePropDoorDoorAutoCloseThinkGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorAutoCloseThinkPipeline(a1, () => next()(a1)));
+        CBasePropDoorDoorAutoCloseThinkHookGuid = CBasePropDoorDoorAutoCloseThinkGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorAutoCloseThinkPipeline(a1, next));
         return CBasePropDoorDoorAutoCloseThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBasePropDoorDoorAutoCloseThinkPipeline(nint a1, Action callOriginal)
+    private static void CBasePropDoorDoorAutoCloseThinkPipeline(nint a1, Func<CBasePropDoorDoorAutoCloseThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBasePropDoor>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBasePropDoor ?? Helper.AsSchema<CBasePropDoor>(a1);
 
             var preCtx = new CBasePropDoorDoorAutoCloseThinkPreContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDoorAutoCloseThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBasePropDoorDoorAutoCloseThinkPostContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDoorAutoCloseThinkPost(ref postCtx);

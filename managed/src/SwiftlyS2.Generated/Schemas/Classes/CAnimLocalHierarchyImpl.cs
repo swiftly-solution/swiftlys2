@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
 {
     public CAnimLocalHierarchyImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneOffset = -1;
+    internal static readonly LazySchema _BoneOffset = new(0x3D14C1ED515646C4);
 
     public ref CBufferString Bone
     {
         get
         {
-            if (_BoneOffset == -1) _BoneOffset = Schema.GetOffset(0x3D14C1ED515646C4);
-            return ref _Handle.AsRef<CBufferString>(_BoneOffset);
+            return ref _Handle.AsRef<CBufferString>(_BoneOffset.Value);
         }
     }
-    private static nint _NewParentOffset = -1;
+    internal static readonly LazySchema _NewParentOffset = new(0x3D14C1ED40620004);
 
     public ref CBufferString NewParent
     {
         get
         {
-            if (_NewParentOffset == -1) _NewParentOffset = Schema.GetOffset(0x3D14C1ED40620004);
-            return ref _Handle.AsRef<CBufferString>(_NewParentOffset);
+            return ref _Handle.AsRef<CBufferString>(_NewParentOffset.Value);
         }
     }
-    private static nint _StartFrameOffset = -1;
+    internal static readonly LazySchema _StartFrameOffset = new(0x3D14C1ED9134F088);
 
     public ref int StartFrame
     {
         get
         {
-            if (_StartFrameOffset == -1) _StartFrameOffset = Schema.GetOffset(0x3D14C1ED9134F088);
-            return ref _Handle.AsRef<int>(_StartFrameOffset);
+            return ref _Handle.AsRef<int>(_StartFrameOffset.Value);
         }
     }
-    private static nint _PeakFrameOffset = -1;
+    internal static readonly LazySchema _PeakFrameOffset = new(0x3D14C1ED3BAFAFC7);
 
     public ref int PeakFrame
     {
         get
         {
-            if (_PeakFrameOffset == -1) _PeakFrameOffset = Schema.GetOffset(0x3D14C1ED3BAFAFC7);
-            return ref _Handle.AsRef<int>(_PeakFrameOffset);
+            return ref _Handle.AsRef<int>(_PeakFrameOffset.Value);
         }
     }
-    private static nint _TailFrameOffset = -1;
+    internal static readonly LazySchema _TailFrameOffset = new(0x3D14C1ED3F824524);
 
     public ref int TailFrame
     {
         get
         {
-            if (_TailFrameOffset == -1) _TailFrameOffset = Schema.GetOffset(0x3D14C1ED3F824524);
-            return ref _Handle.AsRef<int>(_TailFrameOffset);
+            return ref _Handle.AsRef<int>(_TailFrameOffset.Value);
         }
     }
-    private static nint _EndFrameOffset = -1;
+    internal static readonly LazySchema _EndFrameOffset = new(0x3D14C1EDEA91BD07);
 
     public ref int EndFrame
     {
         get
         {
-            if (_EndFrameOffset == -1) _EndFrameOffset = Schema.GetOffset(0x3D14C1EDEA91BD07);
-            return ref _Handle.AsRef<int>(_EndFrameOffset);
+            return ref _Handle.AsRef<int>(_EndFrameOffset.Value);
         }
     }
 

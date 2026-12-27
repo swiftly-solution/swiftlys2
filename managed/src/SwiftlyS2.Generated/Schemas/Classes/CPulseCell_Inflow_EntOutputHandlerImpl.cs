@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,39 @@ internal partial class CPulseCell_Inflow_EntOutputHandlerImpl : CPulseCell_Inflo
 {
     public CPulseCell_Inflow_EntOutputHandlerImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceEntityOffset = -1;
+    internal static readonly LazySchema _SourceEntityOffset = new(0x8C9310C4AD2DB063);
     private SchemaUntypedField? _SourceEntityInstance;
 
     public SchemaUntypedField SourceEntity
     {
         get
         {
-            if (_SourceEntityOffset == -1) _SourceEntityOffset = Schema.GetOffset(0x8C9310C4AD2DB063);
             var instance = _SourceEntityInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SourceEntityOffset);
+            instance.DangerousSetHandle(_Handle + _SourceEntityOffset.Value);
             return instance;
         }
     }
-    private static nint _SourceOutputOffset = -1;
+    internal static readonly LazySchema _SourceOutputOffset = new(0x8C9310C42D46D7F5);
     private SchemaUntypedField? _SourceOutputInstance;
 
     public SchemaUntypedField SourceOutput
     {
         get
         {
-            if (_SourceOutputOffset == -1) _SourceOutputOffset = Schema.GetOffset(0x8C9310C42D46D7F5);
             var instance = _SourceOutputInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SourceOutputOffset);
+            instance.DangerousSetHandle(_Handle + _SourceOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _ExpectedParamTypeOffset = -1;
+    internal static readonly LazySchema _ExpectedParamTypeOffset = new(0x8C9310C41C1CB8A6);
     private SchemaUntypedField? _ExpectedParamTypeInstance;
 
     public SchemaUntypedField ExpectedParamType
     {
         get
         {
-            if (_ExpectedParamTypeOffset == -1) _ExpectedParamTypeOffset = Schema.GetOffset(0x8C9310C41C1CB8A6);
             var instance = _ExpectedParamTypeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ExpectedParamTypeOffset);
+            instance.DangerousSetHandle(_Handle + _ExpectedParamTypeOffset.Value);
             return instance;
         }
     }

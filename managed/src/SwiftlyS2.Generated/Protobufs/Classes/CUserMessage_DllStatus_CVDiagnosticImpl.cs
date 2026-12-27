@@ -13,11 +13,11 @@ internal class CUserMessage_DllStatus_CVDiagnosticImpl : TypedProtobuf<CUserMess
     }
 
     public uint Id
-    { get => Accessor.GetUInt32("id"); set => Accessor.SetUInt32("id", value); }
+    { get => Accessor.GetUInt32(1 /* id */); set => Accessor.SetUInt32(1 /* id */, value); }
     public uint Extended
-    { get => Accessor.GetUInt32("extended"); set => Accessor.SetUInt32("extended", value); }
+    { get => Accessor.GetUInt32(2 /* extended */); set => Accessor.SetUInt32(2 /* extended */, value); }
     public ulong Value
-    { get => Accessor.GetUInt64("value"); set => Accessor.SetUInt64("value", value); }
+    { get => Accessor.GetUInt64(3 /* value */); set => Accessor.SetUInt64(3 /* value */, value); }
     public string StringValue
-    { get => Accessor.GetString("string_value"); set => Accessor.SetString("string_value", value); }
-}
+    { get => Accessor.GetString(4 /* string_value */); set => Accessor.SetString(4 /* string_value */, value); }
+}

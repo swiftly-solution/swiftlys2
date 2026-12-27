@@ -13,21 +13,21 @@ internal class TournamentEventImpl : TypedProtobuf<TournamentEvent>, TournamentE
     }
 
     public int EventId
-    { get => Accessor.GetInt32("event_id"); set => Accessor.SetInt32("event_id", value); }
+    { get => Accessor.GetInt32(1 /* event_id */); set => Accessor.SetInt32(1 /* event_id */, value); }
     public string EventTag
-    { get => Accessor.GetString("event_tag"); set => Accessor.SetString("event_tag", value); }
+    { get => Accessor.GetString(2 /* event_tag */); set => Accessor.SetString(2 /* event_tag */, value); }
     public string EventName
-    { get => Accessor.GetString("event_name"); set => Accessor.SetString("event_name", value); }
+    { get => Accessor.GetString(3 /* event_name */); set => Accessor.SetString(3 /* event_name */, value); }
     public uint EventTimeStart
-    { get => Accessor.GetUInt32("event_time_start"); set => Accessor.SetUInt32("event_time_start", value); }
+    { get => Accessor.GetUInt32(4 /* event_time_start */); set => Accessor.SetUInt32(4 /* event_time_start */, value); }
     public uint EventTimeEnd
-    { get => Accessor.GetUInt32("event_time_end"); set => Accessor.SetUInt32("event_time_end", value); }
+    { get => Accessor.GetUInt32(5 /* event_time_end */); set => Accessor.SetUInt32(5 /* event_time_end */, value); }
     public int EventPublic
-    { get => Accessor.GetInt32("event_public"); set => Accessor.SetInt32("event_public", value); }
+    { get => Accessor.GetInt32(6 /* event_public */); set => Accessor.SetInt32(6 /* event_public */, value); }
     public int EventStageId
-    { get => Accessor.GetInt32("event_stage_id"); set => Accessor.SetInt32("event_stage_id", value); }
+    { get => Accessor.GetInt32(7 /* event_stage_id */); set => Accessor.SetInt32(7 /* event_stage_id */, value); }
     public string EventStageName
-    { get => Accessor.GetString("event_stage_name"); set => Accessor.SetString("event_stage_name", value); }
+    { get => Accessor.GetString(8 /* event_stage_name */); set => Accessor.SetString(8 /* event_stage_name */, value); }
     public uint ActiveSectionId
-    { get => Accessor.GetUInt32("active_section_id"); set => Accessor.SetUInt32("active_section_id", value); }
-}
+    { get => Accessor.GetUInt32(9 /* active_section_id */); set => Accessor.SetUInt32(9 /* active_section_id */, value); }
+}

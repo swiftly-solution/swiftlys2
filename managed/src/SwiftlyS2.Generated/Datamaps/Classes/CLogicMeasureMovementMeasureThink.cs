@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCLogicMeasureMovementMeasureThink()
     {
-        CLogicMeasureMovementMeasureThinkHookGuid = CLogicMeasureMovementMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicMeasureMovementMeasureThinkPipeline(a1, () => next()(a1)));
+        CLogicMeasureMovementMeasureThinkHookGuid = CLogicMeasureMovementMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicMeasureMovementMeasureThinkPipeline(a1, next));
         return CLogicMeasureMovementMeasureThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CLogicMeasureMovementMeasureThinkPipeline(nint a1, Action callOriginal)
+    private static void CLogicMeasureMovementMeasureThinkPipeline(nint a1, Func<CLogicMeasureMovementMeasureThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CLogicMeasureMovement>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CLogicMeasureMovement ?? Helper.AsSchema<CLogicMeasureMovement>(a1);
 
             var preCtx = new CLogicMeasureMovementMeasureThinkPreContext { SchemaObject = schemaObject };
             InvokeCLogicMeasureMovementMeasureThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CLogicMeasureMovementMeasureThinkPostContext { SchemaObject = schemaObject };
             InvokeCLogicMeasureMovementMeasureThinkPost(ref postCtx);

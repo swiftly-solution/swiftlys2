@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class IntervalTimerImpl : SchemaClass, IntervalTimer
 {
     public IntervalTimerImpl(nint handle) : base(handle) { }
 
-    private static nint _TimestampOffset = -1;
+    internal static readonly LazySchema _TimestampOffset = new(0x8FD39659B6C56F43);
     private GameTime_tImpl? _TimestampInstance;
 
     public GameTime_t Timestamp
     {
         get
         {
-            if (_TimestampOffset == -1) _TimestampOffset = Schema.GetOffset(0x8FD39659B6C56F43);
             var instance = _TimestampInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TimestampOffset);
+            instance.DangerousSetHandle(_Handle + _TimestampOffset.Value);
             return instance;
         }
     }
-    private static nint _WorldGroupIdOffset = -1;
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x8FD396597414B193);
 
     public ref uint WorldGroupId
     {
         get
         {
-            if (_WorldGroupIdOffset == -1) _WorldGroupIdOffset = Schema.GetOffset(0x8FD396597414B193);
-            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset);
+            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset.Value);
         }
     }
 

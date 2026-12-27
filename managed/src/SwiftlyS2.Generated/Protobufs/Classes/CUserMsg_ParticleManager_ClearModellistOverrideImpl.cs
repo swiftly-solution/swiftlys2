@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_ClearModellistOverrideImpl : TypedProtob
     }
 
     public uint Groupid
-    { get => Accessor.GetUInt32("groupid"); set => Accessor.SetUInt32("groupid", value); }
-}
+    { get => Accessor.GetUInt32(1 /* groupid */); set => Accessor.SetUInt32(1 /* groupid */, value); }
+}

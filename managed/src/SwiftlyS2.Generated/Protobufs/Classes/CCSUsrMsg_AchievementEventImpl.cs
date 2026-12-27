@@ -13,9 +13,9 @@ internal class CCSUsrMsg_AchievementEventImpl : NetMessage<CCSUsrMsg_Achievement
     }
 
     public int Achievement
-    { get => Accessor.GetInt32("achievement"); set => Accessor.SetInt32("achievement", value); }
+    { get => Accessor.GetInt32(1 /* achievement */); set => Accessor.SetInt32(1 /* achievement */, value); }
     public int Count
-    { get => Accessor.GetInt32("count"); set => Accessor.SetInt32("count", value); }
+    { get => Accessor.GetInt32(2 /* count */); set => Accessor.SetInt32(2 /* count */, value); }
     public int UserId
-    { get => Accessor.GetInt32("user_id"); set => Accessor.SetInt32("user_id", value); }
-}
+    { get => Accessor.GetInt32(3 /* user_id */); set => Accessor.SetInt32(3 /* user_id */, value); }
+}

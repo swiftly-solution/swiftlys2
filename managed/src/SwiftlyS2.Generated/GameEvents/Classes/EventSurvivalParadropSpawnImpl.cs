@@ -18,5 +18,5 @@ internal class EventSurvivalParadropSpawnImpl : GameEvent<EventSurvivalParadropS
     }
 
     public short EntityID
-    { get => (short)Accessor.GetInt32("entityid"); set => Accessor.SetInt32("entityid", value); }
+    { get => (short)Accessor.GetInt32(0x8C431576u /* entityid */); set => Accessor.SetInt32(0x8C431576u /* entityid */, value); }
 }

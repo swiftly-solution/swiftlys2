@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CVoiceContainerMultiBlenderImpl : CVoiceContainerBaseImpl
 {
     public CVoiceContainerMultiBlenderImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundsToPlayOffset = -1;
+    internal static readonly LazySchema _SoundsToPlayOffset = new(0x98BE4B54DCB5F70E);
     private CSoundContainerReferenceArrayImpl? _SoundsToPlayInstance;
 
     public CSoundContainerReferenceArray SoundsToPlay
     {
         get
         {
-            if (_SoundsToPlayOffset == -1) _SoundsToPlayOffset = Schema.GetOffset(0x98BE4B54DCB5F70E);
             var instance = _SoundsToPlayInstance ??= new CSoundContainerReferenceArrayImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundsToPlayOffset);
+            instance.DangerousSetHandle(_Handle + _SoundsToPlayOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendFactorOffset = -1;
+    internal static readonly LazySchema _BlendFactorOffset = new(0x98BE4B54FF4DA451);
 
     public ref float BlendFactor
     {
         get
         {
-            if (_BlendFactorOffset == -1) _BlendFactorOffset = Schema.GetOffset(0x98BE4B54FF4DA451);
-            return ref _Handle.AsRef<float>(_BlendFactorOffset);
+            return ref _Handle.AsRef<float>(_BlendFactorOffset.Value);
         }
     }
-    private static nint _CrossoverOffset = -1;
+    internal static readonly LazySchema _CrossoverOffset = new(0x98BE4B54F50498C7);
 
     public ref float Crossover
     {
         get
         {
-            if (_CrossoverOffset == -1) _CrossoverOffset = Schema.GetOffset(0x98BE4B54F50498C7);
-            return ref _Handle.AsRef<float>(_CrossoverOffset);
+            return ref _Handle.AsRef<float>(_CrossoverOffset.Value);
         }
     }
 

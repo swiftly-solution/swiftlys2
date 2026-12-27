@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CSSDSEndFrameViewInfoImpl : SchemaClass, CSSDSEndFrameVie
 {
     public CSSDSEndFrameViewInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _ViewIdOffset = -1;
+    internal static readonly LazySchema _ViewIdOffset = new(0xE2792496AE3CB1A1);
 
     public ref ulong ViewId
     {
         get
         {
-            if (_ViewIdOffset == -1) _ViewIdOffset = Schema.GetOffset(0xE2792496AE3CB1A1);
-            return ref _Handle.AsRef<ulong>(_ViewIdOffset);
+            return ref _Handle.AsRef<ulong>(_ViewIdOffset.Value);
         }
     }
-    private static nint _ViewNameOffset = -1;
+    internal static readonly LazySchema _ViewNameOffset = new(0xE2792496BA5BBDBB);
 
     public string ViewName
     {
         get
         {
-            if (_ViewNameOffset == -1) _ViewNameOffset = Schema.GetOffset(0xE2792496BA5BBDBB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ViewNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ViewNameOffset.Value));
         }
         set
         {
-            if (_ViewNameOffset == -1) _ViewNameOffset = Schema.GetOffset(0xE2792496BA5BBDBB);
-            Schema.SetCUtlString(_Handle, _ViewNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ViewNameOffset.Value, value);
         }
     }
 

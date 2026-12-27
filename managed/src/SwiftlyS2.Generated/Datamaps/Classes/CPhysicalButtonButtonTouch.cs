@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysicalButtonButtonTouch()
     {
-        CPhysicalButtonButtonTouchHookGuid = CPhysicalButtonButtonTouchGetUnmanagedFunction().AddHook(next => (a1) => CPhysicalButtonButtonTouchPipeline(a1, () => next()(a1)));
+        CPhysicalButtonButtonTouchHookGuid = CPhysicalButtonButtonTouchGetUnmanagedFunction().AddHook(next => (a1) => CPhysicalButtonButtonTouchPipeline(a1, next));
         return CPhysicalButtonButtonTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysicalButtonButtonTouchPipeline(nint a1, Action callOriginal)
+    private static void CPhysicalButtonButtonTouchPipeline(nint a1, Func<CPhysicalButtonButtonTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPhysicalButton>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPhysicalButton ?? Helper.AsSchema<CPhysicalButton>(a1);
 
             var preCtx = new CPhysicalButtonButtonTouchPreContext { SchemaObject = schemaObject };
             InvokeCPhysicalButtonButtonTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysicalButtonButtonTouchPostContext { SchemaObject = schemaObject };
             InvokeCPhysicalButtonButtonTouchPost(ref postCtx);

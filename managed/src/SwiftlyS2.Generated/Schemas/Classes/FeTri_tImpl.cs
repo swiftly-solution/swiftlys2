@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class FeTri_tImpl : SchemaClass, FeTri_t
 {
     public FeTri_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    internal static readonly LazySchema _NodeOffset = new(0x75C07D86CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0x75C07D86CD6694B9);
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x75C07D86CD6694B9, 3, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 3, 2, 2);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static nint _W1Offset = -1;
+    internal static readonly LazySchema _W1Offset = new(0x75C07D8610473805);
 
     public ref float W1
     {
         get
         {
-            if (_W1Offset == -1) _W1Offset = Schema.GetOffset(0x75C07D8610473805);
-            return ref _Handle.AsRef<float>(_W1Offset);
+            return ref _Handle.AsRef<float>(_W1Offset.Value);
         }
     }
-    private static nint _W2Offset = -1;
+    internal static readonly LazySchema _W2Offset = new(0x75C07D860D47334C);
 
     public ref float W2
     {
         get
         {
-            if (_W2Offset == -1) _W2Offset = Schema.GetOffset(0x75C07D860D47334C);
-            return ref _Handle.AsRef<float>(_W2Offset);
+            return ref _Handle.AsRef<float>(_W2Offset.Value);
         }
     }
-    private static nint _V1xOffset = -1;
+    internal static readonly LazySchema _V1xOffset = new(0x75C07D8680EC4B30);
 
     public ref float V1x
     {
         get
         {
-            if (_V1xOffset == -1) _V1xOffset = Schema.GetOffset(0x75C07D8680EC4B30);
-            return ref _Handle.AsRef<float>(_V1xOffset);
+            return ref _Handle.AsRef<float>(_V1xOffset.Value);
         }
     }
-    private static nint _V2Offset = -1;
+    internal static readonly LazySchema _V2Offset = new(0x75C07D86974A4B21);
 
     public ref Vector2D V2
     {
         get
         {
-            if (_V2Offset == -1) _V2Offset = Schema.GetOffset(0x75C07D86974A4B21);
-            return ref _Handle.AsRef<Vector2D>(_V2Offset);
+            return ref _Handle.AsRef<Vector2D>(_V2Offset.Value);
         }
     }
 

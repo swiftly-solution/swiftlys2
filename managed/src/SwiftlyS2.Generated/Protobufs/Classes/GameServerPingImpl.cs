@@ -13,9 +13,9 @@ internal class GameServerPingImpl : TypedProtobuf<GameServerPing>, GameServerPin
     }
 
     public int Ping
-    { get => Accessor.GetInt32("ping"); set => Accessor.SetInt32("ping", value); }
+    { get => Accessor.GetInt32(2 /* ping */); set => Accessor.SetInt32(2 /* ping */, value); }
     public uint Ip
-    { get => Accessor.GetUInt32("ip"); set => Accessor.SetUInt32("ip", value); }
+    { get => Accessor.GetUInt32(3 /* ip */); set => Accessor.SetUInt32(3 /* ip */, value); }
     public uint Instances
-    { get => Accessor.GetUInt32("instances"); set => Accessor.SetUInt32("instances", value); }
-}
+    { get => Accessor.GetUInt32(5 /* instances */); set => Accessor.SetUInt32(5 /* instances */, value); }
+}

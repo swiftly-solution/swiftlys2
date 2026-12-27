@@ -1,0 +1,38 @@
+{
+  // The pattern doesn't exist, so it has to fall back to the search
+  "Tester::SearchString": {
+    "lib": "server",
+    "windows": "DE AD BE EF DE AD BE EF DE AD BE EF",
+    "linux": "DE AD BE EF DE AD BE EF DE AD BE EF",
+    "search": { "string": "CBaseEntity::TakeDamageOld: damagetype %d with info.GetDamageForce() == Vector::vZero\n" }
+  },
+  // The first alternative doesn't match anything
+  "Tester::SearchArgument": {
+    "lib": "server",
+    "search": [
+      { "string": "Tester::NoSuchStringZzz" },
+      { "argument": { "base": { "string": "plant_bomb could not create a bomb.\n" }, "string": "BombPlanted" } }
+    ]
+  },
+  "Tester::SearchConVar": {
+    "lib": "server",
+    "search": { "convar": ["sv_optimizedmovement", "sv_use_playercache"] }
+  },
+  "Tester::SearchVTable": {
+    "lib": "server",
+    "search": { "vtable": "CTraceFilterForPlayerHeadCollision" }
+  },
+  "Tester::SearchConCommand": {
+    "lib": "server",
+    "search": { "concommand": "bot_kick" }
+  },
+  // These two log an error
+  "Tester::SearchMissing": {
+    "lib": "server",
+    "search": { "string": "Tester::NoSuchStringZzz" }
+  },
+  "Tester::SearchInvalid": {
+    "lib": "server",
+    "search": { "strings": "Input" }
+  }
+}

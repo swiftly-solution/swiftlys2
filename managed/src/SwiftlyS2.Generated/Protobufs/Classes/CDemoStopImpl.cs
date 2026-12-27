@@ -12,4 +12,4 @@ internal class CDemoStopImpl : TypedProtobuf<CDemoStop>, CDemoStop
     {
     }
 
-}
+}

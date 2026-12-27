@@ -18,20 +18,20 @@ internal class EventDroneCargoDetachedImpl : GameEvent<EventDroneCargoDetached>,
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short Cargo
-    { get => (short)Accessor.GetInt32("cargo"); set => Accessor.SetInt32("cargo", value); }
+    { get => (short)Accessor.GetInt32(0xF37B42A9u /* cargo */); set => Accessor.SetInt32(0xF37B42A9u /* cargo */, value); }
 
     public bool Delivered
-    { get => Accessor.GetBool("delivered"); set => Accessor.SetBool("delivered", value); }
+    { get => Accessor.GetBool(0x5E2A5F87u /* delivered */); set => Accessor.SetBool(0x5E2A5F87u /* delivered */, value); }
 }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CTwistConstraintImpl : CBaseConstraintImpl, CTwistConstra
 {
     public CTwistConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _InverseOffset = -1;
+    internal static readonly LazySchema _InverseOffset = new(0xA3EC320A0DE8C163);
 
     public ref bool Inverse
     {
         get
         {
-            if (_InverseOffset == -1) _InverseOffset = Schema.GetOffset(0xA3EC320A0DE8C163);
-            return ref _Handle.AsRef<bool>(_InverseOffset);
+            return ref _Handle.AsRef<bool>(_InverseOffset.Value);
         }
     }
-    private static nint _ParentBindRotationOffset = -1;
+    internal static readonly LazySchema _ParentBindRotationOffset = new(0xA3EC320AE46C74E5);
 
     public ref Quaternion ParentBindRotation
     {
         get
         {
-            if (_ParentBindRotationOffset == -1) _ParentBindRotationOffset = Schema.GetOffset(0xA3EC320AE46C74E5);
-            return ref _Handle.AsRef<Quaternion>(_ParentBindRotationOffset);
+            return ref _Handle.AsRef<Quaternion>(_ParentBindRotationOffset.Value);
         }
     }
-    private static nint _ChildBindRotationOffset = -1;
+    internal static readonly LazySchema _ChildBindRotationOffset = new(0xA3EC320A0FCDDACB);
 
     public ref Quaternion ChildBindRotation
     {
         get
         {
-            if (_ChildBindRotationOffset == -1) _ChildBindRotationOffset = Schema.GetOffset(0xA3EC320A0FCDDACB);
-            return ref _Handle.AsRef<Quaternion>(_ChildBindRotationOffset);
+            return ref _Handle.AsRef<Quaternion>(_ChildBindRotationOffset.Value);
         }
     }
 

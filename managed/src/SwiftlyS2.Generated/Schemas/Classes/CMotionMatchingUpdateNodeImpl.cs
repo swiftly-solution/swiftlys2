@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,243 +17,220 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
 {
     public CMotionMatchingUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _DataSetOffset = -1;
+    internal static readonly LazySchema _DataSetOffset = new(0x69501C92DA4F8423);
     private CMotionDataSetImpl? _DataSetInstance;
 
     public CMotionDataSet DataSet
     {
         get
         {
-            if (_DataSetOffset == -1) _DataSetOffset = Schema.GetOffset(0x69501C92DA4F8423);
             var instance = _DataSetInstance ??= new CMotionDataSetImpl(0);
-            instance.DangerousSetHandle(_Handle + _DataSetOffset);
+            instance.DangerousSetHandle(_Handle + _DataSetOffset.Value);
             return instance;
         }
     }
-    private static nint _MetricsOffset = -1;
+    internal static readonly LazySchema _MetricsOffset = new(0x69501C922104DB96);
 
     public ref CUtlVector<SchemaUntypedField> Metrics
     {
         get
         {
-            if (_MetricsOffset == -1) _MetricsOffset = Schema.GetOffset(0x69501C922104DB96);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MetricsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MetricsOffset.Value);
         }
     }
-    private static nint _WeightsOffset = -1;
+    internal static readonly LazySchema _WeightsOffset = new(0x69501C9277B2F91E);
 
     public ref CUtlVector<float> Weights
     {
         get
         {
-            if (_WeightsOffset == -1) _WeightsOffset = Schema.GetOffset(0x69501C9277B2F91E);
-            return ref _Handle.AsRef<CUtlVector<float>>(_WeightsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_WeightsOffset.Value);
         }
     }
-    private static nint _SearchEveryTickOffset = -1;
+    internal static readonly LazySchema _SearchEveryTickOffset = new(0x69501C92F2CEEE05);
 
     public ref bool SearchEveryTick
     {
         get
         {
-            if (_SearchEveryTickOffset == -1) _SearchEveryTickOffset = Schema.GetOffset(0x69501C92F2CEEE05);
-            return ref _Handle.AsRef<bool>(_SearchEveryTickOffset);
+            return ref _Handle.AsRef<bool>(_SearchEveryTickOffset.Value);
         }
     }
-    private static nint _SearchIntervalOffset = -1;
+    internal static readonly LazySchema _SearchIntervalOffset = new(0x69501C9293E76A9E);
 
     public ref float SearchInterval
     {
         get
         {
-            if (_SearchIntervalOffset == -1) _SearchIntervalOffset = Schema.GetOffset(0x69501C9293E76A9E);
-            return ref _Handle.AsRef<float>(_SearchIntervalOffset);
+            return ref _Handle.AsRef<float>(_SearchIntervalOffset.Value);
         }
     }
-    private static nint _SearchWhenClipEndsOffset = -1;
+    internal static readonly LazySchema _SearchWhenClipEndsOffset = new(0x69501C926A2E4B81);
 
     public ref bool SearchWhenClipEnds
     {
         get
         {
-            if (_SearchWhenClipEndsOffset == -1) _SearchWhenClipEndsOffset = Schema.GetOffset(0x69501C926A2E4B81);
-            return ref _Handle.AsRef<bool>(_SearchWhenClipEndsOffset);
+            return ref _Handle.AsRef<bool>(_SearchWhenClipEndsOffset.Value);
         }
     }
-    private static nint _SearchWhenGoalChangesOffset = -1;
+    internal static readonly LazySchema _SearchWhenGoalChangesOffset = new(0x69501C927EC9CEE3);
 
     public ref bool SearchWhenGoalChanges
     {
         get
         {
-            if (_SearchWhenGoalChangesOffset == -1) _SearchWhenGoalChangesOffset = Schema.GetOffset(0x69501C927EC9CEE3);
-            return ref _Handle.AsRef<bool>(_SearchWhenGoalChangesOffset);
+            return ref _Handle.AsRef<bool>(_SearchWhenGoalChangesOffset.Value);
         }
     }
-    private static nint _BlendCurveOffset = -1;
+    internal static readonly LazySchema _BlendCurveOffset = new(0x69501C9291978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve
     {
         get
         {
-            if (_BlendCurveOffset == -1) _BlendCurveOffset = Schema.GetOffset(0x69501C9291978183);
             var instance = _BlendCurveInstance ??= new CBlendCurveImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendCurveOffset);
+            instance.DangerousSetHandle(_Handle + _BlendCurveOffset.Value);
             return instance;
         }
     }
-    private static nint _SampleRateOffset = -1;
+    internal static readonly LazySchema _SampleRateOffset = new(0x69501C922545791F);
 
     public ref float SampleRate
     {
         get
         {
-            if (_SampleRateOffset == -1) _SampleRateOffset = Schema.GetOffset(0x69501C922545791F);
-            return ref _Handle.AsRef<float>(_SampleRateOffset);
+            return ref _Handle.AsRef<float>(_SampleRateOffset.Value);
         }
     }
-    private static nint _BlendTimeOffset = -1;
+    internal static readonly LazySchema _BlendTimeOffset = new(0x69501C92A6206E9F);
 
     public ref float BlendTime
     {
         get
         {
-            if (_BlendTimeOffset == -1) _BlendTimeOffset = Schema.GetOffset(0x69501C92A6206E9F);
-            return ref _Handle.AsRef<float>(_BlendTimeOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static nint _LockClipWhenWaningOffset = -1;
+    internal static readonly LazySchema _LockClipWhenWaningOffset = new(0x69501C9218DA5DAE);
 
     public ref bool LockClipWhenWaning
     {
         get
         {
-            if (_LockClipWhenWaningOffset == -1) _LockClipWhenWaningOffset = Schema.GetOffset(0x69501C9218DA5DAE);
-            return ref _Handle.AsRef<bool>(_LockClipWhenWaningOffset);
+            return ref _Handle.AsRef<bool>(_LockClipWhenWaningOffset.Value);
         }
     }
-    private static nint _SelectionThresholdOffset = -1;
+    internal static readonly LazySchema _SelectionThresholdOffset = new(0x69501C92FDC93176);
 
     public ref float SelectionThreshold
     {
         get
         {
-            if (_SelectionThresholdOffset == -1) _SelectionThresholdOffset = Schema.GetOffset(0x69501C92FDC93176);
-            return ref _Handle.AsRef<float>(_SelectionThresholdOffset);
+            return ref _Handle.AsRef<float>(_SelectionThresholdOffset.Value);
         }
     }
-    private static nint _ReselectionTimeWindowOffset = -1;
+    internal static readonly LazySchema _ReselectionTimeWindowOffset = new(0x69501C923E1DEB69);
 
     public ref float ReselectionTimeWindow
     {
         get
         {
-            if (_ReselectionTimeWindowOffset == -1) _ReselectionTimeWindowOffset = Schema.GetOffset(0x69501C923E1DEB69);
-            return ref _Handle.AsRef<float>(_ReselectionTimeWindowOffset);
+            return ref _Handle.AsRef<float>(_ReselectionTimeWindowOffset.Value);
         }
     }
-    private static nint _EnableRotationCorrectionOffset = -1;
+    internal static readonly LazySchema _EnableRotationCorrectionOffset = new(0x69501C922632BA1C);
 
     public ref bool EnableRotationCorrection
     {
         get
         {
-            if (_EnableRotationCorrectionOffset == -1) _EnableRotationCorrectionOffset = Schema.GetOffset(0x69501C922632BA1C);
-            return ref _Handle.AsRef<bool>(_EnableRotationCorrectionOffset);
+            return ref _Handle.AsRef<bool>(_EnableRotationCorrectionOffset.Value);
         }
     }
-    private static nint _GoalAssistOffset = -1;
+    internal static readonly LazySchema _GoalAssistOffset = new(0x69501C923FDD6989);
 
     public ref bool GoalAssist
     {
         get
         {
-            if (_GoalAssistOffset == -1) _GoalAssistOffset = Schema.GetOffset(0x69501C923FDD6989);
-            return ref _Handle.AsRef<bool>(_GoalAssistOffset);
+            return ref _Handle.AsRef<bool>(_GoalAssistOffset.Value);
         }
     }
-    private static nint _GoalAssistDistanceOffset = -1;
+    internal static readonly LazySchema _GoalAssistDistanceOffset = new(0x69501C92593568B0);
 
     public ref float GoalAssistDistance
     {
         get
         {
-            if (_GoalAssistDistanceOffset == -1) _GoalAssistDistanceOffset = Schema.GetOffset(0x69501C92593568B0);
-            return ref _Handle.AsRef<float>(_GoalAssistDistanceOffset);
+            return ref _Handle.AsRef<float>(_GoalAssistDistanceOffset.Value);
         }
     }
-    private static nint _GoalAssistToleranceOffset = -1;
+    internal static readonly LazySchema _GoalAssistToleranceOffset = new(0x69501C92D338CA16);
 
     public ref float GoalAssistTolerance
     {
         get
         {
-            if (_GoalAssistToleranceOffset == -1) _GoalAssistToleranceOffset = Schema.GetOffset(0x69501C92D338CA16);
-            return ref _Handle.AsRef<float>(_GoalAssistToleranceOffset);
+            return ref _Handle.AsRef<float>(_GoalAssistToleranceOffset.Value);
         }
     }
-    private static nint _DistanceScale_DampingOffset = -1;
+    internal static readonly LazySchema _DistanceScale_DampingOffset = new(0x69501C92EA57FBF5);
     private CAnimInputDampingImpl? _DistanceScale_DampingInstance;
 
     public CAnimInputDamping DistanceScale_Damping
     {
         get
         {
-            if (_DistanceScale_DampingOffset == -1) _DistanceScale_DampingOffset = Schema.GetOffset(0x69501C92EA57FBF5);
             var instance = _DistanceScale_DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DistanceScale_DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DistanceScale_DampingOffset.Value);
             return instance;
         }
     }
-    private static nint _DistanceScale_OuterRadiusOffset = -1;
+    internal static readonly LazySchema _DistanceScale_OuterRadiusOffset = new(0x69501C92632DCAF8);
 
     public ref float DistanceScale_OuterRadius
     {
         get
         {
-            if (_DistanceScale_OuterRadiusOffset == -1) _DistanceScale_OuterRadiusOffset = Schema.GetOffset(0x69501C92632DCAF8);
-            return ref _Handle.AsRef<float>(_DistanceScale_OuterRadiusOffset);
+            return ref _Handle.AsRef<float>(_DistanceScale_OuterRadiusOffset.Value);
         }
     }
-    private static nint _DistanceScale_InnerRadiusOffset = -1;
+    internal static readonly LazySchema _DistanceScale_InnerRadiusOffset = new(0x69501C92A3772AE7);
 
     public ref float DistanceScale_InnerRadius
     {
         get
         {
-            if (_DistanceScale_InnerRadiusOffset == -1) _DistanceScale_InnerRadiusOffset = Schema.GetOffset(0x69501C92A3772AE7);
-            return ref _Handle.AsRef<float>(_DistanceScale_InnerRadiusOffset);
+            return ref _Handle.AsRef<float>(_DistanceScale_InnerRadiusOffset.Value);
         }
     }
-    private static nint _DistanceScale_MaxScaleOffset = -1;
+    internal static readonly LazySchema _DistanceScale_MaxScaleOffset = new(0x69501C92233075C7);
 
     public ref float DistanceScale_MaxScale
     {
         get
         {
-            if (_DistanceScale_MaxScaleOffset == -1) _DistanceScale_MaxScaleOffset = Schema.GetOffset(0x69501C92233075C7);
-            return ref _Handle.AsRef<float>(_DistanceScale_MaxScaleOffset);
+            return ref _Handle.AsRef<float>(_DistanceScale_MaxScaleOffset.Value);
         }
     }
-    private static nint _DistanceScale_MinScaleOffset = -1;
+    internal static readonly LazySchema _DistanceScale_MinScaleOffset = new(0x69501C92DE35375D);
 
     public ref float DistanceScale_MinScale
     {
         get
         {
-            if (_DistanceScale_MinScaleOffset == -1) _DistanceScale_MinScaleOffset = Schema.GetOffset(0x69501C92DE35375D);
-            return ref _Handle.AsRef<float>(_DistanceScale_MinScaleOffset);
+            return ref _Handle.AsRef<float>(_DistanceScale_MinScaleOffset.Value);
         }
     }
-    private static nint _EnableDistanceScalingOffset = -1;
+    internal static readonly LazySchema _EnableDistanceScalingOffset = new(0x69501C926CF73E92);
 
     public ref bool EnableDistanceScaling
     {
         get
         {
-            if (_EnableDistanceScalingOffset == -1) _EnableDistanceScalingOffset = Schema.GetOffset(0x69501C926CF73E92);
-            return ref _Handle.AsRef<bool>(_EnableDistanceScalingOffset);
+            return ref _Handle.AsRef<bool>(_EnableDistanceScalingOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CNmBodyGroupNode__CDefinitionImpl : CNmPassthroughNode__C
 {
     public CNmBodyGroupNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _EnabledNodeIdxOffset = -1;
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0xC3380A36F7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
         get
         {
-            if (_EnabledNodeIdxOffset == -1) _EnabledNodeIdxOffset = Schema.GetOffset(0xC3380A36F7CDF5E9);
-            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static nint _EventOffset = -1;
+    internal static readonly LazySchema _EventOffset = new(0xC3380A366A7D08BF);
     private CNmBodyGroupEventImpl? _EventInstance;
 
     public CNmBodyGroupEvent Event
     {
         get
         {
-            if (_EventOffset == -1) _EventOffset = Schema.GetOffset(0xC3380A366A7D08BF);
             var instance = _EventInstance ??= new CNmBodyGroupEventImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventOffset);
+            instance.DangerousSetHandle(_Handle + _EventOffset.Value);
             return instance;
         }
     }

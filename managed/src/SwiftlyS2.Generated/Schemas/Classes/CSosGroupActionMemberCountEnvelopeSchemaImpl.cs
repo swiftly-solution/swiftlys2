@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,89 +17,80 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
 {
     public CSosGroupActionMemberCountEnvelopeSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _BaseCountOffset = -1;
+    internal static readonly LazySchema _BaseCountOffset = new(0x5C85206CE09342E3);
 
     public ref int BaseCount
     {
         get
         {
-            if (_BaseCountOffset == -1) _BaseCountOffset = Schema.GetOffset(0x5C85206CE09342E3);
-            return ref _Handle.AsRef<int>(_BaseCountOffset);
+            return ref _Handle.AsRef<int>(_BaseCountOffset.Value);
         }
     }
-    private static nint _TargetCountOffset = -1;
+    internal static readonly LazySchema _TargetCountOffset = new(0x5C85206CFEA8571B);
 
     public ref int TargetCount
     {
         get
         {
-            if (_TargetCountOffset == -1) _TargetCountOffset = Schema.GetOffset(0x5C85206CFEA8571B);
-            return ref _Handle.AsRef<int>(_TargetCountOffset);
+            return ref _Handle.AsRef<int>(_TargetCountOffset.Value);
         }
     }
-    private static nint _BaseValueOffset = -1;
+    internal static readonly LazySchema _BaseValueOffset = new(0x5C85206CB5B71A9B);
 
     public ref float BaseValue
     {
         get
         {
-            if (_BaseValueOffset == -1) _BaseValueOffset = Schema.GetOffset(0x5C85206CB5B71A9B);
-            return ref _Handle.AsRef<float>(_BaseValueOffset);
+            return ref _Handle.AsRef<float>(_BaseValueOffset.Value);
         }
     }
-    private static nint _TargetValueOffset = -1;
+    internal static readonly LazySchema _TargetValueOffset = new(0x5C85206C1584D0BB);
 
     public ref float TargetValue
     {
         get
         {
-            if (_TargetValueOffset == -1) _TargetValueOffset = Schema.GetOffset(0x5C85206C1584D0BB);
-            return ref _Handle.AsRef<float>(_TargetValueOffset);
+            return ref _Handle.AsRef<float>(_TargetValueOffset.Value);
         }
     }
-    private static nint _AttackOffset = -1;
+    internal static readonly LazySchema _AttackOffset = new(0x5C85206C0A6A5BE7);
 
     public ref float Attack
     {
         get
         {
-            if (_AttackOffset == -1) _AttackOffset = Schema.GetOffset(0x5C85206C0A6A5BE7);
-            return ref _Handle.AsRef<float>(_AttackOffset);
+            return ref _Handle.AsRef<float>(_AttackOffset.Value);
         }
     }
-    private static nint _DecayOffset = -1;
+    internal static readonly LazySchema _DecayOffset = new(0x5C85206CE24ABC67);
 
     public ref float Decay
     {
         get
         {
-            if (_DecayOffset == -1) _DecayOffset = Schema.GetOffset(0x5C85206CE24ABC67);
-            return ref _Handle.AsRef<float>(_DecayOffset);
+            return ref _Handle.AsRef<float>(_DecayOffset.Value);
         }
     }
-    private static nint _ResultVarNameOffset = -1;
+    internal static readonly LazySchema _ResultVarNameOffset = new(0x5C85206CF566E926);
 
     public string ResultVarName
     {
         get
         {
-            if (_ResultVarNameOffset == -1) _ResultVarNameOffset = Schema.GetOffset(0x5C85206CF566E926);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ResultVarNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ResultVarNameOffset.Value));
         }
         set
         {
-            if (_ResultVarNameOffset == -1) _ResultVarNameOffset = Schema.GetOffset(0x5C85206CF566E926);
-            Schema.SetCUtlString(_Handle, _ResultVarNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ResultVarNameOffset.Value, value);
         }
     }
-    private static nint _SaveToGroupOffset = -1;
+    internal static readonly LazySchema _SaveToGroupOffset = new(0x5C85206C6ED720F8);
 
     public ref bool SaveToGroup
     {
         get
         {
-            if (_SaveToGroupOffset == -1) _SaveToGroupOffset = Schema.GetOffset(0x5C85206C6ED720F8);
-            return ref _Handle.AsRef<bool>(_SaveToGroupOffset);
+            return ref _Handle.AsRef<bool>(_SaveToGroupOffset.Value);
         }
     }
 

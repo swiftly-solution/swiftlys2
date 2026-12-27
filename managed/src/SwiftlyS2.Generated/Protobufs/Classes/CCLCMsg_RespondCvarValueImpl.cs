@@ -13,11 +13,11 @@ internal class CCLCMsg_RespondCvarValueImpl : NetMessage<CCLCMsg_RespondCvarValu
     }
 
     public int Cookie
-    { get => Accessor.GetInt32("cookie"); set => Accessor.SetInt32("cookie", value); }
+    { get => Accessor.GetInt32(1 /* cookie */); set => Accessor.SetInt32(1 /* cookie */, value); }
     public int StatusCode
-    { get => Accessor.GetInt32("status_code"); set => Accessor.SetInt32("status_code", value); }
+    { get => Accessor.GetInt32(2 /* status_code */); set => Accessor.SetInt32(2 /* status_code */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(3 /* name */); set => Accessor.SetString(3 /* name */, value); }
     public string Value
-    { get => Accessor.GetString("value"); set => Accessor.SetString("value", value); }
-}
+    { get => Accessor.GetString(4 /* value */); set => Accessor.SetString(4 /* value */, value); }
+}

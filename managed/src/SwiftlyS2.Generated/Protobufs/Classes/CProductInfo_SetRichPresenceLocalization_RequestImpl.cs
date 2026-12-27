@@ -13,9 +13,9 @@ internal class CProductInfo_SetRichPresenceLocalization_RequestImpl : TypedProto
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_LanguageSection> Languages
-    { get => new ProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_LanguageSection>(Accessor, "languages"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_LanguageSection>(Accessor, 2 /* languages */); }
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
-}
+    { get => Accessor.GetUInt64(3 /* steamid */); set => Accessor.SetUInt64(3 /* steamid */, value); }
+}

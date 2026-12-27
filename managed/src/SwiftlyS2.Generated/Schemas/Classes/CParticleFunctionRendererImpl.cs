@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CParticleFunctionRendererImpl : CParticleFunctionImpl, CP
 {
     public CParticleFunctionRendererImpl(nint handle) : base(handle) { }
 
-    private static nint _VisibilityInputsOffset = -1;
+    internal static readonly LazySchema _VisibilityInputsOffset = new(0xAE332DA3CF8264F8);
     private CParticleVisibilityInputsImpl? _VisibilityInputsInstance;
 
     public CParticleVisibilityInputs VisibilityInputs
     {
         get
         {
-            if (_VisibilityInputsOffset == -1) _VisibilityInputsOffset = Schema.GetOffset(0xAE332DA3CF8264F8);
             var instance = _VisibilityInputsInstance ??= new CParticleVisibilityInputsImpl(0);
-            instance.DangerousSetHandle(_Handle + _VisibilityInputsOffset);
+            instance.DangerousSetHandle(_Handle + _VisibilityInputsOffset.Value);
             return instance;
         }
     }
-    private static nint _CannotBeRefractedOffset = -1;
+    internal static readonly LazySchema _CannotBeRefractedOffset = new(0xAE332DA3CC78C4FB);
 
     public ref bool CannotBeRefracted
     {
         get
         {
-            if (_CannotBeRefractedOffset == -1) _CannotBeRefractedOffset = Schema.GetOffset(0xAE332DA3CC78C4FB);
-            return ref _Handle.AsRef<bool>(_CannotBeRefractedOffset);
+            return ref _Handle.AsRef<bool>(_CannotBeRefractedOffset.Value);
         }
     }
 

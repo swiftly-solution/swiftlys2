@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CSoundOpvarSetAutoRoomEntityImpl : CSoundOpvarSetPointEnt
 {
     public CSoundOpvarSetAutoRoomEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _TraceResultsOffset = -1;
+    internal static readonly LazySchema _TraceResultsOffset = new(0x13ABD76E24ADC8DC);
 
     public ref CUtlVector<SoundOpvarTraceResult_t> TraceResults
     {
         get
         {
-            if (_TraceResultsOffset == -1) _TraceResultsOffset = Schema.GetOffset(0x13ABD76E24ADC8DC);
-            return ref _Handle.AsRef<CUtlVector<SoundOpvarTraceResult_t>>(_TraceResultsOffset);
+            return ref _Handle.AsRef<CUtlVector<SoundOpvarTraceResult_t>>(_TraceResultsOffset.Value);
         }
     }
-    private static nint _DoorwayPairsOffset = -1;
+    internal static readonly LazySchema _DoorwayPairsOffset = new(0x13ABD76EFAD6453D);
 
     public ref CUtlVector<AutoRoomDoorwayPairs_t> DoorwayPairs
     {
         get
         {
-            if (_DoorwayPairsOffset == -1) _DoorwayPairsOffset = Schema.GetOffset(0x13ABD76EFAD6453D);
-            return ref _Handle.AsRef<CUtlVector<AutoRoomDoorwayPairs_t>>(_DoorwayPairsOffset);
+            return ref _Handle.AsRef<CUtlVector<AutoRoomDoorwayPairs_t>>(_DoorwayPairsOffset.Value);
         }
     }
-    private static nint _SizeOffset = -1;
+    internal static readonly LazySchema _SizeOffset = new(0x13ABD76E4CF0EBC6);
 
     public ref float Size
     {
         get
         {
-            if (_SizeOffset == -1) _SizeOffset = Schema.GetOffset(0x13ABD76E4CF0EBC6);
-            return ref _Handle.AsRef<float>(_SizeOffset);
+            return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static nint _HeightToleranceOffset = -1;
+    internal static readonly LazySchema _HeightToleranceOffset = new(0x13ABD76EB388225F);
 
     public ref float HeightTolerance
     {
         get
         {
-            if (_HeightToleranceOffset == -1) _HeightToleranceOffset = Schema.GetOffset(0x13ABD76EB388225F);
-            return ref _Handle.AsRef<float>(_HeightToleranceOffset);
+            return ref _Handle.AsRef<float>(_HeightToleranceOffset.Value);
         }
     }
-    private static nint _SizeSqrOffset = -1;
+    internal static readonly LazySchema _SizeSqrOffset = new(0x13ABD76E063EF878);
 
     public ref float SizeSqr
     {
         get
         {
-            if (_SizeSqrOffset == -1) _SizeSqrOffset = Schema.GetOffset(0x13ABD76E063EF878);
-            return ref _Handle.AsRef<float>(_SizeSqrOffset);
+            return ref _Handle.AsRef<float>(_SizeSqrOffset.Value);
         }
     }
 

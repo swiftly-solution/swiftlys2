@@ -13,5 +13,5 @@ internal class CBaseUserCmdExecutionNotesImpl : TypedProtobuf<CBaseUserCmdExecut
     }
 
     public string IgnoredReason
-    { get => Accessor.GetString("ignored_reason"); set => Accessor.SetString("ignored_reason", value); }
-}
+    { get => Accessor.GetString(1 /* ignored_reason */); set => Accessor.SetString(1 /* ignored_reason */, value); }
+}

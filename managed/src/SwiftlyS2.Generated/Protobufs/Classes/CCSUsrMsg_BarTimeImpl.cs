@@ -13,5 +13,5 @@ internal class CCSUsrMsg_BarTimeImpl : NetMessage<CCSUsrMsg_BarTime>, CCSUsrMsg_
     }
 
     public string Time
-    { get => Accessor.GetString("time"); set => Accessor.SetString("time", value); }
-}
+    { get => Accessor.GetString(1 /* time */); set => Accessor.SetString(1 /* time */, value); }
+}

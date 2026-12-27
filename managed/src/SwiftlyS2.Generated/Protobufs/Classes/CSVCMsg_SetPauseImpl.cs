@@ -13,5 +13,5 @@ internal class CSVCMsg_SetPauseImpl : NetMessage<CSVCMsg_SetPause>, CSVCMsg_SetP
     }
 
     public bool Paused
-    { get => Accessor.GetBool("paused"); set => Accessor.SetBool("paused", value); }
-}
+    { get => Accessor.GetBool(1 /* paused */); set => Accessor.SetBool(1 /* paused */, value); }
+}

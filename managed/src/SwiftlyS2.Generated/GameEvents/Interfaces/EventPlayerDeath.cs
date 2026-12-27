@@ -32,9 +32,12 @@ public interface EventPlayerDeath : IGameEvent<EventPlayerDeath>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // user ID who died
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// user ID who died
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// user ID who died
@@ -57,9 +60,12 @@ public interface EventPlayerDeath : IGameEvent<EventPlayerDeath>
     /// </summary>
     CCSPlayerPawn AttackerPawn { get; }
 
-    // user ID who killed
-    public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    /// <summary>
+    /// user ID who killed
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? AttackerPlayer { get; }
 
     /// <summary>
     /// user ID who killed
@@ -82,9 +88,12 @@ public interface EventPlayerDeath : IGameEvent<EventPlayerDeath>
     /// </summary>
     CCSPlayerPawn AssisterPawn { get; }
 
-    // player who assisted in the kill
-    public IPlayer? AssisterPlayer
-    { get => Accessor.GetPlayer("assister"); }
+    /// <summary>
+    /// player who assisted in the kill
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? AssisterPlayer { get; }
 
     /// <summary>
     /// player who assisted in the kill

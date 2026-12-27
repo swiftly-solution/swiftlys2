@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CEnvParticleGlowImpl : CParticleSystemImpl, CEnvParticleG
 {
     public CEnvParticleGlowImpl(nint handle) : base(handle) { }
 
-    private static nint _AlphaScaleOffset = -1;
+    internal static readonly LazySchema _AlphaScaleOffset = new(0x38100F3AEC6D3C25);
 
     public ref float AlphaScale
     {
         get
         {
-            if (_AlphaScaleOffset == -1) _AlphaScaleOffset = Schema.GetOffset(0x38100F3AEC6D3C25);
-            return ref _Handle.AsRef<float>(_AlphaScaleOffset);
+            return ref _Handle.AsRef<float>(_AlphaScaleOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x38100F3AA7A20159);
 
     public ref float RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x38100F3AA7A20159);
-            return ref _Handle.AsRef<float>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static nint _SelfIllumScaleOffset = -1;
+    internal static readonly LazySchema _SelfIllumScaleOffset = new(0x38100F3A0478CE14);
 
     public ref float SelfIllumScale
     {
         get
         {
-            if (_SelfIllumScaleOffset == -1) _SelfIllumScaleOffset = Schema.GetOffset(0x38100F3A0478CE14);
-            return ref _Handle.AsRef<float>(_SelfIllumScaleOffset);
+            return ref _Handle.AsRef<float>(_SelfIllumScaleOffset.Value);
         }
     }
-    private static nint _ColorTintOffset = -1;
+    internal static readonly LazySchema _ColorTintOffset = new(0x38100F3AD55CDDFD);
 
     public ref Color ColorTint
     {
         get
         {
-            if (_ColorTintOffset == -1) _ColorTintOffset = Schema.GetOffset(0x38100F3AD55CDDFD);
-            return ref _Handle.AsRef<Color>(_ColorTintOffset);
+            return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static nint _TextureOverrideOffset = -1;
+    internal static readonly LazySchema _TextureOverrideOffset = new(0x38100F3AEC1F5A56);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureOverride
     {
         get
         {
-            if (_TextureOverrideOffset == -1) _TextureOverrideOffset = Schema.GetOffset(0x38100F3AEC1F5A56);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureOverrideOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureOverrideOffset.Value);
         }
     }
 

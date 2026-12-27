@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvEntityMakerCheckSpawnThink()
     {
-        CEnvEntityMakerCheckSpawnThinkHookGuid = CEnvEntityMakerCheckSpawnThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvEntityMakerCheckSpawnThinkPipeline(a1, () => next()(a1)));
+        CEnvEntityMakerCheckSpawnThinkHookGuid = CEnvEntityMakerCheckSpawnThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvEntityMakerCheckSpawnThinkPipeline(a1, next));
         return CEnvEntityMakerCheckSpawnThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvEntityMakerCheckSpawnThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvEntityMakerCheckSpawnThinkPipeline(nint a1, Func<CEnvEntityMakerCheckSpawnThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CEnvEntityMaker>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CEnvEntityMaker ?? Helper.AsSchema<CEnvEntityMaker>(a1);
 
             var preCtx = new CEnvEntityMakerCheckSpawnThinkPreContext { SchemaObject = schemaObject };
             InvokeCEnvEntityMakerCheckSpawnThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvEntityMakerCheckSpawnThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvEntityMakerCheckSpawnThinkPost(ref postCtx);

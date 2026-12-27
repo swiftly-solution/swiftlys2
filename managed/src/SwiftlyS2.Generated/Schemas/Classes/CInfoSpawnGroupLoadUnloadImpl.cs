@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,154 +17,137 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
 {
     public CInfoSpawnGroupLoadUnloadImpl(nint handle) : base(handle) { }
 
-    private static nint _OnSpawnGroupLoadStartedOffset = -1;
+    internal static readonly LazySchema _OnSpawnGroupLoadStartedOffset = new(0x2537640F52B8B787);
 
     public ref CEntityIOOutput OnSpawnGroupLoadStarted
     {
         get
         {
-            if (_OnSpawnGroupLoadStartedOffset == -1) _OnSpawnGroupLoadStartedOffset = Schema.GetOffset(0x2537640F52B8B787);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupLoadStartedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupLoadStartedOffset.Value);
         }
     }
-    private static nint _OnSpawnGroupLoadFinishedOffset = -1;
+    internal static readonly LazySchema _OnSpawnGroupLoadFinishedOffset = new(0x2537640FF5DA3EA8);
 
     public ref CEntityIOOutput OnSpawnGroupLoadFinished
     {
         get
         {
-            if (_OnSpawnGroupLoadFinishedOffset == -1) _OnSpawnGroupLoadFinishedOffset = Schema.GetOffset(0x2537640FF5DA3EA8);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupLoadFinishedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupLoadFinishedOffset.Value);
         }
     }
-    private static nint _OnSpawnGroupUnloadStartedOffset = -1;
+    internal static readonly LazySchema _OnSpawnGroupUnloadStartedOffset = new(0x2537640F89E6672A);
 
     public ref CEntityIOOutput OnSpawnGroupUnloadStarted
     {
         get
         {
-            if (_OnSpawnGroupUnloadStartedOffset == -1) _OnSpawnGroupUnloadStartedOffset = Schema.GetOffset(0x2537640F89E6672A);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupUnloadStartedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupUnloadStartedOffset.Value);
         }
     }
-    private static nint _OnSpawnGroupUnloadFinishedOffset = -1;
+    internal static readonly LazySchema _OnSpawnGroupUnloadFinishedOffset = new(0x2537640F1268C477);
 
     public ref CEntityIOOutput OnSpawnGroupUnloadFinished
     {
         get
         {
-            if (_OnSpawnGroupUnloadFinishedOffset == -1) _OnSpawnGroupUnloadFinishedOffset = Schema.GetOffset(0x2537640F1268C477);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupUnloadFinishedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupUnloadFinishedOffset.Value);
         }
     }
-    private static nint _SpawnGroupNameOffset = -1;
+    internal static readonly LazySchema _SpawnGroupNameOffset = new(0x2537640FBEEECC58);
 
     public string SpawnGroupName
     {
         get
         {
-            if (_SpawnGroupNameOffset == -1) _SpawnGroupNameOffset = Schema.GetOffset(0x2537640FBEEECC58);
-            return Schema.GetString(_Handle.Read<nint>(_SpawnGroupNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SpawnGroupNameOffset.Value));
         }
         set
         {
-            if (_SpawnGroupNameOffset == -1) _SpawnGroupNameOffset = Schema.GetOffset(0x2537640FBEEECC58);
-            Schema.SetString(_Handle, _SpawnGroupNameOffset, value);
+            Schema.SetString(_Handle, _SpawnGroupNameOffset.Value, value);
         }
     }
-    private static nint _SpawnGroupFilterNameOffset = -1;
+    internal static readonly LazySchema _SpawnGroupFilterNameOffset = new(0x2537640FE9A4A47E);
 
     public string SpawnGroupFilterName
     {
         get
         {
-            if (_SpawnGroupFilterNameOffset == -1) _SpawnGroupFilterNameOffset = Schema.GetOffset(0x2537640FE9A4A47E);
-            return Schema.GetString(_Handle.Read<nint>(_SpawnGroupFilterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SpawnGroupFilterNameOffset.Value));
         }
         set
         {
-            if (_SpawnGroupFilterNameOffset == -1) _SpawnGroupFilterNameOffset = Schema.GetOffset(0x2537640FE9A4A47E);
-            Schema.SetString(_Handle, _SpawnGroupFilterNameOffset, value);
+            Schema.SetString(_Handle, _SpawnGroupFilterNameOffset.Value, value);
         }
     }
-    private static nint _LandmarkNameOffset = -1;
+    internal static readonly LazySchema _LandmarkNameOffset = new(0x2537640F3207F70E);
 
     public string LandmarkName
     {
         get
         {
-            if (_LandmarkNameOffset == -1) _LandmarkNameOffset = Schema.GetOffset(0x2537640F3207F70E);
-            return Schema.GetString(_Handle.Read<nint>(_LandmarkNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LandmarkNameOffset.Value));
         }
         set
         {
-            if (_LandmarkNameOffset == -1) _LandmarkNameOffset = Schema.GetOffset(0x2537640F3207F70E);
-            Schema.SetString(_Handle, _LandmarkNameOffset, value);
+            Schema.SetString(_Handle, _LandmarkNameOffset.Value, value);
         }
     }
-    private static nint _FixedSpawnGroupNameOffset = -1;
+    internal static readonly LazySchema _FixedSpawnGroupNameOffset = new(0x2537640FB094CD41);
 
     public string FixedSpawnGroupName
     {
         get
         {
-            if (_FixedSpawnGroupNameOffset == -1) _FixedSpawnGroupNameOffset = Schema.GetOffset(0x2537640FB094CD41);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FixedSpawnGroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FixedSpawnGroupNameOffset.Value));
         }
         set
         {
-            if (_FixedSpawnGroupNameOffset == -1) _FixedSpawnGroupNameOffset = Schema.GetOffset(0x2537640FB094CD41);
-            Schema.SetCUtlString(_Handle, _FixedSpawnGroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FixedSpawnGroupNameOffset.Value, value);
         }
     }
-    private static nint _TimeoutIntervalOffset = -1;
+    internal static readonly LazySchema _TimeoutIntervalOffset = new(0x2537640F354D6687);
 
     public ref float TimeoutInterval
     {
         get
         {
-            if (_TimeoutIntervalOffset == -1) _TimeoutIntervalOffset = Schema.GetOffset(0x2537640F354D6687);
-            return ref _Handle.AsRef<float>(_TimeoutIntervalOffset);
+            return ref _Handle.AsRef<float>(_TimeoutIntervalOffset.Value);
         }
     }
-    private static nint _AutoActivateOffset = -1;
+    internal static readonly LazySchema _AutoActivateOffset = new(0x2537640F8DAF22D7);
 
     public ref bool AutoActivate
     {
         get
         {
-            if (_AutoActivateOffset == -1) _AutoActivateOffset = Schema.GetOffset(0x2537640F8DAF22D7);
-            return ref _Handle.AsRef<bool>(_AutoActivateOffset);
+            return ref _Handle.AsRef<bool>(_AutoActivateOffset.Value);
         }
     }
-    private static nint _UnloadingStartedOffset = -1;
+    internal static readonly LazySchema _UnloadingStartedOffset = new(0x2537640F11D7B43F);
 
     public ref bool UnloadingStarted
     {
         get
         {
-            if (_UnloadingStartedOffset == -1) _UnloadingStartedOffset = Schema.GetOffset(0x2537640F11D7B43F);
-            return ref _Handle.AsRef<bool>(_UnloadingStartedOffset);
+            return ref _Handle.AsRef<bool>(_UnloadingStartedOffset.Value);
         }
     }
-    private static nint _QueueActiveSpawnGroupChangeOffset = -1;
+    internal static readonly LazySchema _QueueActiveSpawnGroupChangeOffset = new(0x2537640FC2B29DC8);
 
     public ref bool QueueActiveSpawnGroupChange
     {
         get
         {
-            if (_QueueActiveSpawnGroupChangeOffset == -1) _QueueActiveSpawnGroupChangeOffset = Schema.GetOffset(0x2537640FC2B29DC8);
-            return ref _Handle.AsRef<bool>(_QueueActiveSpawnGroupChangeOffset);
+            return ref _Handle.AsRef<bool>(_QueueActiveSpawnGroupChangeOffset.Value);
         }
     }
-    private static nint _QueueFinishLoadingOffset = -1;
+    internal static readonly LazySchema _QueueFinishLoadingOffset = new(0x2537640F39EC1459);
 
     public ref bool QueueFinishLoading
     {
         get
         {
-            if (_QueueFinishLoadingOffset == -1) _QueueFinishLoadingOffset = Schema.GetOffset(0x2537640F39EC1459);
-            return ref _Handle.AsRef<bool>(_QueueFinishLoadingOffset);
+            return ref _Handle.AsRef<bool>(_QueueFinishLoadingOffset.Value);
         }
     }
 

@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorConte
     }
 
     public uint ValueNameHash
-    { get => Accessor.GetUInt32("value_name_hash"); set => Accessor.SetUInt32("value_name_hash", value); }
+    { get => Accessor.GetUInt32(1 /* value_name_hash */); set => Accessor.SetUInt32(1 /* value_name_hash */, value); }
     public Vector Value
-    { get => Accessor.GetVector("value"); set => Accessor.SetVector("value", value); }
-}
+    { get => Accessor.GetVector(2 /* value */); set => Accessor.SetVector(2 /* value */, value); }
+}

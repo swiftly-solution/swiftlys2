@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_OP_DecayImpl : CParticleFunctionOperatorImpl, C_OP_Deca
 {
     public C_OP_DecayImpl(nint handle) : base(handle) { }
 
-    private static nint _RopeDecayOffset = -1;
+    internal static readonly LazySchema _RopeDecayOffset = new(0x9342606D2A5D2225);
 
     public ref bool RopeDecay
     {
         get
         {
-            if (_RopeDecayOffset == -1) _RopeDecayOffset = Schema.GetOffset(0x9342606D2A5D2225);
-            return ref _Handle.AsRef<bool>(_RopeDecayOffset);
+            return ref _Handle.AsRef<bool>(_RopeDecayOffset.Value);
         }
     }
-    private static nint _ForcePreserveParticleOrderOffset = -1;
+    internal static readonly LazySchema _ForcePreserveParticleOrderOffset = new(0x9342606DFEB98B86);
 
     public ref bool ForcePreserveParticleOrder
     {
         get
         {
-            if (_ForcePreserveParticleOrderOffset == -1) _ForcePreserveParticleOrderOffset = Schema.GetOffset(0x9342606DFEB98B86);
-            return ref _Handle.AsRef<bool>(_ForcePreserveParticleOrderOffset);
+            return ref _Handle.AsRef<bool>(_ForcePreserveParticleOrderOffset.Value);
         }
     }
 

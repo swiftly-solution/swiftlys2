@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CSkyCameraVolumeTargetImpl : CBaseEntityImpl, CSkyCameraV
 {
     public CSkyCameraVolumeTargetImpl(nint handle) : base(handle) { }
 
-    private static nint _SkyboxScaleOffset = -1;
+    internal static readonly LazySchema _SkyboxScaleOffset = new(0xCA3F7787F9F22997);
 
     public ref short SkyboxScale
     {
         get
         {
-            if (_SkyboxScaleOffset == -1) _SkyboxScaleOffset = Schema.GetOffset(0xCA3F7787F9F22997);
-            return ref _Handle.AsRef<short>(_SkyboxScaleOffset);
+            return ref _Handle.AsRef<short>(_SkyboxScaleOffset.Value);
         }
     }
-    private static nint _SkyMaterialOffset = -1;
+    internal static readonly LazySchema _SkyMaterialOffset = new(0xCA3F7787C887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {
         get
         {
-            if (_SkyMaterialOffset == -1) _SkyMaterialOffset = Schema.GetOffset(0xCA3F7787C887319D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset.Value);
         }
     }
 

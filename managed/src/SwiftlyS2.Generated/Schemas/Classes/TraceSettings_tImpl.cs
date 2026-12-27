@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class TraceSettings_tImpl : SchemaClass, TraceSettings_t
 {
     public TraceSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TraceHeightOffset = -1;
+    internal static readonly LazySchema _TraceHeightOffset = new(0x6983A048EFB858CF);
 
     public ref float TraceHeight
     {
         get
         {
-            if (_TraceHeightOffset == -1) _TraceHeightOffset = Schema.GetOffset(0x6983A048EFB858CF);
-            return ref _Handle.AsRef<float>(_TraceHeightOffset);
+            return ref _Handle.AsRef<float>(_TraceHeightOffset.Value);
         }
     }
-    private static nint _TraceRadiusOffset = -1;
+    internal static readonly LazySchema _TraceRadiusOffset = new(0x6983A0489A33E452);
 
     public ref float TraceRadius
     {
         get
         {
-            if (_TraceRadiusOffset == -1) _TraceRadiusOffset = Schema.GetOffset(0x6983A0489A33E452);
-            return ref _Handle.AsRef<float>(_TraceRadiusOffset);
+            return ref _Handle.AsRef<float>(_TraceRadiusOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmFloatChannelSet_tImpl : SchemaClass, CNmFloatChannelSe
 {
     public CNmFloatChannelSet_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xE2B9F90D95066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xE2B9F90D95066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _ChannelIDsOffset = -1;
+    internal static readonly LazySchema _ChannelIDsOffset = new(0xE2B9F90DBC07ADCE);
 
     public ref CUtlLeanVector<CGlobalSymbol, int> ChannelIDs
     {
         get
         {
-            if (_ChannelIDsOffset == -1) _ChannelIDsOffset = Schema.GetOffset(0xE2B9F90DBC07ADCE);
-            return ref _Handle.AsRef<CUtlLeanVector<CGlobalSymbol, int>>(_ChannelIDsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CGlobalSymbol, int>>(_ChannelIDsOffset.Value);
         }
     }
 

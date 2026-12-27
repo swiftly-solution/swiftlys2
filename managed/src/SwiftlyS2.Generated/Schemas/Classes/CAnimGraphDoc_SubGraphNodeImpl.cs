@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class CAnimGraphDoc_SubGraphNodeImpl : CAnimGraphDoc_ContainerN
 {
     public CAnimGraphDoc_SubGraphNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SubGraphFilenameOffset = -1;
+    internal static readonly LazySchema _SubGraphFilenameOffset = new(0x5B72EB28933DB9A2);
 
     public string SubGraphFilename
     {
         get
         {
-            if (_SubGraphFilenameOffset == -1) _SubGraphFilenameOffset = Schema.GetOffset(0x5B72EB28933DB9A2);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SubGraphFilenameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SubGraphFilenameOffset.Value));
         }
         set
         {
-            if (_SubGraphFilenameOffset == -1) _SubGraphFilenameOffset = Schema.GetOffset(0x5B72EB28933DB9A2);
-            Schema.SetCUtlString(_Handle, _SubGraphFilenameOffset, value);
+            Schema.SetCUtlString(_Handle, _SubGraphFilenameOffset.Value, value);
         }
     }
-    private static nint _AnimNameMapOffset = -1;
+    internal static readonly LazySchema _AnimNameMapOffset = new(0x5B72EB287A9C0423);
     private SchemaUntypedField? _AnimNameMapInstance;
 
     public SchemaUntypedField AnimNameMap
     {
         get
         {
-            if (_AnimNameMapOffset == -1) _AnimNameMapOffset = Schema.GetOffset(0x5B72EB287A9C0423);
             var instance = _AnimNameMapInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AnimNameMapOffset);
+            instance.DangerousSetHandle(_Handle + _AnimNameMapOffset.Value);
             return instance;
         }
     }

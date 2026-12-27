@@ -13,27 +13,27 @@ internal class CEconItemPreviewDataBlock_StickerImpl : TypedProtobuf<CEconItemPr
     }
 
     public uint Slot
-    { get => Accessor.GetUInt32("slot"); set => Accessor.SetUInt32("slot", value); }
+    { get => Accessor.GetUInt32(1 /* slot */); set => Accessor.SetUInt32(1 /* slot */, value); }
     public uint StickerId
-    { get => Accessor.GetUInt32("sticker_id"); set => Accessor.SetUInt32("sticker_id", value); }
+    { get => Accessor.GetUInt32(2 /* sticker_id */); set => Accessor.SetUInt32(2 /* sticker_id */, value); }
     public float Wear
-    { get => Accessor.GetFloat("wear"); set => Accessor.SetFloat("wear", value); }
+    { get => Accessor.GetFloat(3 /* wear */); set => Accessor.SetFloat(3 /* wear */, value); }
     public float Scale
-    { get => Accessor.GetFloat("scale"); set => Accessor.SetFloat("scale", value); }
+    { get => Accessor.GetFloat(4 /* scale */); set => Accessor.SetFloat(4 /* scale */, value); }
     public float Rotation
-    { get => Accessor.GetFloat("rotation"); set => Accessor.SetFloat("rotation", value); }
+    { get => Accessor.GetFloat(5 /* rotation */); set => Accessor.SetFloat(5 /* rotation */, value); }
     public uint TintId
-    { get => Accessor.GetUInt32("tint_id"); set => Accessor.SetUInt32("tint_id", value); }
+    { get => Accessor.GetUInt32(6 /* tint_id */); set => Accessor.SetUInt32(6 /* tint_id */, value); }
     public float OffsetX
-    { get => Accessor.GetFloat("offset_x"); set => Accessor.SetFloat("offset_x", value); }
+    { get => Accessor.GetFloat(7 /* offset_x */); set => Accessor.SetFloat(7 /* offset_x */, value); }
     public float OffsetY
-    { get => Accessor.GetFloat("offset_y"); set => Accessor.SetFloat("offset_y", value); }
+    { get => Accessor.GetFloat(8 /* offset_y */); set => Accessor.SetFloat(8 /* offset_y */, value); }
     public float OffsetZ
-    { get => Accessor.GetFloat("offset_z"); set => Accessor.SetFloat("offset_z", value); }
+    { get => Accessor.GetFloat(9 /* offset_z */); set => Accessor.SetFloat(9 /* offset_z */, value); }
     public uint Pattern
-    { get => Accessor.GetUInt32("pattern"); set => Accessor.SetUInt32("pattern", value); }
+    { get => Accessor.GetUInt32(10 /* pattern */); set => Accessor.SetUInt32(10 /* pattern */, value); }
     public uint HighlightReel
-    { get => Accessor.GetUInt32("highlight_reel"); set => Accessor.SetUInt32("highlight_reel", value); }
+    { get => Accessor.GetUInt32(11 /* highlight_reel */); set => Accessor.SetUInt32(11 /* highlight_reel */, value); }
     public uint WrappedSticker
-    { get => Accessor.GetUInt32("wrapped_sticker"); set => Accessor.SetUInt32("wrapped_sticker", value); }
-}
+    { get => Accessor.GetUInt32(12 /* wrapped_sticker */); set => Accessor.SetUInt32(12 /* wrapped_sticker */, value); }
+}

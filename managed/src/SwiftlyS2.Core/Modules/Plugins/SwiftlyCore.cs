@@ -102,7 +102,7 @@ internal class SwiftlyCore : ISwiftlyCore, IDisposable
         CoreContext id = new(contextId, contextBaseDirectory, pluginManifest);
         ContextBasePath = contextBaseDirectory;
         PluginDataDirectory = pluginDataDirectory;
-        gameDirectory = NativeEngineHelpers.GetGameDirectoryPath();
+        gameDirectory = GlobalState.GameDirectoryPath;
         gameFilesDirectory = $"{gameDirectory}{(OperatingSystem.IsWindows() ? "\\" : "/")}{DetermineGameFolder()}";
 
         serviceProvider = new ServiceCollection()
@@ -238,8 +238,7 @@ internal class SwiftlyCore : ISwiftlyCore, IDisposable
 
     private static string DetermineGameFolder()
     {
-        var game = NativeEngineHelpers.GetCurrentGame();
-        if (game == "cs2") return "csgo";
+        if (GlobalState.CurrentGame == "cs2") return "csgo";
         else return "unknown";
     }
 

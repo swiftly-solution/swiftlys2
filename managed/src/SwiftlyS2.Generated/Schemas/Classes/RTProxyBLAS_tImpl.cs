@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,97 +17,88 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
 {
     public RTProxyBLAS_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FirstIndexOffset = -1;
+    internal static readonly LazySchema _FirstIndexOffset = new(0x1854A2C68317E0B);
 
     public ref uint FirstIndex
     {
         get
         {
-            if (_FirstIndexOffset == -1) _FirstIndexOffset = Schema.GetOffset(0x1854A2C68317E0B);
-            return ref _Handle.AsRef<uint>(_FirstIndexOffset);
+            return ref _Handle.AsRef<uint>(_FirstIndexOffset.Value);
         }
     }
-    private static nint _IndexCountOffset = -1;
+    internal static readonly LazySchema _IndexCountOffset = new(0x1854A2CB0202EFE);
 
     public ref uint IndexCount
     {
         get
         {
-            if (_IndexCountOffset == -1) _IndexCountOffset = Schema.GetOffset(0x1854A2CB0202EFE);
-            return ref _Handle.AsRef<uint>(_IndexCountOffset);
+            return ref _Handle.AsRef<uint>(_IndexCountOffset.Value);
         }
     }
-    private static nint _VBByteOffsetOffset = -1;
+    internal static readonly LazySchema _VBByteOffsetOffset = new(0x1854A2C0CF4C9E4);
 
     public ref uint VBByteOffset
     {
         get
         {
-            if (_VBByteOffsetOffset == -1) _VBByteOffsetOffset = Schema.GetOffset(0x1854A2C0CF4C9E4);
-            return ref _Handle.AsRef<uint>(_VBByteOffsetOffset);
+            return ref _Handle.AsRef<uint>(_VBByteOffsetOffset.Value);
         }
     }
-    private static nint _BaseVertexOffset = -1;
+    internal static readonly LazySchema _BaseVertexOffset = new(0x1854A2C48F55CFA);
 
     public ref uint BaseVertex
     {
         get
         {
-            if (_BaseVertexOffset == -1) _BaseVertexOffset = Schema.GetOffset(0x1854A2C48F55CFA);
-            return ref _Handle.AsRef<uint>(_BaseVertexOffset);
+            return ref _Handle.AsRef<uint>(_BaseVertexOffset.Value);
         }
     }
-    private static nint _VertexCountOffset = -1;
+    internal static readonly LazySchema _VertexCountOffset = new(0x1854A2C12923E12);
 
     public ref ushort VertexCount
     {
         get
         {
-            if (_VertexCountOffset == -1) _VertexCountOffset = Schema.GetOffset(0x1854A2C12923E12);
-            return ref _Handle.AsRef<ushort>(_VertexCountOffset);
+            return ref _Handle.AsRef<ushort>(_VertexCountOffset.Value);
         }
     }
-    private static nint _AlbedoFormatOffset = -1;
+    internal static readonly LazySchema _AlbedoFormatOffset = new(0x1854A2C7162BF9B);
 
     public ref VertexAlbedoFormat_t AlbedoFormat
     {
         get
         {
-            if (_AlbedoFormatOffset == -1) _AlbedoFormatOffset = Schema.GetOffset(0x1854A2C7162BF9B);
-            return ref _Handle.AsRef<VertexAlbedoFormat_t>(_AlbedoFormatOffset);
+            return ref _Handle.AsRef<VertexAlbedoFormat_t>(_AlbedoFormatOffset.Value);
         }
     }
-    private static nint _BoundLsOffset = -1;
+    internal static readonly LazySchema _BoundLsOffset = new(0x1854A2C164BE442);
     private AABB_tImpl? _BoundLsInstance;
 
     public AABB_t BoundLs
     {
         get
         {
-            if (_BoundLsOffset == -1) _BoundLsOffset = Schema.GetOffset(0x1854A2C164BE442);
             var instance = _BoundLsInstance ??= new AABB_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BoundLsOffset);
+            instance.DangerousSetHandle(_Handle + _BoundLsOffset.Value);
             return instance;
         }
     }
-    private static nint _VertexOriginLsOffset = -1;
+    internal static readonly LazySchema _VertexOriginLsOffset = new(0x1854A2C3B66F5A8);
 
     public ref Vector VertexOriginLs
     {
         get
         {
-            if (_VertexOriginLsOffset == -1) _VertexOriginLsOffset = Schema.GetOffset(0x1854A2C3B66F5A8);
-            return ref _Handle.AsRef<Vector>(_VertexOriginLsOffset);
+            return ref _Handle.AsRef<Vector>(_VertexOriginLsOffset.Value);
         }
     }
-    private static nint _VertexExtentLsOffset = -1;
+    internal static readonly LazySchema _VertexExtentLsOffset = new(0x1854A2C9666FC2A);
 
     public ref Vector VertexExtentLs
     {
         get
         {
-            if (_VertexExtentLsOffset == -1) _VertexExtentLsOffset = Schema.GetOffset(0x1854A2C9666FC2A);
-            return ref _Handle.AsRef<Vector>(_VertexExtentLsOffset);
+            return ref _Handle.AsRef<Vector>(_VertexExtentLsOffset.Value);
         }
     }
 

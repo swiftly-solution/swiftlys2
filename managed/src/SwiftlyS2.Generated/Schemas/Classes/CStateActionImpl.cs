@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CStateActionImpl : SchemaClass, CStateAction
 {
     public CStateActionImpl(nint handle) : base(handle) { }
 
-    private static nint _ActionOffset = -1;
+    internal static readonly LazySchema _ActionOffset = new(0x3A39662DE9CB47D5);
     private SchemaUntypedField? _ActionInstance;
 
     public SchemaUntypedField Action
     {
         get
         {
-            if (_ActionOffset == -1) _ActionOffset = Schema.GetOffset(0x3A39662DE9CB47D5);
             var instance = _ActionInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ActionOffset);
+            instance.DangerousSetHandle(_Handle + _ActionOffset.Value);
             return instance;
         }
     }
-    private static nint _BehaviorOffset = -1;
+    internal static readonly LazySchema _BehaviorOffset = new(0x3A39662D436DB10A);
 
     public ref StateActionBehavior Behavior
     {
         get
         {
-            if (_BehaviorOffset == -1) _BehaviorOffset = Schema.GetOffset(0x3A39662D436DB10A);
-            return ref _Handle.AsRef<StateActionBehavior>(_BehaviorOffset);
+            return ref _Handle.AsRef<StateActionBehavior>(_BehaviorOffset.Value);
         }
     }
 

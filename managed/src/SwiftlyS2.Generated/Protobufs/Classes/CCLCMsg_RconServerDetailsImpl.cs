@@ -13,5 +13,5 @@ internal class CCLCMsg_RconServerDetailsImpl : NetMessage<CCLCMsg_RconServerDeta
     }
 
     public byte[] Token
-    { get => Accessor.GetBytes("token"); set => Accessor.SetBytes("token", value); }
-}
+    { get => Accessor.GetBytes(1 /* token */); set => Accessor.SetBytes(1 /* token */, value); }
+}

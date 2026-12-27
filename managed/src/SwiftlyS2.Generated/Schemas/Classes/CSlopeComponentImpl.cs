@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,91 +17,84 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
 {
     public CSlopeComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _TraceDistanceOffset = -1;
+    internal static readonly LazySchema _TraceDistanceOffset = new(0x20E587E0B2F3B0F7);
 
     public ref float TraceDistance
     {
         get
         {
-            if (_TraceDistanceOffset == -1) _TraceDistanceOffset = Schema.GetOffset(0x20E587E0B2F3B0F7);
-            return ref _Handle.AsRef<float>(_TraceDistanceOffset);
+            return ref _Handle.AsRef<float>(_TraceDistanceOffset.Value);
         }
     }
-    private static nint _SlopeAngleIDOffset = -1;
+    internal static readonly LazySchema _SlopeAngleIDOffset = new(0x20E587E0890611A6);
     private AnimParamIDImpl? _SlopeAngleIDInstance;
 
     public AnimParamID SlopeAngleID
     {
         get
         {
-            if (_SlopeAngleIDOffset == -1) _SlopeAngleIDOffset = Schema.GetOffset(0x20E587E0890611A6);
             var instance = _SlopeAngleIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeAngleIDOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeAngleIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeHeadingIDOffset = -1;
+    internal static readonly LazySchema _SlopeHeadingIDOffset = new(0x20E587E096AD25BB);
     private AnimParamIDImpl? _SlopeHeadingIDInstance;
 
     public AnimParamID SlopeHeadingID
     {
         get
         {
-            if (_SlopeHeadingIDOffset == -1) _SlopeHeadingIDOffset = Schema.GetOffset(0x20E587E096AD25BB);
             var instance = _SlopeHeadingIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeHeadingIDOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeHeadingIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeAngleSideIDOffset = -1;
+    internal static readonly LazySchema _SlopeAngleSideIDOffset = new(0x20E587E0DB71918D);
     private AnimParamIDImpl? _SlopeAngleSideIDInstance;
 
     public AnimParamID SlopeAngleSideID
     {
         get
         {
-            if (_SlopeAngleSideIDOffset == -1) _SlopeAngleSideIDOffset = Schema.GetOffset(0x20E587E0DB71918D);
             var instance = _SlopeAngleSideIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeAngleSideIDOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeAngleSideIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeAngleFrontIDOffset = -1;
+    internal static readonly LazySchema _SlopeAngleFrontIDOffset = new(0x20E587E095255D07);
     private AnimParamIDImpl? _SlopeAngleFrontIDInstance;
 
     public AnimParamID SlopeAngleFrontID
     {
         get
         {
-            if (_SlopeAngleFrontIDOffset == -1) _SlopeAngleFrontIDOffset = Schema.GetOffset(0x20E587E095255D07);
             var instance = _SlopeAngleFrontIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeAngleFrontIDOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeAngleFrontIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeNormalIDOffset = -1;
+    internal static readonly LazySchema _SlopeNormalIDOffset = new(0x20E587E0FC301F06);
     private AnimParamIDImpl? _SlopeNormalIDInstance;
 
     public AnimParamID SlopeNormalID
     {
         get
         {
-            if (_SlopeNormalIDOffset == -1) _SlopeNormalIDOffset = Schema.GetOffset(0x20E587E0FC301F06);
             var instance = _SlopeNormalIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeNormalIDOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeNormalIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeNormal_WorldSpaceIDOffset = -1;
+    internal static readonly LazySchema _SlopeNormal_WorldSpaceIDOffset = new(0x20E587E01C320CB3);
     private AnimParamIDImpl? _SlopeNormal_WorldSpaceIDInstance;
 
     public AnimParamID SlopeNormal_WorldSpaceID
     {
         get
         {
-            if (_SlopeNormal_WorldSpaceIDOffset == -1) _SlopeNormal_WorldSpaceIDOffset = Schema.GetOffset(0x20E587E01C320CB3);
             var instance = _SlopeNormal_WorldSpaceIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeNormal_WorldSpaceIDOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeNormal_WorldSpaceIDOffset.Value);
             return instance;
         }
     }

@@ -13,11 +13,11 @@ internal class CCSUsrMsg_RoundBackupFilenamesImpl : NetMessage<CCSUsrMsg_RoundBa
     }
 
     public int Count
-    { get => Accessor.GetInt32("count"); set => Accessor.SetInt32("count", value); }
+    { get => Accessor.GetInt32(1 /* count */); set => Accessor.SetInt32(1 /* count */, value); }
     public int Index
-    { get => Accessor.GetInt32("index"); set => Accessor.SetInt32("index", value); }
+    { get => Accessor.GetInt32(2 /* index */); set => Accessor.SetInt32(2 /* index */, value); }
     public string Filename
-    { get => Accessor.GetString("filename"); set => Accessor.SetString("filename", value); }
+    { get => Accessor.GetString(3 /* filename */); set => Accessor.SetString(3 /* filename */, value); }
     public string Nicename
-    { get => Accessor.GetString("nicename"); set => Accessor.SetString("nicename", value); }
-}
+    { get => Accessor.GetString(4 /* nicename */); set => Accessor.SetString(4 /* nicename */, value); }
+}

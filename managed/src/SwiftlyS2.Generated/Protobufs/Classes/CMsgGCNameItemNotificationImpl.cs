@@ -13,9 +13,9 @@ internal class CMsgGCNameItemNotificationImpl : TypedProtobuf<CMsgGCNameItemNoti
     }
 
     public ulong PlayerSteamid
-    { get => Accessor.GetUInt64("player_steamid"); set => Accessor.SetUInt64("player_steamid", value); }
+    { get => Accessor.GetUInt64(1 /* player_steamid */); set => Accessor.SetUInt64(1 /* player_steamid */, value); }
     public uint ItemDefIndex
-    { get => Accessor.GetUInt32("item_def_index"); set => Accessor.SetUInt32("item_def_index", value); }
+    { get => Accessor.GetUInt32(2 /* item_def_index */); set => Accessor.SetUInt32(2 /* item_def_index */, value); }
     public string ItemNameCustom
-    { get => Accessor.GetString("item_name_custom"); set => Accessor.SetString("item_name_custom", value); }
-}
+    { get => Accessor.GetString(3 /* item_name_custom */); set => Accessor.SetString(3 /* item_name_custom */, value); }
+}

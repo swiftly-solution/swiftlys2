@@ -31,9 +31,12 @@ public interface EventShowDeathpanel : IGameEvent<EventShowDeathpanel>
     /// </summary>
     CCSPlayerPawn VictimPawn { get; }
 
-    // endindex of the one who was killed
-    public IPlayer? VictimPlayer
-    { get => Accessor.GetPlayer("victim"); }
+    /// <summary>
+    /// endindex of the one who was killed
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? VictimPlayer { get; }
 
     /// <summary>
     /// endindex of the one who was killed
@@ -61,8 +64,11 @@ public interface EventShowDeathpanel : IGameEvent<EventShowDeathpanel>
     /// </summary>
     CCSPlayerPawn KillerControllerPawn { get; }
 
-    public IPlayer? KillerControllerPlayer
-    { get => Accessor.GetPlayer("killer_controller"); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? KillerControllerPlayer { get; }
 
     /// <summary>
     /// <br/>

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CMolotovProjectileImpl : CBaseCSGrenadeProjectileImpl, CM
 {
     public CMolotovProjectileImpl(nint handle) : base(handle) { }
 
-    private static nint _IsIncGrenadeOffset = -1;
+    internal static readonly LazySchema _IsIncGrenadeOffset = new(0xA239EA8F9D1C12B7);
 
     public ref bool IsIncGrenade
     {
         get
         {
-            if (_IsIncGrenadeOffset == -1) _IsIncGrenadeOffset = Schema.GetOffset(0xA239EA8F9D1C12B7);
-            return ref _Handle.AsRef<bool>(_IsIncGrenadeOffset);
+            return ref _Handle.AsRef<bool>(_IsIncGrenadeOffset.Value);
         }
     }
-    private static nint _DetonatedOffset = -1;
+    internal static readonly LazySchema _DetonatedOffset = new(0xA239EA8F97D602AF);
 
     public ref bool Detonated
     {
         get
         {
-            if (_DetonatedOffset == -1) _DetonatedOffset = Schema.GetOffset(0xA239EA8F97D602AF);
-            return ref _Handle.AsRef<bool>(_DetonatedOffset);
+            return ref _Handle.AsRef<bool>(_DetonatedOffset.Value);
         }
     }
-    private static nint _StillTimerOffset = -1;
+    internal static readonly LazySchema _StillTimerOffset = new(0xA239EA8F2772246E);
     private IntervalTimerImpl? _StillTimerInstance;
 
     public IntervalTimer StillTimer
     {
         get
         {
-            if (_StillTimerOffset == -1) _StillTimerOffset = Schema.GetOffset(0xA239EA8F2772246E);
             var instance = _StillTimerInstance ??= new IntervalTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _StillTimerOffset);
+            instance.DangerousSetHandle(_Handle + _StillTimerOffset.Value);
             return instance;
         }
     }

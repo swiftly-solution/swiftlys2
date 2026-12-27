@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,93 +17,85 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
 {
     public C_OP_RenderMaterialProxyImpl(nint handle) : base(handle) { }
 
-    private static nint _MaterialControlPointOffset = -1;
+    internal static readonly LazySchema _MaterialControlPointOffset = new(0xA7258058EACD475D);
 
     public ref int MaterialControlPoint
     {
         get
         {
-            if (_MaterialControlPointOffset == -1) _MaterialControlPointOffset = Schema.GetOffset(0xA7258058EACD475D);
-            return ref _Handle.AsRef<int>(_MaterialControlPointOffset);
+            return ref _Handle.AsRef<int>(_MaterialControlPointOffset.Value);
         }
     }
-    private static nint _ProxyTypeOffset = -1;
+    internal static readonly LazySchema _ProxyTypeOffset = new(0xA7258058066A337F);
 
     public ref MaterialProxyType_t ProxyType
     {
         get
         {
-            if (_ProxyTypeOffset == -1) _ProxyTypeOffset = Schema.GetOffset(0xA7258058066A337F);
-            return ref _Handle.AsRef<MaterialProxyType_t>(_ProxyTypeOffset);
+            return ref _Handle.AsRef<MaterialProxyType_t>(_ProxyTypeOffset.Value);
         }
     }
-    private static nint _MaterialVarsOffset = -1;
+    internal static readonly LazySchema _MaterialVarsOffset = new(0xA7258058FA861D66);
 
     public ref CUtlVector<MaterialVariable_t> MaterialVars
     {
         get
         {
-            if (_MaterialVarsOffset == -1) _MaterialVarsOffset = Schema.GetOffset(0xA7258058FA861D66);
-            return ref _Handle.AsRef<CUtlVector<MaterialVariable_t>>(_MaterialVarsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialVariable_t>>(_MaterialVarsOffset.Value);
         }
     }
-    private static nint _OverrideMaterialOffset = -1;
+    internal static readonly LazySchema _OverrideMaterialOffset = new(0xA72580582C055CBE);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> OverrideMaterial
     {
         get
         {
-            if (_OverrideMaterialOffset == -1) _OverrideMaterialOffset = Schema.GetOffset(0xA72580582C055CBE);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_OverrideMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_OverrideMaterialOffset.Value);
         }
     }
-    private static nint _MaterialOverrideEnabledOffset = -1;
+    internal static readonly LazySchema _MaterialOverrideEnabledOffset = new(0xA725805832275723);
     private CParticleCollectionFloatInputImpl? _MaterialOverrideEnabledInstance;
 
     public CParticleCollectionFloatInput MaterialOverrideEnabled
     {
         get
         {
-            if (_MaterialOverrideEnabledOffset == -1) _MaterialOverrideEnabledOffset = Schema.GetOffset(0xA725805832275723);
             var instance = _MaterialOverrideEnabledInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaterialOverrideEnabledOffset);
+            instance.DangerousSetHandle(_Handle + _MaterialOverrideEnabledOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorScaleOffset = -1;
+    internal static readonly LazySchema _ColorScaleOffset = new(0xA72580589F9BB8BA);
     private CParticleCollectionVecInputImpl? _ColorScaleInstance;
 
     public CParticleCollectionVecInput ColorScale
     {
         get
         {
-            if (_ColorScaleOffset == -1) _ColorScaleOffset = Schema.GetOffset(0xA72580589F9BB8BA);
             var instance = _ColorScaleInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ColorScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ColorScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _AlphaOffset = -1;
+    internal static readonly LazySchema _AlphaOffset = new(0xA7258058A0DB7DD1);
     private CPerParticleFloatInputImpl? _AlphaInstance;
 
     public CPerParticleFloatInput Alpha
     {
         get
         {
-            if (_AlphaOffset == -1) _AlphaOffset = Schema.GetOffset(0xA7258058A0DB7DD1);
             var instance = _AlphaInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _AlphaOffset);
+            instance.DangerousSetHandle(_Handle + _AlphaOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorBlendTypeOffset = -1;
+    internal static readonly LazySchema _ColorBlendTypeOffset = new(0xA7258058DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
         get
         {
-            if (_ColorBlendTypeOffset == -1) _ColorBlendTypeOffset = Schema.GetOffset(0xA7258058DBC6EFCF);
-            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset);
+            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
 

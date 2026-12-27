@@ -18,23 +18,23 @@ internal class EventItemPickupFailedImpl : GameEvent<EventItemPickupFailed>, Eve
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public string Item
-    { get => Accessor.GetString("item"); set => Accessor.SetString("item", value); }
+    { get => Accessor.GetString(0x31879AEAu /* item */); set => Accessor.SetString(0x31879AEAu /* item */, value); }
 
     public short Reason
-    { get => (short)Accessor.GetInt32("reason"); set => Accessor.SetInt32("reason", value); }
+    { get => (short)Accessor.GetInt32(0x41FE9153u /* reason */); set => Accessor.SetInt32(0x41FE9153u /* reason */, value); }
 
     public short Limit
-    { get => (short)Accessor.GetInt32("limit"); set => Accessor.SetInt32("limit", value); }
+    { get => (short)Accessor.GetInt32(0xB3F1D012u /* limit */); set => Accessor.SetInt32(0xB3F1D012u /* limit */, value); }
 }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
 {
     public FeAntiTunnelProbe_tImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightOffset = -1;
+    internal static readonly LazySchema _WeightOffset = new(0xBC54CE0BCFFC66CB);
 
     public ref float Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0xBC54CE0BCFFC66CB);
-            return ref _Handle.AsRef<float>(_WeightOffset);
+            return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0xBC54CE0BB8D52E48);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xBC54CE0BB8D52E48);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _ProbeNodeOffset = -1;
+    internal static readonly LazySchema _ProbeNodeOffset = new(0xBC54CE0B5F3CB12D);
 
     public ref ushort ProbeNode
     {
         get
         {
-            if (_ProbeNodeOffset == -1) _ProbeNodeOffset = Schema.GetOffset(0xBC54CE0B5F3CB12D);
-            return ref _Handle.AsRef<ushort>(_ProbeNodeOffset);
+            return ref _Handle.AsRef<ushort>(_ProbeNodeOffset.Value);
         }
     }
-    private static nint _CountOffset = -1;
+    internal static readonly LazySchema _CountOffset = new(0xBC54CE0B67983E28);
 
     public ref ushort Count
     {
         get
         {
-            if (_CountOffset == -1) _CountOffset = Schema.GetOffset(0xBC54CE0B67983E28);
-            return ref _Handle.AsRef<ushort>(_CountOffset);
+            return ref _Handle.AsRef<ushort>(_CountOffset.Value);
         }
     }
-    private static nint _BeginOffset = -1;
+    internal static readonly LazySchema _BeginOffset = new(0xBC54CE0BC630D75A);
 
     public ref uint Begin
     {
         get
         {
-            if (_BeginOffset == -1) _BeginOffset = Schema.GetOffset(0xBC54CE0BC630D75A);
-            return ref _Handle.AsRef<uint>(_BeginOffset);
+            return ref _Handle.AsRef<uint>(_BeginOffset.Value);
         }
     }
-    private static nint _ActivationDistanceOffset = -1;
+    internal static readonly LazySchema _ActivationDistanceOffset = new(0xBC54CE0BEAB1A998);
 
     public ref float ActivationDistance
     {
         get
         {
-            if (_ActivationDistanceOffset == -1) _ActivationDistanceOffset = Schema.GetOffset(0xBC54CE0BEAB1A998);
-            return ref _Handle.AsRef<float>(_ActivationDistanceOffset);
+            return ref _Handle.AsRef<float>(_ActivationDistanceOffset.Value);
         }
     }
-    private static nint _CurvatureRadiusOffset = -1;
+    internal static readonly LazySchema _CurvatureRadiusOffset = new(0xBC54CE0BADAE92BE);
 
     public ref float CurvatureRadius
     {
         get
         {
-            if (_CurvatureRadiusOffset == -1) _CurvatureRadiusOffset = Schema.GetOffset(0xBC54CE0BADAE92BE);
-            return ref _Handle.AsRef<float>(_CurvatureRadiusOffset);
+            return ref _Handle.AsRef<float>(_CurvatureRadiusOffset.Value);
         }
     }
-    private static nint _BiasOffset = -1;
+    internal static readonly LazySchema _BiasOffset = new(0xBC54CE0B30667CD6);
 
     public ref float Bias
     {
         get
         {
-            if (_BiasOffset == -1) _BiasOffset = Schema.GetOffset(0xBC54CE0B30667CD6);
-            return ref _Handle.AsRef<float>(_BiasOffset);
+            return ref _Handle.AsRef<float>(_BiasOffset.Value);
         }
     }
 

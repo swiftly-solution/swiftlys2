@@ -13,11 +13,11 @@ internal class OperationalVarValueImpl : TypedProtobuf<OperationalVarValue>, Ope
     }
 
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(1 /* name */); set => Accessor.SetString(1 /* name */, value); }
     public int Ivalue
-    { get => Accessor.GetInt32("ivalue"); set => Accessor.SetInt32("ivalue", value); }
+    { get => Accessor.GetInt32(2 /* ivalue */); set => Accessor.SetInt32(2 /* ivalue */, value); }
     public float Fvalue
-    { get => Accessor.GetFloat("fvalue"); set => Accessor.SetFloat("fvalue", value); }
+    { get => Accessor.GetFloat(3 /* fvalue */); set => Accessor.SetFloat(3 /* fvalue */, value); }
     public byte[] Svalue
-    { get => Accessor.GetBytes("svalue"); set => Accessor.SetBytes("svalue", value); }
-}
+    { get => Accessor.GetBytes(4 /* svalue */); set => Accessor.SetBytes(4 /* svalue */, value); }
+}

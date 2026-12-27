@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,61 +17,55 @@ internal partial class CTriggerProximityImpl : CBaseTriggerImpl, CTriggerProximi
 {
     public CTriggerProximityImpl(nint handle) : base(handle) { }
 
-    private static nint _MeasureTargetOffset = -1;
+    internal static readonly LazySchema _MeasureTargetOffset = new(0x98F0621FF81BC1A8);
 
     public ref CHandle<CBaseEntity> MeasureTarget
     {
         get
         {
-            if (_MeasureTargetOffset == -1) _MeasureTargetOffset = Schema.GetOffset(0x98F0621FF81BC1A8);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureTargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureTargetOffset.Value);
         }
     }
-    private static nint _MeasureTarget1Offset = -1;
+    internal static readonly LazySchema _MeasureTarget1Offset = new(0x98F0621F29C47B3A);
 
     public string MeasureTarget1
     {
         get
         {
-            if (_MeasureTarget1Offset == -1) _MeasureTarget1Offset = Schema.GetOffset(0x98F0621F29C47B3A);
-            return Schema.GetString(_Handle.Read<nint>(_MeasureTarget1Offset));
+            return Schema.GetString(_Handle.Read<nint>(_MeasureTarget1Offset.Value));
         }
         set
         {
-            if (_MeasureTarget1Offset == -1) _MeasureTarget1Offset = Schema.GetOffset(0x98F0621F29C47B3A);
-            Schema.SetString(_Handle, _MeasureTarget1Offset, value);
+            Schema.SetString(_Handle, _MeasureTarget1Offset.Value, value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0x98F0621F2E1F6E07);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x98F0621F2E1F6E07);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _TouchersOffset = -1;
+    internal static readonly LazySchema _TouchersOffset = new(0x98F0621FA0F3A2B0);
 
     public ref int Touchers
     {
         get
         {
-            if (_TouchersOffset == -1) _TouchersOffset = Schema.GetOffset(0x98F0621FA0F3A2B0);
-            return ref _Handle.AsRef<int>(_TouchersOffset);
+            return ref _Handle.AsRef<int>(_TouchersOffset.Value);
         }
     }
-    private static nint _NearestEntityDistanceOffset = -1;
+    internal static readonly LazySchema _NearestEntityDistanceOffset = new(0x98F0621F28AD73D5);
     private SchemaUntypedField? _NearestEntityDistanceInstance;
 
     public SchemaUntypedField NearestEntityDistance
     {
         get
         {
-            if (_NearestEntityDistanceOffset == -1) _NearestEntityDistanceOffset = Schema.GetOffset(0x98F0621F28AD73D5);
             var instance = _NearestEntityDistanceInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NearestEntityDistanceOffset);
+            instance.DangerousSetHandle(_Handle + _NearestEntityDistanceOffset.Value);
             return instance;
         }
     }

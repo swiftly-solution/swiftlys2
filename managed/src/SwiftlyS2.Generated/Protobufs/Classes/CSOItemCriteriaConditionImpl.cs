@@ -13,13 +13,13 @@ internal class CSOItemCriteriaConditionImpl : TypedProtobuf<CSOItemCriteriaCondi
     }
 
     public int Op
-    { get => Accessor.GetInt32("op"); set => Accessor.SetInt32("op", value); }
+    { get => Accessor.GetInt32(1 /* op */); set => Accessor.SetInt32(1 /* op */, value); }
     public string Field
-    { get => Accessor.GetString("field"); set => Accessor.SetString("field", value); }
+    { get => Accessor.GetString(2 /* field */); set => Accessor.SetString(2 /* field */, value); }
     public bool Required
-    { get => Accessor.GetBool("required"); set => Accessor.SetBool("required", value); }
+    { get => Accessor.GetBool(3 /* required */); set => Accessor.SetBool(3 /* required */, value); }
     public float FloatValue
-    { get => Accessor.GetFloat("float_value"); set => Accessor.SetFloat("float_value", value); }
+    { get => Accessor.GetFloat(4 /* float_value */); set => Accessor.SetFloat(4 /* float_value */, value); }
     public string StringValue
-    { get => Accessor.GetString("string_value"); set => Accessor.SetString("string_value", value); }
-}
+    { get => Accessor.GetString(5 /* string_value */); set => Accessor.SetString(5 /* string_value */, value); }
+}

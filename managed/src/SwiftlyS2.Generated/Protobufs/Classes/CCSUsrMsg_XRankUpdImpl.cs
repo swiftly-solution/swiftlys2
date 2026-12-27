@@ -13,9 +13,9 @@ internal class CCSUsrMsg_XRankUpdImpl : NetMessage<CCSUsrMsg_XRankUpd>, CCSUsrMs
     }
 
     public int ModeIdx
-    { get => Accessor.GetInt32("mode_idx"); set => Accessor.SetInt32("mode_idx", value); }
+    { get => Accessor.GetInt32(1 /* mode_idx */); set => Accessor.SetInt32(1 /* mode_idx */, value); }
     public int Controller
-    { get => Accessor.GetInt32("controller"); set => Accessor.SetInt32("controller", value); }
+    { get => Accessor.GetInt32(2 /* controller */); set => Accessor.SetInt32(2 /* controller */, value); }
     public int Ranking
-    { get => Accessor.GetInt32("ranking"); set => Accessor.SetInt32("ranking", value); }
-}
+    { get => Accessor.GetInt32(3 /* ranking */); set => Accessor.SetInt32(3 /* ranking */, value); }
+}

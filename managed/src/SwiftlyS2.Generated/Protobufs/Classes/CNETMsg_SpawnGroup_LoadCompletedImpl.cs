@@ -13,5 +13,5 @@ internal class CNETMsg_SpawnGroup_LoadCompletedImpl : NetMessage<CNETMsg_SpawnGr
     }
 
     public uint Spawngrouphandle
-    { get => Accessor.GetUInt32("spawngrouphandle"); set => Accessor.SetUInt32("spawngrouphandle", value); }
-}
+    { get => Accessor.GetUInt32(1 /* spawngrouphandle */); set => Accessor.SetUInt32(1 /* spawngrouphandle */, value); }
+}

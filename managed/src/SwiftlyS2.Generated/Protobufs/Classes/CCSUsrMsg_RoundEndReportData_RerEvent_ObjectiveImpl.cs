@@ -13,5 +13,5 @@ internal class CCSUsrMsg_RoundEndReportData_RerEvent_ObjectiveImpl : TypedProtob
     }
 
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
-}
+    { get => Accessor.GetInt32(1 /* type */); set => Accessor.SetInt32(1 /* type */, value); }
+}

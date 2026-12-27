@@ -13,7 +13,7 @@ internal class CSVCMsg_ClassInfo_class_tImpl : TypedProtobuf<CSVCMsg_ClassInfo_c
     }
 
     public int ClassId
-    { get => Accessor.GetInt32("class_id"); set => Accessor.SetInt32("class_id", value); }
+    { get => Accessor.GetInt32(1 /* class_id */); set => Accessor.SetInt32(1 /* class_id */, value); }
     public string ClassName
-    { get => Accessor.GetString("class_name"); set => Accessor.SetString("class_name", value); }
-}
+    { get => Accessor.GetString(3 /* class_name */); set => Accessor.SetString(3 /* class_name */, value); }
+}

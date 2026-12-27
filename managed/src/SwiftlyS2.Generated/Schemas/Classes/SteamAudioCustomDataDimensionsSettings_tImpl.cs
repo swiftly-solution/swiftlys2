@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class SteamAudioCustomDataDimensionsSettings_tImpl : SchemaClas
 {
     public SteamAudioCustomDataDimensionsSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AmbisonicsOrderOutsideFieldOffset = -1;
+    internal static readonly LazySchema _AmbisonicsOrderOutsideFieldOffset = new(0xC2269447AD601D18);
 
     public ref int AmbisonicsOrderOutsideField
     {
         get
         {
-            if (_AmbisonicsOrderOutsideFieldOffset == -1) _AmbisonicsOrderOutsideFieldOffset = Schema.GetOffset(0xC2269447AD601D18);
-            return ref _Handle.AsRef<int>(_AmbisonicsOrderOutsideFieldOffset);
+            return ref _Handle.AsRef<int>(_AmbisonicsOrderOutsideFieldOffset.Value);
         }
     }
-    private static nint _AmbisonicsOrderInsideSizeFieldOffset = -1;
+    internal static readonly LazySchema _AmbisonicsOrderInsideSizeFieldOffset = new(0xC22694471EC95F98);
 
     public ref int AmbisonicsOrderInsideSizeField
     {
         get
         {
-            if (_AmbisonicsOrderInsideSizeFieldOffset == -1) _AmbisonicsOrderInsideSizeFieldOffset = Schema.GetOffset(0xC22694471EC95F98);
-            return ref _Handle.AsRef<int>(_AmbisonicsOrderInsideSizeFieldOffset);
+            return ref _Handle.AsRef<int>(_AmbisonicsOrderInsideSizeFieldOffset.Value);
         }
     }
-    private static nint _OutsideThresholdOffset = -1;
+    internal static readonly LazySchema _OutsideThresholdOffset = new(0xC2269447ED152BA5);
 
     public ref float OutsideThreshold
     {
         get
         {
-            if (_OutsideThresholdOffset == -1) _OutsideThresholdOffset = Schema.GetOffset(0xC2269447ED152BA5);
-            return ref _Handle.AsRef<float>(_OutsideThresholdOffset);
+            return ref _Handle.AsRef<float>(_OutsideThresholdOffset.Value);
         }
     }
-    private static nint _SizeThresholdOffset = -1;
+    internal static readonly LazySchema _SizeThresholdOffset = new(0xC226944731EDE561);
 
     public ref float SizeThreshold
     {
         get
         {
-            if (_SizeThresholdOffset == -1) _SizeThresholdOffset = Schema.GetOffset(0xC226944731EDE561);
-            return ref _Handle.AsRef<float>(_SizeThresholdOffset);
+            return ref _Handle.AsRef<float>(_SizeThresholdOffset.Value);
         }
     }
-    private static nint _InsideThresholdOffset = -1;
+    internal static readonly LazySchema _InsideThresholdOffset = new(0xC226944778D01A9A);
 
     public ref float InsideThreshold
     {
         get
         {
-            if (_InsideThresholdOffset == -1) _InsideThresholdOffset = Schema.GetOffset(0xC226944778D01A9A);
-            return ref _Handle.AsRef<float>(_InsideThresholdOffset);
+            return ref _Handle.AsRef<float>(_InsideThresholdOffset.Value);
         }
     }
 

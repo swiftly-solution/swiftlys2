@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,66 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
 {
     public VMixSubgraphSwitchDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x9671DF894D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x9671DF894D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x9671DF894D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _EffectNameOffset = -1;
+    internal static readonly LazySchema _EffectNameOffset = new(0x9671DF894DF4F5CF);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x9671DF894DF4F5CF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x9671DF894DF4F5CF);
-            Schema.SetCUtlString(_Handle, _EffectNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static nint _SubgraphsOffset = -1;
+    internal static readonly LazySchema _SubgraphsOffset = new(0x9671DF89ECCF80EC);
 
     public ref CUtlVector<CUtlString> Subgraphs
     {
         get
         {
-            if (_SubgraphsOffset == -1) _SubgraphsOffset = Schema.GetOffset(0x9671DF89ECCF80EC);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SubgraphsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SubgraphsOffset.Value);
         }
     }
-    private static nint _InterpolationModeOffset = -1;
+    internal static readonly LazySchema _InterpolationModeOffset = new(0x9671DF890C06348A);
 
     public ref VMixSubgraphSwitchInterpolationType_t InterpolationMode
     {
         get
         {
-            if (_InterpolationModeOffset == -1) _InterpolationModeOffset = Schema.GetOffset(0x9671DF890C06348A);
-            return ref _Handle.AsRef<VMixSubgraphSwitchInterpolationType_t>(_InterpolationModeOffset);
+            return ref _Handle.AsRef<VMixSubgraphSwitchInterpolationType_t>(_InterpolationModeOffset.Value);
         }
     }
-    private static nint _OnlyTailsOnFadeOutOffset = -1;
+    internal static readonly LazySchema _OnlyTailsOnFadeOutOffset = new(0x9671DF89B74519D7);
 
     public ref bool OnlyTailsOnFadeOut
     {
         get
         {
-            if (_OnlyTailsOnFadeOutOffset == -1) _OnlyTailsOnFadeOutOffset = Schema.GetOffset(0x9671DF89B74519D7);
-            return ref _Handle.AsRef<bool>(_OnlyTailsOnFadeOutOffset);
+            return ref _Handle.AsRef<bool>(_OnlyTailsOnFadeOutOffset.Value);
         }
     }
-    private static nint _InterpolationTimeOffset = -1;
+    internal static readonly LazySchema _InterpolationTimeOffset = new(0x9671DF896D3B0FB6);
 
     public ref float InterpolationTime
     {
         get
         {
-            if (_InterpolationTimeOffset == -1) _InterpolationTimeOffset = Schema.GetOffset(0x9671DF896D3B0FB6);
-            return ref _Handle.AsRef<float>(_InterpolationTimeOffset);
+            return ref _Handle.AsRef<float>(_InterpolationTimeOffset.Value);
         }
     }
 

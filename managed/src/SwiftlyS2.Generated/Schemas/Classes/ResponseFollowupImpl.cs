@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,52 @@ internal partial class ResponseFollowupImpl : SchemaClass, ResponseFollowup
 {
     public ResponseFollowupImpl(nint handle) : base(handle) { }
 
-    private static nint _Followup_conceptOffset = -1;
+    internal static readonly LazySchema _Followup_conceptOffset = new(0x6C93EDBE24539C9E);
 
     public string Followup_concept
     {
         get
         {
-            if (_Followup_conceptOffset == -1) _Followup_conceptOffset = Schema.GetOffset(0x6C93EDBE24539C9E);
-            return Schema.GetString(_Handle.Read<nint>(_Followup_conceptOffset));
+            return Schema.GetString(_Handle.Read<nint>(_Followup_conceptOffset.Value));
         }
         set
         {
-            if (_Followup_conceptOffset == -1) _Followup_conceptOffset = Schema.GetOffset(0x6C93EDBE24539C9E);
-            Schema.SetString(_Handle, _Followup_conceptOffset, value);
+            Schema.SetString(_Handle, _Followup_conceptOffset.Value, value);
         }
     }
-    private static nint _Followup_contextsOffset = -1;
+    internal static readonly LazySchema _Followup_contextsOffset = new(0x6C93EDBE5C4196A6);
 
     public string Followup_contexts
     {
         get
         {
-            if (_Followup_contextsOffset == -1) _Followup_contextsOffset = Schema.GetOffset(0x6C93EDBE5C4196A6);
-            return Schema.GetString(_Handle.Read<nint>(_Followup_contextsOffset));
+            return Schema.GetString(_Handle.Read<nint>(_Followup_contextsOffset.Value));
         }
         set
         {
-            if (_Followup_contextsOffset == -1) _Followup_contextsOffset = Schema.GetOffset(0x6C93EDBE5C4196A6);
-            Schema.SetString(_Handle, _Followup_contextsOffset, value);
+            Schema.SetString(_Handle, _Followup_contextsOffset.Value, value);
         }
     }
-    private static nint _Followup_delayOffset = -1;
+    internal static readonly LazySchema _Followup_delayOffset = new(0x6C93EDBEC5E3BE49);
 
     public ref float Followup_delay
     {
         get
         {
-            if (_Followup_delayOffset == -1) _Followup_delayOffset = Schema.GetOffset(0x6C93EDBEC5E3BE49);
-            return ref _Handle.AsRef<float>(_Followup_delayOffset);
+            return ref _Handle.AsRef<float>(_Followup_delayOffset.Value);
         }
     }
-    private static nint _Followup_targetOffset = -1;
+    internal static readonly LazySchema _Followup_targetOffset = new(0x6C93EDBEAD89F8D7);
 
     public string Followup_target
     {
         get
         {
-            if (_Followup_targetOffset == -1) _Followup_targetOffset = Schema.GetOffset(0x6C93EDBEAD89F8D7);
-            return Schema.GetString(_Handle.Read<nint>(_Followup_targetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_Followup_targetOffset.Value));
         }
         set
         {
-            if (_Followup_targetOffset == -1) _Followup_targetOffset = Schema.GetOffset(0x6C93EDBEAD89F8D7);
-            Schema.SetString(_Handle, _Followup_targetOffset, value);
+            Schema.SetString(_Handle, _Followup_targetOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,177 +17,160 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
 {
     public VMixBoxverbDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SizeMaxOffset = -1;
+    internal static readonly LazySchema _SizeMaxOffset = new(0x70C7542DB9D7F5B8);
 
     public ref float SizeMax
     {
         get
         {
-            if (_SizeMaxOffset == -1) _SizeMaxOffset = Schema.GetOffset(0x70C7542DB9D7F5B8);
-            return ref _Handle.AsRef<float>(_SizeMaxOffset);
+            return ref _Handle.AsRef<float>(_SizeMaxOffset.Value);
         }
     }
-    private static nint _SizeMinOffset = -1;
+    internal static readonly LazySchema _SizeMinOffset = new(0x70C7542DAFEB6DB2);
 
     public ref float SizeMin
     {
         get
         {
-            if (_SizeMinOffset == -1) _SizeMinOffset = Schema.GetOffset(0x70C7542DAFEB6DB2);
-            return ref _Handle.AsRef<float>(_SizeMinOffset);
+            return ref _Handle.AsRef<float>(_SizeMinOffset.Value);
         }
     }
-    private static nint _ComplexityOffset = -1;
+    internal static readonly LazySchema _ComplexityOffset = new(0x70C7542DF222266B);
 
     public ref float Complexity
     {
         get
         {
-            if (_ComplexityOffset == -1) _ComplexityOffset = Schema.GetOffset(0x70C7542DF222266B);
-            return ref _Handle.AsRef<float>(_ComplexityOffset);
+            return ref _Handle.AsRef<float>(_ComplexityOffset.Value);
         }
     }
-    private static nint _DiffusionOffset = -1;
+    internal static readonly LazySchema _DiffusionOffset = new(0x70C7542DCDBE8936);
 
     public ref float Diffusion
     {
         get
         {
-            if (_DiffusionOffset == -1) _DiffusionOffset = Schema.GetOffset(0x70C7542DCDBE8936);
-            return ref _Handle.AsRef<float>(_DiffusionOffset);
+            return ref _Handle.AsRef<float>(_DiffusionOffset.Value);
         }
     }
-    private static nint _ModDepthOffset = -1;
+    internal static readonly LazySchema _ModDepthOffset = new(0x70C7542DF59E0B82);
 
     public ref float ModDepth
     {
         get
         {
-            if (_ModDepthOffset == -1) _ModDepthOffset = Schema.GetOffset(0x70C7542DF59E0B82);
-            return ref _Handle.AsRef<float>(_ModDepthOffset);
+            return ref _Handle.AsRef<float>(_ModDepthOffset.Value);
         }
     }
-    private static nint _ModRateOffset = -1;
+    internal static readonly LazySchema _ModRateOffset = new(0x70C7542D0EA039FF);
 
     public ref float ModRate
     {
         get
         {
-            if (_ModRateOffset == -1) _ModRateOffset = Schema.GetOffset(0x70C7542D0EA039FF);
-            return ref _Handle.AsRef<float>(_ModRateOffset);
+            return ref _Handle.AsRef<float>(_ModRateOffset.Value);
         }
     }
-    private static nint _ParallelOffset = -1;
+    internal static readonly LazySchema _ParallelOffset = new(0x70C7542D8971ED92);
 
     public ref bool Parallel
     {
         get
         {
-            if (_ParallelOffset == -1) _ParallelOffset = Schema.GetOffset(0x70C7542D8971ED92);
-            return ref _Handle.AsRef<bool>(_ParallelOffset);
+            return ref _Handle.AsRef<bool>(_ParallelOffset.Value);
         }
     }
-    private static nint _FilterTypeOffset = -1;
+    internal static readonly LazySchema _FilterTypeOffset = new(0x70C7542D7E582F6F);
     private VMixFilterDesc_tImpl? _FilterTypeInstance;
 
     public VMixFilterDesc_t FilterType
     {
         get
         {
-            if (_FilterTypeOffset == -1) _FilterTypeOffset = Schema.GetOffset(0x70C7542D7E582F6F);
             var instance = _FilterTypeInstance ??= new VMixFilterDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FilterTypeOffset);
+            instance.DangerousSetHandle(_Handle + _FilterTypeOffset.Value);
             return instance;
         }
     }
-    private static nint _WidthOffset = -1;
+    internal static readonly LazySchema _WidthOffset = new(0x70C7542DB91935E1);
 
     public ref float Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0x70C7542DB91935E1);
-            return ref _Handle.AsRef<float>(_WidthOffset);
+            return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static nint _HeightOffset = -1;
+    internal static readonly LazySchema _HeightOffset = new(0x70C7542DEADD7FB0);
 
     public ref float Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0x70C7542DEADD7FB0);
-            return ref _Handle.AsRef<float>(_HeightOffset);
+            return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static nint _DepthOffset = -1;
+    internal static readonly LazySchema _DepthOffset = new(0x70C7542DD3AD54E8);
 
     public ref float Depth
     {
         get
         {
-            if (_DepthOffset == -1) _DepthOffset = Schema.GetOffset(0x70C7542DD3AD54E8);
-            return ref _Handle.AsRef<float>(_DepthOffset);
+            return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static nint _FeedbackScaleOffset = -1;
+    internal static readonly LazySchema _FeedbackScaleOffset = new(0x70C7542D2CE35D6E);
 
     public ref float FeedbackScale
     {
         get
         {
-            if (_FeedbackScaleOffset == -1) _FeedbackScaleOffset = Schema.GetOffset(0x70C7542D2CE35D6E);
-            return ref _Handle.AsRef<float>(_FeedbackScaleOffset);
+            return ref _Handle.AsRef<float>(_FeedbackScaleOffset.Value);
         }
     }
-    private static nint _FeedbackWidthOffset = -1;
+    internal static readonly LazySchema _FeedbackWidthOffset = new(0x70C7542D50275950);
 
     public ref float FeedbackWidth
     {
         get
         {
-            if (_FeedbackWidthOffset == -1) _FeedbackWidthOffset = Schema.GetOffset(0x70C7542D50275950);
-            return ref _Handle.AsRef<float>(_FeedbackWidthOffset);
+            return ref _Handle.AsRef<float>(_FeedbackWidthOffset.Value);
         }
     }
-    private static nint _FeedbackHeightOffset = -1;
+    internal static readonly LazySchema _FeedbackHeightOffset = new(0x70C7542DFB780A47);
 
     public ref float FeedbackHeight
     {
         get
         {
-            if (_FeedbackHeightOffset == -1) _FeedbackHeightOffset = Schema.GetOffset(0x70C7542DFB780A47);
-            return ref _Handle.AsRef<float>(_FeedbackHeightOffset);
+            return ref _Handle.AsRef<float>(_FeedbackHeightOffset.Value);
         }
     }
-    private static nint _FeedbackDepthOffset = -1;
+    internal static readonly LazySchema _FeedbackDepthOffset = new(0x70C7542DB71B2D09);
 
     public ref float FeedbackDepth
     {
         get
         {
-            if (_FeedbackDepthOffset == -1) _FeedbackDepthOffset = Schema.GetOffset(0x70C7542DB71B2D09);
-            return ref _Handle.AsRef<float>(_FeedbackDepthOffset);
+            return ref _Handle.AsRef<float>(_FeedbackDepthOffset.Value);
         }
     }
-    private static nint _OutputGainOffset = -1;
+    internal static readonly LazySchema _OutputGainOffset = new(0x70C7542D73DB9445);
 
     public ref float OutputGain
     {
         get
         {
-            if (_OutputGainOffset == -1) _OutputGainOffset = Schema.GetOffset(0x70C7542D73DB9445);
-            return ref _Handle.AsRef<float>(_OutputGainOffset);
+            return ref _Handle.AsRef<float>(_OutputGainOffset.Value);
         }
     }
-    private static nint _TapsOffset = -1;
+    internal static readonly LazySchema _TapsOffset = new(0x70C7542D5C502CB9);
 
     public ref float Taps
     {
         get
         {
-            if (_TapsOffset == -1) _TapsOffset = Schema.GetOffset(0x70C7542D5C502CB9);
-            return ref _Handle.AsRef<float>(_TapsOffset);
+            return ref _Handle.AsRef<float>(_TapsOffset.Value);
         }
     }
 

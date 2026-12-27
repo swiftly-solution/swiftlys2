@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CBoneConstraintPoseSpaceMorph__Input_tImpl : SchemaClass,
 {
     public CBoneConstraintPoseSpaceMorph__Input_tImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueOffset = -1;
+    internal static readonly LazySchema _InputValueOffset = new(0x2DF008994039DA98);
 
     public ref Vector InputValue
     {
         get
         {
-            if (_InputValueOffset == -1) _InputValueOffset = Schema.GetOffset(0x2DF008994039DA98);
-            return ref _Handle.AsRef<Vector>(_InputValueOffset);
+            return ref _Handle.AsRef<Vector>(_InputValueOffset.Value);
         }
     }
-    private static nint _OutputWeightListOffset = -1;
+    internal static readonly LazySchema _OutputWeightListOffset = new(0x2DF00899567B1A1C);
 
     public ref CUtlVector<float> OutputWeightList
     {
         get
         {
-            if (_OutputWeightListOffset == -1) _OutputWeightListOffset = Schema.GetOffset(0x2DF00899567B1A1C);
-            return ref _Handle.AsRef<CUtlVector<float>>(_OutputWeightListOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_OutputWeightListOffset.Value);
         }
     }
 

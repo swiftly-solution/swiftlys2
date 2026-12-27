@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,56 +17,51 @@ internal partial class CAnimEncodedFramesImpl : SchemaClass, CAnimEncodedFrames
 {
     public CAnimEncodedFramesImpl(nint handle) : base(handle) { }
 
-    private static nint _FileNameOffset = -1;
+    internal static readonly LazySchema _FileNameOffset = new(0x63992F5DC8D68508);
 
     public ref CBufferString FileName
     {
         get
         {
-            if (_FileNameOffset == -1) _FileNameOffset = Schema.GetOffset(0x63992F5DC8D68508);
-            return ref _Handle.AsRef<CBufferString>(_FileNameOffset);
+            return ref _Handle.AsRef<CBufferString>(_FileNameOffset.Value);
         }
     }
-    private static nint _FramesOffset = -1;
+    internal static readonly LazySchema _FramesOffset = new(0x63992F5DD2101EE3);
 
     public ref int Frames
     {
         get
         {
-            if (_FramesOffset == -1) _FramesOffset = Schema.GetOffset(0x63992F5DD2101EE3);
-            return ref _Handle.AsRef<int>(_FramesOffset);
+            return ref _Handle.AsRef<int>(_FramesOffset.Value);
         }
     }
-    private static nint _FramesPerBlockOffset = -1;
+    internal static readonly LazySchema _FramesPerBlockOffset = new(0x63992F5DFFC5A547);
 
     public ref int FramesPerBlock
     {
         get
         {
-            if (_FramesPerBlockOffset == -1) _FramesPerBlockOffset = Schema.GetOffset(0x63992F5DFFC5A547);
-            return ref _Handle.AsRef<int>(_FramesPerBlockOffset);
+            return ref _Handle.AsRef<int>(_FramesPerBlockOffset.Value);
         }
     }
-    private static nint _FrameblockArrayOffset = -1;
+    internal static readonly LazySchema _FrameblockArrayOffset = new(0x63992F5D2805E598);
 
     public ref CUtlVector<CAnimFrameBlockAnim> FrameblockArray
     {
         get
         {
-            if (_FrameblockArrayOffset == -1) _FrameblockArrayOffset = Schema.GetOffset(0x63992F5D2805E598);
-            return ref _Handle.AsRef<CUtlVector<CAnimFrameBlockAnim>>(_FrameblockArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimFrameBlockAnim>>(_FrameblockArrayOffset.Value);
         }
     }
-    private static nint _UsageDifferencesOffset = -1;
+    internal static readonly LazySchema _UsageDifferencesOffset = new(0x63992F5D27B13638);
     private CAnimEncodeDifferenceImpl? _UsageDifferencesInstance;
 
     public CAnimEncodeDifference UsageDifferences
     {
         get
         {
-            if (_UsageDifferencesOffset == -1) _UsageDifferencesOffset = Schema.GetOffset(0x63992F5D27B13638);
             var instance = _UsageDifferencesInstance ??= new CAnimEncodeDifferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _UsageDifferencesOffset);
+            instance.DangerousSetHandle(_Handle + _UsageDifferencesOffset.Value);
             return instance;
         }
     }

@@ -13,7 +13,7 @@ internal class CProductInfo_SetRichPresenceLocalization_Request_LanguageSectionI
     }
 
     public string Language
-    { get => Accessor.GetString("language"); set => Accessor.SetString("language", value); }
+    { get => Accessor.GetString(1 /* language */); set => Accessor.SetString(1 /* language */, value); }
     public IProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token> Tokens
-    { get => new ProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token>(Accessor, "tokens"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token>(Accessor, 2 /* tokens */); }
+}

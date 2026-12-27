@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CRagdollManagerImpl : CBaseEntityImpl, CRagdollManager
 {
     public CRagdollManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _CurrentMaxRagdollCountOffset = -1;
+    internal static readonly LazySchema _CurrentMaxRagdollCountOffset = new(0x3C67654C8544F4A7);
 
     public ref byte CurrentMaxRagdollCount
     {
         get
         {
-            if (_CurrentMaxRagdollCountOffset == -1) _CurrentMaxRagdollCountOffset = Schema.GetOffset(0x3C67654C8544F4A7);
-            return ref _Handle.AsRef<byte>(_CurrentMaxRagdollCountOffset);
+            return ref _Handle.AsRef<byte>(_CurrentMaxRagdollCountOffset.Value);
         }
     }
-    private static nint _MaxRagdollCountOffset = -1;
+    internal static readonly LazySchema _MaxRagdollCountOffset = new(0x3C67654CC3A8C254);
 
     public ref int MaxRagdollCount
     {
         get
         {
-            if (_MaxRagdollCountOffset == -1) _MaxRagdollCountOffset = Schema.GetOffset(0x3C67654CC3A8C254);
-            return ref _Handle.AsRef<int>(_MaxRagdollCountOffset);
+            return ref _Handle.AsRef<int>(_MaxRagdollCountOffset.Value);
         }
     }
-    private static nint _SaveImportantOffset = -1;
+    internal static readonly LazySchema _SaveImportantOffset = new(0x3C67654CB7710746);
 
     public ref bool SaveImportant
     {
         get
         {
-            if (_SaveImportantOffset == -1) _SaveImportantOffset = Schema.GetOffset(0x3C67654CB7710746);
-            return ref _Handle.AsRef<bool>(_SaveImportantOffset);
+            return ref _Handle.AsRef<bool>(_SaveImportantOffset.Value);
         }
     }
-    private static nint _CanTakeDamageOffset = -1;
+    internal static readonly LazySchema _CanTakeDamageOffset = new(0x3C67654C64446233);
 
     public ref bool CanTakeDamage
     {
         get
         {
-            if (_CanTakeDamageOffset == -1) _CanTakeDamageOffset = Schema.GetOffset(0x3C67654C64446233);
-            return ref _Handle.AsRef<bool>(_CanTakeDamageOffset);
+            return ref _Handle.AsRef<bool>(_CanTakeDamageOffset.Value);
         }
     }
 

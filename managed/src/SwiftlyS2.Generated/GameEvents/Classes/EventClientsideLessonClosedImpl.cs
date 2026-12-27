@@ -18,5 +18,5 @@ internal class EventClientsideLessonClosedImpl : GameEvent<EventClientsideLesson
     }
 
     public string LessonName
-    { get => Accessor.GetString("lesson_name"); set => Accessor.SetString("lesson_name", value); }
+    { get => Accessor.GetString(0xF3F63F9Eu /* lesson_name */); set => Accessor.SetString(0xF3F63F9Eu /* lesson_name */, value); }
 }

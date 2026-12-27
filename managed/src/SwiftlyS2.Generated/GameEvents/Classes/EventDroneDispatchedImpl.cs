@@ -18,20 +18,20 @@ internal class EventDroneDispatchedImpl : GameEvent<EventDroneDispatched>, Event
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short Priority
-    { get => (short)Accessor.GetInt32("priority"); set => Accessor.SetInt32("priority", value); }
+    { get => (short)Accessor.GetInt32(0x33631172u /* priority */); set => Accessor.SetInt32(0x33631172u /* priority */, value); }
 
     public short DroneDispatched
-    { get => (short)Accessor.GetInt32("drone_dispatched"); set => Accessor.SetInt32("drone_dispatched", value); }
+    { get => (short)Accessor.GetInt32(0xC9363EF4u /* drone_dispatched */); set => Accessor.SetInt32(0xC9363EF4u /* drone_dispatched */, value); }
 }

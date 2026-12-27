@@ -1,5 +1,6 @@
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -20,10 +21,7 @@ internal static partial class GameHooksPublisher
         {
             return ( pawn ) =>
             {
-                var dummy = _pawnPool.Rent();
-                dummy.DangerousSetHandle(pawn);
-                var player = dummy.ToPlayer();
-                _pawnPool.Return(dummy);
+                var player = PlayerManagerService.ResolvePlayerFromPawnPtr(pawn);
                 if (player == null) return next()(pawn);
 
                 var preCtx = new CanMovePawnPreContext { Params = new CanMovePawnParams { Player = player } };

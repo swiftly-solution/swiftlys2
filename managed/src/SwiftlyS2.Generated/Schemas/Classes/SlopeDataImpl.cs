@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class SlopeDataImpl : SchemaClass, SlopeData
 {
     public SlopeDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SlopeNormalOffset = -1;
+    internal static readonly LazySchema _SlopeNormalOffset = new(0x7F2D2390294F61EF);
 
     public ref Vector SlopeNormal
     {
         get
         {
-            if (_SlopeNormalOffset == -1) _SlopeNormalOffset = Schema.GetOffset(0x7F2D2390294F61EF);
-            return ref _Handle.AsRef<Vector>(_SlopeNormalOffset);
+            return ref _Handle.AsRef<Vector>(_SlopeNormalOffset.Value);
         }
     }
 

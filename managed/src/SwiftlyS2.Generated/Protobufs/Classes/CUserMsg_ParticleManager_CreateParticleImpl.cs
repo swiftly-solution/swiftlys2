@@ -13,23 +13,23 @@ internal class CUserMsg_ParticleManager_CreateParticleImpl : TypedProtobuf<CUser
     }
 
     public ulong ParticleNameIndex
-    { get => Accessor.GetUInt64("particle_name_index"); set => Accessor.SetUInt64("particle_name_index", value); }
+    { get => Accessor.GetUInt64(1 /* particle_name_index */); set => Accessor.SetUInt64(1 /* particle_name_index */, value); }
     public int AttachType
-    { get => Accessor.GetInt32("attach_type"); set => Accessor.SetInt32("attach_type", value); }
+    { get => Accessor.GetInt32(2 /* attach_type */); set => Accessor.SetInt32(2 /* attach_type */, value); }
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
+    { get => Accessor.GetUInt32(3 /* entity_handle */); set => Accessor.SetUInt32(3 /* entity_handle */, value); }
     public uint EntityHandleForModifiers
-    { get => Accessor.GetUInt32("entity_handle_for_modifiers"); set => Accessor.SetUInt32("entity_handle_for_modifiers", value); }
+    { get => Accessor.GetUInt32(4 /* entity_handle_for_modifiers */); set => Accessor.SetUInt32(4 /* entity_handle_for_modifiers */, value); }
     public bool ApplyVoiceBanRules
-    { get => Accessor.GetBool("apply_voice_ban_rules"); set => Accessor.SetBool("apply_voice_ban_rules", value); }
+    { get => Accessor.GetBool(5 /* apply_voice_ban_rules */); set => Accessor.SetBool(5 /* apply_voice_ban_rules */, value); }
     public int TeamBehavior
-    { get => Accessor.GetInt32("team_behavior"); set => Accessor.SetInt32("team_behavior", value); }
+    { get => Accessor.GetInt32(6 /* team_behavior */); set => Accessor.SetInt32(6 /* team_behavior */, value); }
     public string ControlPointConfiguration
-    { get => Accessor.GetString("control_point_configuration"); set => Accessor.SetString("control_point_configuration", value); }
+    { get => Accessor.GetString(7 /* control_point_configuration */); set => Accessor.SetString(7 /* control_point_configuration */, value); }
     public bool Cluster
-    { get => Accessor.GetBool("cluster"); set => Accessor.SetBool("cluster", value); }
+    { get => Accessor.GetBool(8 /* cluster */); set => Accessor.SetBool(8 /* cluster */, value); }
     public float EndcapTime
-    { get => Accessor.GetFloat("endcap_time"); set => Accessor.SetFloat("endcap_time", value); }
+    { get => Accessor.GetFloat(9 /* endcap_time */); set => Accessor.SetFloat(9 /* endcap_time */, value); }
     public Vector AggregationPosition
-    { get => Accessor.GetVector("aggregation_position"); set => Accessor.SetVector("aggregation_position", value); }
-}
+    { get => Accessor.GetVector(10 /* aggregation_position */); set => Accessor.SetVector(10 /* aggregation_position */, value); }
+}

@@ -20,29 +20,29 @@ internal class EventPlayerChatImpl : GameEvent<EventPlayerChat>, EventPlayerChat
 
     // true if team only chat
     public bool TeamOnly
-    { get => Accessor.GetBool("teamonly"); set => Accessor.SetBool("teamonly", value); }
+    { get => Accessor.GetBool(0x57D4AAEAu /* teamonly */); set => Accessor.SetBool(0x57D4AAEAu /* teamonly */, value); }
 
     // chatting player
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // chatting player
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // chatting player
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // chatting player
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // chatting player ID
     public short Playerid
-    { get => (short)Accessor.GetInt32("playerid"); set => Accessor.SetInt32("playerid", value); }
+    { get => (short)Accessor.GetInt32(0x794AF1DEu /* playerid */); set => Accessor.SetInt32(0x794AF1DEu /* playerid */, value); }
 
     // chat text
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(0x1DA5E0B4u /* text */); set => Accessor.SetString(0x1DA5E0B4u /* text */, value); }
 }

@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointPushPushThink()
     {
-        CPointPushPushThinkHookGuid = CPointPushPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointPushPushThinkPipeline(a1, () => next()(a1)));
+        CPointPushPushThinkHookGuid = CPointPushPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointPushPushThinkPipeline(a1, next));
         return CPointPushPushThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointPushPushThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointPushPushThinkPipeline(nint a1, Func<CPointPushPushThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPointPush>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPointPush ?? Helper.AsSchema<CPointPush>(a1);
 
             var preCtx = new CPointPushPushThinkPreContext { SchemaObject = schemaObject };
             InvokeCPointPushPushThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointPushPushThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointPushPushThinkPost(ref postCtx);

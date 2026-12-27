@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseGrenadeExplodeTouch()
     {
-        CBaseGrenadeExplodeTouchHookGuid = CBaseGrenadeExplodeTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeExplodeTouchPipeline(a1, () => next()(a1)));
+        CBaseGrenadeExplodeTouchHookGuid = CBaseGrenadeExplodeTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeExplodeTouchPipeline(a1, next));
         return CBaseGrenadeExplodeTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseGrenadeExplodeTouchPipeline(nint a1, Action callOriginal)
+    private static void CBaseGrenadeExplodeTouchPipeline(nint a1, Func<CBaseGrenadeExplodeTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseGrenade>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseGrenade ?? Helper.AsSchema<CBaseGrenade>(a1);
 
             var preCtx = new CBaseGrenadeExplodeTouchPreContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeExplodeTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseGrenadeExplodeTouchPostContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeExplodeTouchPost(ref postCtx);

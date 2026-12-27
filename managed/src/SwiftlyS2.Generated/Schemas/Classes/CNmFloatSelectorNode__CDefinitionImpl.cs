@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,60 +17,55 @@ internal partial class CNmFloatSelectorNode__CDefinitionImpl : CNmFloatValueNode
 {
     public CNmFloatSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _ConditionNodeIndicesOffset = -1;
+    internal static readonly LazySchema _ConditionNodeIndicesOffset = new(0xA387F8324A144D0F);
     private SchemaUntypedField? _ConditionNodeIndicesInstance;
 
     public SchemaUntypedField ConditionNodeIndices
     {
         get
         {
-            if (_ConditionNodeIndicesOffset == -1) _ConditionNodeIndicesOffset = Schema.GetOffset(0xA387F8324A144D0F);
             var instance = _ConditionNodeIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ConditionNodeIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _ConditionNodeIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _ValuesOffset = -1;
+    internal static readonly LazySchema _ValuesOffset = new(0xA387F832FBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values
     {
         get
         {
-            if (_ValuesOffset == -1) _ValuesOffset = Schema.GetOffset(0xA387F832FBEDDADB);
             var instance = _ValuesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ValuesOffset);
+            instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }
     }
-    private static nint _DefaultValueOffset = -1;
+    internal static readonly LazySchema _DefaultValueOffset = new(0xA387F832700AB429);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xA387F832700AB429);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _EaseTimeOffset = -1;
+    internal static readonly LazySchema _EaseTimeOffset = new(0xA387F832D0A54FCC);
 
     public ref float EaseTime
     {
         get
         {
-            if (_EaseTimeOffset == -1) _EaseTimeOffset = Schema.GetOffset(0xA387F832D0A54FCC);
-            return ref _Handle.AsRef<float>(_EaseTimeOffset);
+            return ref _Handle.AsRef<float>(_EaseTimeOffset.Value);
         }
     }
-    private static nint _EasingOpOffset = -1;
+    internal static readonly LazySchema _EasingOpOffset = new(0xA387F832CF457EAF);
 
     public ref NmEasingOperation_t EasingOp
     {
         get
         {
-            if (_EasingOpOffset == -1) _EasingOpOffset = Schema.GetOffset(0xA387F832CF457EAF);
-            return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOpOffset);
+            return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOpOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class ActorClipEntry_tImpl : SchemaClass, ActorClipEntry_t
 {
     public ActorClipEntry_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipNameOffset = -1;
+    internal static readonly LazySchema _ClipNameOffset = new(0x8717E4FB9E9C55AF);
 
     public string ClipName
     {
         get
         {
-            if (_ClipNameOffset == -1) _ClipNameOffset = Schema.GetOffset(0x8717E4FB9E9C55AF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipNameOffset.Value));
         }
         set
         {
-            if (_ClipNameOffset == -1) _ClipNameOffset = Schema.GetOffset(0x8717E4FB9E9C55AF);
-            Schema.SetCUtlString(_Handle, _ClipNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ClipNameOffset.Value, value);
         }
     }
-    private static nint _LoopingOffset = -1;
+    internal static readonly LazySchema _LoopingOffset = new(0x8717E4FB25449B0D);
 
     public ref bool Looping
     {
         get
         {
-            if (_LoopingOffset == -1) _LoopingOffset = Schema.GetOffset(0x8717E4FB25449B0D);
-            return ref _Handle.AsRef<bool>(_LoopingOffset);
+            return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
 

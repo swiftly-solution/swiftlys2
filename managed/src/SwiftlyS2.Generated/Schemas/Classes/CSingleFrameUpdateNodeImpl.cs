@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class CSingleFrameUpdateNodeImpl : CLeafUpdateNodeImpl, CSingle
 {
     public CSingleFrameUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ActionsOffset = -1;
+    internal static readonly LazySchema _ActionsOffset = new(0x5A65D6168D622684);
 
     public ref CUtlVector<SchemaUntypedField> Actions
     {
         get
         {
-            if (_ActionsOffset == -1) _ActionsOffset = Schema.GetOffset(0x5A65D6168D622684);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ActionsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ActionsOffset.Value);
         }
     }
-    private static nint _PoseCacheHandleOffset = -1;
+    internal static readonly LazySchema _PoseCacheHandleOffset = new(0x5A65D6164719447A);
     private CPoseHandleImpl? _PoseCacheHandleInstance;
 
     public CPoseHandle PoseCacheHandle
     {
         get
         {
-            if (_PoseCacheHandleOffset == -1) _PoseCacheHandleOffset = Schema.GetOffset(0x5A65D6164719447A);
             var instance = _PoseCacheHandleInstance ??= new CPoseHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _PoseCacheHandleOffset);
+            instance.DangerousSetHandle(_Handle + _PoseCacheHandleOffset.Value);
             return instance;
         }
     }
-    private static nint _SequenceOffset = -1;
+    internal static readonly LazySchema _SequenceOffset = new(0x5A65D616E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
     {
         get
         {
-            if (_SequenceOffset == -1) _SequenceOffset = Schema.GetOffset(0x5A65D616E0A0598E);
             var instance = _SequenceInstance ??= new HSequenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SequenceOffset);
+            instance.DangerousSetHandle(_Handle + _SequenceOffset.Value);
             return instance;
         }
     }
-    private static nint _CycleOffset = -1;
+    internal static readonly LazySchema _CycleOffset = new(0x5A65D6160C77829F);
 
     public ref float Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0x5A65D6160C77829F);
-            return ref _Handle.AsRef<float>(_CycleOffset);
+            return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
 

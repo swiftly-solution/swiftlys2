@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
 {
     public CPhysSurfacePropertiesAudioImpl(nint handle) : base(handle) { }
 
-    private static nint _ReflectivityOffset = -1;
+    internal static readonly LazySchema _ReflectivityOffset = new(0x7FD94D2E904671F3);
 
     public ref float Reflectivity
     {
         get
         {
-            if (_ReflectivityOffset == -1) _ReflectivityOffset = Schema.GetOffset(0x7FD94D2E904671F3);
-            return ref _Handle.AsRef<float>(_ReflectivityOffset);
+            return ref _Handle.AsRef<float>(_ReflectivityOffset.Value);
         }
     }
-    private static nint _HardnessFactorOffset = -1;
+    internal static readonly LazySchema _HardnessFactorOffset = new(0x7FD94D2E376CBD68);
 
     public ref float HardnessFactor
     {
         get
         {
-            if (_HardnessFactorOffset == -1) _HardnessFactorOffset = Schema.GetOffset(0x7FD94D2E376CBD68);
-            return ref _Handle.AsRef<float>(_HardnessFactorOffset);
+            return ref _Handle.AsRef<float>(_HardnessFactorOffset.Value);
         }
     }
-    private static nint _RoughnessFactorOffset = -1;
+    internal static readonly LazySchema _RoughnessFactorOffset = new(0x7FD94D2E8F4C4316);
 
     public ref float RoughnessFactor
     {
         get
         {
-            if (_RoughnessFactorOffset == -1) _RoughnessFactorOffset = Schema.GetOffset(0x7FD94D2E8F4C4316);
-            return ref _Handle.AsRef<float>(_RoughnessFactorOffset);
+            return ref _Handle.AsRef<float>(_RoughnessFactorOffset.Value);
         }
     }
-    private static nint _RoughThresholdOffset = -1;
+    internal static readonly LazySchema _RoughThresholdOffset = new(0x7FD94D2EEB458AD9);
 
     public ref float RoughThreshold
     {
         get
         {
-            if (_RoughThresholdOffset == -1) _RoughThresholdOffset = Schema.GetOffset(0x7FD94D2EEB458AD9);
-            return ref _Handle.AsRef<float>(_RoughThresholdOffset);
+            return ref _Handle.AsRef<float>(_RoughThresholdOffset.Value);
         }
     }
-    private static nint _HardThresholdOffset = -1;
+    internal static readonly LazySchema _HardThresholdOffset = new(0x7FD94D2EEE4B563F);
 
     public ref float HardThreshold
     {
         get
         {
-            if (_HardThresholdOffset == -1) _HardThresholdOffset = Schema.GetOffset(0x7FD94D2EEE4B563F);
-            return ref _Handle.AsRef<float>(_HardThresholdOffset);
+            return ref _Handle.AsRef<float>(_HardThresholdOffset.Value);
         }
     }
-    private static nint _HardVelocityThresholdOffset = -1;
+    internal static readonly LazySchema _HardVelocityThresholdOffset = new(0x7FD94D2E296B6B62);
 
     public ref float HardVelocityThreshold
     {
         get
         {
-            if (_HardVelocityThresholdOffset == -1) _HardVelocityThresholdOffset = Schema.GetOffset(0x7FD94D2E296B6B62);
-            return ref _Handle.AsRef<float>(_HardVelocityThresholdOffset);
+            return ref _Handle.AsRef<float>(_HardVelocityThresholdOffset.Value);
         }
     }
-    private static nint _StaticImpactVolumeOffset = -1;
+    internal static readonly LazySchema _StaticImpactVolumeOffset = new(0x7FD94D2E04124001);
 
     public ref float StaticImpactVolume
     {
         get
         {
-            if (_StaticImpactVolumeOffset == -1) _StaticImpactVolumeOffset = Schema.GetOffset(0x7FD94D2E04124001);
-            return ref _Handle.AsRef<float>(_StaticImpactVolumeOffset);
+            return ref _Handle.AsRef<float>(_StaticImpactVolumeOffset.Value);
         }
     }
-    private static nint _OcclusionFactorOffset = -1;
+    internal static readonly LazySchema _OcclusionFactorOffset = new(0x7FD94D2E2D764853);
 
     public ref float OcclusionFactor
     {
         get
         {
-            if (_OcclusionFactorOffset == -1) _OcclusionFactorOffset = Schema.GetOffset(0x7FD94D2E2D764853);
-            return ref _Handle.AsRef<float>(_OcclusionFactorOffset);
+            return ref _Handle.AsRef<float>(_OcclusionFactorOffset.Value);
         }
     }
 

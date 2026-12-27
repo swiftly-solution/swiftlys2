@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,110 +17,100 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
 {
     public CCSPlayerController_InventoryServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _MusicIDOffset = -1;
+    internal static readonly LazySchema _MusicIDOffset = new(0xC1D0078289F71A5C);
 
     public ref ushort MusicID
     {
         get
         {
-            if (_MusicIDOffset == -1) _MusicIDOffset = Schema.GetOffset(0xC1D0078289F71A5C);
-            return ref _Handle.AsRef<ushort>(_MusicIDOffset);
+            return ref _Handle.AsRef<ushort>(_MusicIDOffset.Value);
         }
     }
-    private static nint _RankOffset = -1;
+    internal static readonly LazySchema _RankOffset = new(0xC1D007826A7861C7);
     private SchemaFixedArray<MedalRank_t>? _RankInstance;
 
     public ISchemaFixedArray<MedalRank_t> Rank
     {
         get
         {
-            if (_RankOffset == -1) _RankOffset = Schema.GetOffset(0xC1D007826A7861C7);
-            var instance = _RankInstance ??= new SchemaFixedArray<MedalRank_t>(0, 0xC1D007826A7861C7, 6, 4, 4);
-            instance.DangerousSetHandle(_Handle + _RankOffset);
+            var instance = _RankInstance ??= new SchemaFixedArray<MedalRank_t>(0, 6, 4, 4);
+            instance.DangerousSetHandle(_Handle + _RankOffset.Value);
             return instance;
         }
     }
-    private static nint _PersonaDataPublicLevelOffset = -1;
+    internal static readonly LazySchema _PersonaDataPublicLevelOffset = new(0xC1D00782BE2880D0);
 
     public ref int PersonaDataPublicLevel
     {
         get
         {
-            if (_PersonaDataPublicLevelOffset == -1) _PersonaDataPublicLevelOffset = Schema.GetOffset(0xC1D00782BE2880D0);
-            return ref _Handle.AsRef<int>(_PersonaDataPublicLevelOffset);
+            return ref _Handle.AsRef<int>(_PersonaDataPublicLevelOffset.Value);
         }
     }
-    private static nint _PersonaDataPublicCommendsLeaderOffset = -1;
+    internal static readonly LazySchema _PersonaDataPublicCommendsLeaderOffset = new(0xC1D00782671B0B25);
 
     public ref int PersonaDataPublicCommendsLeader
     {
         get
         {
-            if (_PersonaDataPublicCommendsLeaderOffset == -1) _PersonaDataPublicCommendsLeaderOffset = Schema.GetOffset(0xC1D00782671B0B25);
-            return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsLeaderOffset);
+            return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsLeaderOffset.Value);
         }
     }
-    private static nint _PersonaDataPublicCommendsTeacherOffset = -1;
+    internal static readonly LazySchema _PersonaDataPublicCommendsTeacherOffset = new(0xC1D00782610CA282);
 
     public ref int PersonaDataPublicCommendsTeacher
     {
         get
         {
-            if (_PersonaDataPublicCommendsTeacherOffset == -1) _PersonaDataPublicCommendsTeacherOffset = Schema.GetOffset(0xC1D00782610CA282);
-            return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsTeacherOffset);
+            return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsTeacherOffset.Value);
         }
     }
-    private static nint _PersonaDataPublicCommendsFriendlyOffset = -1;
+    internal static readonly LazySchema _PersonaDataPublicCommendsFriendlyOffset = new(0xC1D00782B3DA495B);
 
     public ref int PersonaDataPublicCommendsFriendly
     {
         get
         {
-            if (_PersonaDataPublicCommendsFriendlyOffset == -1) _PersonaDataPublicCommendsFriendlyOffset = Schema.GetOffset(0xC1D00782B3DA495B);
-            return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsFriendlyOffset);
+            return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsFriendlyOffset.Value);
         }
     }
-    private static nint _PersonaDataXpTrailLevelOffset = -1;
+    internal static readonly LazySchema _PersonaDataXpTrailLevelOffset = new(0xC1D0078228192B7D);
 
     public ref int PersonaDataXpTrailLevel
     {
         get
         {
-            if (_PersonaDataXpTrailLevelOffset == -1) _PersonaDataXpTrailLevelOffset = Schema.GetOffset(0xC1D0078228192B7D);
-            return ref _Handle.AsRef<int>(_PersonaDataXpTrailLevelOffset);
+            return ref _Handle.AsRef<int>(_PersonaDataXpTrailLevelOffset.Value);
         }
     }
-    private static nint _EquippedPlayerSprayIDsOffset = -1;
+    internal static readonly LazySchema _EquippedPlayerSprayIDsOffset = new(0xC1D00782CE970C93);
     private SchemaFixedArray<uint>? _EquippedPlayerSprayIDsInstance;
 
     public ISchemaFixedArray<uint> EquippedPlayerSprayIDs
     {
         get
         {
-            if (_EquippedPlayerSprayIDsOffset == -1) _EquippedPlayerSprayIDsOffset = Schema.GetOffset(0xC1D00782CE970C93);
-            var instance = _EquippedPlayerSprayIDsInstance ??= new SchemaFixedArray<uint>(0, 0xC1D00782CE970C93, 1, 4, 4);
-            instance.DangerousSetHandle(_Handle + _EquippedPlayerSprayIDsOffset);
+            var instance = _EquippedPlayerSprayIDsInstance ??= new SchemaFixedArray<uint>(0, 1, 4, 4);
+            instance.DangerousSetHandle(_Handle + _EquippedPlayerSprayIDsOffset.Value);
             return instance;
         }
     }
-    private static nint _CurrentLoadoutHashOffset = -1;
+    internal static readonly LazySchema _CurrentLoadoutHashOffset = new(0xC1D007824F832E99);
 
     public ref ulong CurrentLoadoutHash
     {
         get
         {
-            if (_CurrentLoadoutHashOffset == -1) _CurrentLoadoutHashOffset = Schema.GetOffset(0xC1D007824F832E99);
-            return ref _Handle.AsRef<ulong>(_CurrentLoadoutHashOffset);
+            return ref _Handle.AsRef<ulong>(_CurrentLoadoutHashOffset.Value);
         }
     }
-    private static nint _ServerAuthoritativeWeaponSlotsOffset = -1;
+    internal static readonly LazySchema _ServerAuthoritativeWeaponSlotsOffset = new(0xC1D007826EED2FF6);
 
     public ref CUtlVector<ServerAuthoritativeWeaponSlot_t> ServerAuthoritativeWeaponSlots
     {
         get
         {
-            if (_ServerAuthoritativeWeaponSlotsOffset == -1) _ServerAuthoritativeWeaponSlotsOffset = Schema.GetOffset(0xC1D007826EED2FF6);
-            return ref _Handle.AsRef<CUtlVector<ServerAuthoritativeWeaponSlot_t>>(_ServerAuthoritativeWeaponSlotsOffset);
+            return ref _Handle.AsRef<CUtlVector<ServerAuthoritativeWeaponSlot_t>>(_ServerAuthoritativeWeaponSlotsOffset.Value);
         }
     }
 

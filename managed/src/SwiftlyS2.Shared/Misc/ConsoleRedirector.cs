@@ -6,8 +6,7 @@ namespace SwiftlyS2.Shared.Misc;
 internal class ConsoleRedirector : TextWriter
 {
     private readonly TextWriter originalOut;
-    private readonly Lock lockObject = new();
-    private bool isRedirecting = false;
+    private Atomic<bool> isRedirecting = new(false);
 
     public ConsoleRedirector()
     {
@@ -18,75 +17,52 @@ internal class ConsoleRedirector : TextWriter
 
     public override void WriteLine( string? value )
     {
-        lock (lockObject)
+        if (isRedirecting.Value)
+            return;
+
+        isRedirecting.Value = true;
+        var v = value ?? "(null)";
+        if (!v.EndsWith('\n'))
         {
-            if (isRedirecting)
-            {
-                return;
-            }
+            v += "\n";
+        }
 
-            try
+        if (v.Length >= 512) // maximum console output length per message
+        {
+            var chunks = v.Chunk(512);
+            foreach (var chunk in chunks)
             {
-                isRedirecting = true;
-                var v = value ?? "(null)";
-                if (!v.EndsWith('\n'))
-                {
-                    v += "\n";
-                }
-
-                if (v.Length >= 512) // maximum console output length per message
-                {
-                    var chunks = v.Chunk(512);
-                    foreach (var chunk in chunks)
-                    {
-                        var chunkStr = new string(chunk);
-                        NativeEngineHelpers.SendMessageToConsole(chunkStr);
-                    }
-                }
-                else
-                {
-                    NativeEngineHelpers.SendMessageToConsole(v);
-                }
-            }
-            finally
-            {
-                isRedirecting = false;
+                var chunkStr = new string(chunk);
+                NativeEngineHelpers.SendMessageToConsole(chunkStr);
             }
         }
+        else
+        {
+            NativeEngineHelpers.SendMessageToConsole(v);
+        }
+        isRedirecting.Value = false;
     }
 
     public override void Write( string? value )
     {
-        lock (lockObject)
+        if (isRedirecting.Value)
+            return;
+
+        isRedirecting.Value = true;
+        var v = value ?? "(null)";
+        if (v.Length >= 512) // maximum console output length per message
         {
-            if (isRedirecting)
+            var chunks = v.Chunk(512);
+            foreach (var chunk in chunks)
             {
-                return;
-            }
-
-            try
-            {
-                isRedirecting = true;
-
-                var v = value ?? "(null)";
-                if (v.Length >= 512) // maximum console output length per message
-                {
-                    var chunks = v.Chunk(512);
-                    foreach (var chunk in chunks)
-                    {
-                        var chunkStr = new string(chunk);
-                        NativeEngineHelpers.SendMessageToConsole(chunkStr);
-                    }
-                }
-                else
-                {
-                    NativeEngineHelpers.SendMessageToConsole(v);
-                }
-            }
-            finally
-            {
-                isRedirecting = false;
+                var chunkStr = new string(chunk);
+                NativeEngineHelpers.SendMessageToConsole(chunkStr);
             }
         }
+        else
+        {
+            NativeEngineHelpers.SendMessageToConsole(v);
+        }
+        isRedirecting.Value = false;
     }
 }

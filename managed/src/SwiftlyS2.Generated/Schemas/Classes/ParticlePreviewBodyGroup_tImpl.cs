@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class ParticlePreviewBodyGroup_tImpl : SchemaClass, ParticlePre
 {
     public ParticlePreviewBodyGroup_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BodyGroupNameOffset = -1;
+    internal static readonly LazySchema _BodyGroupNameOffset = new(0xB53436EB1E953217);
 
     public string BodyGroupName
     {
         get
         {
-            if (_BodyGroupNameOffset == -1) _BodyGroupNameOffset = Schema.GetOffset(0xB53436EB1E953217);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BodyGroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BodyGroupNameOffset.Value));
         }
         set
         {
-            if (_BodyGroupNameOffset == -1) _BodyGroupNameOffset = Schema.GetOffset(0xB53436EB1E953217);
-            Schema.SetCUtlString(_Handle, _BodyGroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BodyGroupNameOffset.Value, value);
         }
     }
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0xB53436EB077D337E);
 
     public ref int Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xB53436EB077D337E);
-            return ref _Handle.AsRef<int>(_ValueOffset);
+            return ref _Handle.AsRef<int>(_ValueOffset.Value);
         }
     }
 

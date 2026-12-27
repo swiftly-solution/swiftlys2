@@ -13,7 +13,7 @@ internal class CUserMessageCreditsMsgImpl : NetMessage<CUserMessageCreditsMsg>, 
     }
 
     public eRollType Rolltype
-    { get => (eRollType)Accessor.GetInt32("rolltype"); set => Accessor.SetInt32("rolltype", (int)value); }
+    { get => (eRollType)Accessor.GetInt32(1 /* rolltype */); set => Accessor.SetInt32(1 /* rolltype */, (int)value); }
     public float LogoLength
-    { get => Accessor.GetFloat("logo_length"); set => Accessor.SetFloat("logo_length", value); }
-}
+    { get => Accessor.GetFloat(2 /* logo_length */); set => Accessor.SetFloat(2 /* logo_length */, value); }
+}

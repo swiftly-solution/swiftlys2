@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_SetClanIdImpl : TypedProtobuf<CMsgGCCStrike15_
     }
 
     public uint ClanId
-    { get => Accessor.GetUInt32("clan_id"); set => Accessor.SetUInt32("clan_id", value); }
-}
+    { get => Accessor.GetUInt32(1 /* clan_id */); set => Accessor.SetUInt32(1 /* clan_id */, value); }
+}

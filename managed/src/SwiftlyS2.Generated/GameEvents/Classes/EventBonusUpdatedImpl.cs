@@ -18,14 +18,14 @@ internal class EventBonusUpdatedImpl : GameEvent<EventBonusUpdated>, EventBonusU
     }
 
     public short NumAdvanced
-    { get => (short)Accessor.GetInt32("numadvanced"); set => Accessor.SetInt32("numadvanced", value); }
+    { get => (short)Accessor.GetInt32(0xF5E242BDu /* numadvanced */); set => Accessor.SetInt32(0xF5E242BDu /* numadvanced */, value); }
 
     public short NumBronze
-    { get => (short)Accessor.GetInt32("numbronze"); set => Accessor.SetInt32("numbronze", value); }
+    { get => (short)Accessor.GetInt32(0xF5AC603Eu /* numbronze */); set => Accessor.SetInt32(0xF5AC603Eu /* numbronze */, value); }
 
     public short NumSilver
-    { get => (short)Accessor.GetInt32("numsilver"); set => Accessor.SetInt32("numsilver", value); }
+    { get => (short)Accessor.GetInt32(0x7C997B3Au /* numsilver */); set => Accessor.SetInt32(0x7C997B3Au /* numsilver */, value); }
 
     public short NumGold
-    { get => (short)Accessor.GetInt32("numgold"); set => Accessor.SetInt32("numgold", value); }
+    { get => (short)Accessor.GetInt32(0xA377E072u /* numgold */); set => Accessor.SetInt32(0xA377E072u /* numgold */, value); }
 }

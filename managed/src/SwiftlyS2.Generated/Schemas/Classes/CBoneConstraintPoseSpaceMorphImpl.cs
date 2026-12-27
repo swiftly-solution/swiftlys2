@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,57 @@ internal partial class CBoneConstraintPoseSpaceMorphImpl : CBoneConstraintBaseIm
 {
     public CBoneConstraintPoseSpaceMorphImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneNameOffset = -1;
+    internal static readonly LazySchema _BoneNameOffset = new(0x6ECAD65A7559AC1F);
 
     public string BoneName
     {
         get
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0x6ECAD65A7559AC1F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset.Value));
         }
         set
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0x6ECAD65A7559AC1F);
-            Schema.SetCUtlString(_Handle, _BoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x6ECAD65A7B86DB7C);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x6ECAD65A7B86DB7C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x6ECAD65A7B86DB7C);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _OutputMorphOffset = -1;
+    internal static readonly LazySchema _OutputMorphOffset = new(0x6ECAD65ADC9A8262);
 
     public ref CUtlVector<CUtlString> OutputMorph
     {
         get
         {
-            if (_OutputMorphOffset == -1) _OutputMorphOffset = Schema.GetOffset(0x6ECAD65ADC9A8262);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutputMorphOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutputMorphOffset.Value);
         }
     }
-    private static nint _InputListOffset = -1;
+    internal static readonly LazySchema _InputListOffset = new(0x6ECAD65A15EB8D83);
 
     public ref CUtlVector<CBoneConstraintPoseSpaceMorph__Input_t> InputList
     {
         get
         {
-            if (_InputListOffset == -1) _InputListOffset = Schema.GetOffset(0x6ECAD65A15EB8D83);
-            return ref _Handle.AsRef<CUtlVector<CBoneConstraintPoseSpaceMorph__Input_t>>(_InputListOffset);
+            return ref _Handle.AsRef<CUtlVector<CBoneConstraintPoseSpaceMorph__Input_t>>(_InputListOffset.Value);
         }
     }
-    private static nint _ClampOffset = -1;
+    internal static readonly LazySchema _ClampOffset = new(0x6ECAD65A84C7929C);
 
     public ref bool Clamp
     {
         get
         {
-            if (_ClampOffset == -1) _ClampOffset = Schema.GetOffset(0x6ECAD65A84C7929C);
-            return ref _Handle.AsRef<bool>(_ClampOffset);
+            return ref _Handle.AsRef<bool>(_ClampOffset.Value);
         }
     }
 

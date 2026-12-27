@@ -13,13 +13,13 @@ internal class CCSUsrMsg_SurvivalStatsImpl : NetMessage<CCSUsrMsg_SurvivalStats>
     }
 
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(1 /* xuid */); set => Accessor.SetUInt64(1 /* xuid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Fact> Facts
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Fact>(Accessor, "facts"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Fact>(Accessor, 2 /* facts */); }
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Placement> Users
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Placement>(Accessor, "users"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Placement>(Accessor, 3 /* users */); }
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Damage> Damages
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Damage>(Accessor, "damages"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_SurvivalStats_Damage>(Accessor, 5 /* damages */); }
     public int Ticknumber
-    { get => Accessor.GetInt32("ticknumber"); set => Accessor.SetInt32("ticknumber", value); }
-}
+    { get => Accessor.GetInt32(4 /* ticknumber */); set => Accessor.SetInt32(4 /* ticknumber */, value); }
+}

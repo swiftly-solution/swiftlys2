@@ -13,9 +13,9 @@ internal class CMsgTEPlayerAnimEventImpl : NetMessage<CMsgTEPlayerAnimEvent>, CM
     }
 
     public uint Player
-    { get => Accessor.GetUInt32("player"); set => Accessor.SetUInt32("player", value); }
+    { get => Accessor.GetUInt32(1 /* player */); set => Accessor.SetUInt32(1 /* player */, value); }
     public uint Event
-    { get => Accessor.GetUInt32("event"); set => Accessor.SetUInt32("event", value); }
+    { get => Accessor.GetUInt32(2 /* event */); set => Accessor.SetUInt32(2 /* event */, value); }
     public int Data
-    { get => Accessor.GetInt32("data"); set => Accessor.SetInt32("data", value); }
-}
+    { get => Accessor.GetInt32(3 /* data */); set => Accessor.SetInt32(3 /* data */, value); }
+}

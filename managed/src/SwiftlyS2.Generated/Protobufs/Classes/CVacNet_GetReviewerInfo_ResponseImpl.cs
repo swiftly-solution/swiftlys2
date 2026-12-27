@@ -13,5 +13,5 @@ internal class CVacNet_GetReviewerInfo_ResponseImpl : TypedProtobuf<CVacNet_GetR
     }
 
     public CVacnetReviewerInfo ReviewerInfo
-    { get => new CVacnetReviewerInfoImpl(NativeNetMessages.GetNestedMessage(Address, "reviewer_info"), false); }
-}
+    { get => new CVacnetReviewerInfoImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* reviewer_info */), false); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class C_OP_TimeVaryingForceImpl : CParticleFunctionForceImpl, C
 {
     public C_OP_TimeVaryingForceImpl(nint handle) : base(handle) { }
 
-    private static nint _StartLerpTimeOffset = -1;
+    internal static readonly LazySchema _StartLerpTimeOffset = new(0xAC89FC47C1D0DC21);
 
     public ref float StartLerpTime
     {
         get
         {
-            if (_StartLerpTimeOffset == -1) _StartLerpTimeOffset = Schema.GetOffset(0xAC89FC47C1D0DC21);
-            return ref _Handle.AsRef<float>(_StartLerpTimeOffset);
+            return ref _Handle.AsRef<float>(_StartLerpTimeOffset.Value);
         }
     }
-    private static nint _StartingForceOffset = -1;
+    internal static readonly LazySchema _StartingForceOffset = new(0xAC89FC478FA47818);
 
     public ref Vector StartingForce
     {
         get
         {
-            if (_StartingForceOffset == -1) _StartingForceOffset = Schema.GetOffset(0xAC89FC478FA47818);
-            return ref _Handle.AsRef<Vector>(_StartingForceOffset);
+            return ref _Handle.AsRef<Vector>(_StartingForceOffset.Value);
         }
     }
-    private static nint _EndLerpTimeOffset = -1;
+    internal static readonly LazySchema _EndLerpTimeOffset = new(0xAC89FC47AA182894);
 
     public ref float EndLerpTime
     {
         get
         {
-            if (_EndLerpTimeOffset == -1) _EndLerpTimeOffset = Schema.GetOffset(0xAC89FC47AA182894);
-            return ref _Handle.AsRef<float>(_EndLerpTimeOffset);
+            return ref _Handle.AsRef<float>(_EndLerpTimeOffset.Value);
         }
     }
-    private static nint _EndingForceOffset = -1;
+    internal static readonly LazySchema _EndingForceOffset = new(0xAC89FC47CEB5307D);
 
     public ref Vector EndingForce
     {
         get
         {
-            if (_EndingForceOffset == -1) _EndingForceOffset = Schema.GetOffset(0xAC89FC47CEB5307D);
-            return ref _Handle.AsRef<Vector>(_EndingForceOffset);
+            return ref _Handle.AsRef<Vector>(_EndingForceOffset.Value);
         }
     }
 

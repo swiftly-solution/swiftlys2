@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,103 +17,94 @@ internal partial class CVsndTriggerSlotImpl : SchemaClass, CVsndTriggerSlot
 {
     public CVsndTriggerSlotImpl(nint handle) : base(handle) { }
 
-    private static nint _EnableVsndOffset = -1;
+    internal static readonly LazySchema _EnableVsndOffset = new(0x274D34EDE95E449B);
 
     public ref bool EnableVsnd
     {
         get
         {
-            if (_EnableVsndOffset == -1) _EnableVsndOffset = Schema.GetOffset(0x274D34EDE95E449B);
-            return ref _Handle.AsRef<bool>(_EnableVsndOffset);
+            return ref _Handle.AsRef<bool>(_EnableVsndOffset.Value);
         }
     }
-    private static nint _VsndOffset = -1;
+    internal static readonly LazySchema _VsndOffset = new(0x274D34ED865F386C);
     private CSoundContainerReferenceImpl? _VsndInstance;
 
     public CSoundContainerReference Vsnd
     {
         get
         {
-            if (_VsndOffset == -1) _VsndOffset = Schema.GetOffset(0x274D34ED865F386C);
             var instance = _VsndInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _VsndOffset);
+            instance.DangerousSetHandle(_Handle + _VsndOffset.Value);
             return instance;
         }
     }
-    private static nint _EnableEndcapOffset = -1;
+    internal static readonly LazySchema _EnableEndcapOffset = new(0x274D34ED7399D6F1);
 
     public ref bool EnableEndcap
     {
         get
         {
-            if (_EnableEndcapOffset == -1) _EnableEndcapOffset = Schema.GetOffset(0x274D34ED7399D6F1);
-            return ref _Handle.AsRef<bool>(_EnableEndcapOffset);
+            return ref _Handle.AsRef<bool>(_EnableEndcapOffset.Value);
         }
     }
-    private static nint _EndcapVsndOffset = -1;
+    internal static readonly LazySchema _EndcapVsndOffset = new(0x274D34EDAD14708F);
     private CSoundContainerReferenceImpl? _EndcapVsndInstance;
 
     public CSoundContainerReference EndcapVsnd
     {
         get
         {
-            if (_EndcapVsndOffset == -1) _EndcapVsndOffset = Schema.GetOffset(0x274D34EDAD14708F);
             var instance = _EndcapVsndInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndcapVsndOffset);
+            instance.DangerousSetHandle(_Handle + _EndcapVsndOffset.Value);
             return instance;
         }
     }
-    private static nint _EnableLoopcapOffset = -1;
+    internal static readonly LazySchema _EnableLoopcapOffset = new(0x274D34EDE522C044);
 
     public ref bool EnableLoopcap
     {
         get
         {
-            if (_EnableLoopcapOffset == -1) _EnableLoopcapOffset = Schema.GetOffset(0x274D34EDE522C044);
-            return ref _Handle.AsRef<bool>(_EnableLoopcapOffset);
+            return ref _Handle.AsRef<bool>(_EnableLoopcapOffset.Value);
         }
     }
-    private static nint _LoopcapVsndOffset = -1;
+    internal static readonly LazySchema _LoopcapVsndOffset = new(0x274D34ED99377240);
     private CSoundContainerReferenceImpl? _LoopcapVsndInstance;
 
     public CSoundContainerReference LoopcapVsnd
     {
         get
         {
-            if (_LoopcapVsndOffset == -1) _LoopcapVsndOffset = Schema.GetOffset(0x274D34ED99377240);
             var instance = _LoopcapVsndInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _LoopcapVsndOffset);
+            instance.DangerousSetHandle(_Handle + _LoopcapVsndOffset.Value);
             return instance;
         }
     }
-    private static nint _VolumeOffset = -1;
+    internal static readonly LazySchema _VolumeOffset = new(0x274D34EDE3962F2F);
 
     public ref float Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0x274D34EDE3962F2F);
-            return ref _Handle.AsRef<float>(_VolumeOffset);
+            return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static nint _FadeOutOffset = -1;
+    internal static readonly LazySchema _FadeOutOffset = new(0x274D34ED68E7FFE5);
 
     public ref float FadeOut
     {
         get
         {
-            if (_FadeOutOffset == -1) _FadeOutOffset = Schema.GetOffset(0x274D34ED68E7FFE5);
-            return ref _Handle.AsRef<float>(_FadeOutOffset);
+            return ref _Handle.AsRef<float>(_FadeOutOffset.Value);
         }
     }
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0x274D34ED90FD5BB2);
 
     public ref EVsndTriggerMode Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0x274D34ED90FD5BB2);
-            return ref _Handle.AsRef<EVsndTriggerMode>(_ModeOffset);
+            return ref _Handle.AsRef<EVsndTriggerMode>(_ModeOffset.Value);
         }
     }
 

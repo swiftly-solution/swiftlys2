@@ -13,27 +13,27 @@ internal class CMsgTEExplosionImpl : NetMessage<CMsgTEExplosion>, CMsgTEExplosio
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public uint Flags
-    { get => Accessor.GetUInt32("flags"); set => Accessor.SetUInt32("flags", value); }
+    { get => Accessor.GetUInt32(3 /* flags */); set => Accessor.SetUInt32(3 /* flags */, value); }
     public Vector Normal
-    { get => Accessor.GetVector("normal"); set => Accessor.SetVector("normal", value); }
+    { get => Accessor.GetVector(4 /* normal */); set => Accessor.SetVector(4 /* normal */, value); }
     public uint Radius
-    { get => Accessor.GetUInt32("radius"); set => Accessor.SetUInt32("radius", value); }
+    { get => Accessor.GetUInt32(6 /* radius */); set => Accessor.SetUInt32(6 /* radius */, value); }
     public uint Magnitude
-    { get => Accessor.GetUInt32("magnitude"); set => Accessor.SetUInt32("magnitude", value); }
+    { get => Accessor.GetUInt32(7 /* magnitude */); set => Accessor.SetUInt32(7 /* magnitude */, value); }
     public bool AffectRagdolls
-    { get => Accessor.GetBool("affect_ragdolls"); set => Accessor.SetBool("affect_ragdolls", value); }
+    { get => Accessor.GetBool(9 /* affect_ragdolls */); set => Accessor.SetBool(9 /* affect_ragdolls */, value); }
     public string SoundName
-    { get => Accessor.GetString("sound_name"); set => Accessor.SetString("sound_name", value); }
+    { get => Accessor.GetString(10 /* sound_name */); set => Accessor.SetString(10 /* sound_name */, value); }
     public uint ExplosionType
-    { get => Accessor.GetUInt32("explosion_type"); set => Accessor.SetUInt32("explosion_type", value); }
+    { get => Accessor.GetUInt32(11 /* explosion_type */); set => Accessor.SetUInt32(11 /* explosion_type */, value); }
     public uint ExplosionTypeName
-    { get => Accessor.GetUInt32("explosion_type_name"); set => Accessor.SetUInt32("explosion_type_name", value); }
+    { get => Accessor.GetUInt32(15 /* explosion_type_name */); set => Accessor.SetUInt32(15 /* explosion_type_name */, value); }
     public bool CreateDebris
-    { get => Accessor.GetBool("create_debris"); set => Accessor.SetBool("create_debris", value); }
+    { get => Accessor.GetBool(12 /* create_debris */); set => Accessor.SetBool(12 /* create_debris */, value); }
     public Vector DebrisOrigin
-    { get => Accessor.GetVector("debris_origin"); set => Accessor.SetVector("debris_origin", value); }
+    { get => Accessor.GetVector(13 /* debris_origin */); set => Accessor.SetVector(13 /* debris_origin */, value); }
     public uint DebrisSurfaceprop
-    { get => Accessor.GetUInt32("debris_surfaceprop"); set => Accessor.SetUInt32("debris_surfaceprop", value); }
-}
+    { get => Accessor.GetUInt32(14 /* debris_surfaceprop */); set => Accessor.SetUInt32(14 /* debris_surfaceprop */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class VelocitySamplerImpl : SchemaClass, VelocitySampler
 {
     public VelocitySamplerImpl(nint handle) : base(handle) { }
 
-    private static nint _PrevSampleOffset = -1;
+    internal static readonly LazySchema _PrevSampleOffset = new(0x5547216E1BCE7EF2);
 
     public ref Vector PrevSample
     {
         get
         {
-            if (_PrevSampleOffset == -1) _PrevSampleOffset = Schema.GetOffset(0x5547216E1BCE7EF2);
-            return ref _Handle.AsRef<Vector>(_PrevSampleOffset);
+            return ref _Handle.AsRef<Vector>(_PrevSampleOffset.Value);
         }
     }
-    private static nint _PrevSampleTimeOffset = -1;
+    internal static readonly LazySchema _PrevSampleTimeOffset = new(0x5547216E0D491EE7);
     private GameTime_tImpl? _PrevSampleTimeInstance;
 
     public GameTime_t PrevSampleTime
     {
         get
         {
-            if (_PrevSampleTimeOffset == -1) _PrevSampleTimeOffset = Schema.GetOffset(0x5547216E0D491EE7);
             var instance = _PrevSampleTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PrevSampleTimeOffset);
+            instance.DangerousSetHandle(_Handle + _PrevSampleTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _IdealSampleRateOffset = -1;
+    internal static readonly LazySchema _IdealSampleRateOffset = new(0x5547216EF1562586);
 
     public ref float IdealSampleRate
     {
         get
         {
-            if (_IdealSampleRateOffset == -1) _IdealSampleRateOffset = Schema.GetOffset(0x5547216EF1562586);
-            return ref _Handle.AsRef<float>(_IdealSampleRateOffset);
+            return ref _Handle.AsRef<float>(_IdealSampleRateOffset.Value);
         }
     }
 

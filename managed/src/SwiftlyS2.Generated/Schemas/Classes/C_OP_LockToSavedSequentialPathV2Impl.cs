@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class C_OP_LockToSavedSequentialPathV2Impl : CParticleFunctionO
 {
     public C_OP_LockToSavedSequentialPathV2Impl(nint handle) : base(handle) { }
 
-    private static nint _FadeStartOffset = -1;
+    internal static readonly LazySchema _FadeStartOffset = new(0x817A0CEE1A81343);
 
     public ref float FadeStart
     {
         get
         {
-            if (_FadeStartOffset == -1) _FadeStartOffset = Schema.GetOffset(0x817A0CEE1A81343);
-            return ref _Handle.AsRef<float>(_FadeStartOffset);
+            return ref _Handle.AsRef<float>(_FadeStartOffset.Value);
         }
     }
-    private static nint _FadeEndOffset = -1;
+    internal static readonly LazySchema _FadeEndOffset = new(0x817A0CEBE7F4636);
 
     public ref float FadeEnd
     {
         get
         {
-            if (_FadeEndOffset == -1) _FadeEndOffset = Schema.GetOffset(0x817A0CEBE7F4636);
-            return ref _Handle.AsRef<float>(_FadeEndOffset);
+            return ref _Handle.AsRef<float>(_FadeEndOffset.Value);
         }
     }
-    private static nint _CPPairsOffset = -1;
+    internal static readonly LazySchema _CPPairsOffset = new(0x817A0CEA5D36D0F);
 
     public ref bool CPPairs
     {
         get
         {
-            if (_CPPairsOffset == -1) _CPPairsOffset = Schema.GetOffset(0x817A0CEA5D36D0F);
-            return ref _Handle.AsRef<bool>(_CPPairsOffset);
+            return ref _Handle.AsRef<bool>(_CPPairsOffset.Value);
         }
     }
-    private static nint _PathParamsOffset = -1;
+    internal static readonly LazySchema _PathParamsOffset = new(0x817A0CE3C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams
     {
         get
         {
-            if (_PathParamsOffset == -1) _PathParamsOffset = Schema.GetOffset(0x817A0CE3C10092C);
             var instance = _PathParamsInstance ??= new CPathParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _PathParamsOffset);
+            instance.DangerousSetHandle(_Handle + _PathParamsOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,127 +17,115 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
 {
     public PerTickSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StartingLocalToWorldOffset = -1;
+    internal static readonly LazySchema _StartingLocalToWorldOffset = new(0x11D36C0F5B919F53);
 
     public ref CTransform StartingLocalToWorld
     {
         get
         {
-            if (_StartingLocalToWorldOffset == -1) _StartingLocalToWorldOffset = Schema.GetOffset(0x11D36C0F5B919F53);
-            return ref _Handle.AsRef<CTransform>(_StartingLocalToWorldOffset);
+            return ref _Handle.AsRef<CTransform>(_StartingLocalToWorldOffset.Value);
         }
     }
-    private static nint _PrevLocalToWorldOffset = -1;
+    internal static readonly LazySchema _PrevLocalToWorldOffset = new(0x11D36C0F62DBBE0A);
 
     public ref CTransform PrevLocalToWorld
     {
         get
         {
-            if (_PrevLocalToWorldOffset == -1) _PrevLocalToWorldOffset = Schema.GetOffset(0x11D36C0F62DBBE0A);
-            return ref _Handle.AsRef<CTransform>(_PrevLocalToWorldOffset);
+            return ref _Handle.AsRef<CTransform>(_PrevLocalToWorldOffset.Value);
         }
     }
-    private static nint _FinalLocalToWorldOffset = -1;
+    internal static readonly LazySchema _FinalLocalToWorldOffset = new(0x11D36C0F36122EC1);
 
     public ref CTransform FinalLocalToWorld
     {
         get
         {
-            if (_FinalLocalToWorldOffset == -1) _FinalLocalToWorldOffset = Schema.GetOffset(0x11D36C0F36122EC1);
-            return ref _Handle.AsRef<CTransform>(_FinalLocalToWorldOffset);
+            return ref _Handle.AsRef<CTransform>(_FinalLocalToWorldOffset.Value);
         }
     }
-    private static nint _RootMotionOffset = -1;
+    internal static readonly LazySchema _RootMotionOffset = new(0x11D36C0F664A3F27);
     private CRootMotionImpl? _RootMotionInstance;
 
     public CRootMotion RootMotion
     {
         get
         {
-            if (_RootMotionOffset == -1) _RootMotionOffset = Schema.GetOffset(0x11D36C0F664A3F27);
             var instance = _RootMotionInstance ??= new CRootMotionImpl(0);
-            instance.DangerousSetHandle(_Handle + _RootMotionOffset);
+            instance.DangerousSetHandle(_Handle + _RootMotionOffset.Value);
             return instance;
         }
     }
-    private static nint _UpdateIDOffset = -1;
+    internal static readonly LazySchema _UpdateIDOffset = new(0x11D36C0FF208AC19);
 
     public ref int UpdateID
     {
         get
         {
-            if (_UpdateIDOffset == -1) _UpdateIDOffset = Schema.GetOffset(0x11D36C0FF208AC19);
-            return ref _Handle.AsRef<int>(_UpdateIDOffset);
+            return ref _Handle.AsRef<int>(_UpdateIDOffset.Value);
         }
     }
-    private static nint _LastTimeStepOffset = -1;
+    internal static readonly LazySchema _LastTimeStepOffset = new(0x11D36C0F091381EC);
 
     public ref float LastTimeStep
     {
         get
         {
-            if (_LastTimeStepOffset == -1) _LastTimeStepOffset = Schema.GetOffset(0x11D36C0F091381EC);
-            return ref _Handle.AsRef<float>(_LastTimeStepOffset);
+            return ref _Handle.AsRef<float>(_LastTimeStepOffset.Value);
         }
     }
-    private static nint _PrevAnimTimeOffset = -1;
+    internal static readonly LazySchema _PrevAnimTimeOffset = new(0x11D36C0F80A9B72A);
 
     public ref float PrevAnimTime
     {
         get
         {
-            if (_PrevAnimTimeOffset == -1) _PrevAnimTimeOffset = Schema.GetOffset(0x11D36C0F80A9B72A);
-            return ref _Handle.AsRef<float>(_PrevAnimTimeOffset);
+            return ref _Handle.AsRef<float>(_PrevAnimTimeOffset.Value);
         }
     }
-    private static nint _NextAnimTimeOffset = -1;
+    internal static readonly LazySchema _NextAnimTimeOffset = new(0x11D36C0FA62CED86);
 
     public ref float NextAnimTime
     {
         get
         {
-            if (_NextAnimTimeOffset == -1) _NextAnimTimeOffset = Schema.GetOffset(0x11D36C0FA62CED86);
-            return ref _Handle.AsRef<float>(_NextAnimTimeOffset);
+            return ref _Handle.AsRef<float>(_NextAnimTimeOffset.Value);
         }
     }
-    private static nint _AwakenOffset = -1;
+    internal static readonly LazySchema _AwakenOffset = new(0x11D36C0FD0F65996);
 
     public ref bool Awaken
     {
         get
         {
-            if (_AwakenOffset == -1) _AwakenOffset = Schema.GetOffset(0x11D36C0FD0F65996);
-            return ref _Handle.AsRef<bool>(_AwakenOffset);
+            return ref _Handle.AsRef<bool>(_AwakenOffset.Value);
         }
     }
-    private static nint _TeleportedOffset = -1;
+    internal static readonly LazySchema _TeleportedOffset = new(0x11D36C0FF215321F);
 
     public ref bool Teleported
     {
         get
         {
-            if (_TeleportedOffset == -1) _TeleportedOffset = Schema.GetOffset(0x11D36C0FF215321F);
-            return ref _Handle.AsRef<bool>(_TeleportedOffset);
+            return ref _Handle.AsRef<bool>(_TeleportedOffset.Value);
         }
     }
-    private static nint _IsClientOffset = -1;
+    internal static readonly LazySchema _IsClientOffset = new(0x11D36C0FDA4BF30E);
 
     public ref bool IsClient
     {
         get
         {
-            if (_IsClientOffset == -1) _IsClientOffset = Schema.GetOffset(0x11D36C0FDA4BF30E);
-            return ref _Handle.AsRef<bool>(_IsClientOffset);
+            return ref _Handle.AsRef<bool>(_IsClientOffset.Value);
         }
     }
-    private static nint _IsPredictedOffset = -1;
+    internal static readonly LazySchema _IsPredictedOffset = new(0x11D36C0F9154FC4B);
 
     public ref bool IsPredicted
     {
         get
         {
-            if (_IsPredictedOffset == -1) _IsPredictedOffset = Schema.GetOffset(0x11D36C0F9154FC4B);
-            return ref _Handle.AsRef<bool>(_IsPredictedOffset);
+            return ref _Handle.AsRef<bool>(_IsPredictedOffset.Value);
         }
     }
 

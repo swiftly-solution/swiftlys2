@@ -9,7 +9,7 @@ namespace SwiftlyS2.Core.Services;
 
 internal class HelpersService : IHelpers
 {
-    public static readonly Dictionary<string, int> WeaponItemDefinitionIndices = new()
+    public static readonly FrozenDictionary<string, int> WeaponItemDefinitionIndices = new Dictionary<string, int>()
     {
         // Pistols
         { "weapon_deagle", 1 },
@@ -90,8 +90,9 @@ internal class HelpersService : IHelpers
         { "item_heavyassaultsuit", 52 },
         { "item_defuser", 55 },
         { "ammo_50ae", 0 }
-    };
+    }.ToFrozenDictionary();
 
+    private static readonly FrozenDictionary<int, string> ClassnameByDefinitionIndex = BuildReverseLookup();
     public static ConcurrentDictionary<int, CCSWeaponBaseVData?> WeaponCSDataCache { get; } = new();
 
     public static void RenewVDataCache()
@@ -125,11 +126,6 @@ internal class HelpersService : IHelpers
         return GetWeaponCSDataFromKey((int)itemDefinitionIndex);
     }
 
-    private static readonly FrozenDictionary<string, int> DefinitionIndexByClassname =
-        WeaponItemDefinitionIndices.ToFrozenDictionary(StringComparer.Ordinal);
-
-    private static readonly FrozenDictionary<int, string> ClassnameByDefinitionIndex = BuildReverseLookup();
-
     private static FrozenDictionary<int, string> BuildReverseLookup()
     {
         var reverse = new Dictionary<int, string>(WeaponItemDefinitionIndices.Count);
@@ -153,7 +149,7 @@ internal class HelpersService : IHelpers
 
     public int? GetDefinitionIndexByClassname( string classname )
     {
-        return DefinitionIndexByClassname.TryGetValue(classname, out var index) ? index : null;
+        return WeaponItemDefinitionIndices.TryGetValue(classname, out var index) ? index : null;
     }
 
 }

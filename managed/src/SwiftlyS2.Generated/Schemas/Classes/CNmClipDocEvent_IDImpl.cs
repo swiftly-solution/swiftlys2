@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmClipDocEvent_IDImpl : CNmClipDocEventImpl, CNmClipDocE
 {
     public CNmClipDocEvent_IDImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xC434213595066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xC434213595066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _SecondaryIDOffset = -1;
+    internal static readonly LazySchema _SecondaryIDOffset = new(0xC43421359B39DB84);
 
     public ref CGlobalSymbol SecondaryID
     {
         get
         {
-            if (_SecondaryIDOffset == -1) _SecondaryIDOffset = Schema.GetOffset(0xC43421359B39DB84);
-            return ref _Handle.AsRef<CGlobalSymbol>(_SecondaryIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_SecondaryIDOffset.Value);
         }
     }
 

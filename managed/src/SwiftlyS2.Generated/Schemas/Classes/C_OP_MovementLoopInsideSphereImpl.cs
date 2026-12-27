@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,52 +17,48 @@ internal partial class C_OP_MovementLoopInsideSphereImpl : CParticleFunctionOper
 {
     public C_OP_MovementLoopInsideSphereImpl(nint handle) : base(handle) { }
 
-    private static nint _CPOffset = -1;
+    internal static readonly LazySchema _CPOffset = new(0x7C19959FEB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x7C19959FEB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    internal static readonly LazySchema _DistanceOffset = new(0x7C19959F00DC4A68);
     private CParticleCollectionFloatInputImpl? _DistanceInstance;
 
     public CParticleCollectionFloatInput Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x7C19959F00DC4A68);
             var instance = _DistanceInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DistanceOffset);
+            instance.DangerousSetHandle(_Handle + _DistanceOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleOffset = -1;
+    internal static readonly LazySchema _ScaleOffset = new(0x7C19959F5F596B51);
     private CParticleCollectionVecInputImpl? _ScaleInstance;
 
     public CParticleCollectionVecInput Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x7C19959F5F596B51);
             var instance = _ScaleInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _DistSqrAttrOffset = -1;
+    internal static readonly LazySchema _DistSqrAttrOffset = new(0x7C19959F767818FE);
     private ParticleAttributeIndex_tImpl? _DistSqrAttrInstance;
 
     public ParticleAttributeIndex_t DistSqrAttr
     {
         get
         {
-            if (_DistSqrAttrOffset == -1) _DistSqrAttrOffset = Schema.GetOffset(0x7C19959F767818FE);
             var instance = _DistSqrAttrInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DistSqrAttrOffset);
+            instance.DangerousSetHandle(_Handle + _DistSqrAttrOffset.Value);
             return instance;
         }
     }

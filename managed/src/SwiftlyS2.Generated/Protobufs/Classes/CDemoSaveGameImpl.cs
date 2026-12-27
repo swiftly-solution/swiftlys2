@@ -13,11 +13,11 @@ internal class CDemoSaveGameImpl : TypedProtobuf<CDemoSaveGame>, CDemoSaveGame
     }
 
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
+    { get => Accessor.GetBytes(1 /* data */); set => Accessor.SetBytes(1 /* data */, value); }
     public ulong SteamId
-    { get => Accessor.GetUInt64("steam_id"); set => Accessor.SetUInt64("steam_id", value); }
+    { get => Accessor.GetUInt64(2 /* steam_id */); set => Accessor.SetUInt64(2 /* steam_id */, value); }
     public ulong Signature
-    { get => Accessor.GetUInt64("signature"); set => Accessor.SetUInt64("signature", value); }
+    { get => Accessor.GetUInt64(3 /* signature */); set => Accessor.SetUInt64(3 /* signature */, value); }
     public int Version
-    { get => Accessor.GetInt32("version"); set => Accessor.SetInt32("version", value); }
-}
+    { get => Accessor.GetInt32(4 /* version */); set => Accessor.SetInt32(4 /* version */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class C_OP_ExternalGameImpulseForceImpl : CParticleFunctionForc
 {
     public C_OP_ExternalGameImpulseForceImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceScaleOffset = -1;
+    internal static readonly LazySchema _ForceScaleOffset = new(0x9579EDD64817F390);
     private CPerParticleFloatInputImpl? _ForceScaleInstance;
 
     public CPerParticleFloatInput ForceScale
     {
         get
         {
-            if (_ForceScaleOffset == -1) _ForceScaleOffset = Schema.GetOffset(0x9579EDD64817F390);
             var instance = _ForceScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ForceScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ForceScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _RopesOffset = -1;
+    internal static readonly LazySchema _RopesOffset = new(0x9579EDD63A651EDA);
 
     public ref bool Ropes
     {
         get
         {
-            if (_RopesOffset == -1) _RopesOffset = Schema.GetOffset(0x9579EDD63A651EDA);
-            return ref _Handle.AsRef<bool>(_RopesOffset);
+            return ref _Handle.AsRef<bool>(_RopesOffset.Value);
         }
     }
-    private static nint _RopesZOnlyOffset = -1;
+    internal static readonly LazySchema _RopesZOnlyOffset = new(0x9579EDD686709BB2);
 
     public ref bool RopesZOnly
     {
         get
         {
-            if (_RopesZOnlyOffset == -1) _RopesZOnlyOffset = Schema.GetOffset(0x9579EDD686709BB2);
-            return ref _Handle.AsRef<bool>(_RopesZOnlyOffset);
+            return ref _Handle.AsRef<bool>(_RopesZOnlyOffset.Value);
         }
     }
-    private static nint _ExplosionsOffset = -1;
+    internal static readonly LazySchema _ExplosionsOffset = new(0x9579EDD64CD39BC9);
 
     public ref bool Explosions
     {
         get
         {
-            if (_ExplosionsOffset == -1) _ExplosionsOffset = Schema.GetOffset(0x9579EDD64CD39BC9);
-            return ref _Handle.AsRef<bool>(_ExplosionsOffset);
+            return ref _Handle.AsRef<bool>(_ExplosionsOffset.Value);
         }
     }
-    private static nint _ParticlesOffset = -1;
+    internal static readonly LazySchema _ParticlesOffset = new(0x9579EDD6B287A104);
 
     public ref bool Particles
     {
         get
         {
-            if (_ParticlesOffset == -1) _ParticlesOffset = Schema.GetOffset(0x9579EDD6B287A104);
-            return ref _Handle.AsRef<bool>(_ParticlesOffset);
+            return ref _Handle.AsRef<bool>(_ParticlesOffset.Value);
         }
     }
 

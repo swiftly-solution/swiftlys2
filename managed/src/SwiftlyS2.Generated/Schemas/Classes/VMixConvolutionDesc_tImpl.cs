@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
 {
     public VMixConvolutionDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FldbGainOffset = -1;
+    internal static readonly LazySchema _FldbGainOffset = new(0x451C060B31BF2DF2);
 
     public ref float FldbGain
     {
         get
         {
-            if (_FldbGainOffset == -1) _FldbGainOffset = Schema.GetOffset(0x451C060B31BF2DF2);
-            return ref _Handle.AsRef<float>(_FldbGainOffset);
+            return ref _Handle.AsRef<float>(_FldbGainOffset.Value);
         }
     }
-    private static nint _PreDelayMSOffset = -1;
+    internal static readonly LazySchema _PreDelayMSOffset = new(0x451C060B4EFEC8E7);
 
     public ref float PreDelayMS
     {
         get
         {
-            if (_PreDelayMSOffset == -1) _PreDelayMSOffset = Schema.GetOffset(0x451C060B4EFEC8E7);
-            return ref _Handle.AsRef<float>(_PreDelayMSOffset);
+            return ref _Handle.AsRef<float>(_PreDelayMSOffset.Value);
         }
     }
-    private static nint _WetMixOffset = -1;
+    internal static readonly LazySchema _WetMixOffset = new(0x451C060BD5453C15);
 
     public ref float WetMix
     {
         get
         {
-            if (_WetMixOffset == -1) _WetMixOffset = Schema.GetOffset(0x451C060BD5453C15);
-            return ref _Handle.AsRef<float>(_WetMixOffset);
+            return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static nint _FldbLowOffset = -1;
+    internal static readonly LazySchema _FldbLowOffset = new(0x451C060B18EB7345);
 
     public ref float FldbLow
     {
         get
         {
-            if (_FldbLowOffset == -1) _FldbLowOffset = Schema.GetOffset(0x451C060B18EB7345);
-            return ref _Handle.AsRef<float>(_FldbLowOffset);
+            return ref _Handle.AsRef<float>(_FldbLowOffset.Value);
         }
     }
-    private static nint _FldbMidOffset = -1;
+    internal static readonly LazySchema _FldbMidOffset = new(0x451C060BCF183661);
 
     public ref float FldbMid
     {
         get
         {
-            if (_FldbMidOffset == -1) _FldbMidOffset = Schema.GetOffset(0x451C060BCF183661);
-            return ref _Handle.AsRef<float>(_FldbMidOffset);
+            return ref _Handle.AsRef<float>(_FldbMidOffset.Value);
         }
     }
-    private static nint _FldbHighOffset = -1;
+    internal static readonly LazySchema _FldbHighOffset = new(0x451C060B4A2BCD39);
 
     public ref float FldbHigh
     {
         get
         {
-            if (_FldbHighOffset == -1) _FldbHighOffset = Schema.GetOffset(0x451C060B4A2BCD39);
-            return ref _Handle.AsRef<float>(_FldbHighOffset);
+            return ref _Handle.AsRef<float>(_FldbHighOffset.Value);
         }
     }
-    private static nint _LowCutoffFreqOffset = -1;
+    internal static readonly LazySchema _LowCutoffFreqOffset = new(0x451C060B1E9A1CCC);
 
     public ref float LowCutoffFreq
     {
         get
         {
-            if (_LowCutoffFreqOffset == -1) _LowCutoffFreqOffset = Schema.GetOffset(0x451C060B1E9A1CCC);
-            return ref _Handle.AsRef<float>(_LowCutoffFreqOffset);
+            return ref _Handle.AsRef<float>(_LowCutoffFreqOffset.Value);
         }
     }
-    private static nint _HighCutoffFreqOffset = -1;
+    internal static readonly LazySchema _HighCutoffFreqOffset = new(0x451C060B3FE556C8);
 
     public ref float HighCutoffFreq
     {
         get
         {
-            if (_HighCutoffFreqOffset == -1) _HighCutoffFreqOffset = Schema.GetOffset(0x451C060B3FE556C8);
-            return ref _Handle.AsRef<float>(_HighCutoffFreqOffset);
+            return ref _Handle.AsRef<float>(_HighCutoffFreqOffset.Value);
         }
     }
 

@@ -18,5 +18,5 @@ internal class EventEnableRestartVotingImpl : GameEvent<EventEnableRestartVoting
     }
 
     public bool Enable
-    { get => Accessor.GetBool("enable"); set => Accessor.SetBool("enable", value); }
+    { get => Accessor.GetBool(0xC4C18FF3u /* enable */); set => Accessor.SetBool(0xC4C18FF3u /* enable */, value); }
 }

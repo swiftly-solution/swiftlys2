@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMultiLightProxyApproachBrightnessThink()
     {
-        CMultiLightProxyApproachBrightnessThinkHookGuid = CMultiLightProxyApproachBrightnessThinkGetUnmanagedFunction().AddHook(next => (a1) => CMultiLightProxyApproachBrightnessThinkPipeline(a1, () => next()(a1)));
+        CMultiLightProxyApproachBrightnessThinkHookGuid = CMultiLightProxyApproachBrightnessThinkGetUnmanagedFunction().AddHook(next => (a1) => CMultiLightProxyApproachBrightnessThinkPipeline(a1, next));
         return CMultiLightProxyApproachBrightnessThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMultiLightProxyApproachBrightnessThinkPipeline(nint a1, Action callOriginal)
+    private static void CMultiLightProxyApproachBrightnessThinkPipeline(nint a1, Func<CMultiLightProxyApproachBrightnessThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CMultiLightProxy>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CMultiLightProxy ?? Helper.AsSchema<CMultiLightProxy>(a1);
 
             var preCtx = new CMultiLightProxyApproachBrightnessThinkPreContext { SchemaObject = schemaObject };
             InvokeCMultiLightProxyApproachBrightnessThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMultiLightProxyApproachBrightnessThinkPostContext { SchemaObject = schemaObject };
             InvokeCMultiLightProxyApproachBrightnessThinkPost(ref postCtx);

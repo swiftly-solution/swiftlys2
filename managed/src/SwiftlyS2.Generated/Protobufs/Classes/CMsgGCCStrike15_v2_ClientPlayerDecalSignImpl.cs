@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_ClientPlayerDecalSignImpl : TypedProtobuf<CMsg
     }
 
     public PlayerDecalDigitalSignature Data
-    { get => new PlayerDecalDigitalSignatureImpl(NativeNetMessages.GetNestedMessage(Address, "data"), false); }
+    { get => new PlayerDecalDigitalSignatureImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
     public ulong Itemid
-    { get => Accessor.GetUInt64("itemid"); set => Accessor.SetUInt64("itemid", value); }
-}
+    { get => Accessor.GetUInt64(2 /* itemid */); set => Accessor.SetUInt64(2 /* itemid */, value); }
+}

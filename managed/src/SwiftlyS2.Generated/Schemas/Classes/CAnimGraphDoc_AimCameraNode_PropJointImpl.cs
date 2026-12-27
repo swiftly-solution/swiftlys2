@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CAnimGraphDoc_AimCameraNode_PropJointImpl : SchemaClass, 
 {
     public CAnimGraphDoc_AimCameraNode_PropJointImpl(nint handle) : base(handle) { }
 
-    private static nint _JointNameOffset = -1;
+    internal static readonly LazySchema _JointNameOffset = new(0xD8DA23E0D6967874);
 
     public string JointName
     {
         get
         {
-            if (_JointNameOffset == -1) _JointNameOffset = Schema.GetOffset(0xD8DA23E0D6967874);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_JointNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_JointNameOffset.Value));
         }
         set
         {
-            if (_JointNameOffset == -1) _JointNameOffset = Schema.GetOffset(0xD8DA23E0D6967874);
-            Schema.SetCUtlString(_Handle, _JointNameOffset, value);
+            Schema.SetCUtlString(_Handle, _JointNameOffset.Value, value);
         }
     }
 

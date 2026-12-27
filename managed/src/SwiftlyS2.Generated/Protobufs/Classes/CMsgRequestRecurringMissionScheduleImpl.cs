@@ -12,4 +12,4 @@ internal class CMsgRequestRecurringMissionScheduleImpl : TypedProtobuf<CMsgReque
     {
     }
 
-}
+}

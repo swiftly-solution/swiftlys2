@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CDspPresetModifierListImpl : SchemaClass, CDspPresetModif
 {
     public CDspPresetModifierListImpl(nint handle) : base(handle) { }
 
-    private static nint _DspNameOffset = -1;
+    internal static readonly LazySchema _DspNameOffset = new(0x68EE16FD7E9A0D3);
 
     public string DspName
     {
         get
         {
-            if (_DspNameOffset == -1) _DspNameOffset = Schema.GetOffset(0x68EE16FD7E9A0D3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DspNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DspNameOffset.Value));
         }
         set
         {
-            if (_DspNameOffset == -1) _DspNameOffset = Schema.GetOffset(0x68EE16FD7E9A0D3);
-            Schema.SetCUtlString(_Handle, _DspNameOffset, value);
+            Schema.SetCUtlString(_Handle, _DspNameOffset.Value, value);
         }
     }
-    private static nint _ModifiersOffset = -1;
+    internal static readonly LazySchema _ModifiersOffset = new(0x68EE16F541F1439);
 
     public ref CUtlVector<CDSPMixgroupModifier> Modifiers
     {
         get
         {
-            if (_ModifiersOffset == -1) _ModifiersOffset = Schema.GetOffset(0x68EE16F541F1439);
-            return ref _Handle.AsRef<CUtlVector<CDSPMixgroupModifier>>(_ModifiersOffset);
+            return ref _Handle.AsRef<CUtlVector<CDSPMixgroupModifier>>(_ModifiersOffset.Value);
         }
     }
 

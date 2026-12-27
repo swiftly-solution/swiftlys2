@@ -13,7 +13,7 @@ internal class CCSUsrMsg_VoiceMaskImpl : NetMessage<CCSUsrMsg_VoiceMask>, CCSUsr
     }
 
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_VoiceMask_PlayerMask> PlayerMasks
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_VoiceMask_PlayerMask>(Accessor, "player_masks"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_VoiceMask_PlayerMask>(Accessor, 1 /* player_masks */); }
     public bool PlayerModEnable
-    { get => Accessor.GetBool("player_mod_enable"); set => Accessor.SetBool("player_mod_enable", value); }
-}
+    { get => Accessor.GetBool(2 /* player_mod_enable */); set => Accessor.SetBool(2 /* player_mod_enable */, value); }
+}

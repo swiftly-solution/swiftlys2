@@ -13,9 +13,9 @@ internal class CMsgSource1LegacyGameEventList_descriptor_tImpl : TypedProtobuf<C
     }
 
     public int Eventid
-    { get => Accessor.GetInt32("eventid"); set => Accessor.SetInt32("eventid", value); }
+    { get => Accessor.GetInt32(1 /* eventid */); set => Accessor.SetInt32(1 /* eventid */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_key_t> Keys
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_key_t>(Accessor, "keys"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_key_t>(Accessor, 3 /* keys */); }
+}

@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_ClientLogonFatalErrorImpl : TypedProtobuf<CMsg
     }
 
     public uint Errorcode
-    { get => Accessor.GetUInt32("errorcode"); set => Accessor.SetUInt32("errorcode", value); }
+    { get => Accessor.GetUInt32(1 /* errorcode */); set => Accessor.SetUInt32(1 /* errorcode */, value); }
     public string Message
-    { get => Accessor.GetString("message"); set => Accessor.SetString("message", value); }
+    { get => Accessor.GetString(2 /* message */); set => Accessor.SetString(2 /* message */, value); }
     public string Country
-    { get => Accessor.GetString("country"); set => Accessor.SetString("country", value); }
-}
+    { get => Accessor.GetString(3 /* country */); set => Accessor.SetString(3 /* country */, value); }
+}

@@ -13,9 +13,9 @@ internal class PlayerRankingInfo_PerMapRankImpl : TypedProtobuf<PlayerRankingInf
     }
 
     public uint MapId
-    { get => Accessor.GetUInt32("map_id"); set => Accessor.SetUInt32("map_id", value); }
+    { get => Accessor.GetUInt32(1 /* map_id */); set => Accessor.SetUInt32(1 /* map_id */, value); }
     public uint RankId
-    { get => Accessor.GetUInt32("rank_id"); set => Accessor.SetUInt32("rank_id", value); }
+    { get => Accessor.GetUInt32(2 /* rank_id */); set => Accessor.SetUInt32(2 /* rank_id */, value); }
     public uint Wins
-    { get => Accessor.GetUInt32("wins"); set => Accessor.SetUInt32("wins", value); }
-}
+    { get => Accessor.GetUInt32(3 /* wins */); set => Accessor.SetUInt32(3 /* wins */, value); }
+}

@@ -13,5 +13,5 @@ internal class CPredictionEvent_StringCommandImpl : TypedProtobuf<CPredictionEve
     }
 
     public string Command
-    { get => Accessor.GetString("command"); set => Accessor.SetString("command", value); }
-}
+    { get => Accessor.GetString(1 /* command */); set => Accessor.SetString(1 /* command */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
 {
     public CMarkupVolumeTaggedImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupNamesOffset = -1;
+    internal static readonly LazySchema _GroupNamesOffset = new(0x4113340CB853197C);
 
     public ref CUtlVector<CGlobalSymbol> GroupNames
     {
         get
         {
-            if (_GroupNamesOffset == -1) _GroupNamesOffset = Schema.GetOffset(0x4113340CB853197C);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GroupNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GroupNamesOffset.Value);
         }
     }
-    private static nint _TagsOffset = -1;
+    internal static readonly LazySchema _TagsOffset = new(0x4113340C31C5D020);
 
     public ref CUtlVector<CGlobalSymbol> Tags
     {
         get
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0x4113340C31C5D020);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_TagsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_TagsOffset.Value);
         }
     }
-    private static nint _IsGroupOffset = -1;
+    internal static readonly LazySchema _IsGroupOffset = new(0x4113340CB68D3FDC);
 
     public ref bool IsGroup
     {
         get
         {
-            if (_IsGroupOffset == -1) _IsGroupOffset = Schema.GetOffset(0x4113340CB68D3FDC);
-            return ref _Handle.AsRef<bool>(_IsGroupOffset);
+            return ref _Handle.AsRef<bool>(_IsGroupOffset.Value);
         }
     }
-    private static nint _GroupByPrefabOffset = -1;
+    internal static readonly LazySchema _GroupByPrefabOffset = new(0x4113340CBCD6E7A7);
 
     public ref bool GroupByPrefab
     {
         get
         {
-            if (_GroupByPrefabOffset == -1) _GroupByPrefabOffset = Schema.GetOffset(0x4113340CBCD6E7A7);
-            return ref _Handle.AsRef<bool>(_GroupByPrefabOffset);
+            return ref _Handle.AsRef<bool>(_GroupByPrefabOffset.Value);
         }
     }
-    private static nint _GroupByVolumeOffset = -1;
+    internal static readonly LazySchema _GroupByVolumeOffset = new(0x4113340CFE19F503);
 
     public ref bool GroupByVolume
     {
         get
         {
-            if (_GroupByVolumeOffset == -1) _GroupByVolumeOffset = Schema.GetOffset(0x4113340CFE19F503);
-            return ref _Handle.AsRef<bool>(_GroupByVolumeOffset);
+            return ref _Handle.AsRef<bool>(_GroupByVolumeOffset.Value);
         }
     }
-    private static nint _GroupOtherGroupsOffset = -1;
+    internal static readonly LazySchema _GroupOtherGroupsOffset = new(0x4113340CE6C708E6);
 
     public ref bool GroupOtherGroups
     {
         get
         {
-            if (_GroupOtherGroupsOffset == -1) _GroupOtherGroupsOffset = Schema.GetOffset(0x4113340CE6C708E6);
-            return ref _Handle.AsRef<bool>(_GroupOtherGroupsOffset);
+            return ref _Handle.AsRef<bool>(_GroupOtherGroupsOffset.Value);
         }
     }
-    private static nint _IsInGroupOffset = -1;
+    internal static readonly LazySchema _IsInGroupOffset = new(0x4113340C19D5C241);
 
     public ref bool IsInGroup
     {
         get
         {
-            if (_IsInGroupOffset == -1) _IsInGroupOffset = Schema.GetOffset(0x4113340C19D5C241);
-            return ref _Handle.AsRef<bool>(_IsInGroupOffset);
+            return ref _Handle.AsRef<bool>(_IsInGroupOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmGraphDocFloatComparisonNodeImpl : CNmGraphDocFlowNodeI
 {
     public CNmGraphDocFloatComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ComparisonOffset = -1;
+    internal static readonly LazySchema _ComparisonOffset = new(0x87AEC354897F8DE4);
 
     public ref CNmFloatComparisonNode__Comparison_t Comparison
     {
         get
         {
-            if (_ComparisonOffset == -1) _ComparisonOffset = Schema.GetOffset(0x87AEC354897F8DE4);
-            return ref _Handle.AsRef<CNmFloatComparisonNode__Comparison_t>(_ComparisonOffset);
+            return ref _Handle.AsRef<CNmFloatComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
-    private static nint _ComparisonValueOffset = -1;
+    internal static readonly LazySchema _ComparisonValueOffset = new(0x87AEC3544C176B7F);
 
     public ref float ComparisonValue
     {
         get
         {
-            if (_ComparisonValueOffset == -1) _ComparisonValueOffset = Schema.GetOffset(0x87AEC3544C176B7F);
-            return ref _Handle.AsRef<float>(_ComparisonValueOffset);
+            return ref _Handle.AsRef<float>(_ComparisonValueOffset.Value);
         }
     }
-    private static nint _EpsilonOffset = -1;
+    internal static readonly LazySchema _EpsilonOffset = new(0x87AEC35434090A67);
 
     public ref float Epsilon
     {
         get
         {
-            if (_EpsilonOffset == -1) _EpsilonOffset = Schema.GetOffset(0x87AEC35434090A67);
-            return ref _Handle.AsRef<float>(_EpsilonOffset);
+            return ref _Handle.AsRef<float>(_EpsilonOffset.Value);
         }
     }
 

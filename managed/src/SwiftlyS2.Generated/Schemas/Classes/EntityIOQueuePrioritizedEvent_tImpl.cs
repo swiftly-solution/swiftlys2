@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,122 +17,110 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
 {
     public EntityIOQueuePrioritizedEvent_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FireTimeOffset = -1;
+    internal static readonly LazySchema _FireTimeOffset = new(0xE77B3E33873CD172);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
     {
         get
         {
-            if (_FireTimeOffset == -1) _FireTimeOffset = Schema.GetOffset(0xE77B3E33873CD172);
             var instance = _FireTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FireTimeOffset);
+            instance.DangerousSetHandle(_Handle + _FireTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetTypeOffset = -1;
+    internal static readonly LazySchema _TargetTypeOffset = new(0xE77B3E3313C167A0);
 
     public ref EntityIOTargetType_t TargetType
     {
         get
         {
-            if (_TargetTypeOffset == -1) _TargetTypeOffset = Schema.GetOffset(0xE77B3E3313C167A0);
-            return ref _Handle.AsRef<EntityIOTargetType_t>(_TargetTypeOffset);
+            return ref _Handle.AsRef<EntityIOTargetType_t>(_TargetTypeOffset.Value);
         }
     }
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0xE77B3E33ACA49732);
 
     public string Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0xE77B3E33ACA49732);
-            return Schema.GetString(_Handle.Read<nint>(_TargetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetOffset.Value));
         }
         set
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0xE77B3E33ACA49732);
-            Schema.SetString(_Handle, _TargetOffset, value);
+            Schema.SetString(_Handle, _TargetOffset.Value, value);
         }
     }
-    private static nint _TargetInputOffset = -1;
+    internal static readonly LazySchema _TargetInputOffset = new(0xE77B3E33C4CE88F6);
 
     public string TargetInput
     {
         get
         {
-            if (_TargetInputOffset == -1) _TargetInputOffset = Schema.GetOffset(0xE77B3E33C4CE88F6);
-            return Schema.GetString(_Handle.Read<nint>(_TargetInputOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetInputOffset.Value));
         }
         set
         {
-            if (_TargetInputOffset == -1) _TargetInputOffset = Schema.GetOffset(0xE77B3E33C4CE88F6);
-            Schema.SetString(_Handle, _TargetInputOffset, value);
+            Schema.SetString(_Handle, _TargetInputOffset.Value, value);
         }
     }
-    private static nint _ActivatorOffset = -1;
+    internal static readonly LazySchema _ActivatorOffset = new(0xE77B3E33AB093BB2);
 
     public ref CHandle<CEntityInstance> Activator
     {
         get
         {
-            if (_ActivatorOffset == -1) _ActivatorOffset = Schema.GetOffset(0xE77B3E33AB093BB2);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ActivatorOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ActivatorOffset.Value);
         }
     }
-    private static nint _CallerOffset = -1;
+    internal static readonly LazySchema _CallerOffset = new(0xE77B3E333F9735FC);
 
     public ref CHandle<CEntityInstance> Caller
     {
         get
         {
-            if (_CallerOffset == -1) _CallerOffset = Schema.GetOffset(0xE77B3E333F9735FC);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_CallerOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_CallerOffset.Value);
         }
     }
-    private static nint _EntTargetOffset = -1;
+    internal static readonly LazySchema _EntTargetOffset = new(0xE77B3E333ECEE27D);
 
     public ref CHandle<CEntityInstance> EntTarget
     {
         get
         {
-            if (_EntTargetOffset == -1) _EntTargetOffset = Schema.GetOffset(0xE77B3E333ECEE27D);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntTargetOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntTargetOffset.Value);
         }
     }
-    private static nint _VariantValueOffset = -1;
+    internal static readonly LazySchema _VariantValueOffset = new(0xE77B3E3391FCB0A7);
 
     public ref CVariant<CVariantDefaultAllocator> VariantValue
     {
         get
         {
-            if (_VariantValueOffset == -1) _VariantValueOffset = Schema.GetOffset(0xE77B3E3391FCB0A7);
-            return ref _Handle.AsRef<CVariant<CVariantDefaultAllocator>>(_VariantValueOffset);
+            return ref _Handle.AsRef<CVariant<CVariantDefaultAllocator>>(_VariantValueOffset.Value);
         }
     }
-    private static nint _PulseArgumentsOffset = -1;
+    internal static readonly LazySchema _PulseArgumentsOffset = new(0xE77B3E3361D8E31E);
     private SchemaUntypedField? _PulseArgumentsInstance;
 
     public SchemaUntypedField PulseArguments
     {
         get
         {
-            if (_PulseArgumentsOffset == -1) _PulseArgumentsOffset = Schema.GetOffset(0xE77B3E3361D8E31E);
             var instance = _PulseArgumentsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PulseArgumentsOffset);
+            instance.DangerousSetHandle(_Handle + _PulseArgumentsOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamMapOffset = -1;
+    internal static readonly LazySchema _ParamMapOffset = new(0xE77B3E33F64DD25C);
     private SchemaUntypedField? _ParamMapInstance;
 
     public SchemaUntypedField ParamMap
     {
         get
         {
-            if (_ParamMapOffset == -1) _ParamMapOffset = Schema.GetOffset(0xE77B3E33F64DD25C);
             var instance = _ParamMapInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParamMapOffset);
+            instance.DangerousSetHandle(_Handle + _ParamMapOffset.Value);
             return instance;
         }
     }

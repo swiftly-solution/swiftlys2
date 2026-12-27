@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseButtonActivateTouch()
     {
-        CBaseButtonActivateTouchHookGuid = CBaseButtonActivateTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonActivateTouchPipeline(a1, () => next()(a1)));
+        CBaseButtonActivateTouchHookGuid = CBaseButtonActivateTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonActivateTouchPipeline(a1, next));
         return CBaseButtonActivateTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseButtonActivateTouchPipeline(nint a1, Action callOriginal)
+    private static void CBaseButtonActivateTouchPipeline(nint a1, Func<CBaseButtonActivateTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CBaseButton>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CBaseButton ?? Helper.AsSchema<CBaseButton>(a1);
 
             var preCtx = new CBaseButtonActivateTouchPreContext { SchemaObject = schemaObject };
             InvokeCBaseButtonActivateTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseButtonActivateTouchPostContext { SchemaObject = schemaObject };
             InvokeCBaseButtonActivateTouchPost(ref postCtx);

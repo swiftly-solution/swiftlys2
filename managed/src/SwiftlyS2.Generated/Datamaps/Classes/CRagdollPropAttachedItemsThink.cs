@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCRagdollPropAttachedItemsThink()
     {
-        CRagdollPropAttachedItemsThinkHookGuid = CRagdollPropAttachedItemsThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropAttachedItemsThinkPipeline(a1, () => next()(a1)));
+        CRagdollPropAttachedItemsThinkHookGuid = CRagdollPropAttachedItemsThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropAttachedItemsThinkPipeline(a1, next));
         return CRagdollPropAttachedItemsThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CRagdollPropAttachedItemsThinkPipeline(nint a1, Action callOriginal)
+    private static void CRagdollPropAttachedItemsThinkPipeline(nint a1, Func<CRagdollPropAttachedItemsThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CRagdollProp>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CRagdollProp ?? Helper.AsSchema<CRagdollProp>(a1);
 
             var preCtx = new CRagdollPropAttachedItemsThinkPreContext { SchemaObject = schemaObject };
             InvokeCRagdollPropAttachedItemsThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CRagdollPropAttachedItemsThinkPostContext { SchemaObject = schemaObject };
             InvokeCRagdollPropAttachedItemsThinkPost(ref postCtx);

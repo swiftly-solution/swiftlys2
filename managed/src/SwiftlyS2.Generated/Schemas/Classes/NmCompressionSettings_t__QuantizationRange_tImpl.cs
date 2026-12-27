@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class NmCompressionSettings_t__QuantizationRange_tImpl : Schema
 {
     public NmCompressionSettings_t__QuantizationRange_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RangeStartOffset = -1;
+    internal static readonly LazySchema _RangeStartOffset = new(0xA662A641F7D21E68);
 
     public ref float RangeStart
     {
         get
         {
-            if (_RangeStartOffset == -1) _RangeStartOffset = Schema.GetOffset(0xA662A641F7D21E68);
-            return ref _Handle.AsRef<float>(_RangeStartOffset);
+            return ref _Handle.AsRef<float>(_RangeStartOffset.Value);
         }
     }
-    private static nint _RangeLengthOffset = -1;
+    internal static readonly LazySchema _RangeLengthOffset = new(0xA662A6418C3501A8);
 
     public ref float RangeLength
     {
         get
         {
-            if (_RangeLengthOffset == -1) _RangeLengthOffset = Schema.GetOffset(0xA662A6418C3501A8);
-            return ref _Handle.AsRef<float>(_RangeLengthOffset);
+            return ref _Handle.AsRef<float>(_RangeLengthOffset.Value);
         }
     }
 

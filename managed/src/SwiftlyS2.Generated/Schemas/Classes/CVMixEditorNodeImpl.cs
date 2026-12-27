@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,81 +17,72 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
 {
     public CVMixEditorNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x817455434D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x817455434D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x817455434D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _FriendlyNameOffset = -1;
+    internal static readonly LazySchema _FriendlyNameOffset = new(0x8174554383B9719D);
 
     public string FriendlyName
     {
         get
         {
-            if (_FriendlyNameOffset == -1) _FriendlyNameOffset = Schema.GetOffset(0x8174554383B9719D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FriendlyNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FriendlyNameOffset.Value));
         }
         set
         {
-            if (_FriendlyNameOffset == -1) _FriendlyNameOffset = Schema.GetOffset(0x8174554383B9719D);
-            Schema.SetCUtlString(_Handle, _FriendlyNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static nint _TypeOffset = -1;
+    internal static readonly LazySchema _TypeOffset = new(0x817455430F04B4ED);
 
     public string Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x817455430F04B4ED);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TypeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TypeOffset.Value));
         }
         set
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x817455430F04B4ED);
-            Schema.SetCUtlString(_Handle, _TypeOffset, value);
+            Schema.SetCUtlString(_Handle, _TypeOffset.Value, value);
         }
     }
-    private static nint _PosOffset = -1;
+    internal static readonly LazySchema _PosOffset = new(0x81745543DE9CFC5D);
 
     public ref Vector2D Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0x81745543DE9CFC5D);
-            return ref _Handle.AsRef<Vector2D>(_PosOffset);
+            return ref _Handle.AsRef<Vector2D>(_PosOffset.Value);
         }
     }
-    private static nint _SizeOffset = -1;
+    internal static readonly LazySchema _SizeOffset = new(0x8174554308C3E9F8);
 
     public ref Vector2D Size
     {
         get
         {
-            if (_SizeOffset == -1) _SizeOffset = Schema.GetOffset(0x8174554308C3E9F8);
-            return ref _Handle.AsRef<Vector2D>(_SizeOffset);
+            return ref _Handle.AsRef<Vector2D>(_SizeOffset.Value);
         }
     }
-    private static nint _PropertiesOffset = -1;
+    internal static readonly LazySchema _PropertiesOffset = new(0x817455431DDBCA7C);
     private SchemaUntypedField? _PropertiesInstance;
 
     public SchemaUntypedField Properties
     {
         get
         {
-            if (_PropertiesOffset == -1) _PropertiesOffset = Schema.GetOffset(0x817455431DDBCA7C);
             var instance = _PropertiesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PropertiesOffset);
+            instance.DangerousSetHandle(_Handle + _PropertiesOffset.Value);
             return instance;
         }
     }

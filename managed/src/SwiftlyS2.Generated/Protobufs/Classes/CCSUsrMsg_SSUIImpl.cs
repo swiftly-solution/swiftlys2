@@ -13,9 +13,9 @@ internal class CCSUsrMsg_SSUIImpl : NetMessage<CCSUsrMsg_SSUI>, CCSUsrMsg_SSUI
     }
 
     public bool Show
-    { get => Accessor.GetBool("show"); set => Accessor.SetBool("show", value); }
+    { get => Accessor.GetBool(1 /* show */); set => Accessor.SetBool(1 /* show */, value); }
     public float StartTime
-    { get => Accessor.GetFloat("start_time"); set => Accessor.SetFloat("start_time", value); }
+    { get => Accessor.GetFloat(2 /* start_time */); set => Accessor.SetFloat(2 /* start_time */, value); }
     public float EndTime
-    { get => Accessor.GetFloat("end_time"); set => Accessor.SetFloat("end_time", value); }
-}
+    { get => Accessor.GetFloat(3 /* end_time */); set => Accessor.SetFloat(3 /* end_time */, value); }
+}

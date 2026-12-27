@@ -13,5 +13,5 @@ internal class CMsgGCRequestSessionIPResponseImpl : TypedProtobuf<CMsgGCRequestS
     }
 
     public uint Ip
-    { get => Accessor.GetUInt32("ip"); set => Accessor.SetUInt32("ip", value); }
-}
+    { get => Accessor.GetUInt32(1 /* ip */); set => Accessor.SetUInt32(1 /* ip */, value); }
+}

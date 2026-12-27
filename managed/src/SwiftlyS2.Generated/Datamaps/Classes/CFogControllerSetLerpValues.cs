@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFogControllerSetLerpValues()
     {
-        CFogControllerSetLerpValuesHookGuid = CFogControllerSetLerpValuesGetUnmanagedFunction().AddHook(next => (a1) => CFogControllerSetLerpValuesPipeline(a1, () => next()(a1)));
+        CFogControllerSetLerpValuesHookGuid = CFogControllerSetLerpValuesGetUnmanagedFunction().AddHook(next => (a1) => CFogControllerSetLerpValuesPipeline(a1, next));
         return CFogControllerSetLerpValuesHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFogControllerSetLerpValuesPipeline(nint a1, Action callOriginal)
+    private static void CFogControllerSetLerpValuesPipeline(nint a1, Func<CFogControllerSetLerpValuesDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFogController>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFogController ?? Helper.AsSchema<CFogController>(a1);
 
             var preCtx = new CFogControllerSetLerpValuesPreContext { SchemaObject = schemaObject };
             InvokeCFogControllerSetLerpValuesPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFogControllerSetLerpValuesPostContext { SchemaObject = schemaObject };
             InvokeCFogControllerSetLerpValuesPost(ref postCtx);

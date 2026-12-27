@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,179 +17,160 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
 {
     public CPointWorldTextImpl(nint handle) : base(handle) { }
 
-    private static nint _MessageTextOffset = -1;
+    internal static readonly LazySchema _MessageTextOffset = new(0x5BF88697BA6E5D73);
 
     public string MessageText
     {
         get
         {
-            if (_MessageTextOffset == -1) _MessageTextOffset = Schema.GetOffset(0x5BF88697BA6E5D73);
-            return Schema.GetString(_Handle + _MessageTextOffset);
+            return Schema.GetString(_Handle + _MessageTextOffset.Value);
         }
         set
         {
-            if (_MessageTextOffset == -1) _MessageTextOffset = Schema.GetOffset(0x5BF88697BA6E5D73);
-            Schema.SetFixedString(_Handle, _MessageTextOffset, value, 512);
+            Schema.SetFixedString(_Handle, _MessageTextOffset.Value, value, 512);
         }
     }
-    private static nint _FontNameOffset = -1;
+    internal static readonly LazySchema _FontNameOffset = new(0x5BF88697C241C2B3);
 
     public string FontName
     {
         get
         {
-            if (_FontNameOffset == -1) _FontNameOffset = Schema.GetOffset(0x5BF88697C241C2B3);
-            return Schema.GetString(_Handle + _FontNameOffset);
+            return Schema.GetString(_Handle + _FontNameOffset.Value);
         }
         set
         {
-            if (_FontNameOffset == -1) _FontNameOffset = Schema.GetOffset(0x5BF88697C241C2B3);
-            Schema.SetFixedString(_Handle, _FontNameOffset, value, 64);
+            Schema.SetFixedString(_Handle, _FontNameOffset.Value, value, 64);
         }
     }
-    private static nint _BackgroundMaterialNameOffset = -1;
+    internal static readonly LazySchema _BackgroundMaterialNameOffset = new(0x5BF88697ECF8A7AB);
 
     public string BackgroundMaterialName
     {
         get
         {
-            if (_BackgroundMaterialNameOffset == -1) _BackgroundMaterialNameOffset = Schema.GetOffset(0x5BF88697ECF8A7AB);
-            return Schema.GetString(_Handle + _BackgroundMaterialNameOffset);
+            return Schema.GetString(_Handle + _BackgroundMaterialNameOffset.Value);
         }
         set
         {
-            if (_BackgroundMaterialNameOffset == -1) _BackgroundMaterialNameOffset = Schema.GetOffset(0x5BF88697ECF8A7AB);
-            Schema.SetFixedString(_Handle, _BackgroundMaterialNameOffset, value, 64);
+            Schema.SetFixedString(_Handle, _BackgroundMaterialNameOffset.Value, value, 64);
         }
     }
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0x5BF886976154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x5BF886976154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _FullbrightOffset = -1;
+    internal static readonly LazySchema _FullbrightOffset = new(0x5BF8869765A288E8);
 
     public ref bool Fullbright
     {
         get
         {
-            if (_FullbrightOffset == -1) _FullbrightOffset = Schema.GetOffset(0x5BF8869765A288E8);
-            return ref _Handle.AsRef<bool>(_FullbrightOffset);
+            return ref _Handle.AsRef<bool>(_FullbrightOffset.Value);
         }
     }
-    private static nint _WorldUnitsPerPxOffset = -1;
+    internal static readonly LazySchema _WorldUnitsPerPxOffset = new(0x5BF886971DA8EAAB);
 
     public ref float WorldUnitsPerPx
     {
         get
         {
-            if (_WorldUnitsPerPxOffset == -1) _WorldUnitsPerPxOffset = Schema.GetOffset(0x5BF886971DA8EAAB);
-            return ref _Handle.AsRef<float>(_WorldUnitsPerPxOffset);
+            return ref _Handle.AsRef<float>(_WorldUnitsPerPxOffset.Value);
         }
     }
-    private static nint _FontSizeOffset = -1;
+    internal static readonly LazySchema _FontSizeOffset = new(0x5BF88697D5E19F97);
 
     public ref float FontSize
     {
         get
         {
-            if (_FontSizeOffset == -1) _FontSizeOffset = Schema.GetOffset(0x5BF88697D5E19F97);
-            return ref _Handle.AsRef<float>(_FontSizeOffset);
+            return ref _Handle.AsRef<float>(_FontSizeOffset.Value);
         }
     }
-    private static nint _DepthOffsetOffset = -1;
+    internal static readonly LazySchema _DepthOffsetOffset = new(0x5BF8869767D1DB9B);
 
     public ref float DepthOffset
     {
         get
         {
-            if (_DepthOffsetOffset == -1) _DepthOffsetOffset = Schema.GetOffset(0x5BF8869767D1DB9B);
-            return ref _Handle.AsRef<float>(_DepthOffsetOffset);
+            return ref _Handle.AsRef<float>(_DepthOffsetOffset.Value);
         }
     }
-    private static nint _DrawBackgroundOffset = -1;
+    internal static readonly LazySchema _DrawBackgroundOffset = new(0x5BF886978259FA8F);
 
     public ref bool DrawBackground
     {
         get
         {
-            if (_DrawBackgroundOffset == -1) _DrawBackgroundOffset = Schema.GetOffset(0x5BF886978259FA8F);
-            return ref _Handle.AsRef<bool>(_DrawBackgroundOffset);
+            return ref _Handle.AsRef<bool>(_DrawBackgroundOffset.Value);
         }
     }
-    private static nint _BackgroundBorderWidthOffset = -1;
+    internal static readonly LazySchema _BackgroundBorderWidthOffset = new(0x5BF886972A7C9A4F);
 
     public ref float BackgroundBorderWidth
     {
         get
         {
-            if (_BackgroundBorderWidthOffset == -1) _BackgroundBorderWidthOffset = Schema.GetOffset(0x5BF886972A7C9A4F);
-            return ref _Handle.AsRef<float>(_BackgroundBorderWidthOffset);
+            return ref _Handle.AsRef<float>(_BackgroundBorderWidthOffset.Value);
         }
     }
-    private static nint _BackgroundBorderHeightOffset = -1;
+    internal static readonly LazySchema _BackgroundBorderHeightOffset = new(0x5BF8869794198B72);
 
     public ref float BackgroundBorderHeight
     {
         get
         {
-            if (_BackgroundBorderHeightOffset == -1) _BackgroundBorderHeightOffset = Schema.GetOffset(0x5BF8869794198B72);
-            return ref _Handle.AsRef<float>(_BackgroundBorderHeightOffset);
+            return ref _Handle.AsRef<float>(_BackgroundBorderHeightOffset.Value);
         }
     }
-    private static nint _BackgroundWorldToUVOffset = -1;
+    internal static readonly LazySchema _BackgroundWorldToUVOffset = new(0x5BF88697ECA00D93);
 
     public ref float BackgroundWorldToUV
     {
         get
         {
-            if (_BackgroundWorldToUVOffset == -1) _BackgroundWorldToUVOffset = Schema.GetOffset(0x5BF88697ECA00D93);
-            return ref _Handle.AsRef<float>(_BackgroundWorldToUVOffset);
+            return ref _Handle.AsRef<float>(_BackgroundWorldToUVOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0x5BF88697D7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x5BF88697D7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _JustifyHorizontalOffset = -1;
+    internal static readonly LazySchema _JustifyHorizontalOffset = new(0x5BF8869730435253);
 
     public ref PointWorldTextJustifyHorizontal_t JustifyHorizontal
     {
         get
         {
-            if (_JustifyHorizontalOffset == -1) _JustifyHorizontalOffset = Schema.GetOffset(0x5BF8869730435253);
-            return ref _Handle.AsRef<PointWorldTextJustifyHorizontal_t>(_JustifyHorizontalOffset);
+            return ref _Handle.AsRef<PointWorldTextJustifyHorizontal_t>(_JustifyHorizontalOffset.Value);
         }
     }
-    private static nint _JustifyVerticalOffset = -1;
+    internal static readonly LazySchema _JustifyVerticalOffset = new(0x5BF88697CA04D41D);
 
     public ref PointWorldTextJustifyVertical_t JustifyVertical
     {
         get
         {
-            if (_JustifyVerticalOffset == -1) _JustifyVerticalOffset = Schema.GetOffset(0x5BF88697CA04D41D);
-            return ref _Handle.AsRef<PointWorldTextJustifyVertical_t>(_JustifyVerticalOffset);
+            return ref _Handle.AsRef<PointWorldTextJustifyVertical_t>(_JustifyVerticalOffset.Value);
         }
     }
-    private static nint _ReorientModeOffset = -1;
+    internal static readonly LazySchema _ReorientModeOffset = new(0x5BF88697222D2502);
 
     public ref PointWorldTextReorientMode_t ReorientMode
     {
         get
         {
-            if (_ReorientModeOffset == -1) _ReorientModeOffset = Schema.GetOffset(0x5BF88697222D2502);
-            return ref _Handle.AsRef<PointWorldTextReorientMode_t>(_ReorientModeOffset);
+            return ref _Handle.AsRef<PointWorldTextReorientMode_t>(_ReorientModeOffset.Value);
         }
     }
 

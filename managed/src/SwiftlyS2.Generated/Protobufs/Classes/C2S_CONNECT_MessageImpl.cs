@@ -13,23 +13,23 @@ internal class C2S_CONNECT_MessageImpl : TypedProtobuf<C2S_CONNECT_Message>, C2S
     }
 
     public uint HostVersion
-    { get => Accessor.GetUInt32("host_version"); set => Accessor.SetUInt32("host_version", value); }
+    { get => Accessor.GetUInt32(1 /* host_version */); set => Accessor.SetUInt32(1 /* host_version */, value); }
     public uint AuthProtocol
-    { get => Accessor.GetUInt32("auth_protocol"); set => Accessor.SetUInt32("auth_protocol", value); }
+    { get => Accessor.GetUInt32(2 /* auth_protocol */); set => Accessor.SetUInt32(2 /* auth_protocol */, value); }
     public uint ChallengeNumber
-    { get => Accessor.GetUInt32("challenge_number"); set => Accessor.SetUInt32("challenge_number", value); }
+    { get => Accessor.GetUInt32(3 /* challenge_number */); set => Accessor.SetUInt32(3 /* challenge_number */, value); }
     public ulong ReservationCookie
-    { get => Accessor.GetUInt64("reservation_cookie"); set => Accessor.SetUInt64("reservation_cookie", value); }
+    { get => Accessor.GetUInt64(4 /* reservation_cookie */); set => Accessor.SetUInt64(4 /* reservation_cookie */, value); }
     public bool LowViolence
-    { get => Accessor.GetBool("low_violence"); set => Accessor.SetBool("low_violence", value); }
+    { get => Accessor.GetBool(5 /* low_violence */); set => Accessor.SetBool(5 /* low_violence */, value); }
     public byte[] EncryptedPassword
-    { get => Accessor.GetBytes("encrypted_password"); set => Accessor.SetBytes("encrypted_password", value); }
+    { get => Accessor.GetBytes(6 /* encrypted_password */); set => Accessor.SetBytes(6 /* encrypted_password */, value); }
     public IProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect> Splitplayers
-    { get => new ProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect>(Accessor, "splitplayers"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect>(Accessor, 7 /* splitplayers */); }
     public byte[] AuthSteam
-    { get => Accessor.GetBytes("auth_steam"); set => Accessor.SetBytes("auth_steam", value); }
+    { get => Accessor.GetBytes(8 /* auth_steam */); set => Accessor.SetBytes(8 /* auth_steam */, value); }
     public string ChallengeContext
-    { get => Accessor.GetString("challenge_context"); set => Accessor.SetString("challenge_context", value); }
+    { get => Accessor.GetString(9 /* challenge_context */); set => Accessor.SetString(9 /* challenge_context */, value); }
     public C2S_CONNECT_SameProcessCheck LocalhostSameProcessCheck
-    { get => new C2S_CONNECT_SameProcessCheckImpl(NativeNetMessages.GetNestedMessage(Address, "localhost_same_process_check"), false); }
-}
+    { get => new C2S_CONNECT_SameProcessCheckImpl(NativeNetMessages.GetNestedMessage(Address, 10 /* localhost_same_process_check */), false); }
+}

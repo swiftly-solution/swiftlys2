@@ -12,4 +12,4 @@ internal class CUserMessageResetHUDImpl : NetMessage<CUserMessageResetHUD>, CUse
     {
     }
 
-}
+}

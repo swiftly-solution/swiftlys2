@@ -13,7 +13,7 @@ internal class OperationalStatisticDescriptionImpl : TypedProtobuf<OperationalSt
     }
 
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(1 /* name */); set => Accessor.SetString(1 /* name */, value); }
     public uint Idkey
-    { get => Accessor.GetUInt32("idkey"); set => Accessor.SetUInt32("idkey", value); }
-}
+    { get => Accessor.GetUInt32(2 /* idkey */); set => Accessor.SetUInt32(2 /* idkey */, value); }
+}

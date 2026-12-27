@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CBodyComponentSkeletonInstanceImpl : CBodyComponentImpl, 
 {
     public CBodyComponentSkeletonInstanceImpl(nint handle) : base(handle) { }
 
-    private static nint _SkeletonInstanceOffset = -1;
+    internal static readonly LazySchema _SkeletonInstanceOffset = new(0x4581C459228537B9);
     private CSkeletonInstanceImpl? _SkeletonInstanceInstance;
 
     public CSkeletonInstance SkeletonInstance
     {
         get
         {
-            if (_SkeletonInstanceOffset == -1) _SkeletonInstanceOffset = Schema.GetOffset(0x4581C459228537B9);
             var instance = _SkeletonInstanceInstance ??= new CSkeletonInstanceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SkeletonInstanceOffset);
+            instance.DangerousSetHandle(_Handle + _SkeletonInstanceOffset.Value);
             return instance;
         }
     }

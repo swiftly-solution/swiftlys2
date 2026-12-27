@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CAnimGraphDebugReplayImpl : SchemaClass, CAnimGraphDebugR
 {
     public CAnimGraphDebugReplayImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimGraphFileNameOffset = -1;
+    internal static readonly LazySchema _AnimGraphFileNameOffset = new(0x31D5349314D2CC69);
 
     public string AnimGraphFileName
     {
         get
         {
-            if (_AnimGraphFileNameOffset == -1) _AnimGraphFileNameOffset = Schema.GetOffset(0x31D5349314D2CC69);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AnimGraphFileNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AnimGraphFileNameOffset.Value));
         }
         set
         {
-            if (_AnimGraphFileNameOffset == -1) _AnimGraphFileNameOffset = Schema.GetOffset(0x31D5349314D2CC69);
-            Schema.SetCUtlString(_Handle, _AnimGraphFileNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AnimGraphFileNameOffset.Value, value);
         }
     }
-    private static nint _FrameListOffset = -1;
+    internal static readonly LazySchema _FrameListOffset = new(0x31D5349393EB99F2);
 
     public ref CUtlVector<SchemaUntypedField> FrameList
     {
         get
         {
-            if (_FrameListOffset == -1) _FrameListOffset = Schema.GetOffset(0x31D5349393EB99F2);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_FrameListOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_FrameListOffset.Value);
         }
     }
-    private static nint _StartIndexOffset = -1;
+    internal static readonly LazySchema _StartIndexOffset = new(0x31D534939F316D25);
 
     public ref int StartIndex
     {
         get
         {
-            if (_StartIndexOffset == -1) _StartIndexOffset = Schema.GetOffset(0x31D534939F316D25);
-            return ref _Handle.AsRef<int>(_StartIndexOffset);
+            return ref _Handle.AsRef<int>(_StartIndexOffset.Value);
         }
     }
-    private static nint _WriteIndexOffset = -1;
+    internal static readonly LazySchema _WriteIndexOffset = new(0x31D53493161871B8);
 
     public ref int WriteIndex
     {
         get
         {
-            if (_WriteIndexOffset == -1) _WriteIndexOffset = Schema.GetOffset(0x31D53493161871B8);
-            return ref _Handle.AsRef<int>(_WriteIndexOffset);
+            return ref _Handle.AsRef<int>(_WriteIndexOffset.Value);
         }
     }
-    private static nint _FrameCountOffset = -1;
+    internal static readonly LazySchema _FrameCountOffset = new(0x31D53493B0C97215);
 
     public ref int FrameCount
     {
         get
         {
-            if (_FrameCountOffset == -1) _FrameCountOffset = Schema.GetOffset(0x31D53493B0C97215);
-            return ref _Handle.AsRef<int>(_FrameCountOffset);
+            return ref _Handle.AsRef<int>(_FrameCountOffset.Value);
         }
     }
 

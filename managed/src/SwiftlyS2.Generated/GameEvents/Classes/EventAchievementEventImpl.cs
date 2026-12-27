@@ -19,13 +19,13 @@ internal class EventAchievementEventImpl : GameEvent<EventAchievementEvent>, Eve
 
     // non-localized name of achievement
     public string AchievementName
-    { get => Accessor.GetString("achievement_name"); set => Accessor.SetString("achievement_name", value); }
+    { get => Accessor.GetString(0x9FF531DEu /* achievement_name */); set => Accessor.SetString(0x9FF531DEu /* achievement_name */, value); }
 
     // # of steps toward achievement
     public short CurVal
-    { get => (short)Accessor.GetInt32("cur_val"); set => Accessor.SetInt32("cur_val", value); }
+    { get => (short)Accessor.GetInt32(0x9DECEF72u /* cur_val */); set => Accessor.SetInt32(0x9DECEF72u /* cur_val */, value); }
 
     // total # of steps in achievement
     public short MaxVal
-    { get => (short)Accessor.GetInt32("max_val"); set => Accessor.SetInt32("max_val", value); }
+    { get => (short)Accessor.GetInt32(0x9F6630BFu /* max_val */); set => Accessor.SetInt32(0x9F6630BFu /* max_val */, value); }
 }

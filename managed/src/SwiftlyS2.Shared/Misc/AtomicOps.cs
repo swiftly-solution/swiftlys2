@@ -27,7 +27,7 @@ internal static class AtomicOps
             return Unsafe.BitCast<int, T>(Volatile.Read(ref Unsafe.As<T, int>(ref cell)));
         }
 
-        return Interlocked.CompareExchange(ref cell, default, default);
+        return Interlocked.CompareExchange(ref cell, default!, default!);
     }
 
     public static bool TryCompareExchange<T>( ref T cell, ref T expected, T desired )

@@ -25,21 +25,21 @@ internal sealed class ChatMenuRenderer : IMenuRenderer
         }
 
         var blankLines = BlankLinesBefore;
-        _ = SchedulerManager.QueueOrNow(() =>
+        _ = SchedulerManager.QueueOrNow((context, blankLines, lines), static s =>
         {
-            if (!context.Session.IsOpen || !context.Player.IsValid)
+            if (!s.context.Session.IsOpen || !s.context.Player.IsValid)
             {
                 return;
             }
 
-            var player = context.Player;
+            var player = s.context.Player;
 
-            for (var i = 0; i < blankLines; i++)
+            for (var i = 0; i < s.blankLines; i++)
             {
                 player.SendChat(" ");
             }
 
-            foreach (var line in lines)
+            foreach (var line in s.lines)
             {
                 player.SendChat(line);
             }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,61 +17,55 @@ internal partial class CNmClipDocEvent_EntityAttributeImpl : CNmClipDocEventImpl
 {
     public CNmClipDocEvent_EntityAttributeImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0x3AEF4E39FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x3AEF4E39FA08A9E8);
-            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset);
+            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static nint _AttributeNameOffset = -1;
+    internal static readonly LazySchema _AttributeNameOffset = new(0x3AEF4E399168F02C);
 
     public string AttributeName
     {
         get
         {
-            if (_AttributeNameOffset == -1) _AttributeNameOffset = Schema.GetOffset(0x3AEF4E399168F02C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttributeNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttributeNameOffset.Value));
         }
         set
         {
-            if (_AttributeNameOffset == -1) _AttributeNameOffset = Schema.GetOffset(0x3AEF4E399168F02C);
-            Schema.SetCUtlString(_Handle, _AttributeNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
-    private static nint _ValueTypeOffset = -1;
+    internal static readonly LazySchema _ValueTypeOffset = new(0x3AEF4E39255F959E);
 
     public ref CNmClipDocEvent_EntityAttribute_Type_t ValueType
     {
         get
         {
-            if (_ValueTypeOffset == -1) _ValueTypeOffset = Schema.GetOffset(0x3AEF4E39255F959E);
-            return ref _Handle.AsRef<CNmClipDocEvent_EntityAttribute_Type_t>(_ValueTypeOffset);
+            return ref _Handle.AsRef<CNmClipDocEvent_EntityAttribute_Type_t>(_ValueTypeOffset.Value);
         }
     }
-    private static nint _IntValueOffset = -1;
+    internal static readonly LazySchema _IntValueOffset = new(0x3AEF4E39BF67A7DB);
 
     public ref int IntValue
     {
         get
         {
-            if (_IntValueOffset == -1) _IntValueOffset = Schema.GetOffset(0x3AEF4E39BF67A7DB);
-            return ref _Handle.AsRef<int>(_IntValueOffset);
+            return ref _Handle.AsRef<int>(_IntValueOffset.Value);
         }
     }
-    private static nint _FloatValueOffset = -1;
+    internal static readonly LazySchema _FloatValueOffset = new(0x3AEF4E39ADBE62AA);
     private SchemaUntypedField? _FloatValueInstance;
 
     public SchemaUntypedField FloatValue
     {
         get
         {
-            if (_FloatValueOffset == -1) _FloatValueOffset = Schema.GetOffset(0x3AEF4E39ADBE62AA);
             var instance = _FloatValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _FloatValueOffset);
+            instance.DangerousSetHandle(_Handle + _FloatValueOffset.Value);
             return instance;
         }
     }

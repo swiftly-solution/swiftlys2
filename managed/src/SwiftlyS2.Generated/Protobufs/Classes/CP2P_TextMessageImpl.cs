@@ -13,5 +13,5 @@ internal class CP2P_TextMessageImpl : TypedProtobuf<CP2P_TextMessage>, CP2P_Text
     }
 
     public byte[] Text
-    { get => Accessor.GetBytes("text"); set => Accessor.SetBytes("text", value); }
-}
+    { get => Accessor.GetBytes(1 /* text */); set => Accessor.SetBytes(1 /* text */, value); }
+}

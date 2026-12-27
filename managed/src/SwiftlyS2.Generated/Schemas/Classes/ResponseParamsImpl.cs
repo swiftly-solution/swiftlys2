@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,35 +17,32 @@ internal partial class ResponseParamsImpl : SchemaClass, ResponseParams
 {
     public ResponseParamsImpl(nint handle) : base(handle) { }
 
-    private static nint _OddsOffset = -1;
+    internal static readonly LazySchema _OddsOffset = new(0x5C5BE8C4E9B76DD7);
 
     public ref short Odds
     {
         get
         {
-            if (_OddsOffset == -1) _OddsOffset = Schema.GetOffset(0x5C5BE8C4E9B76DD7);
-            return ref _Handle.AsRef<short>(_OddsOffset);
+            return ref _Handle.AsRef<short>(_OddsOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    internal static readonly LazySchema _FlagsOffset = new(0x5C5BE8C49C677A2C);
 
     public ref short Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x5C5BE8C49C677A2C);
-            return ref _Handle.AsRef<short>(_FlagsOffset);
+            return ref _Handle.AsRef<short>(_FlagsOffset.Value);
         }
     }
-    private static nint _FollowupOffset = -1;
+    internal static readonly LazySchema _FollowupOffset = new(0x5C5BE8C481D8C38F);
     private ResponseFollowupImpl? _FollowupInstance;
 
     public ResponseFollowup? Followup
     {
         get
         {
-            if (_FollowupOffset == -1) _FollowupOffset = Schema.GetOffset(0x5C5BE8C481D8C38F);
-            var ptr = _Handle.Read<nint>(_FollowupOffset);
+            var ptr = _Handle.Read<nint>(_FollowupOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _FollowupInstance ??= new ResponseFollowupImpl(0);
             instance.DangerousSetHandle(ptr);

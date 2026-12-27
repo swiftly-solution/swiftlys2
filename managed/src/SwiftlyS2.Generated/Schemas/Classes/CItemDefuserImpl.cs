@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CItemDefuserImpl : CItemImpl, CItemDefuser
 {
     public CItemDefuserImpl(nint handle) : base(handle) { }
 
-    private static nint _EntitySpottedStateOffset = -1;
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0xC9362933032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
     {
         get
         {
-            if (_EntitySpottedStateOffset == -1) _EntitySpottedStateOffset = Schema.GetOffset(0xC9362933032B547C);
             var instance = _EntitySpottedStateInstance ??= new EntitySpottedState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EntitySpottedStateOffset);
+            instance.DangerousSetHandle(_Handle + _EntitySpottedStateOffset.Value);
             return instance;
         }
     }
-    private static nint _SpotRulesOffset = -1;
+    internal static readonly LazySchema _SpotRulesOffset = new(0xC9362933776CCE44);
 
     public ref int SpotRules
     {
         get
         {
-            if (_SpotRulesOffset == -1) _SpotRulesOffset = Schema.GetOffset(0xC9362933776CCE44);
-            return ref _Handle.AsRef<int>(_SpotRulesOffset);
+            return ref _Handle.AsRef<int>(_SpotRulesOffset.Value);
         }
     }
 

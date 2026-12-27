@@ -13,7 +13,7 @@ internal class CNETMsg_StringCmdImpl : NetMessage<CNETMsg_StringCmd>, CNETMsg_St
     }
 
     public string Command
-    { get => Accessor.GetString("command"); set => Accessor.SetString("command", value); }
+    { get => Accessor.GetString(1 /* command */); set => Accessor.SetString(1 /* command */, value); }
     public uint PredictionSync
-    { get => Accessor.GetUInt32("prediction_sync"); set => Accessor.SetUInt32("prediction_sync", value); }
-}
+    { get => Accessor.GetUInt32(2 /* prediction_sync */); set => Accessor.SetUInt32(2 /* prediction_sync */, value); }
+}

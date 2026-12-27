@@ -13,17 +13,17 @@ internal class CUserMessage_UserSentBugBugImpl : TypedProtobuf<CUserMessage_User
     }
 
     public string CommandLine
-    { get => Accessor.GetString("command_line"); set => Accessor.SetString("command_line", value); }
+    { get => Accessor.GetString(1 /* command_line */); set => Accessor.SetString(1 /* command_line */, value); }
     public string AutoexecCfg
-    { get => Accessor.GetString("autoexec_cfg"); set => Accessor.SetString("autoexec_cfg", value); }
+    { get => Accessor.GetString(2 /* autoexec_cfg */); set => Accessor.SetString(2 /* autoexec_cfg */, value); }
     public CMsgSource2SystemSpecs SystemSpecs
-    { get => new CMsgSource2SystemSpecsImpl(NativeNetMessages.GetNestedMessage(Address, "system_specs"), false); }
+    { get => new CMsgSource2SystemSpecsImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* system_specs */), false); }
     public uint BuildId
-    { get => Accessor.GetUInt32("build_id"); set => Accessor.SetUInt32("build_id", value); }
+    { get => Accessor.GetUInt32(4 /* build_id */); set => Accessor.SetUInt32(4 /* build_id */, value); }
     public int Osversion
-    { get => Accessor.GetInt32("osversion"); set => Accessor.SetInt32("osversion", value); }
+    { get => Accessor.GetInt32(5 /* osversion */); set => Accessor.SetInt32(5 /* osversion */, value); }
     public string CommandLogs
-    { get => Accessor.GetString("command_logs"); set => Accessor.SetString("command_logs", value); }
+    { get => Accessor.GetString(6 /* command_logs */); set => Accessor.SetString(6 /* command_logs */, value); }
     public int BugbugNo
-    { get => Accessor.GetInt32("bugbug_no"); set => Accessor.SetInt32("bugbug_no", value); }
-}
+    { get => Accessor.GetInt32(7 /* bugbug_no */); set => Accessor.SetInt32(7 /* bugbug_no */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,53 +17,49 @@ internal partial class C_OP_MovementRotateParticleAroundAxisImpl : CParticleFunc
 {
     public C_OP_MovementRotateParticleAroundAxisImpl(nint handle) : base(handle) { }
 
-    private static nint _RotAxisOffset = -1;
+    internal static readonly LazySchema _RotAxisOffset = new(0x44C1E1F191872163);
     private CParticleCollectionVecInputImpl? _RotAxisInstance;
 
     public CParticleCollectionVecInput RotAxis
     {
         get
         {
-            if (_RotAxisOffset == -1) _RotAxisOffset = Schema.GetOffset(0x44C1E1F191872163);
             var instance = _RotAxisInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RotAxisOffset);
+            instance.DangerousSetHandle(_Handle + _RotAxisOffset.Value);
             return instance;
         }
     }
-    private static nint _RotRateOffset = -1;
+    internal static readonly LazySchema _RotRateOffset = new(0x44C1E1F16747B556);
     private CParticleCollectionFloatInputImpl? _RotRateInstance;
 
     public CParticleCollectionFloatInput RotRate
     {
         get
         {
-            if (_RotRateOffset == -1) _RotRateOffset = Schema.GetOffset(0x44C1E1F16747B556);
             var instance = _RotRateInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RotRateOffset);
+            instance.DangerousSetHandle(_Handle + _RotRateOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformInputOffset = -1;
+    internal static readonly LazySchema _TransformInputOffset = new(0x44C1E1F1B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x44C1E1F1B3FDC289);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalSpaceOffset = -1;
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x44C1E1F162418E6E);
 
     public ref bool LocalSpace
     {
         get
         {
-            if (_LocalSpaceOffset == -1) _LocalSpaceOffset = Schema.GetOffset(0x44C1E1F162418E6E);
-            return ref _Handle.AsRef<bool>(_LocalSpaceOffset);
+            return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
 

@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_ClientGCRankUpdateImpl : TypedProtobuf<CMsgGCC
     }
 
     public IProtobufRepeatedFieldSubMessageType<PlayerRankingInfo> Rankings
-    { get => new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>(Accessor, "rankings"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>(Accessor, 1 /* rankings */); }
+}

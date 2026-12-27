@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerLookTimeoutThink()
     {
-        CTriggerLookTimeoutThinkHookGuid = CTriggerLookTimeoutThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLookTimeoutThinkPipeline(a1, () => next()(a1)));
+        CTriggerLookTimeoutThinkHookGuid = CTriggerLookTimeoutThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLookTimeoutThinkPipeline(a1, next));
         return CTriggerLookTimeoutThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerLookTimeoutThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerLookTimeoutThinkPipeline(nint a1, Func<CTriggerLookTimeoutThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerLook>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerLook ?? Helper.AsSchema<CTriggerLook>(a1);
 
             var preCtx = new CTriggerLookTimeoutThinkPreContext { SchemaObject = schemaObject };
             InvokeCTriggerLookTimeoutThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerLookTimeoutThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerLookTimeoutThinkPost(ref postCtx);

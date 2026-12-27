@@ -12,4 +12,4 @@ internal class CProductInfo_SetRichPresenceLocalization_ResponseImpl : TypedProt
     {
     }
 
-}
+}

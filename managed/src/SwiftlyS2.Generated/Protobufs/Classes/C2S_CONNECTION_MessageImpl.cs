@@ -13,7 +13,7 @@ internal class C2S_CONNECTION_MessageImpl : TypedProtobuf<C2S_CONNECTION_Message
     }
 
     public string AddonName
-    { get => Accessor.GetString("addon_name"); set => Accessor.SetString("addon_name", value); }
+    { get => Accessor.GetString(1 /* addon_name */); set => Accessor.SetString(1 /* addon_name */, value); }
     public C2S_CONNECT_SameProcessCheck LocalhostSameProcessCheck
-    { get => new C2S_CONNECT_SameProcessCheckImpl(NativeNetMessages.GetNestedMessage(Address, "localhost_same_process_check"), false); }
-}
+    { get => new C2S_CONNECT_SameProcessCheckImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* localhost_same_process_check */), false); }
+}

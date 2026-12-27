@@ -13,11 +13,11 @@ internal class CUserMessageAudioParameterImpl : NetMessage<CUserMessageAudioPara
     }
 
     public uint ParameterType
-    { get => Accessor.GetUInt32("parameter_type"); set => Accessor.SetUInt32("parameter_type", value); }
+    { get => Accessor.GetUInt32(1 /* parameter_type */); set => Accessor.SetUInt32(1 /* parameter_type */, value); }
     public uint NameHashCode
-    { get => Accessor.GetUInt32("name_hash_code"); set => Accessor.SetUInt32("name_hash_code", value); }
+    { get => Accessor.GetUInt32(2 /* name_hash_code */); set => Accessor.SetUInt32(2 /* name_hash_code */, value); }
     public float Value
-    { get => Accessor.GetFloat("value"); set => Accessor.SetFloat("value", value); }
+    { get => Accessor.GetFloat(3 /* value */); set => Accessor.SetFloat(3 /* value */, value); }
     public uint IntValue
-    { get => Accessor.GetUInt32("int_value"); set => Accessor.SetUInt32("int_value", value); }
-}
+    { get => Accessor.GetUInt32(4 /* int_value */); set => Accessor.SetUInt32(4 /* int_value */, value); }
+}

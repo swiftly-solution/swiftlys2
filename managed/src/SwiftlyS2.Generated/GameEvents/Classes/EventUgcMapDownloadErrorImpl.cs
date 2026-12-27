@@ -18,8 +18,8 @@ internal class EventUgcMapDownloadErrorImpl : GameEvent<EventUgcMapDownloadError
     }
 
     public ulong PublishedFileId
-    { get => Accessor.GetUInt64("published_file_id"); set => Accessor.SetUInt64("published_file_id", value); }
+    { get => Accessor.GetUInt64(0x990FC898u /* published_file_id */); set => Accessor.SetUInt64(0x990FC898u /* published_file_id */, value); }
 
     public int ErrorCode
-    { get => Accessor.GetInt32("error_code"); set => Accessor.SetInt32("error_code", value); }
+    { get => Accessor.GetInt32(0xD5E76A18u /* error_code */); set => Accessor.SetInt32(0xD5E76A18u /* error_code */, value); }
 }

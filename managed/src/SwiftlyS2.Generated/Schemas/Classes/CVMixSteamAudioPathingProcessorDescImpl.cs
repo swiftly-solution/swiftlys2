@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,87 @@ internal partial class CVMixSteamAudioPathingProcessorDescImpl : CVMixBaseProces
 {
     public CVMixSteamAudioPathingProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamPositionXOffset = -1;
+    internal static readonly LazySchema _ParamPositionXOffset = new(0xC4B5A9252A55B0F);
     private CVMixParameterFloatImpl? _ParamPositionXInstance;
 
     public CVMixParameterFloat ParamPositionX
     {
         get
         {
-            if (_ParamPositionXOffset == -1) _ParamPositionXOffset = Schema.GetOffset(0xC4B5A9252A55B0F);
             var instance = _ParamPositionXInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamPositionXOffset);
+            instance.DangerousSetHandle(_Handle + _ParamPositionXOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamPositionYOffset = -1;
+    internal static readonly LazySchema _ParamPositionYOffset = new(0xC4B5A9251A5597C);
     private CVMixParameterFloatImpl? _ParamPositionYInstance;
 
     public CVMixParameterFloat ParamPositionY
     {
         get
         {
-            if (_ParamPositionYOffset == -1) _ParamPositionYOffset = Schema.GetOffset(0xC4B5A9251A5597C);
             var instance = _ParamPositionYInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamPositionYOffset);
+            instance.DangerousSetHandle(_Handle + _ParamPositionYOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamPositionZOffset = -1;
+    internal static readonly LazySchema _ParamPositionZOffset = new(0xC4B5A9254A55E35);
     private CVMixParameterFloatImpl? _ParamPositionZInstance;
 
     public CVMixParameterFloat ParamPositionZ
     {
         get
         {
-            if (_ParamPositionZOffset == -1) _ParamPositionZOffset = Schema.GetOffset(0xC4B5A9254A55E35);
             var instance = _ParamPositionZInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamPositionZOffset);
+            instance.DangerousSetHandle(_Handle + _ParamPositionZOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamPathingMixLevelOffset = -1;
+    internal static readonly LazySchema _ParamPathingMixLevelOffset = new(0xC4B5A924D8E591F);
     private CVMixParameterFloatImpl? _ParamPathingMixLevelInstance;
 
     public CVMixParameterFloat ParamPathingMixLevel
     {
         get
         {
-            if (_ParamPathingMixLevelOffset == -1) _ParamPathingMixLevelOffset = Schema.GetOffset(0xC4B5A924D8E591F);
             var instance = _ParamPathingMixLevelInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamPathingMixLevelOffset);
+            instance.DangerousSetHandle(_Handle + _ParamPathingMixLevelOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamBandOffset = -1;
+    internal static readonly LazySchema _ParamBandOffset = new(0xC4B5A9216939509);
     private CVMixParameterFloatImpl? _ParamBandInstance;
 
     public CVMixParameterFloat ParamBand
     {
         get
         {
-            if (_ParamBandOffset == -1) _ParamBandOffset = Schema.GetOffset(0xC4B5A9216939509);
             var instance = _ParamBandInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamBandOffset);
+            instance.DangerousSetHandle(_Handle + _ParamBandOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamArrayPathingEQOffset = -1;
+    internal static readonly LazySchema _ParamArrayPathingEQOffset = new(0xC4B5A92647AC766);
     private CVMixDataOffsetImpl? _ParamArrayPathingEQInstance;
 
     public CVMixDataOffset ParamArrayPathingEQ
     {
         get
         {
-            if (_ParamArrayPathingEQOffset == -1) _ParamArrayPathingEQOffset = Schema.GetOffset(0xC4B5A92647AC766);
             var instance = _ParamArrayPathingEQInstance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamArrayPathingEQOffset);
+            instance.DangerousSetHandle(_Handle + _ParamArrayPathingEQOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamArrayPathingCoefficientsOffset = -1;
+    internal static readonly LazySchema _ParamArrayPathingCoefficientsOffset = new(0xC4B5A92F1B2C432);
     private CVMixDataOffsetImpl? _ParamArrayPathingCoefficientsInstance;
 
     public CVMixDataOffset ParamArrayPathingCoefficients
     {
         get
         {
-            if (_ParamArrayPathingCoefficientsOffset == -1) _ParamArrayPathingCoefficientsOffset = Schema.GetOffset(0xC4B5A92F1B2C432);
             var instance = _ParamArrayPathingCoefficientsInstance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamArrayPathingCoefficientsOffset);
+            instance.DangerousSetHandle(_Handle + _ParamArrayPathingCoefficientsOffset.Value);
             return instance;
         }
     }

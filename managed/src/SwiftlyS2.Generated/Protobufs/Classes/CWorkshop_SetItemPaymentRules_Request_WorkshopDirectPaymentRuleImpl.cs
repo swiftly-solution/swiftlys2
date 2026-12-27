@@ -13,7 +13,7 @@ internal class CWorkshop_SetItemPaymentRules_Request_WorkshopDirectPaymentRuleIm
     }
 
     public ulong WorkshopFileId
-    { get => Accessor.GetUInt64("workshop_file_id"); set => Accessor.SetUInt64("workshop_file_id", value); }
+    { get => Accessor.GetUInt64(1 /* workshop_file_id */); set => Accessor.SetUInt64(1 /* workshop_file_id */, value); }
     public string RuleDescription
-    { get => Accessor.GetString("rule_description"); set => Accessor.SetString("rule_description", value); }
-}
+    { get => Accessor.GetString(2 /* rule_description */); set => Accessor.SetString(2 /* rule_description */, value); }
+}

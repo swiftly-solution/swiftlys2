@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class C_OP_SetChildControlPointsImpl : CParticleFunctionOperato
 {
     public C_OP_SetChildControlPointsImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildGroupIDOffset = -1;
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x42125413E3F3C965);
 
     public ref int ChildGroupID
     {
         get
         {
-            if (_ChildGroupIDOffset == -1) _ChildGroupIDOffset = Schema.GetOffset(0x42125413E3F3C965);
-            return ref _Handle.AsRef<int>(_ChildGroupIDOffset);
+            return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static nint _FirstControlPointOffset = -1;
+    internal static readonly LazySchema _FirstControlPointOffset = new(0x4212541372117650);
 
     public ref int FirstControlPoint
     {
         get
         {
-            if (_FirstControlPointOffset == -1) _FirstControlPointOffset = Schema.GetOffset(0x4212541372117650);
-            return ref _Handle.AsRef<int>(_FirstControlPointOffset);
+            return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static nint _NumControlPointsOffset = -1;
+    internal static readonly LazySchema _NumControlPointsOffset = new(0x42125413551EBC4F);
 
     public ref int NumControlPoints
     {
         get
         {
-            if (_NumControlPointsOffset == -1) _NumControlPointsOffset = Schema.GetOffset(0x42125413551EBC4F);
-            return ref _Handle.AsRef<int>(_NumControlPointsOffset);
+            return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static nint _FirstSourcePointOffset = -1;
+    internal static readonly LazySchema _FirstSourcePointOffset = new(0x421254139D7DC18E);
     private CParticleCollectionFloatInputImpl? _FirstSourcePointInstance;
 
     public CParticleCollectionFloatInput FirstSourcePoint
     {
         get
         {
-            if (_FirstSourcePointOffset == -1) _FirstSourcePointOffset = Schema.GetOffset(0x421254139D7DC18E);
             var instance = _FirstSourcePointInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FirstSourcePointOffset);
+            instance.DangerousSetHandle(_Handle + _FirstSourcePointOffset.Value);
             return instance;
         }
     }
-    private static nint _ReverseOffset = -1;
+    internal static readonly LazySchema _ReverseOffset = new(0x42125413EA4E22E5);
 
     public ref bool Reverse
     {
         get
         {
-            if (_ReverseOffset == -1) _ReverseOffset = Schema.GetOffset(0x42125413EA4E22E5);
-            return ref _Handle.AsRef<bool>(_ReverseOffset);
+            return ref _Handle.AsRef<bool>(_ReverseOffset.Value);
         }
     }
-    private static nint _SetOrientationOffset = -1;
+    internal static readonly LazySchema _SetOrientationOffset = new(0x42125413E1390E37);
 
     public ref bool SetOrientation
     {
         get
         {
-            if (_SetOrientationOffset == -1) _SetOrientationOffset = Schema.GetOffset(0x42125413E1390E37);
-            return ref _Handle.AsRef<bool>(_SetOrientationOffset);
+            return ref _Handle.AsRef<bool>(_SetOrientationOffset.Value);
         }
     }
-    private static nint _OrientationOffset = -1;
+    internal static readonly LazySchema _OrientationOffset = new(0x42125413B02B656D);
 
     public ref ParticleOrientationType_t Orientation
     {
         get
         {
-            if (_OrientationOffset == -1) _OrientationOffset = Schema.GetOffset(0x42125413B02B656D);
-            return ref _Handle.AsRef<ParticleOrientationType_t>(_OrientationOffset);
+            return ref _Handle.AsRef<ParticleOrientationType_t>(_OrientationOffset.Value);
         }
     }
 

@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_GiftsLeaderboardResponse_GiftLeaderboardEntryI
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public uint Gifts
-    { get => Accessor.GetUInt32("gifts"); set => Accessor.SetUInt32("gifts", value); }
-}
+    { get => Accessor.GetUInt32(2 /* gifts */); set => Accessor.SetUInt32(2 /* gifts */, value); }
+}

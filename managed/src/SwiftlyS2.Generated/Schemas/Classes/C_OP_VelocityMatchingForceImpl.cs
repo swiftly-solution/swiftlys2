@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
 {
     public C_OP_VelocityMatchingForceImpl(nint handle) : base(handle) { }
 
-    private static nint _DirScaleOffset = -1;
+    internal static readonly LazySchema _DirScaleOffset = new(0x8B7E85343A95212C);
 
     public ref float DirScale
     {
         get
         {
-            if (_DirScaleOffset == -1) _DirScaleOffset = Schema.GetOffset(0x8B7E85343A95212C);
-            return ref _Handle.AsRef<float>(_DirScaleOffset);
+            return ref _Handle.AsRef<float>(_DirScaleOffset.Value);
         }
     }
-    private static nint _SpdScaleOffset = -1;
+    internal static readonly LazySchema _SpdScaleOffset = new(0x8B7E8534B3DC18DA);
 
     public ref float SpdScale
     {
         get
         {
-            if (_SpdScaleOffset == -1) _SpdScaleOffset = Schema.GetOffset(0x8B7E8534B3DC18DA);
-            return ref _Handle.AsRef<float>(_SpdScaleOffset);
+            return ref _Handle.AsRef<float>(_SpdScaleOffset.Value);
         }
     }
-    private static nint _NeighborDistanceOffset = -1;
+    internal static readonly LazySchema _NeighborDistanceOffset = new(0x8B7E8534F03C7C66);
 
     public ref float NeighborDistance
     {
         get
         {
-            if (_NeighborDistanceOffset == -1) _NeighborDistanceOffset = Schema.GetOffset(0x8B7E8534F03C7C66);
-            return ref _Handle.AsRef<float>(_NeighborDistanceOffset);
+            return ref _Handle.AsRef<float>(_NeighborDistanceOffset.Value);
         }
     }
-    private static nint _FacingStrengthOffset = -1;
+    internal static readonly LazySchema _FacingStrengthOffset = new(0x8B7E85340D514274);
 
     public ref float FacingStrength
     {
         get
         {
-            if (_FacingStrengthOffset == -1) _FacingStrengthOffset = Schema.GetOffset(0x8B7E85340D514274);
-            return ref _Handle.AsRef<float>(_FacingStrengthOffset);
+            return ref _Handle.AsRef<float>(_FacingStrengthOffset.Value);
         }
     }
-    private static nint _UseAABBOffset = -1;
+    internal static readonly LazySchema _UseAABBOffset = new(0x8B7E853429AAFF2E);
 
     public ref bool UseAABB
     {
         get
         {
-            if (_UseAABBOffset == -1) _UseAABBOffset = Schema.GetOffset(0x8B7E853429AAFF2E);
-            return ref _Handle.AsRef<bool>(_UseAABBOffset);
+            return ref _Handle.AsRef<bool>(_UseAABBOffset.Value);
         }
     }
-    private static nint _CPBroadcastOffset = -1;
+    internal static readonly LazySchema _CPBroadcastOffset = new(0x8B7E85344C1065B5);
 
     public ref int CPBroadcast
     {
         get
         {
-            if (_CPBroadcastOffset == -1) _CPBroadcastOffset = Schema.GetOffset(0x8B7E85344C1065B5);
-            return ref _Handle.AsRef<int>(_CPBroadcastOffset);
+            return ref _Handle.AsRef<int>(_CPBroadcastOffset.Value);
         }
     }
 

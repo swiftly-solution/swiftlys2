@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,163 +17,147 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_BoneMaskNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightListNameOffset = -1;
+    internal static readonly LazySchema _WeightListNameOffset = new(0x231D728C4E07306);
 
     public string WeightListName
     {
         get
         {
-            if (_WeightListNameOffset == -1) _WeightListNameOffset = Schema.GetOffset(0x231D728C4E07306);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_WeightListNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_WeightListNameOffset.Value));
         }
         set
         {
-            if (_WeightListNameOffset == -1) _WeightListNameOffset = Schema.GetOffset(0x231D728C4E07306);
-            Schema.SetCUtlString(_Handle, _WeightListNameOffset, value);
+            Schema.SetCUtlString(_Handle, _WeightListNameOffset.Value, value);
         }
     }
-    private static nint _InputConnection1Offset = -1;
+    internal static readonly LazySchema _InputConnection1Offset = new(0x231D728845C748E);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnection1Instance;
 
     public CAnimGraphDoc_NodeConnection InputConnection1
     {
         get
         {
-            if (_InputConnection1Offset == -1) _InputConnection1Offset = Schema.GetOffset(0x231D728845C748E);
             var instance = _InputConnection1Instance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnection1Offset);
+            instance.DangerousSetHandle(_Handle + _InputConnection1Offset.Value);
             return instance;
         }
     }
-    private static nint _InputConnection2Offset = -1;
+    internal static readonly LazySchema _InputConnection2Offset = new(0x231D728835C72FB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnection2Instance;
 
     public CAnimGraphDoc_NodeConnection InputConnection2
     {
         get
         {
-            if (_InputConnection2Offset == -1) _InputConnection2Offset = Schema.GetOffset(0x231D728835C72FB);
             var instance = _InputConnection2Instance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnection2Offset);
+            instance.DangerousSetHandle(_Handle + _InputConnection2Offset.Value);
             return instance;
         }
     }
-    private static nint _BlendSpaceOffset = -1;
+    internal static readonly LazySchema _BlendSpaceOffset = new(0x231D7289DCBC41E);
 
     public ref BoneMaskBlendSpace BlendSpace
     {
         get
         {
-            if (_BlendSpaceOffset == -1) _BlendSpaceOffset = Schema.GetOffset(0x231D7289DCBC41E);
-            return ref _Handle.AsRef<BoneMaskBlendSpace>(_BlendSpaceOffset);
+            return ref _Handle.AsRef<BoneMaskBlendSpace>(_BlendSpaceOffset.Value);
         }
     }
-    private static nint _UseBlendScaleOffset = -1;
+    internal static readonly LazySchema _UseBlendScaleOffset = new(0x231D728F5B40057);
 
     public ref bool UseBlendScale
     {
         get
         {
-            if (_UseBlendScaleOffset == -1) _UseBlendScaleOffset = Schema.GetOffset(0x231D728F5B40057);
-            return ref _Handle.AsRef<bool>(_UseBlendScaleOffset);
+            return ref _Handle.AsRef<bool>(_UseBlendScaleOffset.Value);
         }
     }
-    private static nint _BlendValueSourceOffset = -1;
+    internal static readonly LazySchema _BlendValueSourceOffset = new(0x231D7287AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
         get
         {
-            if (_BlendValueSourceOffset == -1) _BlendValueSourceOffset = Schema.GetOffset(0x231D7287AB7C374);
-            return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset);
+            return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static nint _BlendParameterNameOffset = -1;
+    internal static readonly LazySchema _BlendParameterNameOffset = new(0x231D728D68332C4);
 
     public string BlendParameterName
     {
         get
         {
-            if (_BlendParameterNameOffset == -1) _BlendParameterNameOffset = Schema.GetOffset(0x231D728D68332C4);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BlendParameterNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BlendParameterNameOffset.Value));
         }
         set
         {
-            if (_BlendParameterNameOffset == -1) _BlendParameterNameOffset = Schema.GetOffset(0x231D728D68332C4);
-            Schema.SetCUtlString(_Handle, _BlendParameterNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BlendParameterNameOffset.Value, value);
         }
     }
-    private static nint _BlendParameterOffset = -1;
+    internal static readonly LazySchema _BlendParameterOffset = new(0x231D728F5B975E7);
     private AnimParamIDImpl? _BlendParameterInstance;
 
     public AnimParamID BlendParameter
     {
         get
         {
-            if (_BlendParameterOffset == -1) _BlendParameterOffset = Schema.GetOffset(0x231D728F5B975E7);
             var instance = _BlendParameterInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendParameterOffset);
+            instance.DangerousSetHandle(_Handle + _BlendParameterOffset.Value);
             return instance;
         }
     }
-    private static nint _TimingBehaviorOffset = -1;
+    internal static readonly LazySchema _TimingBehaviorOffset = new(0x231D728F9A9BA01);
 
     public ref BinaryNodeTiming TimingBehavior
     {
         get
         {
-            if (_TimingBehaviorOffset == -1) _TimingBehaviorOffset = Schema.GetOffset(0x231D728F9A9BA01);
-            return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset);
+            return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset.Value);
         }
     }
-    private static nint _TimingBlendOffset = -1;
+    internal static readonly LazySchema _TimingBlendOffset = new(0x231D728884E1874);
 
     public ref float TimingBlend
     {
         get
         {
-            if (_TimingBlendOffset == -1) _TimingBlendOffset = Schema.GetOffset(0x231D728884E1874);
-            return ref _Handle.AsRef<float>(_TimingBlendOffset);
+            return ref _Handle.AsRef<float>(_TimingBlendOffset.Value);
         }
     }
-    private static nint _RootMotionBlendOffset = -1;
+    internal static readonly LazySchema _RootMotionBlendOffset = new(0x231D728AF24631C);
 
     public ref float RootMotionBlend
     {
         get
         {
-            if (_RootMotionBlendOffset == -1) _RootMotionBlendOffset = Schema.GetOffset(0x231D728AF24631C);
-            return ref _Handle.AsRef<float>(_RootMotionBlendOffset);
+            return ref _Handle.AsRef<float>(_RootMotionBlendOffset.Value);
         }
     }
-    private static nint _FootMotionTimingOffset = -1;
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0x231D728BB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
         get
         {
-            if (_FootMotionTimingOffset == -1) _FootMotionTimingOffset = Schema.GetOffset(0x231D728BB17F13D);
-            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset);
+            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static nint _ResetChild1Offset = -1;
+    internal static readonly LazySchema _ResetChild1Offset = new(0x231D728C7FAEC85);
 
     public ref bool ResetChild1
     {
         get
         {
-            if (_ResetChild1Offset == -1) _ResetChild1Offset = Schema.GetOffset(0x231D728C7FAEC85);
-            return ref _Handle.AsRef<bool>(_ResetChild1Offset);
+            return ref _Handle.AsRef<bool>(_ResetChild1Offset.Value);
         }
     }
-    private static nint _ResetChild2Offset = -1;
+    internal static readonly LazySchema _ResetChild2Offset = new(0x231D728C4FAE7CC);
 
     public ref bool ResetChild2
     {
         get
         {
-            if (_ResetChild2Offset == -1) _ResetChild2Offset = Schema.GetOffset(0x231D728C4FAE7CC);
-            return ref _Handle.AsRef<bool>(_ResetChild2Offset);
+            return ref _Handle.AsRef<bool>(_ResetChild2Offset.Value);
         }
     }
 

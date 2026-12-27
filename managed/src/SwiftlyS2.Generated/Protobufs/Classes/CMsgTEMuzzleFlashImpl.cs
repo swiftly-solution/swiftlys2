@@ -13,11 +13,11 @@ internal class CMsgTEMuzzleFlashImpl : NetMessage<CMsgTEMuzzleFlash>, CMsgTEMuzz
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public QAngle Angles
-    { get => Accessor.GetQAngle("angles"); set => Accessor.SetQAngle("angles", value); }
+    { get => Accessor.GetQAngle(2 /* angles */); set => Accessor.SetQAngle(2 /* angles */, value); }
     public float Scale
-    { get => Accessor.GetFloat("scale"); set => Accessor.SetFloat("scale", value); }
+    { get => Accessor.GetFloat(3 /* scale */); set => Accessor.SetFloat(3 /* scale */, value); }
     public uint Type
-    { get => Accessor.GetUInt32("type"); set => Accessor.SetUInt32("type", value); }
-}
+    { get => Accessor.GetUInt32(4 /* type */); set => Accessor.SetUInt32(4 /* type */, value); }
+}

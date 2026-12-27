@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_AccountPrivacySettings_SettingImpl : TypedProt
     }
 
     public uint SettingType
-    { get => Accessor.GetUInt32("setting_type"); set => Accessor.SetUInt32("setting_type", value); }
+    { get => Accessor.GetUInt32(1 /* setting_type */); set => Accessor.SetUInt32(1 /* setting_type */, value); }
     public uint SettingValue
-    { get => Accessor.GetUInt32("setting_value"); set => Accessor.SetUInt32("setting_value", value); }
-}
+    { get => Accessor.GetUInt32(2 /* setting_value */); set => Accessor.SetUInt32(2 /* setting_value */, value); }
+}

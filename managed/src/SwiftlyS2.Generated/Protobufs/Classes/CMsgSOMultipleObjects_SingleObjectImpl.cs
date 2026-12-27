@@ -13,7 +13,7 @@ internal class CMsgSOMultipleObjects_SingleObjectImpl : TypedProtobuf<CMsgSOMult
     }
 
     public int TypeId
-    { get => Accessor.GetInt32("type_id"); set => Accessor.SetInt32("type_id", value); }
+    { get => Accessor.GetInt32(1 /* type_id */); set => Accessor.SetInt32(1 /* type_id */, value); }
     public byte[] ObjectData
-    { get => Accessor.GetBytes("object_data"); set => Accessor.SetBytes("object_data", value); }
-}
+    { get => Accessor.GetBytes(2 /* object_data */); set => Accessor.SetBytes(2 /* object_data */, value); }
+}

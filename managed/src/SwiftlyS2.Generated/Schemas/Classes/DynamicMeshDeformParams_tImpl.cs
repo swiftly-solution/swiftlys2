@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
 {
     public DynamicMeshDeformParams_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TensionCompressScaleOffset = -1;
+    internal static readonly LazySchema _TensionCompressScaleOffset = new(0xBC2B1F5B5DC0072F);
 
     public ref float TensionCompressScale
     {
         get
         {
-            if (_TensionCompressScaleOffset == -1) _TensionCompressScaleOffset = Schema.GetOffset(0xBC2B1F5B5DC0072F);
-            return ref _Handle.AsRef<float>(_TensionCompressScaleOffset);
+            return ref _Handle.AsRef<float>(_TensionCompressScaleOffset.Value);
         }
     }
-    private static nint _TensionStretchScaleOffset = -1;
+    internal static readonly LazySchema _TensionStretchScaleOffset = new(0xBC2B1F5B0EC210AA);
 
     public ref float TensionStretchScale
     {
         get
         {
-            if (_TensionStretchScaleOffset == -1) _TensionStretchScaleOffset = Schema.GetOffset(0xBC2B1F5B0EC210AA);
-            return ref _Handle.AsRef<float>(_TensionStretchScaleOffset);
+            return ref _Handle.AsRef<float>(_TensionStretchScaleOffset.Value);
         }
     }
-    private static nint _RecomputeSmoothNormalsAfterAnimationOffset = -1;
+    internal static readonly LazySchema _RecomputeSmoothNormalsAfterAnimationOffset = new(0xBC2B1F5BAAFD0999);
 
     public ref bool RecomputeSmoothNormalsAfterAnimation
     {
         get
         {
-            if (_RecomputeSmoothNormalsAfterAnimationOffset == -1) _RecomputeSmoothNormalsAfterAnimationOffset = Schema.GetOffset(0xBC2B1F5BAAFD0999);
-            return ref _Handle.AsRef<bool>(_RecomputeSmoothNormalsAfterAnimationOffset);
+            return ref _Handle.AsRef<bool>(_RecomputeSmoothNormalsAfterAnimationOffset.Value);
         }
     }
-    private static nint _ComputeDynamicMeshTensionAfterAnimationOffset = -1;
+    internal static readonly LazySchema _ComputeDynamicMeshTensionAfterAnimationOffset = new(0xBC2B1F5BDC02C4E8);
 
     public ref bool ComputeDynamicMeshTensionAfterAnimation
     {
         get
         {
-            if (_ComputeDynamicMeshTensionAfterAnimationOffset == -1) _ComputeDynamicMeshTensionAfterAnimationOffset = Schema.GetOffset(0xBC2B1F5BDC02C4E8);
-            return ref _Handle.AsRef<bool>(_ComputeDynamicMeshTensionAfterAnimationOffset);
+            return ref _Handle.AsRef<bool>(_ComputeDynamicMeshTensionAfterAnimationOffset.Value);
         }
     }
-    private static nint _SmoothNormalsAcrossUvSeamsOffset = -1;
+    internal static readonly LazySchema _SmoothNormalsAcrossUvSeamsOffset = new(0xBC2B1F5B6719D8D2);
 
     public ref bool SmoothNormalsAcrossUvSeams
     {
         get
         {
-            if (_SmoothNormalsAcrossUvSeamsOffset == -1) _SmoothNormalsAcrossUvSeamsOffset = Schema.GetOffset(0xBC2B1F5B6719D8D2);
-            return ref _Handle.AsRef<bool>(_SmoothNormalsAcrossUvSeamsOffset);
+            return ref _Handle.AsRef<bool>(_SmoothNormalsAcrossUvSeamsOffset.Value);
         }
     }
-    private static nint _EnableEyeBulgeDeformationOffset = -1;
+    internal static readonly LazySchema _EnableEyeBulgeDeformationOffset = new(0xBC2B1F5B9F75C2EC);
 
     public ref bool EnableEyeBulgeDeformation
     {
         get
         {
-            if (_EnableEyeBulgeDeformationOffset == -1) _EnableEyeBulgeDeformationOffset = Schema.GetOffset(0xBC2B1F5B9F75C2EC);
-            return ref _Handle.AsRef<bool>(_EnableEyeBulgeDeformationOffset);
+            return ref _Handle.AsRef<bool>(_EnableEyeBulgeDeformationOffset.Value);
         }
     }
 

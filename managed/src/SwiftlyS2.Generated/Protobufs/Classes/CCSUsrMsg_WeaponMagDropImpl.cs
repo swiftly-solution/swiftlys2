@@ -13,9 +13,9 @@ internal class CCSUsrMsg_WeaponMagDropImpl : NetMessage<CCSUsrMsg_WeaponMagDrop>
     }
 
     public int Entidx
-    { get => Accessor.GetInt32("entidx"); set => Accessor.SetInt32("entidx", value); }
+    { get => Accessor.GetInt32(1 /* entidx */); set => Accessor.SetInt32(1 /* entidx */, value); }
     public int SecondaryData
-    { get => Accessor.GetInt32("secondary_data"); set => Accessor.SetInt32("secondary_data", value); }
+    { get => Accessor.GetInt32(2 /* secondary_data */); set => Accessor.SetInt32(2 /* secondary_data */, value); }
     public bool ServerEvent
-    { get => Accessor.GetBool("server_event"); set => Accessor.SetBool("server_event", value); }
-}
+    { get => Accessor.GetBool(3 /* server_event */); set => Accessor.SetBool(3 /* server_event */, value); }
+}

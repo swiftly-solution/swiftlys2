@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,129 +17,116 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
 {
     public CFuncLadderImpl(nint handle) : base(handle) { }
 
-    private static nint _LadderDirOffset = -1;
+    internal static readonly LazySchema _LadderDirOffset = new(0xD85E0238BEE3D218);
 
     public ref Vector LadderDir
     {
         get
         {
-            if (_LadderDirOffset == -1) _LadderDirOffset = Schema.GetOffset(0xD85E0238BEE3D218);
-            return ref _Handle.AsRef<Vector>(_LadderDirOffset);
+            return ref _Handle.AsRef<Vector>(_LadderDirOffset.Value);
         }
     }
-    private static nint _DismountsOffset = -1;
+    internal static readonly LazySchema _DismountsOffset = new(0xD85E0238E1BF2F19);
 
     public ref CUtlVector<CHandle<CInfoLadderDismount>> Dismounts
     {
         get
         {
-            if (_DismountsOffset == -1) _DismountsOffset = Schema.GetOffset(0xD85E0238E1BF2F19);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CInfoLadderDismount>>>(_DismountsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CInfoLadderDismount>>>(_DismountsOffset.Value);
         }
     }
-    private static nint _LocalTopOffset = -1;
+    internal static readonly LazySchema _LocalTopOffset = new(0xD85E0238A709E4E3);
 
     public ref Vector LocalTop
     {
         get
         {
-            if (_LocalTopOffset == -1) _LocalTopOffset = Schema.GetOffset(0xD85E0238A709E4E3);
-            return ref _Handle.AsRef<Vector>(_LocalTopOffset);
+            return ref _Handle.AsRef<Vector>(_LocalTopOffset.Value);
         }
     }
-    private static nint _PlayerMountPositionTopOffset = -1;
+    internal static readonly LazySchema _PlayerMountPositionTopOffset = new(0xD85E02383DC07685);
 
     public ref Vector PlayerMountPositionTop
     {
         get
         {
-            if (_PlayerMountPositionTopOffset == -1) _PlayerMountPositionTopOffset = Schema.GetOffset(0xD85E02383DC07685);
-            return ref _Handle.AsRef<Vector>(_PlayerMountPositionTopOffset);
+            return ref _Handle.AsRef<Vector>(_PlayerMountPositionTopOffset.Value);
         }
     }
-    private static nint _PlayerMountPositionBottomOffset = -1;
+    internal static readonly LazySchema _PlayerMountPositionBottomOffset = new(0xD85E02387AC961B1);
 
     public ref Vector PlayerMountPositionBottom
     {
         get
         {
-            if (_PlayerMountPositionBottomOffset == -1) _PlayerMountPositionBottomOffset = Schema.GetOffset(0xD85E02387AC961B1);
-            return ref _Handle.AsRef<Vector>(_PlayerMountPositionBottomOffset);
+            return ref _Handle.AsRef<Vector>(_PlayerMountPositionBottomOffset.Value);
         }
     }
-    private static nint _AutoRideSpeedOffset = -1;
+    internal static readonly LazySchema _AutoRideSpeedOffset = new(0xD85E0238B5C8CE19);
 
     public ref float AutoRideSpeed
     {
         get
         {
-            if (_AutoRideSpeedOffset == -1) _AutoRideSpeedOffset = Schema.GetOffset(0xD85E0238B5C8CE19);
-            return ref _Handle.AsRef<float>(_AutoRideSpeedOffset);
+            return ref _Handle.AsRef<float>(_AutoRideSpeedOffset.Value);
         }
     }
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0xD85E02383A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xD85E02383A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _FakeLadderOffset = -1;
+    internal static readonly LazySchema _FakeLadderOffset = new(0xD85E023887708598);
 
     public ref bool FakeLadder
     {
         get
         {
-            if (_FakeLadderOffset == -1) _FakeLadderOffset = Schema.GetOffset(0xD85E023887708598);
-            return ref _Handle.AsRef<bool>(_FakeLadderOffset);
+            return ref _Handle.AsRef<bool>(_FakeLadderOffset.Value);
         }
     }
-    private static nint _HasSlackOffset = -1;
+    internal static readonly LazySchema _HasSlackOffset = new(0xD85E02381745DB1D);
 
     public ref bool HasSlack
     {
         get
         {
-            if (_HasSlackOffset == -1) _HasSlackOffset = Schema.GetOffset(0xD85E02381745DB1D);
-            return ref _Handle.AsRef<bool>(_HasSlackOffset);
+            return ref _Handle.AsRef<bool>(_HasSlackOffset.Value);
         }
     }
-    private static nint _SurfacePropNameOffset = -1;
+    internal static readonly LazySchema _SurfacePropNameOffset = new(0xD85E0238749EACC6);
 
     public string SurfacePropName
     {
         get
         {
-            if (_SurfacePropNameOffset == -1) _SurfacePropNameOffset = Schema.GetOffset(0xD85E0238749EACC6);
-            return Schema.GetString(_Handle.Read<nint>(_SurfacePropNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SurfacePropNameOffset.Value));
         }
         set
         {
-            if (_SurfacePropNameOffset == -1) _SurfacePropNameOffset = Schema.GetOffset(0xD85E0238749EACC6);
-            Schema.SetString(_Handle, _SurfacePropNameOffset, value);
+            Schema.SetString(_Handle, _SurfacePropNameOffset.Value, value);
         }
     }
-    private static nint _OnPlayerGotOnLadderOffset = -1;
+    internal static readonly LazySchema _OnPlayerGotOnLadderOffset = new(0xD85E02381B2BA3FC);
 
     public ref CEntityIOOutput OnPlayerGotOnLadder
     {
         get
         {
-            if (_OnPlayerGotOnLadderOffset == -1) _OnPlayerGotOnLadderOffset = Schema.GetOffset(0xD85E02381B2BA3FC);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerGotOnLadderOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerGotOnLadderOffset.Value);
         }
     }
-    private static nint _OnPlayerGotOffLadderOffset = -1;
+    internal static readonly LazySchema _OnPlayerGotOffLadderOffset = new(0xD85E02388AD8997A);
 
     public ref CEntityIOOutput OnPlayerGotOffLadder
     {
         get
         {
-            if (_OnPlayerGotOffLadderOffset == -1) _OnPlayerGotOffLadderOffset = Schema.GetOffset(0xD85E02388AD8997A);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerGotOffLadderOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerGotOffLadderOffset.Value);
         }
     }
 

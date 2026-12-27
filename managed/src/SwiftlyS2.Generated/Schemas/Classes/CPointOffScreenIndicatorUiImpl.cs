@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,45 +17,41 @@ internal partial class CPointOffScreenIndicatorUiImpl : C_PointClientUIWorldPane
 {
     public CPointOffScreenIndicatorUiImpl(nint handle) : base(handle) { }
 
-    private static nint _BeenEnabledOffset = -1;
+    internal static readonly LazySchema _BeenEnabledOffset = new(0x25A993307631D6F8);
 
     public ref bool BeenEnabled
     {
         get
         {
-            if (_BeenEnabledOffset == -1) _BeenEnabledOffset = Schema.GetOffset(0x25A993307631D6F8);
-            return ref _Handle.AsRef<bool>(_BeenEnabledOffset);
+            return ref _Handle.AsRef<bool>(_BeenEnabledOffset.Value);
         }
     }
-    private static nint _HideOffset = -1;
+    internal static readonly LazySchema _HideOffset = new(0x25A993302D926E0D);
 
     public ref bool Hide
     {
         get
         {
-            if (_HideOffset == -1) _HideOffset = Schema.GetOffset(0x25A993302D926E0D);
-            return ref _Handle.AsRef<bool>(_HideOffset);
+            return ref _Handle.AsRef<bool>(_HideOffset.Value);
         }
     }
-    private static nint _SeenTargetTimeOffset = -1;
+    internal static readonly LazySchema _SeenTargetTimeOffset = new(0x25A99330DCFFF61C);
 
     public ref float SeenTargetTime
     {
         get
         {
-            if (_SeenTargetTimeOffset == -1) _SeenTargetTimeOffset = Schema.GetOffset(0x25A99330DCFFF61C);
-            return ref _Handle.AsRef<float>(_SeenTargetTimeOffset);
+            return ref _Handle.AsRef<float>(_SeenTargetTimeOffset.Value);
         }
     }
-    private static nint _TargetPanelOffset = -1;
+    internal static readonly LazySchema _TargetPanelOffset = new(0x25A99330678AAF10);
     private C_PointClientUIWorldPanelImpl? _TargetPanelInstance;
 
     public C_PointClientUIWorldPanel? TargetPanel
     {
         get
         {
-            if (_TargetPanelOffset == -1) _TargetPanelOffset = Schema.GetOffset(0x25A99330678AAF10);
-            var ptr = _Handle.Read<nint>(_TargetPanelOffset);
+            var ptr = _Handle.Read<nint>(_TargetPanelOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _TargetPanelInstance ??= new C_PointClientUIWorldPanelImpl(0);
             instance.DangerousSetHandle(ptr);

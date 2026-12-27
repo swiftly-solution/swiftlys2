@@ -13,9 +13,9 @@ internal class CCSUsrMsg_EndOfMatchAllPlayersData_AccoladeImpl : TypedProtobuf<C
     }
 
     public int Eaccolade
-    { get => Accessor.GetInt32("eaccolade"); set => Accessor.SetInt32("eaccolade", value); }
+    { get => Accessor.GetInt32(1 /* eaccolade */); set => Accessor.SetInt32(1 /* eaccolade */, value); }
     public float Value
-    { get => Accessor.GetFloat("value"); set => Accessor.SetFloat("value", value); }
+    { get => Accessor.GetFloat(2 /* value */); set => Accessor.SetFloat(2 /* value */, value); }
     public int Position
-    { get => Accessor.GetInt32("position"); set => Accessor.SetInt32("position", value); }
-}
+    { get => Accessor.GetInt32(3 /* position */); set => Accessor.SetInt32(3 /* position */, value); }
+}

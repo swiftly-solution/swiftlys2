@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncMoveLinearNavObstacleThink()
     {
-        CFuncMoveLinearNavObstacleThinkHookGuid = CFuncMoveLinearNavObstacleThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearNavObstacleThinkPipeline(a1, () => next()(a1)));
+        CFuncMoveLinearNavObstacleThinkHookGuid = CFuncMoveLinearNavObstacleThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearNavObstacleThinkPipeline(a1, next));
         return CFuncMoveLinearNavObstacleThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncMoveLinearNavObstacleThinkPipeline(nint a1, Action callOriginal)
+    private static void CFuncMoveLinearNavObstacleThinkPipeline(nint a1, Func<CFuncMoveLinearNavObstacleThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CFuncMoveLinear>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CFuncMoveLinear ?? Helper.AsSchema<CFuncMoveLinear>(a1);
 
             var preCtx = new CFuncMoveLinearNavObstacleThinkPreContext { SchemaObject = schemaObject };
             InvokeCFuncMoveLinearNavObstacleThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncMoveLinearNavObstacleThinkPostContext { SchemaObject = schemaObject };
             InvokeCFuncMoveLinearNavObstacleThinkPost(ref postCtx);

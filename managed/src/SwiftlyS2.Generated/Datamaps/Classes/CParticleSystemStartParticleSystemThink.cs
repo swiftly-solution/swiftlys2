@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCParticleSystemStartParticleSystemThink()
     {
-        CParticleSystemStartParticleSystemThinkHookGuid = CParticleSystemStartParticleSystemThinkGetUnmanagedFunction().AddHook(next => (a1) => CParticleSystemStartParticleSystemThinkPipeline(a1, () => next()(a1)));
+        CParticleSystemStartParticleSystemThinkHookGuid = CParticleSystemStartParticleSystemThinkGetUnmanagedFunction().AddHook(next => (a1) => CParticleSystemStartParticleSystemThinkPipeline(a1, next));
         return CParticleSystemStartParticleSystemThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CParticleSystemStartParticleSystemThinkPipeline(nint a1, Action callOriginal)
+    private static void CParticleSystemStartParticleSystemThinkPipeline(nint a1, Func<CParticleSystemStartParticleSystemThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CParticleSystem>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CParticleSystem ?? Helper.AsSchema<CParticleSystem>(a1);
 
             var preCtx = new CParticleSystemStartParticleSystemThinkPreContext { SchemaObject = schemaObject };
             InvokeCParticleSystemStartParticleSystemThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CParticleSystemStartParticleSystemThinkPostContext { SchemaObject = schemaObject };
             InvokeCParticleSystemStartParticleSystemThinkPost(ref postCtx);

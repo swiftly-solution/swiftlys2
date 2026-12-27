@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_BaseDoorImpl : C_BaseToggleImpl, C_BaseDoor
 {
     public C_BaseDoorImpl(nint handle) : base(handle) { }
 
-    private static nint _IsUsableOffset = -1;
+    internal static readonly LazySchema _IsUsableOffset = new(0xCD52DD699E20219);
 
     public ref bool IsUsable
     {
         get
         {
-            if (_IsUsableOffset == -1) _IsUsableOffset = Schema.GetOffset(0xCD52DD699E20219);
-            return ref _Handle.AsRef<bool>(_IsUsableOffset);
+            return ref _Handle.AsRef<bool>(_IsUsableOffset.Value);
         }
     }
 

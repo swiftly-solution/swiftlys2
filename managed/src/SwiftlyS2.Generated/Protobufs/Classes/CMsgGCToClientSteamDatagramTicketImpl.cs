@@ -13,5 +13,5 @@ internal class CMsgGCToClientSteamDatagramTicketImpl : TypedProtobuf<CMsgGCToCli
     }
 
     public byte[] SerializedTicket
-    { get => Accessor.GetBytes("serialized_ticket"); set => Accessor.SetBytes("serialized_ticket", value); }
-}
+    { get => Accessor.GetBytes(16 /* serialized_ticket */); set => Accessor.SetBytes(16 /* serialized_ticket */, value); }
+}

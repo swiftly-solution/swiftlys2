@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,109 +17,98 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
 {
     public CPathTrackImpl(nint handle) : base(handle) { }
 
-    private static nint _PnextOffset = -1;
+    internal static readonly LazySchema _PnextOffset = new(0xF86750E8B008D5EE);
 
     public ref CHandle<CPathTrack> Pnext
     {
         get
         {
-            if (_PnextOffset == -1) _PnextOffset = Schema.GetOffset(0xF86750E8B008D5EE);
-            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PnextOffset);
+            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PnextOffset.Value);
         }
     }
-    private static nint _PpreviousOffset = -1;
+    internal static readonly LazySchema _PpreviousOffset = new(0xF86750E8BD38AFD2);
 
     public ref CHandle<CPathTrack> Pprevious
     {
         get
         {
-            if (_PpreviousOffset == -1) _PpreviousOffset = Schema.GetOffset(0xF86750E8BD38AFD2);
-            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PpreviousOffset);
+            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PpreviousOffset.Value);
         }
     }
-    private static nint _PaltpathOffset = -1;
+    internal static readonly LazySchema _PaltpathOffset = new(0xF86750E868D10551);
 
     public ref CHandle<CPathTrack> Paltpath
     {
         get
         {
-            if (_PaltpathOffset == -1) _PaltpathOffset = Schema.GetOffset(0xF86750E868D10551);
-            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PaltpathOffset);
+            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PaltpathOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    internal static readonly LazySchema _SpeedOffset = new(0xF86750E8C631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0xF86750E8C631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    internal static readonly LazySchema _RadiusOffset = new(0xF86750E85ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xF86750E85ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _LengthOffset = -1;
+    internal static readonly LazySchema _LengthOffset = new(0xF86750E83AFED1B5);
 
     public ref float Length
     {
         get
         {
-            if (_LengthOffset == -1) _LengthOffset = Schema.GetOffset(0xF86750E83AFED1B5);
-            return ref _Handle.AsRef<float>(_LengthOffset);
+            return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static nint _AltNameOffset = -1;
+    internal static readonly LazySchema _AltNameOffset = new(0xF86750E8501CA457);
 
     public string AltName
     {
         get
         {
-            if (_AltNameOffset == -1) _AltNameOffset = Schema.GetOffset(0xF86750E8501CA457);
-            return Schema.GetString(_Handle.Read<nint>(_AltNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_AltNameOffset.Value));
         }
         set
         {
-            if (_AltNameOffset == -1) _AltNameOffset = Schema.GetOffset(0xF86750E8501CA457);
-            Schema.SetString(_Handle, _AltNameOffset, value);
+            Schema.SetString(_Handle, _AltNameOffset.Value, value);
         }
     }
-    private static nint _IterValOffset = -1;
+    internal static readonly LazySchema _IterValOffset = new(0xF86750E808061552);
 
     public ref int IterVal
     {
         get
         {
-            if (_IterValOffset == -1) _IterValOffset = Schema.GetOffset(0xF86750E808061552);
-            return ref _Handle.AsRef<int>(_IterValOffset);
+            return ref _Handle.AsRef<int>(_IterValOffset.Value);
         }
     }
-    private static nint _OrientationTypeOffset = -1;
+    internal static readonly LazySchema _OrientationTypeOffset = new(0xF86750E8468ECE0A);
 
     public ref TrackOrientationType_t OrientationType
     {
         get
         {
-            if (_OrientationTypeOffset == -1) _OrientationTypeOffset = Schema.GetOffset(0xF86750E8468ECE0A);
-            return ref _Handle.AsRef<TrackOrientationType_t>(_OrientationTypeOffset);
+            return ref _Handle.AsRef<TrackOrientationType_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static nint _OnPassOffset = -1;
+    internal static readonly LazySchema _OnPassOffset = new(0xF86750E89B527249);
 
     public ref CEntityIOOutput OnPass
     {
         get
         {
-            if (_OnPassOffset == -1) _OnPassOffset = Schema.GetOffset(0xF86750E89B527249);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPassOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPassOffset.Value);
         }
     }
 

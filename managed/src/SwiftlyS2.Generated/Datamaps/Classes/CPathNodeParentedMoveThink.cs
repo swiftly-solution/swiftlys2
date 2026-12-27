@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPathNodeParentedMoveThink()
     {
-        CPathNodeParentedMoveThinkHookGuid = CPathNodeParentedMoveThinkGetUnmanagedFunction().AddHook(next => (a1) => CPathNodeParentedMoveThinkPipeline(a1, () => next()(a1)));
+        CPathNodeParentedMoveThinkHookGuid = CPathNodeParentedMoveThinkGetUnmanagedFunction().AddHook(next => (a1) => CPathNodeParentedMoveThinkPipeline(a1, next));
         return CPathNodeParentedMoveThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPathNodeParentedMoveThinkPipeline(nint a1, Action callOriginal)
+    private static void CPathNodeParentedMoveThinkPipeline(nint a1, Func<CPathNodeParentedMoveThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CPathNode>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CPathNode ?? Helper.AsSchema<CPathNode>(a1);
 
             var preCtx = new CPathNodeParentedMoveThinkPreContext { SchemaObject = schemaObject };
             InvokeCPathNodeParentedMoveThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPathNodeParentedMoveThinkPostContext { SchemaObject = schemaObject };
             InvokeCPathNodeParentedMoveThinkPost(ref postCtx);

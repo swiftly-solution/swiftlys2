@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_tImpl
 {
     public AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DescriptionOffset = -1;
+    internal static readonly LazySchema _DescriptionOffset = new(0x6C81D7B0346F3B69);
 
     public string Description
     {
         get
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0x6C81D7B0346F3B69);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset.Value));
         }
         set
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0x6C81D7B0346F3B69);
-            Schema.SetCUtlString(_Handle, _DescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static nint _LocationOffset = -1;
+    internal static readonly LazySchema _LocationOffset = new(0x6C81D7B00BF5A9A6);
 
     public ref Vector Location
     {
         get
         {
-            if (_LocationOffset == -1) _LocationOffset = Schema.GetOffset(0x6C81D7B00BF5A9A6);
-            return ref _Handle.AsRef<Vector>(_LocationOffset);
+            return ref _Handle.AsRef<Vector>(_LocationOffset.Value);
         }
     }
 

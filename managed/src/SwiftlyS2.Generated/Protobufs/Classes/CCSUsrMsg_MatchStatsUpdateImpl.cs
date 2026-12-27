@@ -13,5 +13,5 @@ internal class CCSUsrMsg_MatchStatsUpdateImpl : NetMessage<CCSUsrMsg_MatchStatsU
     }
 
     public string Update
-    { get => Accessor.GetString("update"); set => Accessor.SetString("update", value); }
-}
+    { get => Accessor.GetString(1 /* update */); set => Accessor.SetString(1 /* update */, value); }
+}

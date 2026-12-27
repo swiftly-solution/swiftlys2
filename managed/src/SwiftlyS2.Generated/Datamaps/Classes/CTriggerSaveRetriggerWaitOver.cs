@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerSaveRetriggerWaitOver()
     {
-        CTriggerSaveRetriggerWaitOverHookGuid = CTriggerSaveRetriggerWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSaveRetriggerWaitOverPipeline(a1, () => next()(a1)));
+        CTriggerSaveRetriggerWaitOverHookGuid = CTriggerSaveRetriggerWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSaveRetriggerWaitOverPipeline(a1, next));
         return CTriggerSaveRetriggerWaitOverHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerSaveRetriggerWaitOverPipeline(nint a1, Action callOriginal)
+    private static void CTriggerSaveRetriggerWaitOverPipeline(nint a1, Func<CTriggerSaveRetriggerWaitOverDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerSave>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerSave ?? Helper.AsSchema<CTriggerSave>(a1);
 
             var preCtx = new CTriggerSaveRetriggerWaitOverPreContext { SchemaObject = schemaObject };
             InvokeCTriggerSaveRetriggerWaitOverPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerSaveRetriggerWaitOverPostContext { SchemaObject = schemaObject };
             InvokeCTriggerSaveRetriggerWaitOverPost(ref postCtx);

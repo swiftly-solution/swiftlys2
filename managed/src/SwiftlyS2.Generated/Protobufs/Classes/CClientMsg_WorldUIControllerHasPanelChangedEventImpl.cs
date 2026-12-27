@@ -13,9 +13,9 @@ internal class CClientMsg_WorldUIControllerHasPanelChangedEventImpl : TypedProto
     }
 
     public bool HasPanel
-    { get => Accessor.GetBool("has_panel"); set => Accessor.SetBool("has_panel", value); }
+    { get => Accessor.GetBool(1 /* has_panel */); set => Accessor.SetBool(1 /* has_panel */, value); }
     public uint ClientEhandle
-    { get => Accessor.GetUInt32("client_ehandle"); set => Accessor.SetUInt32("client_ehandle", value); }
+    { get => Accessor.GetUInt32(2 /* client_ehandle */); set => Accessor.SetUInt32(2 /* client_ehandle */, value); }
     public uint LiteralHandType
-    { get => Accessor.GetUInt32("literal_hand_type"); set => Accessor.SetUInt32("literal_hand_type", value); }
-}
+    { get => Accessor.GetUInt32(3 /* literal_hand_type */); set => Accessor.SetUInt32(3 /* literal_hand_type */, value); }
+}

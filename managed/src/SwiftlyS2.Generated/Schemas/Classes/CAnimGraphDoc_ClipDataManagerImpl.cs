@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CAnimGraphDoc_ClipDataManagerImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_ClipDataManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _ItemTableOffset = -1;
+    internal static readonly LazySchema _ItemTableOffset = new(0x1D1AD10BF56C2B3A);
     private SchemaUntypedField? _ItemTableInstance;
 
     public SchemaUntypedField ItemTable
     {
         get
         {
-            if (_ItemTableOffset == -1) _ItemTableOffset = Schema.GetOffset(0x1D1AD10BF56C2B3A);
             var instance = _ItemTableInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ItemTableOffset);
+            instance.DangerousSetHandle(_Handle + _ItemTableOffset.Value);
             return instance;
         }
     }

@@ -13,9 +13,9 @@ internal class CMsgGCToGCRequestPassportItemGrantImpl : TypedProtobuf<CMsgGCToGC
     }
 
     public ulong SteamId
-    { get => Accessor.GetUInt64("steam_id"); set => Accessor.SetUInt64("steam_id", value); }
+    { get => Accessor.GetUInt64(1 /* steam_id */); set => Accessor.SetUInt64(1 /* steam_id */, value); }
     public uint LeagueId
-    { get => Accessor.GetUInt32("league_id"); set => Accessor.SetUInt32("league_id", value); }
+    { get => Accessor.GetUInt32(2 /* league_id */); set => Accessor.SetUInt32(2 /* league_id */, value); }
     public int RewardFlag
-    { get => Accessor.GetInt32("reward_flag"); set => Accessor.SetInt32("reward_flag", value); }
-}
+    { get => Accessor.GetInt32(3 /* reward_flag */); set => Accessor.SetInt32(3 /* reward_flag */, value); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CNoiseStreamDataImpl : SchemaClass, CNoiseStreamData
 {
     public CNoiseStreamDataImpl(nint handle) : base(handle) { }
 
-    private static nint _StreamOffset = -1;
+    internal static readonly LazySchema _StreamOffset = new(0x2E16C92CCE1025E5);
     private NoiseStreamDef_tImpl? _StreamInstance;
 
     public NoiseStreamDef_t Stream
     {
         get
         {
-            if (_StreamOffset == -1) _StreamOffset = Schema.GetOffset(0x2E16C92CCE1025E5);
             var instance = _StreamInstance ??= new NoiseStreamDef_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StreamOffset);
+            instance.DangerousSetHandle(_Handle + _StreamOffset.Value);
             return instance;
         }
     }

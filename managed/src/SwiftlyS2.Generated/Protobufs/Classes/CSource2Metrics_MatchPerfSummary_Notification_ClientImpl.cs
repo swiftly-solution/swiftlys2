@@ -13,17 +13,17 @@ internal class CSource2Metrics_MatchPerfSummary_Notification_ClientImpl : TypedP
     }
 
     public CMsgSource2SystemSpecs SystemSpecs
-    { get => new CMsgSource2SystemSpecsImpl(NativeNetMessages.GetNestedMessage(Address, "system_specs"), false); }
+    { get => new CMsgSource2SystemSpecsImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* system_specs */), false); }
     public CMsgSource2VProfLiteReport Profile
-    { get => new CMsgSource2VProfLiteReportImpl(NativeNetMessages.GetNestedMessage(Address, "profile"), false); }
+    { get => new CMsgSource2VProfLiteReportImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* profile */), false); }
     public uint BuildId
-    { get => Accessor.GetUInt32("build_id"); set => Accessor.SetUInt32("build_id", value); }
+    { get => Accessor.GetUInt32(3 /* build_id */); set => Accessor.SetUInt32(3 /* build_id */, value); }
     public CMsgSource2NetworkFlowQuality DownstreamFlow
-    { get => new CMsgSource2NetworkFlowQualityImpl(NativeNetMessages.GetNestedMessage(Address, "downstream_flow"), false); }
+    { get => new CMsgSource2NetworkFlowQualityImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* downstream_flow */), false); }
     public CMsgSource2NetworkFlowQuality UpstreamFlow
-    { get => new CMsgSource2NetworkFlowQualityImpl(NativeNetMessages.GetNestedMessage(Address, "upstream_flow"), false); }
+    { get => new CMsgSource2NetworkFlowQualityImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* upstream_flow */), false); }
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(10 /* steamid */); set => Accessor.SetUInt64(10 /* steamid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample> PerfSamples
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample>(Accessor, "perf_samples"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample>(Accessor, 11 /* perf_samples */); }
+}

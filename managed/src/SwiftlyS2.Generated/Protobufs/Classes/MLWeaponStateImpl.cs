@@ -13,19 +13,19 @@ internal class MLWeaponStateImpl : TypedProtobuf<MLWeaponState>, MLWeaponState
     }
 
     public int Index
-    { get => Accessor.GetInt32("index"); set => Accessor.SetInt32("index", value); }
+    { get => Accessor.GetInt32(1 /* index */); set => Accessor.SetInt32(1 /* index */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
     public EWeaponType Type
-    { get => (EWeaponType)Accessor.GetInt32("type"); set => Accessor.SetInt32("type", (int)value); }
+    { get => (EWeaponType)Accessor.GetInt32(3 /* type */); set => Accessor.SetInt32(3 /* type */, (int)value); }
     public int AmmoClip
-    { get => Accessor.GetInt32("ammo_clip"); set => Accessor.SetInt32("ammo_clip", value); }
+    { get => Accessor.GetInt32(4 /* ammo_clip */); set => Accessor.SetInt32(4 /* ammo_clip */, value); }
     public int AmmoClipMax
-    { get => Accessor.GetInt32("ammo_clip_max"); set => Accessor.SetInt32("ammo_clip_max", value); }
+    { get => Accessor.GetInt32(5 /* ammo_clip_max */); set => Accessor.SetInt32(5 /* ammo_clip_max */, value); }
     public int AmmoReserve
-    { get => Accessor.GetInt32("ammo_reserve"); set => Accessor.SetInt32("ammo_reserve", value); }
+    { get => Accessor.GetInt32(6 /* ammo_reserve */); set => Accessor.SetInt32(6 /* ammo_reserve */, value); }
     public string State
-    { get => Accessor.GetString("state"); set => Accessor.SetString("state", value); }
+    { get => Accessor.GetString(7 /* state */); set => Accessor.SetString(7 /* state */, value); }
     public float RecoilIndex
-    { get => Accessor.GetFloat("recoil_index"); set => Accessor.SetFloat("recoil_index", value); }
-}
+    { get => Accessor.GetFloat(8 /* recoil_index */); set => Accessor.SetFloat(8 /* recoil_index */, value); }
+}

@@ -13,19 +13,19 @@ internal class CMsgGCCStrike15_v2_PlayerOverwatchCaseUpdateImpl : TypedProtobuf<
     }
 
     public ulong Caseid
-    { get => Accessor.GetUInt64("caseid"); set => Accessor.SetUInt64("caseid", value); }
+    { get => Accessor.GetUInt64(1 /* caseid */); set => Accessor.SetUInt64(1 /* caseid */, value); }
     public uint Suspectid
-    { get => Accessor.GetUInt32("suspectid"); set => Accessor.SetUInt32("suspectid", value); }
+    { get => Accessor.GetUInt32(3 /* suspectid */); set => Accessor.SetUInt32(3 /* suspectid */, value); }
     public uint Fractionid
-    { get => Accessor.GetUInt32("fractionid"); set => Accessor.SetUInt32("fractionid", value); }
+    { get => Accessor.GetUInt32(4 /* fractionid */); set => Accessor.SetUInt32(4 /* fractionid */, value); }
     public uint RptAimbot
-    { get => Accessor.GetUInt32("rpt_aimbot"); set => Accessor.SetUInt32("rpt_aimbot", value); }
+    { get => Accessor.GetUInt32(5 /* rpt_aimbot */); set => Accessor.SetUInt32(5 /* rpt_aimbot */, value); }
     public uint RptWallhack
-    { get => Accessor.GetUInt32("rpt_wallhack"); set => Accessor.SetUInt32("rpt_wallhack", value); }
+    { get => Accessor.GetUInt32(6 /* rpt_wallhack */); set => Accessor.SetUInt32(6 /* rpt_wallhack */, value); }
     public uint RptSpeedhack
-    { get => Accessor.GetUInt32("rpt_speedhack"); set => Accessor.SetUInt32("rpt_speedhack", value); }
+    { get => Accessor.GetUInt32(7 /* rpt_speedhack */); set => Accessor.SetUInt32(7 /* rpt_speedhack */, value); }
     public uint RptTeamharm
-    { get => Accessor.GetUInt32("rpt_teamharm"); set => Accessor.SetUInt32("rpt_teamharm", value); }
+    { get => Accessor.GetUInt32(8 /* rpt_teamharm */); set => Accessor.SetUInt32(8 /* rpt_teamharm */, value); }
     public uint Reason
-    { get => Accessor.GetUInt32("reason"); set => Accessor.SetUInt32("reason", value); }
-}
+    { get => Accessor.GetUInt32(9 /* reason */); set => Accessor.SetUInt32(9 /* reason */, value); }
+}

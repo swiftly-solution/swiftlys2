@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CTriggerRemoveImpl : CBaseTriggerImpl, CTriggerRemove
 {
     public CTriggerRemoveImpl(nint handle) : base(handle) { }
 
-    private static nint _OnRemoveOffset = -1;
+    internal static readonly LazySchema _OnRemoveOffset = new(0x97A9D4D67DC268F8);
 
     public ref CEntityIOOutput OnRemove
     {
         get
         {
-            if (_OnRemoveOffset == -1) _OnRemoveOffset = Schema.GetOffset(0x97A9D4D67DC268F8);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnRemoveOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnRemoveOffset.Value);
         }
     }
 

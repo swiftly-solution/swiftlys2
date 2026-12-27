@@ -13,11 +13,11 @@ internal class CMsgGCStorePurchaseInitImpl : TypedProtobuf<CMsgGCStorePurchaseIn
     }
 
     public string Country
-    { get => Accessor.GetString("country"); set => Accessor.SetString("country", value); }
+    { get => Accessor.GetString(1 /* country */); set => Accessor.SetString(1 /* country */, value); }
     public int Language
-    { get => Accessor.GetInt32("language"); set => Accessor.SetInt32("language", value); }
+    { get => Accessor.GetInt32(2 /* language */); set => Accessor.SetInt32(2 /* language */, value); }
     public int Currency
-    { get => Accessor.GetInt32("currency"); set => Accessor.SetInt32("currency", value); }
+    { get => Accessor.GetInt32(3 /* currency */); set => Accessor.SetInt32(3 /* currency */, value); }
     public IProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem> LineItems
-    { get => new ProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem>(Accessor, "line_items"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem>(Accessor, 4 /* line_items */); }
+}

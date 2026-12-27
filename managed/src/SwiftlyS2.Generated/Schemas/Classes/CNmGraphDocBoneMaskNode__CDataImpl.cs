@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocBoneMaskNode__CDataImpl : CNmGraphDocVariation
 {
     public CNmGraphDocBoneMaskNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _OverrideMaskIDOffset = -1;
+    internal static readonly LazySchema _OverrideMaskIDOffset = new(0xC59F38A476E16D74);
 
     public ref CGlobalSymbol OverrideMaskID
     {
         get
         {
-            if (_OverrideMaskIDOffset == -1) _OverrideMaskIDOffset = Schema.GetOffset(0xC59F38A476E16D74);
-            return ref _Handle.AsRef<CGlobalSymbol>(_OverrideMaskIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_OverrideMaskIDOffset.Value);
         }
     }
 

@@ -13,11 +13,11 @@ internal class CSVCMsg_SendTableImpl : TypedProtobuf<CSVCMsg_SendTable>, CSVCMsg
     }
 
     public bool IsEnd
-    { get => Accessor.GetBool("is_end"); set => Accessor.SetBool("is_end", value); }
+    { get => Accessor.GetBool(1 /* is_end */); set => Accessor.SetBool(1 /* is_end */, value); }
     public string NetTableName
-    { get => Accessor.GetString("net_table_name"); set => Accessor.SetString("net_table_name", value); }
+    { get => Accessor.GetString(2 /* net_table_name */); set => Accessor.SetString(2 /* net_table_name */, value); }
     public bool NeedsDecoder
-    { get => Accessor.GetBool("needs_decoder"); set => Accessor.SetBool("needs_decoder", value); }
+    { get => Accessor.GetBool(3 /* needs_decoder */); set => Accessor.SetBool(3 /* needs_decoder */, value); }
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_SendTable_sendprop_t> Props
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_SendTable_sendprop_t>(Accessor, "props"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_SendTable_sendprop_t>(Accessor, 4 /* props */); }
+}

@@ -20,5 +20,5 @@ internal class EventReadGameTitledataImpl : GameEvent<EventReadGameTitledata>, E
 
     // Controller id of user
     public short ControllerId
-    { get => (short)Accessor.GetInt32("controllerId"); set => Accessor.SetInt32("controllerId", value); }
+    { get => (short)Accessor.GetInt32(0x8D916F84u /* controllerId */); set => Accessor.SetInt32(0x8D916F84u /* controllerId */, value); }
 }

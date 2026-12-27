@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,200 +17,181 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
 {
     public CPhysHingeImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundInfoOffset = -1;
+    internal static readonly LazySchema _SoundInfoOffset = new(0xFCB149B185F704E8);
     private ConstraintSoundInfoImpl? _SoundInfoInstance;
 
     public ConstraintSoundInfo SoundInfo
     {
         get
         {
-            if (_SoundInfoOffset == -1) _SoundInfoOffset = Schema.GetOffset(0xFCB149B185F704E8);
             var instance = _SoundInfoInstance ??= new ConstraintSoundInfoImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundInfoOffset);
+            instance.DangerousSetHandle(_Handle + _SoundInfoOffset.Value);
             return instance;
         }
     }
-    private static nint _NotifyMinLimitReachedOffset = -1;
+    internal static readonly LazySchema _NotifyMinLimitReachedOffset = new(0xFCB149B1CD28EA23);
 
     public ref CEntityIOOutput NotifyMinLimitReached
     {
         get
         {
-            if (_NotifyMinLimitReachedOffset == -1) _NotifyMinLimitReachedOffset = Schema.GetOffset(0xFCB149B1CD28EA23);
-            return ref _Handle.AsRef<CEntityIOOutput>(_NotifyMinLimitReachedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_NotifyMinLimitReachedOffset.Value);
         }
     }
-    private static nint _NotifyMaxLimitReachedOffset = -1;
+    internal static readonly LazySchema _NotifyMaxLimitReachedOffset = new(0xFCB149B15B33E6AD);
 
     public ref CEntityIOOutput NotifyMaxLimitReached
     {
         get
         {
-            if (_NotifyMaxLimitReachedOffset == -1) _NotifyMaxLimitReachedOffset = Schema.GetOffset(0xFCB149B15B33E6AD);
-            return ref _Handle.AsRef<CEntityIOOutput>(_NotifyMaxLimitReachedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_NotifyMaxLimitReachedOffset.Value);
         }
     }
-    private static nint _AtMinLimitOffset = -1;
+    internal static readonly LazySchema _AtMinLimitOffset = new(0xFCB149B119CAC3B7);
 
     public ref bool AtMinLimit
     {
         get
         {
-            if (_AtMinLimitOffset == -1) _AtMinLimitOffset = Schema.GetOffset(0xFCB149B119CAC3B7);
-            return ref _Handle.AsRef<bool>(_AtMinLimitOffset);
+            return ref _Handle.AsRef<bool>(_AtMinLimitOffset.Value);
         }
     }
-    private static nint _AtMaxLimitOffset = -1;
+    internal static readonly LazySchema _AtMaxLimitOffset = new(0xFCB149B153E2D225);
 
     public ref bool AtMaxLimit
     {
         get
         {
-            if (_AtMaxLimitOffset == -1) _AtMaxLimitOffset = Schema.GetOffset(0xFCB149B153E2D225);
-            return ref _Handle.AsRef<bool>(_AtMaxLimitOffset);
+            return ref _Handle.AsRef<bool>(_AtMaxLimitOffset.Value);
         }
     }
-    private static nint _HingeOffset = -1;
+    internal static readonly LazySchema _HingeOffset = new(0xFCB149B13923C0AC);
     private constraint_hingeparams_tImpl? _HingeInstance;
 
     public constraint_hingeparams_t Hinge
     {
         get
         {
-            if (_HingeOffset == -1) _HingeOffset = Schema.GetOffset(0xFCB149B13923C0AC);
             var instance = _HingeInstance ??= new constraint_hingeparams_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _HingeOffset);
+            instance.DangerousSetHandle(_Handle + _HingeOffset.Value);
             return instance;
         }
     }
-    private static nint _HingeFrictionOffset = -1;
+    internal static readonly LazySchema _HingeFrictionOffset = new(0xFCB149B11390591E);
 
     public ref float HingeFriction
     {
         get
         {
-            if (_HingeFrictionOffset == -1) _HingeFrictionOffset = Schema.GetOffset(0xFCB149B11390591E);
-            return ref _Handle.AsRef<float>(_HingeFrictionOffset);
+            return ref _Handle.AsRef<float>(_HingeFrictionOffset.Value);
         }
     }
-    private static nint _SystemLoadScaleOffset = -1;
+    internal static readonly LazySchema _SystemLoadScaleOffset = new(0xFCB149B19C24DB62);
 
     public ref float SystemLoadScale
     {
         get
         {
-            if (_SystemLoadScaleOffset == -1) _SystemLoadScaleOffset = Schema.GetOffset(0xFCB149B19C24DB62);
-            return ref _Handle.AsRef<float>(_SystemLoadScaleOffset);
+            return ref _Handle.AsRef<float>(_SystemLoadScaleOffset.Value);
         }
     }
-    private static nint _IsAxisLocalOffset = -1;
+    internal static readonly LazySchema _IsAxisLocalOffset = new(0xFCB149B15A72A0AF);
 
     public ref bool IsAxisLocal
     {
         get
         {
-            if (_IsAxisLocalOffset == -1) _IsAxisLocalOffset = Schema.GetOffset(0xFCB149B15A72A0AF);
-            return ref _Handle.AsRef<bool>(_IsAxisLocalOffset);
+            return ref _Handle.AsRef<bool>(_IsAxisLocalOffset.Value);
         }
     }
-    private static nint _MinRotationOffset = -1;
+    internal static readonly LazySchema _MinRotationOffset = new(0xFCB149B124801DAB);
 
     public ref float MinRotation
     {
         get
         {
-            if (_MinRotationOffset == -1) _MinRotationOffset = Schema.GetOffset(0xFCB149B124801DAB);
-            return ref _Handle.AsRef<float>(_MinRotationOffset);
+            return ref _Handle.AsRef<float>(_MinRotationOffset.Value);
         }
     }
-    private static nint _MaxRotationOffset = -1;
+    internal static readonly LazySchema _MaxRotationOffset = new(0xFCB149B1770EB7E9);
 
     public ref float MaxRotation
     {
         get
         {
-            if (_MaxRotationOffset == -1) _MaxRotationOffset = Schema.GetOffset(0xFCB149B1770EB7E9);
-            return ref _Handle.AsRef<float>(_MaxRotationOffset);
+            return ref _Handle.AsRef<float>(_MaxRotationOffset.Value);
         }
     }
-    private static nint _InitialRotationOffset = -1;
+    internal static readonly LazySchema _InitialRotationOffset = new(0xFCB149B1C9493687);
 
     public ref float InitialRotation
     {
         get
         {
-            if (_InitialRotationOffset == -1) _InitialRotationOffset = Schema.GetOffset(0xFCB149B1C9493687);
-            return ref _Handle.AsRef<float>(_InitialRotationOffset);
+            return ref _Handle.AsRef<float>(_InitialRotationOffset.Value);
         }
     }
-    private static nint _MotorFrequencyOffset = -1;
+    internal static readonly LazySchema _MotorFrequencyOffset = new(0xFCB149B156F7120A);
 
     public ref float MotorFrequency
     {
         get
         {
-            if (_MotorFrequencyOffset == -1) _MotorFrequencyOffset = Schema.GetOffset(0xFCB149B156F7120A);
-            return ref _Handle.AsRef<float>(_MotorFrequencyOffset);
+            return ref _Handle.AsRef<float>(_MotorFrequencyOffset.Value);
         }
     }
-    private static nint _MotorDampingRatioOffset = -1;
+    internal static readonly LazySchema _MotorDampingRatioOffset = new(0xFCB149B1D8669699);
 
     public ref float MotorDampingRatio
     {
         get
         {
-            if (_MotorDampingRatioOffset == -1) _MotorDampingRatioOffset = Schema.GetOffset(0xFCB149B1D8669699);
-            return ref _Handle.AsRef<float>(_MotorDampingRatioOffset);
+            return ref _Handle.AsRef<float>(_MotorDampingRatioOffset.Value);
         }
     }
-    private static nint _AngleSpeedOffset = -1;
+    internal static readonly LazySchema _AngleSpeedOffset = new(0xFCB149B18CA05599);
 
     public ref float AngleSpeed
     {
         get
         {
-            if (_AngleSpeedOffset == -1) _AngleSpeedOffset = Schema.GetOffset(0xFCB149B18CA05599);
-            return ref _Handle.AsRef<float>(_AngleSpeedOffset);
+            return ref _Handle.AsRef<float>(_AngleSpeedOffset.Value);
         }
     }
-    private static nint _AngleSpeedThresholdOffset = -1;
+    internal static readonly LazySchema _AngleSpeedThresholdOffset = new(0xFCB149B141F77A9C);
 
     public ref float AngleSpeedThreshold
     {
         get
         {
-            if (_AngleSpeedThresholdOffset == -1) _AngleSpeedThresholdOffset = Schema.GetOffset(0xFCB149B141F77A9C);
-            return ref _Handle.AsRef<float>(_AngleSpeedThresholdOffset);
+            return ref _Handle.AsRef<float>(_AngleSpeedThresholdOffset.Value);
         }
     }
-    private static nint _LimitsDebugVisRotationOffset = -1;
+    internal static readonly LazySchema _LimitsDebugVisRotationOffset = new(0xFCB149B1EB6B39D2);
 
     public ref float LimitsDebugVisRotation
     {
         get
         {
-            if (_LimitsDebugVisRotationOffset == -1) _LimitsDebugVisRotationOffset = Schema.GetOffset(0xFCB149B1EB6B39D2);
-            return ref _Handle.AsRef<float>(_LimitsDebugVisRotationOffset);
+            return ref _Handle.AsRef<float>(_LimitsDebugVisRotationOffset.Value);
         }
     }
-    private static nint _OnStartMovingOffset = -1;
+    internal static readonly LazySchema _OnStartMovingOffset = new(0xFCB149B1F38945EA);
 
     public ref CEntityIOOutput OnStartMoving
     {
         get
         {
-            if (_OnStartMovingOffset == -1) _OnStartMovingOffset = Schema.GetOffset(0xFCB149B1F38945EA);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartMovingOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartMovingOffset.Value);
         }
     }
-    private static nint _OnStopMovingOffset = -1;
+    internal static readonly LazySchema _OnStopMovingOffset = new(0xFCB149B1D3A538AE);
 
     public ref CEntityIOOutput OnStopMoving
     {
         get
         {
-            if (_OnStopMovingOffset == -1) _OnStopMovingOffset = Schema.GetOffset(0xFCB149B1D3A538AE);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStopMovingOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStopMovingOffset.Value);
         }
     }
 

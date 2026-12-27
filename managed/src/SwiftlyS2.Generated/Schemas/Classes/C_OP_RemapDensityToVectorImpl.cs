@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
 {
     public C_OP_RemapDensityToVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusScaleOffset = -1;
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x81794CB4A7A20159);
 
     public ref float RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x81794CB4A7A20159);
-            return ref _Handle.AsRef<float>(_RadiusScaleOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0x81794CB4E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x81794CB4E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _DensityMinOffset = -1;
+    internal static readonly LazySchema _DensityMinOffset = new(0x81794CB4B4D8467B);
 
     public ref float DensityMin
     {
         get
         {
-            if (_DensityMinOffset == -1) _DensityMinOffset = Schema.GetOffset(0x81794CB4B4D8467B);
-            return ref _Handle.AsRef<float>(_DensityMinOffset);
+            return ref _Handle.AsRef<float>(_DensityMinOffset.Value);
         }
     }
-    private static nint _DensityMaxOffset = -1;
+    internal static readonly LazySchema _DensityMaxOffset = new(0x81794CB4AAC31C05);
 
     public ref float DensityMax
     {
         get
         {
-            if (_DensityMaxOffset == -1) _DensityMaxOffset = Schema.GetOffset(0x81794CB4AAC31C05);
-            return ref _Handle.AsRef<float>(_DensityMaxOffset);
+            return ref _Handle.AsRef<float>(_DensityMaxOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    internal static readonly LazySchema _OutputMinOffset = new(0x81794CB42EFED678);
 
     public ref Vector OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x81794CB42EFED678);
-            return ref _Handle.AsRef<Vector>(_OutputMinOffset);
+            return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    internal static readonly LazySchema _OutputMaxOffset = new(0x81794CB4451280D2);
 
     public ref Vector OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x81794CB4451280D2);
-            return ref _Handle.AsRef<Vector>(_OutputMaxOffset);
+            return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _UseParentDensityOffset = -1;
+    internal static readonly LazySchema _UseParentDensityOffset = new(0x81794CB40FE31F64);
 
     public ref bool UseParentDensity
     {
         get
         {
-            if (_UseParentDensityOffset == -1) _UseParentDensityOffset = Schema.GetOffset(0x81794CB40FE31F64);
-            return ref _Handle.AsRef<bool>(_UseParentDensityOffset);
+            return ref _Handle.AsRef<bool>(_UseParentDensityOffset.Value);
         }
     }
-    private static nint _VoxelGridResolutionOffset = -1;
+    internal static readonly LazySchema _VoxelGridResolutionOffset = new(0x81794CB45AA7D7ED);
 
     public ref int VoxelGridResolution
     {
         get
         {
-            if (_VoxelGridResolutionOffset == -1) _VoxelGridResolutionOffset = Schema.GetOffset(0x81794CB45AA7D7ED);
-            return ref _Handle.AsRef<int>(_VoxelGridResolutionOffset);
+            return ref _Handle.AsRef<int>(_VoxelGridResolutionOffset.Value);
         }
     }
 

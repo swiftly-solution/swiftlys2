@@ -13,29 +13,29 @@ internal class CMsgTEPhysicsPropImpl : NetMessage<CMsgTEPhysicsProp>, CMsgTEPhys
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public Vector Velocity
-    { get => Accessor.GetVector("velocity"); set => Accessor.SetVector("velocity", value); }
+    { get => Accessor.GetVector(2 /* velocity */); set => Accessor.SetVector(2 /* velocity */, value); }
     public QAngle Angles
-    { get => Accessor.GetQAngle("angles"); set => Accessor.SetQAngle("angles", value); }
+    { get => Accessor.GetQAngle(3 /* angles */); set => Accessor.SetQAngle(3 /* angles */, value); }
     public uint Skin
-    { get => Accessor.GetUInt32("skin"); set => Accessor.SetUInt32("skin", value); }
+    { get => Accessor.GetUInt32(4 /* skin */); set => Accessor.SetUInt32(4 /* skin */, value); }
     public uint Flags
-    { get => Accessor.GetUInt32("flags"); set => Accessor.SetUInt32("flags", value); }
+    { get => Accessor.GetUInt32(5 /* flags */); set => Accessor.SetUInt32(5 /* flags */, value); }
     public uint Effects
-    { get => Accessor.GetUInt32("effects"); set => Accessor.SetUInt32("effects", value); }
+    { get => Accessor.GetUInt32(6 /* effects */); set => Accessor.SetUInt32(6 /* effects */, value); }
     public uint Color
-    { get => Accessor.GetUInt32("color"); set => Accessor.SetUInt32("color", value); }
+    { get => Accessor.GetUInt32(7 /* color */); set => Accessor.SetUInt32(7 /* color */, value); }
     public ulong Modelindex
-    { get => Accessor.GetUInt64("modelindex"); set => Accessor.SetUInt64("modelindex", value); }
+    { get => Accessor.GetUInt64(8 /* modelindex */); set => Accessor.SetUInt64(8 /* modelindex */, value); }
     public uint UnusedBreakmodelsnottomake
-    { get => Accessor.GetUInt32("unused_breakmodelsnottomake"); set => Accessor.SetUInt32("unused_breakmodelsnottomake", value); }
+    { get => Accessor.GetUInt32(9 /* unused_breakmodelsnottomake */); set => Accessor.SetUInt32(9 /* unused_breakmodelsnottomake */, value); }
     public float Scale
-    { get => Accessor.GetFloat("scale"); set => Accessor.SetFloat("scale", value); }
+    { get => Accessor.GetFloat(10 /* scale */); set => Accessor.SetFloat(10 /* scale */, value); }
     public Vector Dmgpos
-    { get => Accessor.GetVector("dmgpos"); set => Accessor.SetVector("dmgpos", value); }
+    { get => Accessor.GetVector(11 /* dmgpos */); set => Accessor.SetVector(11 /* dmgpos */, value); }
     public Vector Dmgdir
-    { get => Accessor.GetVector("dmgdir"); set => Accessor.SetVector("dmgdir", value); }
+    { get => Accessor.GetVector(12 /* dmgdir */); set => Accessor.SetVector(12 /* dmgdir */, value); }
     public int Dmgtype
-    { get => Accessor.GetInt32("dmgtype"); set => Accessor.SetInt32("dmgtype", value); }
-}
+    { get => Accessor.GetInt32(13 /* dmgtype */); set => Accessor.SetInt32(13 /* dmgtype */, value); }
+}

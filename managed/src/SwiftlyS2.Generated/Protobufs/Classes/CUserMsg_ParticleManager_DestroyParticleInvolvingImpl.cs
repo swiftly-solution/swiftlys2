@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_DestroyParticleInvolvingImpl : TypedProt
     }
 
     public bool DestroyImmediately
-    { get => Accessor.GetBool("destroy_immediately"); set => Accessor.SetBool("destroy_immediately", value); }
+    { get => Accessor.GetBool(1 /* destroy_immediately */); set => Accessor.SetBool(1 /* destroy_immediately */, value); }
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
-}
+    { get => Accessor.GetUInt32(3 /* entity_handle */); set => Accessor.SetUInt32(3 /* entity_handle */, value); }
+}

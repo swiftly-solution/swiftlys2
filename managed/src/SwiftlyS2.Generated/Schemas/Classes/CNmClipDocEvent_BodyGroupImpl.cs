@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CNmClipDocEvent_BodyGroupImpl : CNmClipDocEventImpl, CNmC
 {
     public CNmClipDocEvent_BodyGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetOffset = -1;
+    internal static readonly LazySchema _TargetOffset = new(0xB1AC0287FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0xB1AC0287FA08A9E8);
-            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset);
+            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static nint _BodygroupOffset = -1;
+    internal static readonly LazySchema _BodygroupOffset = new(0xB1AC0287BCFB279C);
 
     public string Bodygroup
     {
         get
         {
-            if (_BodygroupOffset == -1) _BodygroupOffset = Schema.GetOffset(0xB1AC0287BCFB279C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BodygroupOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BodygroupOffset.Value));
         }
         set
         {
-            if (_BodygroupOffset == -1) _BodygroupOffset = Schema.GetOffset(0xB1AC0287BCFB279C);
-            Schema.SetCUtlString(_Handle, _BodygroupOffset, value);
+            Schema.SetCUtlString(_Handle, _BodygroupOffset.Value, value);
         }
     }
-    private static nint _ChoiceOffset = -1;
+    internal static readonly LazySchema _ChoiceOffset = new(0xB1AC02872D56D3F6);
 
     public string Choice
     {
         get
         {
-            if (_ChoiceOffset == -1) _ChoiceOffset = Schema.GetOffset(0xB1AC02872D56D3F6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ChoiceOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ChoiceOffset.Value));
         }
         set
         {
-            if (_ChoiceOffset == -1) _ChoiceOffset = Schema.GetOffset(0xB1AC02872D56D3F6);
-            Schema.SetCUtlString(_Handle, _ChoiceOffset, value);
+            Schema.SetCUtlString(_Handle, _ChoiceOffset.Value, value);
         }
     }
 

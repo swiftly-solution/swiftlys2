@@ -65,7 +65,15 @@ static CreateIFaceFn g_pEngineFactory = nullptr;
 
 static constexpr std::string_view kPathSeparator = WIN_LINUX("\\", "/");
 static constexpr std::string_view kDefaultCorePath = WIN_LINUX("addons\\swiftlys2", "addons/swiftlys2");
-static constexpr std::string_view kDefaultLogPath = WIN_LINUX("addons\\swiftlys2\\logs", "addons/swiftlys2/logs");
+
+static std::string NormalizeRelativePath(std::string path)
+{
+    path = replace(std::move(path), WIN_LINUX("/", "\\"), kPathSeparator);
+    while (path.size() > 1 && path.ends_with(kPathSeparator))
+        path.pop_back();
+
+    return path;
+}
 
 static void EnsureTrailingSeparator(std::string& path)
 {
@@ -89,12 +97,18 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     SetupConsoleColors();
 
-    m_sCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), kDefaultCorePath.data());
+    const char* rawCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), nullptr);
+    const std::string normalizedCorePath = NormalizeRelativePath(
+        (rawCorePath && *rawCorePath) ? rawCorePath : kDefaultCorePath.data());
+    m_sCorePath = normalizedCorePath;
     EnsureTrailingSeparator(m_sCorePath);
 
-    m_sLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), kDefaultLogPath.data());
+    const char* customLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), nullptr);
+    if (customLogPath && *customLogPath)
+        m_sLogPath = NormalizeRelativePath(customLogPath);
+    else
+        m_sLogPath = std::format("{}{}logs", normalizedCorePath, kPathSeparator);
     EnsureTrailingSeparator(m_sLogPath);
-    m_sLogPath = replace(m_sLogPath, kDefaultCorePath.data(), m_sCorePath);
 
     g_CrashReporter.Init();
 
@@ -234,6 +248,17 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_GlobalState.useAutoHotReload = g_Configuration.GetValueOr<bool>("core.AutoHotReload", true);
     g_GlobalState.steamAuthMode = g_Configuration.GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
     g_GlobalState.s2BinLib = g_pS2BinLib;
+
+    static std::string s_gameDirectoryPath;
+    static std::string s_currentGame;
+    static std::string s_nativeVersion;
+    s_gameDirectoryPath = Plat_GetGameDirectory();
+    s_currentGame = GetCurrentGame();
+    s_nativeVersion = GetVersion();
+
+    g_GlobalState.gameDirectoryPath = s_gameDirectoryPath.c_str();
+    g_GlobalState.currentGame = s_currentGame.c_str();
+    g_GlobalState.nativeVersion = s_nativeVersion.c_str();
 
     if (!InitializeDotNetAPI(g_ScriptingAPI.GetNativeFunctions(), g_ScriptingAPI.GetNativeFunctionsCount()))
     {

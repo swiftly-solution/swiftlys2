@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CAnimGraphDoc_FootStepTriggerNodeImpl : CAnimGraphDoc_Nod
 {
     public CAnimGraphDoc_FootStepTriggerNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    internal static readonly LazySchema _InputConnectionOffset = new(0x1B16D3D01F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0x1B16D3D01F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _ToleranceOffset = -1;
+    internal static readonly LazySchema _ToleranceOffset = new(0x1B16D3D08C29728E);
 
     public ref float Tolerance
     {
         get
         {
-            if (_ToleranceOffset == -1) _ToleranceOffset = Schema.GetOffset(0x1B16D3D08C29728E);
-            return ref _Handle.AsRef<float>(_ToleranceOffset);
+            return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
-    private static nint _ItemsOffset = -1;
+    internal static readonly LazySchema _ItemsOffset = new(0x1B16D3D07A87EDAF);
 
     public ref CUtlVector<CFootStepTriggerItem> Items
     {
         get
         {
-            if (_ItemsOffset == -1) _ItemsOffset = Schema.GetOffset(0x1B16D3D07A87EDAF);
-            return ref _Handle.AsRef<CUtlVector<CFootStepTriggerItem>>(_ItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<CFootStepTriggerItem>>(_ItemsOffset.Value);
         }
     }
 

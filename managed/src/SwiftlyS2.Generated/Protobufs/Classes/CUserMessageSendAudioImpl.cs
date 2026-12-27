@@ -13,7 +13,7 @@ internal class CUserMessageSendAudioImpl : NetMessage<CUserMessageSendAudio>, CU
     }
 
     public string Soundname
-    { get => Accessor.GetString("soundname"); set => Accessor.SetString("soundname", value); }
+    { get => Accessor.GetString(1 /* soundname */); set => Accessor.SetString(1 /* soundname */, value); }
     public bool Stop
-    { get => Accessor.GetBool("stop"); set => Accessor.SetBool("stop", value); }
-}
+    { get => Accessor.GetBool(2 /* stop */); set => Accessor.SetBool(2 /* stop */, value); }
+}

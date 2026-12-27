@@ -18,8 +18,8 @@ internal class EventSetInstructorGroupEnabledImpl : GameEvent<EventSetInstructor
     }
 
     public string Group
-    { get => Accessor.GetString("group"); set => Accessor.SetString("group", value); }
+    { get => Accessor.GetString(0xF033E414u /* group */); set => Accessor.SetString(0xF033E414u /* group */, value); }
 
     public short Enabled
-    { get => (short)Accessor.GetInt32("enabled"); set => Accessor.SetInt32("enabled", value); }
+    { get => (short)Accessor.GetInt32(0xF18BE2DBu /* enabled */); set => Accessor.SetInt32(0xF18BE2DBu /* enabled */, value); }
 }

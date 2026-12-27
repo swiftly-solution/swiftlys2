@@ -13,11 +13,11 @@ internal class CSOAccountXpShopBidsImpl : TypedProtobuf<CSOAccountXpShopBids>, C
     }
 
     public uint CampaignId
-    { get => Accessor.GetUInt32("campaign_id"); set => Accessor.SetUInt32("campaign_id", value); }
+    { get => Accessor.GetUInt32(1 /* campaign_id */); set => Accessor.SetUInt32(1 /* campaign_id */, value); }
     public uint RedeemId
-    { get => Accessor.GetUInt32("redeem_id"); set => Accessor.SetUInt32("redeem_id", value); }
+    { get => Accessor.GetUInt32(2 /* redeem_id */); set => Accessor.SetUInt32(2 /* redeem_id */, value); }
     public uint ExpectedCost
-    { get => Accessor.GetUInt32("expected_cost"); set => Accessor.SetUInt32("expected_cost", value); }
+    { get => Accessor.GetUInt32(3 /* expected_cost */); set => Accessor.SetUInt32(3 /* expected_cost */, value); }
     public uint GenerationTime
-    { get => Accessor.GetUInt32("generation_time"); set => Accessor.SetUInt32("generation_time", value); }
-}
+    { get => Accessor.GetUInt32(4 /* generation_time */); set => Accessor.SetUInt32(4 /* generation_time */, value); }
+}

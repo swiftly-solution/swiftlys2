@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class CVMixEditorEdgeImpl : SchemaClass, CVMixEditorEdge
 {
     public CVMixEditorEdgeImpl(nint handle) : base(handle) { }
 
-    private static nint _Plug0Offset = -1;
+    internal static readonly LazySchema _Plug0Offset = new(0xA58F371ED6AA900B);
 
     public string Plug0
     {
         get
         {
-            if (_Plug0Offset == -1) _Plug0Offset = Schema.GetOffset(0xA58F371ED6AA900B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_Plug0Offset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_Plug0Offset.Value));
         }
         set
         {
-            if (_Plug0Offset == -1) _Plug0Offset = Schema.GetOffset(0xA58F371ED6AA900B);
-            Schema.SetCUtlString(_Handle, _Plug0Offset, value);
+            Schema.SetCUtlString(_Handle, _Plug0Offset.Value, value);
         }
     }
-    private static nint _Plug1Offset = -1;
+    internal static readonly LazySchema _Plug1Offset = new(0xA58F371ED5AA8E78);
 
     public string Plug1
     {
         get
         {
-            if (_Plug1Offset == -1) _Plug1Offset = Schema.GetOffset(0xA58F371ED5AA8E78);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_Plug1Offset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_Plug1Offset.Value));
         }
         set
         {
-            if (_Plug1Offset == -1) _Plug1Offset = Schema.GetOffset(0xA58F371ED5AA8E78);
-            Schema.SetCUtlString(_Handle, _Plug1Offset, value);
+            Schema.SetCUtlString(_Handle, _Plug1Offset.Value, value);
         }
     }
 

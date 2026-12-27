@@ -13,5 +13,5 @@ internal class CMsgGCUserTrackTimePlayedConsecutivelyImpl : TypedProtobuf<CMsgGC
     }
 
     public uint State
-    { get => Accessor.GetUInt32("state"); set => Accessor.SetUInt32("state", value); }
-}
+    { get => Accessor.GetUInt32(1 /* state */); set => Accessor.SetUInt32(1 /* state */, value); }
+}

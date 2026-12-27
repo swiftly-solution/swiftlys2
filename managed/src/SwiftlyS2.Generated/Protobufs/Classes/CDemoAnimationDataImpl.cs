@@ -13,13 +13,13 @@ internal class CDemoAnimationDataImpl : TypedProtobuf<CDemoAnimationData>, CDemo
     }
 
     public int EntityId
-    { get => Accessor.GetInt32("entity_id"); set => Accessor.SetInt32("entity_id", value); }
+    { get => Accessor.GetInt32(1 /* entity_id */); set => Accessor.SetInt32(1 /* entity_id */, value); }
     public int StartTick
-    { get => Accessor.GetInt32("start_tick"); set => Accessor.SetInt32("start_tick", value); }
+    { get => Accessor.GetInt32(2 /* start_tick */); set => Accessor.SetInt32(2 /* start_tick */, value); }
     public int EndTick
-    { get => Accessor.GetInt32("end_tick"); set => Accessor.SetInt32("end_tick", value); }
+    { get => Accessor.GetInt32(3 /* end_tick */); set => Accessor.SetInt32(3 /* end_tick */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
+    { get => Accessor.GetBytes(4 /* data */); set => Accessor.SetBytes(4 /* data */, value); }
     public long DataChecksum
-    { get => Accessor.GetInt64("data_checksum"); set => Accessor.SetInt64("data_checksum", value); }
-}
+    { get => Accessor.GetInt64(5 /* data_checksum */); set => Accessor.SetInt64(5 /* data_checksum */, value); }
+}

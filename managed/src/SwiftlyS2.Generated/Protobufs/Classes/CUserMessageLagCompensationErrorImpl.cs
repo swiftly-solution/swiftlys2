@@ -13,5 +13,5 @@ internal class CUserMessageLagCompensationErrorImpl : NetMessage<CUserMessageLag
     }
 
     public float Distance
-    { get => Accessor.GetFloat("distance"); set => Accessor.SetFloat("distance", value); }
-}
+    { get => Accessor.GetFloat(1 /* distance */); set => Accessor.SetFloat(1 /* distance */, value); }
+}

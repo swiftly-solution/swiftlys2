@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_Party_SearchResultsImpl : TypedProtobuf<CMsgGC
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Party_SearchResults_Entry> Entries
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Party_SearchResults_Entry>(Accessor, "entries"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Party_SearchResults_Entry>(Accessor, 1 /* entries */); }
+}

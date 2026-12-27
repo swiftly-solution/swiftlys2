@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,259 +17,232 @@ internal partial class C_EnvCubemapFogImpl : C_BaseEntityImpl, C_EnvCubemapFog
 {
     public C_EnvCubemapFogImpl(nint handle) : base(handle) { }
 
-    private static nint _EndDistanceOffset = -1;
+    internal static readonly LazySchema _EndDistanceOffset = new(0x9A7BFEE9B825C247);
 
     public ref float EndDistance
     {
         get
         {
-            if (_EndDistanceOffset == -1) _EndDistanceOffset = Schema.GetOffset(0x9A7BFEE9B825C247);
-            return ref _Handle.AsRef<float>(_EndDistanceOffset);
+            return ref _Handle.AsRef<float>(_EndDistanceOffset.Value);
         }
     }
-    private static nint _StartDistanceOffset = -1;
+    internal static readonly LazySchema _StartDistanceOffset = new(0x9A7BFEE9796C8142);
 
     public ref float StartDistance
     {
         get
         {
-            if (_StartDistanceOffset == -1) _StartDistanceOffset = Schema.GetOffset(0x9A7BFEE9796C8142);
-            return ref _Handle.AsRef<float>(_StartDistanceOffset);
+            return ref _Handle.AsRef<float>(_StartDistanceOffset.Value);
         }
     }
-    private static nint _FogFalloffExponentOffset = -1;
+    internal static readonly LazySchema _FogFalloffExponentOffset = new(0x9A7BFEE92068A39A);
 
     public ref float FogFalloffExponent
     {
         get
         {
-            if (_FogFalloffExponentOffset == -1) _FogFalloffExponentOffset = Schema.GetOffset(0x9A7BFEE92068A39A);
-            return ref _Handle.AsRef<float>(_FogFalloffExponentOffset);
+            return ref _Handle.AsRef<float>(_FogFalloffExponentOffset.Value);
         }
     }
-    private static nint _HeightFogEnabledOffset = -1;
+    internal static readonly LazySchema _HeightFogEnabledOffset = new(0x9A7BFEE9FB7ED9F7);
 
     public ref bool HeightFogEnabled
     {
         get
         {
-            if (_HeightFogEnabledOffset == -1) _HeightFogEnabledOffset = Schema.GetOffset(0x9A7BFEE9FB7ED9F7);
-            return ref _Handle.AsRef<bool>(_HeightFogEnabledOffset);
+            return ref _Handle.AsRef<bool>(_HeightFogEnabledOffset.Value);
         }
     }
-    private static nint _FogHeightWidthOffset = -1;
+    internal static readonly LazySchema _FogHeightWidthOffset = new(0x9A7BFEE907936DE2);
 
     public ref float FogHeightWidth
     {
         get
         {
-            if (_FogHeightWidthOffset == -1) _FogHeightWidthOffset = Schema.GetOffset(0x9A7BFEE907936DE2);
-            return ref _Handle.AsRef<float>(_FogHeightWidthOffset);
+            return ref _Handle.AsRef<float>(_FogHeightWidthOffset.Value);
         }
     }
-    private static nint _FogHeightEndOffset = -1;
+    internal static readonly LazySchema _FogHeightEndOffset = new(0x9A7BFEE916176853);
 
     public ref float FogHeightEnd
     {
         get
         {
-            if (_FogHeightEndOffset == -1) _FogHeightEndOffset = Schema.GetOffset(0x9A7BFEE916176853);
-            return ref _Handle.AsRef<float>(_FogHeightEndOffset);
+            return ref _Handle.AsRef<float>(_FogHeightEndOffset.Value);
         }
     }
-    private static nint _FogHeightStartOffset = -1;
+    internal static readonly LazySchema _FogHeightStartOffset = new(0x9A7BFEE9D4580CB6);
 
     public ref float FogHeightStart
     {
         get
         {
-            if (_FogHeightStartOffset == -1) _FogHeightStartOffset = Schema.GetOffset(0x9A7BFEE9D4580CB6);
-            return ref _Handle.AsRef<float>(_FogHeightStartOffset);
+            return ref _Handle.AsRef<float>(_FogHeightStartOffset.Value);
         }
     }
-    private static nint _FogHeightExponentOffset = -1;
+    internal static readonly LazySchema _FogHeightExponentOffset = new(0x9A7BFEE90864DD39);
 
     public ref float FogHeightExponent
     {
         get
         {
-            if (_FogHeightExponentOffset == -1) _FogHeightExponentOffset = Schema.GetOffset(0x9A7BFEE90864DD39);
-            return ref _Handle.AsRef<float>(_FogHeightExponentOffset);
+            return ref _Handle.AsRef<float>(_FogHeightExponentOffset.Value);
         }
     }
-    private static nint _LODBiasOffset = -1;
+    internal static readonly LazySchema _LODBiasOffset = new(0x9A7BFEE96917C8A7);
 
     public ref float LODBias
     {
         get
         {
-            if (_LODBiasOffset == -1) _LODBiasOffset = Schema.GetOffset(0x9A7BFEE96917C8A7);
-            return ref _Handle.AsRef<float>(_LODBiasOffset);
+            return ref _Handle.AsRef<float>(_LODBiasOffset.Value);
         }
     }
-    private static nint _ActiveOffset = -1;
+    internal static readonly LazySchema _ActiveOffset = new(0x9A7BFEE98334208F);
 
     public ref bool Active
     {
         get
         {
-            if (_ActiveOffset == -1) _ActiveOffset = Schema.GetOffset(0x9A7BFEE98334208F);
-            return ref _Handle.AsRef<bool>(_ActiveOffset);
+            return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    internal static readonly LazySchema _StartDisabledOffset = new(0x9A7BFEE961ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0x9A7BFEE961ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static nint _FogMaxOpacityOffset = -1;
+    internal static readonly LazySchema _FogMaxOpacityOffset = new(0x9A7BFEE97BF7FD56);
 
     public ref float FogMaxOpacity
     {
         get
         {
-            if (_FogMaxOpacityOffset == -1) _FogMaxOpacityOffset = Schema.GetOffset(0x9A7BFEE97BF7FD56);
-            return ref _Handle.AsRef<float>(_FogMaxOpacityOffset);
+            return ref _Handle.AsRef<float>(_FogMaxOpacityOffset.Value);
         }
     }
-    private static nint _CubemapSourceTypeOffset = -1;
+    internal static readonly LazySchema _CubemapSourceTypeOffset = new(0x9A7BFEE930B17317);
 
     public ref int CubemapSourceType
     {
         get
         {
-            if (_CubemapSourceTypeOffset == -1) _CubemapSourceTypeOffset = Schema.GetOffset(0x9A7BFEE930B17317);
-            return ref _Handle.AsRef<int>(_CubemapSourceTypeOffset);
+            return ref _Handle.AsRef<int>(_CubemapSourceTypeOffset.Value);
         }
     }
-    private static nint _SkyMaterialOffset = -1;
+    internal static readonly LazySchema _SkyMaterialOffset = new(0x9A7BFEE9C887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {
         get
         {
-            if (_SkyMaterialOffset == -1) _SkyMaterialOffset = Schema.GetOffset(0x9A7BFEE9C887319D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset.Value);
         }
     }
-    private static nint _SkyEntityOffset = -1;
+    internal static readonly LazySchema _SkyEntityOffset = new(0x9A7BFEE92BD44B1D);
 
     public string SkyEntity
     {
         get
         {
-            if (_SkyEntityOffset == -1) _SkyEntityOffset = Schema.GetOffset(0x9A7BFEE92BD44B1D);
-            return Schema.GetString(_Handle.Read<nint>(_SkyEntityOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SkyEntityOffset.Value));
         }
         set
         {
-            if (_SkyEntityOffset == -1) _SkyEntityOffset = Schema.GetOffset(0x9A7BFEE92BD44B1D);
-            Schema.SetString(_Handle, _SkyEntityOffset, value);
+            Schema.SetString(_Handle, _SkyEntityOffset.Value, value);
         }
     }
-    private static nint _HeightFogTypeOffset = -1;
+    internal static readonly LazySchema _HeightFogTypeOffset = new(0x9A7BFEE9E4F032BE);
 
     public ref int HeightFogType
     {
         get
         {
-            if (_HeightFogTypeOffset == -1) _HeightFogTypeOffset = Schema.GetOffset(0x9A7BFEE9E4F032BE);
-            return ref _Handle.AsRef<int>(_HeightFogTypeOffset);
+            return ref _Handle.AsRef<int>(_HeightFogTypeOffset.Value);
         }
     }
-    private static nint _FogHeightBlendModeOffset = -1;
+    internal static readonly LazySchema _FogHeightBlendModeOffset = new(0x9A7BFEE9F5A81F60);
 
     public ref int FogHeightBlendMode
     {
         get
         {
-            if (_FogHeightBlendModeOffset == -1) _FogHeightBlendModeOffset = Schema.GetOffset(0x9A7BFEE9F5A81F60);
-            return ref _Handle.AsRef<int>(_FogHeightBlendModeOffset);
+            return ref _Handle.AsRef<int>(_FogHeightBlendModeOffset.Value);
         }
     }
-    private static nint _FogHeightCoordinateSpaceOffset = -1;
+    internal static readonly LazySchema _FogHeightCoordinateSpaceOffset = new(0x9A7BFEE95474AA14);
 
     public ref int FogHeightCoordinateSpace
     {
         get
         {
-            if (_FogHeightCoordinateSpaceOffset == -1) _FogHeightCoordinateSpaceOffset = Schema.GetOffset(0x9A7BFEE95474AA14);
-            return ref _Handle.AsRef<int>(_FogHeightCoordinateSpaceOffset);
+            return ref _Handle.AsRef<int>(_FogHeightCoordinateSpaceOffset.Value);
         }
     }
-    private static nint _DistanceFogTypeOffset = -1;
+    internal static readonly LazySchema _DistanceFogTypeOffset = new(0x9A7BFEE957802826);
 
     public ref int DistanceFogType
     {
         get
         {
-            if (_DistanceFogTypeOffset == -1) _DistanceFogTypeOffset = Schema.GetOffset(0x9A7BFEE957802826);
-            return ref _Handle.AsRef<int>(_DistanceFogTypeOffset);
+            return ref _Handle.AsRef<int>(_DistanceFogTypeOffset.Value);
         }
     }
-    private static nint _DistanceFogCurveStringOffset = -1;
+    internal static readonly LazySchema _DistanceFogCurveStringOffset = new(0x9A7BFEE97D080E60);
 
     public string DistanceFogCurveString
     {
         get
         {
-            if (_DistanceFogCurveStringOffset == -1) _DistanceFogCurveStringOffset = Schema.GetOffset(0x9A7BFEE97D080E60);
-            return Schema.GetString(_Handle.Read<nint>(_DistanceFogCurveStringOffset));
+            return Schema.GetString(_Handle.Read<nint>(_DistanceFogCurveStringOffset.Value));
         }
         set
         {
-            if (_DistanceFogCurveStringOffset == -1) _DistanceFogCurveStringOffset = Schema.GetOffset(0x9A7BFEE97D080E60);
-            Schema.SetString(_Handle, _DistanceFogCurveStringOffset, value);
+            Schema.SetString(_Handle, _DistanceFogCurveStringOffset.Value, value);
         }
     }
-    private static nint _HeightFogCurveStringOffset = -1;
+    internal static readonly LazySchema _HeightFogCurveStringOffset = new(0x9A7BFEE96E7D4A80);
 
     public string HeightFogCurveString
     {
         get
         {
-            if (_HeightFogCurveStringOffset == -1) _HeightFogCurveStringOffset = Schema.GetOffset(0x9A7BFEE96E7D4A80);
-            return Schema.GetString(_Handle.Read<nint>(_HeightFogCurveStringOffset));
+            return Schema.GetString(_Handle.Read<nint>(_HeightFogCurveStringOffset.Value));
         }
         set
         {
-            if (_HeightFogCurveStringOffset == -1) _HeightFogCurveStringOffset = Schema.GetOffset(0x9A7BFEE96E7D4A80);
-            Schema.SetString(_Handle, _HeightFogCurveStringOffset, value);
+            Schema.SetString(_Handle, _HeightFogCurveStringOffset.Value, value);
         }
     }
-    private static nint _FogCubemapTextureOffset = -1;
+    internal static readonly LazySchema _FogCubemapTextureOffset = new(0x9A7BFEE93470DA4D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> FogCubemapTexture
     {
         get
         {
-            if (_FogCubemapTextureOffset == -1) _FogCubemapTextureOffset = Schema.GetOffset(0x9A7BFEE93470DA4D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FogCubemapTextureOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FogCubemapTextureOffset.Value);
         }
     }
-    private static nint _HasHeightFogEndOffset = -1;
+    internal static readonly LazySchema _HasHeightFogEndOffset = new(0x9A7BFEE93484C961);
 
     public ref bool HasHeightFogEnd
     {
         get
         {
-            if (_HasHeightFogEndOffset == -1) _HasHeightFogEndOffset = Schema.GetOffset(0x9A7BFEE93484C961);
-            return ref _Handle.AsRef<bool>(_HasHeightFogEndOffset);
+            return ref _Handle.AsRef<bool>(_HasHeightFogEndOffset.Value);
         }
     }
-    private static nint _FirstTimeOffset = -1;
+    internal static readonly LazySchema _FirstTimeOffset = new(0x9A7BFEE9D23C3138);
 
     public ref bool FirstTime
     {
         get
         {
-            if (_FirstTimeOffset == -1) _FirstTimeOffset = Schema.GetOffset(0x9A7BFEE9D23C3138);
-            return ref _Handle.AsRef<bool>(_FirstTimeOffset);
+            return ref _Handle.AsRef<bool>(_FirstTimeOffset.Value);
         }
     }
 

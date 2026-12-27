@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocBoolControlParameterNodeImpl : CNmGraphDocCont
 {
     public CNmGraphDocBoolControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PreviewStartValueOffset = -1;
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0xC9079153A841402);
 
     public ref bool PreviewStartValue
     {
         get
         {
-            if (_PreviewStartValueOffset == -1) _PreviewStartValueOffset = Schema.GetOffset(0xC9079153A841402);
-            return ref _Handle.AsRef<bool>(_PreviewStartValueOffset);
+            return ref _Handle.AsRef<bool>(_PreviewStartValueOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class CPhysPulleyImpl : CPhysConstraintImpl, CPhysPulley
 {
     public CPhysPulleyImpl(nint handle) : base(handle) { }
 
-    private static nint _Position2Offset = -1;
+    internal static readonly LazySchema _Position2Offset = new(0xDCB3A22333568F48);
 
     public ref Vector Position2
     {
         get
         {
-            if (_Position2Offset == -1) _Position2Offset = Schema.GetOffset(0xDCB3A22333568F48);
-            return ref _Handle.AsRef<Vector>(_Position2Offset);
+            return ref _Handle.AsRef<Vector>(_Position2Offset.Value);
         }
     }
-    private static nint _OffsetOffset = -1;
+    internal static readonly LazySchema _OffsetOffset = new(0xDCB3A223F836806A);
     private SchemaFixedArray<Vector>? _OffsetInstance;
 
     public ISchemaFixedArray<Vector> Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xDCB3A223F836806A);
-            var instance = _OffsetInstance ??= new SchemaFixedArray<Vector>(0, 0xDCB3A223F836806A, 2, 12, 4);
-            instance.DangerousSetHandle(_Handle + _OffsetOffset);
+            var instance = _OffsetInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
+            instance.DangerousSetHandle(_Handle + _OffsetOffset.Value);
             return instance;
         }
     }
-    private static nint _AddLengthOffset = -1;
+    internal static readonly LazySchema _AddLengthOffset = new(0xDCB3A223A30AA6D8);
 
     public ref float AddLength
     {
         get
         {
-            if (_AddLengthOffset == -1) _AddLengthOffset = Schema.GetOffset(0xDCB3A223A30AA6D8);
-            return ref _Handle.AsRef<float>(_AddLengthOffset);
+            return ref _Handle.AsRef<float>(_AddLengthOffset.Value);
         }
     }
-    private static nint _GearRatioOffset = -1;
+    internal static readonly LazySchema _GearRatioOffset = new(0xDCB3A223DF6EB135);
 
     public ref float GearRatio
     {
         get
         {
-            if (_GearRatioOffset == -1) _GearRatioOffset = Schema.GetOffset(0xDCB3A223DF6EB135);
-            return ref _Handle.AsRef<float>(_GearRatioOffset);
+            return ref _Handle.AsRef<float>(_GearRatioOffset.Value);
         }
     }
 

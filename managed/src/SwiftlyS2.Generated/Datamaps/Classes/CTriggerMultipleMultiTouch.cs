@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerMultipleMultiTouch()
     {
-        CTriggerMultipleMultiTouchHookGuid = CTriggerMultipleMultiTouchGetUnmanagedFunction().AddHook(next => (a1) => CTriggerMultipleMultiTouchPipeline(a1, () => next()(a1)));
+        CTriggerMultipleMultiTouchHookGuid = CTriggerMultipleMultiTouchGetUnmanagedFunction().AddHook(next => (a1) => CTriggerMultipleMultiTouchPipeline(a1, next));
         return CTriggerMultipleMultiTouchHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerMultipleMultiTouchPipeline(nint a1, Action callOriginal)
+    private static void CTriggerMultipleMultiTouchPipeline(nint a1, Func<CTriggerMultipleMultiTouchDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerMultiple>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerMultiple ?? Helper.AsSchema<CTriggerMultiple>(a1);
 
             var preCtx = new CTriggerMultipleMultiTouchPreContext { SchemaObject = schemaObject };
             InvokeCTriggerMultipleMultiTouchPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerMultipleMultiTouchPostContext { SchemaObject = schemaObject };
             InvokeCTriggerMultipleMultiTouchPost(ref postCtx);

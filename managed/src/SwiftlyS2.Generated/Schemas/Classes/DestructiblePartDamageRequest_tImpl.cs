@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,104 +17,94 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
 {
     public DestructiblePartDamageRequest_tImpl(nint handle) : base(handle) { }
 
-    private static nint _HitGroupOffset = -1;
+    internal static readonly LazySchema _HitGroupOffset = new(0x5336DA079C854D19);
 
     public ref HitGroup_t HitGroup
     {
         get
         {
-            if (_HitGroupOffset == -1) _HitGroupOffset = Schema.GetOffset(0x5336DA079C854D19);
-            return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset);
+            return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset.Value);
         }
     }
-    private static nint _DamageLevelOffset = -1;
+    internal static readonly LazySchema _DamageLevelOffset = new(0x5336DA07864ED662);
 
     public ref int DamageLevel
     {
         get
         {
-            if (_DamageLevelOffset == -1) _DamageLevelOffset = Schema.GetOffset(0x5336DA07864ED662);
-            return ref _Handle.AsRef<int>(_DamageLevelOffset);
+            return ref _Handle.AsRef<int>(_DamageLevelOffset.Value);
         }
     }
-    private static nint _DesiredHealthOffset = -1;
+    internal static readonly LazySchema _DesiredHealthOffset = new(0x5336DA07CEA03A9B);
 
     public ref ushort DesiredHealth
     {
         get
         {
-            if (_DesiredHealthOffset == -1) _DesiredHealthOffset = Schema.GetOffset(0x5336DA07CEA03A9B);
-            return ref _Handle.AsRef<ushort>(_DesiredHealthOffset);
+            return ref _Handle.AsRef<ushort>(_DesiredHealthOffset.Value);
         }
     }
-    private static nint _DestroyFlagsOffset = -1;
+    internal static readonly LazySchema _DestroyFlagsOffset = new(0x5336DA07F89DCF50);
 
     public ref EDestructibleParts_DestroyParameterFlags DestroyFlags
     {
         get
         {
-            if (_DestroyFlagsOffset == -1) _DestroyFlagsOffset = Schema.GetOffset(0x5336DA07F89DCF50);
-            return ref _Handle.AsRef<EDestructibleParts_DestroyParameterFlags>(_DestroyFlagsOffset);
+            return ref _Handle.AsRef<EDestructibleParts_DestroyParameterFlags>(_DestroyFlagsOffset.Value);
         }
     }
-    private static nint _DamageTypeOffset = -1;
+    internal static readonly LazySchema _DamageTypeOffset = new(0x5336DA07A9599F54);
 
     public ref DamageTypes_t DamageType
     {
         get
         {
-            if (_DamageTypeOffset == -1) _DamageTypeOffset = Schema.GetOffset(0x5336DA07A9599F54);
-            return ref _Handle.AsRef<DamageTypes_t>(_DamageTypeOffset);
+            return ref _Handle.AsRef<DamageTypes_t>(_DamageTypeOffset.Value);
         }
     }
-    private static nint _BreakDamageOffset = -1;
+    internal static readonly LazySchema _BreakDamageOffset = new(0x5336DA07021CFDCF);
 
     public ref float BreakDamage
     {
         get
         {
-            if (_BreakDamageOffset == -1) _BreakDamageOffset = Schema.GetOffset(0x5336DA07021CFDCF);
-            return ref _Handle.AsRef<float>(_BreakDamageOffset);
+            return ref _Handle.AsRef<float>(_BreakDamageOffset.Value);
         }
     }
-    private static nint _BreakDamageRadiusOffset = -1;
+    internal static readonly LazySchema _BreakDamageRadiusOffset = new(0x5336DA07C0AA950D);
 
     public ref float BreakDamageRadius
     {
         get
         {
-            if (_BreakDamageRadiusOffset == -1) _BreakDamageRadiusOffset = Schema.GetOffset(0x5336DA07C0AA950D);
-            return ref _Handle.AsRef<float>(_BreakDamageRadiusOffset);
+            return ref _Handle.AsRef<float>(_BreakDamageRadiusOffset.Value);
         }
     }
-    private static nint _AttackerOffset = -1;
+    internal static readonly LazySchema _AttackerOffset = new(0x5336DA0768573D54);
 
     public ref CHandle<C_BaseEntity> Attacker
     {
         get
         {
-            if (_AttackerOffset == -1) _AttackerOffset = Schema.GetOffset(0x5336DA0768573D54);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_AttackerOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_AttackerOffset.Value);
         }
     }
-    private static nint _WsBreakDamageOriginOffset = -1;
+    internal static readonly LazySchema _WsBreakDamageOriginOffset = new(0x5336DA07F20E5215);
 
     public ref Vector WsBreakDamageOrigin
     {
         get
         {
-            if (_WsBreakDamageOriginOffset == -1) _WsBreakDamageOriginOffset = Schema.GetOffset(0x5336DA07F20E5215);
-            return ref _Handle.AsRef<Vector>(_WsBreakDamageOriginOffset);
+            return ref _Handle.AsRef<Vector>(_WsBreakDamageOriginOffset.Value);
         }
     }
-    private static nint _WsBreakDamageForceOffset = -1;
+    internal static readonly LazySchema _WsBreakDamageForceOffset = new(0x5336DA074F35F496);
 
     public ref Vector WsBreakDamageForce
     {
         get
         {
-            if (_WsBreakDamageForceOffset == -1) _WsBreakDamageForceOffset = Schema.GetOffset(0x5336DA074F35F496);
-            return ref _Handle.AsRef<Vector>(_WsBreakDamageForceOffset);
+            return ref _Handle.AsRef<Vector>(_WsBreakDamageForceOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CMotionNodeBlend1DImpl : CMotionNodeImpl, CMotionNodeBlen
 {
     public CMotionNodeBlend1DImpl(nint handle) : base(handle) { }
 
-    private static nint _BlendItemsOffset = -1;
+    internal static readonly LazySchema _BlendItemsOffset = new(0xB34B43D2BCCB1A7C);
 
     public ref CUtlVector<MotionBlendItem> BlendItems
     {
         get
         {
-            if (_BlendItemsOffset == -1) _BlendItemsOffset = Schema.GetOffset(0xB34B43D2BCCB1A7C);
-            return ref _Handle.AsRef<CUtlVector<MotionBlendItem>>(_BlendItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<MotionBlendItem>>(_BlendItemsOffset.Value);
         }
     }
-    private static nint _ParamIndexOffset = -1;
+    internal static readonly LazySchema _ParamIndexOffset = new(0xB34B43D2CA6E6F52);
 
     public ref int ParamIndex
     {
         get
         {
-            if (_ParamIndexOffset == -1) _ParamIndexOffset = Schema.GetOffset(0xB34B43D2CA6E6F52);
-            return ref _Handle.AsRef<int>(_ParamIndexOffset);
+            return ref _Handle.AsRef<int>(_ParamIndexOffset.Value);
         }
     }
 

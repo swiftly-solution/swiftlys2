@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_ClientAccountBalanceImpl : TypedProtobuf<CMsgG
     }
 
     public ulong Amount
-    { get => Accessor.GetUInt64("amount"); set => Accessor.SetUInt64("amount", value); }
+    { get => Accessor.GetUInt64(1 /* amount */); set => Accessor.SetUInt64(1 /* amount */, value); }
     public string Url
-    { get => Accessor.GetString("url"); set => Accessor.SetString("url", value); }
-}
+    { get => Accessor.GetString(2 /* url */); set => Accessor.SetString(2 /* url */, value); }
+}

@@ -30,6 +30,9 @@ internal static class GlobalState
         public int UseAutoHotReload;
         public int SteamAuthMode;
         public nint S2BinLib;
+        public nint GameDirectoryPath;
+        public nint CurrentGame;
+        public nint NativeVersion;
     }
 
     public static string RootPath { get; private set; } = AppContext.BaseDirectory;
@@ -47,6 +50,9 @@ internal static class GlobalState
     public static bool UseAutoHotReload { get; private set; } = true;
     public static SteamAuthMode SteamAuthMode { get; private set; } = SteamAuthMode.Flexible;
     public static nint S2BinLibPtr { get; private set; }
+    public static string GameDirectoryPath { get; private set; } = string.Empty;
+    public static string CurrentGame { get; private set; } = "unknown";
+    public static string NativeVersion { get; private set; } = "Local";
 
     public static new string ToString() =>
         $"GlobalState {{ RootPath = {RootPath}, LogPath = {LogPath}, MinLogLevel = {MinLogLevel}, " +
@@ -55,7 +61,8 @@ internal static class GlobalState
         $"PluginManualLoadState = {PluginManualLoadState}, PluginLoadOrder = {PluginLoadOrder}, " +
         $"ServerLanguage = {ServerLanguage}, IsFollowingServerGuidelines = {IsFollowingServerGuidelines}, " +
         $"UsePlayerLanguage = {UsePlayerLanguage}, UseAutoHotReload = {UseAutoHotReload}, " +
-        $"SteamAuthMode = {SteamAuthMode}, S2BinLibPtr = 0x{S2BinLibPtr:X} }}";
+        $"SteamAuthMode = {SteamAuthMode}, S2BinLibPtr = 0x{S2BinLibPtr:X}, " +
+        $"GameDirectoryPath = {GameDirectoryPath}, CurrentGame = {CurrentGame}, NativeVersion = {NativeVersion} }}";
 
     public static unsafe void Load( Native* native )
     {
@@ -86,5 +93,8 @@ internal static class GlobalState
             _ => SteamAuthMode.Flexible
         };
         S2BinLibPtr = native->S2BinLib;
+        GameDirectoryPath = Marshal.PtrToStringUTF8(native->GameDirectoryPath)!;
+        CurrentGame = Marshal.PtrToStringUTF8(native->CurrentGame)!;
+        NativeVersion = Marshal.PtrToStringUTF8(native->NativeVersion)!;
     }
 }

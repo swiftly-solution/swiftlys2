@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocVectorControlParameterNodeImpl : CNmGraphDocCo
 {
     public CNmGraphDocVectorControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PreviewStartValueOffset = -1;
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0x964E863A841402);
 
     public ref Vector PreviewStartValue
     {
         get
         {
-            if (_PreviewStartValueOffset == -1) _PreviewStartValueOffset = Schema.GetOffset(0x964E863A841402);
-            return ref _Handle.AsRef<Vector>(_PreviewStartValueOffset);
+            return ref _Handle.AsRef<Vector>(_PreviewStartValueOffset.Value);
         }
     }
 

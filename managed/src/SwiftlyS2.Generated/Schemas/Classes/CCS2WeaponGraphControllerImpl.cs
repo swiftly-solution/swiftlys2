@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,204 +17,184 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
 {
     public CCS2WeaponGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _ActionOffset = -1;
+    internal static readonly LazySchema _ActionOffset = new(0x8553337E7918619F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Action
     {
         get
         {
-            if (_ActionOffset == -1) _ActionOffset = Schema.GetOffset(0x8553337E7918619F);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset.Value);
         }
     }
-    private static nint _ActionResetOffset = -1;
+    internal static readonly LazySchema _ActionResetOffset = new(0x8553337E580F422E);
 
     public ref CAnimGraph2ParamOptionalRefBool ActionReset
     {
         get
         {
-            if (_ActionResetOffset == -1) _ActionResetOffset = Schema.GetOffset(0x8553337E580F422E);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_ActionResetOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_ActionResetOffset.Value);
         }
     }
-    private static nint _WeaponActionSpeedScaleOffset = -1;
+    internal static readonly LazySchema _WeaponActionSpeedScaleOffset = new(0x8553337EC667EC52);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponActionSpeedScale
     {
         get
         {
-            if (_WeaponActionSpeedScaleOffset == -1) _WeaponActionSpeedScaleOffset = Schema.GetOffset(0x8553337EC667EC52);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponActionSpeedScaleOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponActionSpeedScaleOffset.Value);
         }
     }
-    private static nint _WeaponCategoryOffset = -1;
+    internal static readonly LazySchema _WeaponCategoryOffset = new(0x8553337EE2B7A95D);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponCategory
     {
         get
         {
-            if (_WeaponCategoryOffset == -1) _WeaponCategoryOffset = Schema.GetOffset(0x8553337EE2B7A95D);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponCategoryOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponCategoryOffset.Value);
         }
     }
-    private static nint _WeaponTypeOffset = -1;
+    internal static readonly LazySchema _WeaponTypeOffset = new(0x8553337E0C0E3309);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponType
     {
         get
         {
-            if (_WeaponTypeOffset == -1) _WeaponTypeOffset = Schema.GetOffset(0x8553337E0C0E3309);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponTypeOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponTypeOffset.Value);
         }
     }
-    private static nint _WeaponExtraInfoOffset = -1;
+    internal static readonly LazySchema _WeaponExtraInfoOffset = new(0x8553337EF4004D3D);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponExtraInfo
     {
         get
         {
-            if (_WeaponExtraInfoOffset == -1) _WeaponExtraInfoOffset = Schema.GetOffset(0x8553337EF4004D3D);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponExtraInfoOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponExtraInfoOffset.Value);
         }
     }
-    private static nint _WeaponAmmoOffset = -1;
+    internal static readonly LazySchema _WeaponAmmoOffset = new(0x8553337ED1A06C75);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponAmmo
     {
         get
         {
-            if (_WeaponAmmoOffset == -1) _WeaponAmmoOffset = Schema.GetOffset(0x8553337ED1A06C75);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoOffset.Value);
         }
     }
-    private static nint _WeaponAmmoMaxOffset = -1;
+    internal static readonly LazySchema _WeaponAmmoMaxOffset = new(0x8553337EEE4C1969);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponAmmoMax
     {
         get
         {
-            if (_WeaponAmmoMaxOffset == -1) _WeaponAmmoMaxOffset = Schema.GetOffset(0x8553337EEE4C1969);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoMaxOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoMaxOffset.Value);
         }
     }
-    private static nint _WeaponAmmoReserveOffset = -1;
+    internal static readonly LazySchema _WeaponAmmoReserveOffset = new(0x8553337E000AC7BB);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponAmmoReserve
     {
         get
         {
-            if (_WeaponAmmoReserveOffset == -1) _WeaponAmmoReserveOffset = Schema.GetOffset(0x8553337E000AC7BB);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoReserveOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoReserveOffset.Value);
         }
     }
-    private static nint _WeaponIsSilencedOffset = -1;
+    internal static readonly LazySchema _WeaponIsSilencedOffset = new(0x8553337EBF4E259C);
 
     public ref CAnimGraph2ParamOptionalRefBool WeaponIsSilenced
     {
         get
         {
-            if (_WeaponIsSilencedOffset == -1) _WeaponIsSilencedOffset = Schema.GetOffset(0x8553337EBF4E259C);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_WeaponIsSilencedOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_WeaponIsSilencedOffset.Value);
         }
     }
-    private static nint _WeaponIronsightAmountOffset = -1;
+    internal static readonly LazySchema _WeaponIronsightAmountOffset = new(0x8553337E4239F6F6);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponIronsightAmount
     {
         get
         {
-            if (_WeaponIronsightAmountOffset == -1) _WeaponIronsightAmountOffset = Schema.GetOffset(0x8553337E4239F6F6);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponIronsightAmountOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponIronsightAmountOffset.Value);
         }
     }
-    private static nint _IsUsingLegacyModelOffset = -1;
+    internal static readonly LazySchema _IsUsingLegacyModelOffset = new(0x8553337EBA564E5D);
 
     public ref CAnimGraph2ParamOptionalRefBool IsUsingLegacyModel
     {
         get
         {
-            if (_IsUsingLegacyModelOffset == -1) _IsUsingLegacyModelOffset = Schema.GetOffset(0x8553337EBA564E5D);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_IsUsingLegacyModelOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_IsUsingLegacyModelOffset.Value);
         }
     }
-    private static nint _IdleVariationOffset = -1;
+    internal static readonly LazySchema _IdleVariationOffset = new(0x8553337ECF0EF118);
 
     public ref CAnimGraph2ParamOptionalRefFloat IdleVariation
     {
         get
         {
-            if (_IdleVariationOffset == -1) _IdleVariationOffset = Schema.GetOffset(0x8553337ECF0EF118);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_IdleVariationOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_IdleVariationOffset.Value);
         }
     }
-    private static nint _DeployVariationOffset = -1;
+    internal static readonly LazySchema _DeployVariationOffset = new(0x8553337E95BD68D7);
 
     public ref CAnimGraph2ParamOptionalRefFloat DeployVariation
     {
         get
         {
-            if (_DeployVariationOffset == -1) _DeployVariationOffset = Schema.GetOffset(0x8553337E95BD68D7);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_DeployVariationOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_DeployVariationOffset.Value);
         }
     }
-    private static nint _AttackTypeOffset = -1;
+    internal static readonly LazySchema _AttackTypeOffset = new(0x8553337E0CCFAC15);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol AttackType
     {
         get
         {
-            if (_AttackTypeOffset == -1) _AttackTypeOffset = Schema.GetOffset(0x8553337E0CCFAC15);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_AttackTypeOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_AttackTypeOffset.Value);
         }
     }
-    private static nint _AttackThrowStrengthOffset = -1;
+    internal static readonly LazySchema _AttackThrowStrengthOffset = new(0x8553337EB4387222);
 
     public ref CAnimGraph2ParamOptionalRefFloat AttackThrowStrength
     {
         get
         {
-            if (_AttackThrowStrengthOffset == -1) _AttackThrowStrengthOffset = Schema.GetOffset(0x8553337EB4387222);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AttackThrowStrengthOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AttackThrowStrengthOffset.Value);
         }
     }
-    private static nint _AttackVariationOffset = -1;
+    internal static readonly LazySchema _AttackVariationOffset = new(0x8553337E70A63014);
 
     public ref CAnimGraph2ParamOptionalRefFloat AttackVariation
     {
         get
         {
-            if (_AttackVariationOffset == -1) _AttackVariationOffset = Schema.GetOffset(0x8553337E70A63014);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AttackVariationOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AttackVariationOffset.Value);
         }
     }
-    private static nint _InspectVariationOffset = -1;
+    internal static readonly LazySchema _InspectVariationOffset = new(0x8553337EBDFCECA4);
 
     public ref CAnimGraph2ParamOptionalRefFloat InspectVariation
     {
         get
         {
-            if (_InspectVariationOffset == -1) _InspectVariationOffset = Schema.GetOffset(0x8553337EBDFCECA4);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_InspectVariationOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_InspectVariationOffset.Value);
         }
     }
-    private static nint _InspectExtraInfoOffset = -1;
+    internal static readonly LazySchema _InspectExtraInfoOffset = new(0x8553337EF50D283F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol InspectExtraInfo
     {
         get
         {
-            if (_InspectExtraInfoOffset == -1) _InspectExtraInfoOffset = Schema.GetOffset(0x8553337EF50D283F);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_InspectExtraInfoOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_InspectExtraInfoOffset.Value);
         }
     }
-    private static nint _ReloadStageOffset = -1;
+    internal static readonly LazySchema _ReloadStageOffset = new(0x8553337E7F8E072A);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol ReloadStage
     {
         get
         {
-            if (_ReloadStageOffset == -1) _ReloadStageOffset = Schema.GetOffset(0x8553337E7F8E072A);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ReloadStageOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ReloadStageOffset.Value);
         }
     }
 

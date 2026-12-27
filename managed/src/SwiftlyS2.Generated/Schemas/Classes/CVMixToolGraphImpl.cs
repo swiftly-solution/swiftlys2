@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,62 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
 {
     public CVMixToolGraphImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x7728F8604D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x7728F8604D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x7728F8604D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _GraphOutputChannelsOffset = -1;
+    internal static readonly LazySchema _GraphOutputChannelsOffset = new(0x7728F8606476037E);
 
     public ref int GraphOutputChannels
     {
         get
         {
-            if (_GraphOutputChannelsOffset == -1) _GraphOutputChannelsOffset = Schema.GetOffset(0x7728F8606476037E);
-            return ref _Handle.AsRef<int>(_GraphOutputChannelsOffset);
+            return ref _Handle.AsRef<int>(_GraphOutputChannelsOffset.Value);
         }
     }
-    private static nint _IsMainGraphOffset = -1;
+    internal static readonly LazySchema _IsMainGraphOffset = new(0x7728F86013899EBC);
 
     public ref bool IsMainGraph
     {
         get
         {
-            if (_IsMainGraphOffset == -1) _IsMainGraphOffset = Schema.GetOffset(0x7728F86013899EBC);
-            return ref _Handle.AsRef<bool>(_IsMainGraphOffset);
+            return ref _Handle.AsRef<bool>(_IsMainGraphOffset.Value);
         }
     }
-    private static nint _PreviewNodeOffset = -1;
+    internal static readonly LazySchema _PreviewNodeOffset = new(0x7728F860A7EE24BB);
 
     public ref int PreviewNode
     {
         get
         {
-            if (_PreviewNodeOffset == -1) _PreviewNodeOffset = Schema.GetOffset(0x7728F860A7EE24BB);
-            return ref _Handle.AsRef<int>(_PreviewNodeOffset);
+            return ref _Handle.AsRef<int>(_PreviewNodeOffset.Value);
         }
     }
-    private static nint _EditorNodesOffset = -1;
+    internal static readonly LazySchema _EditorNodesOffset = new(0x7728F86086FA9835);
 
     public ref CUtlVector<CVMixEditorNode> EditorNodes
     {
         get
         {
-            if (_EditorNodesOffset == -1) _EditorNodesOffset = Schema.GetOffset(0x7728F86086FA9835);
-            return ref _Handle.AsRef<CUtlVector<CVMixEditorNode>>(_EditorNodesOffset);
+            return ref _Handle.AsRef<CUtlVector<CVMixEditorNode>>(_EditorNodesOffset.Value);
         }
     }
-    private static nint _EditorEdgesOffset = -1;
+    internal static readonly LazySchema _EditorEdgesOffset = new(0x7728F860F671261A);
 
     public ref CUtlVector<CVMixEditorEdge> EditorEdges
     {
         get
         {
-            if (_EditorEdgesOffset == -1) _EditorEdgesOffset = Schema.GetOffset(0x7728F860F671261A);
-            return ref _Handle.AsRef<CUtlVector<CVMixEditorEdge>>(_EditorEdgesOffset);
+            return ref _Handle.AsRef<CUtlVector<CVMixEditorEdge>>(_EditorEdgesOffset.Value);
         }
     }
 

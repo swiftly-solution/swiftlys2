@@ -92,6 +92,8 @@ internal ref struct ScopedCString
         ? _buffer.AsSpan(0, _length)
         : MemoryMarshal.CreateSpan(ref _inline[0], _length);
 
+    public readonly int Length => _length;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose()
     {

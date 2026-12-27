@@ -13,7 +13,7 @@ internal class PlayerMedalsInfoImpl : TypedProtobuf<PlayerMedalsInfo>, PlayerMed
     }
 
     public IProtobufRepeatedFieldValueType<uint> DisplayItemsDefidx
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "display_items_defidx"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 7 /* display_items_defidx */); }
     public uint FeaturedDisplayItemDefidx
-    { get => Accessor.GetUInt32("featured_display_item_defidx"); set => Accessor.SetUInt32("featured_display_item_defidx", value); }
-}
+    { get => Accessor.GetUInt32(8 /* featured_display_item_defidx */); set => Accessor.SetUInt32(8 /* featured_display_item_defidx */, value); }
+}

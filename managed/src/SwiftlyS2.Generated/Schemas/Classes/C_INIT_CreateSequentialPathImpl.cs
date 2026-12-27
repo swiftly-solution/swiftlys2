@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,66 +17,60 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
 {
     public C_INIT_CreateSequentialPathImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxDistanceOffset = -1;
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xBCADEDE2844E396A);
 
     public ref float MaxDistance
     {
         get
         {
-            if (_MaxDistanceOffset == -1) _MaxDistanceOffset = Schema.GetOffset(0xBCADEDE2844E396A);
-            return ref _Handle.AsRef<float>(_MaxDistanceOffset);
+            return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static nint _NumToAssignOffset = -1;
+    internal static readonly LazySchema _NumToAssignOffset = new(0xBCADEDE2F73366BD);
 
     public ref float NumToAssign
     {
         get
         {
-            if (_NumToAssignOffset == -1) _NumToAssignOffset = Schema.GetOffset(0xBCADEDE2F73366BD);
-            return ref _Handle.AsRef<float>(_NumToAssignOffset);
+            return ref _Handle.AsRef<float>(_NumToAssignOffset.Value);
         }
     }
-    private static nint _LoopOffset = -1;
+    internal static readonly LazySchema _LoopOffset = new(0xBCADEDE2C668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0xBCADEDE2C668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static nint _CPPairsOffset = -1;
+    internal static readonly LazySchema _CPPairsOffset = new(0xBCADEDE2A5D36D0F);
 
     public ref bool CPPairs
     {
         get
         {
-            if (_CPPairsOffset == -1) _CPPairsOffset = Schema.GetOffset(0xBCADEDE2A5D36D0F);
-            return ref _Handle.AsRef<bool>(_CPPairsOffset);
+            return ref _Handle.AsRef<bool>(_CPPairsOffset.Value);
         }
     }
-    private static nint _SaveOffsetOffset = -1;
+    internal static readonly LazySchema _SaveOffsetOffset = new(0xBCADEDE243F64E5B);
 
     public ref bool SaveOffset
     {
         get
         {
-            if (_SaveOffsetOffset == -1) _SaveOffsetOffset = Schema.GetOffset(0xBCADEDE243F64E5B);
-            return ref _Handle.AsRef<bool>(_SaveOffsetOffset);
+            return ref _Handle.AsRef<bool>(_SaveOffsetOffset.Value);
         }
     }
-    private static nint _PathParamsOffset = -1;
+    internal static readonly LazySchema _PathParamsOffset = new(0xBCADEDE23C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams
     {
         get
         {
-            if (_PathParamsOffset == -1) _PathParamsOffset = Schema.GetOffset(0xBCADEDE23C10092C);
             var instance = _PathParamsInstance ??= new CPathParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _PathParamsOffset);
+            instance.DangerousSetHandle(_Handle + _PathParamsOffset.Value);
             return instance;
         }
     }

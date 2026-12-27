@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CBodyGroupSettingImpl : SchemaClass, CBodyGroupSetting
 {
     public CBodyGroupSettingImpl(nint handle) : base(handle) { }
 
-    private static nint _BodyGroupNameOffset = -1;
+    internal static readonly LazySchema _BodyGroupNameOffset = new(0xC078388F0E290077);
 
     public string BodyGroupName
     {
         get
         {
-            if (_BodyGroupNameOffset == -1) _BodyGroupNameOffset = Schema.GetOffset(0xC078388F0E290077);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BodyGroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BodyGroupNameOffset.Value));
         }
         set
         {
-            if (_BodyGroupNameOffset == -1) _BodyGroupNameOffset = Schema.GetOffset(0xC078388F0E290077);
-            Schema.SetCUtlString(_Handle, _BodyGroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BodyGroupNameOffset.Value, value);
         }
     }
-    private static nint _BodyGroupOptionOffset = -1;
+    internal static readonly LazySchema _BodyGroupOptionOffset = new(0xC078388F09FA2D31);
 
     public ref int BodyGroupOption
     {
         get
         {
-            if (_BodyGroupOptionOffset == -1) _BodyGroupOptionOffset = Schema.GetOffset(0xC078388F09FA2D31);
-            return ref _Handle.AsRef<int>(_BodyGroupOptionOffset);
+            return ref _Handle.AsRef<int>(_BodyGroupOptionOffset.Value);
         }
     }
 

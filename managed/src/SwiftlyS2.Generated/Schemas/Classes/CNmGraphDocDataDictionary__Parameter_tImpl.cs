@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,60 @@ internal partial class CNmGraphDocDataDictionary__Parameter_tImpl : SchemaClass,
 {
     public CNmGraphDocDataDictionary__Parameter_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0x5C25A7CF95066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x5C25A7CF95066900);
             var instance = _IDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IDOffset);
+            instance.DangerousSetHandle(_Handle + _IDOffset.Value);
             return instance;
         }
     }
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0x5C25A7CF4D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x5C25A7CF4D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x5C25A7CF4D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _GroupNameOffset = -1;
+    internal static readonly LazySchema _GroupNameOffset = new(0x5C25A7CF025FB2C7);
 
     public string GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0x5C25A7CF025FB2C7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset.Value));
         }
         set
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0x5C25A7CF025FB2C7);
-            Schema.SetCUtlString(_Handle, _GroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static nint _ValueTypeOffset = -1;
+    internal static readonly LazySchema _ValueTypeOffset = new(0x5C25A7CF9230252A);
 
     public ref NmGraphValueType_t ValueType
     {
         get
         {
-            if (_ValueTypeOffset == -1) _ValueTypeOffset = Schema.GetOffset(0x5C25A7CF9230252A);
-            return ref _Handle.AsRef<NmGraphValueType_t>(_ValueTypeOffset);
+            return ref _Handle.AsRef<NmGraphValueType_t>(_ValueTypeOffset.Value);
         }
     }
-    private static nint _ExpectedValuesOffset = -1;
+    internal static readonly LazySchema _ExpectedValuesOffset = new(0x5C25A7CF1808890F);
 
     public ref CUtlVector<CGlobalSymbol> ExpectedValues
     {
         get
         {
-            if (_ExpectedValuesOffset == -1) _ExpectedValuesOffset = Schema.GetOffset(0x5C25A7CF1808890F);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ExpectedValuesOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ExpectedValuesOffset.Value);
         }
     }
 

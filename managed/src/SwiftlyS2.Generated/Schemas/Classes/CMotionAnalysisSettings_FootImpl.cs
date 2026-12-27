@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,57 @@ internal partial class CMotionAnalysisSettings_FootImpl : SchemaClass, CMotionAn
 {
     public CMotionAnalysisSettings_FootImpl(nint handle) : base(handle) { }
 
-    private static nint _AnkleBoneNamesOffset = -1;
+    internal static readonly LazySchema _AnkleBoneNamesOffset = new(0x7B3A5294A7ABB39E);
 
     public ref CUtlVector<CGlobalSymbol> AnkleBoneNames
     {
         get
         {
-            if (_AnkleBoneNamesOffset == -1) _AnkleBoneNamesOffset = Schema.GetOffset(0x7B3A5294A7ABB39E);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_AnkleBoneNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_AnkleBoneNamesOffset.Value);
         }
     }
-    private static nint _AttachmentNamesOffset = -1;
+    internal static readonly LazySchema _AttachmentNamesOffset = new(0x7B3A529439BB0AC8);
 
     public ref CUtlVector<CGlobalSymbol> AttachmentNames
     {
         get
         {
-            if (_AttachmentNamesOffset == -1) _AttachmentNamesOffset = Schema.GetOffset(0x7B3A529439BB0AC8);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_AttachmentNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_AttachmentNamesOffset.Value);
         }
     }
-    private static nint _DebugColorOffset = -1;
+    internal static readonly LazySchema _DebugColorOffset = new(0x7B3A52940490974F);
 
     public ref Color DebugColor
     {
         get
         {
-            if (_DebugColorOffset == -1) _DebugColorOffset = Schema.GetOffset(0x7B3A52940490974F);
-            return ref _Handle.AsRef<Color>(_DebugColorOffset);
+            return ref _Handle.AsRef<Color>(_DebugColorOffset.Value);
         }
     }
-    private static nint _CreatedEventTypeOffset = -1;
+    internal static readonly LazySchema _CreatedEventTypeOffset = new(0x7B3A529430E8F0E1);
 
     public string CreatedEventType
     {
         get
         {
-            if (_CreatedEventTypeOffset == -1) _CreatedEventTypeOffset = Schema.GetOffset(0x7B3A529430E8F0E1);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CreatedEventTypeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CreatedEventTypeOffset.Value));
         }
         set
         {
-            if (_CreatedEventTypeOffset == -1) _CreatedEventTypeOffset = Schema.GetOffset(0x7B3A529430E8F0E1);
-            Schema.SetCUtlString(_Handle, _CreatedEventTypeOffset, value);
+            Schema.SetCUtlString(_Handle, _CreatedEventTypeOffset.Value, value);
         }
     }
-    private static nint _CreatedEventFootValueOffset = -1;
+    internal static readonly LazySchema _CreatedEventFootValueOffset = new(0x7B3A52946A9D94C2);
 
     public string CreatedEventFootValue
     {
         get
         {
-            if (_CreatedEventFootValueOffset == -1) _CreatedEventFootValueOffset = Schema.GetOffset(0x7B3A52946A9D94C2);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CreatedEventFootValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CreatedEventFootValueOffset.Value));
         }
         set
         {
-            if (_CreatedEventFootValueOffset == -1) _CreatedEventFootValueOffset = Schema.GetOffset(0x7B3A52946A9D94C2);
-            Schema.SetCUtlString(_Handle, _CreatedEventFootValueOffset, value);
+            Schema.SetCUtlString(_Handle, _CreatedEventFootValueOffset.Value, value);
         }
     }
 

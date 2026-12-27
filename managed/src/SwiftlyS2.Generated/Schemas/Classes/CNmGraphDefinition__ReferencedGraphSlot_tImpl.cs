@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDefinition__ReferencedGraphSlot_tImpl : SchemaCla
 {
     public CNmGraphDefinition__ReferencedGraphSlot_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeIdxOffset = -1;
+    internal static readonly LazySchema _NodeIdxOffset = new(0x33C2E12E124AB5CC);
 
     public ref short NodeIdx
     {
         get
         {
-            if (_NodeIdxOffset == -1) _NodeIdxOffset = Schema.GetOffset(0x33C2E12E124AB5CC);
-            return ref _Handle.AsRef<short>(_NodeIdxOffset);
+            return ref _Handle.AsRef<short>(_NodeIdxOffset.Value);
         }
     }
-    private static nint _DataSlotIdxOffset = -1;
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0x33C2E12E7115A3B4);
 
     public ref short DataSlotIdx
     {
         get
         {
-            if (_DataSlotIdxOffset == -1) _DataSlotIdxOffset = Schema.GetOffset(0x33C2E12E7115A3B4);
-            return ref _Handle.AsRef<short>(_DataSlotIdxOffset);
+            return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
 

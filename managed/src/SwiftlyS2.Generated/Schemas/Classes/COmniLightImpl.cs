@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class COmniLightImpl : CBarnLightImpl, COmniLight
 {
     public COmniLightImpl(nint handle) : base(handle) { }
 
-    private static nint _InnerAngleOffset = -1;
+    internal static readonly LazySchema _InnerAngleOffset = new(0x46F0D2E5142C32F4);
 
     public ref float InnerAngle
     {
         get
         {
-            if (_InnerAngleOffset == -1) _InnerAngleOffset = Schema.GetOffset(0x46F0D2E5142C32F4);
-            return ref _Handle.AsRef<float>(_InnerAngleOffset);
+            return ref _Handle.AsRef<float>(_InnerAngleOffset.Value);
         }
     }
-    private static nint _OuterAngleOffset = -1;
+    internal static readonly LazySchema _OuterAngleOffset = new(0x46F0D2E5ECB8B519);
 
     public ref float OuterAngle
     {
         get
         {
-            if (_OuterAngleOffset == -1) _OuterAngleOffset = Schema.GetOffset(0x46F0D2E5ECB8B519);
-            return ref _Handle.AsRef<float>(_OuterAngleOffset);
+            return ref _Handle.AsRef<float>(_OuterAngleOffset.Value);
         }
     }
-    private static nint _ShowLightOffset = -1;
+    internal static readonly LazySchema _ShowLightOffset = new(0x46F0D2E5D67BC720);
 
     public ref bool ShowLight
     {
         get
         {
-            if (_ShowLightOffset == -1) _ShowLightOffset = Schema.GetOffset(0x46F0D2E5D67BC720);
-            return ref _Handle.AsRef<bool>(_ShowLightOffset);
+            return ref _Handle.AsRef<bool>(_ShowLightOffset.Value);
         }
     }
 

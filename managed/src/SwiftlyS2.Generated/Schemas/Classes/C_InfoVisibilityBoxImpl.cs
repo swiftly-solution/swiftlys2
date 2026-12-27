@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_InfoVisibilityBoxImpl : C_BaseEntityImpl, C_InfoVisibil
 {
     public C_InfoVisibilityBoxImpl(nint handle) : base(handle) { }
 
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0x8FECB4E8137F1E0E);
 
     public ref int Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0x8FECB4E8137F1E0E);
-            return ref _Handle.AsRef<int>(_ModeOffset);
+            return ref _Handle.AsRef<int>(_ModeOffset.Value);
         }
     }
-    private static nint _BoxSizeOffset = -1;
+    internal static readonly LazySchema _BoxSizeOffset = new(0x8FECB4E8E553E487);
 
     public ref Vector BoxSize
     {
         get
         {
-            if (_BoxSizeOffset == -1) _BoxSizeOffset = Schema.GetOffset(0x8FECB4E8E553E487);
-            return ref _Handle.AsRef<Vector>(_BoxSizeOffset);
+            return ref _Handle.AsRef<Vector>(_BoxSizeOffset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    internal static readonly LazySchema _EnabledOffset = new(0x8FECB4E86154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x8FECB4E86154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
 

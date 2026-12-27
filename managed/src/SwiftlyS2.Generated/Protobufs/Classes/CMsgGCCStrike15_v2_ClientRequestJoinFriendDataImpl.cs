@@ -13,17 +13,17 @@ internal class CMsgGCCStrike15_v2_ClientRequestJoinFriendDataImpl : TypedProtobu
     }
 
     public uint Version
-    { get => Accessor.GetUInt32("version"); set => Accessor.SetUInt32("version", value); }
+    { get => Accessor.GetUInt32(1 /* version */); set => Accessor.SetUInt32(1 /* version */, value); }
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(2 /* account_id */); set => Accessor.SetUInt32(2 /* account_id */, value); }
     public uint JoinToken
-    { get => Accessor.GetUInt32("join_token"); set => Accessor.SetUInt32("join_token", value); }
+    { get => Accessor.GetUInt32(3 /* join_token */); set => Accessor.SetUInt32(3 /* join_token */, value); }
     public uint JoinIpp
-    { get => Accessor.GetUInt32("join_ipp"); set => Accessor.SetUInt32("join_ipp", value); }
+    { get => Accessor.GetUInt32(4 /* join_ipp */); set => Accessor.SetUInt32(4 /* join_ipp */, value); }
     public CMsgGCCStrike15_v2_MatchmakingGC2ClientReserve Res
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, "res"), false); }
+    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* res */), false); }
     public string Errormsg
-    { get => Accessor.GetString("errormsg"); set => Accessor.SetString("errormsg", value); }
+    { get => Accessor.GetString(6 /* errormsg */); set => Accessor.SetString(6 /* errormsg */, value); }
     public bool IsLocalServer
-    { get => Accessor.GetBool("is_local_server"); set => Accessor.SetBool("is_local_server", value); }
-}
+    { get => Accessor.GetBool(7 /* is_local_server */); set => Accessor.SetBool(7 /* is_local_server */, value); }
+}

@@ -13,7 +13,7 @@ internal class CMsgStoreGetUserDataImpl : TypedProtobuf<CMsgStoreGetUserData>, C
     }
 
     public uint PriceSheetVersion
-    { get => Accessor.GetUInt32("price_sheet_version"); set => Accessor.SetUInt32("price_sheet_version", value); }
+    { get => Accessor.GetUInt32(1 /* price_sheet_version */); set => Accessor.SetUInt32(1 /* price_sheet_version */, value); }
     public int Currency
-    { get => Accessor.GetInt32("currency"); set => Accessor.SetInt32("currency", value); }
-}
+    { get => Accessor.GetInt32(2 /* currency */); set => Accessor.SetInt32(2 /* currency */, value); }
+}

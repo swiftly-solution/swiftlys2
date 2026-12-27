@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,63 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
 {
     public CChoreoComponentImpl(nint handle) : base(handle) { }
 
-    private static nint ___m_pChainEntityOffset = -1;
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x1CE3A87F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
         get
         {
-            if (___m_pChainEntityOffset == -1) ___m_pChainEntityOffset = Schema.GetOffset(0x1CE3A87F63F0E7D);
-            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset);
+            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static nint _OwnerOffset = -1;
+    internal static readonly LazySchema _OwnerOffset = new(0x1CE3A87F6D89572);
 
     public ref CHandle<CBaseModelEntity> Owner
     {
         get
         {
-            if (_OwnerOffset == -1) _OwnerOffset = Schema.GetOffset(0x1CE3A87F6D89572);
-            return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset.Value);
         }
     }
-    private static nint _ExernalChoreoGraphCountOffset = -1;
+    internal static readonly LazySchema _ExernalChoreoGraphCountOffset = new(0x1CE3A87345F5FE3);
 
     public ref int ExernalChoreoGraphCount
     {
         get
         {
-            if (_ExernalChoreoGraphCountOffset == -1) _ExernalChoreoGraphCountOffset = Schema.GetOffset(0x1CE3A87345F5FE3);
-            return ref _Handle.AsRef<int>(_ExernalChoreoGraphCountOffset);
+            return ref _Handle.AsRef<int>(_ExernalChoreoGraphCountOffset.Value);
         }
     }
-    private static nint _ActiveExternalChoreoGraphSlotIDOffset = -1;
+    internal static readonly LazySchema _ActiveExternalChoreoGraphSlotIDOffset = new(0x1CE3A879B40121E);
 
     public ref CGlobalSymbol ActiveExternalChoreoGraphSlotID
     {
         get
         {
-            if (_ActiveExternalChoreoGraphSlotIDOffset == -1) _ActiveExternalChoreoGraphSlotIDOffset = Schema.GetOffset(0x1CE3A879B40121E);
-            return ref _Handle.AsRef<CGlobalSymbol>(_ActiveExternalChoreoGraphSlotIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_ActiveExternalChoreoGraphSlotIDOffset.Value);
         }
     }
-    private static nint _NextSceneEventIdOffset = -1;
+    internal static readonly LazySchema _NextSceneEventIdOffset = new(0x1CE3A873756F461);
     private SceneEventId_tImpl? _NextSceneEventIdInstance;
 
     public SceneEventId_t NextSceneEventId
     {
         get
         {
-            if (_NextSceneEventIdOffset == -1) _NextSceneEventIdOffset = Schema.GetOffset(0x1CE3A873756F461);
             var instance = _NextSceneEventIdInstance ??= new SceneEventId_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextSceneEventIdOffset);
+            instance.DangerousSetHandle(_Handle + _NextSceneEventIdOffset.Value);
             return instance;
         }
     }
-    private static nint _AllowResponsesEndTimeOffset = -1;
+    internal static readonly LazySchema _AllowResponsesEndTimeOffset = new(0x1CE3A8758EB0248);
     private GameTime_tImpl? _AllowResponsesEndTimeInstance;
 
     public GameTime_t AllowResponsesEndTime
     {
         get
         {
-            if (_AllowResponsesEndTimeOffset == -1) _AllowResponsesEndTimeOffset = Schema.GetOffset(0x1CE3A8758EB0248);
             var instance = _AllowResponsesEndTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AllowResponsesEndTimeOffset);
+            instance.DangerousSetHandle(_Handle + _AllowResponsesEndTimeOffset.Value);
             return instance;
         }
     }

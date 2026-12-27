@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CPulseCell_LerpCameraSettings__CursorState_tImpl : CPulse
 {
     public CPulseCell_LerpCameraSettings__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CameraOffset = -1;
+    internal static readonly LazySchema _CameraOffset = new(0x84AB53FD538EFB98);
 
     public ref CHandle<CPointCamera> Camera
     {
         get
         {
-            if (_CameraOffset == -1) _CameraOffset = Schema.GetOffset(0x84AB53FD538EFB98);
-            return ref _Handle.AsRef<CHandle<CPointCamera>>(_CameraOffset);
+            return ref _Handle.AsRef<CHandle<CPointCamera>>(_CameraOffset.Value);
         }
     }
-    private static nint _OverlaidStartOffset = -1;
+    internal static readonly LazySchema _OverlaidStartOffset = new(0x84AB53FD54E9A76F);
     private PointCameraSettings_tImpl? _OverlaidStartInstance;
 
     public PointCameraSettings_t OverlaidStart
     {
         get
         {
-            if (_OverlaidStartOffset == -1) _OverlaidStartOffset = Schema.GetOffset(0x84AB53FD54E9A76F);
             var instance = _OverlaidStartInstance ??= new PointCameraSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OverlaidStartOffset);
+            instance.DangerousSetHandle(_Handle + _OverlaidStartOffset.Value);
             return instance;
         }
     }
-    private static nint _OverlaidEndOffset = -1;
+    internal static readonly LazySchema _OverlaidEndOffset = new(0x84AB53FD3CDFDEFA);
     private PointCameraSettings_tImpl? _OverlaidEndInstance;
 
     public PointCameraSettings_t OverlaidEnd
     {
         get
         {
-            if (_OverlaidEndOffset == -1) _OverlaidEndOffset = Schema.GetOffset(0x84AB53FD3CDFDEFA);
             var instance = _OverlaidEndInstance ??= new PointCameraSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OverlaidEndOffset);
+            instance.DangerousSetHandle(_Handle + _OverlaidEndOffset.Value);
             return instance;
         }
     }

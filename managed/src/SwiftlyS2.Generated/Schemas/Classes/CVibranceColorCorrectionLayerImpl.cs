@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CVibranceColorCorrectionLayerImpl : CColorCorrectionLayer
 {
     public CVibranceColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _VibranceOffset = -1;
+    internal static readonly LazySchema _VibranceOffset = new(0xB8E9FDD0555BA1AB);
 
     public ref int Vibrance
     {
         get
         {
-            if (_VibranceOffset == -1) _VibranceOffset = Schema.GetOffset(0xB8E9FDD0555BA1AB);
-            return ref _Handle.AsRef<int>(_VibranceOffset);
+            return ref _Handle.AsRef<int>(_VibranceOffset.Value);
         }
     }
-    private static nint _SaturationOffset = -1;
+    internal static readonly LazySchema _SaturationOffset = new(0xB8E9FDD05BA84D3D);
 
     public ref int Saturation
     {
         get
         {
-            if (_SaturationOffset == -1) _SaturationOffset = Schema.GetOffset(0xB8E9FDD05BA84D3D);
-            return ref _Handle.AsRef<int>(_SaturationOffset);
+            return ref _Handle.AsRef<int>(_SaturationOffset.Value);
         }
     }
 

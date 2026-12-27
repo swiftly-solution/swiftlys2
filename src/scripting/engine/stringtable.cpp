@@ -112,11 +112,14 @@ bool Bridge_StringTable_SetStringUserData(INetworkStringTable* table, int index,
     return table->SetStringUserData(index, &request, bForceOverride);
 }
 
-int Bridge_StringTable_AddString(INetworkStringTable* table, const char* string)
+int Bridge_StringTable_AddString(INetworkStringTable* table, const char* string, void* userData, int userDataSize)
 {
     PROFILE_FUNCTION();
 
-    return table->AddString(true, string);
+    SetStringUserDataRequest_t request;
+    request.m_pRawData = userData;
+    request.m_cbDataSize = userDataSize;
+    return table->AddString(true, string, userData ? &request : nullptr);
 }
 
 // Credits to https://github.com/ipsvn/ReplicateStringTableValue/blob/f72bb79048945593d25ffb7c523601dff0873d00/src/meta_interface.cpp#L46

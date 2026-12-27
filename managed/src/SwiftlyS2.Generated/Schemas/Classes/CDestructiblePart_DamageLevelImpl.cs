@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,103 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
 {
     public CDestructiblePart_DamageLevelImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xF69D69CB63D22D49);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF69D69CB63D22D49);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF69D69CB63D22D49);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _BreakablePieceNameOffset = -1;
+    internal static readonly LazySchema _BreakablePieceNameOffset = new(0xF69D69CB88329BEA);
 
     public ref CGlobalSymbol BreakablePieceName
     {
         get
         {
-            if (_BreakablePieceNameOffset == -1) _BreakablePieceNameOffset = Schema.GetOffset(0xF69D69CB88329BEA);
-            return ref _Handle.AsRef<CGlobalSymbol>(_BreakablePieceNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_BreakablePieceNameOffset.Value);
         }
     }
-    private static nint _BodyGroupValueOffset = -1;
+    internal static readonly LazySchema _BodyGroupValueOffset = new(0xF69D69CB90FF4BE9);
 
     public ref int BodyGroupValue
     {
         get
         {
-            if (_BodyGroupValueOffset == -1) _BodyGroupValueOffset = Schema.GetOffset(0xF69D69CB90FF4BE9);
-            return ref _Handle.AsRef<int>(_BodyGroupValueOffset);
+            return ref _Handle.AsRef<int>(_BodyGroupValueOffset.Value);
         }
     }
-    private static nint _HealthOffset = -1;
+    internal static readonly LazySchema _HealthOffset = new(0xF69D69CB6E9C4CC3);
     private CSkillIntImpl? _HealthInstance;
 
     public CSkillInt Health
     {
         get
         {
-            if (_HealthOffset == -1) _HealthOffset = Schema.GetOffset(0xF69D69CB6E9C4CC3);
             var instance = _HealthInstance ??= new CSkillIntImpl(0);
-            instance.DangerousSetHandle(_Handle + _HealthOffset);
+            instance.DangerousSetHandle(_Handle + _HealthOffset.Value);
             return instance;
         }
     }
-    private static nint _CriticalDamagePercentOffset = -1;
+    internal static readonly LazySchema _CriticalDamagePercentOffset = new(0xF69D69CB4488F688);
 
     public ref float CriticalDamagePercent
     {
         get
         {
-            if (_CriticalDamagePercentOffset == -1) _CriticalDamagePercentOffset = Schema.GetOffset(0xF69D69CB4488F688);
-            return ref _Handle.AsRef<float>(_CriticalDamagePercentOffset);
+            return ref _Handle.AsRef<float>(_CriticalDamagePercentOffset.Value);
         }
     }
-    private static nint _DamagePassthroughTypeOffset = -1;
+    internal static readonly LazySchema _DamagePassthroughTypeOffset = new(0xF69D69CB3D01100A);
 
     public ref EDestructiblePartDamagePassThroughType DamagePassthroughType
     {
         get
         {
-            if (_DamagePassthroughTypeOffset == -1) _DamagePassthroughTypeOffset = Schema.GetOffset(0xF69D69CB3D01100A);
-            return ref _Handle.AsRef<EDestructiblePartDamagePassThroughType>(_DamagePassthroughTypeOffset);
+            return ref _Handle.AsRef<EDestructiblePartDamagePassThroughType>(_DamagePassthroughTypeOffset.Value);
         }
     }
-    private static nint _DestructionDeathBehaviorOffset = -1;
+    internal static readonly LazySchema _DestructionDeathBehaviorOffset = new(0xF69D69CB41778385);
 
     public ref DestructiblePartDestructionDeathBehavior_t DestructionDeathBehavior
     {
         get
         {
-            if (_DestructionDeathBehaviorOffset == -1) _DestructionDeathBehaviorOffset = Schema.GetOffset(0xF69D69CB41778385);
-            return ref _Handle.AsRef<DestructiblePartDestructionDeathBehavior_t>(_DestructionDeathBehaviorOffset);
+            return ref _Handle.AsRef<DestructiblePartDestructionDeathBehavior_t>(_DestructionDeathBehaviorOffset.Value);
         }
     }
-    private static nint _CustomDeathHandshakeOffset = -1;
+    internal static readonly LazySchema _CustomDeathHandshakeOffset = new(0xF69D69CBF17A0D42);
 
     public ref CGlobalSymbol CustomDeathHandshake
     {
         get
         {
-            if (_CustomDeathHandshakeOffset == -1) _CustomDeathHandshakeOffset = Schema.GetOffset(0xF69D69CBF17A0D42);
-            return ref _Handle.AsRef<CGlobalSymbol>(_CustomDeathHandshakeOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_CustomDeathHandshakeOffset.Value);
         }
     }
-    private static nint _ShouldDestroyOnDeathOffset = -1;
+    internal static readonly LazySchema _ShouldDestroyOnDeathOffset = new(0xF69D69CBC63DDDD5);
 
     public ref bool ShouldDestroyOnDeath
     {
         get
         {
-            if (_ShouldDestroyOnDeathOffset == -1) _ShouldDestroyOnDeathOffset = Schema.GetOffset(0xF69D69CBC63DDDD5);
-            return ref _Handle.AsRef<bool>(_ShouldDestroyOnDeathOffset);
+            return ref _Handle.AsRef<bool>(_ShouldDestroyOnDeathOffset.Value);
         }
     }
-    private static nint _DeathDestroyTimeOffset = -1;
+    internal static readonly LazySchema _DeathDestroyTimeOffset = new(0xF69D69CB29D83EA2);
     private CRangeFloatImpl? _DeathDestroyTimeInstance;
 
     public CRangeFloat DeathDestroyTime
     {
         get
         {
-            if (_DeathDestroyTimeOffset == -1) _DeathDestroyTimeOffset = Schema.GetOffset(0xF69D69CB29D83EA2);
             var instance = _DeathDestroyTimeInstance ??= new CRangeFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _DeathDestroyTimeOffset);
+            instance.DangerousSetHandle(_Handle + _DeathDestroyTimeOffset.Value);
             return instance;
         }
     }

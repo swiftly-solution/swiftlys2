@@ -18,12 +18,12 @@ internal class EventDifficultyChangedImpl : GameEvent<EventDifficultyChanged>, E
     }
 
     public short NewDifficulty
-    { get => (short)Accessor.GetInt32("newDifficulty"); set => Accessor.SetInt32("newDifficulty", value); }
+    { get => (short)Accessor.GetInt32(0x205B8F4Fu /* newDifficulty */); set => Accessor.SetInt32(0x205B8F4Fu /* newDifficulty */, value); }
 
     public short OldDifficulty
-    { get => (short)Accessor.GetInt32("oldDifficulty"); set => Accessor.SetInt32("oldDifficulty", value); }
+    { get => (short)Accessor.GetInt32(0x65DAD0D0u /* oldDifficulty */); set => Accessor.SetInt32(0x65DAD0D0u /* oldDifficulty */, value); }
 
     // new difficulty as string
     public string StrDifficulty
-    { get => Accessor.GetString("strDifficulty"); set => Accessor.SetString("strDifficulty", value); }
+    { get => Accessor.GetString(0xFB1DC0A1u /* strDifficulty */); set => Accessor.SetString(0xFB1DC0A1u /* strDifficulty */, value); }
 }

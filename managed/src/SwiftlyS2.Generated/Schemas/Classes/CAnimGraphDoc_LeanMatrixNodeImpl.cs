@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,99 +17,89 @@ internal partial class CAnimGraphDoc_LeanMatrixNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_LeanMatrixNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceNameOffset = -1;
+    internal static readonly LazySchema _SequenceNameOffset = new(0x21EE44D32B4A24CB);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x21EE44D32B4A24CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset.Value));
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x21EE44D32B4A24CB);
-            Schema.SetCUtlString(_Handle, _SequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static nint _MaxValueOffset = -1;
+    internal static readonly LazySchema _MaxValueOffset = new(0x21EE44D3D0A5C87C);
 
     public ref float MaxValue
     {
         get
         {
-            if (_MaxValueOffset == -1) _MaxValueOffset = Schema.GetOffset(0x21EE44D3D0A5C87C);
-            return ref _Handle.AsRef<float>(_MaxValueOffset);
+            return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static nint _BlendSourceOffset = -1;
+    internal static readonly LazySchema _BlendSourceOffset = new(0x21EE44D3EB9142CD);
 
     public ref AnimVectorSource BlendSource
     {
         get
         {
-            if (_BlendSourceOffset == -1) _BlendSourceOffset = Schema.GetOffset(0x21EE44D3EB9142CD);
-            return ref _Handle.AsRef<AnimVectorSource>(_BlendSourceOffset);
+            return ref _Handle.AsRef<AnimVectorSource>(_BlendSourceOffset.Value);
         }
     }
-    private static nint _ParamNameOffset = -1;
+    internal static readonly LazySchema _ParamNameOffset = new(0x21EE44D3E87A9639);
 
     public string ParamName
     {
         get
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x21EE44D3E87A9639);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamNameOffset.Value));
         }
         set
         {
-            if (_ParamNameOffset == -1) _ParamNameOffset = Schema.GetOffset(0x21EE44D3E87A9639);
-            Schema.SetCUtlString(_Handle, _ParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static nint _ParamOffset = -1;
+    internal static readonly LazySchema _ParamOffset = new(0x21EE44D3BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
     {
         get
         {
-            if (_ParamOffset == -1) _ParamOffset = Schema.GetOffset(0x21EE44D3BCD4D752);
             var instance = _ParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamOffset);
+            instance.DangerousSetHandle(_Handle + _ParamOffset.Value);
             return instance;
         }
     }
-    private static nint _VerticalAxisDirectionOffset = -1;
+    internal static readonly LazySchema _VerticalAxisDirectionOffset = new(0x21EE44D3C62D913B);
 
     public ref Vector VerticalAxisDirection
     {
         get
         {
-            if (_VerticalAxisDirectionOffset == -1) _VerticalAxisDirectionOffset = Schema.GetOffset(0x21EE44D3C62D913B);
-            return ref _Handle.AsRef<Vector>(_VerticalAxisDirectionOffset);
+            return ref _Handle.AsRef<Vector>(_VerticalAxisDirectionOffset.Value);
         }
     }
-    private static nint _HorizontalAxisDirectionOffset = -1;
+    internal static readonly LazySchema _HorizontalAxisDirectionOffset = new(0x21EE44D3FB6B6B39);
 
     public ref Vector HorizontalAxisDirection
     {
         get
         {
-            if (_HorizontalAxisDirectionOffset == -1) _HorizontalAxisDirectionOffset = Schema.GetOffset(0x21EE44D3FB6B6B39);
-            return ref _Handle.AsRef<Vector>(_HorizontalAxisDirectionOffset);
+            return ref _Handle.AsRef<Vector>(_HorizontalAxisDirectionOffset.Value);
         }
     }
-    private static nint _DampingOffset = -1;
+    internal static readonly LazySchema _DampingOffset = new(0x21EE44D315440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0x21EE44D315440FB5);
             var instance = _DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DampingOffset.Value);
             return instance;
         }
     }

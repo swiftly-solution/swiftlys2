@@ -13,19 +13,19 @@ internal class CUserMessage_DllStatusImpl : TypedProtobuf<CUserMessage_DllStatus
     }
 
     public string FileReport
-    { get => Accessor.GetString("file_report"); set => Accessor.SetString("file_report", value); }
+    { get => Accessor.GetString(1 /* file_report */); set => Accessor.SetString(1 /* file_report */, value); }
     public string CommandLine
-    { get => Accessor.GetString("command_line"); set => Accessor.SetString("command_line", value); }
+    { get => Accessor.GetString(2 /* command_line */); set => Accessor.SetString(2 /* command_line */, value); }
     public uint TotalFiles
-    { get => Accessor.GetUInt32("total_files"); set => Accessor.SetUInt32("total_files", value); }
+    { get => Accessor.GetUInt32(3 /* total_files */); set => Accessor.SetUInt32(3 /* total_files */, value); }
     public uint ProcessId
-    { get => Accessor.GetUInt32("process_id"); set => Accessor.SetUInt32("process_id", value); }
+    { get => Accessor.GetUInt32(4 /* process_id */); set => Accessor.SetUInt32(4 /* process_id */, value); }
     public int Osversion
-    { get => Accessor.GetInt32("osversion"); set => Accessor.SetInt32("osversion", value); }
+    { get => Accessor.GetInt32(5 /* osversion */); set => Accessor.SetInt32(5 /* osversion */, value); }
     public ulong ClientTime
-    { get => Accessor.GetUInt64("client_time"); set => Accessor.SetUInt64("client_time", value); }
+    { get => Accessor.GetUInt64(6 /* client_time */); set => Accessor.SetUInt64(6 /* client_time */, value); }
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic> Diagnostics
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic>(Accessor, "diagnostics"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic>(Accessor, 7 /* diagnostics */); }
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule> Modules
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule>(Accessor, "modules"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule>(Accessor, 8 /* modules */); }
+}

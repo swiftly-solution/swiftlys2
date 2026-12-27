@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,139 +17,125 @@ internal partial class CBaseTriggerImpl : CBaseToggleImpl, CBaseTrigger
 {
     public CBaseTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _OnStartTouchOffset = -1;
+    internal static readonly LazySchema _OnStartTouchOffset = new(0x96DE10B1B4E38193);
 
     public ref CEntityIOOutput OnStartTouch
     {
         get
         {
-            if (_OnStartTouchOffset == -1) _OnStartTouchOffset = Schema.GetOffset(0x96DE10B1B4E38193);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchOffset.Value);
         }
     }
-    private static nint _OnStartTouchAllOffset = -1;
+    internal static readonly LazySchema _OnStartTouchAllOffset = new(0x96DE10B1BE1133C6);
 
     public ref CEntityIOOutput OnStartTouchAll
     {
         get
         {
-            if (_OnStartTouchAllOffset == -1) _OnStartTouchAllOffset = Schema.GetOffset(0x96DE10B1BE1133C6);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchAllOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchAllOffset.Value);
         }
     }
-    private static nint _OnEndTouchOffset = -1;
+    internal static readonly LazySchema _OnEndTouchOffset = new(0x96DE10B15D181B48);
 
     public ref CEntityIOOutput OnEndTouch
     {
         get
         {
-            if (_OnEndTouchOffset == -1) _OnEndTouchOffset = Schema.GetOffset(0x96DE10B15D181B48);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchOffset.Value);
         }
     }
-    private static nint _OnEndTouchAllOffset = -1;
+    internal static readonly LazySchema _OnEndTouchAllOffset = new(0x96DE10B1A5526E0B);
 
     public ref CEntityIOOutput OnEndTouchAll
     {
         get
         {
-            if (_OnEndTouchAllOffset == -1) _OnEndTouchAllOffset = Schema.GetOffset(0x96DE10B1A5526E0B);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchAllOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchAllOffset.Value);
         }
     }
-    private static nint _OnTouchingOffset = -1;
+    internal static readonly LazySchema _OnTouchingOffset = new(0x96DE10B1CD69EB01);
 
     public ref CEntityIOOutput OnTouching
     {
         get
         {
-            if (_OnTouchingOffset == -1) _OnTouchingOffset = Schema.GetOffset(0x96DE10B1CD69EB01);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingOffset.Value);
         }
     }
-    private static nint _OnTouchingEachEntityOffset = -1;
+    internal static readonly LazySchema _OnTouchingEachEntityOffset = new(0x96DE10B1CBC29227);
 
     public ref CEntityIOOutput OnTouchingEachEntity
     {
         get
         {
-            if (_OnTouchingEachEntityOffset == -1) _OnTouchingEachEntityOffset = Schema.GetOffset(0x96DE10B1CBC29227);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingEachEntityOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingEachEntityOffset.Value);
         }
     }
-    private static nint _OnNotTouchingOffset = -1;
+    internal static readonly LazySchema _OnNotTouchingOffset = new(0x96DE10B19603AF34);
 
     public ref CEntityIOOutput OnNotTouching
     {
         get
         {
-            if (_OnNotTouchingOffset == -1) _OnNotTouchingOffset = Schema.GetOffset(0x96DE10B19603AF34);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnNotTouchingOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnNotTouchingOffset.Value);
         }
     }
-    private static nint _OnTouchingChangedOffset = -1;
+    internal static readonly LazySchema _OnTouchingChangedOffset = new(0x96DE10B1AF544F1F);
 
     public ref CEntityIOOutput OnTouchingChanged
     {
         get
         {
-            if (_OnTouchingChangedOffset == -1) _OnTouchingChangedOffset = Schema.GetOffset(0x96DE10B1AF544F1F);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingChangedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingChangedOffset.Value);
         }
     }
-    private static nint _TouchingEntitiesOffset = -1;
+    internal static readonly LazySchema _TouchingEntitiesOffset = new(0x96DE10B1070A5E2D);
 
     public ref CUtlVector<CHandle<CBaseEntity>> TouchingEntities
     {
         get
         {
-            if (_TouchingEntitiesOffset == -1) _TouchingEntitiesOffset = Schema.GetOffset(0x96DE10B1070A5E2D);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_TouchingEntitiesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_TouchingEntitiesOffset.Value);
         }
     }
-    private static nint _FilterNameOffset = -1;
+    internal static readonly LazySchema _FilterNameOffset = new(0x96DE10B109C86445);
 
     public string FilterName
     {
         get
         {
-            if (_FilterNameOffset == -1) _FilterNameOffset = Schema.GetOffset(0x96DE10B109C86445);
-            return Schema.GetString(_Handle.Read<nint>(_FilterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_FilterNameOffset.Value));
         }
         set
         {
-            if (_FilterNameOffset == -1) _FilterNameOffset = Schema.GetOffset(0x96DE10B109C86445);
-            Schema.SetString(_Handle, _FilterNameOffset, value);
+            Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static nint _FilterOffset = -1;
+    internal static readonly LazySchema _FilterOffset = new(0x96DE10B145D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {
         get
         {
-            if (_FilterOffset == -1) _FilterOffset = Schema.GetOffset(0x96DE10B145D9E0B1);
-            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset);
+            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset.Value);
         }
     }
-    private static nint _DisabledOffset = -1;
+    internal static readonly LazySchema _DisabledOffset = new(0x96DE10B13A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x96DE10B13A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _UseAsyncQueriesOffset = -1;
+    internal static readonly LazySchema _UseAsyncQueriesOffset = new(0x96DE10B1DDD8EB18);
 
     public ref bool UseAsyncQueries
     {
         get
         {
-            if (_UseAsyncQueriesOffset == -1) _UseAsyncQueriesOffset = Schema.GetOffset(0x96DE10B1DDD8EB18);
-            return ref _Handle.AsRef<bool>(_UseAsyncQueriesOffset);
+            return ref _Handle.AsRef<bool>(_UseAsyncQueriesOffset.Value);
         }
     }
 

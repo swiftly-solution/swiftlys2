@@ -1,8 +1,9 @@
 using SwiftlyS2.Core.EntitySystem;
-using SwiftlyS2.Core.Events;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.SchemaDefinitions;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -19,17 +20,14 @@ internal static partial class GameHooksPublisher
         if (dropWeaponPtr == 0)
             throw new InvalidOperationException("Failed to find signature for CCSPlayer_WeaponServices::DropWeapon.");
 
-        if (IsWindows)
+        if (RuntimeInfo.IsWindows)
         {
             var dropWeaponUmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<DropWeaponWindows>(dropWeaponPtr);
             return dropWeaponUmanagedFunction.AddHook(next =>
             {
                 return ( weaponServices, playerWeapon, swapping ) =>
                 {
-                    var dummy = _pawnComponentPool.Rent();
-                    dummy.DangerousSetHandle(weaponServices);
-                    var player = dummy.ToPlayer();
-                    _pawnComponentPool.Return(dummy);
+                    var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(weaponServices);
                     if (player == null) return next()(weaponServices, playerWeapon, swapping);
 
                     var basePlayerWeapon = playerWeapon != nint.Zero ? EntityManager.GetEntityByAddress(playerWeapon) as CBasePlayerWeapon ?? _core.Memory.ToSchemaClass<CBasePlayerWeapon>(playerWeapon) : null;
@@ -41,18 +39,6 @@ internal static partial class GameHooksPublisher
                             SwappingWeapon = swapping == 1
                         }
                     };
-
-                    if (EventPublisher.ListensToWeaponDrop)
-                    {
-                        var ev = new OnWeaponServicesDropWeaponHook {
-                            WeaponServices = preCtx.Params.Player.PlayerPawn!.WeaponServices!,
-                            Weapon = preCtx.Params.Weapon,
-                            SwappingWeapon = preCtx.Params.SwappingWeapon,
-                            Result = preCtx.HookResult
-                        };
-                        EventPublisher.InvokeOnWeaponServicesDropWeaponHook(ev);
-                        if (ev.Result == HookResult.Stop || ev.Result == HookResult.CancelOriginal) return 0;
-                    }
 
                     InvokeDropWeaponPre(ref preCtx);
                     if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return 0;
@@ -74,10 +60,7 @@ internal static partial class GameHooksPublisher
             {
                 return ( weaponServices, playerWeapon, swapping ) =>
                 {
-                    var dummy = _pawnComponentPool.Rent();
-                    dummy.DangerousSetHandle(weaponServices);
-                    var player = dummy.ToPlayer();
-                    _pawnComponentPool.Return(dummy);
+                    var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(weaponServices);
                     if (player == null) return next()(weaponServices, playerWeapon, swapping);
 
                     var basePlayerWeapon = playerWeapon != nint.Zero ? EntityManager.GetEntityByAddress(playerWeapon) as CBasePlayerWeapon ?? _core.Memory.ToSchemaClass<CBasePlayerWeapon>(playerWeapon) : null;
@@ -89,18 +72,6 @@ internal static partial class GameHooksPublisher
                             SwappingWeapon = swapping == 1
                         }
                     };
-
-                    if (EventPublisher.ListensToWeaponDrop)
-                    {
-                        var ev = new OnWeaponServicesDropWeaponHook {
-                            WeaponServices = preCtx.Params.Player.PlayerPawn!.WeaponServices!,
-                            Weapon = preCtx.Params.Weapon,
-                            SwappingWeapon = preCtx.Params.SwappingWeapon,
-                            Result = preCtx.HookResult
-                        };
-                        EventPublisher.InvokeOnWeaponServicesDropWeaponHook(ev);
-                        if (ev.Result == HookResult.Stop || ev.Result == HookResult.CancelOriginal) return 0;
-                    }
 
                     InvokeDropWeaponPre(ref preCtx);
                     if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return 0;
@@ -127,7 +98,7 @@ internal static partial class GameHooksPublisher
             if (dropWeaponPtr == 0)
                 throw new InvalidOperationException("Failed to find signature for CCSPlayer_WeaponServices::DropWeapon.");
 
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 var dropWeaponUmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<DropWeaponWindows>(dropWeaponPtr);
                 dropWeaponUmanagedFunction.RemoveHook(hookId);

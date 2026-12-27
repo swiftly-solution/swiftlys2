@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class AttachmentHandle_tImpl : SchemaClass, AttachmentHandle_t
 {
     public AttachmentHandle_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0x7F31E925DCB0894A);
 
     public ref byte Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0x7F31E925DCB0894A);
-            return ref _Handle.AsRef<byte>(_ValueOffset);
+            return ref _Handle.AsRef<byte>(_ValueOffset.Value);
         }
     }
 

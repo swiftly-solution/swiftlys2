@@ -13,9 +13,9 @@ internal class CSVCMsg_SplitScreenImpl : NetMessage<CSVCMsg_SplitScreen>, CSVCMs
     }
 
     public ESplitScreenMessageType Type
-    { get => (ESplitScreenMessageType)Accessor.GetInt32("type"); set => Accessor.SetInt32("type", (int)value); }
+    { get => (ESplitScreenMessageType)Accessor.GetInt32(1 /* type */); set => Accessor.SetInt32(1 /* type */, (int)value); }
     public int Slot
-    { get => Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
+    { get => Accessor.GetInt32(2 /* slot */); set => Accessor.SetInt32(2 /* slot */, value); }
     public int PlayerIndex
-    { get => Accessor.GetInt32("player_index"); set => Accessor.SetInt32("player_index", value); }
-}
+    { get => Accessor.GetInt32(3 /* player_index */); set => Accessor.SetInt32(3 /* player_index */, value); }
+}

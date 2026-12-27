@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,96 +17,87 @@ internal partial class CMixSumImpl : CMixPropertyBaseImpl, CMixSum
 {
     public CMixSumImpl(nint handle) : base(handle) { }
 
-    private static nint _Volume1Offset = -1;
+    internal static readonly LazySchema _Volume1Offset = new(0x517B098F2B272668);
 
     public ref float Volume1
     {
         get
         {
-            if (_Volume1Offset == -1) _Volume1Offset = Schema.GetOffset(0x517B098F2B272668);
-            return ref _Handle.AsRef<float>(_Volume1Offset);
+            return ref _Handle.AsRef<float>(_Volume1Offset.Value);
         }
     }
-    private static nint _Volume2Offset = -1;
+    internal static readonly LazySchema _Volume2Offset = new(0x517B098F2E272B21);
 
     public ref float Volume2
     {
         get
         {
-            if (_Volume2Offset == -1) _Volume2Offset = Schema.GetOffset(0x517B098F2E272B21);
-            return ref _Handle.AsRef<float>(_Volume2Offset);
+            return ref _Handle.AsRef<float>(_Volume2Offset.Value);
         }
     }
-    private static nint _Volume3Offset = -1;
+    internal static readonly LazySchema _Volume3Offset = new(0x517B098F2D27298E);
 
     public ref float Volume3
     {
         get
         {
-            if (_Volume3Offset == -1) _Volume3Offset = Schema.GetOffset(0x517B098F2D27298E);
-            return ref _Handle.AsRef<float>(_Volume3Offset);
+            return ref _Handle.AsRef<float>(_Volume3Offset.Value);
         }
     }
-    private static nint _Volume4Offset = -1;
+    internal static readonly LazySchema _Volume4Offset = new(0x517B098F30272E47);
 
     public ref float Volume4
     {
         get
         {
-            if (_Volume4Offset == -1) _Volume4Offset = Schema.GetOffset(0x517B098F30272E47);
-            return ref _Handle.AsRef<float>(_Volume4Offset);
+            return ref _Handle.AsRef<float>(_Volume4Offset.Value);
         }
     }
-    private static nint _Volume5Offset = -1;
+    internal static readonly LazySchema _Volume5Offset = new(0x517B098F2F272CB4);
 
     public ref float Volume5
     {
         get
         {
-            if (_Volume5Offset == -1) _Volume5Offset = Schema.GetOffset(0x517B098F2F272CB4);
-            return ref _Handle.AsRef<float>(_Volume5Offset);
+            return ref _Handle.AsRef<float>(_Volume5Offset.Value);
         }
     }
-    private static nint _Volume6Offset = -1;
+    internal static readonly LazySchema _Volume6Offset = new(0x517B098F3227316D);
 
     public ref float Volume6
     {
         get
         {
-            if (_Volume6Offset == -1) _Volume6Offset = Schema.GetOffset(0x517B098F3227316D);
-            return ref _Handle.AsRef<float>(_Volume6Offset);
+            return ref _Handle.AsRef<float>(_Volume6Offset.Value);
         }
     }
-    private static nint _Volume7Offset = -1;
+    internal static readonly LazySchema _Volume7Offset = new(0x517B098F31272FDA);
 
     public ref float Volume7
     {
         get
         {
-            if (_Volume7Offset == -1) _Volume7Offset = Schema.GetOffset(0x517B098F31272FDA);
-            return ref _Handle.AsRef<float>(_Volume7Offset);
+            return ref _Handle.AsRef<float>(_Volume7Offset.Value);
         }
     }
-    private static nint _Volume8Offset = -1;
+    internal static readonly LazySchema _Volume8Offset = new(0x517B098F24271B63);
 
     public ref float Volume8
     {
         get
         {
-            if (_Volume8Offset == -1) _Volume8Offset = Schema.GetOffset(0x517B098F24271B63);
-            return ref _Handle.AsRef<float>(_Volume8Offset);
+            return ref _Handle.AsRef<float>(_Volume8Offset.Value);
         }
     }
-    private static nint _ChannelNameOffset = -1;
+    internal static readonly LazySchema _ChannelNameOffset = new(0x517B098F6089B11F);
     private SchemaUtlStringFixedArray? _ChannelNameInstance;
 
     public ISchemaUtlStringFixedArray ChannelName
     {
         get
         {
-            if (_ChannelNameOffset == -1) _ChannelNameOffset = Schema.GetOffset(0x517B098F6089B11F);
-            var instance = _ChannelNameInstance ??= new SchemaUtlStringFixedArray(0, 0x517B098F6089B11F, 8, 8, 8);
-            instance.DangerousSetHandle(_Handle + _ChannelNameOffset);
+            var instance = _ChannelNameInstance ??= new SchemaUtlStringFixedArray(0, 8, 8, 8);
+            instance.DangerousSetHandle(_Handle + _ChannelNameOffset.Value);
             return instance;
         }
     }

@@ -13,9 +13,9 @@ internal class CUserMsg_ParticleManager_CreatePhysicsSimImpl : TypedProtobuf<CUs
     }
 
     public string PropGroupName
-    { get => Accessor.GetString("prop_group_name"); set => Accessor.SetString("prop_group_name", value); }
+    { get => Accessor.GetString(1 /* prop_group_name */); set => Accessor.SetString(1 /* prop_group_name */, value); }
     public bool UseHighQualitySimulation
-    { get => Accessor.GetBool("use_high_quality_simulation"); set => Accessor.SetBool("use_high_quality_simulation", value); }
+    { get => Accessor.GetBool(2 /* use_high_quality_simulation */); set => Accessor.SetBool(2 /* use_high_quality_simulation */, value); }
     public uint MaxParticleCount
-    { get => Accessor.GetUInt32("max_particle_count"); set => Accessor.SetUInt32("max_particle_count", value); }
-}
+    { get => Accessor.GetUInt32(3 /* max_particle_count */); set => Accessor.SetUInt32(3 /* max_particle_count */, value); }
+}

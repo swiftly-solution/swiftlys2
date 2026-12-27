@@ -19,9 +19,9 @@ internal class EventHltvChatImpl : GameEvent<EventHltvChat>, EventHltvChat
     }
 
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(0x1DA5E0B4u /* text */); set => Accessor.SetString(0x1DA5E0B4u /* text */, value); }
 
     // steam id
     public ulong SteamID
-    { get => Accessor.GetUInt64("steamID"); set => Accessor.SetUInt64("steamID", value); }
+    { get => Accessor.GetUInt64(0x763F9E0Cu /* steamID */); set => Accessor.SetUInt64(0x763F9E0Cu /* steamID */, value); }
 }

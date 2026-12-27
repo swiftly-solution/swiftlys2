@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CVoiceContainerEnvelopeAnalyzerImpl : CVoiceContainerAnal
 {
     public CVoiceContainerEnvelopeAnalyzerImpl(nint handle) : base(handle) { }
 
-    private static nint _ModeOffset = -1;
+    internal static readonly LazySchema _ModeOffset = new(0xC5D0FF1990FD5BB2);
 
     public ref EMode_t Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0xC5D0FF1990FD5BB2);
-            return ref _Handle.AsRef<EMode_t>(_ModeOffset);
+            return ref _Handle.AsRef<EMode_t>(_ModeOffset.Value);
         }
     }
-    private static nint _AnalysisWindowMsOffset = -1;
+    internal static readonly LazySchema _AnalysisWindowMsOffset = new(0xC5D0FF198349BF07);
 
     public ref float AnalysisWindowMs
     {
         get
         {
-            if (_AnalysisWindowMsOffset == -1) _AnalysisWindowMsOffset = Schema.GetOffset(0xC5D0FF198349BF07);
-            return ref _Handle.AsRef<float>(_AnalysisWindowMsOffset);
+            return ref _Handle.AsRef<float>(_AnalysisWindowMsOffset.Value);
         }
     }
-    private static nint _ThresholdOffset = -1;
+    internal static readonly LazySchema _ThresholdOffset = new(0xC5D0FF197872FFEA);
 
     public ref float Threshold
     {
         get
         {
-            if (_ThresholdOffset == -1) _ThresholdOffset = Schema.GetOffset(0xC5D0FF197872FFEA);
-            return ref _Handle.AsRef<float>(_ThresholdOffset);
+            return ref _Handle.AsRef<float>(_ThresholdOffset.Value);
         }
     }
 

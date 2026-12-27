@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FeAntiTunnelGroupBuild_tImpl : SchemaClass, FeAntiTunnelG
 {
     public FeAntiTunnelGroupBuild_tImpl(nint handle) : base(handle) { }
 
-    private static nint _VertexMapHashOffset = -1;
+    internal static readonly LazySchema _VertexMapHashOffset = new(0x8189225C06BCA0A3);
 
     public ref uint VertexMapHash
     {
         get
         {
-            if (_VertexMapHashOffset == -1) _VertexMapHashOffset = Schema.GetOffset(0x8189225C06BCA0A3);
-            return ref _Handle.AsRef<uint>(_VertexMapHashOffset);
+            return ref _Handle.AsRef<uint>(_VertexMapHashOffset.Value);
         }
     }
-    private static nint _CollisionMaskOffset = -1;
+    internal static readonly LazySchema _CollisionMaskOffset = new(0x8189225C0CCF1BEF);
 
     public ref uint CollisionMask
     {
         get
         {
-            if (_CollisionMaskOffset == -1) _CollisionMaskOffset = Schema.GetOffset(0x8189225C0CCF1BEF);
-            return ref _Handle.AsRef<uint>(_CollisionMaskOffset);
+            return ref _Handle.AsRef<uint>(_CollisionMaskOffset.Value);
         }
     }
 

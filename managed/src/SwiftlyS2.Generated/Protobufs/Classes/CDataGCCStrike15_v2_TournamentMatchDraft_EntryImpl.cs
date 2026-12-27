@@ -13,7 +13,7 @@ internal class CDataGCCStrike15_v2_TournamentMatchDraft_EntryImpl : TypedProtobu
     }
 
     public int Mapid
-    { get => Accessor.GetInt32("mapid"); set => Accessor.SetInt32("mapid", value); }
+    { get => Accessor.GetInt32(1 /* mapid */); set => Accessor.SetInt32(1 /* mapid */, value); }
     public int TeamIdCt
-    { get => Accessor.GetInt32("team_id_ct"); set => Accessor.SetInt32("team_id_ct", value); }
-}
+    { get => Accessor.GetInt32(2 /* team_id_ct */); set => Accessor.SetInt32(2 /* team_id_ct */, value); }
+}

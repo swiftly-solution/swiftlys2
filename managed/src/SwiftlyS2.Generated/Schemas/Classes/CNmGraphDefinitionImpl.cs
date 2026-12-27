@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,149 +17,135 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
 {
     public CNmGraphDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _VariationIDOffset = -1;
+    internal static readonly LazySchema _VariationIDOffset = new(0xE028E08C8B90A5E3);
 
     public ref CGlobalSymbol VariationID
     {
         get
         {
-            if (_VariationIDOffset == -1) _VariationIDOffset = Schema.GetOffset(0xE028E08C8B90A5E3);
-            return ref _Handle.AsRef<CGlobalSymbol>(_VariationIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_VariationIDOffset.Value);
         }
     }
-    private static nint _SkeletonOffset = -1;
+    internal static readonly LazySchema _SkeletonOffset = new(0xE028E08CE77F030E);
 
     public ref CStrongHandle<InfoForResourceTypeCNmSkeleton> Skeleton
     {
         get
         {
-            if (_SkeletonOffset == -1) _SkeletonOffset = Schema.GetOffset(0xE028E08CE77F030E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset.Value);
         }
     }
-    private static nint _SupportedSecondarySkeletonsOffset = -1;
+    internal static readonly LazySchema _SupportedSecondarySkeletonsOffset = new(0xE028E08CA49C77FF);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>> SupportedSecondarySkeletons
     {
         get
         {
-            if (_SupportedSecondarySkeletonsOffset == -1) _SupportedSecondarySkeletonsOffset = Schema.GetOffset(0xE028E08CA49C77FF);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>>>(_SupportedSecondarySkeletonsOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>>>(_SupportedSecondarySkeletonsOffset.Value);
         }
     }
-    private static nint _UserDataOffset = -1;
+    internal static readonly LazySchema _UserDataOffset = new(0xE028E08CBDF39484);
     private CNmGraphVariationUserDataImpl? _UserDataInstance;
 
     public CNmGraphVariationUserData? UserData
     {
         get
         {
-            if (_UserDataOffset == -1) _UserDataOffset = Schema.GetOffset(0xE028E08CBDF39484);
-            var ptr = _Handle.Read<nint>(_UserDataOffset);
+            var ptr = _Handle.Read<nint>(_UserDataOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _UserDataInstance ??= new CNmGraphVariationUserDataImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _PersistentNodeIndicesOffset = -1;
+    internal static readonly LazySchema _PersistentNodeIndicesOffset = new(0xE028E08C90896209);
 
     public ref CUtlVector<short> PersistentNodeIndices
     {
         get
         {
-            if (_PersistentNodeIndicesOffset == -1) _PersistentNodeIndicesOffset = Schema.GetOffset(0xE028E08C90896209);
-            return ref _Handle.AsRef<CUtlVector<short>>(_PersistentNodeIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<short>>(_PersistentNodeIndicesOffset.Value);
         }
     }
-    private static nint _RootNodeIdxOffset = -1;
+    internal static readonly LazySchema _RootNodeIdxOffset = new(0xE028E08C25EE94C4);
 
     public ref short RootNodeIdx
     {
         get
         {
-            if (_RootNodeIdxOffset == -1) _RootNodeIdxOffset = Schema.GetOffset(0xE028E08C25EE94C4);
-            return ref _Handle.AsRef<short>(_RootNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_RootNodeIdxOffset.Value);
         }
     }
-    private static nint _ControlParameterIDsOffset = -1;
+    internal static readonly LazySchema _ControlParameterIDsOffset = new(0xE028E08C500E5F9D);
 
     public ref CUtlVector<CGlobalSymbol> ControlParameterIDs
     {
         get
         {
-            if (_ControlParameterIDsOffset == -1) _ControlParameterIDsOffset = Schema.GetOffset(0xE028E08C500E5F9D);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ControlParameterIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ControlParameterIDsOffset.Value);
         }
     }
-    private static nint _VirtualParameterIDsOffset = -1;
+    internal static readonly LazySchema _VirtualParameterIDsOffset = new(0xE028E08CB54BB9E7);
 
     public ref CUtlVector<CGlobalSymbol> VirtualParameterIDs
     {
         get
         {
-            if (_VirtualParameterIDsOffset == -1) _VirtualParameterIDsOffset = Schema.GetOffset(0xE028E08CB54BB9E7);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_VirtualParameterIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_VirtualParameterIDsOffset.Value);
         }
     }
-    private static nint _VirtualParameterNodeIndicesOffset = -1;
+    internal static readonly LazySchema _VirtualParameterNodeIndicesOffset = new(0xE028E08C1A18B610);
 
     public ref CUtlVector<short> VirtualParameterNodeIndices
     {
         get
         {
-            if (_VirtualParameterNodeIndicesOffset == -1) _VirtualParameterNodeIndicesOffset = Schema.GetOffset(0xE028E08C1A18B610);
-            return ref _Handle.AsRef<CUtlVector<short>>(_VirtualParameterNodeIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<short>>(_VirtualParameterNodeIndicesOffset.Value);
         }
     }
-    private static nint _ReferencedGraphSlotsOffset = -1;
+    internal static readonly LazySchema _ReferencedGraphSlotsOffset = new(0xE028E08C6244F6FF);
 
     public ref CUtlVector<CNmGraphDefinition__ReferencedGraphSlot_t> ReferencedGraphSlots
     {
         get
         {
-            if (_ReferencedGraphSlotsOffset == -1) _ReferencedGraphSlotsOffset = Schema.GetOffset(0xE028E08C6244F6FF);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ReferencedGraphSlot_t>>(_ReferencedGraphSlotsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ReferencedGraphSlot_t>>(_ReferencedGraphSlotsOffset.Value);
         }
     }
-    private static nint _ExternalGraphSlotsOffset = -1;
+    internal static readonly LazySchema _ExternalGraphSlotsOffset = new(0xE028E08CECBCD94F);
 
     public ref CUtlVector<CNmGraphDefinition__ExternalGraphSlot_t> ExternalGraphSlots
     {
         get
         {
-            if (_ExternalGraphSlotsOffset == -1) _ExternalGraphSlotsOffset = Schema.GetOffset(0xE028E08CECBCD94F);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ExternalGraphSlot_t>>(_ExternalGraphSlotsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ExternalGraphSlot_t>>(_ExternalGraphSlotsOffset.Value);
         }
     }
-    private static nint _ExternalPoseSlotsOffset = -1;
+    internal static readonly LazySchema _ExternalPoseSlotsOffset = new(0xE028E08CC2BA12A0);
 
     public ref CUtlVector<CNmGraphDefinition__ExternalPoseSlot_t> ExternalPoseSlots
     {
         get
         {
-            if (_ExternalPoseSlotsOffset == -1) _ExternalPoseSlotsOffset = Schema.GetOffset(0xE028E08CC2BA12A0);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ExternalPoseSlot_t>>(_ExternalPoseSlotsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ExternalPoseSlot_t>>(_ExternalPoseSlotsOffset.Value);
         }
     }
-    private static nint _NodePathsOffset = -1;
+    internal static readonly LazySchema _NodePathsOffset = new(0xE028E08CFF3E5A07);
 
     public ref CUtlVector<CUtlString> NodePaths
     {
         get
         {
-            if (_NodePathsOffset == -1) _NodePathsOffset = Schema.GetOffset(0xE028E08CFF3E5A07);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NodePathsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NodePathsOffset.Value);
         }
     }
-    private static nint _ResourcesOffset = -1;
+    internal static readonly LazySchema _ResourcesOffset = new(0xE028E08C227C3612);
 
     public ref CUtlVector<SchemaUntypedField> Resources
     {
         get
         {
-            if (_ResourcesOffset == -1) _ResourcesOffset = Schema.GetOffset(0xE028E08C227C3612);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ResourcesOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ResourcesOffset.Value);
         }
     }
 

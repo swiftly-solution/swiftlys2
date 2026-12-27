@@ -13,15 +13,15 @@ internal class CMsgServerPeerImpl : TypedProtobuf<CMsgServerPeer>, CMsgServerPee
     }
 
     public int PlayerSlot
-    { get => Accessor.GetInt32("player_slot"); set => Accessor.SetInt32("player_slot", value); }
+    { get => Accessor.GetInt32(1 /* player_slot */); set => Accessor.SetInt32(1 /* player_slot */, value); }
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(2 /* steamid */); set => Accessor.SetUInt64(2 /* steamid */, value); }
     public CMsgIPCAddress Ipc
-    { get => new CMsgIPCAddressImpl(NativeNetMessages.GetNestedMessage(Address, "ipc"), false); }
+    { get => new CMsgIPCAddressImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* ipc */), false); }
     public bool TheyHearYou
-    { get => Accessor.GetBool("they_hear_you"); set => Accessor.SetBool("they_hear_you", value); }
+    { get => Accessor.GetBool(4 /* they_hear_you */); set => Accessor.SetBool(4 /* they_hear_you */, value); }
     public bool YouHearThem
-    { get => Accessor.GetBool("you_hear_them"); set => Accessor.SetBool("you_hear_them", value); }
+    { get => Accessor.GetBool(5 /* you_hear_them */); set => Accessor.SetBool(5 /* you_hear_them */, value); }
     public bool IsListenserverHost
-    { get => Accessor.GetBool("is_listenserver_host"); set => Accessor.SetBool("is_listenserver_host", value); }
-}
+    { get => Accessor.GetBool(6 /* is_listenserver_host */); set => Accessor.SetBool(6 /* is_listenserver_host */, value); }
+}

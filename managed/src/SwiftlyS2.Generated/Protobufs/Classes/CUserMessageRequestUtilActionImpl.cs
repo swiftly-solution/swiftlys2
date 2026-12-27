@@ -13,13 +13,13 @@ internal class CUserMessageRequestUtilActionImpl : NetMessage<CUserMessageReques
     }
 
     public int Util1
-    { get => Accessor.GetInt32("util1"); set => Accessor.SetInt32("util1", value); }
+    { get => Accessor.GetInt32(2 /* util1 */); set => Accessor.SetInt32(2 /* util1 */, value); }
     public int Util2
-    { get => Accessor.GetInt32("util2"); set => Accessor.SetInt32("util2", value); }
+    { get => Accessor.GetInt32(3 /* util2 */); set => Accessor.SetInt32(3 /* util2 */, value); }
     public int Util3
-    { get => Accessor.GetInt32("util3"); set => Accessor.SetInt32("util3", value); }
+    { get => Accessor.GetInt32(4 /* util3 */); set => Accessor.SetInt32(4 /* util3 */, value); }
     public int Util4
-    { get => Accessor.GetInt32("util4"); set => Accessor.SetInt32("util4", value); }
+    { get => Accessor.GetInt32(5 /* util4 */); set => Accessor.SetInt32(5 /* util4 */, value); }
     public int Util5
-    { get => Accessor.GetInt32("util5"); set => Accessor.SetInt32("util5", value); }
-}
+    { get => Accessor.GetInt32(6 /* util5 */); set => Accessor.SetInt32(6 /* util5 */, value); }
+}

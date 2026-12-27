@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CScriptItemImpl : CItemImpl, CScriptItem
 {
     public CScriptItemImpl(nint handle) : base(handle) { }
 
-    private static nint _MoveTypeOverrideOffset = -1;
+    internal static readonly LazySchema _MoveTypeOverrideOffset = new(0x501D9DD2B4DC8A64);
 
     public ref MoveType_t MoveTypeOverride
     {
         get
         {
-            if (_MoveTypeOverrideOffset == -1) _MoveTypeOverrideOffset = Schema.GetOffset(0x501D9DD2B4DC8A64);
-            return ref _Handle.AsRef<MoveType_t>(_MoveTypeOverrideOffset);
+            return ref _Handle.AsRef<MoveType_t>(_MoveTypeOverrideOffset.Value);
         }
     }
 

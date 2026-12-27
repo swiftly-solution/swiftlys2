@@ -19,20 +19,20 @@ internal class EventVoteOptionsImpl : GameEvent<EventVoteOptions>, EventVoteOpti
 
     // Number of options - up to MAX_VOTE_OPTIONS
     public byte Count
-    { get => (byte)Accessor.GetInt32("count"); set => Accessor.SetInt32("count", value); }
+    { get => (byte)Accessor.GetInt32(0x14B7FE5Du /* count */); set => Accessor.SetInt32(0x14B7FE5Du /* count */, value); }
 
     public string Option1
-    { get => Accessor.GetString("option1"); set => Accessor.SetString("option1", value); }
+    { get => Accessor.GetString(0x3FB83248u /* option1 */); set => Accessor.SetString(0x3FB83248u /* option1 */, value); }
 
     public string Option2
-    { get => Accessor.GetString("option2"); set => Accessor.SetString("option2", value); }
+    { get => Accessor.GetString(0x2F3B0376u /* option2 */); set => Accessor.SetString(0x2F3B0376u /* option2 */, value); }
 
     public string Option3
-    { get => Accessor.GetString("option3"); set => Accessor.SetString("option3", value); }
+    { get => Accessor.GetString(0xA42AB59Fu /* option3 */); set => Accessor.SetString(0xA42AB59Fu /* option3 */, value); }
 
     public string Option4
-    { get => Accessor.GetString("option4"); set => Accessor.SetString("option4", value); }
+    { get => Accessor.GetString(0x7DFC21A9u /* option4 */); set => Accessor.SetString(0x7DFC21A9u /* option4 */, value); }
 
     public string Option5
-    { get => Accessor.GetString("option5"); set => Accessor.SetString("option5", value); }
+    { get => Accessor.GetString(0x446BA3CEu /* option5 */); set => Accessor.SetString(0x446BA3CEu /* option5 */, value); }
 }

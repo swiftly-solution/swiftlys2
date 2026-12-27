@@ -13,11 +13,11 @@ internal class CUserMsg_ParticleManager_DestroyParticleNamedImpl : TypedProtobuf
     }
 
     public ulong ParticleNameIndex
-    { get => Accessor.GetUInt64("particle_name_index"); set => Accessor.SetUInt64("particle_name_index", value); }
+    { get => Accessor.GetUInt64(1 /* particle_name_index */); set => Accessor.SetUInt64(1 /* particle_name_index */, value); }
     public uint EntityHandle
-    { get => Accessor.GetUInt32("entity_handle"); set => Accessor.SetUInt32("entity_handle", value); }
+    { get => Accessor.GetUInt32(2 /* entity_handle */); set => Accessor.SetUInt32(2 /* entity_handle */, value); }
     public bool DestroyImmediately
-    { get => Accessor.GetBool("destroy_immediately"); set => Accessor.SetBool("destroy_immediately", value); }
+    { get => Accessor.GetBool(3 /* destroy_immediately */); set => Accessor.SetBool(3 /* destroy_immediately */, value); }
     public bool PlayEndcap
-    { get => Accessor.GetBool("play_endcap"); set => Accessor.SetBool("play_endcap", value); }
-}
+    { get => Accessor.GetBool(4 /* play_endcap */); set => Accessor.SetBool(4 /* play_endcap */, value); }
+}

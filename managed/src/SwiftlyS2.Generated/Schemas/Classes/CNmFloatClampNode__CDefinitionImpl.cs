@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CNmFloatClampNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmFloatClampNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x77C3AAE295E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x77C3AAE295E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _ClampRangeOffset = -1;
+    internal static readonly LazySchema _ClampRangeOffset = new(0x77C3AAE2FED5C4A1);
     private SchemaUntypedField? _ClampRangeInstance;
 
     public SchemaUntypedField ClampRange
     {
         get
         {
-            if (_ClampRangeOffset == -1) _ClampRangeOffset = Schema.GetOffset(0x77C3AAE2FED5C4A1);
             var instance = _ClampRangeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ClampRangeOffset);
+            instance.DangerousSetHandle(_Handle + _ClampRangeOffset.Value);
             return instance;
         }
     }

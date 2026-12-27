@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmGraphDocBoneMaskSelectorNodeImpl : CNmGraphDocFlowNode
 {
     public CNmGraphDocBoneMaskSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _SwitchDynamicallyOffset = -1;
+    internal static readonly LazySchema _SwitchDynamicallyOffset = new(0xC9F568BA461869F8);
 
     public ref bool SwitchDynamically
     {
         get
         {
-            if (_SwitchDynamicallyOffset == -1) _SwitchDynamicallyOffset = Schema.GetOffset(0xC9F568BA461869F8);
-            return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset);
+            return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset.Value);
         }
     }
-    private static nint _OptionsOffset = -1;
+    internal static readonly LazySchema _OptionsOffset = new(0xC9F568BADC407EC5);
 
     public ref CUtlVector<CGlobalSymbol> Options
     {
         get
         {
-            if (_OptionsOffset == -1) _OptionsOffset = Schema.GetOffset(0xC9F568BADC407EC5);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_OptionsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_OptionsOffset.Value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xC9F568BA6D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0xC9F568BA6D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
 

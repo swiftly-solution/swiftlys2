@@ -20,53 +20,53 @@ internal class EventHltvChaseImpl : GameEvent<EventHltvChase>, EventHltvChase
 
     // primary traget index
     public CCSPlayerController Target1Controller
-    { get => Accessor.GetPlayerController("target1"); }
+    { get => Accessor.GetPlayerController(0x67A3701Cu /* target1 */); }
 
     // primary traget index
     public CCSPlayerPawn Target1Pawn
-    { get => Accessor.GetPlayerPawn("target1"); }
+    { get => Accessor.GetPlayerPawn(0x67A3701Cu /* target1 */); }
 
     // primary traget index
     public IPlayer? Target1Player
-    { get => Accessor.GetPlayer("target1"); }
+    { get => Accessor.GetPlayer(0x67A3701Cu /* target1 */); }
 
     // primary traget index
     public int Target1
-    { get => Accessor.GetInt32("target1"); set => Accessor.SetInt32("target1", value); }
+    { get => Accessor.GetInt32(0x67A3701Cu /* target1 */); set => Accessor.SetInt32(0x67A3701Cu /* target1 */, value); }
 
     // secondary traget index or 0
     public CCSPlayerController Target2Controller
-    { get => Accessor.GetPlayerController("target2"); }
+    { get => Accessor.GetPlayerController(0x2D63F274u /* target2 */); }
 
     // secondary traget index or 0
     public CCSPlayerPawn Target2Pawn
-    { get => Accessor.GetPlayerPawn("target2"); }
+    { get => Accessor.GetPlayerPawn(0x2D63F274u /* target2 */); }
 
     // secondary traget index or 0
     public IPlayer? Target2Player
-    { get => Accessor.GetPlayer("target2"); }
+    { get => Accessor.GetPlayer(0x2D63F274u /* target2 */); }
 
     // secondary traget index or 0
     public int Target2
-    { get => Accessor.GetInt32("target2"); set => Accessor.SetInt32("target2", value); }
+    { get => Accessor.GetInt32(0x2D63F274u /* target2 */); set => Accessor.SetInt32(0x2D63F274u /* target2 */, value); }
 
     // camera distance
     public short Distance
-    { get => (short)Accessor.GetInt32("distance"); set => Accessor.SetInt32("distance", value); }
+    { get => (short)Accessor.GetInt32(0x39B96498u /* distance */); set => Accessor.SetInt32(0x39B96498u /* distance */, value); }
 
     // view angle horizontal
     public short Theta
-    { get => (short)Accessor.GetInt32("theta"); set => Accessor.SetInt32("theta", value); }
+    { get => (short)Accessor.GetInt32(0x92D535BEu /* theta */); set => Accessor.SetInt32(0x92D535BEu /* theta */, value); }
 
     // view angle vertical
     public short Phi
-    { get => (short)Accessor.GetInt32("phi"); set => Accessor.SetInt32("phi", value); }
+    { get => (short)Accessor.GetInt32(0x5E9632C0u /* phi */); set => Accessor.SetInt32(0x5E9632C0u /* phi */, value); }
 
     // camera inertia
     public byte Inertia
-    { get => (byte)Accessor.GetInt32("inertia"); set => Accessor.SetInt32("inertia", value); }
+    { get => (byte)Accessor.GetInt32(0x5002E55Au /* inertia */); set => Accessor.SetInt32(0x5002E55Au /* inertia */, value); }
 
     // diretcor suggests to show ineye
     public byte InEye
-    { get => (byte)Accessor.GetInt32("ineye"); set => Accessor.SetInt32("ineye", value); }
+    { get => (byte)Accessor.GetInt32(0xB3887D10u /* ineye */); set => Accessor.SetInt32(0xB3887D10u /* ineye */, value); }
 }

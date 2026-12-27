@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMixDiffusorImpl : CMixPropertyBaseImpl, CMixDiffusor
 {
     public CMixDiffusorImpl(nint handle) : base(handle) { }
 
-    private static nint _SizeOffset = -1;
+    internal static readonly LazySchema _SizeOffset = new(0x54D720BA4CF0EBC6);
 
     public ref float Size
     {
         get
         {
-            if (_SizeOffset == -1) _SizeOffset = Schema.GetOffset(0x54D720BA4CF0EBC6);
-            return ref _Handle.AsRef<float>(_SizeOffset);
+            return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static nint _ComplexityOffset = -1;
+    internal static readonly LazySchema _ComplexityOffset = new(0x54D720BAF222266B);
 
     public ref float Complexity
     {
         get
         {
-            if (_ComplexityOffset == -1) _ComplexityOffset = Schema.GetOffset(0x54D720BAF222266B);
-            return ref _Handle.AsRef<float>(_ComplexityOffset);
+            return ref _Handle.AsRef<float>(_ComplexityOffset.Value);
         }
     }
-    private static nint _FeedbackOffset = -1;
+    internal static readonly LazySchema _FeedbackOffset = new(0x54D720BACD5446D4);
 
     public ref float Feedback
     {
         get
         {
-            if (_FeedbackOffset == -1) _FeedbackOffset = Schema.GetOffset(0x54D720BACD5446D4);
-            return ref _Handle.AsRef<float>(_FeedbackOffset);
+            return ref _Handle.AsRef<float>(_FeedbackOffset.Value);
         }
     }
-    private static nint _OutputGainOffset = -1;
+    internal static readonly LazySchema _OutputGainOffset = new(0x54D720BA73DB9445);
 
     public ref float OutputGain
     {
         get
         {
-            if (_OutputGainOffset == -1) _OutputGainOffset = Schema.GetOffset(0x54D720BA73DB9445);
-            return ref _Handle.AsRef<float>(_OutputGainOffset);
+            return ref _Handle.AsRef<float>(_OutputGainOffset.Value);
         }
     }
 

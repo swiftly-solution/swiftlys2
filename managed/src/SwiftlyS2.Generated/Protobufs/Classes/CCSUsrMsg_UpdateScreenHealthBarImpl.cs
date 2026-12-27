@@ -13,11 +13,11 @@ internal class CCSUsrMsg_UpdateScreenHealthBarImpl : NetMessage<CCSUsrMsg_Update
     }
 
     public int Entidx
-    { get => Accessor.GetInt32("entidx"); set => Accessor.SetInt32("entidx", value); }
+    { get => Accessor.GetInt32(1 /* entidx */); set => Accessor.SetInt32(1 /* entidx */, value); }
     public float HealthratioOld
-    { get => Accessor.GetFloat("healthratio_old"); set => Accessor.SetFloat("healthratio_old", value); }
+    { get => Accessor.GetFloat(2 /* healthratio_old */); set => Accessor.SetFloat(2 /* healthratio_old */, value); }
     public float HealthratioNew
-    { get => Accessor.GetFloat("healthratio_new"); set => Accessor.SetFloat("healthratio_new", value); }
+    { get => Accessor.GetFloat(3 /* healthratio_new */); set => Accessor.SetFloat(3 /* healthratio_new */, value); }
     public int Style
-    { get => Accessor.GetInt32("style"); set => Accessor.SetInt32("style", value); }
-}
+    { get => Accessor.GetInt32(4 /* style */); set => Accessor.SetInt32(4 /* style */, value); }
+}

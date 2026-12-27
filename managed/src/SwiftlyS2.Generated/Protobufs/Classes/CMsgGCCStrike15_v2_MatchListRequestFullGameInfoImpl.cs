@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_MatchListRequestFullGameInfoImpl : TypedProtob
     }
 
     public ulong Matchid
-    { get => Accessor.GetUInt64("matchid"); set => Accessor.SetUInt64("matchid", value); }
+    { get => Accessor.GetUInt64(1 /* matchid */); set => Accessor.SetUInt64(1 /* matchid */, value); }
     public ulong Outcomeid
-    { get => Accessor.GetUInt64("outcomeid"); set => Accessor.SetUInt64("outcomeid", value); }
+    { get => Accessor.GetUInt64(2 /* outcomeid */); set => Accessor.SetUInt64(2 /* outcomeid */, value); }
     public uint Token
-    { get => Accessor.GetUInt32("token"); set => Accessor.SetUInt32("token", value); }
-}
+    { get => Accessor.GetUInt32(3 /* token */); set => Accessor.SetUInt32(3 /* token */, value); }
+}

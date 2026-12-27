@@ -19,33 +19,33 @@ internal class EventVipKilledImpl : GameEvent<EventVipKilled>, EventVipKilled
 
     // player who was the VIP
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // player who was the VIP
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // player who was the VIP
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // player who was the VIP
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // user ID who killed the VIP
     public CCSPlayerController AttackerController
-    { get => Accessor.GetPlayerController("attacker"); }
+    { get => Accessor.GetPlayerController(0xC819DD8Au /* attacker */); }
 
     // user ID who killed the VIP
     public CCSPlayerPawn AttackerPawn
-    { get => Accessor.GetPlayerPawn("attacker"); }
+    { get => Accessor.GetPlayerPawn(0xC819DD8Au /* attacker */); }
 
     // user ID who killed the VIP
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     // user ID who killed the VIP
     public int Attacker
-    { get => Accessor.GetInt32("attacker"); set => Accessor.SetInt32("attacker", value); }
+    { get => Accessor.GetInt32(0xC819DD8Au /* attacker */); set => Accessor.SetInt32(0xC819DD8Au /* attacker */, value); }
 }

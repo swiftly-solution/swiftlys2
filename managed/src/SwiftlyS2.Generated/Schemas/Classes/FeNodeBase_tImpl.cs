@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
 {
     public FeNodeBase_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    internal static readonly LazySchema _NodeOffset = new(0x74CA29BECD6694B9);
 
     public ref ushort Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0x74CA29BECD6694B9);
-            return ref _Handle.AsRef<ushort>(_NodeOffset);
+            return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static nint _DummyOffset = -1;
+    internal static readonly LazySchema _DummyOffset = new(0x74CA29BECD8BAE5F);
     private SchemaFixedArray<ushort>? _DummyInstance;
 
     public ISchemaFixedArray<ushort> Dummy
     {
         get
         {
-            if (_DummyOffset == -1) _DummyOffset = Schema.GetOffset(0x74CA29BECD8BAE5F);
-            var instance = _DummyInstance ??= new SchemaFixedArray<ushort>(0, 0x74CA29BECD8BAE5F, 3, 2, 2);
-            instance.DangerousSetHandle(_Handle + _DummyOffset);
+            var instance = _DummyInstance ??= new SchemaFixedArray<ushort>(0, 3, 2, 2);
+            instance.DangerousSetHandle(_Handle + _DummyOffset.Value);
             return instance;
         }
     }
-    private static nint _NodeX0Offset = -1;
+    internal static readonly LazySchema _NodeX0Offset = new(0x74CA29BE81C7FEB9);
 
     public ref ushort NodeX0
     {
         get
         {
-            if (_NodeX0Offset == -1) _NodeX0Offset = Schema.GetOffset(0x74CA29BE81C7FEB9);
-            return ref _Handle.AsRef<ushort>(_NodeX0Offset);
+            return ref _Handle.AsRef<ushort>(_NodeX0Offset.Value);
         }
     }
-    private static nint _NodeX1Offset = -1;
+    internal static readonly LazySchema _NodeX1Offset = new(0x74CA29BE80C7FD26);
 
     public ref ushort NodeX1
     {
         get
         {
-            if (_NodeX1Offset == -1) _NodeX1Offset = Schema.GetOffset(0x74CA29BE80C7FD26);
-            return ref _Handle.AsRef<ushort>(_NodeX1Offset);
+            return ref _Handle.AsRef<ushort>(_NodeX1Offset.Value);
         }
     }
-    private static nint _NodeY0Offset = -1;
+    internal static readonly LazySchema _NodeY0Offset = new(0x74CA29BE7BC5B6B0);
 
     public ref ushort NodeY0
     {
         get
         {
-            if (_NodeY0Offset == -1) _NodeY0Offset = Schema.GetOffset(0x74CA29BE7BC5B6B0);
-            return ref _Handle.AsRef<ushort>(_NodeY0Offset);
+            return ref _Handle.AsRef<ushort>(_NodeY0Offset.Value);
         }
     }
-    private static nint _NodeY1Offset = -1;
+    internal static readonly LazySchema _NodeY1Offset = new(0x74CA29BE7CC5B843);
 
     public ref ushort NodeY1
     {
         get
         {
-            if (_NodeY1Offset == -1) _NodeY1Offset = Schema.GetOffset(0x74CA29BE7CC5B843);
-            return ref _Handle.AsRef<ushort>(_NodeY1Offset);
+            return ref _Handle.AsRef<ushort>(_NodeY1Offset.Value);
         }
     }
-    private static nint _AdjustOffset = -1;
+    internal static readonly LazySchema _AdjustOffset = new(0x74CA29BE0F6C0983);
 
     public ref QuaternionStorage Adjust
     {
         get
         {
-            if (_AdjustOffset == -1) _AdjustOffset = Schema.GetOffset(0x74CA29BE0F6C0983);
-            return ref _Handle.AsRef<QuaternionStorage>(_AdjustOffset);
+            return ref _Handle.AsRef<QuaternionStorage>(_AdjustOffset.Value);
         }
     }
 

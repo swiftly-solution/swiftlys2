@@ -13,5 +13,5 @@ internal class CUIFontFilePackagePB_CUIEncryptedFontFilePBImpl : TypedProtobuf<C
     }
 
     public byte[] EncryptedContents
-    { get => Accessor.GetBytes("encrypted_contents"); set => Accessor.SetBytes("encrypted_contents", value); }
-}
+    { get => Accessor.GetBytes(1 /* encrypted_contents */); set => Accessor.SetBytes(1 /* encrypted_contents */, value); }
+}

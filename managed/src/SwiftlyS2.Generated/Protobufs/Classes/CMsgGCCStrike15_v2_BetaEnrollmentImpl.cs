@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_BetaEnrollmentImpl : TypedProtobuf<CMsgGCCStri
     }
 
     public uint Eresult
-    { get => Accessor.GetUInt32("eresult"); set => Accessor.SetUInt32("eresult", value); }
-}
+    { get => Accessor.GetUInt32(1 /* eresult */); set => Accessor.SetUInt32(1 /* eresult */, value); }
+}

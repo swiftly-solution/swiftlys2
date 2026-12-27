@@ -13,9 +13,9 @@ internal class CWorkshop_PopulateItemDescriptions_Request_SingleItemDescriptionI
     }
 
     public uint Gameitemid
-    { get => Accessor.GetUInt32("gameitemid"); set => Accessor.SetUInt32("gameitemid", value); }
+    { get => Accessor.GetUInt32(1 /* gameitemid */); set => Accessor.SetUInt32(1 /* gameitemid */, value); }
     public string ItemDescription
-    { get => Accessor.GetString("item_description"); set => Accessor.SetString("item_description", value); }
+    { get => Accessor.GetString(2 /* item_description */); set => Accessor.SetString(2 /* item_description */, value); }
     public bool OnePerAccount
-    { get => Accessor.GetBool("one_per_account"); set => Accessor.SetBool("one_per_account", value); }
-}
+    { get => Accessor.GetBool(3 /* one_per_account */); set => Accessor.SetBool(3 /* one_per_account */, value); }
+}

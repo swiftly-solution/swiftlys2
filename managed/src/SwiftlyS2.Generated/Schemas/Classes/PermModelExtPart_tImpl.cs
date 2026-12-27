@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class PermModelExtPart_tImpl : SchemaClass, PermModelExtPart_t
 {
     public PermModelExtPart_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformOffset = -1;
+    internal static readonly LazySchema _TransformOffset = new(0xCA30851D6EC5209B);
 
     public ref CTransform Transform
     {
         get
         {
-            if (_TransformOffset == -1) _TransformOffset = Schema.GetOffset(0xCA30851D6EC5209B);
-            return ref _Handle.AsRef<CTransform>(_TransformOffset);
+            return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xCA30851DCAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xCA30851DCAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xCA30851DCAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _ParentOffset = -1;
+    internal static readonly LazySchema _ParentOffset = new(0xCA30851D0AABB9D1);
 
     public ref int Parent
     {
         get
         {
-            if (_ParentOffset == -1) _ParentOffset = Schema.GetOffset(0xCA30851D0AABB9D1);
-            return ref _Handle.AsRef<int>(_ParentOffset);
+            return ref _Handle.AsRef<int>(_ParentOffset.Value);
         }
     }
-    private static nint _RefModelOffset = -1;
+    internal static readonly LazySchema _RefModelOffset = new(0xCA30851D63E6E3DF);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> RefModel
     {
         get
         {
-            if (_RefModelOffset == -1) _RefModelOffset = Schema.GetOffset(0xCA30851D63E6E3DF);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_RefModelOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_RefModelOffset.Value);
         }
     }
 

@@ -32,9 +32,12 @@ public interface EventHltvCameraman : IGameEvent<EventHltvCameraman>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // camera man entity index
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// camera man entity index
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// camera man entity index

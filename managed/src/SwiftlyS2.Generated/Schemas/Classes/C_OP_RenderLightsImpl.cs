@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
 {
     public C_OP_RenderLightsImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimationRateOffset = -1;
+    internal static readonly LazySchema _AnimationRateOffset = new(0x534FF0BC607083AD);
 
     public ref float AnimationRate
     {
         get
         {
-            if (_AnimationRateOffset == -1) _AnimationRateOffset = Schema.GetOffset(0x534FF0BC607083AD);
-            return ref _Handle.AsRef<float>(_AnimationRateOffset);
+            return ref _Handle.AsRef<float>(_AnimationRateOffset.Value);
         }
     }
-    private static nint _AnimationTypeOffset = -1;
+    internal static readonly LazySchema _AnimationTypeOffset = new(0x534FF0BCB93FDFD1);
 
     public ref AnimationType_t AnimationType
     {
         get
         {
-            if (_AnimationTypeOffset == -1) _AnimationTypeOffset = Schema.GetOffset(0x534FF0BCB93FDFD1);
-            return ref _Handle.AsRef<AnimationType_t>(_AnimationTypeOffset);
+            return ref _Handle.AsRef<AnimationType_t>(_AnimationTypeOffset.Value);
         }
     }
-    private static nint _AnimateInFPSOffset = -1;
+    internal static readonly LazySchema _AnimateInFPSOffset = new(0x534FF0BC7C271B16);
 
     public ref bool AnimateInFPS
     {
         get
         {
-            if (_AnimateInFPSOffset == -1) _AnimateInFPSOffset = Schema.GetOffset(0x534FF0BC7C271B16);
-            return ref _Handle.AsRef<bool>(_AnimateInFPSOffset);
+            return ref _Handle.AsRef<bool>(_AnimateInFPSOffset.Value);
         }
     }
-    private static nint _MinSizeOffset = -1;
+    internal static readonly LazySchema _MinSizeOffset = new(0x534FF0BCBDC3B198);
 
     public ref float MinSize
     {
         get
         {
-            if (_MinSizeOffset == -1) _MinSizeOffset = Schema.GetOffset(0x534FF0BCBDC3B198);
-            return ref _Handle.AsRef<float>(_MinSizeOffset);
+            return ref _Handle.AsRef<float>(_MinSizeOffset.Value);
         }
     }
-    private static nint _MaxSizeOffset = -1;
+    internal static readonly LazySchema _MaxSizeOffset = new(0x534FF0BC8CA4E6BE);
 
     public ref float MaxSize
     {
         get
         {
-            if (_MaxSizeOffset == -1) _MaxSizeOffset = Schema.GetOffset(0x534FF0BC8CA4E6BE);
-            return ref _Handle.AsRef<float>(_MaxSizeOffset);
+            return ref _Handle.AsRef<float>(_MaxSizeOffset.Value);
         }
     }
-    private static nint _StartFadeSizeOffset = -1;
+    internal static readonly LazySchema _StartFadeSizeOffset = new(0x534FF0BCBA251D92);
 
     public ref float StartFadeSize
     {
         get
         {
-            if (_StartFadeSizeOffset == -1) _StartFadeSizeOffset = Schema.GetOffset(0x534FF0BCBA251D92);
-            return ref _Handle.AsRef<float>(_StartFadeSizeOffset);
+            return ref _Handle.AsRef<float>(_StartFadeSizeOffset.Value);
         }
     }
-    private static nint _EndFadeSizeOffset = -1;
+    internal static readonly LazySchema _EndFadeSizeOffset = new(0x534FF0BC2D3FD423);
 
     public ref float EndFadeSize
     {
         get
         {
-            if (_EndFadeSizeOffset == -1) _EndFadeSizeOffset = Schema.GetOffset(0x534FF0BC2D3FD423);
-            return ref _Handle.AsRef<float>(_EndFadeSizeOffset);
+            return ref _Handle.AsRef<float>(_EndFadeSizeOffset.Value);
         }
     }
 

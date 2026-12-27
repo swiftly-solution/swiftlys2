@@ -20,17 +20,17 @@ internal class EventHltvStatusImpl : GameEvent<EventHltvStatus>, EventHltvStatus
 
     // number of HLTV spectators
     public int Clients
-    { get => Accessor.GetInt32("clients"); set => Accessor.SetInt32("clients", value); }
+    { get => Accessor.GetInt32(0x04CAC7BFu /* clients */); set => Accessor.SetInt32(0x04CAC7BFu /* clients */, value); }
 
     // number of HLTV slots
     public int Slots
-    { get => Accessor.GetInt32("slots"); set => Accessor.SetInt32("slots", value); }
+    { get => Accessor.GetInt32(0x2868FD61u /* slots */); set => Accessor.SetInt32(0x2868FD61u /* slots */, value); }
 
     // number of HLTV proxies
     public short Proxies
-    { get => (short)Accessor.GetInt32("proxies"); set => Accessor.SetInt32("proxies", value); }
+    { get => (short)Accessor.GetInt32(0x45FC62A8u /* proxies */); set => Accessor.SetInt32(0x45FC62A8u /* proxies */, value); }
 
     // disptach master IP:port
     public string Master
-    { get => Accessor.GetString("master"); set => Accessor.SetString("master", value); }
+    { get => Accessor.GetString(0xFA29CF3Du /* master */); set => Accessor.SetString(0xFA29CF3Du /* master */, value); }
 }

@@ -13,5 +13,5 @@ internal class CMsgKickFromPartyImpl : TypedProtobuf<CMsgKickFromParty>, CMsgKic
     }
 
     public ulong SteamId
-    { get => Accessor.GetUInt64("steam_id"); set => Accessor.SetUInt64("steam_id", value); }
-}
+    { get => Accessor.GetUInt64(1 /* steam_id */); set => Accessor.SetUInt64(1 /* steam_id */, value); }
+}

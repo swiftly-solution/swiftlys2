@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerSndSosOpvarSndSosTriggerOpvarWaitOver()
     {
-        CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverHookGuid = CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPipeline(a1, () => next()(a1)));
+        CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverHookGuid = CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPipeline(a1, next));
         return CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPipeline(nint a1, Action callOriginal)
+    private static void CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPipeline(nint a1, Func<CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CTriggerSndSosOpvar>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CTriggerSndSosOpvar ?? Helper.AsSchema<CTriggerSndSosOpvar>(a1);
 
             var preCtx = new CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPreContext { SchemaObject = schemaObject };
             InvokeCTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPostContext { SchemaObject = schemaObject };
             InvokeCTriggerSndSosOpvarSndSosTriggerOpvarWaitOverPost(ref postCtx);

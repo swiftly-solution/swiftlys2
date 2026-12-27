@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_GetEventFavorites_ResponseImpl : TypedProtobuf
     }
 
     public bool AllEvents
-    { get => Accessor.GetBool("all_events"); set => Accessor.SetBool("all_events", value); }
+    { get => Accessor.GetBool(1 /* all_events */); set => Accessor.SetBool(1 /* all_events */, value); }
     public string JsonFavorites
-    { get => Accessor.GetString("json_favorites"); set => Accessor.SetString("json_favorites", value); }
+    { get => Accessor.GetString(2 /* json_favorites */); set => Accessor.SetString(2 /* json_favorites */, value); }
     public string JsonFeatured
-    { get => Accessor.GetString("json_featured"); set => Accessor.SetString("json_featured", value); }
-}
+    { get => Accessor.GetString(3 /* json_featured */); set => Accessor.SetString(3 /* json_featured */, value); }
+}

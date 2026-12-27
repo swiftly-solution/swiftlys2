@@ -13,11 +13,11 @@ internal class AccountActivityImpl : TypedProtobuf<AccountActivity>, AccountActi
     }
 
     public uint Activity
-    { get => Accessor.GetUInt32("activity"); set => Accessor.SetUInt32("activity", value); }
+    { get => Accessor.GetUInt32(1 /* activity */); set => Accessor.SetUInt32(1 /* activity */, value); }
     public uint Mode
-    { get => Accessor.GetUInt32("mode"); set => Accessor.SetUInt32("mode", value); }
+    { get => Accessor.GetUInt32(2 /* mode */); set => Accessor.SetUInt32(2 /* mode */, value); }
     public uint Map
-    { get => Accessor.GetUInt32("map"); set => Accessor.SetUInt32("map", value); }
+    { get => Accessor.GetUInt32(3 /* map */); set => Accessor.SetUInt32(3 /* map */, value); }
     public ulong Matchid
-    { get => Accessor.GetUInt64("matchid"); set => Accessor.SetUInt64("matchid", value); }
-}
+    { get => Accessor.GetUInt64(4 /* matchid */); set => Accessor.SetUInt64(4 /* matchid */, value); }
+}

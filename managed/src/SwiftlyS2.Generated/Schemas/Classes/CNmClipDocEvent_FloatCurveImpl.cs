@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class CNmClipDocEvent_FloatCurveImpl : CNmClipDocEventImpl, CNm
 {
     public CNmClipDocEvent_FloatCurveImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    internal static readonly LazySchema _IDOffset = new(0xCA64E85595066900);
 
     public string ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xCA64E85595066900);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_IDOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_IDOffset.Value));
         }
         set
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xCA64E85595066900);
-            Schema.SetCUtlString(_Handle, _IDOffset, value);
+            Schema.SetCUtlString(_Handle, _IDOffset.Value, value);
         }
     }
-    private static nint _CurveOffset = -1;
+    internal static readonly LazySchema _CurveOffset = new(0xCA64E855BFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve
     {
         get
         {
-            if (_CurveOffset == -1) _CurveOffset = Schema.GetOffset(0xCA64E855BFFA0B34);
             var instance = _CurveInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CurveOffset);
+            instance.DangerousSetHandle(_Handle + _CurveOffset.Value);
             return instance;
         }
     }

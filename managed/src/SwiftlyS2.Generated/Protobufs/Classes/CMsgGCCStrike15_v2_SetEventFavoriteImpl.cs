@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_SetEventFavoriteImpl : TypedProtobuf<CMsgGCCSt
     }
 
     public ulong Eventid
-    { get => Accessor.GetUInt64("eventid"); set => Accessor.SetUInt64("eventid", value); }
+    { get => Accessor.GetUInt64(1 /* eventid */); set => Accessor.SetUInt64(1 /* eventid */, value); }
     public bool IsFavorite
-    { get => Accessor.GetBool("is_favorite"); set => Accessor.SetBool("is_favorite", value); }
-}
+    { get => Accessor.GetBool(2 /* is_favorite */); set => Accessor.SetBool(2 /* is_favorite */, value); }
+}

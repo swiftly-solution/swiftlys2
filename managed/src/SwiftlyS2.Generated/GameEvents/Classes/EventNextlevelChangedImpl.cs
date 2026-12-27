@@ -19,11 +19,11 @@ internal class EventNextlevelChangedImpl : GameEvent<EventNextlevelChanged>, Eve
     }
 
     public string NextLevel
-    { get => Accessor.GetString("nextlevel"); set => Accessor.SetString("nextlevel", value); }
+    { get => Accessor.GetString(0x43A90FF7u /* nextlevel */); set => Accessor.SetString(0x43A90FF7u /* nextlevel */, value); }
 
     public string MapGroup
-    { get => Accessor.GetString("mapgroup"); set => Accessor.SetString("mapgroup", value); }
+    { get => Accessor.GetString(0x6D8EA444u /* mapgroup */); set => Accessor.SetString(0x6D8EA444u /* mapgroup */, value); }
 
     public string SkirmishMode
-    { get => Accessor.GetString("skirmishmode"); set => Accessor.SetString("skirmishmode", value); }
+    { get => Accessor.GetString(0x1836D70Cu /* skirmishmode */); set => Accessor.SetString(0x1836D70Cu /* skirmishmode */, value); }
 }

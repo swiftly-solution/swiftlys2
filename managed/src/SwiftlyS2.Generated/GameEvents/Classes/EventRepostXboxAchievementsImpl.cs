@@ -19,5 +19,5 @@ internal class EventRepostXboxAchievementsImpl : GameEvent<EventRepostXboxAchiev
 
     // splitscreen ID
     public short SplitScreenPlayer
-    { get => (short)Accessor.GetInt32("splitscreenplayer"); set => Accessor.SetInt32("splitscreenplayer", value); }
+    { get => (short)Accessor.GetInt32(0x2B7455CEu /* splitscreenplayer */); set => Accessor.SetInt32(0x2B7455CEu /* splitscreenplayer */, value); }
 }

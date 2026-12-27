@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerWeekImpl : TypedPr
     }
 
     public ulong WeekId
-    { get => Accessor.GetUInt64("week_id"); set => Accessor.SetUInt64("week_id", value); }
+    { get => Accessor.GetUInt64(1 /* week_id */); set => Accessor.SetUInt64(1 /* week_id */, value); }
     public uint RankId
-    { get => Accessor.GetUInt32("rank_id"); set => Accessor.SetUInt32("rank_id", value); }
+    { get => Accessor.GetUInt32(2 /* rank_id */); set => Accessor.SetUInt32(2 /* rank_id */, value); }
     public uint MatchesPlayed
-    { get => Accessor.GetUInt32("matches_played"); set => Accessor.SetUInt32("matches_played", value); }
-}
+    { get => Accessor.GetUInt32(3 /* matches_played */); set => Accessor.SetUInt32(3 /* matches_played */, value); }
+}

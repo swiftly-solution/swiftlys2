@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class CPulse_BlackboardReferenceImpl : SchemaClass, CPulse_Blac
 {
     public CPulse_BlackboardReferenceImpl(nint handle) : base(handle) { }
 
-    private static nint _BlackboardResourceOffset = -1;
+    internal static readonly LazySchema _BlackboardResourceOffset = new(0xEF83970A45E704DE);
 
     public ref CStrongHandle<InfoForResourceTypeIPulseGraphDef> BlackboardResource
     {
         get
         {
-            if (_BlackboardResourceOffset == -1) _BlackboardResourceOffset = Schema.GetOffset(0xEF83970A45E704DE);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIPulseGraphDef>>(_BlackboardResourceOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIPulseGraphDef>>(_BlackboardResourceOffset.Value);
         }
     }
-    private static nint _BlackboardResource1Offset = -1;
+    internal static readonly LazySchema _BlackboardResource1Offset = new(0xEF83970A83127470);
     private SchemaUntypedField? _BlackboardResource1Instance;
 
     public SchemaUntypedField BlackboardResource1
     {
         get
         {
-            if (_BlackboardResource1Offset == -1) _BlackboardResource1Offset = Schema.GetOffset(0xEF83970A83127470);
             var instance = _BlackboardResource1Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _BlackboardResource1Offset);
+            instance.DangerousSetHandle(_Handle + _BlackboardResource1Offset.Value);
             return instance;
         }
     }
-    private static nint _NodeIDOffset = -1;
+    internal static readonly LazySchema _NodeIDOffset = new(0xEF83970A0FD6755C);
     private PulseDocNodeID_tImpl? _NodeIDInstance;
 
     public PulseDocNodeID_t NodeID
     {
         get
         {
-            if (_NodeIDOffset == -1) _NodeIDOffset = Schema.GetOffset(0xEF83970A0FD6755C);
             var instance = _NodeIDInstance ??= new PulseDocNodeID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _NodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _NodeNameOffset = -1;
+    internal static readonly LazySchema _NodeNameOffset = new(0xEF83970A3FB4DAAE);
 
     public ref CGlobalSymbol NodeName
     {
         get
         {
-            if (_NodeNameOffset == -1) _NodeNameOffset = Schema.GetOffset(0xEF83970A3FB4DAAE);
-            return ref _Handle.AsRef<CGlobalSymbol>(_NodeNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_NodeNameOffset.Value);
         }
     }
 

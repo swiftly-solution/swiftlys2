@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,56 @@ internal partial class CBaseToolInfoImpl : SchemaClass, CBaseToolInfo
 {
     public CBaseToolInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    internal static readonly LazySchema _NameOffset = new(0xE239E351CAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE239E351CAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE239E351CAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _OverrideToolShortcutNameOffset = -1;
+    internal static readonly LazySchema _OverrideToolShortcutNameOffset = new(0xE239E3519E56599E);
 
     public string OverrideToolShortcutName
     {
         get
         {
-            if (_OverrideToolShortcutNameOffset == -1) _OverrideToolShortcutNameOffset = Schema.GetOffset(0xE239E3519E56599E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OverrideToolShortcutNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OverrideToolShortcutNameOffset.Value));
         }
         set
         {
-            if (_OverrideToolShortcutNameOffset == -1) _OverrideToolShortcutNameOffset = Schema.GetOffset(0xE239E3519E56599E);
-            Schema.SetCUtlString(_Handle, _OverrideToolShortcutNameOffset, value);
+            Schema.SetCUtlString(_Handle, _OverrideToolShortcutNameOffset.Value, value);
         }
     }
-    private static nint _FriendlyNameOffset = -1;
+    internal static readonly LazySchema _FriendlyNameOffset = new(0xE239E351112DB23D);
 
     public string FriendlyName
     {
         get
         {
-            if (_FriendlyNameOffset == -1) _FriendlyNameOffset = Schema.GetOffset(0xE239E351112DB23D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FriendlyNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FriendlyNameOffset.Value));
         }
         set
         {
-            if (_FriendlyNameOffset == -1) _FriendlyNameOffset = Schema.GetOffset(0xE239E351112DB23D);
-            Schema.SetCUtlString(_Handle, _FriendlyNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static nint _ToolIconOffset = -1;
+    internal static readonly LazySchema _ToolIconOffset = new(0xE239E35123D79B66);
 
     public string ToolIcon
     {
         get
         {
-            if (_ToolIconOffset == -1) _ToolIconOffset = Schema.GetOffset(0xE239E35123D79B66);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ToolIconOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ToolIconOffset.Value));
         }
         set
         {
-            if (_ToolIconOffset == -1) _ToolIconOffset = Schema.GetOffset(0xE239E35123D79B66);
-            Schema.SetCUtlString(_Handle, _ToolIconOffset, value);
+            Schema.SetCUtlString(_Handle, _ToolIconOffset.Value, value);
         }
     }
 

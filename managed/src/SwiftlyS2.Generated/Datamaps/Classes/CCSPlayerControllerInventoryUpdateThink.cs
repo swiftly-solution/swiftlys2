@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -35,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerControllerInventoryUpdateThink()
     {
-        CCSPlayerControllerInventoryUpdateThinkHookGuid = CCSPlayerControllerInventoryUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerInventoryUpdateThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerControllerInventoryUpdateThinkHookGuid = CCSPlayerControllerInventoryUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerInventoryUpdateThinkPipeline(a1, next));
         return CCSPlayerControllerInventoryUpdateThinkHookGuid;
     }
 
@@ -45,11 +46,11 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerControllerInventoryUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerControllerInventoryUpdateThinkPipeline(nint a1, Func<CCSPlayerControllerInventoryUpdateThinkDelegate> next)
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CCSPlayerController>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CCSPlayerController ?? Helper.AsSchema<CCSPlayerController>(a1);
 
             var preCtx = new CCSPlayerControllerInventoryUpdateThinkPreContext { SchemaObject = schemaObject };
             InvokeCCSPlayerControllerInventoryUpdateThinkPre(ref preCtx);
@@ -58,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerControllerInventoryUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerControllerInventoryUpdateThinkPost(ref postCtx);

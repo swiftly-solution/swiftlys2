@@ -13,7 +13,7 @@ internal class CQuest_PublisherAddCommunityItemsToPlayer_ResponseImpl : TypedPro
     }
 
     public uint ItemsMatched
-    { get => Accessor.GetUInt32("items_matched"); set => Accessor.SetUInt32("items_matched", value); }
+    { get => Accessor.GetUInt32(1 /* items_matched */); set => Accessor.SetUInt32(1 /* items_matched */, value); }
     public uint ItemsGranted
-    { get => Accessor.GetUInt32("items_granted"); set => Accessor.SetUInt32("items_granted", value); }
-}
+    { get => Accessor.GetUInt32(2 /* items_granted */); set => Accessor.SetUInt32(2 /* items_granted */, value); }
+}

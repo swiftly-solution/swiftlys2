@@ -20,9 +20,9 @@ internal class EventGameNewmapImpl : GameEvent<EventGameNewmap>, EventGameNewmap
 
     // map name
     public string MapName
-    { get => Accessor.GetString("mapname"); set => Accessor.SetString("mapname", value); }
+    { get => Accessor.GetString(0x111833ABu /* mapname */); set => Accessor.SetString(0x111833ABu /* mapname */, value); }
 
     // true if this is a transition from one map to another
     public bool Transition
-    { get => Accessor.GetBool("transition"); set => Accessor.SetBool("transition", value); }
+    { get => Accessor.GetBool(0x7E3C24CCu /* transition */); set => Accessor.SetBool(0x7E3C24CCu /* transition */, value); }
 }

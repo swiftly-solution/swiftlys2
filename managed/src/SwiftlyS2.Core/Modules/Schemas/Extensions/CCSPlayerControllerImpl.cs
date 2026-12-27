@@ -17,6 +17,6 @@ internal partial class CCSPlayerControllerImpl
 
     public Task RespawnAsync()
     {
-        return SchedulerManager.QueueOrNow(Respawn);
+        return SchedulerManager.QueueOrNow(this, static s => s.Respawn());
     }
 }

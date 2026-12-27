@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CMovementStatsPropertyImpl : SchemaClass, CMovementStatsP
 {
     public CMovementStatsPropertyImpl(nint handle) : base(handle) { }
 
-    private static nint _UseCounterOffset = -1;
+    internal static readonly LazySchema _UseCounterOffset = new(0xDE38DFFB6294198C);
 
     public ref int UseCounter
     {
         get
         {
-            if (_UseCounterOffset == -1) _UseCounterOffset = Schema.GetOffset(0xDE38DFFB6294198C);
-            return ref _Handle.AsRef<int>(_UseCounterOffset);
+            return ref _Handle.AsRef<int>(_UseCounterOffset.Value);
         }
     }
-    private static nint _EmaMovementDirectionOffset = -1;
+    internal static readonly LazySchema _EmaMovementDirectionOffset = new(0xDE38DFFB3878FC8C);
     private CVectorExponentialMovingAverageImpl? _EmaMovementDirectionInstance;
 
     public CVectorExponentialMovingAverage EmaMovementDirection
     {
         get
         {
-            if (_EmaMovementDirectionOffset == -1) _EmaMovementDirectionOffset = Schema.GetOffset(0xDE38DFFB3878FC8C);
             var instance = _EmaMovementDirectionInstance ??= new CVectorExponentialMovingAverageImpl(0);
-            instance.DangerousSetHandle(_Handle + _EmaMovementDirectionOffset);
+            instance.DangerousSetHandle(_Handle + _EmaMovementDirectionOffset.Value);
             return instance;
         }
     }

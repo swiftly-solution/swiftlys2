@@ -19,5 +19,5 @@ internal class EventSurvivalAnnouncePhaseImpl : GameEvent<EventSurvivalAnnounceP
 
     // The phase #
     public short Phase
-    { get => (short)Accessor.GetInt32("phase"); set => Accessor.SetInt32("phase", value); }
+    { get => (short)Accessor.GetInt32(0x4D962115u /* phase */); set => Accessor.SetInt32(0x4D962115u /* phase */, value); }
 }

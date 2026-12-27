@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmGraphDocFootstepEventPercentageThroughNodeImpl : CNmGr
 {
     public CNmGraphDocFootstepEventPercentageThroughNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PhaseConditionOffset = -1;
+    internal static readonly LazySchema _PhaseConditionOffset = new(0x33C31EDE79D4BD7D);
 
     public ref NmFootPhaseCondition_t PhaseCondition
     {
         get
         {
-            if (_PhaseConditionOffset == -1) _PhaseConditionOffset = Schema.GetOffset(0x33C31EDE79D4BD7D);
-            return ref _Handle.AsRef<NmFootPhaseCondition_t>(_PhaseConditionOffset);
+            return ref _Handle.AsRef<NmFootPhaseCondition_t>(_PhaseConditionOffset.Value);
         }
     }
-    private static nint _PriorityRuleOffset = -1;
+    internal static readonly LazySchema _PriorityRuleOffset = new(0x33C31EDE16C8898F);
 
     public ref NmEventPriorityRule_t PriorityRule
     {
         get
         {
-            if (_PriorityRuleOffset == -1) _PriorityRuleOffset = Schema.GetOffset(0x33C31EDE16C8898F);
-            return ref _Handle.AsRef<NmEventPriorityRule_t>(_PriorityRuleOffset);
+            return ref _Handle.AsRef<NmEventPriorityRule_t>(_PriorityRuleOffset.Value);
         }
     }
-    private static nint _LimitSearchToSourceStateOffset = -1;
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x33C31EDE15D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
         get
         {
-            if (_LimitSearchToSourceStateOffset == -1) _LimitSearchToSourceStateOffset = Schema.GetOffset(0x33C31EDE15D4BD01);
-            return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset);
+            return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static nint _IgnoreInactiveBranchEventsOffset = -1;
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x33C31EDE40B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {
         get
         {
-            if (_IgnoreInactiveBranchEventsOffset == -1) _IgnoreInactiveBranchEventsOffset = Schema.GetOffset(0x33C31EDE40B77877);
-            return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset.Value);
         }
     }
 

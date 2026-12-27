@@ -13,5 +13,5 @@ internal class CMsgLANServerAvailableImpl : TypedProtobuf<CMsgLANServerAvailable
     }
 
     public ulong LobbyId
-    { get => Accessor.GetUInt64("lobby_id"); set => Accessor.SetUInt64("lobby_id", value); }
-}
+    { get => Accessor.GetUInt64(1 /* lobby_id */); set => Accessor.SetUInt64(1 /* lobby_id */, value); }
+}

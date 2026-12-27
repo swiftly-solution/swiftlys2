@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimEnumImpl : SchemaClass, CAnimEnum
 {
     public CAnimEnumImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    internal static readonly LazySchema _ValueOffset = new(0xFB67C2A26B99AEEA);
 
     public ref byte Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xFB67C2A26B99AEEA);
-            return ref _Handle.AsRef<byte>(_ValueOffset);
+            return ref _Handle.AsRef<byte>(_ValueOffset.Value);
         }
     }
 

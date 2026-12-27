@@ -13,5 +13,5 @@ internal class CDemoConsoleCmdImpl : TypedProtobuf<CDemoConsoleCmd>, CDemoConsol
     }
 
     public string Cmdstring
-    { get => Accessor.GetString("cmdstring"); set => Accessor.SetString("cmdstring", value); }
-}
+    { get => Accessor.GetString(1 /* cmdstring */); set => Accessor.SetString(1 /* cmdstring */, value); }
+}

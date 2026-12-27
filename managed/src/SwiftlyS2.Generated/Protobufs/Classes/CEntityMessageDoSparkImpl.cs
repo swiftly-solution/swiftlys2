@@ -13,19 +13,19 @@ internal class CEntityMessageDoSparkImpl : TypedProtobuf<CEntityMessageDoSpark>,
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public int Entityindex
-    { get => Accessor.GetInt32("entityindex"); set => Accessor.SetInt32("entityindex", value); }
+    { get => Accessor.GetInt32(2 /* entityindex */); set => Accessor.SetInt32(2 /* entityindex */, value); }
     public float Radius
-    { get => Accessor.GetFloat("radius"); set => Accessor.SetFloat("radius", value); }
+    { get => Accessor.GetFloat(3 /* radius */); set => Accessor.SetFloat(3 /* radius */, value); }
     public uint Color
-    { get => Accessor.GetUInt32("color"); set => Accessor.SetUInt32("color", value); }
+    { get => Accessor.GetUInt32(4 /* color */); set => Accessor.SetUInt32(4 /* color */, value); }
     public uint Beams
-    { get => Accessor.GetUInt32("beams"); set => Accessor.SetUInt32("beams", value); }
+    { get => Accessor.GetUInt32(5 /* beams */); set => Accessor.SetUInt32(5 /* beams */, value); }
     public float Thick
-    { get => Accessor.GetFloat("thick"); set => Accessor.SetFloat("thick", value); }
+    { get => Accessor.GetFloat(6 /* thick */); set => Accessor.SetFloat(6 /* thick */, value); }
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(7 /* duration */); set => Accessor.SetFloat(7 /* duration */, value); }
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, "entity_msg"), false); }
-}
+    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 8 /* entity_msg */), false); }
+}

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventServerEndSimulate_tImpl : SchemaClass, EventServerEn
 {
     public EventServerEndSimulate_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LastTickOffset = -1;
+    internal static readonly LazySchema _LastTickOffset = new(0xDDD446A81704CC30);
 
     public ref bool LastTick
     {
         get
         {
-            if (_LastTickOffset == -1) _LastTickOffset = Schema.GetOffset(0xDDD446A81704CC30);
-            return ref _Handle.AsRef<bool>(_LastTickOffset);
+            return ref _Handle.AsRef<bool>(_LastTickOffset.Value);
         }
     }
 

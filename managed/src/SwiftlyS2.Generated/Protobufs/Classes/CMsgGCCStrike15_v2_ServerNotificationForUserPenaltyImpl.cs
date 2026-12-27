@@ -13,13 +13,13 @@ internal class CMsgGCCStrike15_v2_ServerNotificationForUserPenaltyImpl : TypedPr
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint Reason
-    { get => Accessor.GetUInt32("reason"); set => Accessor.SetUInt32("reason", value); }
+    { get => Accessor.GetUInt32(2 /* reason */); set => Accessor.SetUInt32(2 /* reason */, value); }
     public uint Seconds
-    { get => Accessor.GetUInt32("seconds"); set => Accessor.SetUInt32("seconds", value); }
+    { get => Accessor.GetUInt32(3 /* seconds */); set => Accessor.SetUInt32(3 /* seconds */, value); }
     public bool CommunicationCooldown
-    { get => Accessor.GetBool("communication_cooldown"); set => Accessor.SetBool("communication_cooldown", value); }
+    { get => Accessor.GetBool(4 /* communication_cooldown */); set => Accessor.SetBool(4 /* communication_cooldown */, value); }
     public uint CheatingPenaltyLevel
-    { get => Accessor.GetUInt32("cheating_penalty_level"); set => Accessor.SetUInt32("cheating_penalty_level", value); }
-}
+    { get => Accessor.GetUInt32(5 /* cheating_penalty_level */); set => Accessor.SetUInt32(5 /* cheating_penalty_level */, value); }
+}

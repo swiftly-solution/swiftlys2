@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class C_OP_ColorInterpolateImpl : CParticleFunctionOperatorImpl
 {
     public C_OP_ColorInterpolateImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorFadeOffset = -1;
+    internal static readonly LazySchema _ColorFadeOffset = new(0x2F5E97470841572E);
 
     public ref Color ColorFade
     {
         get
         {
-            if (_ColorFadeOffset == -1) _ColorFadeOffset = Schema.GetOffset(0x2F5E97470841572E);
-            return ref _Handle.AsRef<Color>(_ColorFadeOffset);
+            return ref _Handle.AsRef<Color>(_ColorFadeOffset.Value);
         }
     }
-    private static nint _FadeStartTimeOffset = -1;
+    internal static readonly LazySchema _FadeStartTimeOffset = new(0x2F5E974786B28BFA);
 
     public ref float FadeStartTime
     {
         get
         {
-            if (_FadeStartTimeOffset == -1) _FadeStartTimeOffset = Schema.GetOffset(0x2F5E974786B28BFA);
-            return ref _Handle.AsRef<float>(_FadeStartTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeStartTimeOffset.Value);
         }
     }
-    private static nint _FadeEndTimeOffset = -1;
+    internal static readonly LazySchema _FadeEndTimeOffset = new(0x2F5E974700D5CA4F);
 
     public ref float FadeEndTime
     {
         get
         {
-            if (_FadeEndTimeOffset == -1) _FadeEndTimeOffset = Schema.GetOffset(0x2F5E974700D5CA4F);
-            return ref _Handle.AsRef<float>(_FadeEndTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeEndTimeOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    internal static readonly LazySchema _FieldOutputOffset = new(0x2F5E9747E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x2F5E9747E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _EaseInOutOffset = -1;
+    internal static readonly LazySchema _EaseInOutOffset = new(0x2F5E97475172CF48);
 
     public ref bool EaseInOut
     {
         get
         {
-            if (_EaseInOutOffset == -1) _EaseInOutOffset = Schema.GetOffset(0x2F5E97475172CF48);
-            return ref _Handle.AsRef<bool>(_EaseInOutOffset);
+            return ref _Handle.AsRef<bool>(_EaseInOutOffset.Value);
         }
     }
 

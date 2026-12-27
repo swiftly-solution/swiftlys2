@@ -13,17 +13,17 @@ internal class CCSUsrMsg_PostRoundDamageReportImpl : NetMessage<CCSUsrMsg_PostRo
     }
 
     public ulong OtherXuid
-    { get => Accessor.GetUInt64("other_xuid"); set => Accessor.SetUInt64("other_xuid", value); }
+    { get => Accessor.GetUInt64(1 /* other_xuid */); set => Accessor.SetUInt64(1 /* other_xuid */, value); }
     public int GivenKillType
-    { get => Accessor.GetInt32("given_kill_type"); set => Accessor.SetInt32("given_kill_type", value); }
+    { get => Accessor.GetInt32(2 /* given_kill_type */); set => Accessor.SetInt32(2 /* given_kill_type */, value); }
     public int GivenHealthRemoved
-    { get => Accessor.GetInt32("given_health_removed"); set => Accessor.SetInt32("given_health_removed", value); }
+    { get => Accessor.GetInt32(3 /* given_health_removed */); set => Accessor.SetInt32(3 /* given_health_removed */, value); }
     public int GivenNumHits
-    { get => Accessor.GetInt32("given_num_hits"); set => Accessor.SetInt32("given_num_hits", value); }
+    { get => Accessor.GetInt32(4 /* given_num_hits */); set => Accessor.SetInt32(4 /* given_num_hits */, value); }
     public int TakenKillType
-    { get => Accessor.GetInt32("taken_kill_type"); set => Accessor.SetInt32("taken_kill_type", value); }
+    { get => Accessor.GetInt32(5 /* taken_kill_type */); set => Accessor.SetInt32(5 /* taken_kill_type */, value); }
     public int TakenHealthRemoved
-    { get => Accessor.GetInt32("taken_health_removed"); set => Accessor.SetInt32("taken_health_removed", value); }
+    { get => Accessor.GetInt32(6 /* taken_health_removed */); set => Accessor.SetInt32(6 /* taken_health_removed */, value); }
     public int TakenNumHits
-    { get => Accessor.GetInt32("taken_num_hits"); set => Accessor.SetInt32("taken_num_hits", value); }
-}
+    { get => Accessor.GetInt32(7 /* taken_num_hits */); set => Accessor.SetInt32(7 /* taken_num_hits */, value); }
+}

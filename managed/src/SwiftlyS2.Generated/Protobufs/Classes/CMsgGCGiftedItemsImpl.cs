@@ -13,13 +13,13 @@ internal class CMsgGCGiftedItemsImpl : TypedProtobuf<CMsgGCGiftedItems>, CMsgGCG
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public uint Giftdefindex
-    { get => Accessor.GetUInt32("giftdefindex"); set => Accessor.SetUInt32("giftdefindex", value); }
+    { get => Accessor.GetUInt32(2 /* giftdefindex */); set => Accessor.SetUInt32(2 /* giftdefindex */, value); }
     public uint MaxGiftsPossible
-    { get => Accessor.GetUInt32("max_gifts_possible"); set => Accessor.SetUInt32("max_gifts_possible", value); }
+    { get => Accessor.GetUInt32(3 /* max_gifts_possible */); set => Accessor.SetUInt32(3 /* max_gifts_possible */, value); }
     public uint NumEligibleRecipients
-    { get => Accessor.GetUInt32("num_eligible_recipients"); set => Accessor.SetUInt32("num_eligible_recipients", value); }
+    { get => Accessor.GetUInt32(4 /* num_eligible_recipients */); set => Accessor.SetUInt32(4 /* num_eligible_recipients */, value); }
     public IProtobufRepeatedFieldValueType<uint> RecipientsAccountids
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "recipients_accountids"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 5 /* recipients_accountids */); }
+}

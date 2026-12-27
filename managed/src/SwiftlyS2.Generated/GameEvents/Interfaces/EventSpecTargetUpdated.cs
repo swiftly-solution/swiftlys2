@@ -31,9 +31,12 @@ public interface EventSpecTargetUpdated : IGameEvent<EventSpecTargetUpdated>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // spectating player
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    /// <summary>
+    /// spectating player
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// spectating player

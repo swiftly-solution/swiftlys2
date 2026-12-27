@@ -13,9 +13,9 @@ internal class CSVCMsg_UserMessageImpl : NetMessage<CSVCMsg_UserMessage>, CSVCMs
     }
 
     public int MsgType
-    { get => Accessor.GetInt32("msg_type"); set => Accessor.SetInt32("msg_type", value); }
+    { get => Accessor.GetInt32(1 /* msg_type */); set => Accessor.SetInt32(1 /* msg_type */, value); }
     public byte[] MsgData
-    { get => Accessor.GetBytes("msg_data"); set => Accessor.SetBytes("msg_data", value); }
+    { get => Accessor.GetBytes(2 /* msg_data */); set => Accessor.SetBytes(2 /* msg_data */, value); }
     public int Passthrough
-    { get => Accessor.GetInt32("passthrough"); set => Accessor.SetInt32("passthrough", value); }
-}
+    { get => Accessor.GetInt32(3 /* passthrough */); set => Accessor.SetInt32(3 /* passthrough */, value); }
+}

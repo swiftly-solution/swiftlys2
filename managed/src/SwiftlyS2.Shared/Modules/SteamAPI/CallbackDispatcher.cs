@@ -1,7 +1,6 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using SwiftlyS2.Core.Extensions;
 
 namespace SwiftlyS2.Shared.SteamAPI;
 
@@ -21,6 +20,7 @@ internal static class CallbackDispatcher
 
     /// <summary>Native CCallbackBase instances registered with Steam, keyed by callback ID.</summary>
     private static readonly ConcurrentDictionary<int, nint> registeredCallbacks = new();
+    internal static readonly ConcurrentDictionary<int, int> CallbackSizes = new();
 
     /// <summary>
     /// Register a callback handler
@@ -44,6 +44,8 @@ internal static class CallbackDispatcher
         {
             return;
         }
+
+        CallbackSizes[callbackId] = Marshal.SizeOf<T>();
 
         // Kept in the dictionary so the native memory outlives the registration
         registeredCallbacks[callbackId] = AllocateAndRegister(
@@ -90,6 +92,7 @@ internal static class CallbackDispatcher
         var callbackId = CallbackIdentities.GetCallbackIdentity(typeof(T));
 
         callResultHandlers[hAPICall] = handler;
+        CallbackSizes[callbackId] = Marshal.SizeOf<T>();
 
         var pCallback = AllocateAndRegister(
             CCallbackBaseVTable.CallResultVTablePtr,
@@ -323,16 +326,12 @@ public sealed class CallResult<T> : ICallResultHandler<T>, IDisposable where T :
 
         // Unregister previous if any
         if (apiCall != 0)
-        {
             CallbackDispatcher.UnregisterCallResult(apiCall, nativeCallback);
-        }
 
         apiCall = hAPICall;
 
         if (hAPICall != 0)
-        {
             CallbackDispatcher.RegisterCallResult(hAPICall, this);
-        }
     }
 
     void ICallResultHandler.SetAPICall( ulong hAPICall, nint pCallback )
@@ -404,13 +403,13 @@ internal static unsafe class CCallbackBaseVTable
         var callbackVtable = new Span<nint>((void*)CallbackVTablePtr, VTableSlots);
         var callResultVtable = new Span<nint>((void*)CallResultVTablePtr, VTableSlots);
 
-        callbackVtable[0] = (nint)(delegate* unmanaged<CCallbackBase*, void*, void>)&RunCallback;
-        callbackVtable[1] = (nint)(delegate* unmanaged<CCallbackBase*, void*, byte, ulong, void>)&RunCallbackOverload;
-        callbackVtable[2] = (nint)(delegate* unmanaged<CCallbackBase*, int>)&GetCallbackSizeBytes;
+        callbackVtable[0] = (nint)(delegate* unmanaged< CCallbackBase*, void*, void >)&RunCallback;
+        callbackVtable[1] = (nint)(delegate* unmanaged< CCallbackBase*, void*, byte, ulong, void >)&RunCallbackOverload;
+        callbackVtable[2] = (nint)(delegate* unmanaged< CCallbackBase*, int >)&GetCallbackSizeBytes;
 
-        callResultVtable[0] = (nint)(delegate* unmanaged<CCallbackBase*, void*, void>)&RunCallResult;
-        callResultVtable[1] = (nint)(delegate* unmanaged<CCallbackBase*, void*, byte, ulong, void>)&RunCallResultOverload;
-        callResultVtable[2] = (nint)(delegate* unmanaged<CCallbackBase*, int>)&GetCallbackSizeBytes;
+        callResultVtable[0] = (nint)(delegate* unmanaged< CCallbackBase*, void*, void >)&RunCallResult;
+        callResultVtable[1] = (nint)(delegate* unmanaged< CCallbackBase*, void*, byte, ulong, void >)&RunCallResultOverload;
+        callResultVtable[2] = (nint)(delegate* unmanaged< CCallbackBase*, int >)&GetCallbackSizeBytes;
     }
 
     /// <summary>
@@ -419,14 +418,7 @@ internal static unsafe class CCallbackBaseVTable
     [UnmanagedCallersOnly]
     private static void RunCallback( CCallbackBase* self, void* param )
     {
-        try
-        {
-            CallbackDispatcher.DispatchCallback(self->m_iCallback, param);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Exception in CCallbackBase.Run: {ex}");
-        }
+        CallbackDispatcher.DispatchCallback(self->m_iCallback, param);
     }
 
     /// <summary>
@@ -435,14 +427,7 @@ internal static unsafe class CCallbackBaseVTable
     [UnmanagedCallersOnly]
     private static void RunCallbackOverload( CCallbackBase* self, void* param, byte ioFailure, ulong hAPICall )
     {
-        try
-        {
-            CallbackDispatcher.DispatchCallback(self->m_iCallback, param);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Exception in CCallbackBase.RunCallbackOverload: {ex}");
-        }
+        CallbackDispatcher.DispatchCallback(self->m_iCallback, param);
     }
 
     [UnmanagedCallersOnly]
@@ -457,14 +442,7 @@ internal static unsafe class CCallbackBaseVTable
     [UnmanagedCallersOnly]
     private static void RunCallResultOverload( CCallbackBase* self, void* param, byte ioFailure, ulong hAPICall )
     {
-        try
-        {
-            CallbackDispatcher.DispatchCallResult(param, ioFailure == 1, hAPICall);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Exception in CCallbackBase.RunCallResult: {ex}");
-        }
+        CallbackDispatcher.DispatchCallResult(param, ioFailure == 1, hAPICall);
     }
 
     /// <summary>
@@ -473,32 +451,6 @@ internal static unsafe class CCallbackBaseVTable
     [UnmanagedCallersOnly]
     private static int GetCallbackSizeBytes( CCallbackBase* self )
     {
-        try
-        {
-            var callbackId = self->m_iCallback;
-
-            // Find the callback type by ID
-            foreach (var type in typeof(CCallbackBase).Assembly.GetTypes())
-            {
-                if (!type.IsValueType || type.IsEnum)
-                {
-                    continue;
-                }
-
-                foreach (var attr in type.GetCustomAttributes(typeof(CallbackIdentityAttribute), false))
-                {
-                    if (attr is CallbackIdentityAttribute identity && identity.Identity == callbackId)
-                    {
-                        return Marshal.SizeOf(type);
-                    }
-                }
-            }
-        }
-        catch
-        {
-            // Fallback
-        }
-
-        return 0;
+        return CallbackDispatcher.CallbackSizes.TryGetValue(self->m_iCallback, out var size) ? size : 0;
     }
 }

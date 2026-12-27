@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_Fantasy_FantasySlotImpl : TypedProtobuf<CMsgGC
     }
 
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
+    { get => Accessor.GetInt32(1 /* type */); set => Accessor.SetInt32(1 /* type */, value); }
     public int Pick
-    { get => Accessor.GetInt32("pick"); set => Accessor.SetInt32("pick", value); }
+    { get => Accessor.GetInt32(2 /* pick */); set => Accessor.SetInt32(2 /* pick */, value); }
     public ulong Itemid
-    { get => Accessor.GetUInt64("itemid"); set => Accessor.SetUInt64("itemid", value); }
-}
+    { get => Accessor.GetUInt64(3 /* itemid */); set => Accessor.SetUInt64(3 /* itemid */, value); }
+}

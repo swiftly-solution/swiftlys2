@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_ClientPartyJoinRelayImpl : TypedProtobuf<CMsgG
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public ulong Lobbyid
-    { get => Accessor.GetUInt64("lobbyid"); set => Accessor.SetUInt64("lobbyid", value); }
-}
+    { get => Accessor.GetUInt64(2 /* lobbyid */); set => Accessor.SetUInt64(2 /* lobbyid */, value); }
+}

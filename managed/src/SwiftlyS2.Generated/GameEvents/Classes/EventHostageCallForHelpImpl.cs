@@ -19,5 +19,5 @@ internal class EventHostageCallForHelpImpl : GameEvent<EventHostageCallForHelp>,
 
     // hostage entity index
     public short Hostage
-    { get => (short)Accessor.GetInt32("hostage"); set => Accessor.SetInt32("hostage", value); }
+    { get => (short)Accessor.GetInt32(0x0CCFD6C2u /* hostage */); set => Accessor.SetInt32(0x0CCFD6C2u /* hostage */, value); }
 }

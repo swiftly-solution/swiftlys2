@@ -13,9 +13,9 @@ internal class CGameInfo_CDotaGameInfo_CHeroSelectEventImpl : TypedProtobuf<CGam
     }
 
     public bool IsPick
-    { get => Accessor.GetBool("is_pick"); set => Accessor.SetBool("is_pick", value); }
+    { get => Accessor.GetBool(1 /* is_pick */); set => Accessor.SetBool(1 /* is_pick */, value); }
     public uint Team
-    { get => Accessor.GetUInt32("team"); set => Accessor.SetUInt32("team", value); }
+    { get => Accessor.GetUInt32(2 /* team */); set => Accessor.SetUInt32(2 /* team */, value); }
     public int HeroId
-    { get => Accessor.GetInt32("hero_id"); set => Accessor.SetInt32("hero_id", value); }
-}
+    { get => Accessor.GetInt32(3 /* hero_id */); set => Accessor.SetInt32(3 /* hero_id */, value); }
+}

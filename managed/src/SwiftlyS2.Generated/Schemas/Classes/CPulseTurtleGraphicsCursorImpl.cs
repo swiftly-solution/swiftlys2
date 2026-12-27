@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPulseTurtleGraphicsCursorImpl : CPulseExecCursorImpl, CP
 {
     public CPulseTurtleGraphicsCursorImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorOffset = -1;
+    internal static readonly LazySchema _ColorOffset = new(0x6153058ED7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x6153058ED7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _PosOffset = -1;
+    internal static readonly LazySchema _PosOffset = new(0x6153058EDE9CFC5D);
 
     public ref Vector2D Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0x6153058EDE9CFC5D);
-            return ref _Handle.AsRef<Vector2D>(_PosOffset);
+            return ref _Handle.AsRef<Vector2D>(_PosOffset.Value);
         }
     }
-    private static nint _HeadingDegOffset = -1;
+    internal static readonly LazySchema _HeadingDegOffset = new(0x6153058E63288B7D);
 
     public ref float HeadingDeg
     {
         get
         {
-            if (_HeadingDegOffset == -1) _HeadingDegOffset = Schema.GetOffset(0x6153058E63288B7D);
-            return ref _Handle.AsRef<float>(_HeadingDegOffset);
+            return ref _Handle.AsRef<float>(_HeadingDegOffset.Value);
         }
     }
-    private static nint _PenUpOffset = -1;
+    internal static readonly LazySchema _PenUpOffset = new(0x6153058E2252C6FD);
 
     public ref bool PenUp
     {
         get
         {
-            if (_PenUpOffset == -1) _PenUpOffset = Schema.GetOffset(0x6153058E2252C6FD);
-            return ref _Handle.AsRef<bool>(_PenUpOffset);
+            return ref _Handle.AsRef<bool>(_PenUpOffset.Value);
         }
     }
 

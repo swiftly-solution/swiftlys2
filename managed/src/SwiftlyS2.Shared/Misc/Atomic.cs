@@ -13,7 +13,7 @@ public sealed class Atomic<T>
 {
     private T cell;
 
-    public Atomic( T initialValue = default )
+    public Atomic( T initialValue = default! )
     {
         cell = initialValue;
     }

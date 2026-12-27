@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,287 +17,259 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
 {
     public CShatterGlassShardImpl(nint handle) : base(handle) { }
 
-    private static nint _ShardHandleOffset = -1;
+    internal static readonly LazySchema _ShardHandleOffset = new(0x1350BEC3018E384F);
 
     public ref uint ShardHandle
     {
         get
         {
-            if (_ShardHandleOffset == -1) _ShardHandleOffset = Schema.GetOffset(0x1350BEC3018E384F);
-            return ref _Handle.AsRef<uint>(_ShardHandleOffset);
+            return ref _Handle.AsRef<uint>(_ShardHandleOffset.Value);
         }
     }
-    private static nint _PanelVerticesOffset = -1;
+    internal static readonly LazySchema _PanelVerticesOffset = new(0x1350BEC349BB3ECE);
 
     public ref CUtlVector<Vector2D> PanelVertices
     {
         get
         {
-            if (_PanelVerticesOffset == -1) _PanelVerticesOffset = Schema.GetOffset(0x1350BEC349BB3ECE);
-            return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PanelVerticesOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PanelVerticesOffset.Value);
         }
     }
-    private static nint _LocalPanelSpaceOriginOffset = -1;
+    internal static readonly LazySchema _LocalPanelSpaceOriginOffset = new(0x1350BEC3D2F782FE);
 
     public ref Vector2D LocalPanelSpaceOrigin
     {
         get
         {
-            if (_LocalPanelSpaceOriginOffset == -1) _LocalPanelSpaceOriginOffset = Schema.GetOffset(0x1350BEC3D2F782FE);
-            return ref _Handle.AsRef<Vector2D>(_LocalPanelSpaceOriginOffset);
+            return ref _Handle.AsRef<Vector2D>(_LocalPanelSpaceOriginOffset.Value);
         }
     }
-    private static nint _ModelOffset = -1;
+    internal static readonly LazySchema _ModelOffset = new(0x1350BEC3E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
         get
         {
-            if (_ModelOffset == -1) _ModelOffset = Schema.GetOffset(0x1350BEC3E100C814);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static nint _PhysicsEntityOffset = -1;
+    internal static readonly LazySchema _PhysicsEntityOffset = new(0x1350BEC396EA280F);
 
     public ref CHandle<CShatterGlassShardPhysics> PhysicsEntity
     {
         get
         {
-            if (_PhysicsEntityOffset == -1) _PhysicsEntityOffset = Schema.GetOffset(0x1350BEC396EA280F);
-            return ref _Handle.AsRef<CHandle<CShatterGlassShardPhysics>>(_PhysicsEntityOffset);
+            return ref _Handle.AsRef<CHandle<CShatterGlassShardPhysics>>(_PhysicsEntityOffset.Value);
         }
     }
-    private static nint _ParentPanelOffset = -1;
+    internal static readonly LazySchema _ParentPanelOffset = new(0x1350BEC3385216AF);
 
     public ref CHandle<CFuncShatterglass> ParentPanel
     {
         get
         {
-            if (_ParentPanelOffset == -1) _ParentPanelOffset = Schema.GetOffset(0x1350BEC3385216AF);
-            return ref _Handle.AsRef<CHandle<CFuncShatterglass>>(_ParentPanelOffset);
+            return ref _Handle.AsRef<CHandle<CFuncShatterglass>>(_ParentPanelOffset.Value);
         }
     }
-    private static nint _ParentShardOffset = -1;
+    internal static readonly LazySchema _ParentShardOffset = new(0x1350BEC3E3717B41);
 
     public ref uint ParentShard
     {
         get
         {
-            if (_ParentShardOffset == -1) _ParentShardOffset = Schema.GetOffset(0x1350BEC3E3717B41);
-            return ref _Handle.AsRef<uint>(_ParentShardOffset);
+            return ref _Handle.AsRef<uint>(_ParentShardOffset.Value);
         }
     }
-    private static nint _ShatterStressTypeOffset = -1;
+    internal static readonly LazySchema _ShatterStressTypeOffset = new(0x1350BEC300D3667A);
 
     public ref ShatterGlassStressType ShatterStressType
     {
         get
         {
-            if (_ShatterStressTypeOffset == -1) _ShatterStressTypeOffset = Schema.GetOffset(0x1350BEC300D3667A);
-            return ref _Handle.AsRef<ShatterGlassStressType>(_ShatterStressTypeOffset);
+            return ref _Handle.AsRef<ShatterGlassStressType>(_ShatterStressTypeOffset.Value);
         }
     }
-    private static nint _StressVelocityOffset = -1;
+    internal static readonly LazySchema _StressVelocityOffset = new(0x1350BEC3A4B62C52);
 
     public ref Vector StressVelocity
     {
         get
         {
-            if (_StressVelocityOffset == -1) _StressVelocityOffset = Schema.GetOffset(0x1350BEC3A4B62C52);
-            return ref _Handle.AsRef<Vector>(_StressVelocityOffset);
+            return ref _Handle.AsRef<Vector>(_StressVelocityOffset.Value);
         }
     }
-    private static nint _CreatedModelOffset = -1;
+    internal static readonly LazySchema _CreatedModelOffset = new(0x1350BEC3CC206618);
 
     public ref bool CreatedModel
     {
         get
         {
-            if (_CreatedModelOffset == -1) _CreatedModelOffset = Schema.GetOffset(0x1350BEC3CC206618);
-            return ref _Handle.AsRef<bool>(_CreatedModelOffset);
+            return ref _Handle.AsRef<bool>(_CreatedModelOffset.Value);
         }
     }
-    private static nint _LongestEdgeOffset = -1;
+    internal static readonly LazySchema _LongestEdgeOffset = new(0x1350BEC3B6906D8E);
 
     public ref float LongestEdge
     {
         get
         {
-            if (_LongestEdgeOffset == -1) _LongestEdgeOffset = Schema.GetOffset(0x1350BEC3B6906D8E);
-            return ref _Handle.AsRef<float>(_LongestEdgeOffset);
+            return ref _Handle.AsRef<float>(_LongestEdgeOffset.Value);
         }
     }
-    private static nint _ShortestEdgeOffset = -1;
+    internal static readonly LazySchema _ShortestEdgeOffset = new(0x1350BEC30012FB38);
 
     public ref float ShortestEdge
     {
         get
         {
-            if (_ShortestEdgeOffset == -1) _ShortestEdgeOffset = Schema.GetOffset(0x1350BEC30012FB38);
-            return ref _Handle.AsRef<float>(_ShortestEdgeOffset);
+            return ref _Handle.AsRef<float>(_ShortestEdgeOffset.Value);
         }
     }
-    private static nint _LongestAcrossOffset = -1;
+    internal static readonly LazySchema _LongestAcrossOffset = new(0x1350BEC398AEE1F6);
 
     public ref float LongestAcross
     {
         get
         {
-            if (_LongestAcrossOffset == -1) _LongestAcrossOffset = Schema.GetOffset(0x1350BEC398AEE1F6);
-            return ref _Handle.AsRef<float>(_LongestAcrossOffset);
+            return ref _Handle.AsRef<float>(_LongestAcrossOffset.Value);
         }
     }
-    private static nint _ShortestAcrossOffset = -1;
+    internal static readonly LazySchema _ShortestAcrossOffset = new(0x1350BEC3A14E5348);
 
     public ref float ShortestAcross
     {
         get
         {
-            if (_ShortestAcrossOffset == -1) _ShortestAcrossOffset = Schema.GetOffset(0x1350BEC3A14E5348);
-            return ref _Handle.AsRef<float>(_ShortestAcrossOffset);
+            return ref _Handle.AsRef<float>(_ShortestAcrossOffset.Value);
         }
     }
-    private static nint _SumOfAllEdgesOffset = -1;
+    internal static readonly LazySchema _SumOfAllEdgesOffset = new(0x1350BEC31E8C597C);
 
     public ref float SumOfAllEdges
     {
         get
         {
-            if (_SumOfAllEdgesOffset == -1) _SumOfAllEdgesOffset = Schema.GetOffset(0x1350BEC31E8C597C);
-            return ref _Handle.AsRef<float>(_SumOfAllEdgesOffset);
+            return ref _Handle.AsRef<float>(_SumOfAllEdgesOffset.Value);
         }
     }
-    private static nint _AreaOffset = -1;
+    internal static readonly LazySchema _AreaOffset = new(0x1350BEC3623D1622);
 
     public ref float Area
     {
         get
         {
-            if (_AreaOffset == -1) _AreaOffset = Schema.GetOffset(0x1350BEC3623D1622);
-            return ref _Handle.AsRef<float>(_AreaOffset);
+            return ref _Handle.AsRef<float>(_AreaOffset.Value);
         }
     }
-    private static nint _OnFrameEdgeOffset = -1;
+    internal static readonly LazySchema _OnFrameEdgeOffset = new(0x1350BEC34F0A3650);
 
     public ref OnFrame OnFrameEdge
     {
         get
         {
-            if (_OnFrameEdgeOffset == -1) _OnFrameEdgeOffset = Schema.GetOffset(0x1350BEC34F0A3650);
-            return ref _Handle.AsRef<OnFrame>(_OnFrameEdgeOffset);
+            return ref _Handle.AsRef<OnFrame>(_OnFrameEdgeOffset.Value);
         }
     }
-    private static nint _SubShardGenerationOffset = -1;
+    internal static readonly LazySchema _SubShardGenerationOffset = new(0x1350BEC34106ACCD);
 
     public ref int SubShardGeneration
     {
         get
         {
-            if (_SubShardGenerationOffset == -1) _SubShardGenerationOffset = Schema.GetOffset(0x1350BEC34106ACCD);
-            return ref _Handle.AsRef<int>(_SubShardGenerationOffset);
+            return ref _Handle.AsRef<int>(_SubShardGenerationOffset.Value);
         }
     }
-    private static nint _AverageVertPositionOffset = -1;
+    internal static readonly LazySchema _AverageVertPositionOffset = new(0x1350BEC302B48078);
 
     public ref Vector2D AverageVertPosition
     {
         get
         {
-            if (_AverageVertPositionOffset == -1) _AverageVertPositionOffset = Schema.GetOffset(0x1350BEC302B48078);
-            return ref _Handle.AsRef<Vector2D>(_AverageVertPositionOffset);
+            return ref _Handle.AsRef<Vector2D>(_AverageVertPositionOffset.Value);
         }
     }
-    private static nint _AverageVertPositionIsValidOffset = -1;
+    internal static readonly LazySchema _AverageVertPositionIsValidOffset = new(0x1350BEC33261C872);
 
     public ref bool AverageVertPositionIsValid
     {
         get
         {
-            if (_AverageVertPositionIsValidOffset == -1) _AverageVertPositionIsValidOffset = Schema.GetOffset(0x1350BEC33261C872);
-            return ref _Handle.AsRef<bool>(_AverageVertPositionIsValidOffset);
+            return ref _Handle.AsRef<bool>(_AverageVertPositionIsValidOffset.Value);
         }
     }
-    private static nint _PanelSpaceStressPositionAOffset = -1;
+    internal static readonly LazySchema _PanelSpaceStressPositionAOffset = new(0x1350BEC34DFDAE31);
 
     public ref Vector2D PanelSpaceStressPositionA
     {
         get
         {
-            if (_PanelSpaceStressPositionAOffset == -1) _PanelSpaceStressPositionAOffset = Schema.GetOffset(0x1350BEC34DFDAE31);
-            return ref _Handle.AsRef<Vector2D>(_PanelSpaceStressPositionAOffset);
+            return ref _Handle.AsRef<Vector2D>(_PanelSpaceStressPositionAOffset.Value);
         }
     }
-    private static nint _PanelSpaceStressPositionBOffset = -1;
+    internal static readonly LazySchema _PanelSpaceStressPositionBOffset = new(0x1350BEC34AFDA978);
 
     public ref Vector2D PanelSpaceStressPositionB
     {
         get
         {
-            if (_PanelSpaceStressPositionBOffset == -1) _PanelSpaceStressPositionBOffset = Schema.GetOffset(0x1350BEC34AFDA978);
-            return ref _Handle.AsRef<Vector2D>(_PanelSpaceStressPositionBOffset);
+            return ref _Handle.AsRef<Vector2D>(_PanelSpaceStressPositionBOffset.Value);
         }
     }
-    private static nint _StressPositionAIsValidOffset = -1;
+    internal static readonly LazySchema _StressPositionAIsValidOffset = new(0x1350BEC39B0D4BAD);
 
     public ref bool StressPositionAIsValid
     {
         get
         {
-            if (_StressPositionAIsValidOffset == -1) _StressPositionAIsValidOffset = Schema.GetOffset(0x1350BEC39B0D4BAD);
-            return ref _Handle.AsRef<bool>(_StressPositionAIsValidOffset);
+            return ref _Handle.AsRef<bool>(_StressPositionAIsValidOffset.Value);
         }
     }
-    private static nint _StressPositionBIsValidOffset = -1;
+    internal static readonly LazySchema _StressPositionBIsValidOffset = new(0x1350BEC32AC62BB2);
 
     public ref bool StressPositionBIsValid
     {
         get
         {
-            if (_StressPositionBIsValidOffset == -1) _StressPositionBIsValidOffset = Schema.GetOffset(0x1350BEC32AC62BB2);
-            return ref _Handle.AsRef<bool>(_StressPositionBIsValidOffset);
+            return ref _Handle.AsRef<bool>(_StressPositionBIsValidOffset.Value);
         }
     }
-    private static nint _FlaggedForRemovalOffset = -1;
+    internal static readonly LazySchema _FlaggedForRemovalOffset = new(0x1350BEC35D1816FC);
 
     public ref bool FlaggedForRemoval
     {
         get
         {
-            if (_FlaggedForRemovalOffset == -1) _FlaggedForRemovalOffset = Schema.GetOffset(0x1350BEC35D1816FC);
-            return ref _Handle.AsRef<bool>(_FlaggedForRemovalOffset);
+            return ref _Handle.AsRef<bool>(_FlaggedForRemovalOffset.Value);
         }
     }
-    private static nint _PhysicsEntitySpawnedAtTimeOffset = -1;
+    internal static readonly LazySchema _PhysicsEntitySpawnedAtTimeOffset = new(0x1350BEC3AA81B16F);
     private GameTime_tImpl? _PhysicsEntitySpawnedAtTimeInstance;
 
     public GameTime_t PhysicsEntitySpawnedAtTime
     {
         get
         {
-            if (_PhysicsEntitySpawnedAtTimeOffset == -1) _PhysicsEntitySpawnedAtTimeOffset = Schema.GetOffset(0x1350BEC3AA81B16F);
             var instance = _PhysicsEntitySpawnedAtTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PhysicsEntitySpawnedAtTimeOffset);
+            instance.DangerousSetHandle(_Handle + _PhysicsEntitySpawnedAtTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _EntityHittingMeOffset = -1;
+    internal static readonly LazySchema _EntityHittingMeOffset = new(0x1350BEC3820AF257);
 
     public ref CHandle<CBaseEntity> EntityHittingMe
     {
         get
         {
-            if (_EntityHittingMeOffset == -1) _EntityHittingMeOffset = Schema.GetOffset(0x1350BEC3820AF257);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityHittingMeOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityHittingMeOffset.Value);
         }
     }
-    private static nint _NeighborsOffset = -1;
+    internal static readonly LazySchema _NeighborsOffset = new(0x1350BEC3622F1068);
 
     public ref CUtlVector<uint> Neighbors
     {
         get
         {
-            if (_NeighborsOffset == -1) _NeighborsOffset = Schema.GetOffset(0x1350BEC3622F1068);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_NeighborsOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_NeighborsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CCSPlayerLegacyJumpImpl : SchemaClass, CCSPlayerLegacyJum
 {
     public CCSPlayerLegacyJumpImpl(nint handle) : base(handle) { }
 
-    private static nint _OldJumpPressedOffset = -1;
+    internal static readonly LazySchema _OldJumpPressedOffset = new(0x5D0369C6030FC474);
 
     public ref bool OldJumpPressed
     {
         get
         {
-            if (_OldJumpPressedOffset == -1) _OldJumpPressedOffset = Schema.GetOffset(0x5D0369C6030FC474);
-            return ref _Handle.AsRef<bool>(_OldJumpPressedOffset);
+            return ref _Handle.AsRef<bool>(_OldJumpPressedOffset.Value);
         }
     }
-    private static nint _JumpPressedTimeOffset = -1;
+    internal static readonly LazySchema _JumpPressedTimeOffset = new(0x5D0369C621A2A38A);
 
     public ref float JumpPressedTime
     {
         get
         {
-            if (_JumpPressedTimeOffset == -1) _JumpPressedTimeOffset = Schema.GetOffset(0x5D0369C621A2A38A);
-            return ref _Handle.AsRef<float>(_JumpPressedTimeOffset);
+            return ref _Handle.AsRef<float>(_JumpPressedTimeOffset.Value);
         }
     }
 

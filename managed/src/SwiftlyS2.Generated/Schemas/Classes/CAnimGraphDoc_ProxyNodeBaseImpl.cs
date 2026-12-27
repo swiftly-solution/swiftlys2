@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimGraphDoc_ProxyNodeBaseImpl : CAnimGraphDoc_NodeImpl,
 {
     public CAnimGraphDoc_ProxyNodeBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _ProxyItemsOffset = -1;
+    internal static readonly LazySchema _ProxyItemsOffset = new(0x50F8951F5C6DDCDD);
 
     public ref CUtlVector<CConnectionProxyItem> ProxyItems
     {
         get
         {
-            if (_ProxyItemsOffset == -1) _ProxyItemsOffset = Schema.GetOffset(0x50F8951F5C6DDCDD);
-            return ref _Handle.AsRef<CUtlVector<CConnectionProxyItem>>(_ProxyItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<CConnectionProxyItem>>(_ProxyItemsOffset.Value);
         }
     }
 
