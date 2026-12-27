@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
@@ -31,37 +30,15 @@ internal enum GameEventValueKind
 internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
 {
     private static readonly ConcurrentDictionary<uint, byte> RegisteredKeyNames = new();
-    private static readonly FieldInfo? RegisterKeyNameField =
-        typeof(NativeGameEvents).GetField("_RegisterKeyName", BindingFlags.Static | BindingFlags.NonPublic);
-    private static volatile bool _isRegisterKeyNameBound;
 
     internal static uint CreateKey( string name )
     {
         var hash = MurmurHash2.HashStringLowercase(name);
         if (!string.IsNullOrEmpty(name) && !RegisteredKeyNames.ContainsKey(hash) && RegisteredKeyNames.TryAdd(hash, 0))
         {
-            if (!TryRegisterKeyName(hash, name))
-            {
-                _ = RegisteredKeyNames.TryRemove(hash, out _);
-            }
+            NativeGameEvents.RegisterKeyName(hash, name);
         }
         return hash;
-    }
-
-    private static bool TryRegisterKeyName( uint hash, string keyName )
-    {
-        if (!_isRegisterKeyNameBound)
-        {
-            if (RegisterKeyNameField?.GetValue(null) is not nint fnPtr || fnPtr == 0)
-            {
-                return false;
-            }
-
-            _isRegisterKeyNameBound = true;
-        }
-
-        NativeGameEvents.RegisterKeyName(hash, keyName);
-        return true;
     }
 
     private bool _dontBroadcast;
