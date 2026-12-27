@@ -249,6 +249,17 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_GlobalState.steamAuthMode = g_Configuration.GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
     g_GlobalState.s2BinLib = g_pS2BinLib;
 
+    static std::string s_gameDirectoryPath;
+    static std::string s_currentGame;
+    static std::string s_nativeVersion;
+    s_gameDirectoryPath = Plat_GetGameDirectory();
+    s_currentGame = GetCurrentGame();
+    s_nativeVersion = GetVersion();
+
+    g_GlobalState.gameDirectoryPath = s_gameDirectoryPath.c_str();
+    g_GlobalState.currentGame = s_currentGame.c_str();
+    g_GlobalState.nativeVersion = s_nativeVersion.c_str();
+
     if (!InitializeDotNetAPI(g_ScriptingAPI.GetNativeFunctions(), g_ScriptingAPI.GetNativeFunctionsCount()))
     {
         g_CrashReporter.ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");

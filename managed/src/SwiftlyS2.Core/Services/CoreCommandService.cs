@@ -38,7 +38,7 @@ internal class CoreCommandService
         pluginManager.PluginLoaded += _ => SyncAllocations(null);
         pluginManager.PluginUnloading += unloading => SyncAllocations(unloading);
         _ = core.Command.RegisterCommand("sw", OnCommand, true, helpText: "SwiftlyS2 Core Command");
-        _ = core.Command.RegisterCommand("buildinfo", ( ctx ) => ctx.Reply($"SwiftlyS2 v{NativeEngineHelpers.GetNativeVersion()}"), true, helpText: "SwiftlyS2 Build Information");
+        _ = core.Command.RegisterCommand("buildinfo", ( ctx ) => ctx.Reply($"SwiftlyS2 v{GlobalState.NativeVersion}"), true, helpText: "SwiftlyS2 Build Information");
     }
 
     private void SyncAllocations( PluginContext? excluding )
@@ -129,7 +129,7 @@ internal class CoreCommandService
         void ShowVersionInfo()
         {
             var output = string.Join("\n", [
-                $"SwiftlyS2 Version: {NativeEngineHelpers.GetNativeVersion()}",
+                $"SwiftlyS2 Version: {GlobalState.NativeVersion}",
                 $"SwiftlyS2 Managed Version: {Assembly.GetExecutingAssembly().GetName().Version}",
                 $"SwiftlyS2 Runtime Version: {Environment.Version}",
                 $"SwiftlyS2 C++ Version: C++23",

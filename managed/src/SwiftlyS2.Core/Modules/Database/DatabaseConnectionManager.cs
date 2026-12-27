@@ -1,6 +1,6 @@
 using System.Collections.Frozen;
 using Microsoft.Extensions.Configuration;
-using SwiftlyS2.Core.Natives;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Core.Services;
 using SwiftlyS2.Shared.Database;
 
@@ -156,9 +156,8 @@ internal class DatabaseConnectionManager
             return Path.Combine(rootDirService.GetDataRoot(), rest);
         }
 
-        var gameDir = NativeEngineHelpers.GetGameDirectoryPath();
-        var gameFolder = NativeEngineHelpers.GetCurrentGame() == "cs2" ? "csgo" : "unknown";
-        var gameRoot = Path.Combine(gameDir, gameFolder);
+        var gameFolder = GlobalState.CurrentGame == "cs2" ? "csgo" : "unknown";
+        var gameRoot = Path.Combine(GlobalState.GameDirectoryPath, gameFolder);
 
         return rest.Contains(gameRoot) ? rest : Path.Combine(gameRoot, rest);
     }

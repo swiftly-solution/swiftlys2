@@ -358,7 +358,7 @@ internal class PluginManager : IPluginManager
 
         context.Metadata = metadata;
 
-        var coreVersion = NativeEngineHelpers.GetNativeVersion();
+        var coreVersion = GlobalState.NativeVersion;
         var minimumApiVersion = context.Metadata.MinimumAPIVersion ?? "0.0.0";
 
         if (!SemVersion.TryParse(coreVersion, SemVersionStyles.AllowV, out var coreSemver))

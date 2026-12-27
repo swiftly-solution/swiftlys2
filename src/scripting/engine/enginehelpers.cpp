@@ -91,31 +91,6 @@ void Bridge_EngineHelpers_SendMessageToConsole(const char* message)
     g_SwiftlyCore.SendConsoleMessage(TerminalProcessColor(msg));
 }
 
-char* Bridge_EngineHelpers_GetGameDirectoryPath(int* size)
-{
-    PROFILE_FUNCTION();
-
-    std::string s = Plat_GetGameDirectory();
-    return Bridge_CopyString(s, size);
-}
-
-char* Bridge_EngineHelpers_GetCurrentGame(int* size)
-{
-    PROFILE_FUNCTION();
-
-    std::string s = g_SwiftlyCore.GetCurrentGame();
-    return Bridge_CopyString(s, size);
-}
-
-char* Bridge_EngineHelpers_GetNativeVersion(int* size)
-{
-    PROFILE_FUNCTION();
-
-    std::string s = g_SwiftlyCore.GetVersion();
-
-    return Bridge_CopyString(s, size);
-}
-
 char* Bridge_EngineHelpers_GetMenuSettings(int* size)
 {
     PROFILE_FUNCTION();
@@ -181,9 +156,6 @@ DEFINE_NATIVE("EngineHelpers.IsMapValid", Bridge_EngineHelpers_IsMapValid);
 DEFINE_NATIVE("EngineHelpers.ExecuteCommand", Bridge_EngineHelpers_ExecuteCommand);
 DEFINE_NATIVE("EngineHelpers.FindGameSystemByName", Bridge_EngineHelpers_FindGameSystemByName);
 DEFINE_NATIVE("EngineHelpers.SendMessageToConsole", Bridge_EngineHelpers_SendMessageToConsole);
-DEFINE_NATIVE("EngineHelpers.GetCurrentGame", Bridge_EngineHelpers_GetCurrentGame);
-DEFINE_NATIVE("EngineHelpers.GetNativeVersion", Bridge_EngineHelpers_GetNativeVersion);
 DEFINE_NATIVE("EngineHelpers.GetMenuSettings", Bridge_EngineHelpers_GetMenuSettings);
 DEFINE_NATIVE("EngineHelpers.GetGlobalVars", Bridge_EngineHelpers_GetGlobalVars);
-DEFINE_NATIVE("EngineHelpers.GetGameDirectoryPath", Bridge_EngineHelpers_GetGameDirectoryPath);
 DEFINE_NATIVE("EngineHelpers.DispatchParticleEffect", Bridge_EngineHelpers_DispatchParticleEffect);
