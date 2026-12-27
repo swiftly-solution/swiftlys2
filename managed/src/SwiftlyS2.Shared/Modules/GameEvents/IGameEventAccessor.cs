@@ -1,6 +1,4 @@
-using System.Collections.Concurrent;
-using SwiftlyS2.Core.Natives;
-using SwiftlyS2.Shared.Misc;
+using SwiftlyS2.Core.GameEvents;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.SchemaDefinitions;
@@ -27,8 +25,6 @@ namespace SwiftlyS2.Shared.GameEvents;
 /// </remarks>
 public interface IGameEventAccessor : INativeHandle
 {
-    private static readonly ConcurrentDictionary<uint, byte> RegisteredKeyNames = new();
-
     /// <summary>
     /// Creates the key used by the <c>uint key</c> overloads for a field name.
     /// </summary>
@@ -40,18 +36,7 @@ public interface IGameEventAccessor : INativeHandle
     /// </remarks>
     /// <param name="name">Field name as it appears in the event definition, for example <c>"userid"</c>.</param>
     /// <returns>Key to pass to the <c>uint key</c> overloads.</returns>
-    public static uint CreateKey( string name )
-    {
-        var hash = MurmurHash2.HashStringLowercase(name);
-        if (!string.IsNullOrEmpty(name) && !RegisteredKeyNames.ContainsKey(hash) && RegisteredKeyNames.TryAdd(hash, 0))
-        {
-            if (!NativeGameEvents.TryRegisterKeyName(hash, name))
-            {
-                _ = RegisteredKeyNames.TryRemove(hash, out _);
-            }
-        }
-        return hash;
-    }
+    public static uint CreateKey( string name ) => GameEventAccessor.CreateKey(name);
 
     /// <summary>
     /// When true, the event will not be broadcast to clients.

@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
@@ -5,6 +7,7 @@ using SwiftlyS2.Core.Natives.NativeObjects;
 using SwiftlyS2.Core.Players;
 using SwiftlyS2.Core.SchemaDefinitions;
 using SwiftlyS2.Shared.GameEvents;
+using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.SchemaDefinitions;
 
@@ -27,6 +30,40 @@ internal enum GameEventValueKind
 
 internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
 {
+    private static readonly ConcurrentDictionary<uint, byte> RegisteredKeyNames = new();
+    private static readonly FieldInfo? RegisterKeyNameField =
+        typeof(NativeGameEvents).GetField("_RegisterKeyName", BindingFlags.Static | BindingFlags.NonPublic);
+    private static volatile bool _isRegisterKeyNameBound;
+
+    internal static uint CreateKey( string name )
+    {
+        var hash = MurmurHash2.HashStringLowercase(name);
+        if (!string.IsNullOrEmpty(name) && !RegisteredKeyNames.ContainsKey(hash) && RegisteredKeyNames.TryAdd(hash, 0))
+        {
+            if (!TryRegisterKeyName(hash, name))
+            {
+                _ = RegisteredKeyNames.TryRemove(hash, out _);
+            }
+        }
+        return hash;
+    }
+
+    private static bool TryRegisterKeyName( uint hash, string keyName )
+    {
+        if (!_isRegisterKeyNameBound)
+        {
+            if (RegisterKeyNameField?.GetValue(null) is not nint fnPtr || fnPtr == 0)
+            {
+                return false;
+            }
+
+            _isRegisterKeyNameBound = true;
+        }
+
+        NativeGameEvents.RegisterKeyName(hash, keyName);
+        return true;
+    }
+
     private bool _dontBroadcast;
     internal bool DontBroadcastModified { get; private set; }
 
@@ -214,28 +251,28 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
         _ = NativeGameEvents.SetValue(Address, key, (int)kind, (nint)(&value));
     }
 
-    public void SetBool( string key, bool value ) => SetBool(IGameEventAccessor.CreateKey(key), value);
-    public bool GetBool( string key ) => GetBool(IGameEventAccessor.CreateKey(key));
-    public void SetInt32( string key, int value ) => SetInt32(IGameEventAccessor.CreateKey(key), value);
-    public int GetInt32( string key ) => GetInt32(IGameEventAccessor.CreateKey(key));
-    public void SetUInt64( string key, ulong value ) => SetUInt64(IGameEventAccessor.CreateKey(key), value);
-    public ulong GetUInt64( string key ) => GetUInt64(IGameEventAccessor.CreateKey(key));
-    public void SetFloat( string key, float value ) => SetFloat(IGameEventAccessor.CreateKey(key), value);
-    public float GetFloat( string key ) => GetFloat(IGameEventAccessor.CreateKey(key));
-    public void SetString( string key, string value ) => SetString(IGameEventAccessor.CreateKey(key), value);
-    public string GetString( string key ) => GetString(IGameEventAccessor.CreateKey(key));
-    public void SetEntity<K>( string key, K value ) where K : CEntityInstance => SetEntity(IGameEventAccessor.CreateKey(key), value);
-    public K GetEntity<K>( string key ) where K : CEntityInstance => GetEntity<K>(IGameEventAccessor.CreateKey(key));
-    public void SetEntityIndex( string key, int value ) => SetEntityIndex(IGameEventAccessor.CreateKey(key), value);
-    public int GetEntityIndex( string key ) => GetEntityIndex(IGameEventAccessor.CreateKey(key));
-    public void SetPlayerSlot( string key, int value ) => SetPlayerSlot(IGameEventAccessor.CreateKey(key), value);
-    public int GetPlayerSlot( string key ) => GetPlayerSlot(IGameEventAccessor.CreateKey(key));
-    public CCSPlayerController GetPlayerController( string key ) => GetPlayerController(IGameEventAccessor.CreateKey(key));
-    public CCSPlayerPawn GetPlayerPawn( string key ) => GetPlayerPawn(IGameEventAccessor.CreateKey(key));
-    public IPlayer? GetPlayer( string key ) => GetPlayer(IGameEventAccessor.CreateKey(key));
-    public void SetPtr( string key, nint value ) => SetPtr(IGameEventAccessor.CreateKey(key), value);
-    public nint GetPtr( string key ) => GetPtr(IGameEventAccessor.CreateKey(key));
-    public int GetPawnEntityIndex( string key ) => GetPawnEntityIndex(IGameEventAccessor.CreateKey(key));
+    public void SetBool( string key, bool value ) => SetBool(CreateKey(key), value);
+    public bool GetBool( string key ) => GetBool(MurmurHash2.HashStringLowercase(key));
+    public void SetInt32( string key, int value ) => SetInt32(CreateKey(key), value);
+    public int GetInt32( string key ) => GetInt32(MurmurHash2.HashStringLowercase(key));
+    public void SetUInt64( string key, ulong value ) => SetUInt64(CreateKey(key), value);
+    public ulong GetUInt64( string key ) => GetUInt64(MurmurHash2.HashStringLowercase(key));
+    public void SetFloat( string key, float value ) => SetFloat(CreateKey(key), value);
+    public float GetFloat( string key ) => GetFloat(MurmurHash2.HashStringLowercase(key));
+    public void SetString( string key, string value ) => SetString(CreateKey(key), value);
+    public string GetString( string key ) => GetString(MurmurHash2.HashStringLowercase(key));
+    public void SetEntity<K>( string key, K value ) where K : CEntityInstance => SetEntity(CreateKey(key), value);
+    public K GetEntity<K>( string key ) where K : CEntityInstance => GetEntity<K>(MurmurHash2.HashStringLowercase(key));
+    public void SetEntityIndex( string key, int value ) => SetEntityIndex(CreateKey(key), value);
+    public int GetEntityIndex( string key ) => GetEntityIndex(MurmurHash2.HashStringLowercase(key));
+    public void SetPlayerSlot( string key, int value ) => SetPlayerSlot(CreateKey(key), value);
+    public int GetPlayerSlot( string key ) => GetPlayerSlot(MurmurHash2.HashStringLowercase(key));
+    public CCSPlayerController GetPlayerController( string key ) => GetPlayerController(MurmurHash2.HashStringLowercase(key));
+    public CCSPlayerPawn GetPlayerPawn( string key ) => GetPlayerPawn(MurmurHash2.HashStringLowercase(key));
+    public IPlayer? GetPlayer( string key ) => GetPlayer(MurmurHash2.HashStringLowercase(key));
+    public void SetPtr( string key, nint value ) => SetPtr(CreateKey(key), value);
+    public nint GetPtr( string key ) => GetPtr(MurmurHash2.HashStringLowercase(key));
+    public int GetPawnEntityIndex( string key ) => GetPawnEntityIndex(MurmurHash2.HashStringLowercase(key));
 
     public bool IsReliable()
     {

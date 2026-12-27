@@ -60,17 +60,6 @@ internal static class NativeGameEvents
         }
     }
 
-    internal unsafe static bool TryRegisterKeyName(uint hash, string keyName)
-    {
-        if (_RegisterKeyName == null)
-        {
-            return false;
-        }
-
-        RegisterKeyName(hash, keyName);
-        return true;
-    }
-
     private unsafe static delegate* unmanaged<nint, byte> _IsReliable;
 
     public unsafe static bool IsReliable(nint _event)
