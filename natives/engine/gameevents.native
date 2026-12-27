@@ -4,6 +4,7 @@ bool GetValue = ptr _event, uint32 key, int32 kind, ptr value
 bool SetValue = ptr _event, uint32 key, int32 kind, ptr value
 string GetString = ptr _event, uint32 key
 void SetString = ptr _event, uint32 key, string value
+void RegisterKeyName = uint32 hash, string keyName
 bool IsReliable = ptr _event
 bool IsLocal = ptr _event
 void RegisterListener = string eventName

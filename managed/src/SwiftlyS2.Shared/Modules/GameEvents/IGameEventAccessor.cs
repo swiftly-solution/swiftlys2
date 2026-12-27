@@ -1,4 +1,4 @@
-using SwiftlyS2.Shared.Misc;
+using SwiftlyS2.Core.GameEvents;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.SchemaDefinitions;
@@ -36,7 +36,7 @@ public interface IGameEventAccessor : INativeHandle
     /// </remarks>
     /// <param name="name">Field name as it appears in the event definition, for example <c>"userid"</c>.</param>
     /// <returns>Key to pass to the <c>uint key</c> overloads.</returns>
-    public static uint CreateKey( string name ) => MurmurHash2.HashStringLowercase(name);
+    public static uint CreateKey( string name ) => GameEventAccessor.CreateKey(name);
 
     /// <summary>
     /// When true, the event will not be broadcast to clients.

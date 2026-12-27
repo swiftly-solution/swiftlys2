@@ -46,6 +46,11 @@ static GameEventKeySymbol_t Sym(uint32_t hash)
     return GameEventKeySymbol_t(CUtlStringToken(hash));
 }
 
+static GameEventKeySymbol_t SymForSet(uint32_t hash)
+{
+    return GameEventKeySymbol_t(CUtlStringToken(hash), g_GameEventManager.GetGameEventKeyName(hash));
+}
+
 static void WriteDefaultValue(int kind, void* out)
 {
     PROFILE_FUNCTION();
@@ -155,31 +160,32 @@ bool Bridge_GameEvents_SetValue(void* pevent, uint32_t key, int kind, const void
         return false;
 
     auto* event = static_cast<IGameEvent*>(pevent);
+    const GameEventKeySymbol_t symbol = SymForSet(key);
     switch (kind)
     {
     case GameEventValueKind_Bool:
-        event->SetBool(Sym(key), *static_cast<const bool*>(value));
+        event->SetBool(symbol, *static_cast<const bool*>(value));
         break;
     case GameEventValueKind_Int32:
-        event->SetInt(Sym(key), *static_cast<const int32_t*>(value));
+        event->SetInt(symbol, *static_cast<const int32_t*>(value));
         break;
     case GameEventValueKind_UInt64:
-        event->SetUint64(Sym(key), *static_cast<const uint64_t*>(value));
+        event->SetUint64(symbol, *static_cast<const uint64_t*>(value));
         break;
     case GameEventValueKind_Float:
-        event->SetFloat(Sym(key), *static_cast<const float*>(value));
+        event->SetFloat(symbol, *static_cast<const float*>(value));
         break;
     case GameEventValueKind_Ptr:
-        event->SetPtr(Sym(key), *static_cast<void* const*>(value));
+        event->SetPtr(symbol, *static_cast<void* const*>(value));
         break;
     case GameEventValueKind_Entity:
-        event->SetEntity(Sym(key), *static_cast<CEntityInstance* const*>(value));
+        event->SetEntity(symbol, *static_cast<CEntityInstance* const*>(value));
         break;
     case GameEventValueKind_EntityIndex:
-        event->SetEntity(Sym(key), CEntityHandle(*static_cast<const int32_t*>(value)));
+        event->SetEntity(symbol, CEntityHandle(*static_cast<const int32_t*>(value)));
         break;
     case GameEventValueKind_PlayerSlot:
-        event->SetPlayer(Sym(key), CPlayerSlot(*static_cast<const int32_t*>(value)));
+        event->SetPlayer(symbol, CPlayerSlot(*static_cast<const int32_t*>(value)));
         break;
     default:
         return false;
@@ -207,7 +213,16 @@ void Bridge_GameEvents_SetString(void* event, uint32_t key, const char* value)
 
     if (!event)
         return;
-    static_cast<IGameEvent*>(event)->SetString(Sym(key), value);
+    static_cast<IGameEvent*>(event)->SetString(SymForSet(key), value);
+}
+
+void Bridge_GameEvents_RegisterKeyName(uint32_t hash, const char* keyName)
+{
+    PROFILE_FUNCTION();
+
+    if (!keyName || !keyName[0])
+        return;
+    g_GameEventManager.RegisterGameEventKeyName(hash, keyName);
 }
 
 bool Bridge_GameEvents_IsReliable(void* event)
@@ -351,6 +366,7 @@ DEFINE_NATIVE("GameEvents.GetValue", Bridge_GameEvents_GetValue);
 DEFINE_NATIVE("GameEvents.SetValue", Bridge_GameEvents_SetValue);
 DEFINE_NATIVE("GameEvents.GetString", Bridge_GameEvents_GetString);
 DEFINE_NATIVE("GameEvents.SetString", Bridge_GameEvents_SetString);
+DEFINE_NATIVE("GameEvents.RegisterKeyName", Bridge_GameEvents_RegisterKeyName);
 DEFINE_NATIVE("GameEvents.IsReliable", Bridge_GameEvents_IsReliable);
 DEFINE_NATIVE("GameEvents.IsLocal", Bridge_GameEvents_IsLocal);
 DEFINE_NATIVE("GameEvents.RegisterListener", Bridge_GameEvents_RegisterListener);
