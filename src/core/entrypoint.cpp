@@ -65,7 +65,20 @@ static CreateIFaceFn g_pEngineFactory = nullptr;
 
 static constexpr std::string_view kPathSeparator = WIN_LINUX("\\", "/");
 static constexpr std::string_view kDefaultCorePath = WIN_LINUX("addons\\swiftlys2", "addons/swiftlys2");
-static constexpr std::string_view kDefaultLogPath = WIN_LINUX("addons\\swiftlys2\\logs", "addons/swiftlys2/logs");
+
+static std::string NormalizeRelativePath(std::string path)
+{
+    for (char& ch : path)
+    {
+        if (ch == WIN_LINUX('/', '\\'))
+            ch = kPathSeparator[0];
+    }
+
+    while (path.size() > 1 && path.ends_with(kPathSeparator))
+        path.pop_back();
+
+    return path;
+}
 
 static void EnsureTrailingSeparator(std::string& path)
 {
@@ -89,12 +102,18 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     SetupConsoleColors();
 
-    m_sCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), kDefaultCorePath.data());
+    const char* rawCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), nullptr);
+    const std::string normalizedCorePath = NormalizeRelativePath(
+        (rawCorePath && *rawCorePath) ? rawCorePath : kDefaultCorePath.data());
+    m_sCorePath = normalizedCorePath;
     EnsureTrailingSeparator(m_sCorePath);
 
-    m_sLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), kDefaultLogPath.data());
+    const char* customLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), nullptr);
+    if (customLogPath && *customLogPath)
+        m_sLogPath = NormalizeRelativePath(customLogPath);
+    else
+        m_sLogPath = std::format("{}{}logs", normalizedCorePath, kPathSeparator);
     EnsureTrailingSeparator(m_sLogPath);
-    m_sLogPath = replace(m_sLogPath, kDefaultCorePath.data(), m_sCorePath);
 
     g_CrashReporter.Init();
 
