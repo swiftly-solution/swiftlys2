@@ -49,6 +49,28 @@ internal static class NativeGameEvents
         }
     }
 
+    private unsafe static delegate* unmanaged<uint, byte*, void> _RegisterKeyName;
+
+    public unsafe static void RegisterKeyName(uint hash, string keyName)
+    {
+        using var keyNameStr = new ScopedCString(keyName);
+        fixed (byte* keyNameBufferPtr = keyNameStr)
+        {
+            _RegisterKeyName(hash, keyNameBufferPtr);
+        }
+    }
+
+    internal unsafe static bool TryRegisterKeyName(uint hash, string keyName)
+    {
+        if (_RegisterKeyName == null)
+        {
+            return false;
+        }
+
+        RegisterKeyName(hash, keyName);
+        return true;
+    }
+
     private unsafe static delegate* unmanaged<nint, byte> _IsReliable;
 
     public unsafe static bool IsReliable(nint _event)

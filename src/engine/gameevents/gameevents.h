@@ -60,6 +60,8 @@ public:
     void SetPostGameEventFireHandler(GameEventFireHandler handler);
     
     [[nodiscard]] int GetGameEventListenerID(std::string event_name);
+    void RegisterGameEventKeyName(uint32_t hash, std::string key_name);
+    [[nodiscard]] const char* GetGameEventKeyName(uint32_t hash) const noexcept;
 
     [[nodiscard]] IGameEventManager2* GetGameEventManager();
 
@@ -100,6 +102,20 @@ private:
     // Entries stay alive until manager destruction; published names and links never change.
     std::array<std::atomic<EventListenerID*>, 256> m_eventListenerIDs{};
     std::vector<std::unique_ptr<EventListenerID>> m_eventListenerIDEntries;
+
+    struct EventKeyName
+    {
+        const uint32_t hash;
+        const std::string name;
+        EventKeyName* const next;
+
+        EventKeyName(uint32_t key_hash, std::string key_name, EventKeyName* next_entry)
+            : hash(key_hash), name(std::move(key_name)), next(next_entry) {}
+    };
+
+    // Entries stay alive until manager destruction; published names and links never change.
+    std::array<std::atomic<EventKeyName*>, 256> m_eventKeyNames{};
+    std::vector<std::unique_ptr<EventKeyName>> m_eventKeyNameEntries;
 };
 
 extern CEventManager g_GameEventManager;
