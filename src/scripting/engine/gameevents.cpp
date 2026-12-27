@@ -41,11 +41,6 @@ enum GameEventValueKind
     GameEventValueKind_PawnEntityIndex
 };
 
-static GameEventKeySymbol_t Sym(uint32_t hash)
-{
-    return GameEventKeySymbol_t(CUtlStringToken(hash));
-}
-
 static GameEventKeySymbol_t SymForSet(uint32_t hash)
 {
     return GameEventKeySymbol_t(CUtlStringToken(hash), g_GameEventManager.GetGameEventKeyName(hash));
@@ -94,55 +89,41 @@ bool Bridge_GameEvents_GetValue(void* pevent, uint32_t key, int kind, void* out)
     }
 
     auto* event = static_cast<IGameEvent*>(pevent);
-    CPlayer* player = nullptr;
+    auto symbol = SymForSet(key);
     switch (kind)
     {
     case GameEventValueKind_Bool:
-        *static_cast<bool*>(out) = event->GetBool(Sym(key));
+        *static_cast<bool*>(out) = event->GetBool(symbol);
         break;
     case GameEventValueKind_Int32:
-        *static_cast<int32_t*>(out) = event->GetInt(Sym(key));
+        *static_cast<int32_t*>(out) = event->GetInt(symbol);
         break;
     case GameEventValueKind_UInt64:
-        *static_cast<uint64_t*>(out) = event->GetUint64(Sym(key));
+        *static_cast<uint64_t*>(out) = event->GetUint64(symbol);
         break;
     case GameEventValueKind_Float:
-        *static_cast<float*>(out) = event->GetFloat(Sym(key));
+        *static_cast<float*>(out) = event->GetFloat(symbol);
         break;
     case GameEventValueKind_Ptr:
-        *static_cast<void**>(out) = event->GetPtr(Sym(key));
+        *static_cast<void**>(out) = event->GetPtr(symbol);
         break;
     case GameEventValueKind_Entity:
-        *static_cast<void**>(out) = event->GetEntity(Sym(key));
+        *static_cast<void**>(out) = event->GetEntity(symbol);
         break;
     case GameEventValueKind_EntityIndex:
-        *static_cast<int32_t*>(out) = event->GetEntityIndex(Sym(key)).Get();
+        *static_cast<int32_t*>(out) = event->GetEntityIndex(symbol).Get();
         break;
     case GameEventValueKind_PlayerSlot:
-        *static_cast<int32_t*>(out) = event->GetPlayerSlot(Sym(key)).Get();
+        *static_cast<int32_t*>(out) = event->GetPlayerSlot(symbol).Get();
         break;
     case GameEventValueKind_PlayerController:
-        *static_cast<void**>(out) = event->GetPlayerController(Sym(key));
+        *static_cast<void**>(out) = event->GetPlayerController(symbol);
         break;
     case GameEventValueKind_PlayerPawn:
-        player = g_PlayerManager.GetPlayer(event->GetPlayerController(Sym(key))->GetEntityIndex().Get() - 1);
-        if (!player)
-        {
-            WriteDefaultValue(kind, out);
-            break;
-        }
-
-        *static_cast<void**>(out) = player->GetPlayerPawn();
+        *static_cast<void**>(out) = event->GetPlayerPawn(symbol);
         break;
     case GameEventValueKind_PawnEntityIndex:
-        player = g_PlayerManager.GetPlayer(event->GetPlayerController(Sym(key))->GetEntityIndex().Get() - 1);
-        if (!player)
-        {
-            WriteDefaultValue(kind, out);
-            break;
-        }
-
-        *static_cast<int32_t*>(out) = reinterpret_cast<CEntityInstance*>(player->GetPlayerPawn())->GetEntityIndex().Get();
+        *static_cast<int32_t*>(out) = event->GetPawnEHandle(symbol).GetEntryIndex();
         break;
     default:
         WriteDefaultValue(kind, out);
@@ -203,7 +184,7 @@ char* Bridge_GameEvents_GetString(int* size, void* event, uint32_t key)
         return Bridge_CopyString("", 0, size);
     }
 
-    const char* s = static_cast<IGameEvent*>(event)->GetString(Sym(key));
+    const char* s = static_cast<IGameEvent*>(event)->GetString(SymForSet(key));
     return Bridge_CopyString(s ? s : "", size);
 }
 
