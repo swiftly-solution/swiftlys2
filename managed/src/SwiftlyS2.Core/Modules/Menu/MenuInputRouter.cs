@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Events;
 using SwiftlyS2.Core.Translations;
 using SwiftlyS2.Shared.Menu;
@@ -123,7 +124,7 @@ internal sealed class MenuInputRouter( MenuRuntime runtime, MenuSoundPlayer soun
             return;
         }
 
-        if (!component.IsEnabled(session))
+        if (session.IsOpen && !component.IsEnabled(session))
         {
             sounds.Play(MenuSound.Fail, playerId);
             return;
@@ -148,7 +149,7 @@ internal sealed class MenuInputRouter( MenuRuntime runtime, MenuSoundPlayer soun
 
         if (component is null)
         {
-            _ = DispatchUnhandled(session, context, null);
+            DispatchUnhandled(session, context, null);
             return;
         }
 
@@ -164,7 +165,7 @@ internal sealed class MenuInputRouter( MenuRuntime runtime, MenuSoundPlayer soun
                     return;
                 }
 
-                _ = DispatchUnhandled(session, context, component);
+                DispatchUnhandled(session, context, component);
                 return;
             }
 
@@ -180,37 +181,90 @@ internal sealed class MenuInputRouter( MenuRuntime runtime, MenuSoundPlayer soun
     {
         try
         {
-            if (await pending)
+            var handled = await pending;
+            SchedulerManager.PostOrNow(
+                (router: this, handled, session, context, component),
+                static s => s.router.CompleteDispatchOnMainThread(s.handled, s.session, s.context, s.component));
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Menu component '{ComponentId}' threw while handling '{Action}'.", component.Id, context.Action);
+        }
+    }
+
+    private void CompleteDispatchOnMainThread( bool handled, MenuSession session, MenuActionContext context, IMenuComponent component )
+    {
+        try
+        {
+            if (!session.Player.IsValid)
+            {
+                return;
+            }
+
+            if (handled)
             {
                 PlaySound(session, context, component);
                 return;
             }
 
-            await DispatchUnhandled(session, context, component);
+            DispatchUnhandled(session, context, component);
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Menu component threw while handling '{Action}'.", context.Action);
+            logger.LogError(ex, "Menu component '{ComponentId}' threw while handling '{Action}'.", component.Id, context.Action);
         }
     }
 
-    private async Task DispatchUnhandled( MenuSession session, MenuActionContext context, IMenuComponent? component )
+    private void DispatchUnhandled( MenuSession session, MenuActionContext context, IMenuComponent? component )
     {
-        if (ApplyDefault(session, context))
-        {
-            PlaySound(session, context, component);
-            return;
-        }
-
-        if (!session.Instance.TryGetActionHandler(context.Action.Name, out var handler))
-        {
-            return;
-        }
-
         try
         {
-            await handler(context);
-            sounds.Play(MenuSound.Select, session.Player.PlayerID);
+            if (!session.IsOpen || !session.Player.IsValid)
+            {
+                return;
+            }
+
+            if (ApplyDefault(session, context))
+            {
+                PlaySound(session, context, component);
+                return;
+            }
+
+            if (!session.Instance.TryGetActionHandler(context.Action.Name, out var handler))
+            {
+                return;
+            }
+
+            var pending = handler(context);
+            if (pending.IsCompletedSuccessfully)
+            {
+                pending.GetAwaiter().GetResult();
+                sounds.Play(MenuSound.Select, session.Player.PlayerID);
+                return;
+            }
+
+            _ = AwaitActionHandler(pending, session, context);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Menu '{MenuId}' threw while handling action '{Action}'.", session.Instance.Id, context.Action);
+        }
+    }
+
+    private async Task AwaitActionHandler( ValueTask pending, MenuSession session, MenuActionContext context )
+    {
+        try
+        {
+            await pending;
+            SchedulerManager.PostOrNow(
+                (sounds, session),
+                static s =>
+                {
+                    if (s.session.Player.IsValid)
+                    {
+                        s.sounds.Play(MenuSound.Select, s.session.Player.PlayerID);
+                    }
+                });
         }
         catch (Exception ex)
         {
@@ -234,7 +288,7 @@ internal sealed class MenuInputRouter( MenuRuntime runtime, MenuSoundPlayer soun
 
         if (string.Equals(name, MenuActions.Close.Name, StringComparison.OrdinalIgnoreCase))
         {
-            runtime.Detach(session.Player.PlayerID);
+            runtime.DetachSession(session);
             return true;
         }
 

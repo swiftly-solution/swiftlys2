@@ -1,3 +1,5 @@
+using SwiftlyS2.Core.Scheduler;
+
 namespace SwiftlyS2.Shared.Menu;
 
 /// <summary>
@@ -134,25 +136,47 @@ public abstract class MenuComponentBase : IMenuComponent
             return true;
         }
 
-        if (Validating is not null && !await Validating(context))
-        {
-            return true;
-        }
-
         state.IsBusy = true;
-        session.Invalidate();
 
         try
         {
+            session.Invalidate();
+
+            if (Validating is { } validating)
+            {
+                var validation = validating(context);
+
+                if (!validation.IsCompletedSuccessfully)
+                {
+                    if (!await validation)
+                    {
+                        return true;
+                    }
+
+                    var bodyTask = await SchedulerManager.QueueOrNow(
+                        (context, body),
+                        static s => s.context.Session.IsOpen && s.context.Player.IsValid
+                            ? s.body(s.context)
+                            : ValueTask.CompletedTask);
+
+                    await bodyTask;
+                    return true;
+                }
+
+                if (!validation.Result || !session.IsOpen || !context.Player.IsValid)
+                {
+                    return true;
+                }
+            }
+
             await body(context);
+            return true;
         }
         finally
         {
             state.IsBusy = false;
             session.Invalidate();
         }
-
-        return true;
     }
 
     /// <summary>
@@ -169,9 +193,14 @@ public abstract class MenuComponentBase : IMenuComponent
     /// </summary>
     protected sealed class MenuActivationState
     {
+        private volatile bool isBusy;
+
         /// <summary>
         /// Whether an activation is running right now.
         /// </summary>
-        public bool IsBusy { get; set; }
+        public bool IsBusy {
+            get => isBusy;
+            set => isBusy = value;
+        }
     }
 }

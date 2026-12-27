@@ -1,3 +1,5 @@
+using SwiftlyS2.Core.Scheduler;
+
 namespace SwiftlyS2.Shared.Menu.Components;
 
 /// <summary>
@@ -66,12 +68,22 @@ public class SubmenuComponent : TextComponent
                 return;
             }
 
-            if (submenu.Parent is null && !ReferenceEquals(submenu, ctx.Menu))
-            {
-                submenu.Parent = ctx.Menu;
-            }
+            await SchedulerManager.QueueOrNow(
+                (ctx, submenu),
+                static s =>
+                {
+                    if (!s.ctx.Session.IsOpen || !s.ctx.Player.IsValid)
+                    {
+                        return;
+                    }
 
-            _ = submenu.Open(ctx.Player);
+                    if (s.submenu.Parent is null && !ReferenceEquals(s.submenu, s.ctx.Menu))
+                    {
+                        s.submenu.Parent = s.ctx.Menu;
+                    }
+
+                    _ = s.submenu.Open(s.ctx.Player);
+                });
         });
     }
 

@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Primitives;
+using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Sounds;
 
 namespace SwiftlyS2.Core.Menu;
@@ -25,24 +26,58 @@ internal sealed class MenuSoundPlayer : IDisposable
         ("Fail", "Vote.Cast.No")
     ];
 
+    private sealed class SoundSettings( int version, (string Name, float Volume)[] entries )
+    {
+        public int Version { get; } = version;
+        public (string Name, float Volume)[] Entries { get; } = entries;
+    }
+
     private readonly IConfiguration configuration;
     private readonly ILogger<MenuSoundPlayer> logger;
-    private readonly SoundEvent effect = new();
+    private readonly SoundEvent?[] effects = new SoundEvent?[Defaults.Length];
+    private readonly int[] effectVersions = new int[Defaults.Length];
     private readonly Lock soundLock = new();
+    private readonly Lock reloadLock = new();
+    private readonly IDisposable reloadRegistration;
 
-    private volatile (string Name, float Volume)?[] settings = new (string, float)?[Defaults.Length];
+    private int configVersion = 1;
+    private volatile SoundSettings settings;
+    private int disposed;
 
     public MenuSoundPlayer( IConfiguration configuration, ILogger<MenuSoundPlayer> logger )
     {
         this.configuration = configuration;
         this.logger = logger;
 
-        _ = ChangeToken.OnChange(configuration.GetReloadToken, () => settings = new (string, float)?[Defaults.Length]);
+        settings = BuildSettings(configuration, 1);
+        reloadRegistration = ChangeToken.OnChange(
+            configuration.GetReloadToken,
+            () =>
+            {
+                lock (reloadLock)
+                {
+                    settings = BuildSettings(this.configuration, ++configVersion);
+                }
+            });
     }
 
     public void Play( MenuSound sound, int playerId )
     {
-        var (name, volume) = Resolve(sound);
+        if ((uint)playerId >= 64u)
+        {
+            return;
+        }
+
+        SchedulerManager.PostOrNow(
+            (player: this, sound, playerId),
+            static s => s.player.PlayOnMainThread(s.sound, s.playerId));
+    }
+
+    private void PlayOnMainThread( MenuSound sound, int playerId )
+    {
+        var index = ToIndex(sound);
+        var snapshot = settings;
+        var (name, volume) = snapshot.Entries[index];
 
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -53,11 +88,29 @@ internal sealed class MenuSoundPlayer : IDisposable
         {
             lock (soundLock)
             {
-                effect.Name = name;
-                effect.Volume = volume;
-                effect.Recipients.AddRecipient(playerId);
-                _ = effect.Emit();
-                effect.Recipients.RemoveRecipient(playerId);
+                if (Volatile.Read(ref disposed) != 0)
+                {
+                    return;
+                }
+
+                var effect = effects[index] ??= new();
+
+                if (effectVersions[index] != snapshot.Version)
+                {
+                    effect.Name = name;
+                    effect.Volume = volume;
+                    effectVersions[index] = snapshot.Version;
+                }
+
+                effect.Recipients.RecipientsMask = 1UL << playerId;
+                try
+                {
+                    _ = effect.Emit();
+                }
+                finally
+                {
+                    effect.Recipients.RecipientsMask = 0;
+                }
             }
         }
         catch (Exception ex)
@@ -66,33 +119,45 @@ internal sealed class MenuSoundPlayer : IDisposable
         }
     }
 
-    public void Dispose() => effect.Dispose();
-
-    private (string Name, float Volume) Resolve( MenuSound sound )
+    public void Dispose()
     {
-        var index = sound switch {
-            MenuSound.Scroll => 0,
-            MenuSound.Select => 1,
-            MenuSound.Exit => 2,
-            MenuSound.Fail => 3,
-            _ => 2
-        };
-
-        var current = settings;
-
-        if (current[index] is { } cached)
+        if (Interlocked.Exchange(ref disposed, 1) != 0)
         {
-            return cached;
+            return;
         }
 
-        var (key, defaultName) = Defaults[index];
-        var section = configuration.GetSection($"{Section}:{key}");
+        reloadRegistration.Dispose();
 
-        var resolved = (
-            section["Name"] ?? defaultName,
-            float.TryParse(section["Volume"], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) ? parsed : 0.75f);
+        lock (soundLock)
+        {
+            for (var i = 0; i < effects.Length; i++)
+            {
+                effects[i]?.Dispose();
+                effects[i] = null;
+            }
+        }
+    }
 
-        current[index] = resolved;
-        return resolved;
+    private static int ToIndex( MenuSound sound ) => sound switch {
+        MenuSound.Scroll => 0,
+        MenuSound.Select => 1,
+        MenuSound.Exit => 2,
+        MenuSound.Fail => 3,
+        _ => 2
+    };
+
+    private static SoundSettings BuildSettings( IConfiguration configuration, int version )
+    {
+        var entries = new (string Name, float Volume)[Defaults.Length];
+        for (var i = 0; i < Defaults.Length; i++)
+        {
+            var (key, defaultName) = Defaults[i];
+            var section = configuration.GetSection($"{Section}:{key}");
+            entries[i] = (
+                section["Name"] ?? defaultName,
+                float.TryParse(section["Volume"], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) ? parsed : 0.75f);
+        }
+
+        return new(version, entries);
     }
 }
