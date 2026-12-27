@@ -68,12 +68,7 @@ static constexpr std::string_view kDefaultCorePath = WIN_LINUX("addons\\swiftlys
 
 static std::string NormalizeRelativePath(std::string path)
 {
-    for (char& ch : path)
-    {
-        if (ch == WIN_LINUX('/', '\\'))
-            ch = kPathSeparator[0];
-    }
-
+    path = replace(std::move(path), WIN_LINUX("/", "\\"), kPathSeparator);
     while (path.size() > 1 && path.ends_with(kPathSeparator))
         path.pop_back();
 

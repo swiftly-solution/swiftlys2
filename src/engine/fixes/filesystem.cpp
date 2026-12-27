@@ -30,37 +30,28 @@
 #include <string_view>
 #include <vector>
 
-namespace
+static std::string NormalizePathKey(std::string_view raw)
 {
-    std::string NormalizePathKey(std::string_view raw)
-    {
-        std::string key(raw);
-        for (char& ch : key)
-        {
-            if (ch == '\\')
-                ch = '/';
-        }
-
-        while (key.size() > 1 && key.ends_with('/'))
-            key.pop_back();
+    std::string key = replace(std::string(raw), "\\", "/");
+    while (key.size() > 1 && key.ends_with('/'))
+        key.pop_back();
 
 #ifdef _WIN32
-        key = str_tolower(key);
+    key = str_tolower(key);
 #endif
-        return key;
-    }
+    return key;
+}
 
-    bool IsLoaderAddonDirectory(std::string_view rawPath, const std::string& addonsPrefix)
-    {
-        const std::string key = NormalizePathKey(rawPath);
-        if (key != addonsPrefix && !key.starts_with(addonsPrefix + "/"))
-            return false;
+static bool IsLoaderAddonDirectory(std::string_view rawPath, const std::string& addonsPrefix)
+{
+    const std::string key = NormalizePathKey(rawPath);
+    if (key != addonsPrefix && !key.starts_with(addonsPrefix + "/"))
+        return false;
 
-        std::error_code ec;
-        const std::filesystem::path loaderBinary =
-            std::filesystem::path(rawPath) / "bin" / WIN_LINUX("win64", "linuxsteamrt64") / WIN_LINUX("server.dll", "libserver.so");
-        return std::filesystem::exists(loaderBinary, ec);
-    }
+    std::error_code ec;
+    const std::filesystem::path loaderBinary =
+        std::filesystem::path(rawPath) / "bin" / WIN_LINUX("win64", "linuxsteamrt64") / WIN_LINUX("server.dll", "libserver.so");
+    return std::filesystem::exists(loaderBinary, ec);
 }
 
 void FileSystemFix::Start()
