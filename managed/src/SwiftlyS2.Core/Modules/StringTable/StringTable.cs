@@ -102,13 +102,32 @@ internal class StringTable( nint handle, INetMessageService netMessageService ) 
 
     public bool SetOrAddStringUserData( string str, StringTableUserData userData, bool forceOverride = true )
     {
-        var index = GetOrAddString(str);
-        return SetStringUserData(index, userData, forceOverride);
+        if (FindStringIndex(str) is { } index)
+        {
+            return SetStringUserData(index, userData, forceOverride);
+        }
+        unsafe
+        {
+            fixed (byte* userDataPtr = userData.Data)
+            {
+                return NativeStringTable.AddString(handle, str, (nint)userDataPtr, userData.Data.Length) != -1;
+            }
+        }
+    }
+
+    public StringTableOutUserData GetOrAddStringUserData( string str, StringTableUserData userData )
+    {
+        if (TryGetStringUserData(str, out var result))
+        {
+            return result;
+        }
+        _ = SetOrAddStringUserData(str, userData);
+        return GetStringUserData(str);
     }
 
     public int GetOrAddString( string str )
     {
-        return NativeStringTable.AddString(handle, str);
+        return NativeStringTable.AddString(handle, str, 0, 0);
     }
 
     public void ReplicateUserData( int stringIndex, StringTableUserData userData, in CRecipientFilter filter )

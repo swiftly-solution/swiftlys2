@@ -10,5 +10,5 @@ bool IsStringIndexValid = ptr table, int32 index
 string GetString = ptr table, int32 index
 ptr GetStringUserData = ptr table, int32 index
 bool SetStringUserData = ptr table, int32 index, ptr userData, int32 userDataSize, bool forceOverride
-int32 AddString = ptr table, string str
+int32 AddString = ptr table, string str, ptr userData, int32 userDataSize
 bytes Serialize = ptr table, int32 index, string keyName, bool newKey, ptr userData, int32 userDataSize

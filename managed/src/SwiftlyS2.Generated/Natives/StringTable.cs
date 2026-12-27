@@ -105,14 +105,14 @@ internal static class NativeStringTable
         return ret == 1;
     }
 
-    private unsafe static delegate* unmanaged<nint, byte*, int> _AddString;
+    private unsafe static delegate* unmanaged<nint, byte*, nint, int, int> _AddString;
 
-    public unsafe static int AddString(nint table, string str)
+    public unsafe static int AddString(nint table, string str, nint userData, int userDataSize)
     {
         using var strStr = new ScopedCString(str);
         fixed (byte* strBufferPtr = strStr)
         {
-            var ret = _AddString(table, strBufferPtr);
+            var ret = _AddString(table, strBufferPtr, userData, userDataSize);
             return ret;
         }
     }

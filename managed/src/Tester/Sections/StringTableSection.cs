@@ -169,6 +169,14 @@ public sealed class StringTableSection( ISwiftlyCore core ) : Section(core)
             Expect(table.TryGetStringUserData(index.Value, out var i) && Same(i, Png), "TryGet by index");
         });
 
+        t.Test("SetOrAddStringUserData on a new string adds it with the data", () =>
+        {
+            var table = Avatars();
+            var key = $"tester_{Guid.NewGuid():N}";
+            Expect(table.SetOrAddStringUserData(key, StringTableUserData.FromRaw(Png)), "returned false");
+            Expect(Same(table.GetStringUserData(key), Png), "data");
+        });
+
         t.Test("SetOrAddStringUserData on an existing string replaces the data", () =>
         {
             var table = Avatars();
@@ -177,6 +185,14 @@ public sealed class StringTableSection( ISwiftlyCore core ) : Section(core)
             Expect(Same(table.GetStringUserData(Key1), Other), "data not replaced");
             Put(table, Key1, Png);
             Expect(Same(table.GetStringUserData(Key1), Png), "data not restored");
+        });
+
+        t.Test("GetOrAddStringUserData adds once and never replaces existing data", () =>
+        {
+            var table = Avatars();
+            var key = $"tester_{Guid.NewGuid():N}";
+            Expect(Same(table.GetOrAddStringUserData(key, StringTableUserData.FromRaw(Png)), Png), "add");
+            Expect(Same(table.GetOrAddStringUserData(key, StringTableUserData.FromRaw(Other)), Png), "existing data replaced");
         });
 
         t.Test("SetStringUserData by string and by index", () =>
