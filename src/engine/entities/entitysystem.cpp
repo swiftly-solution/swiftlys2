@@ -37,13 +37,6 @@ class ISource2WorldSession;
 
 CGameEntitySystem* g_pGameEntitySystem = nullptr;
 
-CGameEntitySystem* GameEntitySystem()
-{
-    PROFILE_FUNCTION();
-
-    return g_pGameEntitySystem;
-}
-
 static void StartupServerHook(void* _this, const GameSessionConfiguration_t& config, ISource2WorldSession* a, const char* b);
 
 VFunctionHook g_StartupServerHook(reinterpret_cast<void*>(StartupServerHook), "engine2", "CNetworkServerService", "CNetworkServerService::StartupServer");
@@ -71,6 +64,7 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
     if (currentEntitySystem && currentEntitySystem != g_pGameEntitySystem)
     {
         g_pGameEntitySystem = currentEntitySystem;
+        SetGameEntitySystem(currentEntitySystem);
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
 

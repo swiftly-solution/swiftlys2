@@ -19,7 +19,7 @@
 #include "tracer.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/env.h>
+#include <environment/environment.h>
 #include <shared/files.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
@@ -34,9 +34,10 @@ void InitializeTraceAPI(const std::string& corePath)
 
     const std::string tracerPath = Files::GeneratePath(corePath + WIN_LINUX("bin\\win64\\coreclr-tracer.dll", "bin/linuxsteamrt64/coreclr-tracer.so"));
 
-    envvar("CORECLR_ENABLE_PROFILING", "1", 1);
-    envvar("CORECLR_PROFILER", "{2e7d6025-9ef7-4942-b35e-4a9d3c4aa024}", 1);
-    envvar("CORECLR_PROFILER_PATH", tracerPath.c_str(), 1);
+    auto& environment = Environment::GetEnvironment();
+    environment.SetVariable("CORECLR_ENABLE_PROFILING", "1", 1);
+    environment.SetVariable("CORECLR_PROFILER", "{2e7d6025-9ef7-4942-b35e-4a9d3c4aa024}", 1);
+    environment.SetVariable("CORECLR_PROFILER_PATH", tracerPath.c_str(), 1);
 
     void* lib = load_library(WIN_LINUX(StringWide(tracerPath).c_str(), tracerPath.c_str()));
     if (!lib)

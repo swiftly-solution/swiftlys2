@@ -1,6 +1,6 @@
 /************************************************************************************************
  *  SwiftlyS2 is a scripting framework for Source2-based games.
- *  Copyright (C) 2023-2026 Swiftly Solution SRL via Sava Andrei-Sebastian and it's contributors
+ *  Copyright (C) 2023-2026 Swiftly Solution SRL via Sava Andrei-Sebastian and it's contributors (samyycX)
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,18 +16,22 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "env.h"
-#include <shared/profiler.h>
+#include "environment.h"
 
 #include <cstdlib>
 
-void envvar(const char* variable, const char* value, int replace)
-{
-    PROFILE_FUNCTION();
+Environment g_Environment;
 
+void Environment::SetVariable(const char* name, const char* value, bool replace)
+{
 #ifdef _WIN32
-    _putenv_s(variable, value);
+    _putenv_s(name, value);
 #else
-    setenv(variable, value, replace);
+    setenv(name, value, (int)replace);
 #endif
+}
+
+Environment& Environment::GetEnvironment()
+{
+    return g_Environment;
 }

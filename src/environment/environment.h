@@ -1,6 +1,6 @@
 /************************************************************************************************
  *  SwiftlyS2 is a scripting framework for Source2-based games.
- *  Copyright (C) 2023-2026 Swiftly Solution SRL via Sava Andrei-Sebastian and it's contributors
+ *  Copyright (C) 2023-2026 Swiftly Solution SRL via Sava Andrei-Sebastian and it's contributors (samyycX)
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,9 +16,14 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_shared_env_h
-#define src_api_shared_env_h
+#ifndef _src_environment_environment_h
+#define _src_environment_environment_h
 
-void envvar(const char* variable, const char* value, int replace);
+class Environment
+{
+public:
+    void SetVariable(const char* name, const char* value, bool replace);
+    static Environment& GetEnvironment();
+};
 
 #endif

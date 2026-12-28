@@ -1,0 +1,13 @@
+--- @type string[]
+local modules = {
+    "environment"
+}
+
+for i = 1, #modules do
+    includes(modules[i])
+
+    target("swiftlys2")
+        add_deps(modules[i])
+        remove_files(modules[i] .. "/**.cpp")
+    target_end()
+end
