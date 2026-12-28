@@ -26,7 +26,7 @@
 #include <core/entrypoint.h>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/profiler.h>
 #include <format>
 
@@ -42,8 +42,8 @@
 #include <processor/stackwalk_common.h>
 
 
-extern std::string g_dumpPath;
-extern std::string g_relativeDumpPath;
+extern std::filesystem::path g_dumpPath;
+extern std::filesystem::path g_relativeDumpPath;
 extern bool g_dumpWritten;
 bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, void* context, bool succeeded);
 
@@ -64,7 +64,7 @@ void InitCrashReporterLinux()
 {
     PROFILE_FUNCTION();
 
-    google_breakpad::MinidumpDescriptor descriptor(g_dumpPath);
+    google_breakpad::MinidumpDescriptor descriptor(Filesystem::ToUtf8(g_dumpPath));
 
     exceptionHandler = new google_breakpad::ExceptionHandler(descriptor, NULL, linuxDumpCallback, NULL, true, -1);
 
@@ -165,7 +165,7 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
         else
         {
             auto crashInfoJson = FormatProcessState(processState, &resolver, managedSnapshot);
-            Files::Write(g_relativeDumpPath + "/crashinfo.json", crashInfoJson, false);
+            Filesystem::GetFilesystem().Write(g_relativeDumpPath / "crashinfo.json", crashInfoJson, false);
         }
     }
 
@@ -174,9 +174,11 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
     return succeeded;
 }
 
-void ParseAndWriteCrashInfo(const std::string& mdmpAbsPath, const std::string& crashInfoRelPath)
+void ParseAndWriteCrashInfo(const std::filesystem::path& mdmpAbsPath, const std::filesystem::path& crashInfoRelPath)
 {
     PROFILE_FUNCTION();
+
+    const std::string mdmpPath = Filesystem::ToUtf8(mdmpAbsPath);
 
     google_breakpad::SimpleSymbolSupplier symbolSupplier("");
     google_breakpad::BasicSourceLineResolver resolver;
@@ -185,23 +187,23 @@ void ParseAndWriteCrashInfo(const std::string& mdmpAbsPath, const std::string& c
     google_breakpad::MinidumpThreadList::set_max_threads(std::numeric_limits<uint32_t>::max());
     google_breakpad::MinidumpMemoryList::set_max_regions(std::numeric_limits<uint32_t>::max());
 
-    google_breakpad::Minidump mdmp(mdmpAbsPath);
+    google_breakpad::Minidump mdmp(mdmpPath);
     if (!mdmp.Read())
     {
-        g_Logger.Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpAbsPath));
+        g_Logger.Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpPath));
         return;
     }
 
     google_breakpad::ProcessState processState;
     if (minidump_processor.Process(&mdmp, &processState) != google_breakpad::PROCESS_OK)
     {
-        g_Logger.Error("Crash Reporter", std::format("MinidumpProcessor::Process failed for '{}'\n", mdmpAbsPath));
+        g_Logger.Error("Crash Reporter", std::format("MinidumpProcessor::Process failed for '{}'\n", mdmpPath));
         return;
     }
 
     std::map<uint32_t, std::vector<Event>> empty{};
     auto crashInfoJson = FormatProcessState(processState, &resolver, empty);
-    Files::Write(crashInfoRelPath, crashInfoJson, false);
+    Filesystem::GetFilesystem().Write(crashInfoRelPath, crashInfoJson, false);
 }
 
 #endif

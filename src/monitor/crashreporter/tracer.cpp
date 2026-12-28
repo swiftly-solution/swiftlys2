@@ -20,7 +20,7 @@
 
 #include <core/interfaces/interfaces.h>
 #include <environment/environment.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
 
@@ -28,18 +28,18 @@
 
 ITracer* g_pTracer = nullptr;
 
-void InitializeTraceAPI(const std::string& corePath)
+void InitializeTraceAPI(const std::filesystem::path& corePath)
 {
     PROFILE_FUNCTION();
 
-    const std::string tracerPath = Files::GeneratePath(corePath + WIN_LINUX("bin\\win64\\coreclr-tracer.dll", "bin/linuxsteamrt64/coreclr-tracer.so"));
+    const auto tracerPath = Filesystem::GetFilesystem().GetAbsolutePath(corePath / "bin" / WIN_LINUX("win64", "linuxsteamrt64") / WIN_LINUX("coreclr-tracer.dll", "coreclr-tracer.so"));
 
     auto& environment = Environment::GetEnvironment();
     environment.SetVariable("CORECLR_ENABLE_PROFILING", "1", 1);
     environment.SetVariable("CORECLR_PROFILER", "{2e7d6025-9ef7-4942-b35e-4a9d3c4aa024}", 1);
-    environment.SetVariable("CORECLR_PROFILER_PATH", tracerPath.c_str(), 1);
+    environment.SetVariable("CORECLR_PROFILER_PATH", Filesystem::ToUtf8(tracerPath).c_str(), 1);
 
-    void* lib = load_library(WIN_LINUX(StringWide(tracerPath).c_str(), tracerPath.c_str()));
+    void* lib = load_library(tracerPath.c_str());
     if (!lib)
         return;
 

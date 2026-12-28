@@ -18,14 +18,16 @@
 
 #include "filesystem.h"
 
-#include <shared/plat.h>
+#include <core/entrypoint.h>
 #include <core/interfaces/interfaces.h>
+#include <filesystem/filesystem.h>
+#include <shared/plat.h>
 #include <shared/profiler.h>
 #include <shared/string.h>
-#include <core/entrypoint.h>
+
 
 #include <filesystem>
-#include <format>
+
 #include <string>
 #include <string_view>
 #include <vector>
@@ -49,8 +51,7 @@ static bool IsLoaderAddonDirectory(std::string_view rawPath, const std::string& 
         return false;
 
     std::error_code ec;
-    const std::filesystem::path loaderBinary =
-        std::filesystem::path(rawPath) / "bin" / WIN_LINUX("win64", "linuxsteamrt64") / WIN_LINUX("server.dll", "libserver.so");
+    const std::filesystem::path loaderBinary = Filesystem::FromUtf8(rawPath) / "bin" / WIN_LINUX("win64", "linuxsteamrt64") / WIN_LINUX("server.dll", "libserver.so");
     return std::filesystem::exists(loaderBinary, ec);
 }
 
@@ -58,9 +59,10 @@ void FileSystemFix::Start()
 {
     PROFILE_FUNCTION();
 
-    const std::string gamefolder_path = std::format("{}{}{}", Plat_GetGameDirectory(), WIN_LINUX("\\", "/"), g_sGameFolder);
-    const std::string swiftly_path = std::format("{}{}{}", gamefolder_path, WIN_LINUX("\\", "/"), g_SwiftlyCore.GetCorePath());
-    const std::string default_swiftly_path = std::format("{}{}{}", gamefolder_path, WIN_LINUX("\\", "/"), WIN_LINUX("addons\\swiftlys2\\", "addons/swiftlys2/"));
+    const auto& filesystem = Filesystem::GetFilesystem();
+    const std::string gamefolder_path = Filesystem::ToUtf8(filesystem.GetBasePath());
+    const std::string swiftly_path = Filesystem::ToUtf8(filesystem.GetAbsolutePath(g_SwiftlyCore.GetCorePath()));
+    const std::string default_swiftly_path = Filesystem::ToUtf8(filesystem.GetAbsolutePath("addons/swiftlys2/"));
 
     // Remove both the active -sw_path core directory and any loader addon directory mounted ahead of
     // gamefolder_path in gameinfo.gi (e.g. default addons/swiftlys2 or a custom loader folder when

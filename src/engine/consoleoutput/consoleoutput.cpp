@@ -26,7 +26,7 @@
 #include <format>
 
 #include <shared/jsonc.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/profiler.h>
 
 #include <cstring>
@@ -233,7 +233,7 @@ void CConsoleOutput::ReloadFilterConfiguration()
 {
     PROFILE_FUNCTION();
 
-    json filters = parseJsonc(Files::Read(g_SwiftlyCore.GetCorePath() + "/configs/confilter.jsonc"));
+    json filters = parseJsonc(Filesystem::GetFilesystem().Read(g_SwiftlyCore.GetCorePath() / "configs" / "confilter.jsonc"));
 
     std::map<uint64_t, std::unique_ptr<ConsoleFilter>> compiled;
     uint64_t nextId = m_NextFilterId;

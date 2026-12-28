@@ -1,0 +1,9 @@
+target("filesystem")
+    set_kind("shared")
+    add_rules("utils.symbols.export_all")
+    add_files("*.cpp", { cxxflags = "-rdynamic -g1" })
+
+    -- std::string crosses the module boundary, so the ABI must match s2sdk's
+    if not is_plat("windows") then
+        add_defines("_GLIBCXX_USE_CXX11_ABI=0")
+    end

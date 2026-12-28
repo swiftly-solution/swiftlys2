@@ -23,6 +23,7 @@
 
 #include <core/interfaces/interfaces.h>
 #include <extension/host.h>
+#include <filesystem/filesystem.h>
 #include <memory/hooks/manager.h>
 #include <scripting/scripting.h>
 #include <shared/plat.h>
@@ -63,29 +64,6 @@ std::thread::id g_mainThreadId;
 static CreateIFaceFn g_pServerFactory = nullptr;
 static CreateIFaceFn g_pEngineFactory = nullptr;
 
-static constexpr std::string_view kPathSeparator = WIN_LINUX("\\", "/");
-static constexpr std::string_view kDefaultCorePath = WIN_LINUX("addons\\swiftlys2", "addons/swiftlys2");
-
-static std::string NormalizeRelativePath(std::string path)
-{
-    path = replace(std::move(path), WIN_LINUX("/", "\\"), kPathSeparator);
-    while (path.size() > 1 && path.ends_with(kPathSeparator))
-        path.pop_back();
-
-    return path;
-}
-
-static void EnsureTrailingSeparator(std::string& path)
-{
-    if (!path.ends_with(kPathSeparator))
-        path += kPathSeparator;
-}
-
-[[nodiscard]] static std::string GameRelativePath(const std::string& relative)
-{
-    return std::format("{}/{}/{}", Plat_GetGameDirectory(), g_sGameFolder, relative);
-}
-
 bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFaceFn engineFactory)
 {
     PROFILE_FUNCTION();
@@ -98,17 +76,10 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     SetupConsoleColors();
 
     const char* rawCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), nullptr);
-    const std::string normalizedCorePath = NormalizeRelativePath(
-        (rawCorePath && *rawCorePath) ? rawCorePath : kDefaultCorePath.data());
-    m_sCorePath = normalizedCorePath;
-    EnsureTrailingSeparator(m_sCorePath);
+    m_sCorePath = Filesystem::ToDirectoryPath((rawCorePath && *rawCorePath) ? rawCorePath : "addons/swiftlys2");
 
     const char* customLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), nullptr);
-    if (customLogPath && *customLogPath)
-        m_sLogPath = NormalizeRelativePath(customLogPath);
-    else
-        m_sLogPath = std::format("{}{}logs", normalizedCorePath, kPathSeparator);
-    EnsureTrailingSeparator(m_sLogPath);
+    m_sLogPath = (customLogPath && *customLogPath) ? Filesystem::ToDirectoryPath(customLogPath) : m_sCorePath / "logs" / "";
 
     g_CrashReporter.Init();
 
@@ -124,8 +95,8 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_pGameResources = GetInterfaceAs<CGameResourceService>(GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
 
 #ifdef _WIN32
-    const std::wstring libServerPath = StringWide(GameRelativePath("bin/win64/server.dll"));
-    const std::wstring libEnginePath = StringWide(std::format("{}\\bin\\win64\\engine2.dll", Plat_GetGameDirectory()));
+    const auto libServerPath = Filesystem::GetFilesystem().GetAbsolutePath("bin/win64/server.dll");
+    const auto libEnginePath = (Filesystem::FromUtf8(Plat_GetGameDirectory()) / "bin" / "win64" / "engine2.dll").make_preferred();
     g_pS2BinLib->SetModuleBaseFromPointer("server", load_library(libServerPath.c_str()));
     g_pS2BinLib->SetModuleBaseFromPointer("engine2", load_library(libEnginePath.c_str()));
 #endif
@@ -212,7 +183,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     StartFixes();
 
-    const std::string coreRoot = GameRelativePath(m_sCorePath);
+    const auto coreRoot = Filesystem::GetFilesystem().GetAbsolutePath(m_sCorePath);
     g_ExtensionHost.LoadExtensions(coreRoot);
 
     if (!InitializeHostFXR(coreRoot))
@@ -226,7 +197,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     const std::string hide = hideLogInConsole ? str_toupper(hideLogInConsole) : "";
     static std::string s_logPath;
-    s_logPath = GameRelativePath(m_sLogPath);
+    s_logPath = Filesystem::ToUtf8(Filesystem::GetFilesystem().GetAbsolutePath(m_sLogPath));
 
     g_GlobalState.logPath = s_logPath.c_str();
     g_GlobalState.logLevel = logLevel;
@@ -325,7 +296,7 @@ int SwiftlyCore::GetMaxGameClients()
     return m_iMaxClients;
 }
 
-std::string& SwiftlyCore::GetCorePath()
+const std::filesystem::path& SwiftlyCore::GetCorePath()
 {
     PROFILE_FUNCTION();
 

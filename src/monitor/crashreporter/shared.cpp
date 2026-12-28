@@ -22,7 +22,7 @@
 #endif
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
 #include <shared/string.h>
@@ -31,8 +31,8 @@
 
 #include <format>
 
-std::string g_dumpPath;
-std::string g_relativeDumpPath;
+std::filesystem::path g_dumpPath;
+std::filesystem::path g_relativeDumpPath;
 bool g_dumpWritten = false;
 google_breakpad::ExceptionHandler* exceptionHandler = nullptr;
 
@@ -40,49 +40,52 @@ void CrashReporter::Init()
 {
     PROFILE_FUNCTION();
 
-    if (!Files::ExistsPath(g_SwiftlyCore.GetCorePath() + "dumps"))
+    auto& filesystem = Filesystem::GetFilesystem();
+    const auto dumps = g_SwiftlyCore.GetCorePath() / "dumps";
+
+    if (!filesystem.ExistsPath(dumps))
     {
-        if (!Files::CreateDir(g_SwiftlyCore.GetCorePath() + "dumps"))
+        if (!filesystem.CreateDir(dumps))
         {
             g_Logger.Error("Crash Listener", "Couldn't create dumps folder.\n");
             return;
         }
     }
 
-    if (!Files::ExistsPath(g_SwiftlyCore.GetCorePath() + "dumps/crashreport"))
+    if (!filesystem.ExistsPath(dumps / "crashreport"))
     {
-        if (!Files::CreateDir(g_SwiftlyCore.GetCorePath() + "dumps/crashreport"))
+        if (!filesystem.CreateDir(dumps / "crashreport"))
         {
             g_Logger.Error("Crash Listener", "Couldn't create dumps crashreport folder.\n");
             return;
         }
     }
 
-    if (!Files::ExistsPath(g_SwiftlyCore.GetCorePath() + "dumps/prevention"))
+    if (!filesystem.ExistsPath(dumps / "prevention"))
     {
-        if (!Files::CreateDir(g_SwiftlyCore.GetCorePath() + "dumps/prevention"))
+        if (!filesystem.CreateDir(dumps / "prevention"))
         {
             g_Logger.Error("Crash Listener", "Couldn't create dumps prevention folder.\n");
             return;
         }
     }
 
-    for (const auto& dir : Files::FetchDirectories(g_SwiftlyCore.GetCorePath() + "dumps/crashreport"))
+    for (const auto& dir : filesystem.FetchDirectories(dumps / "crashreport"))
     {
-        if (Files::FetchFileNames(dir).empty() && Files::FetchDirectories(dir).empty())
-            Files::Delete(dir);
+        if (filesystem.FetchFileNames(dir).empty() && filesystem.FetchDirectories(dir).empty())
+            filesystem.Delete(dir);
     }
 
-    for (const auto& dir : Files::FetchDirectories(g_SwiftlyCore.GetCorePath() + "dumps/crashreport"))
+    for (const auto& dir : filesystem.FetchDirectories(dumps / "crashreport"))
     {
-        auto fileNames = Files::FetchFileNames(dir);
+        auto fileNames = filesystem.FetchFileNames(dir);
 
         bool hasCrashInfo = false;
-        std::string dmpRelPath;
+        std::filesystem::path dmpRelPath;
 
         for (const auto& f : fileNames)
         {
-            if (f.ends_with("crashinfo.json"))
+            if (f.filename() == "crashinfo.json")
             {
                 hasCrashInfo = true;
                 break;
@@ -94,7 +97,7 @@ void CrashReporter::Init()
 
         for (const auto& f : fileNames)
         {
-            if (f.ends_with(".dmp"))
+            if (f.extension() == ".dmp")
             {
                 dmpRelPath = f;
                 break;
@@ -104,14 +107,14 @@ void CrashReporter::Init()
         if (dmpRelPath.empty())
             continue;
 
-        g_Logger.Info("Crash Reporter", std::format("Recovering crashinfo.json for: {}\n", dir));
-        ParseAndWriteCrashInfo(Files::GeneratePath(dmpRelPath), dir + "/crashinfo.json");
+        g_Logger.Info("Crash Reporter", std::format("Recovering crashinfo.json for: {}\n", Filesystem::ToUtf8(dir)));
+        ParseAndWriteCrashInfo(filesystem.GetAbsolutePath(dmpRelPath), dir / "crashinfo.json");
     }
 
-    g_relativeDumpPath = g_SwiftlyCore.GetCorePath() + "dumps/crashreport/" + get_uuid();
-    g_dumpPath = Files::GeneratePath(g_relativeDumpPath);
+    g_relativeDumpPath = dumps / "crashreport" / get_uuid();
+    g_dumpPath = filesystem.GetAbsolutePath(g_relativeDumpPath);
 
-    if (!Files::CreateDir(g_relativeDumpPath))
+    if (!filesystem.CreateDir(g_relativeDumpPath))
     {
         g_Logger.Error("Crash Listener", "Couldn't create dump directory.\n");
         return;
@@ -135,7 +138,7 @@ void CrashReporter::Shutdown()
     delete exceptionHandler;
 
     if (!g_dumpWritten && !g_relativeDumpPath.empty())
-        Files::Delete(g_relativeDumpPath);
+        Filesystem::GetFilesystem().Delete(g_relativeDumpPath);
 }
 
 void CrashReporter::ReportPreventionIncident(std::string category, std::string reason)
@@ -146,14 +149,14 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
     g_Logger.Warning("Crash Prevention", std::format("Category: {}\n", category));
     g_Logger.Warning("Crash Prevention", std::format("Message: {}\n", reason));
 
-    std::string file_path = std::format("{}dumps/prevention/incident.{}.log", g_SwiftlyCore.GetCorePath(), get_uuid());
-    if (Files::ExistsPath(file_path))
+    const auto file_path = g_SwiftlyCore.GetCorePath() / "dumps" / "prevention" / std::format("incident.{}.log", get_uuid());
+    if (Filesystem::GetFilesystem().ExistsPath(file_path))
     {
-        Files::Delete(file_path);
+        Filesystem::GetFilesystem().Delete(file_path);
     }
 
-    Files::Append(file_path, std::format("================================\nCategory: {}\nDetails: {}", category, reason), false);
-    g_Logger.Warning("Crash Prevention", std::format("A log file has been created at: {}\n", file_path));
+    Filesystem::GetFilesystem().Append(file_path, std::format("================================\nCategory: {}\nDetails: {}", category, reason), false);
+    g_Logger.Warning("Crash Prevention", std::format("A log file has been created at: {}\n", Filesystem::ToUtf8(file_path)));
 }
 
 #ifndef _WIN32

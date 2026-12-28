@@ -24,6 +24,7 @@
 
 #include <condition_variable>
 #include <cstdint>
+#include <filesystem>
 #include <queue>
 #include <string>
 #include <thread>
@@ -41,10 +42,10 @@ private:
     void        WorkerThread();
     void        ProcessBatch(std::queue<std::string>& entries);
     void        StopWorker();
-    std::string GetDailyLogPath() const;
-    void        ApplyFileCountRotation(const std::string& dir);
-    void        ApplyTimeIntervalRotation(const std::string& dir);
-    void        WriteEntries(std::queue<std::string>& entries, const std::string& targetFile);
+    std::filesystem::path GetDailyLogPath() const;
+    void        ApplyFileCountRotation(const std::filesystem::path& dir);
+    void        ApplyTimeIntervalRotation(const std::filesystem::path& dir);
+    void        WriteEntries(std::queue<std::string>& entries, const std::filesystem::path& targetFile);
 
     std::queue<std::string>  m_queue;
     std::mutex               m_mutex;
@@ -61,9 +62,9 @@ private:
     int         m_maxFiles = 60;
     int         m_deleteOlderThanHours = 168;
 
-    std::string m_logDir;
-    std::string m_managedLogDir;
-    std::string m_currentLogFile;
+    std::filesystem::path m_logDir;
+    std::filesystem::path m_managedLogDir;
+    std::filesystem::path m_currentLogFile;
 };
 
 extern ConsoleLogger g_ConsoleLogger;

@@ -19,7 +19,7 @@
 #include "internal.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
 #include <shared/profiler.h>
 
@@ -40,16 +40,16 @@ void ForEachGameDataEntry(const std::string& game, const std::string& suffix, co
 {
     PROFILE_FUNCTION();
 
-    for (const auto& file : Files::FetchFileNames(g_SwiftlyCore.GetCorePath() + "gamedata/" + game)) {
-        if (!file.ends_with(suffix)) continue;
+    for (const auto& file : Filesystem::GetFilesystem().FetchFileNames(g_SwiftlyCore.GetCorePath() / "gamedata" / game)) {
+        if (!Filesystem::ToUtf8(file).ends_with(suffix)) continue;
 
         try {
-            auto entries = parseJsonc(Files::Read(file));
+            auto entries = parseJsonc(Filesystem::GetFilesystem().Read(file));
             for (auto& [key, value] : entries.items())
                 callback(key, value);
         }
         catch (const nlohmann::json::exception& e) {
-            g_Logger.Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", file, e.what()));
+            g_Logger.Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", Filesystem::ToUtf8(file), e.what()));
         }
     }
 }

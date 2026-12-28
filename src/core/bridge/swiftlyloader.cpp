@@ -19,6 +19,8 @@
 #include <core/entrypoint.h>
 
 #include <core/dll/extern.h>
+#include <filesystem/filesystem.h>
+#include <public/tier0/platform.h>
 #include <shared/profiler.h>
 #include <s2binlib/s2binlib.h>
 
@@ -30,6 +32,7 @@ SW_API bool StartCore(CreateIFaceFn serverFactory, CreateIFaceFn engineFactory, 
     PROFILE_FUNCTION();
 
     g_sGameFolder = gameFolder;
+    Filesystem::GetFilesystem().SetBasePath(Filesystem::FromUtf8(Plat_GetGameDirectory()) / Filesystem::FromUtf8(g_sGameFolder));
     g_pS2BinLib = s2BinLib;
     return g_SwiftlyCore.Load(BridgeKind_t::SwiftlyLoader, serverFactory, engineFactory);
 }

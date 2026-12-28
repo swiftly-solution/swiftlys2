@@ -20,7 +20,7 @@
 #ifdef _WIN32
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/profiler.h>
 
 #include "internal.h"
@@ -41,8 +41,8 @@
 #include <processor/simple_symbol_supplier.h>
 #include <processor/stackwalk_common.h>
 
-extern std::string g_dumpPath;
-extern std::string g_relativeDumpPath;
+extern std::filesystem::path g_dumpPath;
+extern std::filesystem::path g_relativeDumpPath;
 extern bool g_dumpWritten;
 
 bool windowsDumpCallback(const wchar_t* dumpPath, const wchar_t* minidump_id, void* context, EXCEPTION_POINTERS* exinfo, MDRawAssertionInfo* assertion, bool succeeded);
@@ -53,11 +53,9 @@ void InitCrashReporterWindows()
 {
     PROFILE_FUNCTION();
 
-    std::wstring wideString = StringWide(g_dumpPath);
-
     MINIDUMP_TYPE mdmpType = static_cast<MINIDUMP_TYPE>(MiniDumpWithUnloadedModules | MiniDumpWithFullMemoryInfo);
 
-    exceptionHandler = new google_breakpad::ExceptionHandler(wideString, NULL, windowsDumpCallback, NULL, google_breakpad::ExceptionHandler::HANDLER_ALL, mdmpType, static_cast<const wchar_t*>(NULL), NULL);
+    exceptionHandler = new google_breakpad::ExceptionHandler(g_dumpPath.native(), NULL, windowsDumpCallback, NULL, google_breakpad::ExceptionHandler::HANDLER_ALL, mdmpType, static_cast<const wchar_t*>(NULL), NULL);
 
     vectoredHandler = AddVectoredExceptionHandler(1, BreakpadVectoredHandler);
 }
@@ -120,15 +118,13 @@ static bool windowsDumpCallback(const wchar_t* dumpPath, const wchar_t* minidump
 {
     PROFILE_FUNCTION();
 
-    std::string dmpFolder = StringTight(dumpPath);
     ConsoleLogger_FlushForCrash();
 
     std::map<uint32_t, std::vector<Event>> managedSnapshot;
     if (g_pTracer)
         managedSnapshot = g_pTracer->TakeCrashSnapshot();
 
-    std::string mdmpId = StringTight(minidump_id);
-    std::string mdmpPath = std::format("{}\\{}.dmp", dmpFolder, mdmpId);
+    const std::string mdmpPath = Filesystem::ToUtf8((std::filesystem::path(dumpPath) / minidump_id).replace_extension(".dmp"));
 
     if (!succeeded)
     {
@@ -163,16 +159,18 @@ static bool windowsDumpCallback(const wchar_t* dumpPath, const wchar_t* minidump
         else
         {
             auto crashInfoJson = FormatProcessState(processState, &resolver, managedSnapshot);
-            Files::Write(g_relativeDumpPath + "\\crashinfo.json", crashInfoJson, false);
+            Filesystem::GetFilesystem().Write(g_relativeDumpPath / "crashinfo.json", crashInfoJson, false);
         }
     }
 
     return succeeded;
 }
 
-void ParseAndWriteCrashInfo(const std::string& mdmpAbsPath, const std::string& crashInfoRelPath)
+void ParseAndWriteCrashInfo(const std::filesystem::path& mdmpAbsPath, const std::filesystem::path& crashInfoRelPath)
 {
     PROFILE_FUNCTION();
+
+    const std::string mdmpPath = Filesystem::ToUtf8(mdmpAbsPath);
 
     google_breakpad::SimpleSymbolSupplier symbolSupplier("");
     google_breakpad::BasicSourceLineResolver resolver;
@@ -182,23 +180,23 @@ void ParseAndWriteCrashInfo(const std::string& mdmpAbsPath, const std::string& c
     google_breakpad::MinidumpThreadList::set_max_threads(std::numeric_limits<uint32_t>::max());
     google_breakpad::MinidumpMemoryList::set_max_regions(std::numeric_limits<uint32_t>::max());
 
-    google_breakpad::Minidump mdmp(mdmpAbsPath);
+    google_breakpad::Minidump mdmp(mdmpPath);
     if (!mdmp.Read())
     {
-        g_Logger.Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpAbsPath));
+        g_Logger.Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpPath));
         return;
     }
 
     google_breakpad::ProcessState processState;
     if (minidump_processor.Process(&mdmp, &processState) != google_breakpad::PROCESS_OK)
     {
-        g_Logger.Error("Crash Reporter", std::format("MinidumpProcessor::Process failed for '{}'\n", mdmpAbsPath));
+        g_Logger.Error("Crash Reporter", std::format("MinidumpProcessor::Process failed for '{}'\n", mdmpPath));
         return;
     }
 
     std::map<uint32_t, std::vector<Event>> empty{};
     auto crashInfoJson = FormatProcessState(processState, &resolver, empty);
-    Files::Write(crashInfoRelPath, crashInfoJson, false);
+    Filesystem::GetFilesystem().Write(crashInfoRelPath, crashInfoJson, false);
 }
 
 #endif

@@ -2,7 +2,7 @@
 #define _src_monitor_crashreporter_tracer_h
 
 #include <cstdlib>
-#include <string>
+#include <filesystem>
 
 #include "core/managed/host/dynlib.h"
 
@@ -12,6 +12,6 @@
 #include <stdlib.h>
 #endif
 
-void InitializeTraceAPI(const std::string& corePath);
+void InitializeTraceAPI(const std::filesystem::path& corePath);
 
 #endif

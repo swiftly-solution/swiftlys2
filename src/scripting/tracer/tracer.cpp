@@ -17,9 +17,11 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
-#include <shared/profiler.h>
+#include <filesystem/filesystem.h>
 #include <scripting/scripting.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
+
 
 #include <cstdio>
 #include <string>
@@ -71,8 +73,6 @@ uint8_t Bridge_Tracer_IsObjectTracking()
     return g_pTracer && g_pTracer->IsObjectTracking() ? 1 : 0;
 }
 
-std::string GetRelativePath(std::string path);
-
 static bool WriteProfileBlock(const void* data, size_t size, void* context)
 {
     return std::fwrite(data, 1, size, static_cast<FILE*>(context)) == size;
@@ -83,7 +83,8 @@ static bool SaveProfileToFile(const char* path)
     if (!g_pTracer || !path || !*path)
         return false;
 
-    FILE* file = std::fopen(Files::GeneratePath(GetRelativePath(path)).c_str(), "wb");
+    const auto fullPath = Filesystem::GetFilesystem().GetAbsolutePath(Filesystem::FromUtf8(path));
+    FILE* file = WIN_LINUX(_wfopen(fullPath.c_str(), L"wb"), std::fopen(fullPath.c_str(), "wb"));
     if (!file)
         return false;
 

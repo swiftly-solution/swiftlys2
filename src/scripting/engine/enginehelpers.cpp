@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/string.h>
 #include <shared/profiler.h>
 #include <mutex>
@@ -48,10 +48,13 @@ bool Bridge_EngineHelpers_IsMapValid(const char* map_name)
     static CBufferStringGrowable<MAX_PATH> s_sWorkingDir;
     ExecuteOnce(g_pGameFileSystem->GetSearchPath("EXECUTABLE_PATH", GET_SEARCH_PATH_ALL, s_sWorkingDir, 1));
 
+    const auto workshop = Filesystem::FromUtf8(s_sWorkingDir.Get()) / "steamapps/workshop/content/730" / Filesystem::FromUtf8(map_name);
+    auto& filesystem = Filesystem::GetFilesystem();
+
     return (
         g_pGameEngine->IsMapValid(map_name) ||
-        Files::ExistsPath(std::format("{}steamapps/workshop/content/730/{}/{}.vpk", s_sWorkingDir.Get(), map_name, map_name)) ||
-        Files::ExistsPath(std::format("{}steamapps/workshop/content/730/{}/{}_dir.vpk", s_sWorkingDir.Get(), map_name, map_name))
+        filesystem.ExistsPath(workshop / Filesystem::FromUtf8(std::format("{}.vpk", map_name))) ||
+        filesystem.ExistsPath(workshop / Filesystem::FromUtf8(std::format("{}_dir.vpk", map_name)))
         );
 }
 

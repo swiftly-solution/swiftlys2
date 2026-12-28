@@ -18,14 +18,15 @@
 
 #include "consolelogger.h"
 
-#include <engine/consoleoutput/consoleoutput.h>
+#include <core/entrypoint.h>
 #include <core/interfaces/interfaces.h>
+#include <engine/consoleoutput/consoleoutput.h>
+#include <filesystem/filesystem.h>
 #include <server/configuration/configuration.h>
-#include <shared/files.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
 #include <shared/string.h>
-#include <core/entrypoint.h>
+
 
 #include <format>
 
@@ -104,16 +105,15 @@ void ConsoleLogger::Initialize()
     if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.DeleteOlderThanHours")))
         m_deleteOlderThanHours = *i;
 
-    std::string logsBase = g_SwiftlyCore.GetCorePath() + "logs" + WIN_LINUX("\\", "/");
-    std::string relativeLogDir = logsBase + "console" + WIN_LINUX("\\", "/");
-    m_logDir = Files::GeneratePath(relativeLogDir);
+    const auto logsBase = Filesystem::GetFilesystem().GetAbsolutePath(g_SwiftlyCore.GetCorePath() / "logs");
+    m_logDir = logsBase / "console";
 
     std::error_code mkdirEc;
     std::filesystem::create_directories(m_logDir, mkdirEc);
 
     if (m_managedEnabled)
     {
-        m_managedLogDir = Files::GeneratePath(logsBase + "managed" + WIN_LINUX("\\", "/"));
+        m_managedLogDir = logsBase / "managed";
         std::filesystem::create_directories(m_managedLogDir, mkdirEc);
     }
 
@@ -123,12 +123,14 @@ void ConsoleLogger::Initialize()
         if (m_rotationMode == "file_count")
         {
             ApplyFileCountRotation(m_logDir);
-            if (m_managedEnabled) ApplyFileCountRotation(m_managedLogDir);
+            if (m_managedEnabled)
+                ApplyFileCountRotation(m_managedLogDir);
         }
         else if (m_rotationMode == "time_interval")
         {
             ApplyTimeIntervalRotation(m_logDir);
-            if (m_managedEnabled) ApplyTimeIntervalRotation(m_managedLogDir);
+            if (m_managedEnabled)
+                ApplyTimeIntervalRotation(m_managedLogDir);
         }
     }
 
@@ -136,9 +138,11 @@ void ConsoleLogger::Initialize()
     m_running = true;
     m_thread = std::thread(&ConsoleLogger::WorkerThread, this);
 
-    m_listenerId = g_ConsoleOutput.AddConsoleListener([this](const std::string& message) {
-        std::lock_guard<std::mutex> lock(m_mutex);
-        m_queue.push(std::format("[{}] {}", GetTimestampString(), message));
+    m_listenerId = g_ConsoleOutput.AddConsoleListener(
+        [this](const std::string& message)
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            m_queue.push(std::format("[{}] {}", GetTimestampString(), message));
         });
 }
 
@@ -186,7 +190,7 @@ void ConsoleLogger::FlushQueue()
     if (!m_enabled)
         return;
 
-    std::string targetFile = m_currentLogFile;
+    auto targetFile = m_currentLogFile;
     if (targetFile.empty())
         targetFile = GetDailyLogPath();
 
@@ -231,9 +235,8 @@ void ConsoleLogger::ProcessBatch(std::queue<std::string>& entries)
     if (entries.empty())
         return;
 
-    std::string dayPath = GetDailyLogPath();
-    // Compare only the yyyy-MM-dd prefix (10 chars after m_logDir)
-    if (dayPath.compare(m_logDir.size(), 10, m_currentLogFile, m_logDir.size(), 10) != 0)
+    const auto dayPath = GetDailyLogPath();
+    if (dayPath.filename().string().compare(0, 10, m_currentLogFile.filename().string(), 0, 10) != 0)
         m_currentLogFile = dayPath;
 
     if (m_currentLogFile.empty())
@@ -246,24 +249,26 @@ void ConsoleLogger::ProcessBatch(std::queue<std::string>& entries)
         if (m_rotationMode == "file_count")
         {
             ApplyFileCountRotation(m_logDir);
-            if (m_managedEnabled) ApplyFileCountRotation(m_managedLogDir);
+            if (m_managedEnabled)
+                ApplyFileCountRotation(m_managedLogDir);
         }
         else if (m_rotationMode == "time_interval")
         {
             ApplyTimeIntervalRotation(m_logDir);
-            if (m_managedEnabled) ApplyTimeIntervalRotation(m_managedLogDir);
+            if (m_managedEnabled)
+                ApplyTimeIntervalRotation(m_managedLogDir);
         }
     }
 }
 
-void ConsoleLogger::WriteEntries(std::queue<std::string>& entries, const std::string& targetFile)
+void ConsoleLogger::WriteEntries(std::queue<std::string>& entries, const std::filesystem::path& targetFile)
 {
     PROFILE_FUNCTION();
 
     if (targetFile.empty() || entries.empty())
         return;
 
-    FILE* f = std::fopen(targetFile.c_str(), "a");
+    FILE* f = WIN_LINUX(_wfopen(targetFile.c_str(), L"a"), std::fopen(targetFile.c_str(), "a"));
     if (!f)
         return;
 
@@ -281,16 +286,16 @@ void ConsoleLogger::WriteEntries(std::queue<std::string>& entries, const std::st
     std::fclose(f);
 }
 
-std::string ConsoleLogger::GetDailyLogPath() const
+std::filesystem::path ConsoleLogger::GetDailyLogPath() const
 {
     PROFILE_FUNCTION();
 
     if (m_logDir.empty())
-        return "";
-    return m_logDir + GetDateString() + ".log";
+        return {};
+    return m_logDir / (GetDateString() + ".log");
 }
 
-void ConsoleLogger::ApplyFileCountRotation(const std::string& dir)
+void ConsoleLogger::ApplyFileCountRotation(const std::filesystem::path& dir)
 {
     PROFILE_FUNCTION();
 
@@ -322,7 +327,7 @@ void ConsoleLogger::ApplyFileCountRotation(const std::string& dir)
         fs::remove(files[i].second, ec);
 }
 
-void ConsoleLogger::ApplyTimeIntervalRotation(const std::string& dir)
+void ConsoleLogger::ApplyTimeIntervalRotation(const std::filesystem::path& dir)
 {
     PROFILE_FUNCTION();
 

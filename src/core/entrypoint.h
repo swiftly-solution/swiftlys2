@@ -22,6 +22,7 @@
 #include <public/steamworks/isteamugc.h>
 #include <public/steamworks/steam_api_common.h>
 
+#include <filesystem>
 #include <string>
 #include <string_view>
 
@@ -36,8 +37,8 @@ class SwiftlyCore
 {
 private:
     BridgeKind_t m_iKind = BridgeKind_t::SwiftlyLoader;
-    std::string m_sCorePath;
-    std::string m_sLogPath;
+    std::filesystem::path m_sCorePath;
+    std::filesystem::path m_sLogPath;
     int m_iMaxClients = -1;
 
 public:
@@ -57,7 +58,7 @@ public:
     [[nodiscard]] std::string GetCurrentGame();
     [[nodiscard]] int GetMaxGameClients();
 
-    [[nodiscard]] std::string& GetCorePath();
+    [[nodiscard]] const std::filesystem::path& GetCorePath();
     [[nodiscard]] std::string GetVersion();
 };
 

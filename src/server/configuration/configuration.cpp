@@ -19,7 +19,7 @@
 #include "configuration.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
 #include <shared/profiler.h>
 #include <shared/string.h>
@@ -159,14 +159,16 @@ void Configuration::InitializeExamples()
 {
     PROFILE_FUNCTION();
 
-    for (const auto& file : Files::FetchFileNames(g_SwiftlyCore.GetCorePath() + "configs"))
+    auto& filesystem = Filesystem::GetFilesystem();
+    for (const auto& file : filesystem.FetchFileNames(g_SwiftlyCore.GetCorePath() / "configs"))
     {
-        if (!file.ends_with(".example.jsonc"))
+        const std::string name = Filesystem::ToUtf8(file.filename());
+        if (!name.ends_with(".example.jsonc"))
             continue;
 
-        const std::string config_name = replace(file, ".example", "");
-        if (!Files::ExistsPath(config_name))
-            Files::Write(config_name, Files::Read(file), false);
+        const auto config_name = file.parent_path() / Filesystem::FromUtf8(replace(name, ".example", ""));
+        if (!filesystem.ExistsPath(config_name))
+            filesystem.Write(config_name, filesystem.Read(file), false);
     }
 }
 
@@ -177,12 +179,12 @@ bool Configuration::Load()
     if (m_bLoaded)
         return true;
 
-    const std::string path = g_SwiftlyCore.GetCorePath() + "configs/core.jsonc";
+    const auto path = g_SwiftlyCore.GetCorePath() / "configs" / "core.jsonc";
     const std::string game = g_SwiftlyCore.GetCurrentGame();
 
     try
     {
-        CoreConfig cfg{parseJsonc(Files::Read(path))};
+        CoreConfig cfg{parseJsonc(Filesystem::GetFilesystem().Read(path))};
 
         cfg.AddList("CommandPrefixes", {"!"}, " ");
         cfg.AddList("CommandSilentPrefixes", {"/"}, " ");
@@ -240,14 +242,14 @@ bool Configuration::Load()
         cfg.Add("WindowsFullDump", false);
 
         if (cfg.edited)
-            Files::Write(path, cfg.doc.dump(4), false);
+            Filesystem::GetFilesystem().Write(path, cfg.doc.dump(4), false);
 
         std::unique_lock lock(m_mutex);
         m_mConfiguration = std::move(cfg.values);
     }
     catch (json::parse_error& e)
     {
-        g_Logger.Error("Configuration", std::format("Failed to parse the core configuration ('{}').\nError: {}.\n", path, e.what()));
+        g_Logger.Error("Configuration", std::format("Failed to parse the core configuration ('{}').\nError: {}.\n", Filesystem::ToUtf8(path), e.what()));
     }
 
     m_bLoaded = true;

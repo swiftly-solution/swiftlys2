@@ -27,6 +27,7 @@
 #include <shared/profiler.h>
 #include <core/interfaces/interfaces.h>
 #include <core/managed/host/dynlib.h>
+#include <filesystem/filesystem.h>
 #include <extension/impl/event/event_manager.h>
 #include "extension.h"
 #include "init.h"
@@ -58,7 +59,7 @@ bool IsSameExtensionPath(const std::string& loaded_path, const std::filesystem::
     PROFILE_FUNCTION();
 
     std::error_code error;
-    return loaded_path == path.string() || std::filesystem::equivalent(loaded_path, path, error);
+    return loaded_path == Filesystem::ToUtf8(path) || std::filesystem::equivalent(Filesystem::FromUtf8(loaded_path), path, error);
 }
 
 }
@@ -87,7 +88,7 @@ void CExtensionHost::UnloadExtensions()
     }
 }
 
-void CExtensionHost::LoadExtensions(std::string origin_path)
+void CExtensionHost::LoadExtensions(const std::filesystem::path& origin_path)
 {
     PROFILE_FUNCTION();
 
@@ -95,9 +96,8 @@ void CExtensionHost::LoadExtensions(std::string origin_path)
         return;
     ExtensionUpdateScope update(updating_extensions_);
 
-    std::filesystem::path path{origin_path};
-    std::filesystem::path ext_folder = path / "extensions";
-    extensions_folder_ = ext_folder.string();
+    const std::filesystem::path ext_folder = origin_path / "extensions";
+    extensions_folder_ = ext_folder;
     if (!std::filesystem::is_directory(ext_folder))
     {
         NotifyAllExtensionsLoaded();
@@ -111,14 +111,14 @@ void CExtensionHost::LoadExtensions(std::string origin_path)
             continue;
         }
 
-        const auto id = entry.path().filename().string();
-        const auto module_path = entry.path() / (id + WIN_LINUX(".dll", ".so"));
+        const auto id = Filesystem::ToUtf8(entry.path().filename());
+        const auto module_path = entry.path() / Filesystem::FromUtf8(id + WIN_LINUX(".dll", ".so"));
         if (!std::filesystem::is_regular_file(module_path))
         {
             continue;
         }
 
-        LoadExtensionFromPath(id, module_path.string(), false);
+        LoadExtensionFromPath(id, Filesystem::ToUtf8(module_path), false);
     }
     NotifyAllExtensionsLoaded();
 }
@@ -133,8 +133,8 @@ bool CExtensionHost::LoadExtension(const std::string& id)
     }
 
     ExtensionUpdateScope update(updating_extensions_);
-    const auto module_path = std::filesystem::path(extensions_folder_) / id / (id + WIN_LINUX(".dll", ".so"));
-    if (!LoadExtensionFromPath(id, module_path.string(), true))
+    const auto module_path = extensions_folder_ / Filesystem::FromUtf8(id) / Filesystem::FromUtf8(id + WIN_LINUX(".dll", ".so"));
+    if (!LoadExtensionFromPath(id, Filesystem::ToUtf8(module_path), true))
         return false;
 
     NotifyAllExtensionsLoaded();
@@ -145,11 +145,11 @@ bool CExtensionHost::LoadExtensionFromPath(const std::string& path)
 {
     PROFILE_FUNCTION();
 
-    const std::filesystem::path module_path{path};
+    const auto module_path = Filesystem::FromUtf8(path);
     if (updating_extensions_ || !module_path.is_absolute())
         return false;
 
-    const auto id = module_path.stem().string();
+    const auto id = Filesystem::ToUtf8(module_path.stem());
     if (id.empty())
         return false;
 
@@ -166,14 +166,14 @@ bool CExtensionHost::LoadExtensionFromPath(const std::string& id, const std::str
     PROFILE_FUNCTION();
 
     std::error_code error;
-    const auto module_path = std::filesystem::canonical(path, error);
+    const auto module_path = std::filesystem::canonical(Filesystem::FromUtf8(path), error);
     if (error || !std::filesystem::is_regular_file(module_path, error))
     {
         g_Logger.Error("Extension", std::format("Extension path does not exist: {}\n", path));
         return false;
     }
 
-    const auto normalized_path = module_path.string();
+    const auto normalized_path = Filesystem::ToUtf8(module_path);
     const auto it = std::find_if(extensions_.begin(), extensions_.end(), [&](const auto& ext) {
         return ext->GetId() == id || IsSameExtensionPath(ext->GetPath(), module_path);
     });
@@ -252,7 +252,7 @@ bool CExtensionHost::UnloadExtensionFromPath(const std::string& path)
 {
     PROFILE_FUNCTION();
 
-    const std::filesystem::path module_path{path};
+    const auto module_path = Filesystem::FromUtf8(path);
     if (updating_extensions_ || !module_path.is_absolute())
         return false;
 

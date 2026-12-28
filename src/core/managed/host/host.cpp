@@ -2,11 +2,11 @@
 #include "dynlib.h"
 #include "strconv.h"
 
+#include <filesystem/filesystem.h>
 #include <shared/profiler.h>
 
-#include <algorithm>
 #include <filesystem>
-#include <iostream>
+#include <cstdio>
 
 static void* s_hostfxrLib = nullptr;
 static hostfxr_handle s_context = nullptr;
@@ -27,36 +27,24 @@ template <class Fn>
     return reinterpret_cast<Fn>(get_export(s_hostfxrLib, name));
 }
 
-[[nodiscard]] static std::filesystem::path ToPath(const std::string& utf8)
-{
-#ifdef _WIN32
-    return std::filesystem::path(StringWide(utf8));
-#else
-    return std::filesystem::path(utf8);
-#endif
-}
-
-bool InitializeHostFXR(std::string_view origin_path)
+bool InitializeHostFXR(const std::filesystem::path& origin_path)
 {
     PROFILE_FUNCTION();
 
     if (origin_path.empty())
     {
-        std::cerr << "[Swiftly] Error: Origin path is empty!" << std::endl;
+        std::fprintf(stderr, "[Swiftly] Error: Origin path is empty!\n");
         return false;
     }
 
-    s_originPathUtf8 = origin_path;
-#ifdef _WIN32
-    std::ranges::replace(s_originPathUtf8, '/', '\\');
-#endif
-    s_originPath = ToPath(s_originPathUtf8);
+    s_originPath = origin_path;
+    s_originPathUtf8 = Filesystem::ToUtf8(origin_path);
 
     const auto hostfxrPath = s_originPath / "bin" / WIN_LIN("win64", "linuxsteamrt64") / WIN_LIN("hostfxr.dll", "libhostfxr.so");
     s_hostfxrLib = load_library(hostfxrPath.c_str());
     if (!s_hostfxrLib)
     {
-        std::cerr << "[Swiftly] Error: Failed to load hostfxr library from: " << s_originPathUtf8 << std::endl;
+        std::fprintf(stderr, "[Swiftly] Error: Failed to load hostfxr library from: %s\n", s_originPathUtf8.c_str());
         return false;
     }
 
@@ -77,8 +65,8 @@ bool InitializeHostFXR(std::string_view origin_path)
     int returnCode = s_initializeForRuntimeConfig(runtimeConfigPath.c_str(), &params, &s_context);
     if (returnCode != 0)
     {
-        std::cerr << "[Swiftly] Error: Failed to initialize .NET runtime (code: " << returnCode << ")" << std::endl;
-        std::cerr << "[Swiftly] Config path: " << s_originPathUtf8 << std::endl;
+        std::fprintf(stderr, "[Swiftly] Error: Failed to initialize .NET runtime (code: %d)\n", returnCode);
+        std::fprintf(stderr, "[Swiftly] Config path: %s\n", s_originPathUtf8.c_str());
         s_close(s_context);
         return false;
     }
@@ -109,7 +97,7 @@ bool InitializeDotNetAPI(void* scripting_table, int scripting_table_size)
     const int returnCode = s_loadAssemblyAndGetFunctionPointer(dllPath.c_str(), STR("SwiftlyS2.Entrypoint, SwiftlyS2.CS2"), STR("Start"), UNMANAGEDCALLERSONLY_METHOD, nullptr, reinterpret_cast<void**>(&custom_loader));
     if (returnCode != 0 || !custom_loader)
     {
-        std::cerr << "[Swiftly] Error: Failed to load .NET assembly (code: " << returnCode << ")" << std::endl;
+        std::fprintf(stderr, "[Swiftly] Error: Failed to load .NET assembly (code: %d)\n", returnCode);
         return false;
     }
 

@@ -28,6 +28,8 @@
 #include <google_breakpad/processor/process_state.h>
 #include <google_breakpad/processor/source_line_resolver_interface.h>
 
+#include <filesystem>
+
 #if defined _LINUX
 #include <client/linux/handler/exception_handler.h>
 #include <common/linux/http_upload.h>
@@ -47,7 +49,7 @@ extern void ShutdownCrashReporterWindows();
 extern void CrashReporterOnTickLinux();
 
 std::string FormatProcessState(const google_breakpad::ProcessState& process_state, google_breakpad::SourceLineResolverInterface* resolver, std::map<uint32_t, std::vector<Event>>& managedFrames);
-void ParseAndWriteCrashInfo(const std::string& mdmpAbsPath, const std::string& crashInfoRelPath);
+void ParseAndWriteCrashInfo(const std::filesystem::path& mdmpAbsPath, const std::filesystem::path& crashInfoRelPath);
 
 extern void ConsoleLogger_FlushForCrash();
 

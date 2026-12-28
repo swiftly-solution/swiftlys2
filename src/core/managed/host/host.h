@@ -2,11 +2,12 @@
 #define _src_host_h
 
 #include <coreclr_delegates.h>
+#include <filesystem>
 #include <hostfxr.h>
 #include <cstdint>
 #include <string_view>
 
-[[nodiscard]] bool InitializeHostFXR(std::string_view origin_path);
+[[nodiscard]] bool InitializeHostFXR(const std::filesystem::path& origin_path);
 
 enum class SteamAuthMode : int32_t
 {
