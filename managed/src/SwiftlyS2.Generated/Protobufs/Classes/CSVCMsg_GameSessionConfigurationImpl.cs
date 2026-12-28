@@ -50,8 +50,9 @@ internal class CSVCMsg_GameSessionConfigurationImpl : TypedProtobuf<CSVCMsg_Game
     { get => Accessor.GetString(17 /* previouslevel */); set => Accessor.SetString(17 /* previouslevel */, value); }
     public string Landmarkname
     { get => Accessor.GetString(18 /* landmarkname */); set => Accessor.SetString(18 /* landmarkname */, value); }
+    private IProtobufRepeatedFieldSubMessageType<QuantizedFloatEncoderAlias_t>? _QuantizedFloatEncoderAliases;
     public IProtobufRepeatedFieldSubMessageType<QuantizedFloatEncoderAlias_t> QuantizedFloatEncoderAliases
-    { get => new ProtobufRepeatedFieldSubMessageType<QuantizedFloatEncoderAlias_t>(Accessor, 20 /* quantized_float_encoder_aliases */); }
+    { get => _QuantizedFloatEncoderAliases ??= new ProtobufRepeatedFieldSubMessageType<QuantizedFloatEncoderAlias_t>(Accessor, 20 /* quantized_float_encoder_aliases */); }
     public float MaxCoord
     { get => Accessor.GetFloat(21 /* max_coord */); set => Accessor.SetFloat(21 /* max_coord */, value); }
 }

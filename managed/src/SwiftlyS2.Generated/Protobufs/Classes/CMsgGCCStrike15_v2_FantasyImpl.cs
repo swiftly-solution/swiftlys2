@@ -14,6 +14,7 @@ internal class CMsgGCCStrike15_v2_FantasyImpl : TypedProtobuf<CMsgGCCStrike15_v2
 
     public uint EventId
     { get => Accessor.GetUInt32(1 /* event_id */); set => Accessor.SetUInt32(1 /* event_id */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam>? _Teams;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam> Teams
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam>(Accessor, 2 /* teams */); }
+    { get => _Teams ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasyTeam>(Accessor, 2 /* teams */); }
 }

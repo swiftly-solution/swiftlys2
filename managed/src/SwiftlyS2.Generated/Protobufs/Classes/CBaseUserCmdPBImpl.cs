@@ -18,8 +18,9 @@ internal class CBaseUserCmdPBImpl : TypedProtobuf<CBaseUserCmdPB>, CBaseUserCmdP
     { get => Accessor.GetInt32(2 /* client_tick */); set => Accessor.SetInt32(2 /* client_tick */, value); }
     public uint PredictionOffsetTicksX256
     { get => Accessor.GetUInt32(17 /* prediction_offset_ticks_x256 */); set => Accessor.SetUInt32(17 /* prediction_offset_ticks_x256 */, value); }
+    private CInButtonStatePBImpl? _ButtonsPb;
     public CInButtonStatePB ButtonsPb
-    { get => new CInButtonStatePBImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* buttons_pb */), false); }
+    { get { var instance = _ButtonsPb ??= new CInButtonStatePBImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* buttons_pb */)); return instance; } }
     public QAngle Viewangles
     { get => Accessor.GetQAngle(4 /* viewangles */); set => Accessor.SetQAngle(4 /* viewangles */, value); }
     public float Forwardmove
@@ -40,14 +41,16 @@ internal class CBaseUserCmdPBImpl : TypedProtobuf<CBaseUserCmdPB>, CBaseUserCmdP
     { get => Accessor.GetInt32(12 /* mousedy */); set => Accessor.SetInt32(12 /* mousedy */, value); }
     public uint PawnEntityHandle
     { get => Accessor.GetUInt32(14 /* pawn_entity_handle */); set => Accessor.SetUInt32(14 /* pawn_entity_handle */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSubtickMoveStep>? _SubtickMoves;
     public IProtobufRepeatedFieldSubMessageType<CSubtickMoveStep> SubtickMoves
-    { get => new ProtobufRepeatedFieldSubMessageType<CSubtickMoveStep>(Accessor, 18 /* subtick_moves */); }
+    { get => _SubtickMoves ??= new ProtobufRepeatedFieldSubMessageType<CSubtickMoveStep>(Accessor, 18 /* subtick_moves */); }
     public byte[] MoveCrc
     { get => Accessor.GetBytes(19 /* move_crc */); set => Accessor.SetBytes(19 /* move_crc */, value); }
     public uint ConsumedServerAngleChanges
     { get => Accessor.GetUInt32(20 /* consumed_server_angle_changes */); set => Accessor.SetUInt32(20 /* consumed_server_angle_changes */, value); }
     public int CmdFlags
     { get => Accessor.GetInt32(21 /* cmd_flags */); set => Accessor.SetInt32(21 /* cmd_flags */, value); }
+    private CBaseUserCmdExecutionNotesImpl? _ExecutionNotes;
     public CBaseUserCmdExecutionNotes ExecutionNotes
-    { get => new CBaseUserCmdExecutionNotesImpl(NativeNetMessages.GetNestedMessage(Address, 22 /* execution_notes */), false); }
+    { get { var instance = _ExecutionNotes ??= new CBaseUserCmdExecutionNotesImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 22 /* execution_notes */)); return instance; } }
 }

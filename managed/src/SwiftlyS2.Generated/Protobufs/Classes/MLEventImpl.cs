@@ -14,6 +14,7 @@ internal class MLEventImpl : TypedProtobuf<MLEvent>, MLEvent
 
     public string EventName
     { get => Accessor.GetString(1 /* event_name */); set => Accessor.SetString(1 /* event_name */, value); }
+    private IProtobufRepeatedFieldSubMessageType<MLDict>? _Data;
     public IProtobufRepeatedFieldSubMessageType<MLDict> Data
-    { get => new ProtobufRepeatedFieldSubMessageType<MLDict>(Accessor, 2 /* data */); }
+    { get => _Data ??= new ProtobufRepeatedFieldSubMessageType<MLDict>(Accessor, 2 /* data */); }
 }

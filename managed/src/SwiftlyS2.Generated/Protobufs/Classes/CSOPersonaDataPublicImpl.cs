@@ -14,8 +14,9 @@ internal class CSOPersonaDataPublicImpl : TypedProtobuf<CSOPersonaDataPublic>, C
 
     public int PlayerLevel
     { get => Accessor.GetInt32(1 /* player_level */); set => Accessor.SetInt32(1 /* player_level */, value); }
+    private PlayerCommendationInfoImpl? _Commendation;
     public PlayerCommendationInfo Commendation
-    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* commendation */), false); }
+    { get { var instance = _Commendation ??= new PlayerCommendationInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* commendation */)); return instance; } }
     public bool ElevatedState
     { get => Accessor.GetBool(3 /* elevated_state */); set => Accessor.SetBool(3 /* elevated_state */, value); }
     public uint XpTrailTimestampRefresh

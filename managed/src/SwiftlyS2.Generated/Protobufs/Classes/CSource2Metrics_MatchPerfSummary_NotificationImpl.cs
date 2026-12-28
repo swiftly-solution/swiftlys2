@@ -20,10 +20,12 @@ internal class CSource2Metrics_MatchPerfSummary_NotificationImpl : TypedProtobuf
     { get => Accessor.GetUInt32(3 /* server_build_id */); set => Accessor.SetUInt32(3 /* server_build_id */, value); }
     public uint ServerPopid
     { get => Accessor.GetUInt32(4 /* server_popid */); set => Accessor.SetUInt32(4 /* server_popid */, value); }
+    private CMsgSource2VProfLiteReportImpl? _ServerProfile;
     public CMsgSource2VProfLiteReport ServerProfile
-    { get => new CMsgSource2VProfLiteReportImpl(NativeNetMessages.GetNestedMessage(Address, 10 /* server_profile */), false); }
+    { get { var instance = _ServerProfile ??= new CMsgSource2VProfLiteReportImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 10 /* server_profile */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client>? _Clients;
     public IProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client> Clients
-    { get => new ProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client>(Accessor, 11 /* clients */); }
+    { get => _Clients ??= new ProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client>(Accessor, 11 /* clients */); }
     public string Map
     { get => Accessor.GetString(20 /* map */); set => Accessor.SetString(20 /* map */, value); }
 }

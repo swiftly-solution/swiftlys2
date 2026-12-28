@@ -12,10 +12,12 @@ internal class CMsgGCItemCustomizationNotificationImpl : TypedProtobuf<CMsgGCIte
     {
     }
 
+    private IProtobufRepeatedFieldValueType<ulong>? _ItemId;
     public IProtobufRepeatedFieldValueType<ulong> ItemId
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 1 /* item_id */); }
+    { get => _ItemId ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 1 /* item_id */); }
     public uint Request
     { get => Accessor.GetUInt32(2 /* request */); set => Accessor.SetUInt32(2 /* request */, value); }
+    private IProtobufRepeatedFieldValueType<ulong>? _ExtraData;
     public IProtobufRepeatedFieldValueType<ulong> ExtraData
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 3 /* extra_data */); }
+    { get => _ExtraData ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 3 /* extra_data */); }
 }

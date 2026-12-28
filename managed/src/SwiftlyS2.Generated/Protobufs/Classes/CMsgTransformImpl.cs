@@ -16,6 +16,7 @@ internal class CMsgTransformImpl : TypedProtobuf<CMsgTransform>, CMsgTransform
     { get => Accessor.GetVector(1 /* position */); set => Accessor.SetVector(1 /* position */, value); }
     public float Scale
     { get => Accessor.GetFloat(2 /* scale */); set => Accessor.SetFloat(2 /* scale */, value); }
+    private CMsgQuaternionImpl? _Orientation;
     public CMsgQuaternion Orientation
-    { get => new CMsgQuaternionImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* orientation */), false); }
+    { get { var instance = _Orientation ??= new CMsgQuaternionImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* orientation */)); return instance; } }
 }

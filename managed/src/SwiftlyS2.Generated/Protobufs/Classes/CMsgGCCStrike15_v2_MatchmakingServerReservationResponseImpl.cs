@@ -14,20 +14,24 @@ internal class CMsgGCCStrike15_v2_MatchmakingServerReservationResponseImpl : Typ
 
     public ulong Reservationid
     { get => Accessor.GetUInt64(1 /* reservationid */); set => Accessor.SetUInt64(1 /* reservationid */, value); }
+    private CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl? _Reservation;
     public CMsgGCCStrike15_v2_MatchmakingGC2ServerReserve Reservation
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* reservation */), false); }
+    { get { var instance = _Reservation ??= new CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* reservation */)); return instance; } }
     public string Map
     { get => Accessor.GetString(3 /* map */); set => Accessor.SetString(3 /* map */, value); }
     public ulong GcReservationSent
     { get => Accessor.GetUInt64(4 /* gc_reservation_sent */); set => Accessor.SetUInt64(4 /* gc_reservation_sent */, value); }
     public uint ServerVersion
     { get => Accessor.GetUInt32(5 /* server_version */); set => Accessor.SetUInt32(5 /* server_version */, value); }
+    private ServerHltvInfoImpl? _TvInfo;
     public ServerHltvInfo TvInfo
-    { get => new ServerHltvInfoImpl(NativeNetMessages.GetNestedMessage(Address, 6 /* tv_info */), false); }
+    { get { var instance = _TvInfo ??= new ServerHltvInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 6 /* tv_info */)); return instance; } }
+    private IProtobufRepeatedFieldValueType<uint>? _RewardPlayerAccounts;
     public IProtobufRepeatedFieldValueType<uint> RewardPlayerAccounts
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 7 /* reward_player_accounts */); }
+    { get => _RewardPlayerAccounts ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 7 /* reward_player_accounts */); }
+    private IProtobufRepeatedFieldValueType<uint>? _IdlePlayerAccounts;
     public IProtobufRepeatedFieldValueType<uint> IdlePlayerAccounts
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 8 /* idle_player_accounts */); }
+    { get => _IdlePlayerAccounts ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 8 /* idle_player_accounts */); }
     public uint RewardItemAttrDefIdx
     { get => Accessor.GetUInt32(9 /* reward_item_attr_def_idx */); set => Accessor.SetUInt32(9 /* reward_item_attr_def_idx */, value); }
     public uint RewardItemAttrValue

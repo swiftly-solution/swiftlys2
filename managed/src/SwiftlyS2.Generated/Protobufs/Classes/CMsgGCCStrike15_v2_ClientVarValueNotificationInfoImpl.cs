@@ -20,6 +20,7 @@ internal class CMsgGCCStrike15_v2_ClientVarValueNotificationInfoImpl : TypedProt
     { get => Accessor.GetUInt32(3 /* server_addr */); set => Accessor.SetUInt32(3 /* server_addr */, value); }
     public uint ServerPort
     { get => Accessor.GetUInt32(4 /* server_port */); set => Accessor.SetUInt32(4 /* server_port */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _ChokedBlocks;
     public IProtobufRepeatedFieldValueType<string> ChokedBlocks
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 5 /* choked_blocks */); }
+    { get => _ChokedBlocks ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 5 /* choked_blocks */); }
 }

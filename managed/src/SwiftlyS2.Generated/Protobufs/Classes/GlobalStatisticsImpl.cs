@@ -24,8 +24,9 @@ internal class GlobalStatisticsImpl : TypedProtobuf<GlobalStatistics>, GlobalSta
     { get => Accessor.GetUInt32(5 /* ongoing_matches */); set => Accessor.SetUInt32(5 /* ongoing_matches */, value); }
     public uint SearchTimeAvg
     { get => Accessor.GetUInt32(6 /* search_time_avg */); set => Accessor.SetUInt32(6 /* search_time_avg */, value); }
+    private IProtobufRepeatedFieldSubMessageType<DetailedSearchStatistic>? _SearchStatistics;
     public IProtobufRepeatedFieldSubMessageType<DetailedSearchStatistic> SearchStatistics
-    { get => new ProtobufRepeatedFieldSubMessageType<DetailedSearchStatistic>(Accessor, 7 /* search_statistics */); }
+    { get => _SearchStatistics ??= new ProtobufRepeatedFieldSubMessageType<DetailedSearchStatistic>(Accessor, 7 /* search_statistics */); }
     public string MainPostUrl
     { get => Accessor.GetString(8 /* main_post_url */); set => Accessor.SetString(8 /* main_post_url */, value); }
     public uint RequiredAppidVersion

@@ -14,6 +14,7 @@ internal class CEntityMessageScreenOverlayImpl : TypedProtobuf<CEntityMessageScr
 
     public bool StartEffect
     { get => Accessor.GetBool(1 /* start_effect */); set => Accessor.SetBool(1 /* start_effect */, value); }
+    private CEntityMsgImpl? _EntityMsg;
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* entity_msg */), false); }
+    { get { var instance = _EntityMsg ??= new CEntityMsgImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* entity_msg */)); return instance; } }
 }

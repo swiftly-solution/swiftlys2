@@ -20,6 +20,7 @@ internal class CMsgGCGiftedItemsImpl : TypedProtobuf<CMsgGCGiftedItems>, CMsgGCG
     { get => Accessor.GetUInt32(3 /* max_gifts_possible */); set => Accessor.SetUInt32(3 /* max_gifts_possible */, value); }
     public uint NumEligibleRecipients
     { get => Accessor.GetUInt32(4 /* num_eligible_recipients */); set => Accessor.SetUInt32(4 /* num_eligible_recipients */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _RecipientsAccountids;
     public IProtobufRepeatedFieldValueType<uint> RecipientsAccountids
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 5 /* recipients_accountids */); }
+    { get => _RecipientsAccountids ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 5 /* recipients_accountids */); }
 }

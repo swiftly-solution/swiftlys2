@@ -16,6 +16,7 @@ internal class CSOAccountXpShopImpl : TypedProtobuf<CSOAccountXpShop>, CSOAccoun
     { get => Accessor.GetUInt32(1 /* generation_time */); set => Accessor.SetUInt32(1 /* generation_time */, value); }
     public uint RedeemableBalance
     { get => Accessor.GetUInt32(2 /* redeemable_balance */); set => Accessor.SetUInt32(2 /* redeemable_balance */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _XpTracks;
     public IProtobufRepeatedFieldValueType<uint> XpTracks
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 3 /* xp_tracks */); }
+    { get => _XpTracks ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 3 /* xp_tracks */); }
 }

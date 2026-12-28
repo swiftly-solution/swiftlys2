@@ -12,6 +12,7 @@ internal class CDataGCCStrike15_v2_TournamentGroup_PicksImpl : TypedProtobuf<CDa
     {
     }
 
+    private IProtobufRepeatedFieldValueType<int>? _Pickids;
     public IProtobufRepeatedFieldValueType<int> Pickids
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 1 /* pickids */); }
+    { get => _Pickids ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 1 /* pickids */); }
 }

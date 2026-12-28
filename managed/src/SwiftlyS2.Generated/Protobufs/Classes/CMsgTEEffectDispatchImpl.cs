@@ -12,6 +12,7 @@ internal class CMsgTEEffectDispatchImpl : NetMessage<CMsgTEEffectDispatch>, CMsg
     {
     }
 
+    private CMsgEffectDataImpl? _Effectdata;
     public CMsgEffectData Effectdata
-    { get => new CMsgEffectDataImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* effectdata */), false); }
+    { get { var instance = _Effectdata ??= new CMsgEffectDataImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* effectdata */)); return instance; } }
 }

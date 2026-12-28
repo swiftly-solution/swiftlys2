@@ -12,8 +12,9 @@ internal class CMsgGCCStrike15_v2_Account_RequestCoPlaysImpl : TypedProtobuf<CMs
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Account_RequestCoPlays_Player>? _Players;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Account_RequestCoPlays_Player> Players
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Account_RequestCoPlays_Player>(Accessor, 1 /* players */); }
+    { get => _Players ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Account_RequestCoPlays_Player>(Accessor, 1 /* players */); }
     public uint Servertime
     { get => Accessor.GetUInt32(2 /* servertime */); set => Accessor.SetUInt32(2 /* servertime */, value); }
 }

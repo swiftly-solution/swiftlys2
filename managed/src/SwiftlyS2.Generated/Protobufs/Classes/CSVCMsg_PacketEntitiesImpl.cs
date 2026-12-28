@@ -40,20 +40,24 @@ internal class CSVCMsg_PacketEntitiesImpl : NetMessage<CSVCMsg_PacketEntities>, 
     { get => Accessor.GetUInt32(12 /* server_tick */); set => Accessor.SetUInt32(12 /* server_tick */, value); }
     public byte[] SerializedEntities
     { get => Accessor.GetBytes(13 /* serialized_entities */); set => Accessor.SetBytes(13 /* serialized_entities */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSVCMsg_PacketEntities_alternate_baseline_t>? _AlternateBaselines;
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_PacketEntities_alternate_baseline_t> AlternateBaselines
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_PacketEntities_alternate_baseline_t>(Accessor, 15 /* alternate_baselines */); }
+    { get => _AlternateBaselines ??= new ProtobufRepeatedFieldSubMessageType<CSVCMsg_PacketEntities_alternate_baseline_t>(Accessor, 15 /* alternate_baselines */); }
     public uint HasPvsVisBitsDeprecated
     { get => Accessor.GetUInt32(16 /* has_pvs_vis_bits_deprecated */); set => Accessor.SetUInt32(16 /* has_pvs_vis_bits_deprecated */, value); }
+    private IProtobufRepeatedFieldValueType<int>? _CmdRecvStatus;
     public IProtobufRepeatedFieldValueType<int> CmdRecvStatus
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 22 /* cmd_recv_status */); }
+    { get => _CmdRecvStatus ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 22 /* cmd_recv_status */); }
+    private CSVCMsg_PacketEntities_non_transmitted_entities_tImpl? _NonTransmittedEntities;
     public CSVCMsg_PacketEntities_non_transmitted_entities_t NonTransmittedEntities
-    { get => new CSVCMsg_PacketEntities_non_transmitted_entities_tImpl(NativeNetMessages.GetNestedMessage(Address, 19 /* non_transmitted_entities */), false); }
+    { get { var instance = _NonTransmittedEntities ??= new CSVCMsg_PacketEntities_non_transmitted_entities_tImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 19 /* non_transmitted_entities */)); return instance; } }
     public uint CqStarvedCommandTicks
     { get => Accessor.GetUInt32(20 /* cq_starved_command_ticks */); set => Accessor.SetUInt32(20 /* cq_starved_command_ticks */, value); }
     public uint CqDiscardedCommandTicks
     { get => Accessor.GetUInt32(21 /* cq_discarded_command_ticks */); set => Accessor.SetUInt32(21 /* cq_discarded_command_ticks */, value); }
+    private CSVCMsg_PacketEntities_outofpvs_entity_updates_tImpl? _OutofpvsEntityUpdates;
     public CSVCMsg_PacketEntities_outofpvs_entity_updates_t OutofpvsEntityUpdates
-    { get => new CSVCMsg_PacketEntities_outofpvs_entity_updates_tImpl(NativeNetMessages.GetNestedMessage(Address, 23 /* outofpvs_entity_updates */), false); }
+    { get { var instance = _OutofpvsEntityUpdates ??= new CSVCMsg_PacketEntities_outofpvs_entity_updates_tImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 23 /* outofpvs_entity_updates */)); return instance; } }
     public byte[] DevPadding
     { get => Accessor.GetBytes(999 /* dev_padding */); set => Accessor.SetBytes(999 /* dev_padding */, value); }
 }

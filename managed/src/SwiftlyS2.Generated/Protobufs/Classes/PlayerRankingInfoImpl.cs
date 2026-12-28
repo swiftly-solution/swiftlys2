@@ -34,8 +34,9 @@ internal class PlayerRankingInfoImpl : TypedProtobuf<PlayerRankingInfo>, PlayerR
     { get => Accessor.GetUInt32(11 /* rank_if_lose */); set => Accessor.SetUInt32(11 /* rank_if_lose */, value); }
     public uint RankIfTie
     { get => Accessor.GetUInt32(12 /* rank_if_tie */); set => Accessor.SetUInt32(12 /* rank_if_tie */, value); }
+    private IProtobufRepeatedFieldSubMessageType<PlayerRankingInfo_PerMapRank>? _PerMapRank;
     public IProtobufRepeatedFieldSubMessageType<PlayerRankingInfo_PerMapRank> PerMapRank
-    { get => new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo_PerMapRank>(Accessor, 13 /* per_map_rank */); }
+    { get => _PerMapRank ??= new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo_PerMapRank>(Accessor, 13 /* per_map_rank */); }
     public uint LeaderboardNameStatus
     { get => Accessor.GetUInt32(14 /* leaderboard_name_status */); set => Accessor.SetUInt32(14 /* leaderboard_name_status */, value); }
     public uint HighestRank

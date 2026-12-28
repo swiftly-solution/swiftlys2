@@ -34,18 +34,21 @@ internal class CSOEconItemImpl : TypedProtobuf<CSOEconItem>, CSOEconItem
     { get => Accessor.GetString(10 /* custom_name */); set => Accessor.SetString(10 /* custom_name */, value); }
     public string CustomDesc
     { get => Accessor.GetString(11 /* custom_desc */); set => Accessor.SetString(11 /* custom_desc */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSOEconItemAttribute>? _Attribute;
     public IProtobufRepeatedFieldSubMessageType<CSOEconItemAttribute> Attribute
-    { get => new ProtobufRepeatedFieldSubMessageType<CSOEconItemAttribute>(Accessor, 12 /* attribute */); }
+    { get => _Attribute ??= new ProtobufRepeatedFieldSubMessageType<CSOEconItemAttribute>(Accessor, 12 /* attribute */); }
+    private CSOEconItemImpl? _InteriorItem;
     public CSOEconItem InteriorItem
-    { get => new CSOEconItemImpl(NativeNetMessages.GetNestedMessage(Address, 13 /* interior_item */), false); }
+    { get { var instance = _InteriorItem ??= new CSOEconItemImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 13 /* interior_item */)); return instance; } }
     public bool InUse
     { get => Accessor.GetBool(14 /* in_use */); set => Accessor.SetBool(14 /* in_use */, value); }
     public uint Style
     { get => Accessor.GetUInt32(15 /* style */); set => Accessor.SetUInt32(15 /* style */, value); }
     public ulong OriginalId
     { get => Accessor.GetUInt64(16 /* original_id */); set => Accessor.SetUInt64(16 /* original_id */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSOEconItemEquipped>? _EquippedState;
     public IProtobufRepeatedFieldSubMessageType<CSOEconItemEquipped> EquippedState
-    { get => new ProtobufRepeatedFieldSubMessageType<CSOEconItemEquipped>(Accessor, 18 /* equipped_state */); }
+    { get => _EquippedState ??= new ProtobufRepeatedFieldSubMessageType<CSOEconItemEquipped>(Accessor, 18 /* equipped_state */); }
     public uint Rarity
     { get => Accessor.GetUInt32(19 /* rarity */); set => Accessor.SetUInt32(19 /* rarity */, value); }
 }

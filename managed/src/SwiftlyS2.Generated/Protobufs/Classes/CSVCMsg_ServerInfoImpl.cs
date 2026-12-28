@@ -40,8 +40,9 @@ internal class CSVCMsg_ServerInfoImpl : NetMessage<CSVCMsg_ServerInfo>, CSVCMsg_
     { get => Accessor.GetString(17 /* host_name */); set => Accessor.SetString(17 /* host_name */, value); }
     public string AddonName
     { get => Accessor.GetString(18 /* addon_name */); set => Accessor.SetString(18 /* addon_name */, value); }
+    private CSVCMsg_GameSessionConfigurationImpl? _GameSessionConfig;
     public CSVCMsg_GameSessionConfiguration GameSessionConfig
-    { get => new CSVCMsg_GameSessionConfigurationImpl(NativeNetMessages.GetNestedMessage(Address, 19 /* game_session_config */), false); }
+    { get { var instance = _GameSessionConfig ??= new CSVCMsg_GameSessionConfigurationImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 19 /* game_session_config */)); return instance; } }
     public byte[] GameSessionManifest
     { get => Accessor.GetBytes(20 /* game_session_manifest */); set => Accessor.SetBytes(20 /* game_session_manifest */, value); }
 }

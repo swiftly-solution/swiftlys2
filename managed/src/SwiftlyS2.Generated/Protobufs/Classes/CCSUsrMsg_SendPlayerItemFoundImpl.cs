@@ -12,8 +12,9 @@ internal class CCSUsrMsg_SendPlayerItemFoundImpl : NetMessage<CCSUsrMsg_SendPlay
     {
     }
 
+    private CEconItemPreviewDataBlockImpl? _Iteminfo;
     public CEconItemPreviewDataBlock Iteminfo
-    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* iteminfo */), false); }
+    { get { var instance = _Iteminfo ??= new CEconItemPreviewDataBlockImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* iteminfo */)); return instance; } }
     public int Playerslot
     { get => Accessor.GetInt32(2 /* playerslot */); set => Accessor.SetInt32(2 /* playerslot */, value); }
 }

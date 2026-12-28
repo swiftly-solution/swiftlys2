@@ -14,6 +14,7 @@ internal class CMsgSOCacheSubscribed_SubscribedTypeImpl : TypedProtobuf<CMsgSOCa
 
     public int TypeId
     { get => Accessor.GetInt32(1 /* type_id */); set => Accessor.SetInt32(1 /* type_id */, value); }
+    private IProtobufRepeatedFieldValueType<byte[]>? _ObjectData;
     public IProtobufRepeatedFieldValueType<byte[]> ObjectData
-    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* object_data */); }
+    { get => _ObjectData ??= new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* object_data */); }
 }

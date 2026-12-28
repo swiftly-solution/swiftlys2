@@ -14,42 +14,53 @@ internal class CMsgGCCStrike15_v2_MatchmakingGC2ClientHelloImpl : TypedProtobuf<
 
     public uint AccountId
     { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
+    private CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl? _Ongoingmatch;
     public CMsgGCCStrike15_v2_MatchmakingGC2ClientReserve Ongoingmatch
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* ongoingmatch */), false); }
+    { get { var instance = _Ongoingmatch ??= new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* ongoingmatch */)); return instance; } }
+    private GlobalStatisticsImpl? _GlobalStats;
     public GlobalStatistics GlobalStats
-    { get => new GlobalStatisticsImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* global_stats */), false); }
+    { get { var instance = _GlobalStats ??= new GlobalStatisticsImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* global_stats */)); return instance; } }
     public uint PenaltySeconds
     { get => Accessor.GetUInt32(4 /* penalty_seconds */); set => Accessor.SetUInt32(4 /* penalty_seconds */, value); }
     public uint PenaltyReason
     { get => Accessor.GetUInt32(5 /* penalty_reason */); set => Accessor.SetUInt32(5 /* penalty_reason */, value); }
     public int VacBanned
     { get => Accessor.GetInt32(6 /* vac_banned */); set => Accessor.SetInt32(6 /* vac_banned */, value); }
+    private PlayerRankingInfoImpl? _Ranking;
     public PlayerRankingInfo Ranking
-    { get => new PlayerRankingInfoImpl(NativeNetMessages.GetNestedMessage(Address, 7 /* ranking */), false); }
+    { get { var instance = _Ranking ??= new PlayerRankingInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 7 /* ranking */)); return instance; } }
+    private PlayerCommendationInfoImpl? _Commendation;
     public PlayerCommendationInfo Commendation
-    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, 8 /* commendation */), false); }
+    { get { var instance = _Commendation ??= new PlayerCommendationInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 8 /* commendation */)); return instance; } }
+    private PlayerMedalsInfoImpl? _Medals;
     public PlayerMedalsInfo Medals
-    { get => new PlayerMedalsInfoImpl(NativeNetMessages.GetNestedMessage(Address, 9 /* medals */), false); }
+    { get { var instance = _Medals ??= new PlayerMedalsInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 9 /* medals */)); return instance; } }
+    private TournamentEventImpl? _MyCurrentEvent;
     public TournamentEvent MyCurrentEvent
-    { get => new TournamentEventImpl(NativeNetMessages.GetNestedMessage(Address, 10 /* my_current_event */), false); }
+    { get { var instance = _MyCurrentEvent ??= new TournamentEventImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 10 /* my_current_event */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<TournamentTeam>? _MyCurrentEventTeams;
     public IProtobufRepeatedFieldSubMessageType<TournamentTeam> MyCurrentEventTeams
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 11 /* my_current_event_teams */); }
+    { get => _MyCurrentEventTeams ??= new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 11 /* my_current_event_teams */); }
+    private TournamentTeamImpl? _MyCurrentTeam;
     public TournamentTeam MyCurrentTeam
-    { get => new TournamentTeamImpl(NativeNetMessages.GetNestedMessage(Address, 12 /* my_current_team */), false); }
+    { get { var instance = _MyCurrentTeam ??= new TournamentTeamImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 12 /* my_current_team */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<TournamentEvent>? _MyCurrentEventStages;
     public IProtobufRepeatedFieldSubMessageType<TournamentEvent> MyCurrentEventStages
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentEvent>(Accessor, 13 /* my_current_event_stages */); }
+    { get => _MyCurrentEventStages ??= new ProtobufRepeatedFieldSubMessageType<TournamentEvent>(Accessor, 13 /* my_current_event_stages */); }
     public uint SurveyVote
     { get => Accessor.GetUInt32(14 /* survey_vote */); set => Accessor.SetUInt32(14 /* survey_vote */, value); }
+    private AccountActivityImpl? _Activity;
     public AccountActivity Activity
-    { get => new AccountActivityImpl(NativeNetMessages.GetNestedMessage(Address, 15 /* activity */), false); }
+    { get { var instance = _Activity ??= new AccountActivityImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 15 /* activity */)); return instance; } }
     public int PlayerLevel
     { get => Accessor.GetInt32(17 /* player_level */); set => Accessor.SetInt32(17 /* player_level */, value); }
     public int PlayerCurXp
     { get => Accessor.GetInt32(18 /* player_cur_xp */); set => Accessor.SetInt32(18 /* player_cur_xp */, value); }
     public int PlayerXpBonusFlags
     { get => Accessor.GetInt32(19 /* player_xp_bonus_flags */); set => Accessor.SetInt32(19 /* player_xp_bonus_flags */, value); }
+    private IProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>? _Rankings;
     public IProtobufRepeatedFieldSubMessageType<PlayerRankingInfo> Rankings
-    { get => new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>(Accessor, 20 /* rankings */); }
+    { get => _Rankings ??= new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>(Accessor, 20 /* rankings */); }
     public ulong Owcaseid
     { get => Accessor.GetUInt64(21 /* owcaseid */); set => Accessor.SetUInt64(21 /* owcaseid */, value); }
 }

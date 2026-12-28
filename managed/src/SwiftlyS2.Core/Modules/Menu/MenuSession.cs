@@ -44,25 +44,7 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
         internal set { lock (stateLock) { pageSelectables = value; } }
     }
 
-    public IMenuComponent? FocusedComponent {
-        get {
-            var count = menu.CountFocusables(this);
-
-            if (count == 0)
-            {
-                return null;
-            }
-
-            int index;
-
-            lock (stateLock)
-            {
-                index = ClampIndex(focusedIndex, count);
-            }
-
-            return menu.FocusableAt(this, index);
-        }
-    }
+    public IMenuComponent? FocusedComponent => menu.FocusableAtClamped(this, FocusedIndex);
 
     public bool MoveFocus( int delta )
     {

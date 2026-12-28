@@ -12,6 +12,7 @@ internal class CMsgGCToGCBannedWordListBroadcastImpl : TypedProtobuf<CMsgGCToGCB
     {
     }
 
+    private CMsgGCBannedWordListResponseImpl? _Broadcast;
     public CMsgGCBannedWordListResponse Broadcast
-    { get => new CMsgGCBannedWordListResponseImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* broadcast */), false); }
+    { get { var instance = _Broadcast ??= new CMsgGCBannedWordListResponseImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* broadcast */)); return instance; } }
 }

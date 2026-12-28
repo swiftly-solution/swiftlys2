@@ -14,6 +14,7 @@ internal class CProductInfo_SetRichPresenceLocalization_Request_LanguageSectionI
 
     public string Language
     { get => Accessor.GetString(1 /* language */); set => Accessor.SetString(1 /* language */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token>? _Tokens;
     public IProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token> Tokens
-    { get => new ProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token>(Accessor, 2 /* tokens */); }
+    { get => _Tokens ??= new ProtobufRepeatedFieldSubMessageType<CProductInfo_SetRichPresenceLocalization_Request_Token>(Accessor, 2 /* tokens */); }
 }

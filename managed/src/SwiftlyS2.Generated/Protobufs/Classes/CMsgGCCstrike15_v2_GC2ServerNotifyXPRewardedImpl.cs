@@ -12,8 +12,9 @@ internal class CMsgGCCstrike15_v2_GC2ServerNotifyXPRewardedImpl : TypedProtobuf<
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<XpProgressData>? _XpProgressData;
     public IProtobufRepeatedFieldSubMessageType<XpProgressData> XpProgressData
-    { get => new ProtobufRepeatedFieldSubMessageType<XpProgressData>(Accessor, 1 /* xp_progress_data */); }
+    { get => _XpProgressData ??= new ProtobufRepeatedFieldSubMessageType<XpProgressData>(Accessor, 1 /* xp_progress_data */); }
     public uint AccountId
     { get => Accessor.GetUInt32(2 /* account_id */); set => Accessor.SetUInt32(2 /* account_id */, value); }
     public uint CurrentXp

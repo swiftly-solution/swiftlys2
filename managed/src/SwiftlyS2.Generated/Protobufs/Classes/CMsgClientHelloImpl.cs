@@ -14,8 +14,9 @@ internal class CMsgClientHelloImpl : TypedProtobuf<CMsgClientHello>, CMsgClientH
 
     public uint Version
     { get => Accessor.GetUInt32(1 /* version */); set => Accessor.SetUInt32(1 /* version */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgSOCacheHaveVersion>? _SocacheHaveVersions;
     public IProtobufRepeatedFieldSubMessageType<CMsgSOCacheHaveVersion> SocacheHaveVersions
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheHaveVersion>(Accessor, 2 /* socache_have_versions */); }
+    { get => _SocacheHaveVersions ??= new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheHaveVersion>(Accessor, 2 /* socache_have_versions */); }
     public uint ClientSessionNeed
     { get => Accessor.GetUInt32(3 /* client_session_need */); set => Accessor.SetUInt32(3 /* client_session_need */, value); }
     public uint ClientLauncher

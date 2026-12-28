@@ -292,26 +292,17 @@ internal sealed class MenuAPI : IMenuAPI, IDisposable
 
         try
         {
-            var playerStates = core.PlayerManager
-            .GetAllValidPlayers()
-            .Where(player => !player.IsFakeClient)
-            .Select(player => (
-                Player: player,
-                DesiredIndex: desiredOptionIndex.TryGetValue(player.PlayerID, out var desired) ? desired : -1,
-                SelectedIndex: selectedOptionIndex.TryGetValue(player.PlayerID, out var selected) ? selected : -1
-            ))
-            .Where(state => state.DesiredIndex >= 0 && state.SelectedIndex >= 0)
-            .ToList();
-
             var baseMaxVisibleItems = Configuration.MaxVisibleItems < 1 ? core.MenusAPI.Configuration.ItemsPerPage : Configuration.MaxVisibleItems;
             var maxVisibleItems = Configuration.AutoIncreaseVisibleItems
                 ? Math.Clamp(baseMaxVisibleItems + (Configuration.HideTitle ? 1 : 0) + (Configuration.HideFooter ? 1 : 0), 1, 7)
                 : Math.Clamp(baseMaxVisibleItems, 1, 5);
             var halfVisible = maxVisibleItems / 2;
 
-            foreach (var (player, desiredIndex, selectedIndex) in playerStates)
+            foreach (var player in core.PlayerManager.GetAllValidPlayers())
             {
-                if (player == null) continue;
+                if (player.IsFakeClient) continue;
+                if (!desiredOptionIndex.TryGetValue(player.PlayerID, out var desiredIndex) || desiredIndex < 0) continue;
+                if (!selectedOptionIndex.TryGetValue(player.PlayerID, out var selectedIndex) || selectedIndex < 0) continue;
 
                 ProcessPlayerMenu(player, desiredIndex, selectedIndex, maxOptions, maxVisibleItems, halfVisible);
             }

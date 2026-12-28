@@ -22,8 +22,9 @@ internal class CMsgGCCstrike15_v2_ClientRedeemMissionRewardImpl : TypedProtobuf<
     { get => Accessor.GetUInt32(4 /* expected_cost */); set => Accessor.SetUInt32(4 /* expected_cost */, value); }
     public int BidControl
     { get => Accessor.GetInt32(5 /* bid_control */); set => Accessor.SetInt32(5 /* bid_control */, value); }
+    private IProtobufRepeatedFieldValueType<ulong>? _VolatileShop;
     public IProtobufRepeatedFieldValueType<ulong> VolatileShop
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 6 /* volatile_shop */); }
+    { get => _VolatileShop ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 6 /* volatile_shop */); }
     public ulong SouvenirMatchid
     { get => Accessor.GetUInt64(7 /* souvenir_matchid */); set => Accessor.SetUInt64(7 /* souvenir_matchid */, value); }
 }

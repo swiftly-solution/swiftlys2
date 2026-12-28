@@ -32,10 +32,12 @@ internal class CEconItemPreviewDataBlockImpl : TypedProtobuf<CEconItemPreviewDat
     { get => Accessor.GetUInt32(9 /* killeaterscoretype */); set => Accessor.SetUInt32(9 /* killeaterscoretype */, value); }
     public uint Killeatervalue
     { get => Accessor.GetUInt32(10 /* killeatervalue */); set => Accessor.SetUInt32(10 /* killeatervalue */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _Customnames;
     public IProtobufRepeatedFieldValueType<string> Customnames
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 11 /* customnames */); }
+    { get => _Customnames ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 11 /* customnames */); }
+    private IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>? _Stickers;
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker> Stickers
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 12 /* stickers */); }
+    { get => _Stickers ??= new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 12 /* stickers */); }
     public uint Inventory
     { get => Accessor.GetUInt32(13 /* inventory */); set => Accessor.SetUInt32(13 /* inventory */, value); }
     public uint Origin
@@ -50,12 +52,14 @@ internal class CEconItemPreviewDataBlockImpl : TypedProtobuf<CEconItemPreviewDat
     { get => Accessor.GetInt32(18 /* entindex */); set => Accessor.SetInt32(18 /* entindex */, value); }
     public uint Petindex
     { get => Accessor.GetUInt32(19 /* petindex */); set => Accessor.SetUInt32(19 /* petindex */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>? _Keychains;
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker> Keychains
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 20 /* keychains */); }
+    { get => _Keychains ??= new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 20 /* keychains */); }
     public uint Style
     { get => Accessor.GetUInt32(21 /* style */); set => Accessor.SetUInt32(21 /* style */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>? _Variations;
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker> Variations
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 22 /* variations */); }
+    { get => _Variations ??= new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 22 /* variations */); }
     public uint UpgradeLevel
     { get => Accessor.GetUInt32(23 /* upgrade_level */); set => Accessor.SetUInt32(23 /* upgrade_level */, value); }
     public uint PetFoodExpirationDate

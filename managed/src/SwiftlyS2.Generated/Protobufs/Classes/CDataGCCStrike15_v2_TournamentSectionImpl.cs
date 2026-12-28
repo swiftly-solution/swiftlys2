@@ -18,6 +18,7 @@ internal class CDataGCCStrike15_v2_TournamentSectionImpl : TypedProtobuf<CDataGC
     { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
     public string Desc
     { get => Accessor.GetString(3 /* desc */); set => Accessor.SetString(3 /* desc */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup>? _Groups;
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup> Groups
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup>(Accessor, 4 /* groups */); }
+    { get => _Groups ??= new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentGroup>(Accessor, 4 /* groups */); }
 }

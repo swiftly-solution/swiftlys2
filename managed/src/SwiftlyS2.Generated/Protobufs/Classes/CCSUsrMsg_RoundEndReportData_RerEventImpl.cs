@@ -20,10 +20,13 @@ internal class CCSUsrMsg_RoundEndReportData_RerEventImpl : TypedProtobuf<CCSUsrM
     { get => Accessor.GetInt32(3 /* ct_alive */); set => Accessor.SetInt32(3 /* ct_alive */, value); }
     public int TAlive
     { get => Accessor.GetInt32(4 /* t_alive */); set => Accessor.SetInt32(4 /* t_alive */, value); }
+    private CCSUsrMsg_RoundEndReportData_RerEvent_VictimImpl? _VictimData;
     public CCSUsrMsg_RoundEndReportData_RerEvent_Victim VictimData
-    { get => new CCSUsrMsg_RoundEndReportData_RerEvent_VictimImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* victim_data */), false); }
+    { get { var instance = _VictimData ??= new CCSUsrMsg_RoundEndReportData_RerEvent_VictimImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* victim_data */)); return instance; } }
+    private CCSUsrMsg_RoundEndReportData_RerEvent_ObjectiveImpl? _ObjectiveData;
     public CCSUsrMsg_RoundEndReportData_RerEvent_Objective ObjectiveData
-    { get => new CCSUsrMsg_RoundEndReportData_RerEvent_ObjectiveImpl(NativeNetMessages.GetNestedMessage(Address, 6 /* objective_data */), false); }
+    { get { var instance = _ObjectiveData ??= new CCSUsrMsg_RoundEndReportData_RerEvent_ObjectiveImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 6 /* objective_data */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_RoundEndReportData_RerEvent_Damage>? _AllDamageData;
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_RoundEndReportData_RerEvent_Damage> AllDamageData
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_RoundEndReportData_RerEvent_Damage>(Accessor, 7 /* all_damage_data */); }
+    { get => _AllDamageData ??= new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_RoundEndReportData_RerEvent_Damage>(Accessor, 7 /* all_damage_data */); }
 }

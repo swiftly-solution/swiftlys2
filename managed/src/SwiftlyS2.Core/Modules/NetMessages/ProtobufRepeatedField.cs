@@ -26,14 +26,7 @@ internal class ProtobufRepeatedFieldValueType<T>( IProtobufAccessor protobuf, in
 
     public bool Contains( T item )
     {
-        for (var i = 0; i < Count; i++)
-        {
-            if (this[i]?.Equals(item) ?? false)
-            {
-                return true;
-            }
-        }
-        return false;
+        return IndexOf(item) >= 0;
     }
 
     public void CopyTo( T[] array, int arrayIndex )
@@ -54,9 +47,11 @@ internal class ProtobufRepeatedFieldValueType<T>( IProtobufAccessor protobuf, in
 
     public int IndexOf( T item )
     {
-        for (var i = 0; i < Count; i++)
+        var count = Count;
+        var comparer = EqualityComparer<T>.Default;
+        for (var i = 0; i < count; i++)
         {
-            if (this[i]?.Equals(item) ?? false)
+            if (comparer.Equals(this[i], item))
             {
                 return i;
             }
@@ -92,12 +87,19 @@ internal class ProtobufRepeatedFieldSubMessageType<T>( IProtobufAccessor protobu
 
     public T Get( int index )
     {
-        return T.Wrap(protobuf.GetRepeatedNestedMessage(fieldNumber, index), false);
+        return WrapNested(protobuf.GetRepeatedNestedMessage(fieldNumber, index));
     }
 
     public T Add()
     {
-        return T.Wrap(protobuf.AddNestedMessage(fieldNumber), false);
+        return WrapNested(protobuf.AddNestedMessage(fieldNumber));
+    }
+
+    private static T WrapNested( nint protobufAddress )
+    {
+        var item = T.Wrap(0, false);
+        item.DangerouslySetAddress(protobufAddress);
+        return item;
     }
 
     public void Clear()

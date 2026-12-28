@@ -12,14 +12,19 @@ internal class CCLCMsg_DiagnosticImpl : NetMessage<CCLCMsg_Diagnostic>, CCLCMsg_
     {
     }
 
+    private CMsgSource2SystemSpecsImpl? _SystemSpecs;
     public CMsgSource2SystemSpecs SystemSpecs
-    { get => new CMsgSource2SystemSpecsImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* system_specs */), false); }
+    { get { var instance = _SystemSpecs ??= new CMsgSource2SystemSpecsImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* system_specs */)); return instance; } }
+    private CMsgSource2VProfLiteReportImpl? _VprofReport;
     public CMsgSource2VProfLiteReport VprofReport
-    { get => new CMsgSource2VProfLiteReportImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* vprof_report */), false); }
+    { get { var instance = _VprofReport ??= new CMsgSource2VProfLiteReportImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* vprof_report */)); return instance; } }
+    private CMsgSource2NetworkFlowQualityImpl? _DownstreamFlow;
     public CMsgSource2NetworkFlowQuality DownstreamFlow
-    { get => new CMsgSource2NetworkFlowQualityImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* downstream_flow */), false); }
+    { get { var instance = _DownstreamFlow ??= new CMsgSource2NetworkFlowQualityImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* downstream_flow */)); return instance; } }
+    private CMsgSource2NetworkFlowQualityImpl? _UpstreamFlow;
     public CMsgSource2NetworkFlowQuality UpstreamFlow
-    { get => new CMsgSource2NetworkFlowQualityImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* upstream_flow */), false); }
+    { get { var instance = _UpstreamFlow ??= new CMsgSource2NetworkFlowQualityImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* upstream_flow */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample>? _PerfSamples;
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample> PerfSamples
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample>(Accessor, 5 /* perf_samples */); }
+    { get => _PerfSamples ??= new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample>(Accessor, 5 /* perf_samples */); }
 }

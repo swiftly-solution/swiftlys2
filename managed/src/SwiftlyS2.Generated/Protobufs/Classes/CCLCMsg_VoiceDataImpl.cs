@@ -12,8 +12,9 @@ internal class CCLCMsg_VoiceDataImpl : NetMessage<CCLCMsg_VoiceData>, CCLCMsg_Vo
     {
     }
 
+    private CMsgVoiceAudioImpl? _Audio;
     public CMsgVoiceAudio Audio
-    { get => new CMsgVoiceAudioImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* audio */), false); }
+    { get { var instance = _Audio ??= new CMsgVoiceAudioImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* audio */)); return instance; } }
     public ulong Xuid
     { get => Accessor.GetUInt64(2 /* xuid */); set => Accessor.SetUInt64(2 /* xuid */, value); }
     public uint Tick

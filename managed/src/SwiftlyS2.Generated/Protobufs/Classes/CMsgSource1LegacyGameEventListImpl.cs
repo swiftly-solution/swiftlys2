@@ -12,6 +12,7 @@ internal class CMsgSource1LegacyGameEventListImpl : NetMessage<CMsgSource1Legacy
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_descriptor_t>? _Descriptors;
     public IProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_descriptor_t> Descriptors
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_descriptor_t>(Accessor, 1 /* descriptors */); }
+    { get => _Descriptors ??= new ProtobufRepeatedFieldSubMessageType<CMsgSource1LegacyGameEventList_descriptor_t>(Accessor, 1 /* descriptors */); }
 }

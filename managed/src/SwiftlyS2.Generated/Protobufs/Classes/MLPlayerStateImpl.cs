@@ -50,6 +50,7 @@ internal class MLPlayerStateImpl : TypedProtobuf<MLPlayerState>, MLPlayerState
     { get => Accessor.GetBool(18 /* helmet */); set => Accessor.SetBool(18 /* helmet */, value); }
     public bool DefuseKit
     { get => Accessor.GetBool(19 /* defuse_kit */); set => Accessor.SetBool(19 /* defuse_kit */, value); }
+    private IProtobufRepeatedFieldSubMessageType<MLWeaponState>? _Weapons;
     public IProtobufRepeatedFieldSubMessageType<MLWeaponState> Weapons
-    { get => new ProtobufRepeatedFieldSubMessageType<MLWeaponState>(Accessor, 20 /* weapons */); }
+    { get => _Weapons ??= new ProtobufRepeatedFieldSubMessageType<MLWeaponState>(Accessor, 20 /* weapons */); }
 }

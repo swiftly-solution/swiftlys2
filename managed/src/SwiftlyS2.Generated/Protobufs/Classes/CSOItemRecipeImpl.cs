@@ -44,10 +44,13 @@ internal class CSOItemRecipeImpl : TypedProtobuf<CSOItemRecipe>, CSOItemRecipe
     { get => Accessor.GetInt32(15 /* slot_usage_for_output */); set => Accessor.SetInt32(15 /* slot_usage_for_output */, value); }
     public int SetForOutput
     { get => Accessor.GetInt32(16 /* set_for_output */); set => Accessor.SetInt32(16 /* set_for_output */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSOItemCriteria>? _InputItemsCriteria;
     public IProtobufRepeatedFieldSubMessageType<CSOItemCriteria> InputItemsCriteria
-    { get => new ProtobufRepeatedFieldSubMessageType<CSOItemCriteria>(Accessor, 20 /* input_items_criteria */); }
+    { get => _InputItemsCriteria ??= new ProtobufRepeatedFieldSubMessageType<CSOItemCriteria>(Accessor, 20 /* input_items_criteria */); }
+    private IProtobufRepeatedFieldSubMessageType<CSOItemCriteria>? _OutputItemsCriteria;
     public IProtobufRepeatedFieldSubMessageType<CSOItemCriteria> OutputItemsCriteria
-    { get => new ProtobufRepeatedFieldSubMessageType<CSOItemCriteria>(Accessor, 21 /* output_items_criteria */); }
+    { get => _OutputItemsCriteria ??= new ProtobufRepeatedFieldSubMessageType<CSOItemCriteria>(Accessor, 21 /* output_items_criteria */); }
+    private IProtobufRepeatedFieldValueType<uint>? _InputItemDupeCounts;
     public IProtobufRepeatedFieldValueType<uint> InputItemDupeCounts
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 22 /* input_item_dupe_counts */); }
+    { get => _InputItemDupeCounts ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 22 /* input_item_dupe_counts */); }
 }

@@ -14,8 +14,10 @@ internal class CMsgGCCStrike15_v2_ClientPollStateImpl : TypedProtobuf<CMsgGCCStr
 
     public uint Pollid
     { get => Accessor.GetUInt32(1 /* pollid */); set => Accessor.SetUInt32(1 /* pollid */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _Names;
     public IProtobufRepeatedFieldValueType<string> Names
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* names */); }
+    { get => _Names ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* names */); }
+    private IProtobufRepeatedFieldValueType<int>? _Values;
     public IProtobufRepeatedFieldValueType<int> Values
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 3 /* values */); }
+    { get => _Values ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 3 /* values */); }
 }

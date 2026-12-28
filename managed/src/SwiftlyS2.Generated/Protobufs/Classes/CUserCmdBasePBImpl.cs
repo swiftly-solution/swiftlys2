@@ -12,6 +12,7 @@ internal class CUserCmdBasePBImpl : TypedProtobuf<CUserCmdBasePB>, CUserCmdBaseP
     {
     }
 
+    private CBaseUserCmdPBImpl? _Base;
     public CBaseUserCmdPB Base
-    { get => new CBaseUserCmdPBImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* base */), false); }
+    { get { var instance = _Base ??= new CBaseUserCmdPBImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* base */)); return instance; } }
 }

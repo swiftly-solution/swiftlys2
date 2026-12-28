@@ -20,14 +20,16 @@ internal class CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl : TypedProtobu
     { get => Accessor.GetUInt32(3 /* direct_udp_port */); set => Accessor.SetUInt32(3 /* direct_udp_port */, value); }
     public ulong Reservationid
     { get => Accessor.GetUInt64(4 /* reservationid */); set => Accessor.SetUInt64(4 /* reservationid */, value); }
+    private CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl? _Reservation;
     public CMsgGCCStrike15_v2_MatchmakingGC2ServerReserve Reservation
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* reservation */), false); }
+    { get { var instance = _Reservation ??= new CMsgGCCStrike15_v2_MatchmakingGC2ServerReserveImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* reservation */)); return instance; } }
     public string Map
     { get => Accessor.GetString(6 /* map */); set => Accessor.SetString(6 /* map */, value); }
     public string ServerAddress
     { get => Accessor.GetString(7 /* server_address */); set => Accessor.SetString(7 /* server_address */, value); }
+    private DataCenterPingImpl? _GsPing;
     public DataCenterPing GsPing
-    { get => new DataCenterPingImpl(NativeNetMessages.GetNestedMessage(Address, 8 /* gs_ping */), false); }
+    { get { var instance = _GsPing ??= new DataCenterPingImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 8 /* gs_ping */)); return instance; } }
     public uint GsLocationId
     { get => Accessor.GetUInt32(9 /* gs_location_id */); set => Accessor.SetUInt32(9 /* gs_location_id */, value); }
 }

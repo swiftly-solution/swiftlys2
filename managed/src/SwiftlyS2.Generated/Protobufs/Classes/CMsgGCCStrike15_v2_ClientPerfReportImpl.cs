@@ -12,6 +12,7 @@ internal class CMsgGCCStrike15_v2_ClientPerfReportImpl : TypedProtobuf<CMsgGCCSt
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPerfReport_Entry>? _Entries;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPerfReport_Entry> Entries
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPerfReport_Entry>(Accessor, 1 /* entries */); }
+    { get => _Entries ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPerfReport_Entry>(Accessor, 1 /* entries */); }
 }

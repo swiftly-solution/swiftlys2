@@ -12,8 +12,10 @@ internal class CGameInfoImpl : TypedProtobuf<CGameInfo>, CGameInfo
     {
     }
 
+    private CGameInfo_CDotaGameInfoImpl? _Dota;
     public CGameInfo_CDotaGameInfo Dota
-    { get => new CGameInfo_CDotaGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* dota */), false); }
+    { get { var instance = _Dota ??= new CGameInfo_CDotaGameInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* dota */)); return instance; } }
+    private CGameInfo_CCSGameInfoImpl? _Cs;
     public CGameInfo_CCSGameInfo Cs
-    { get => new CGameInfo_CCSGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* cs */), false); }
+    { get { var instance = _Cs ??= new CGameInfo_CCSGameInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* cs */)); return instance; } }
 }

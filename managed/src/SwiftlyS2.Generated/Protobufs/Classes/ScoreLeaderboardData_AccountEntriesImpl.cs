@@ -14,6 +14,7 @@ internal class ScoreLeaderboardData_AccountEntriesImpl : TypedProtobuf<ScoreLead
 
     public uint Accountid
     { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
+    private IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>? _Entries;
     public IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry> Entries
-    { get => new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>(Accessor, 2 /* entries */); }
+    { get => _Entries ??= new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>(Accessor, 2 /* entries */); }
 }

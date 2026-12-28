@@ -14,8 +14,9 @@ internal class CCSUsrMsg_ShootInfoImpl : NetMessage<CCSUsrMsg_ShootInfo>, CCSUsr
 
     public int FrameNumber
     { get => Accessor.GetInt32(1 /* frame_number */); set => Accessor.SetInt32(1 /* frame_number */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgTransform>? _HitboxTransforms;
     public IProtobufRepeatedFieldSubMessageType<CMsgTransform> HitboxTransforms
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgTransform>(Accessor, 2 /* hitbox_transforms */); }
+    { get => _HitboxTransforms ??= new ProtobufRepeatedFieldSubMessageType<CMsgTransform>(Accessor, 2 /* hitbox_transforms */); }
     public Vector ShootPos
     { get => Accessor.GetVector(3 /* shoot_pos */); set => Accessor.SetVector(3 /* shoot_pos */, value); }
     public QAngle ShootDir

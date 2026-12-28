@@ -14,6 +14,7 @@ internal class CEntityMessagePropagateForceImpl : TypedProtobuf<CEntityMessagePr
 
     public Vector Impulse
     { get => Accessor.GetVector(1 /* impulse */); set => Accessor.SetVector(1 /* impulse */, value); }
+    private CEntityMsgImpl? _EntityMsg;
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* entity_msg */), false); }
+    { get { var instance = _EntityMsg ??= new CEntityMsgImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* entity_msg */)); return instance; } }
 }

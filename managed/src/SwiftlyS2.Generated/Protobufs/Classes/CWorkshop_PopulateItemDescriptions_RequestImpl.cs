@@ -14,6 +14,7 @@ internal class CWorkshop_PopulateItemDescriptions_RequestImpl : TypedProtobuf<CW
 
     public uint Appid
     { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock>? _Languages;
     public IProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock> Languages
-    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock>(Accessor, 2 /* languages */); }
+    { get => _Languages ??= new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock>(Accessor, 2 /* languages */); }
 }

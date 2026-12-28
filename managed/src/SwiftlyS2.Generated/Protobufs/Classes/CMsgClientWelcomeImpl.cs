@@ -16,12 +16,15 @@ internal class CMsgClientWelcomeImpl : TypedProtobuf<CMsgClientWelcome>, CMsgCli
     { get => Accessor.GetUInt32(1 /* version */); set => Accessor.SetUInt32(1 /* version */, value); }
     public byte[] GameData
     { get => Accessor.GetBytes(2 /* game_data */); set => Accessor.SetBytes(2 /* game_data */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed>? _OutofdateSubscribedCaches;
     public IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed> OutofdateSubscribedCaches
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed>(Accessor, 3 /* outofdate_subscribed_caches */); }
+    { get => _OutofdateSubscribedCaches ??= new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed>(Accessor, 3 /* outofdate_subscribed_caches */); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscriptionCheck>? _UptodateSubscribedCaches;
     public IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscriptionCheck> UptodateSubscribedCaches
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscriptionCheck>(Accessor, 4 /* uptodate_subscribed_caches */); }
+    { get => _UptodateSubscribedCaches ??= new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscriptionCheck>(Accessor, 4 /* uptodate_subscribed_caches */); }
+    private CMsgClientWelcome_LocationImpl? _Location;
     public CMsgClientWelcome_Location Location
-    { get => new CMsgClientWelcome_LocationImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* location */), false); }
+    { get { var instance = _Location ??= new CMsgClientWelcome_LocationImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* location */)); return instance; } }
     public byte[] GameData2
     { get => Accessor.GetBytes(6 /* game_data2 */); set => Accessor.SetBytes(6 /* game_data2 */, value); }
     public uint Rtime32GcWelcomeTimestamp

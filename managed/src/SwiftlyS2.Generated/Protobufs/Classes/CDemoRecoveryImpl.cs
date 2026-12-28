@@ -12,8 +12,9 @@ internal class CDemoRecoveryImpl : TypedProtobuf<CDemoRecovery>, CDemoRecovery
     {
     }
 
+    private CDemoRecovery_DemoInitialSpawnGroupEntryImpl? _InitialSpawnGroup;
     public CDemoRecovery_DemoInitialSpawnGroupEntry InitialSpawnGroup
-    { get => new CDemoRecovery_DemoInitialSpawnGroupEntryImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* initial_spawn_group */), false); }
+    { get { var instance = _InitialSpawnGroup ??= new CDemoRecovery_DemoInitialSpawnGroupEntryImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* initial_spawn_group */)); return instance; } }
     public byte[] SpawnGroupMessage
     { get => Accessor.GetBytes(2 /* spawn_group_message */); set => Accessor.SetBytes(2 /* spawn_group_message */, value); }
 }

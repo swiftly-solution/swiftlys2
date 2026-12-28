@@ -12,10 +12,12 @@ internal class CMsgSOCacheSubscribedImpl : TypedProtobuf<CMsgSOCacheSubscribed>,
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType>? _Objects;
     public IProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType> Objects
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType>(Accessor, 2 /* objects */); }
+    { get => _Objects ??= new ProtobufRepeatedFieldSubMessageType<CMsgSOCacheSubscribed_SubscribedType>(Accessor, 2 /* objects */); }
     public ulong Version
     { get => Accessor.GetUInt64(3 /* version */); set => Accessor.SetUInt64(3 /* version */, value); }
+    private CMsgSOIDOwnerImpl? _OwnerSoid;
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* owner_soid */), false); }
+    { get { var instance = _OwnerSoid ??= new CMsgSOIDOwnerImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* owner_soid */)); return instance; } }
 }

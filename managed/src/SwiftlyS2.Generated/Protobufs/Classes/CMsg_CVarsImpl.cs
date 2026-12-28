@@ -12,6 +12,7 @@ internal class CMsg_CVarsImpl : TypedProtobuf<CMsg_CVars>, CMsg_CVars
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsg_CVars_CVar>? _Cvars;
     public IProtobufRepeatedFieldSubMessageType<CMsg_CVars_CVar> Cvars
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsg_CVars_CVar>(Accessor, 1 /* cvars */); }
+    { get => _Cvars ??= new ProtobufRepeatedFieldSubMessageType<CMsg_CVars_CVar>(Accessor, 1 /* cvars */); }
 }

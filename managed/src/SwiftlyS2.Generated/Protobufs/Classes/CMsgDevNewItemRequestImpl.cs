@@ -14,6 +14,7 @@ internal class CMsgDevNewItemRequestImpl : TypedProtobuf<CMsgDevNewItemRequest>,
 
     public ulong Receiver
     { get => Accessor.GetUInt64(1 /* receiver */); set => Accessor.SetUInt64(1 /* receiver */, value); }
+    private CSOItemCriteriaImpl? _Criteria;
     public CSOItemCriteria Criteria
-    { get => new CSOItemCriteriaImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* criteria */), false); }
+    { get { var instance = _Criteria ??= new CSOItemCriteriaImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* criteria */)); return instance; } }
 }

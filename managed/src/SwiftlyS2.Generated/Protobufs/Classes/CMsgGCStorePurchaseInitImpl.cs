@@ -18,6 +18,7 @@ internal class CMsgGCStorePurchaseInitImpl : TypedProtobuf<CMsgGCStorePurchaseIn
     { get => Accessor.GetInt32(2 /* language */); set => Accessor.SetInt32(2 /* language */, value); }
     public int Currency
     { get => Accessor.GetInt32(3 /* currency */); set => Accessor.SetInt32(3 /* currency */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem>? _LineItems;
     public IProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem> LineItems
-    { get => new ProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem>(Accessor, 4 /* line_items */); }
+    { get => _LineItems ??= new ProtobufRepeatedFieldSubMessageType<CGCStorePurchaseInit_LineItem>(Accessor, 4 /* line_items */); }
 }

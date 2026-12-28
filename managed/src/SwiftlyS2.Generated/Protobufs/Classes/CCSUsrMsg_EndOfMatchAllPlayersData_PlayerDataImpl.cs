@@ -20,10 +20,12 @@ internal class CCSUsrMsg_EndOfMatchAllPlayersData_PlayerDataImpl : TypedProtobuf
     { get => Accessor.GetString(3 /* name */); set => Accessor.SetString(3 /* name */, value); }
     public int Teamnumber
     { get => Accessor.GetInt32(4 /* teamnumber */); set => Accessor.SetInt32(4 /* teamnumber */, value); }
+    private CCSUsrMsg_EndOfMatchAllPlayersData_AccoladeImpl? _Nomination;
     public CCSUsrMsg_EndOfMatchAllPlayersData_Accolade Nomination
-    { get => new CCSUsrMsg_EndOfMatchAllPlayersData_AccoladeImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* nomination */), false); }
+    { get { var instance = _Nomination ??= new CCSUsrMsg_EndOfMatchAllPlayersData_AccoladeImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* nomination */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>? _Items;
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock> Items
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>(Accessor, 6 /* items */); }
+    { get => _Items ??= new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>(Accessor, 6 /* items */); }
     public int Playercolor
     { get => Accessor.GetInt32(7 /* playercolor */); set => Accessor.SetInt32(7 /* playercolor */, value); }
     public bool Isbot

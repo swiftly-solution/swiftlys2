@@ -14,18 +14,25 @@ internal class CNETMsg_DebugOverlayImpl : NetMessage<CNETMsg_DebugOverlay>, CNET
 
     public int Etype
     { get => Accessor.GetInt32(1 /* etype */); set => Accessor.SetInt32(1 /* etype */, value); }
+    private IProtobufRepeatedFieldValueType<Vector>? _Vectors;
     public IProtobufRepeatedFieldValueType<Vector> Vectors
-    { get => new ProtobufRepeatedFieldValueType<Vector>(Accessor, 2 /* vectors */); }
+    { get => _Vectors ??= new ProtobufRepeatedFieldValueType<Vector>(Accessor, 2 /* vectors */); }
+    private IProtobufRepeatedFieldValueType<Color>? _Colors;
     public IProtobufRepeatedFieldValueType<Color> Colors
-    { get => new ProtobufRepeatedFieldValueType<Color>(Accessor, 3 /* colors */); }
+    { get => _Colors ??= new ProtobufRepeatedFieldValueType<Color>(Accessor, 3 /* colors */); }
+    private IProtobufRepeatedFieldValueType<float>? _Dimensions;
     public IProtobufRepeatedFieldValueType<float> Dimensions
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 4 /* dimensions */); }
+    { get => _Dimensions ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 4 /* dimensions */); }
+    private IProtobufRepeatedFieldValueType<float>? _Times;
     public IProtobufRepeatedFieldValueType<float> Times
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 5 /* times */); }
+    { get => _Times ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 5 /* times */); }
+    private IProtobufRepeatedFieldValueType<bool>? _Bools;
     public IProtobufRepeatedFieldValueType<bool> Bools
-    { get => new ProtobufRepeatedFieldValueType<bool>(Accessor, 6 /* bools */); }
+    { get => _Bools ??= new ProtobufRepeatedFieldValueType<bool>(Accessor, 6 /* bools */); }
+    private IProtobufRepeatedFieldValueType<ulong>? _Uint64s;
     public IProtobufRepeatedFieldValueType<ulong> Uint64s
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 7 /* uint64s */); }
+    { get => _Uint64s ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 7 /* uint64s */); }
+    private IProtobufRepeatedFieldValueType<string>? _Strings;
     public IProtobufRepeatedFieldValueType<string> Strings
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 8 /* strings */); }
+    { get => _Strings ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 8 /* strings */); }
 }

@@ -16,6 +16,7 @@ internal class CPreMatchInfoData_TeamStatsImpl : TypedProtobuf<CPreMatchInfoData
     { get => Accessor.GetInt32(1 /* match_info_idxtxt */); set => Accessor.SetInt32(1 /* match_info_idxtxt */, value); }
     public string MatchInfoTxt
     { get => Accessor.GetString(2 /* match_info_txt */); set => Accessor.SetString(2 /* match_info_txt */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _MatchInfoTeams;
     public IProtobufRepeatedFieldValueType<string> MatchInfoTeams
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 3 /* match_info_teams */); }
+    { get => _MatchInfoTeams ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 3 /* match_info_teams */); }
 }

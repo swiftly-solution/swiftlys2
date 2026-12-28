@@ -12,6 +12,7 @@ internal class CMsgSetItemPositionsImpl : TypedProtobuf<CMsgSetItemPositions>, C
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgSetItemPositions_ItemPosition>? _ItemPositions;
     public IProtobufRepeatedFieldSubMessageType<CMsgSetItemPositions_ItemPosition> ItemPositions
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSetItemPositions_ItemPosition>(Accessor, 1 /* item_positions */); }
+    { get => _ItemPositions ??= new ProtobufRepeatedFieldSubMessageType<CMsgSetItemPositions_ItemPosition>(Accessor, 1 /* item_positions */); }
 }

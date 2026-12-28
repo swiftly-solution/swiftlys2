@@ -48,6 +48,7 @@ internal class CMsgTEFireBulletsImpl : NetMessage<CMsgTEFireBullets>, CMsgTEFire
     { get => Accessor.GetBool(18 /* player_scoped */); set => Accessor.SetBool(18 /* player_scoped */, value); }
     public int Tick
     { get => Accessor.GetInt32(19 /* tick */); set => Accessor.SetInt32(19 /* tick */, value); }
+    private CMsgTEFireBullets_ExtraImpl? _Extra;
     public CMsgTEFireBullets_Extra Extra
-    { get => new CMsgTEFireBullets_ExtraImpl(NativeNetMessages.GetNestedMessage(Address, 16 /* extra */), false); }
+    { get { var instance = _Extra ??= new CMsgTEFireBullets_ExtraImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 16 /* extra */)); return instance; } }
 }

@@ -12,6 +12,7 @@ internal class CCSUsrMsg_ScoreLeaderboardDataImpl : NetMessage<CCSUsrMsg_ScoreLe
     {
     }
 
+    private ScoreLeaderboardDataImpl? _Data;
     public ScoreLeaderboardData Data
-    { get => new ScoreLeaderboardDataImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
+    { get { var instance = _Data ??= new ScoreLeaderboardDataImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* data */)); return instance; } }
 }

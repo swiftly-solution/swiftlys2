@@ -12,10 +12,12 @@ internal class CUserMessageVoiceMaskImpl : NetMessage<CUserMessageVoiceMask>, CU
     {
     }
 
+    private IProtobufRepeatedFieldValueType<uint>? _GamerulesMasks;
     public IProtobufRepeatedFieldValueType<uint> GamerulesMasks
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* gamerules_masks */); }
+    { get => _GamerulesMasks ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* gamerules_masks */); }
+    private IProtobufRepeatedFieldValueType<uint>? _BanMasks;
     public IProtobufRepeatedFieldValueType<uint> BanMasks
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* ban_masks */); }
+    { get => _BanMasks ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* ban_masks */); }
     public bool ModEnable
     { get => Accessor.GetBool(3 /* mod_enable */); set => Accessor.SetBool(3 /* mod_enable */, value); }
 }

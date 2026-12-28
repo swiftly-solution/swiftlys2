@@ -66,6 +66,7 @@ internal class DeepPlayerStatsEntryImpl : TypedProtobuf<DeepPlayerStatsEntry>, D
     { get => Accessor.GetUInt32(32 /* flash_count */); set => Accessor.SetUInt32(32 /* flash_count */, value); }
     public uint FlashSuccess
     { get => Accessor.GetUInt32(33 /* flash_success */); set => Accessor.SetUInt32(33 /* flash_success */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _Mates;
     public IProtobufRepeatedFieldValueType<uint> Mates
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 34 /* mates */); }
+    { get => _Mates ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 34 /* mates */); }
 }

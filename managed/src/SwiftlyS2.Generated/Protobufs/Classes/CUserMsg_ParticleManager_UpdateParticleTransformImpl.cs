@@ -16,8 +16,9 @@ internal class CUserMsg_ParticleManager_UpdateParticleTransformImpl : TypedProto
     { get => Accessor.GetInt32(1 /* control_point */); set => Accessor.SetInt32(1 /* control_point */, value); }
     public Vector Position
     { get => Accessor.GetVector(2 /* position */); set => Accessor.SetVector(2 /* position */, value); }
+    private CMsgQuaternionImpl? _Orientation;
     public CMsgQuaternion Orientation
-    { get => new CMsgQuaternionImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* orientation */), false); }
+    { get { var instance = _Orientation ??= new CMsgQuaternionImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* orientation */)); return instance; } }
     public float InterpolationInterval
     { get => Accessor.GetFloat(4 /* interpolation_interval */); set => Accessor.SetFloat(4 /* interpolation_interval */, value); }
 }

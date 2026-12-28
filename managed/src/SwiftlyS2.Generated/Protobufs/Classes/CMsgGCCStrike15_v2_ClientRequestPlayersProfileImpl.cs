@@ -14,8 +14,9 @@ internal class CMsgGCCStrike15_v2_ClientRequestPlayersProfileImpl : TypedProtobu
 
     public uint RequestIdDeprecated
     { get => Accessor.GetUInt32(1 /* request_id__deprecated */); set => Accessor.SetUInt32(1 /* request_id__deprecated */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _AccountIdsDeprecated;
     public IProtobufRepeatedFieldValueType<uint> AccountIdsDeprecated
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* account_ids__deprecated */); }
+    { get => _AccountIdsDeprecated ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* account_ids__deprecated */); }
     public uint AccountId
     { get => Accessor.GetUInt32(3 /* account_id */); set => Accessor.SetUInt32(3 /* account_id */, value); }
     public uint RequestLevel

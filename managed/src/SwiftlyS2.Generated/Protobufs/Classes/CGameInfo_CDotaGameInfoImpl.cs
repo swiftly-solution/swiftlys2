@@ -18,12 +18,14 @@ internal class CGameInfo_CDotaGameInfoImpl : TypedProtobuf<CGameInfo_CDotaGameIn
     { get => Accessor.GetInt32(2 /* game_mode */); set => Accessor.SetInt32(2 /* game_mode */, value); }
     public int GameWinner
     { get => Accessor.GetInt32(3 /* game_winner */); set => Accessor.SetInt32(3 /* game_winner */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo>? _PlayerInfo;
     public IProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo> PlayerInfo
-    { get => new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo>(Accessor, 4 /* player_info */); }
+    { get => _PlayerInfo ??= new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CPlayerInfo>(Accessor, 4 /* player_info */); }
     public uint Leagueid
     { get => Accessor.GetUInt32(5 /* leagueid */); set => Accessor.SetUInt32(5 /* leagueid */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent>? _PicksBans;
     public IProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent> PicksBans
-    { get => new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent>(Accessor, 6 /* picks_bans */); }
+    { get => _PicksBans ??= new ProtobufRepeatedFieldSubMessageType<CGameInfo_CDotaGameInfo_CHeroSelectEvent>(Accessor, 6 /* picks_bans */); }
     public uint RadiantTeamId
     { get => Accessor.GetUInt32(7 /* radiant_team_id */); set => Accessor.SetUInt32(7 /* radiant_team_id */, value); }
     public uint DireTeamId

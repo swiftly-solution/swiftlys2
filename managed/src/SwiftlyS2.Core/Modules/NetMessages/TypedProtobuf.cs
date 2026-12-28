@@ -3,22 +3,13 @@ using SwiftlyS2.Shared.NetMessages;
 
 namespace SwiftlyS2.Core.NetMessages;
 
-internal class TypedProtobuf<T> : INativeHandle where T : ITypedProtobuf<T>
+// The wrapper is its own accessor, so each message costs one object instead of two.
+internal class TypedProtobuf<T> : ProtobufAccessor, INativeHandle where T : ITypedProtobuf<T>
 {
 
-    public IProtobufAccessor Accessor { get; private init; }
+    public IProtobufAccessor Accessor => this;
 
-    public TypedProtobuf( nint handle )
+    public TypedProtobuf( nint handle ) : base(handle)
     {
-        Accessor = new ProtobufAccessor(handle);
-    }
-
-    public nint Address => Accessor.Address;
-
-    public bool IsValid => Accessor.IsValid;
-
-    public void DangerouslySetAddress( nint address )
-    {
-        Accessor.DangerouslySetAddress(address);
     }
 }

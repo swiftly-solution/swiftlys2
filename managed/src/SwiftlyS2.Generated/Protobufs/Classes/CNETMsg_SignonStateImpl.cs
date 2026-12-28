@@ -18,8 +18,9 @@ internal class CNETMsg_SignonStateImpl : NetMessage<CNETMsg_SignonState>, CNETMs
     { get => Accessor.GetUInt32(2 /* spawn_count */); set => Accessor.SetUInt32(2 /* spawn_count */, value); }
     public uint NumServerPlayers
     { get => Accessor.GetUInt32(3 /* num_server_players */); set => Accessor.SetUInt32(3 /* num_server_players */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _PlayersNetworkids;
     public IProtobufRepeatedFieldValueType<string> PlayersNetworkids
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 4 /* players_networkids */); }
+    { get => _PlayersNetworkids ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 4 /* players_networkids */); }
     public string MapName
     { get => Accessor.GetString(5 /* map_name */); set => Accessor.SetString(5 /* map_name */, value); }
     public string Addons

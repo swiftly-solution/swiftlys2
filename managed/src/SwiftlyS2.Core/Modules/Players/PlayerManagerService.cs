@@ -219,6 +219,7 @@ internal class PlayerManagerService : IPlayerManagerService
         }
 
         List<IPlayer> allPlayers = [];
+        var targetSteamId = new CSteamID(target);
 
         var players = GetAllValidPlayers();
         foreach (var targetPlayer in players)
@@ -229,14 +230,14 @@ internal class PlayerManagerService : IPlayerManagerService
             if (!MatchesSearchMode(player, targetPlayer, searchMode))
                 continue;
 
-            if (EventPublisher.InvokeOnFindTargettedPlayers(player, target, searchMode, targetPlayer, MatchesTarget(targetPlayer, target, nameComparison)))
+            if (EventPublisher.InvokeOnFindTargettedPlayers(player, target, searchMode, targetPlayer, MatchesTarget(targetPlayer, target, targetSteamId, nameComparison)))
                 allPlayers.Add(targetPlayer);
         }
 
         return allPlayers;
     }
 
-    private static bool MatchesTarget( IPlayer targetPlayer, string target, StringComparison nameComparison )
+    private static bool MatchesTarget( IPlayer targetPlayer, string target, CSteamID targetSteamId, StringComparison nameComparison )
     {
         var pawn = targetPlayer.Pawn;
         return target switch {
@@ -250,7 +251,7 @@ internal class PlayerManagerService : IPlayerManagerService
             "@spec" => pawn?.TeamNum == (int)Team.Spectator,
             _ when target.StartsWith('#') => int.TryParse(target[1..], out var id) && (targetPlayer.PlayerID == id || targetPlayer.UserID == id),
             _ => targetPlayer.Controller.PlayerName.Contains(target, nameComparison)
-                || (new CSteamID(target) is var steamId && steamId.IsValid() && steamId.GetSteamID64() == targetPlayer.SteamID),
+                || (targetSteamId.IsValid() && targetSteamId.GetSteamID64() == targetPlayer.SteamID),
         };
     }
 

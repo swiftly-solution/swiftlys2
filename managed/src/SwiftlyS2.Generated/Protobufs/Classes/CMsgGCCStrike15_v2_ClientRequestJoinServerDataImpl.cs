@@ -22,8 +22,9 @@ internal class CMsgGCCStrike15_v2_ClientRequestJoinServerDataImpl : TypedProtobu
     { get => Accessor.GetUInt32(4 /* server_ip */); set => Accessor.SetUInt32(4 /* server_ip */, value); }
     public uint ServerPort
     { get => Accessor.GetUInt32(5 /* server_port */); set => Accessor.SetUInt32(5 /* server_port */, value); }
+    private CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl? _Res;
     public CMsgGCCStrike15_v2_MatchmakingGC2ClientReserve Res
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, 6 /* res */), false); }
+    { get { var instance = _Res ??= new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 6 /* res */)); return instance; } }
     public string Errormsg
     { get => Accessor.GetString(7 /* errormsg */); set => Accessor.SetString(7 /* errormsg */, value); }
 }

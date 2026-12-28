@@ -12,12 +12,16 @@ internal class CUserMsg_ParticleManager_SetParticleNamedValueContextImpl : Typed
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue>? _FloatValues;
     public IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue> FloatValues
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue>(Accessor, 1 /* float_values */); }
+    { get => _FloatValues ??= new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue>(Accessor, 1 /* float_values */); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue>? _VectorValues;
     public IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue> VectorValues
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue>(Accessor, 2 /* vector_values */); }
+    { get => _VectorValues ??= new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue>(Accessor, 2 /* vector_values */); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue>? _TransformValues;
     public IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue> TransformValues
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue>(Accessor, 3 /* transform_values */); }
+    { get => _TransformValues ??= new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue>(Accessor, 3 /* transform_values */); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext>? _EhandleValues;
     public IProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext> EhandleValues
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext>(Accessor, 4 /* ehandle_values */); }
+    { get => _EhandleValues ??= new ProtobufRepeatedFieldSubMessageType<CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext>(Accessor, 4 /* ehandle_values */); }
 }

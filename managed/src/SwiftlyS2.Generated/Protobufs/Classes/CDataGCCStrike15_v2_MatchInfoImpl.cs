@@ -16,10 +16,13 @@ internal class CDataGCCStrike15_v2_MatchInfoImpl : TypedProtobuf<CDataGCCStrike1
     { get => Accessor.GetUInt64(1 /* matchid */); set => Accessor.SetUInt64(1 /* matchid */, value); }
     public uint Matchtime
     { get => Accessor.GetUInt32(2 /* matchtime */); set => Accessor.SetUInt32(2 /* matchtime */, value); }
+    private WatchableMatchInfoImpl? _Watchablematchinfo;
     public WatchableMatchInfo Watchablematchinfo
-    { get => new WatchableMatchInfoImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* watchablematchinfo */), false); }
+    { get { var instance = _Watchablematchinfo ??= new WatchableMatchInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* watchablematchinfo */)); return instance; } }
+    private CMsgGCCStrike15_v2_MatchmakingServerRoundStatsImpl? _RoundstatsLegacy;
     public CMsgGCCStrike15_v2_MatchmakingServerRoundStats RoundstatsLegacy
-    { get => new CMsgGCCStrike15_v2_MatchmakingServerRoundStatsImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* roundstats_legacy */), false); }
+    { get { var instance = _RoundstatsLegacy ??= new CMsgGCCStrike15_v2_MatchmakingServerRoundStatsImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* roundstats_legacy */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats>? _Roundstatsall;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats> Roundstatsall
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats>(Accessor, 5 /* roundstatsall */); }
+    { get => _Roundstatsall ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_MatchmakingServerRoundStats>(Accessor, 5 /* roundstatsall */); }
 }
