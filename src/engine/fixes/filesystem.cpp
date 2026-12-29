@@ -23,7 +23,7 @@
 #include <filesystem/filesystem.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/string.h>
 
 
 #include <filesystem>
@@ -34,12 +34,13 @@
 
 static std::string NormalizePathKey(std::string_view raw)
 {
-    std::string key = replace(std::string(raw), "\\", "/");
+    std::string key(raw);
+    Strings::Replace(key, "\\", "/");
     while (key.size() > 1 && key.ends_with('/'))
         key.pop_back();
 
 #ifdef _WIN32
-    key = str_tolower(key);
+    Strings::ToLower(key);
 #endif
     return key;
 }
@@ -75,7 +76,8 @@ void FileSystemFix::Start()
     {
         const std::string gameFolderKey = NormalizePathKey(gamefolder_path);
         const std::string addonsPrefix = gameFolderKey + "/addons";
-        const std::vector<std::string> entries = explode(searchPathBuf.Get(), ";");
+        std::vector<std::string> entries;
+        Strings::ExplodeToVector(searchPathBuf.Get(), ";", entries);
 
         int gameFolderIndex = -1;
         for (int i = 0; i < static_cast<int>(entries.size()); ++i)

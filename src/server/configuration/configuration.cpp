@@ -22,7 +22,7 @@
 #include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/string.h>
 
 
 #include <core/entrypoint.h>
@@ -105,7 +105,9 @@ struct CoreConfig
         PROFILE_FUNCTION();
 
         json* node = &doc;
-        for (const auto& part : explode(key, "."))
+        std::vector<std::string> parts;
+        Strings::ExplodeToVector(key, ".", parts);
+        for (const auto& part : parts)
         {
             if (!node->is_object())
                 *node = json::object();
@@ -151,7 +153,9 @@ struct CoreConfig
                 g_Logger.Error("Configuration", std::format("The field \"{}[{}]\" is not a string in core.jsonc.", key, i));
         }
 
-        values["core." + key] = implode(items, delimiter);
+        std::string joined;
+        Strings::Implode(items, delimiter, joined);
+        values["core." + key] = std::move(joined);
     }
 };
 
@@ -162,11 +166,12 @@ void Configuration::InitializeExamples()
     auto& filesystem = Filesystem::GetFilesystem();
     for (const auto& file : filesystem.FetchFileNames(g_SwiftlyCore.GetCorePath() / "configs"))
     {
-        const std::string name = Filesystem::ToUtf8(file.filename());
+        std::string name = Filesystem::ToUtf8(file.filename());
         if (!name.ends_with(".example.jsonc"))
             continue;
 
-        const auto config_name = file.parent_path() / Filesystem::FromUtf8(replace(name, ".example", ""));
+        Strings::Replace(name, ".example", "");
+        const auto config_name = file.parent_path() / Filesystem::FromUtf8(name);
         if (!filesystem.ExistsPath(config_name))
             filesystem.Write(config_name, filesystem.Read(file), false);
     }
@@ -195,7 +200,9 @@ bool Configuration::Load()
 
         if (game == "cs2")
             cfg.Add("CS2ServerGuidelines", "https://blog.counter-strike.net/index.php/server_guidelines/");
-        cfg.Add(std::format("Follow{}ServerGuidelines", str_toupper(game)), true);
+        std::string upperGame = game;
+        Strings::ToUpper(upperGame);
+        cfg.Add(std::format("Follow{}ServerGuidelines", upperGame), true);
 
         cfg.Add("Language", "en");
         cfg.Add("UsePlayerLanguage", true);

@@ -20,7 +20,6 @@
 #define src_sdk_schema_h
 
 #include <memory/virtual/call.h>
-#include <shared/hash.h>
 
 #include <public/entity2/datamap.h>
 #include <public/entity2/entityinstance.h>
@@ -29,13 +28,6 @@
 #include <ankerl/unordered_dense.h>
 
 #include <cstdint>
-#include <optional>
-#include <string>
-
-inline constexpr uint64_t SchemaFieldHash(const char* sClassName, const char* sMemberName) noexcept
-{
-    return (uint64_t(hash_32_fnv1a_const(sClassName)) << 32) | hash_32_fnv1a_const(sMemberName);
-}
 
 struct SchemaField
 {

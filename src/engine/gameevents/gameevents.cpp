@@ -21,15 +21,15 @@
 
 #include <core/interfaces/interfaces.h>
 
-#include <shared/hash.h>
+#include <hasher/fnv1a.h>
 #include <shared/hookresult.h>
 #include <shared/profiler.h>
 
 #include <public/tier0/keyvalues.h>
 
 #include <extension/impl/event/event_manager.h>
-#include <scripting/engine/events.h>
 #include <public/engine2/gamesessionconfiguration.h>
+#include <scripting/engine/events.h>
 
 #include <format>
 #include <utility>
@@ -46,7 +46,8 @@ static IGameEventManager2* ResolveGameEventManager()
     PROFILE_FUNCTION();
 
     auto address = reinterpret_cast<uintptr_t>(g_GameDataManager.GetSignatures().Fetch("CSource2Server::g_GameEventManager"));
-    if (!address) return nullptr;
+    if (!address)
+        return nullptr;
 
     address += 3;
     address += 4 + *reinterpret_cast<int*>(address);
@@ -78,15 +79,14 @@ static void PreworldUpdateHook(void* _this, bool simulate)
 
     PROFILE_FUNCTION();
 
-    g_ExtensionEvent.DispatchGameVoid(
-        ExtensionEventKind::WorldUpdate,
-        [&](const ListenerCallEntry& e) {
-            if (e.abi_version == 1)
-            {
-                reinterpret_cast<sw_on_world_update_00001_fn>(e.fn)(simulate ? 1 : 0, e.user_data);
-            }
-        }
-    );
+    g_ExtensionEvent.DispatchGameVoid(ExtensionEventKind::WorldUpdate,
+                                      [&](const ListenerCallEntry& e)
+                                      {
+                                          if (e.abi_version == 1)
+                                          {
+                                              reinterpret_cast<sw_on_world_update_00001_fn>(e.fn)(simulate ? 1 : 0, e.user_data);
+                                          }
+                                      });
 
     if (g_pOnPreworldUpdateCallback)
         g_pOnPreworldUpdateCallback(simulate);
@@ -119,7 +119,8 @@ static bool FireEventHook(IGameEventManager2* _this, IGameEvent* event, bool bDo
     if (runPre)
     {
         auto res = g_fnEventFireHandler(event, shouldBroadcast, event_hash);
-        if (res == HookResult_Stop || res == HookResult_CancelOriginal) {
+        if (res == HookResult_Stop || res == HookResult_CancelOriginal)
+        {
             g_gameEventManager->FreeEvent(event);
             return false;
         }
@@ -136,7 +137,8 @@ static bool FireEventHook(IGameEventManager2* _this, IGameEvent* event, bool bDo
     if (runPost && dupEvent)
     {
         auto res = g_fnPostEventFireHandler(dupEvent, shouldBroadcast, event_hash);
-        if (res == HookResult_Stop || res == HookResult_CancelOriginal) result = false;
+        if (res == HookResult_Stop || res == HookResult_CancelOriginal)
+            result = false;
         g_gameEventManager->FreeEvent(dupEvent);
     }
 
@@ -157,9 +159,11 @@ void CEventManager::OnServerStartup()
 
     {
         std::lock_guard<std::mutex> lock(m_mtxLock);
-        if (!g_gameEventManager || m_bListenersReady) return;
+        if (!g_gameEventManager || m_bListenersReady)
+            return;
         m_bListenersReady = true;
-        if (m_bDrainingListeners) return;
+        if (m_bDrainingListeners)
+            return;
         m_bDrainingListeners = true;
     }
 
@@ -282,7 +286,8 @@ void CEventManager::QueueListener(const std::string& event_name)
         if (!m_bListenersReady || m_bDrainingListeners || !m_pendingListeners.empty())
         {
             m_pendingListeners.insert(event_name);
-            if (!m_bListenersReady || m_bDrainingListeners) return;
+            if (!m_bListenersReady || m_bDrainingListeners)
+                return;
         }
         else
         {
@@ -348,7 +353,8 @@ void CEventManager::AddEngineListener(const std::string& event_name)
 {
     PROFILE_FUNCTION();
 
-    if (!g_gameEventManager) return;
+    if (!g_gameEventManager)
+        return;
 
     if (!g_gameEventManager->FindListener(this, event_name.c_str()))
         g_gameEventManager->AddListener(this, event_name.c_str(), true);
@@ -357,7 +363,7 @@ void CEventManager::AddEngineListener(const std::string& event_name)
     if (!bInitializedEvents)
     {
         bInitializedEvents = true;
-        std::vector<std::string> fileNames = { "resource/mod.gameevents", "resource/core.gameevents", "resource/game.gameevents" };
+        std::vector<std::string> fileNames = {"resource/mod.gameevents", "resource/core.gameevents", "resource/game.gameevents"};
         for (const auto& file : fileNames)
         {
             KeyValues v("");
@@ -382,7 +388,8 @@ int CEventManager::GetGameEventListenerID(std::string event_name)
 
     auto& bucket = m_eventListenerIDs[std::hash<std::string>{}(event_name) % m_eventListenerIDs.size()];
     for (auto* entry = bucket.load(std::memory_order_acquire); entry; entry = entry->next)
-        if (entry->name == event_name) return entry->id.load(std::memory_order_acquire);
+        if (entry->name == event_name)
+            return entry->id.load(std::memory_order_acquire);
 
     return -1;
 }

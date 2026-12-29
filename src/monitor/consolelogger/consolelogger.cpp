@@ -25,7 +25,7 @@
 #include <server/configuration/configuration.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/terminal.h>
 
 
 #include <format>
@@ -274,7 +274,9 @@ void ConsoleLogger::WriteEntries(std::queue<std::string>& entries, const std::fi
 
     while (!entries.empty())
     {
-        std::string entry = StripAnsiEscapes(ClearTerminalColors(entries.front()));
+        std::string entry = std::move(entries.front());
+        Terminal::ClearColors(entry);
+        Terminal::StripANSIEscapes(entry);
         entry.erase(std::remove(entry.begin(), entry.end(), '\r'), entry.end());
         std::fwrite(entry.c_str(), 1, entry.size(), f);
         if (entry.empty() || entry.back() != '\n')

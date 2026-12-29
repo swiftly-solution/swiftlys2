@@ -25,7 +25,7 @@
 #include <filesystem/filesystem.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/random.h>
 
 #include <core/entrypoint.h>
 
@@ -111,7 +111,9 @@ void CrashReporter::Init()
         ParseAndWriteCrashInfo(filesystem.GetAbsolutePath(dmpRelPath), dir / "crashinfo.json");
     }
 
-    g_relativeDumpPath = dumps / "crashreport" / get_uuid();
+    std::string dumpId;
+    Random::CreateUUID(dumpId);
+    g_relativeDumpPath = dumps / "crashreport" / dumpId;
     g_dumpPath = filesystem.GetAbsolutePath(g_relativeDumpPath);
 
     if (!filesystem.CreateDir(g_relativeDumpPath))
@@ -149,7 +151,9 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
     g_Logger.Warning("Crash Prevention", std::format("Category: {}\n", category));
     g_Logger.Warning("Crash Prevention", std::format("Message: {}\n", reason));
 
-    const auto file_path = g_SwiftlyCore.GetCorePath() / "dumps" / "prevention" / std::format("incident.{}.log", get_uuid());
+    std::string incidentId;
+    Random::CreateUUID(incidentId);
+    const auto file_path = g_SwiftlyCore.GetCorePath() / "dumps" / "prevention" / std::format("incident.{}.log", incidentId);
     if (Filesystem::GetFilesystem().ExistsPath(file_path))
     {
         Filesystem::GetFilesystem().Delete(file_path);

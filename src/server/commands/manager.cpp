@@ -25,7 +25,8 @@
 #include <shared/profiler.h>
 
 #include <shared/hookresult.h>
-#include <shared/string.h>
+#include <tools/chat.h>
+#include <tools/string.h>
 
 #include <algorithm>
 #include <cstdlib>
@@ -61,7 +62,8 @@ static std::vector<std::string> ParsePrefixes(const std::string& value)
 {
     PROFILE_FUNCTION();
 
-    auto prefixes = explodeToSet(value, " ");
+    std::set<std::string> prefixes;
+    Strings::ExplodeToSet(value, " ", prefixes);
     prefixes.erase("");
     return { prefixes.begin(), prefixes.end() };
 }
@@ -122,14 +124,18 @@ int CServerCommands::HandleCommand(int playerid, const std::string& text, bool d
         return 0;
     }
 
-    std::vector<std::string> args = TokenizeCommand(text);
+    // args are views into this copy
+    std::string command = text;
+    std::vector<std::string_view> args;
+    Chat::TokenizeCommand(command, args);
     if (args.empty())
     {
         return 0;
     }
 
     const std::string_view firstToken = args[0];
-    std::string originalCommandName = str_tolower(firstToken.substr((std::min)(selectedPrefix->size(), firstToken.size())));
+    std::string originalCommandName(firstToken.substr((std::min)(selectedPrefix->size(), firstToken.size())));
+    Strings::ToLower(originalCommandName);
     std::string commandName = originalCommandName;
     args.erase(args.begin());
 
@@ -151,13 +157,16 @@ void CServerCommands::HandleRegisteredCommand(int playerid, const char* commandL
 {
     PROFILE_FUNCTION();
 
-    std::vector<std::string> args = TokenizeCommand(commandLine);
+    std::string command = commandLine;
+    std::vector<std::string_view> args;
+    Chat::TokenizeCommand(command, args);
     if (args.empty() || !m_commandHandler)
     {
         return;
     }
 
-    std::string originalCommandName = str_tolower(args[0]);
+    std::string originalCommandName(args[0]);
+    Strings::ToLower(originalCommandName);
     std::string commandName = originalCommandName;
     args.erase(args.begin());
 
@@ -196,7 +205,7 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
 {
     PROFILE_FUNCTION();
 
-    commandName = str_tolower(commandName);
+    Strings::ToLower(commandName);
 
     uint64_t commandId;
     {
@@ -297,7 +306,7 @@ bool CServerCommands::IsCommandRegistered(std::string commandName)
 {
     PROFILE_FUNCTION();
 
-    commandName = str_tolower(commandName);
+    Strings::ToLower(commandName);
 
     std::shared_lock lock(m_mtxCommands);
     return ResolveCommandName(commandName);
@@ -311,7 +320,7 @@ uint64_t CServerCommands::RegisterAlias(std::string aliasCommand, std::string co
     {
         std::shared_lock lock(m_mtxCommands);
 
-        commandName = str_tolower(commandName);
+        Strings::ToLower(commandName);
         if (!ResolveCommandName(commandName))
         {
             return 0;

@@ -18,6 +18,8 @@
 
 #include "schema_impl_00001.h"
 
+#include <hasher/schema.h>
+
 #include <core/interfaces/interfaces.h>
 #include <shared/profiler.h>
 

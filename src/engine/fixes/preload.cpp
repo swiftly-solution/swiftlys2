@@ -20,7 +20,7 @@
 
 #include <core/interfaces/interfaces.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/string.h>
 
 #include <format>
 #include <string>
@@ -45,7 +45,9 @@ void __fastcall PreloadDLLHook(HMODULE hModule)
         DWORD len = GetModuleFileNameA(hModule, modulePath, MAX_PATH);
         if (len > 0 && len < MAX_PATH)
         {
-            std::string normalized = str_tolower(replace(modulePath, "/", "\\"));
+            std::string normalized = modulePath;
+            Strings::Replace(normalized, "/", "\\");
+            Strings::ToLower(normalized);
             if (normalized.contains("\\bin\\managed\\") || normalized.contains("\\resources\\exports\\"))
             {
                 g_Logger.Info("PreloadDLL", std::format("Skipping DLL: {}\n", modulePath));

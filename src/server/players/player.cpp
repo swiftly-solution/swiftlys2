@@ -18,21 +18,24 @@
 
 #include "player.h"
 
+#include <core/interfaces/interfaces.h>
+#include <hasher/schema.h>
 #include <public/tier0/recipientfilter.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/chat.h>
+#include <tools/string.h>
 
 #include <public/engine2/igameeventsystem.h>
 #include <public/networksystem/inetworkmessages.h>
 
 #include <public/game/ehandle.h>
 
-#include "usermessages.pb.h"
 #include "gameevents.pb.h"
-#include <public/engine2/serversideclient.h>
-#include <public/engine2/networkgameserverbase.h>
+#include "usermessages.pb.h"
 #include <extension/impl/event/event_manager.h>
 #include <network/netmessages/netmessages.h>
+#include <public/engine2/networkgameserverbase.h>
+#include <public/engine2/serversideclient.h>
 #include <scripting/engine/events.h>
 
 #include <algorithm>
@@ -92,7 +95,8 @@ static const PlayerSchemaOffsets& GetPlayerOffsets() noexcept
 
 static void* GetHandleEntityAtOffset(void* owner, int32_t offset) noexcept
 {
-    if (!owner || offset < 0) return nullptr;
+    if (!owner || offset < 0)
+        return nullptr;
     auto* handle = reinterpret_cast<CHandle<CEntityInstance>*>(static_cast<uint8_t*>(owner) + offset);
     return handle->Get();
 }
@@ -109,10 +113,11 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
 {
     PROFILE_FUNCTION();
 
-    auto msg = RemoveHtmlTags(message);
+    std::string msg = message;
+    Strings::RemoveHTMLTags(msg);
     if (type == MessageType::Console)
     {
-        msg = ClearColors(std::move(msg));
+        Chat::ClearColors(msg);
         msg += '\n';
     }
 
@@ -125,12 +130,13 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
                 return;
 
             const bool startsWithColor = msg.front() == '[';
-            msg = ProcessColor(message, *team);
+            msg = message;
+            Chat::ProcessColor(msg, *team);
             if (startsWithColor)
                 msg.insert(0, " ");
         }
 
-        parts = explode(msg, "[newline]");
+        Strings::ExplodeToVector(msg, "[newline]", parts);
     }
     else
     {
@@ -333,10 +339,12 @@ void* CPlayer::GetController()
 int CPlayer::ReadTeamNum() noexcept
 {
     void* controller = GetController();
-    if (!controller) return -1;
+    if (!controller)
+        return -1;
 
     const auto& offs = GetPlayerOffsets();
-    if (offs.teamNum < 0) return -1;
+    if (offs.teamNum < 0)
+        return -1;
 
     return *reinterpret_cast<const int*>(static_cast<const uint8_t*>(controller) + offs.teamNum);
 }
@@ -400,7 +408,8 @@ void* CPlayer::GetPlayerPawn()
 
 void CPlayer::RefreshCustomVoiceState() noexcept
 {
-    if (static_cast<uint32_t>(m_iPlayerId) >= 64u) return;
+    if (static_cast<uint32_t>(m_iPlayerId) >= 64u)
+        return;
 
     bool custom = (m_uVoiceFlags != VoiceFlagValue::Speak_Normal) || !m_bvSelfMutes.IsAllClear();
     if (!custom)
@@ -465,8 +474,7 @@ void CPlayer::UpdateCenterMessage()
     bool showMessage = false;
     if (!showMenu && m_bHasCenterMessage.load(std::memory_order_acquire))
     {
-        showMessage = m_centerMessageEndTime != std::chrono::steady_clock::time_point{} &&
-            m_centerMessageEndTime >= std::chrono::steady_clock::now();
+        showMessage = m_centerMessageEndTime != std::chrono::steady_clock::time_point{} && m_centerMessageEndTime >= std::chrono::steady_clock::now();
     }
 
     if (!showMenu && !showMessage)
@@ -546,21 +554,14 @@ void CPlayer::UpdateButtons()
 
             if (extListens)
             {
-                g_ExtensionEvent.DispatchGameVoid(
-                    ExtensionEventKind::ClientKeyStateChanged,
-                    [&](const ListenerCallEntry& e) {
-                        if (e.abi_version == 1)
-                        {
-                            reinterpret_cast<sw_on_client_key_state_changed_00001_fn>(e.fn)(
-                                m_iPlayerId,
-                                key,
-                                bit,
-                                isPressed ? 1 : 0,
-                                e.user_data
-                            );
-                        }
-                    }
-                );
+                g_ExtensionEvent.DispatchGameVoid(ExtensionEventKind::ClientKeyStateChanged,
+                                                  [&](const ListenerCallEntry& e)
+                                                  {
+                                                      if (e.abi_version == 1)
+                                                      {
+                                                          reinterpret_cast<sw_on_client_key_state_changed_00001_fn>(e.fn)(m_iPlayerId, key, bit, isPressed ? 1 : 0, e.user_data);
+                                                      }
+                                                  });
             }
 
             if (managedCb && key != SW_KEY_UNKNOWN)
@@ -651,14 +652,16 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
 {
     PROFILE_FUNCTION();
 
-    if (!event || playerMask == 0) return;
+    if (!event || playerMask == 0)
+        return;
 
     static std::atomic<INetworkMessageInternal*> s_pLegacyGameEventNetMsg{nullptr};
     auto* msg = s_pLegacyGameEventNetMsg.load(std::memory_order_acquire);
     if (!msg) [[unlikely]]
     {
         msg = g_pGameNetworkMessages->FindNetworkMessageById(GE_Source1LegacyGameEvent);
-        if (!msg) return;
+        if (!msg)
+            return;
         s_pLegacyGameEventNetMsg.store(msg, std::memory_order_release);
     }
 
@@ -704,7 +707,8 @@ void CPlayer::SendGameEvent(IGameEvent* event)
 {
     PROFILE_FUNCTION();
 
-    if (!event || static_cast<uint32_t>(m_iPlayerId) >= 64u) return;
+    if (!event || static_cast<uint32_t>(m_iPlayerId) >= 64u)
+        return;
     SendGameEventToPlayerMask(event, 1ULL << m_iPlayerId);
 }
 

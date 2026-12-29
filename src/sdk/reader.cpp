@@ -18,6 +18,8 @@
 
 #include "schema.h"
 
+#include <hasher/fnv1a.h>
+
 #include <core/interfaces/interfaces.h>
 #include <shared/profiler.h>
 

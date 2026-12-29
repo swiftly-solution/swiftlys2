@@ -31,7 +31,7 @@
 #include <ankerl/unordered_dense.h>
 
 // command_name, playerid, args, original_command_name, prefix, silent
-using CommandHandler = std::function<void(const std::string&, int, const std::vector<std::string>&, const std::string&, const std::string&, bool)>;
+using CommandHandler = std::function<void(const std::string&, int, const std::vector<std::string_view>&, const std::string&, const std::string&, bool)>;
 
 // playerid, command, return HookResult int
 using ClientCommandHandler = std::function<int(int, const char*)>;

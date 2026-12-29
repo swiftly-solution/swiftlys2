@@ -1,7 +1,8 @@
 --- @type string[]
 local modules = {
     "environment",
-    "filesystem"
+    "filesystem",
+    "tools",
 }
 
 for i = 1, #modules do

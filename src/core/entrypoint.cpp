@@ -28,7 +28,7 @@
 #include <scripting/scripting.h>
 #include <shared/plat.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/string.h>
 
 #include <core/managed/host/host.h>
 
@@ -137,7 +137,8 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     g_SDKSchema.Load();
 
-    auto patches = explodeToSet(g_Configuration.GetValueOr<std::string>("core.PatchesToPerform", ""), " ");
+    std::set<std::string> patches;
+    Strings::ExplodeToSet(g_Configuration.GetValueOr<std::string>("core.PatchesToPerform", ""), " ", patches);
     for (const auto& patch : patches)
     {
         if (g_GameDataManager.GetPatches().Exists(patch))
@@ -195,7 +196,8 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     bool managedLogEnabled = g_Configuration.GetValueOr("core.ConsoleLogger.ManagedEnable", true);
     int managedLogInterval = g_Configuration.GetValueOr<int>("core.ConsoleLogger.WriteIntervalMs", 2000);
 
-    const std::string hide = hideLogInConsole ? str_toupper(hideLogInConsole) : "";
+    std::string hide = hideLogInConsole ? hideLogInConsole : "";
+    Strings::ToUpper(hide);
     static std::string s_logPath;
     s_logPath = Filesystem::ToUtf8(Filesystem::GetFilesystem().GetAbsolutePath(m_sLogPath));
 
@@ -214,7 +216,9 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_GlobalState.pluginManualLoadState = g_Configuration.GetValueOr<bool>("core.ManualLoadPlugins", false);
     g_GlobalState.pluginLoadOrder = s_pluginLoadOrder.c_str();
     g_GlobalState.serverLanguage = s_serverLanguage.c_str();
-    g_GlobalState.followingServerGuidelines = g_Configuration.GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", str_toupper(GetCurrentGame())).c_str(), true);
+    std::string game = GetCurrentGame();
+    Strings::ToUpper(game);
+    g_GlobalState.followingServerGuidelines = g_Configuration.GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", game).c_str(), true);
     g_GlobalState.usePlayerLanguage = g_Configuration.GetValueOr<bool>("core.UsePlayerLanguage", true);
     g_GlobalState.useAutoHotReload = g_Configuration.GetValueOr<bool>("core.AutoHotReload", true);
     g_GlobalState.steamAuthMode = g_Configuration.GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;

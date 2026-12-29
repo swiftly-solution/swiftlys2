@@ -18,7 +18,8 @@
 
 #include <core/interfaces/interfaces.h>
 #include <filesystem/filesystem.h>
-#include <shared/string.h>
+#include <tools/string.h>
+#include <tools/terminal.h>
 #include <shared/profiler.h>
 #include <mutex>
 
@@ -91,7 +92,8 @@ void Bridge_EngineHelpers_SendMessageToConsole(const char* message)
     PROFILE_FUNCTION();
 
     std::string msg(message);
-    g_SwiftlyCore.SendConsoleMessage(TerminalProcessColor(msg));
+    Terminal::ProcessColors(msg);
+    g_SwiftlyCore.SendConsoleMessage(msg);
 }
 
 char* Bridge_EngineHelpers_GetMenuSettings(int* size)
@@ -117,7 +119,7 @@ char* Bridge_EngineHelpers_GetMenuSettings(int* size)
                 std::to_string(std::get<int>(g_Configuration.GetValue("core.Menu.ItemsPerPage"))),
         };
 
-        s = implode(settings, "\x01");
+        Strings::Implode(settings, "\x01", s);
     }
     catch (std::exception& e)
     {

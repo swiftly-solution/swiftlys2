@@ -20,7 +20,8 @@
 
 #include <core/interfaces/interfaces.h>
 #include <shared/profiler.h>
-#include <shared/string.h>
+#include <tools/string.h>
+#include <tools/terminal.h>
 
 #include <core/entrypoint.h>
 
@@ -51,7 +52,8 @@ void Logger::SetMinLevel(std::string_view name)
 {
     PROFILE_FUNCTION();
 
-    const auto level = str_toupper(name);
+    std::string level(name);
+    Strings::ToUpper(level);
 
     s_minLevel = LogType::INFO;
     for (int i = 0; i <= std::to_underlying(LogType::NONE); ++i) {
@@ -76,9 +78,10 @@ void Logger::Log(LogType type, const std::string& message)
 
     if (!ShouldLog(type)) return;
 
-    auto name = std::string(LogTypeName(type));
-    auto output = std::format("{} [{}{}[/]] {}", PREFIX, GetTerminalStringColor(name), name, message);
-    g_SwiftlyCore.SendConsoleMessage(TerminalProcessColor(output));
+    const auto name = LogTypeName(type);
+    auto output = std::format("{} [{}{}[/]] {}", PREFIX, Terminal::GetTerminalStringColor(name), name, message);
+    Terminal::ProcessColors(output);
+    g_SwiftlyCore.SendConsoleMessage(output);
 }
 
 void Logger::Log(LogType type, const std::string& category, const std::string& message)
@@ -87,5 +90,5 @@ void Logger::Log(LogType type, const std::string& category, const std::string& m
 
     if (!ShouldLog(type)) return;
 
-    Log(type, std::format("[{}{}[/]] {}", GetTerminalStringColor(category), category, message));
+    Log(type, std::format("[{}{}[/]] {}", Terminal::GetTerminalStringColor(category), category, message));
 }

@@ -18,6 +18,8 @@
 
 #include "schema.h"
 
+#include <hasher/schema.h>
+
 #include <algorithm>
 #include <cstddef>
 #include <cstring>
