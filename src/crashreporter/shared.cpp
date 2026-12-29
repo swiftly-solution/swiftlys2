@@ -21,14 +21,13 @@
 #undef PAGE_SIZE
 #endif
 
-#include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
 #include <tools/random.h>
 
-#include <core/entrypoint.h>
 
 #include <format>
 
@@ -37,12 +36,18 @@ std::filesystem::path g_relativeDumpPath;
 bool g_dumpWritten = false;
 google_breakpad::ExceptionHandler* exceptionHandler = nullptr;
 
+CrashReporter& CrashReporter::GetCrashReporter()
+{
+    static CrashReporter crashReporter;
+    return crashReporter;
+}
+
 void CrashReporter::Init()
 {
     PROFILE_FUNCTION();
 
     auto& filesystem = Filesystem::GetFilesystem();
-    const auto dumps = g_SwiftlyCore.GetCorePath() / "dumps";
+    const auto dumps = Context::GetContext().GetCorePath() / "dumps";
 
     if (!filesystem.ExistsPath(dumps))
     {
@@ -154,7 +159,7 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
 
     std::string incidentId;
     Random::CreateUUID(incidentId);
-    const auto file_path = g_SwiftlyCore.GetCorePath() / "dumps" / "prevention" / std::format("incident.{}.log", incidentId);
+    const auto file_path = Context::GetContext().GetCorePath() / "dumps" / "prevention" / std::format("incident.{}.log", incidentId);
     if (Filesystem::GetFilesystem().ExistsPath(file_path))
     {
         Filesystem::GetFilesystem().Delete(file_path);

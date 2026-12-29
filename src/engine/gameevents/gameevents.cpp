@@ -20,6 +20,7 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 
 #include <hasher/fnv1a.h>
@@ -368,7 +369,7 @@ void CEventManager::AddEngineListener(const std::string& event_name)
         for (const auto& file : fileNames)
         {
             KeyValues v("");
-            v.LoadFromFile(g_pGameFileSystem, file.c_str());
+            v.LoadFromFile(Context::GetContext().GetFileSystem(), file.c_str());
             FOR_EACH_SUBKEY((&v), sub)
             {
                 RegisterGameEventListenerID(sub->GetName(), g_gameEventManager->LookupEventId(sub->GetName()));

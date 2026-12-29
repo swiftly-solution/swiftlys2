@@ -18,11 +18,12 @@
 
 #include "consolelogger.h"
 
-#include <core/entrypoint.h>
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <engine/consoleoutput/consoleoutput.h>
 #include <filesystem/filesystem.h>
-#include <server/configuration/configuration.h>
+#include <configuration/configuration.h>
+#include <crashreporter/crashreporter.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
 #include <tools/terminal.h>
@@ -81,31 +82,25 @@ void ConsoleLogger::Initialize()
 {
     PROFILE_FUNCTION();
 
-    if (bool* b = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.Enable")))
-        m_enabled = *b;
+    auto& configuration = Configuration::GetConfiguration();
+
+    m_enabled = configuration.GetValueOr("core.ConsoleLogger.Enable", m_enabled);
 
     if (!m_enabled)
         return;
 
-    if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.WriteIntervalMs")))
-        m_writeIntervalMs = (*i > 0) ? *i : 2000;
+    CrashReporter::GetCrashReporter().SetCrashFlushCallback([] { g_ConsoleLogger.FlushQueue(); });
 
-    if (bool* b = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.ManagedEnable")))
-        m_managedEnabled = *b;
+    const int writeIntervalMs = configuration.GetValueOr("core.ConsoleLogger.WriteIntervalMs", m_writeIntervalMs);
+    m_writeIntervalMs = (writeIntervalMs > 0) ? writeIntervalMs : 2000;
 
-    if (bool* b = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.Enable")))
-        m_rotationEnabled = *b;
+    m_managedEnabled = configuration.GetValueOr("core.ConsoleLogger.ManagedEnable", m_managedEnabled);
+    m_rotationEnabled = configuration.GetValueOr("core.ConsoleLogger.Rotation.Enable", m_rotationEnabled);
+    m_rotationMode = configuration.GetValueOr("core.ConsoleLogger.Rotation.Mode", m_rotationMode);
+    m_maxFiles = configuration.GetValueOr("core.ConsoleLogger.Rotation.MaximumFiles", m_maxFiles);
+    m_deleteOlderThanHours = configuration.GetValueOr("core.ConsoleLogger.Rotation.DeleteOlderThanHours", m_deleteOlderThanHours);
 
-    if (std::string* s = std::get_if<std::string>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.Mode")))
-        m_rotationMode = *s;
-
-    if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.MaximumFiles")))
-        m_maxFiles = *i;
-
-    if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.DeleteOlderThanHours")))
-        m_deleteOlderThanHours = *i;
-
-    const auto logsBase = Filesystem::GetFilesystem().GetAbsolutePath(g_SwiftlyCore.GetCorePath() / "logs");
+    const auto logsBase = Filesystem::GetFilesystem().GetAbsolutePath(Context::GetContext().GetCorePath() / "logs");
     m_logDir = logsBase / "console";
 
     std::error_code mkdirEc;
@@ -352,11 +347,4 @@ void ConsoleLogger::ApplyTimeIntervalRotation(const std::filesystem::path& dir)
         if (!ec && (now - mtime) > maxAge)
             fs::remove(entry.path(), ec);
     }
-}
-
-void ConsoleLogger_FlushForCrash()
-{
-    PROFILE_FUNCTION();
-
-    g_ConsoleLogger.FlushQueue();
 }

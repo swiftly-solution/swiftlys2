@@ -17,6 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
 #include <public/networkstrings/tabledefs.h>
 #include <scripting/scripting.h>
@@ -25,14 +26,14 @@ INetworkStringTable* Bridge_StringTable_ContainerFindTable(const char* tableName
 {
     PROFILE_FUNCTION();
 
-    return g_pGameNetworkStringTableContainer->FindTable(tableName);
+    return Context::GetContext().GetStringTableContainer()->FindTable(tableName);
 }
 
 INetworkStringTable* Bridge_StringTable_ContainerGetTableById(TABLEID tableId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameNetworkStringTableContainer->GetTable(tableId);
+    return Context::GetContext().GetStringTableContainer()->GetTable(tableId);
 }
 
 int Bridge_StringTable_GetTableId(INetworkStringTable* table)

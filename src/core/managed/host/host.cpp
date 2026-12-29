@@ -1,5 +1,5 @@
 #include "host.h"
-#include "dynlib.h"
+#include <platform/dynlib.h>
 #include "strconv.h"
 
 #include <filesystem/filesystem.h>

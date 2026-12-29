@@ -19,6 +19,7 @@
 #include "player.h"
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <hasher/schema.h>
 #include <public/tier0/recipientfilter.h>
 #include <profiler/profiler.h>
@@ -105,7 +106,7 @@ CServerSideClientBase* GetServerSideClient(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto gameserver = g_pGameNetworkServerService->GetIGameServer();
+    auto gameserver = Context::GetContext().GetNetworkServerService()->GetIGameServer();
     return gameserver->m_Clients.Element(playerid);
 }
 
@@ -147,7 +148,7 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
     auto* netmsg = s_pTextMsgNetMsg.load(std::memory_order_acquire);
     if (!netmsg) [[unlikely]]
     {
-        netmsg = g_pGameNetworkMessages->FindNetworkMessageById(UM_TextMsg);
+        netmsg = Context::GetContext().GetNetworkMessages()->FindNetworkMessageById(UM_TextMsg);
         if (!netmsg)
             return;
         s_pTextMsgNetMsg.store(netmsg, std::memory_order_release);
@@ -161,7 +162,7 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
 
         {
             ScopedBypassPostEventAbstractHook bypass;
-            g_pGameEventSystem->PostEventAbstract(-1, false, filter, netmsg, pmsg, 0);
+            Context::GetContext().GetGameEventSystem()->PostEventAbstract(-1, false, filter, netmsg, pmsg, 0);
         }
         delete pmsg;
     }
@@ -437,7 +438,7 @@ std::string CPlayer::GetIPAddress()
     if (m_iPlayerId < 0 || m_iPlayerId >= MAX_PLAYERS)
         return "";
 
-    auto pNetChan = g_pGameEngine->GetPlayerNetInfo(m_iPlayerId);
+    auto pNetChan = Context::GetContext().GetGameEngine()->GetPlayerNetInfo(m_iPlayerId);
     if (!pNetChan)
         return "";
 
@@ -448,7 +449,7 @@ void CPlayer::Kick(const std::string& sReason, int uReason)
 {
     PROFILE_FUNCTION();
 
-    g_pGameEngine->KickClient(m_iPlayerId, sReason.c_str(), (ENetworkDisconnectionReason)uReason);
+    Context::GetContext().GetGameEngine()->KickClient(m_iPlayerId, sReason.c_str(), (ENetworkDisconnectionReason)uReason);
 }
 
 void CPlayer::UpdateCenterMessage()
@@ -659,7 +660,7 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
     auto* msg = s_pLegacyGameEventNetMsg.load(std::memory_order_acquire);
     if (!msg) [[unlikely]]
     {
-        msg = g_pGameNetworkMessages->FindNetworkMessageById(GE_Source1LegacyGameEvent);
+        msg = Context::GetContext().GetNetworkMessages()->FindNetworkMessageById(GE_Source1LegacyGameEvent);
         if (!msg)
             return;
         s_pLegacyGameEventNetMsg.store(msg, std::memory_order_release);
@@ -690,7 +691,7 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
     {
         ScopedBypassPostEventAbstractHook bypass;
         g_GameEventManager.GetGameEventManager()->SerializeEvent(event, data);
-        g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
+        Context::GetContext().GetGameEventSystem()->PostEventAbstract(-1, false, &filter, msg, data, 0);
     }
 
     if (acquiredReusable)

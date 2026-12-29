@@ -19,8 +19,8 @@
 #include "memory_impl_00001.h"
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
-#include <core/entrypoint.h>
 #include <limits>
 
 namespace
@@ -232,7 +232,7 @@ sw_status resolve_signature(
     if (!self || !library || !pattern || !address_out)
         return SW_E_INVALID_ARG;
 
-    auto err = g_pS2BinLib->PatternScan(library, pattern, address_out);
+    auto err = Context::GetContext().GetS2BinLib()->PatternScan(library, pattern, address_out);
     if (err)
         return SW_E_FAILED;
     if (!*address_out)
@@ -253,7 +253,7 @@ sw_status find_vtable(
     if (!self || !library || !vtable || !address_out)
         return SW_E_INVALID_ARG;
 
-    auto err = g_pS2BinLib->FindVtable(library, vtable, address_out);
+    auto err = Context::GetContext().GetS2BinLib()->FindVtable(library, vtable, address_out);
 
     if (err)
         return SW_E_FAILED;
@@ -274,7 +274,7 @@ sw_status get_valve_interface(
     if (!self || !interface_name || !interface_out)
         return SW_E_INVALID_ARG;
 
-    *interface_out = g_SwiftlyCore.GetInterface(interface_name);
+    *interface_out = Context::GetContext().GetInterface(interface_name);
     if (!*interface_out)
         return SW_E_FAILED;
 

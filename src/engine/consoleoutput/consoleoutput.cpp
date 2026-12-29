@@ -19,9 +19,9 @@
 #include "consoleoutput.h"
 #include <memory/hooks/function.h>
 
-#include <core/entrypoint.h>
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <pcre2.h>
 #include <format>
@@ -234,7 +234,7 @@ void CConsoleOutput::ReloadFilterConfiguration()
 {
     PROFILE_FUNCTION();
 
-    json filters = parseJsonc(Filesystem::GetFilesystem().Read(g_SwiftlyCore.GetCorePath() / "configs" / "confilter.jsonc"));
+    json filters = parseJsonc(Filesystem::GetFilesystem().Read(Context::GetContext().GetCorePath() / "configs" / "confilter.jsonc"));
 
     std::map<uint64_t, std::unique_ptr<ConsoleFilter>> compiled;
     uint64_t nextId = m_NextFilterId;

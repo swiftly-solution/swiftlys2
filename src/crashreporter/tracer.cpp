@@ -18,13 +18,11 @@
 
 #include "tracer.h"
 
-#include <core/interfaces/interfaces.h>
+#include <api/tracer/tracer.h>
 #include <environment/environment.h>
 #include <filesystem/filesystem.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
-
-#include <core/managed/host/strconv.h>
 
 void InitializeTraceAPI(const std::filesystem::path& corePath)
 {

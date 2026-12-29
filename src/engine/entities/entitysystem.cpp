@@ -28,6 +28,7 @@
 #include "listener.h"
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
 #include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
@@ -57,8 +58,8 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
 
     PROFILE_FUNCTION();
 
-    auto* currentEntitySystem = g_pGameResources
-        ? reinterpret_cast<CGameEntitySystem*>(g_pGameResources->m_pEntityResourceManifestHandler)
+    auto* currentEntitySystem = Context::GetContext().GetGameResources()
+        ? reinterpret_cast<CGameEntitySystem*>(Context::GetContext().GetGameResources()->m_pEntityResourceManifestHandler)
         : nullptr;
 
     if (currentEntitySystem && currentEntitySystem != g_pGameEntitySystem)

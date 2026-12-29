@@ -20,6 +20,7 @@
 #include "internal.h"
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
@@ -114,7 +115,7 @@ static void* SearchFunction(const std::string& key, const std::string& library, 
         const auto& searches = reader.Read(value);
 
         void* address = nullptr;
-        if (g_pS2BinLib->FindFuncBySearch(library.c_str(), searches.data(), searches.size(), &address) == -5)
+        if (Context::GetContext().GetS2BinLib()->FindFuncBySearch(library.c_str(), searches.data(), searches.size(), &address) == -5)
             LoggingSystem::GetLoggingSystem().Error("GameData", std::format("The search of signature '{}' matches several functions.\n", key));
         return address;
     }
@@ -141,7 +142,7 @@ void GameDataSignatures::Load(const std::string& game)
         const std::string signature = WIN_LINUX(win, lin).value_or("");
 
         void* address = nullptr;
-        if (signature.starts_with('@') && !signature.contains(' ')) g_pS2BinLib->FindSymbol(lib->c_str(), signature.c_str() + 1, &address);
+        if (signature.starts_with('@') && !signature.contains(' ')) Context::GetContext().GetS2BinLib()->FindSymbol(lib->c_str(), signature.c_str() + 1, &address);
         else if (!signature.empty()) address = FindSignature(*lib, signature);
 
         if (!address && hasSearch) {

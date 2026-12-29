@@ -20,10 +20,11 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
+#include <crashreporter/crashreporter.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
 #include <utils/bitvec.h>
 
-#include <core/entrypoint.h>
 #include <engine/coreevents/coreevents.h>
 #include <engine/entities/listener.h>
 #include <extension/impl/event/event_manager.h>
@@ -101,7 +102,7 @@ void CPlayerManager::CleanupStaleFakePlayers()
 {
     PROFILE_FUNCTION();
 
-    if (!g_pGameEngine)
+    if (!Context::GetContext().GetGameEngine())
         return;
 
     uint64_t mask = m_activeMask.load(std::memory_order_acquire);
@@ -114,7 +115,7 @@ void CPlayerManager::CleanupStaleFakePlayers()
         if (!player.IsConnected() || !player.IsFakeClient())
             continue;
 
-        const auto uid = g_pGameEngine->GetPlayerUserId(CPlayerSlot(slot));
+        const auto uid = Context::GetContext().GetGameEngine()->GetPlayerUserId(CPlayerSlot(slot));
         if (uid != CPlayerUserId(-1))
             continue;
 
@@ -157,7 +158,7 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
     }
 
     const int playerid = slot.Get();
-    if (g_pGameEngine->IsClientFullyAuthenticated(slot))
+    if (Context::GetContext().GetGameEngine()->IsClientFullyAuthenticated(slot))
     {
         NotifyPlayerSteamAuth(playerid, xuid, true, 0);
     }
@@ -260,7 +261,7 @@ void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last)
         }
     }
 
-    g_CrashReporter.OnTick();
+    CrashReporter::GetCrashReporter().OnTick();
 }
 
 static bool EvaluateClientConnect(int playerid, uint64_t xuid, const char* pszName, const char* pszNetworkID)
@@ -342,7 +343,7 @@ void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, u
         }
     }
 
-    if (g_pGameEngine->IsClientFullyAuthenticated(slot))
+    if (Context::GetContext().GetGameEngine()->IsClientFullyAuthenticated(slot))
     {
         NotifyPlayerSteamAuth(playerid, xuid, true, 0);
     }
@@ -440,7 +441,7 @@ CPlayer* CPlayerManager::RegisterPlayer(int playerid)
 {
     PROFILE_FUNCTION();
 
-    if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients() || playerid >= MAX_PLAYERS)
+    if (playerid < 0 || playerid >= Context::GetContext().GetMaxGameClients() || playerid >= MAX_PLAYERS)
         return nullptr;
 
     auto& slot = m_players[playerid];
@@ -457,7 +458,7 @@ void CPlayerManager::UnregisterPlayer(int playerid)
 {
     PROFILE_FUNCTION();
 
-    if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients() || playerid >= MAX_PLAYERS)
+    if (playerid < 0 || playerid >= Context::GetContext().GetMaxGameClients() || playerid >= MAX_PLAYERS)
         return;
 
     m_activeMask.fetch_and(~(1ULL << playerid), std::memory_order_release);
@@ -476,7 +477,7 @@ int CPlayerManager::GetPlayerCount()
     int count = 0;
 
     for (int i = 0; i < GetPlayerCap(); i++)
-        if (g_pGameEngine->GetClientSteamID(i))
+        if (Context::GetContext().GetGameEngine()->GetClientSteamID(i))
             ++count;
 
     return count;
@@ -486,7 +487,7 @@ int CPlayerManager::GetPlayerCap()
 {
     PROFILE_FUNCTION();
 
-    return g_SwiftlyCore.GetMaxGameClients();
+    return Context::GetContext().GetMaxGameClients();
 }
 
 void CPlayerManager::SendMsg(MessageType type, const std::string& message, int duration)

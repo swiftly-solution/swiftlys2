@@ -22,6 +22,8 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
+#include <configuration/configuration.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <profiler/profiler.h>
 
@@ -76,8 +78,8 @@ void CServerCommands::LoadPrefixes()
     if (m_prefixesLoaded) return;
     m_prefixesLoaded = true;
 
-    m_commandPrefixes = ParsePrefixes(std::get<std::string>(g_Configuration.GetValue("core.CommandPrefixes")));
-    m_silentCommandPrefixes = ParsePrefixes(std::get<std::string>(g_Configuration.GetValue("core.CommandSilentPrefixes")));
+    m_commandPrefixes = ParsePrefixes(Configuration::GetConfiguration().GetValueOr<std::string>("core.CommandPrefixes", "!"));
+    m_silentCommandPrefixes = ParsePrefixes(Configuration::GetConfiguration().GetValueOr<std::string>("core.CommandSilentPrefixes", "/"));
 }
 
 bool CServerCommands::ResolveCommandName(std::string& commandName)
@@ -223,7 +225,7 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
         m_commandNames.emplace(commandId, commandName);
     }
 
-    ConCommandRef existing = g_pGameCvar ? g_pGameCvar->FindConCommand(commandName.c_str(), true) : ConCommandRef();
+    ConCommandRef existing = Context::GetContext().GetCvar() ? Context::GetContext().GetCvar()->FindConCommand(commandName.c_str(), true) : ConCommandRef();
     if (existing.IsValidRef() && !existing.IsFlagSet(CVarFlags::LINKED_CONCOMMAND))
     {
         std::lock_guard lock(m_mtxCommands);

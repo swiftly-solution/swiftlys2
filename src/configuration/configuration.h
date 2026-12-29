@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_server_configuration_h
-#define src_server_configuration_h
+#ifndef _src_configuration_configuration_h
+#define _src_configuration_configuration_h
 
 #include <atomic>
 #include <map>
@@ -48,6 +48,8 @@ struct ValueStruct
 class Configuration
 {
 public:
+    static Configuration& GetConfiguration();
+
     void InitializeExamples();
 
     bool Load();
@@ -56,12 +58,6 @@ public:
         return m_bLoaded;
     }
 
-    std::map<std::string, ValueType>& GetConfiguration()
-    {
-        return m_mConfiguration;
-    }
-
-    ValueType& GetValue(const std::string& key);
     void SetValue(const std::string& key, ValueType value);
     bool HasKey(const std::string& key);
 

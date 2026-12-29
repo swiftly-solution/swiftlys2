@@ -16,19 +16,32 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_monitor_crashreporter_crashreporter_h
-#define src_monitor_crashreporter_crashreporter_h
+#ifndef _src_crashreporter_crashreporter_h
+#define _src_crashreporter_crashreporter_h
 
 #include <string>
 
 class CrashReporter
 {
 public:
+    static CrashReporter& GetCrashReporter();
+
     void Init();
     void Shutdown();
 
     void ReportPreventionIncident(std::string category, std::string reason);
     void OnTick();
+
+    // Run from inside the crash handler, so logs reach disk before the process dies
+    void SetCrashFlushCallback(void (*callback)()) { m_pFlushCallback = callback; }
+    void RunCrashFlushCallback() const
+    {
+        if (m_pFlushCallback)
+            m_pFlushCallback();
+    }
+
+private:
+    void (*m_pFlushCallback)() = nullptr;
 };
 
 #endif

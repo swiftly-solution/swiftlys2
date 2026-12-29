@@ -17,6 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
@@ -165,7 +166,7 @@ void Bridge_Player_ExecuteCommand(int playerid, const char* command)
     }
     else
     {
-        g_pGameEngine->ClientCommand(playerid, "%s", command);
+        Context::GetContext().GetGameEngine()->ClientCommand(playerid, "%s", command);
     }
 }
 
@@ -173,7 +174,7 @@ int Bridge_Player_GetUserID(int playerid)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameEngine->GetPlayerUserId(CPlayerSlot(playerid)).Get();
+    return Context::GetContext().GetGameEngine()->GetPlayerUserId(CPlayerSlot(playerid)).Get();
 }
 
 char* Bridge_Player_GetClientConvarValue(int* size, int playerid, const char* convarName)
@@ -184,7 +185,7 @@ char* Bridge_Player_GetClientConvarValue(int* size, int playerid, const char* co
     if (!player)
         return Bridge_CopyString("", size);
 
-    auto value = g_pGameEngine->GetClientConVarValue(CPlayerSlot(playerid), convarName);
+    auto value = Context::GetContext().GetGameEngine()->GetClientConVarValue(CPlayerSlot(playerid), convarName);
     return Bridge_CopyString(value, size);
 }
 

@@ -18,8 +18,8 @@
 
 #include "filesystem.h"
 
-#include <core/entrypoint.h>
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <filesystem/filesystem.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
@@ -62,17 +62,17 @@ void FileSystemFix::Start()
 
     const auto& filesystem = Filesystem::GetFilesystem();
     const std::string gamefolder_path = Filesystem::ToUtf8(filesystem.GetBasePath());
-    const std::string swiftly_path = Filesystem::ToUtf8(filesystem.GetAbsolutePath(g_SwiftlyCore.GetCorePath()));
+    const std::string swiftly_path = Filesystem::ToUtf8(filesystem.GetAbsolutePath(Context::GetContext().GetCorePath()));
     const std::string default_swiftly_path = Filesystem::ToUtf8(filesystem.GetAbsolutePath("addons/swiftlys2/"));
 
     // Remove both the active -sw_path core directory and any loader addon directory mounted ahead of
     // gamefolder_path in gameinfo.gi (e.g. default addons/swiftlys2 or a custom loader folder when
     // multi-instance servers share one gameinfo.gi and override -sw_path).
-    g_pGameFileSystem->RemoveSearchPath(swiftly_path.c_str(), "GAME");
-    g_pGameFileSystem->RemoveSearchPath(default_swiftly_path.c_str(), "GAME");
+    Context::GetContext().GetFileSystem()->RemoveSearchPath(swiftly_path.c_str(), "GAME");
+    Context::GetContext().GetFileSystem()->RemoveSearchPath(default_swiftly_path.c_str(), "GAME");
 
     CBufferStringGrowable<MAX_PATH> searchPathBuf;
-    if (g_pGameFileSystem->GetSearchPath("GAME", GET_SEARCH_PATH_NO_PACK_FILES, searchPathBuf, 32))
+    if (Context::GetContext().GetFileSystem()->GetSearchPath("GAME", GET_SEARCH_PATH_NO_PACK_FILES, searchPathBuf, 32))
     {
         const std::string gameFolderKey = NormalizePathKey(gamefolder_path);
         const std::string addonsPrefix = gameFolderKey + "/addons";
@@ -92,10 +92,10 @@ void FileSystemFix::Start()
         for (int i = 0; i < gameFolderIndex; ++i)
         {
             if (!entries[i].empty() && IsLoaderAddonDirectory(entries[i], addonsPrefix))
-                g_pGameFileSystem->RemoveSearchPath(entries[i].c_str(), "GAME");
+                Context::GetContext().GetFileSystem()->RemoveSearchPath(entries[i].c_str(), "GAME");
         }
     }
 
-    g_pGameFileSystem->RemoveSearchPaths("DEFAULT_WRITE_PATH");
-    g_pGameFileSystem->AddSearchPath(gamefolder_path.c_str(), "DEFAULT_WRITE_PATH", PATH_ADD_TO_TAIL, SEARCH_PATH_PRIORITY_DEFAULT);
+    Context::GetContext().GetFileSystem()->RemoveSearchPaths("DEFAULT_WRITE_PATH");
+    Context::GetContext().GetFileSystem()->AddSearchPath(gamefolder_path.c_str(), "DEFAULT_WRITE_PATH", PATH_ADD_TO_TAIL, SEARCH_PATH_PRIORITY_DEFAULT);
 }

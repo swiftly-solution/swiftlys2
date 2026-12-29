@@ -21,6 +21,7 @@
 #include <hasher/fnv1a.h>
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
 
 #include <cstring>
@@ -89,7 +90,7 @@ void CSDKSchema::ReadClasses(CSchemaType_DeclaredClass* declClass)
     const SchemaField classDefaults{
         .m_nChainerOffset = FindChainerOffset(classInfo),
         .m_bIsStruct = IsStandardLayoutClass(classInfo),
-        .m_bHasVtable = g_pS2BinLib->FindVtable("server", classInfo->m_pName, &classVtable) == 0,
+        .m_bHasVtable = Context::GetContext().GetS2BinLib()->FindVtable("server", classInfo->m_pName, &classVtable) == 0,
     };
 
     char networkVarBuf[256] = "NetworkVar_";
@@ -118,8 +119,8 @@ void CSDKSchema::ReadClasses(CSchemaType_DeclaredClass* declClass)
             networkVarCStr = networkVarOverflow.c_str();
         }
 
-        if (g_pS2BinLib->FindVtableNested2("server", classInfo->m_pName, networkVarCStr, &vtable) == 0 &&
-            g_pS2BinLib->FindNetworkvarVtableStatechanged(reinterpret_cast<uint64_t>(vtable), &index) == 0)
+        if (Context::GetContext().GetS2BinLib()->FindVtableNested2("server", classInfo->m_pName, networkVarCStr, &vtable) == 0 &&
+            Context::GetContext().GetS2BinLib()->FindNetworkvarVtableStatechanged(reinterpret_cast<uint64_t>(vtable), &index) == 0)
         {
             info.m_nStateChangedOffset = static_cast<int32_t>(index);
             InsertVtableOffset(vtable, info.m_nStateChangedOffset);

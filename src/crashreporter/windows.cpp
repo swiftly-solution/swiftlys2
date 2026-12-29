@@ -16,19 +16,15 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef _WIN32
+#include "api/tracer/tracer.h"
+#ifdef _WIN32
 
-#include "internal.h"
-#include "tracer.h"
-#ifdef PAGE_SIZE
-#undef PAGE_SIZE
-#endif
-#include <core/entrypoint.h>
-
-#include <core/interfaces/interfaces.h>
 #include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
 #include <profiler/profiler.h>
+
+#include "internal.h"
+
 #include <format>
 
 #include <common/path_helper.h>
@@ -42,99 +38,94 @@
 #include <processor/simple_symbol_supplier.h>
 #include <processor/stackwalk_common.h>
 
-
 extern std::filesystem::path g_dumpPath;
 extern std::filesystem::path g_relativeDumpPath;
 extern bool g_dumpWritten;
-bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, void* context, bool succeeded);
 
-void (*SignalHandler)(int, siginfo_t*, void*);
-const int kExceptionSignals[] = {SIGSEGV, SIGABRT, SIGFPE, SIGILL, SIGBUS};
-const int kNumHandledSignals = std::size(kExceptionSignals);
+bool windowsDumpCallback(const wchar_t* dumpPath, const wchar_t* minidump_id, void* context, EXCEPTION_POINTERS* exinfo, MDRawAssertionInfo* assertion, bool succeeded);
+void* vectoredHandler = NULL;
+LONG CALLBACK BreakpadVectoredHandler(_In_ PEXCEPTION_POINTERS ExceptionInfo);
 
-static void CrashSignalHandler(int sig, siginfo_t* info, void* uctx)
+void InitCrashReporterWindows()
 {
     PROFILE_FUNCTION();
 
-    if (exceptionHandler)
-        exceptionHandler->HandleSignal(sig, info, uctx);
-    _exit(1);
+    MINIDUMP_TYPE mdmpType = static_cast<MINIDUMP_TYPE>(MiniDumpWithUnloadedModules | MiniDumpWithFullMemoryInfo);
+
+    exceptionHandler = new google_breakpad::ExceptionHandler(g_dumpPath.native(), NULL, windowsDumpCallback, NULL, google_breakpad::ExceptionHandler::HANDLER_ALL, mdmpType, static_cast<const wchar_t*>(NULL), NULL);
+
+    vectoredHandler = AddVectoredExceptionHandler(1, BreakpadVectoredHandler);
 }
 
-void InitCrashReporterLinux()
+void ShutdownCrashReporterWindows()
 {
     PROFILE_FUNCTION();
 
-    google_breakpad::MinidumpDescriptor descriptor(Filesystem::ToUtf8(g_dumpPath));
-
-    exceptionHandler = new google_breakpad::ExceptionHandler(descriptor, NULL, linuxDumpCallback, NULL, true, -1);
-
-    struct sigaction sa;
-    memset(&sa, 0, sizeof(sa));
-    sa.sa_sigaction = CrashSignalHandler;
-    sa.sa_flags = SA_SIGINFO | SA_ONSTACK;
-    sigemptyset(&sa.sa_mask);
-
-    for (int i = 0; i < kNumHandledSignals; ++i)
+    if (vectoredHandler)
     {
-        sigaction(kExceptionSignals[i], &sa, nullptr);
+        RemoveVectoredExceptionHandler(vectoredHandler);
+        vectoredHandler = nullptr;
     }
 }
 
-void CrashReporterOnTickLinux()
+LONG CALLBACK BreakpadVectoredHandler(_In_ PEXCEPTION_POINTERS ExceptionInfo)
 {
     PROFILE_FUNCTION();
 
-    static uint32_t s_TickCounter = 0;
-    if ((s_TickCounter++ & 63u) != 0) [[likely]]
-        return;
-
-    bool signalChanged = false;
-    struct sigaction oact;
-
-    for (int i = 0; i < kNumHandledSignals; ++i)
+    switch (ExceptionInfo->ExceptionRecord->ExceptionCode)
     {
-        sigaction(kExceptionSignals[i], NULL, &oact);
-
-        if (oact.sa_sigaction != CrashSignalHandler)
-        {
-            signalChanged = true;
-            break;
-        }
+    case EXCEPTION_ACCESS_VIOLATION:
+        // Internal Windows exceptions (e.g. stack probing, module loading) use 0xc0000005
+        // with fewer than 2 parameters — not real crashes, pass them through.
+        if (ExceptionInfo->ExceptionRecord->NumberParameters < 2)
+            return EXCEPTION_CONTINUE_SEARCH;
+        break;
+    case EXCEPTION_INVALID_HANDLE:
+    case EXCEPTION_ARRAY_BOUNDS_EXCEEDED:
+    case EXCEPTION_DATATYPE_MISALIGNMENT:
+    case EXCEPTION_ILLEGAL_INSTRUCTION:
+    case EXCEPTION_INT_DIVIDE_BY_ZERO:
+    case EXCEPTION_STACK_OVERFLOW:
+    case 0xC0000409: // STATUS_STACK_BUFFER_OVERRUN
+    case 0xC0000374: // STATUS_HEAP_CORRUPTION
+        break;
+    case 0: // Valve use this for Sys_Error.
+        if ((ExceptionInfo->ExceptionRecord->ExceptionFlags & EXCEPTION_NONCONTINUABLE) == 0)
+            return EXCEPTION_CONTINUE_SEARCH;
+        break;
+    default:
+        return EXCEPTION_CONTINUE_SEARCH;
     }
 
-    if (!signalChanged)
-        return;
+    if (exceptionHandler->WriteMinidumpForException(ExceptionInfo))
+    {
+        delete exceptionHandler;
 
-    struct sigaction act;
-    memset(&act, 0, sizeof(act));
-    sigemptyset(&act.sa_mask);
+        ExceptionInfo->ExceptionRecord->ExceptionCode = EXCEPTION_BREAKPOINT;
 
-    for (int i = 0; i < kNumHandledSignals; ++i)
-        sigaddset(&act.sa_mask, kExceptionSignals[i]);
-
-    act.sa_sigaction = CrashSignalHandler;
-    act.sa_flags = SA_ONSTACK | SA_SIGINFO;
-
-    for (int i = 0; i < kNumHandledSignals; ++i)
-        sigaction(kExceptionSignals[i], &act, NULL);
+        return EXCEPTION_EXECUTE_HANDLER;
+    }
+    else
+    {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
 }
 
-bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, void* context, bool succeeded)
+static bool windowsDumpCallback(const wchar_t* dumpPath, const wchar_t* minidump_id, void* context, EXCEPTION_POINTERS* exinfo, MDRawAssertionInfo* assertion, bool succeeded)
 {
     PROFILE_FUNCTION();
 
-    std::string mdmpPath = descriptor.path();
+    CrashReporter::GetCrashReporter().RunCrashFlushCallback();
 
     std::map<uint32_t, std::vector<Event>> managedSnapshot;
     if (Profiler::GetTracer())
         managedSnapshot = Profiler::GetTracer()->TakeCrashSnapshot();
 
+    const std::string mdmpPath = Filesystem::ToUtf8((std::filesystem::path(dumpPath) / minidump_id).replace_extension(".dmp"));
+
     if (!succeeded)
     {
         LoggingSystem::GetLoggingSystem().Error("Crash Reporter", std::format("Failed to write minidump to '{}'\n", mdmpPath));
-        ConsoleLogger_FlushForCrash();
-        _exit(1);
         return succeeded;
     }
 
@@ -145,6 +136,7 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
     google_breakpad::BasicSourceLineResolver resolver;
     google_breakpad::MinidumpProcessor minidump_processor(&symbolSupplier, &resolver);
 
+#undef max
     google_breakpad::MinidumpThreadList::set_max_threads(std::numeric_limits<uint32_t>::max());
     google_breakpad::MinidumpMemoryList::set_max_regions(std::numeric_limits<uint32_t>::max());
 
@@ -152,8 +144,6 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
     if (!mdmp.Read())
     {
         LoggingSystem::GetLoggingSystem().Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpPath));
-        ConsoleLogger_FlushForCrash();
-        _exit(1);
         return succeeded;
     }
     else
@@ -170,8 +160,6 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
         }
     }
 
-    ConsoleLogger_FlushForCrash();
-    _exit(1);
     return succeeded;
 }
 
@@ -185,6 +173,7 @@ void ParseAndWriteCrashInfo(const std::filesystem::path& mdmpAbsPath, const std:
     google_breakpad::BasicSourceLineResolver resolver;
     google_breakpad::MinidumpProcessor minidump_processor(&symbolSupplier, &resolver);
 
+#undef max
     google_breakpad::MinidumpThreadList::set_max_threads(std::numeric_limits<uint32_t>::max());
     google_breakpad::MinidumpMemoryList::set_max_regions(std::numeric_limits<uint32_t>::max());
 

@@ -27,6 +27,7 @@
 #include <vector>
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <public/networksystem/networkvar.h>
 #include <profiler/profiler.h>
@@ -73,9 +74,9 @@ void CSDKSchema::Load()
     m_vtableOffsets.clear();
     m_networkVarCount = 0;
 
-    std::vector<ISchemaSystemTypeScope*> scopes{g_pGameSchemaSystem->GlobalTypeScope()};
-    for (int i = 0; i < g_pGameSchemaSystem->m_TypeScopes.GetNumStrings(); i++)
-        scopes.push_back(g_pGameSchemaSystem->m_TypeScopes[i]);
+    std::vector<ISchemaSystemTypeScope*> scopes{Context::GetContext().GetSchemaSystem()->GlobalTypeScope()};
+    for (int i = 0; i < Context::GetContext().GetSchemaSystem()->m_TypeScopes.GetNumStrings(); i++)
+        scopes.push_back(Context::GetContext().GetSchemaSystem()->m_TypeScopes[i]);
 
     size_t classCount = 0, fieldCount = 0;
     for (auto scope : scopes)
@@ -105,7 +106,7 @@ void CSDKSchema::Load()
     LoggingSystem::GetLoggingSystem().Info("SDK", std::format("Finished loading {} SDK classes ({} fields).\n", classCount, m_fields.size()));
     LoggingSystem::GetLoggingSystem().Info("SDK", std::format("Loaded {} network var fields.\n", m_networkVarCount));
 
-    g_pGameSchemaSystem->PrintSchemaStats("");
+    Context::GetContext().GetSchemaSystem()->PrintSchemaStats("");
 }
 
 void CSDKSchema::SetStateChanged(void* pEntity, uint64_t uHash)

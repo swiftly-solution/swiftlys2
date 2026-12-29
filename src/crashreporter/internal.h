@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_monitor_crashreporter_internal_h
-#define src_monitor_crashreporter_internal_h
+#ifndef _src_crashreporter_internal_h
+#define _src_crashreporter_internal_h
 
 #include "config.h"
 #include "crashreporter.h"
@@ -50,8 +50,6 @@ extern void CrashReporterOnTickLinux();
 
 std::string FormatProcessState(const google_breakpad::ProcessState& process_state, google_breakpad::SourceLineResolverInterface* resolver, std::map<uint32_t, std::vector<Event>>& managedFrames);
 void ParseAndWriteCrashInfo(const std::filesystem::path& mdmpAbsPath, const std::filesystem::path& crashInfoRelPath);
-
-extern void ConsoleLogger_FlushForCrash();
 
 extern google_breakpad::ExceptionHandler* exceptionHandler;
 

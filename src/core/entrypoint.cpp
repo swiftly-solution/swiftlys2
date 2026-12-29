@@ -18,10 +18,13 @@
 
 #include "entrypoint.h"
 #include "console/colors.h"
-#include "managed/host/dynlib.h"
+#include <platform/dynlib.h>
 #include "managed/host/strconv.h"
 
+#include <context/context.h>
 #include <core/interfaces/interfaces.h>
+#include <crashreporter/crashreporter.h>
+#include <configuration/configuration.h>
 #include <extension/host.h>
 #include <filesystem/filesystem.h>
 #include <memory/hooks/manager.h>
@@ -42,7 +45,7 @@
 #include <monitor/consolelogger/consolelogger.h>
 #include <loggingsystem/loggingsystem.h>
 
-#include <monitor/crashreporter/tracer.h>
+#include <crashreporter/tracer.h>
 #include <public/engine2/igameeventsystem.h>
 #include <public/engine2/ivengineserver2.h>
 #include <public/tier0/convar.h>
@@ -61,47 +64,31 @@ SwiftlyCore g_SwiftlyCore;
 GlobalState g_GlobalState{};
 std::thread::id g_mainThreadId;
 
-static CreateIFaceFn g_pServerFactory = nullptr;
-static CreateIFaceFn g_pEngineFactory = nullptr;
-
-bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFaceFn engineFactory)
+bool SwiftlyCore::Load(BridgeKind_t kind)
 {
     PROFILE_FUNCTION();
 
-    g_pServerFactory = serverFactory;
-    g_pEngineFactory = engineFactory;
+    auto& context = Context::GetContext();
     g_mainThreadId = std::this_thread::get_id();
     m_iKind = kind;
 
     SetupConsoleColors();
 
-    const char* rawCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), nullptr);
-    m_sCorePath = Filesystem::ToDirectoryPath((rawCorePath && *rawCorePath) ? rawCorePath : "addons/swiftlys2");
-
     const char* customLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), nullptr);
-    m_sLogPath = (customLogPath && *customLogPath) ? Filesystem::ToDirectoryPath(customLogPath) : m_sCorePath / "logs" / "";
+    m_sLogPath = (customLogPath && *customLogPath) ? Filesystem::ToDirectoryPath(customLogPath) : context.GetCorePath() / "logs" / "";
 
-    g_CrashReporter.Init();
+    CrashReporter::GetCrashReporter().Init();
 
-    g_pGameFileSystem = GetInterfaceAs<IFileSystem>(FILESYSTEM_INTERFACE_VERSION);
-    g_pGameEngine = GetInterfaceAs<IVEngineServer2>(INTERFACEVERSION_VENGINESERVER);
-    g_pGameEventSystem = GetInterfaceAs<IGameEventSystem>(GAMEEVENTSYSTEM_INTERFACE_VERSION);
-    g_pGameNetworkMessages = GetInterfaceAs<INetworkMessages>(NETWORKMESSAGES_INTERFACE_VERSION);
-    g_pGameNetworkSystem = GetInterfaceAs<INetworkSystem>(NETWORKSYSTEM_INTERFACE_VERSION);
-    g_pGameNetworkServerService = GetInterfaceAs<INetworkServerService>(NETWORKSERVERSERVICE_INTERFACE_VERSION);
-    g_pGameCvar = GetInterfaceAs<ICvar>(CVAR_INTERFACE_VERSION);
-    g_pGameSchemaSystem = GetInterfaceAs<CSchemaSystem>(SCHEMASYSTEM_INTERFACE_VERSION);
-    g_pGameNetworkStringTableContainer = GetInterfaceAs<INetworkStringTableContainer>(SOURCE2ENGINETOSERVERSTRINGTABLE_INTERFACE_VERSION);
-    g_pGameResources = GetInterfaceAs<CGameResourceService>(GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
+    context.LoadInterfaces();
 
 #ifdef _WIN32
     const auto libServerPath = Filesystem::GetFilesystem().GetAbsolutePath("bin/win64/server.dll");
     const auto libEnginePath = (Filesystem::FromUtf8(Plat_GetGameDirectory()) / "bin" / "win64" / "engine2.dll").make_preferred();
-    g_pS2BinLib->SetModuleBaseFromPointer("server", load_library(libServerPath.c_str()));
-    g_pS2BinLib->SetModuleBaseFromPointer("engine2", load_library(libEnginePath.c_str()));
+    context.GetS2BinLib()->SetModuleBaseFromPointer("server", load_library(libServerPath.c_str()));
+    context.GetS2BinLib()->SetModuleBaseFromPointer("engine2", load_library(libEnginePath.c_str()));
 #endif
 
-    SetGlobalCvarObject(g_pGameCvar);
+    SetGlobalCvarObject(context.GetCvar());
     ConVar_Register(CVarFlags::RELEASE | CVarFlags::SERVER_CAN_EXECUTE | CVarFlags::CLIENT_CAN_EXECUTE | CVarFlags::GAMEDLL, nullptr, nullptr);
 
     const char* logLevel = CommandLine()->ParmValue(CUtlStringToken("-sw_loglevel"));
@@ -110,35 +97,35 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     const char* hideLogInConsole = CommandLine()->ParmValue(CUtlStringToken("-sw_hide_logs_in_console"));
 
-    if (GetCurrentGame() == "unknown")
+    if (context.GetCurrentGame() == "unknown")
     {
-        if (g_pGameEngine)
-            LoggingSystem::GetLoggingSystem().Error("Entrypoint", std::format("Unknown game detected. App ID: {}", g_pGameEngine->GetAppID()));
+        if (context.GetGameEngine())
+            LoggingSystem::GetLoggingSystem().Error("Entrypoint", std::format("Unknown game detected. App ID: {}", context.GetGameEngine()->GetAppID()));
         else
             LoggingSystem::GetLoggingSystem().Error("Entrypoint", "Unknown game detected. No engine interface available.");
 
         return false;
     }
 
-    g_Configuration.InitializeExamples();
-    if (!g_Configuration.Load())
+    Configuration::GetConfiguration().InitializeExamples();
+    if (!Configuration::GetConfiguration().Load())
     {
         LoggingSystem::GetLoggingSystem().Error("Entrypoint", "Couldn't load the core configuration.");
         return false;
     }
 
-    const int profilerLevel = g_Configuration.GetValueOr<int>("core.ProfilerLevel", 0);
+    const int profilerLevel = Configuration::GetConfiguration().GetValueOr<int>("core.ProfilerLevel", 0);
     if (profilerLevel >= 0)
-        InitializeTraceAPI(GetCorePath());
+        InitializeTraceAPI(context.GetCorePath());
 
-    g_GameDataManager.GetOffsets().Load(GetCurrentGame());
-    g_GameDataManager.GetSignatures().Load(GetCurrentGame());
-    g_GameDataManager.GetPatches().Load(GetCurrentGame());
+    g_GameDataManager.GetOffsets().Load(context.GetCurrentGame());
+    g_GameDataManager.GetSignatures().Load(context.GetCurrentGame());
+    g_GameDataManager.GetPatches().Load(context.GetCurrentGame());
 
     g_SDKSchema.Load();
 
     std::set<std::string> patches;
-    Strings::ExplodeToSet(g_Configuration.GetValueOr<std::string>("core.PatchesToPerform", ""), " ", patches);
+    Strings::ExplodeToSet(Configuration::GetConfiguration().GetValueOr<std::string>("core.PatchesToPerform", ""), " ", patches);
     for (const auto& patch : patches)
     {
         if (g_GameDataManager.GetPatches().Exists(patch))
@@ -167,7 +154,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_ConsoleOutput.Initialize();
     g_ConsoleLogger.Initialize();
 
-    if (g_Configuration.GetValueOr("core.ConsoleFilter", false))
+    if (Configuration::GetConfiguration().GetValueOr("core.ConsoleFilter", false))
         g_ConsoleOutput.ToggleFilter();
 
     g_ConvarManager.Initialize();
@@ -184,17 +171,17 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     StartFixes();
 
-    const auto coreRoot = Filesystem::GetFilesystem().GetAbsolutePath(m_sCorePath);
+    const auto coreRoot = Filesystem::GetFilesystem().GetAbsolutePath(context.GetCorePath());
     g_ExtensionHost.LoadExtensions(coreRoot);
 
     if (!InitializeHostFXR(coreRoot))
     {
-        g_CrashReporter.ReportPreventionIncident("Managed", std::format("Couldn't initialize the .NET runtime. Make sure you installed `swiftlys2-{}-{}-with-runtimes.zip`.", WIN_LINUX("windows", "linux"), GetVersion()));
+        CrashReporter::GetCrashReporter().ReportPreventionIncident("Managed", std::format("Couldn't initialize the .NET runtime. Make sure you installed `swiftlys2-{}-{}-with-runtimes.zip`.", WIN_LINUX("windows", "linux"), context.GetVersion()));
         return true;
     }
 
-    bool managedLogEnabled = g_Configuration.GetValueOr("core.ConsoleLogger.ManagedEnable", true);
-    int managedLogInterval = g_Configuration.GetValueOr<int>("core.ConsoleLogger.WriteIntervalMs", 2000);
+    bool managedLogEnabled = Configuration::GetConfiguration().GetValueOr("core.ConsoleLogger.ManagedEnable", true);
+    int managedLogInterval = Configuration::GetConfiguration().GetValueOr<int>("core.ConsoleLogger.WriteIntervalMs", 2000);
 
     std::string hide = hideLogInConsole ? hideLogInConsole : "";
     Strings::ToUpper(hide);
@@ -209,27 +196,27 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     static std::string s_pluginLoadOrder;
     static std::string s_serverLanguage;
-    s_pluginLoadOrder = g_Configuration.GetValueOr<std::string>("core.PluginLoadOrder", "");
-    s_serverLanguage = g_Configuration.GetValueOr<std::string>("core.Language", "en");
+    s_pluginLoadOrder = Configuration::GetConfiguration().GetValueOr<std::string>("core.PluginLoadOrder", "");
+    s_serverLanguage = Configuration::GetConfiguration().GetValueOr<std::string>("core.Language", "en");
 
     g_GlobalState.profilerLevel = profilerLevel;
-    g_GlobalState.pluginManualLoadState = g_Configuration.GetValueOr<bool>("core.ManualLoadPlugins", false);
+    g_GlobalState.pluginManualLoadState = Configuration::GetConfiguration().GetValueOr<bool>("core.ManualLoadPlugins", false);
     g_GlobalState.pluginLoadOrder = s_pluginLoadOrder.c_str();
     g_GlobalState.serverLanguage = s_serverLanguage.c_str();
-    std::string game = GetCurrentGame();
+    std::string game = context.GetCurrentGame();
     Strings::ToUpper(game);
-    g_GlobalState.followingServerGuidelines = g_Configuration.GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", game).c_str(), true);
-    g_GlobalState.usePlayerLanguage = g_Configuration.GetValueOr<bool>("core.UsePlayerLanguage", true);
-    g_GlobalState.useAutoHotReload = g_Configuration.GetValueOr<bool>("core.AutoHotReload", true);
-    g_GlobalState.steamAuthMode = g_Configuration.GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
-    g_GlobalState.s2BinLib = g_pS2BinLib;
+    g_GlobalState.followingServerGuidelines = Configuration::GetConfiguration().GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", game).c_str(), true);
+    g_GlobalState.usePlayerLanguage = Configuration::GetConfiguration().GetValueOr<bool>("core.UsePlayerLanguage", true);
+    g_GlobalState.useAutoHotReload = Configuration::GetConfiguration().GetValueOr<bool>("core.AutoHotReload", true);
+    g_GlobalState.steamAuthMode = Configuration::GetConfiguration().GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
+    g_GlobalState.s2BinLib = context.GetS2BinLib();
 
     static std::string s_gameDirectoryPath;
     static std::string s_currentGame;
     static std::string s_nativeVersion;
     s_gameDirectoryPath = Plat_GetGameDirectory();
-    s_currentGame = GetCurrentGame();
-    s_nativeVersion = GetVersion();
+    s_currentGame = context.GetCurrentGame();
+    s_nativeVersion = context.GetVersion();
 
     g_GlobalState.gameDirectoryPath = s_gameDirectoryPath.c_str();
     g_GlobalState.currentGame = s_currentGame.c_str();
@@ -237,7 +224,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     if (!InitializeDotNetAPI(g_ScriptingAPI.GetNativeFunctions(), g_ScriptingAPI.GetNativeFunctionsCount()))
     {
-        g_CrashReporter.ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");
+        CrashReporter::GetCrashReporter().ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");
         return true;
     }
 
@@ -259,61 +246,7 @@ bool SwiftlyCore::Unload()
 
     g_ConsoleLogger.Shutdown();
     g_ConsoleOutput.Shutdown();
-    g_CrashReporter.Shutdown();
+    CrashReporter::GetCrashReporter().Shutdown();
 
     return true;
-}
-
-void* SwiftlyCore::GetInterface(const std::string& interface_name)
-{
-    PROFILE_FUNCTION();
-
-    int returnCode = 0;
-
-    if (void* iface = g_pServerFactory(interface_name.c_str(), &returnCode))
-        return iface;
-
-    return g_pEngineFactory(interface_name.c_str(), &returnCode);
-}
-
-void SwiftlyCore::SendConsoleMessage(const std::string& message)
-{
-    PROFILE_FUNCTION();
-
-    Msg("%s", message.c_str());
-}
-
-std::string SwiftlyCore::GetCurrentGame()
-{
-    PROFILE_FUNCTION();
-
-    return g_sGameFolder == "csgo" ? "cs2" : "unknown";
-}
-
-int SwiftlyCore::GetMaxGameClients()
-{
-    PROFILE_FUNCTION();
-
-    if (m_iMaxClients == -1 && g_sGameFolder == "csgo")
-        m_iMaxClients = 64;
-
-    return m_iMaxClients;
-}
-
-const std::filesystem::path& SwiftlyCore::GetCorePath()
-{
-    PROFILE_FUNCTION();
-
-    return m_sCorePath;
-}
-
-std::string SwiftlyCore::GetVersion()
-{
-    PROFILE_FUNCTION();
-
-#ifndef SWIFTLY_VERSION
-    return "Local";
-#else
-    return SWIFTLY_VERSION;
-#endif
 }

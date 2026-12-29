@@ -17,9 +17,8 @@
  ************************************************************************************************/
 
 #include "internal.h"
-#include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
-#include <core/entrypoint.h>
 #include <format>
 #include <nlohmann/json.hpp>
 
@@ -37,7 +36,7 @@ std::string FormatProcessState(const google_breakpad::ProcessState& process_stat
     nlohmann::json out;
 
     nlohmann::json& native = out["native"];
-    native["version"] = g_SwiftlyCore.GetVersion();
+    native["version"] = Context::GetContext().GetVersion();
 
     nlohmann::json& machine = out["machine"];
 

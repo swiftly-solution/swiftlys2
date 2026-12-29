@@ -27,7 +27,7 @@
 #include <profiler/profiler.h>
 #include <core/interfaces/interfaces.h>
 #include <loggingsystem/loggingsystem.h>
-#include <core/managed/host/dynlib.h>
+#include <platform/dynlib.h>
 #include <filesystem/filesystem.h>
 #include <extension/impl/event/event_manager.h>
 #include "extension.h"

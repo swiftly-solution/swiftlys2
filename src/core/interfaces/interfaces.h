@@ -32,7 +32,6 @@
 #include <memory/gamedata/manager.h>
 #include <memory/hooks/manager.h>
 
-#include <monitor/crashreporter/crashreporter.h>
 
 #include <network/netmessages/netmessages.h>
 #include <scripting/scripting.h>
@@ -41,7 +40,6 @@
 #include <sdk/schema.h>
 
 #include <server/commands/manager.h>
-#include <server/configuration/configuration.h>
 #include <server/players/manager.h>
 
 #include <extension/host.h>
@@ -65,10 +63,8 @@
  */
 
 extern MemoryAllocator g_MemoryAllocator;
-extern CrashReporter g_CrashReporter;
 extern HooksManager g_HooksManager;
 extern GameDataManager g_GameDataManager;
-extern Configuration g_Configuration;
 extern CEntSystem g_EntSystem;
 extern CSDKSchema g_SDKSchema;
 extern CConvarManager g_ConvarManager;
@@ -80,22 +76,6 @@ extern CServerCommands g_ServerCommands;
 extern CNetMessages g_NetMessages;
 extern CConsoleOutput g_ConsoleOutput;
 extern CExtensionHost g_ExtensionHost;
-extern S2BinLib004* g_pS2BinLib;
-extern std::string g_sGameFolder;
 
-/**
- * Game Interfaces
- */
-
-extern IFileSystem* g_pGameFileSystem;
-extern IVEngineServer2* g_pGameEngine;
-extern IGameEventSystem* g_pGameEventSystem;
-extern INetworkMessages* g_pGameNetworkMessages;
-extern INetworkSystem* g_pGameNetworkSystem;
-extern INetworkServerService* g_pGameNetworkServerService;
-extern ICvar* g_pGameCvar;
-extern CSchemaSystem* g_pGameSchemaSystem;
-extern INetworkStringTableContainer* g_pGameNetworkStringTableContainer;
-extern CGameResourceService* g_pGameResources;
 
 #endif

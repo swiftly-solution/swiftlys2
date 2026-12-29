@@ -19,6 +19,7 @@
 #include <memory/hooks/function.h>
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <profiler/profiler.h>
 #include <tools/string.h>
@@ -64,7 +65,7 @@ void __fastcall PreloadDLLHook(HMODULE hModule)
 
 FunctionHook g_PreloadDLLHook(reinterpret_cast<void*>(PreloadDLLHook), []() -> void* {
     void* preloadDLLFunction = nullptr;
-    g_pS2BinLib->FindFuncWithString("engine2", "Could not PreloadLibrary %s - error %d: %s", &preloadDLLFunction);
+    Context::GetContext().GetS2BinLib()->FindFuncWithString("engine2", "Could not PreloadLibrary %s - error %d: %s", &preloadDLLFunction);
     return preloadDLLFunction;
 }, "PreloadDLL");
 #endif

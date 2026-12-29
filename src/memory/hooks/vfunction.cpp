@@ -19,8 +19,8 @@
 #include "vfunction.h"
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
-#include <core/entrypoint.h>
 
 static void* ObjectVtableSlot(void* instance, int index)
 {
@@ -39,7 +39,7 @@ VFunctionHook::VFunctionHook(void* callback, std::string moduleName, std::string
 
     m_fnResolve = [this, callback, moduleName = std::move(moduleName), vtableName = std::move(vtableName), offsetName = std::move(offsetName)] {
         void* vtable = nullptr;
-        g_pS2BinLib->FindVtable(moduleName.c_str(), vtableName.c_str(), &vtable);
+        Context::GetContext().GetS2BinLib()->FindVtable(moduleName.c_str(), vtableName.c_str(), &vtable);
         if (!vtable) return;
 
         SetHookFunction(vtable, g_GameDataManager.GetOffsets().Fetch(offsetName), callback, true);
@@ -53,7 +53,7 @@ VFunctionHook::VFunctionHook(void* callback, std::string interfaceName, std::str
     PROFILE_FUNCTION();
 
     m_fnResolve = [this, callback, interfaceName = std::move(interfaceName), offsetName = std::move(offsetName)] {
-        SetHookFunction(g_SwiftlyCore.GetInterface(interfaceName), g_GameDataManager.GetOffsets().Fetch(offsetName), callback, false);
+        SetHookFunction(Context::GetContext().GetInterface(interfaceName), g_GameDataManager.GetOffsets().Fetch(offsetName), callback, false);
     };
     RegisterManagedHook(this);
 }
@@ -113,7 +113,7 @@ void VFunctionHook::SetHookFunction(void* instance, int index, void* callback, b
     if (!instance) return;
 
     void* trampoline_addr = nullptr;
-    g_pS2BinLib->InstallTrampoline(is_vtable ? VtableSlot(instance, index) : ObjectVtableSlot(instance, index), &trampoline_addr);
+    Context::GetContext().GetS2BinLib()->InstallTrampoline(is_vtable ? VtableSlot(instance, index) : ObjectVtableSlot(instance, index), &trampoline_addr);
     if (!trampoline_addr) return;
 
     m_oHook = safetyhook::create_inline(trampoline_addr, callback, safetyhook::InlineHook::Flags::StartDisabled);

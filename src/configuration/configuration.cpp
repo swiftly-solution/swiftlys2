@@ -18,15 +18,12 @@
 
 #include "configuration.h"
 
-#include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
 #include <profiler/profiler.h>
 #include <tools/string.h>
-
-
-#include <core/entrypoint.h>
 
 #include <format>
 
@@ -160,12 +157,18 @@ struct CoreConfig
     }
 };
 
+Configuration& Configuration::GetConfiguration()
+{
+    static Configuration configuration;
+    return configuration;
+}
+
 void Configuration::InitializeExamples()
 {
     PROFILE_FUNCTION();
 
     auto& filesystem = Filesystem::GetFilesystem();
-    for (const auto& file : filesystem.FetchFileNames(g_SwiftlyCore.GetCorePath() / "configs"))
+    for (const auto& file : filesystem.FetchFileNames(Context::GetContext().GetCorePath() / "configs"))
     {
         std::string name = Filesystem::ToUtf8(file.filename());
         if (!name.ends_with(".example.jsonc"))
@@ -185,8 +188,8 @@ bool Configuration::Load()
     if (m_bLoaded)
         return true;
 
-    const auto path = g_SwiftlyCore.GetCorePath() / "configs" / "core.jsonc";
-    const std::string game = g_SwiftlyCore.GetCurrentGame();
+    const auto path = Context::GetContext().GetCorePath() / "configs" / "core.jsonc";
+    const std::string game = Context::GetContext().GetCurrentGame();
 
     try
     {
@@ -262,17 +265,6 @@ bool Configuration::Load()
 
     m_bLoaded = true;
     return true;
-}
-
-ValueType& Configuration::GetValue(const std::string& key)
-{
-    PROFILE_FUNCTION();
-
-    static ValueType s_missing;
-
-    std::shared_lock lock(m_mutex);
-    auto it = m_mConfiguration.find(key);
-    return it != m_mConfiguration.end() ? it->second : s_missing;
 }
 
 void Configuration::SetValue(const std::string& key, ValueType value)

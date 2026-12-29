@@ -17,9 +17,9 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
+#include <context/context.h>
 #include <profiler/profiler.h>
 #include <memory/hooks/vfunction.h>
-#include <core/entrypoint.h>
 
 #include <public/tier0/platform.h>
 #include <public/steamworks/isteamclient.h>
@@ -56,7 +56,7 @@ static void GameFrame(void* _this, bool simulate, bool first, bool last)
         const int i = std::countr_zero(activeMask);
         activeMask &= (activeMask - 1ULL);
 
-        auto steamid = g_pGameEngine->GetClientSteamID(i);
+        auto steamid = Context::GetContext().GetGameEngine()->GetClientSteamID(i);
         if (!steamid) continue;
 
         auto* player = g_PlayerManager.GetPlayer(i);
