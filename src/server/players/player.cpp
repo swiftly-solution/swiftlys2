@@ -21,7 +21,7 @@
 #include <core/interfaces/interfaces.h>
 #include <hasher/schema.h>
 #include <public/tier0/recipientfilter.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <tools/chat.h>
 #include <tools/string.h>
 

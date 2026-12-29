@@ -33,7 +33,6 @@
 #include <memory/hooks/manager.h>
 
 #include <monitor/crashreporter/crashreporter.h>
-#include <monitor/logger/logger.h>
 
 #include <network/netmessages/netmessages.h>
 #include <scripting/scripting.h>
@@ -65,7 +64,6 @@
  * Project Singletons
  */
 
-extern Logger g_Logger;
 extern MemoryAllocator g_MemoryAllocator;
 extern CrashReporter g_CrashReporter;
 extern HooksManager g_HooksManager;
@@ -82,7 +80,6 @@ extern CServerCommands g_ServerCommands;
 extern CNetMessages g_NetMessages;
 extern CConsoleOutput g_ConsoleOutput;
 extern CExtensionHost g_ExtensionHost;
-extern ITracer* g_pTracer;
 extern S2BinLib004* g_pS2BinLib;
 extern std::string g_sGameFolder;
 

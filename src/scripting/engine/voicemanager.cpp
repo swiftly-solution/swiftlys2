@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
 void Bridge_VoiceManager_SetClientListenOverride(int playerid, int targetid, int override)

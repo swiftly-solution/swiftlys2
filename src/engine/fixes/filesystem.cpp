@@ -21,8 +21,8 @@
 #include <core/entrypoint.h>
 #include <core/interfaces/interfaces.h>
 #include <filesystem/filesystem.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 #include <tools/string.h>
 
 

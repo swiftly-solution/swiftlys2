@@ -1,5 +1,0 @@
-target("environment")
-    set_kind("shared")
-    add_rules("utils.symbols.export_all")
-    add_includedirs("src/environment", { public = true })
-    add_files("*.cpp", { cxxflags = "-rdynamic -g1" })

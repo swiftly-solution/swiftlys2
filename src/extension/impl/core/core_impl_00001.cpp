@@ -20,7 +20,7 @@
 #include <extension/impl/memory/memory_impl_00001.h>
 #include <extension/impl/schema/schema_impl_00001.h>
 #include <extension/impl/shared/shared_impl_00001.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 SwCoreImpl00001::SwCoreImpl00001(Extension* extension):
     api_{

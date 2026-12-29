@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
 void Bridge_SDK_Schema_SetStateChanged(void* pEntity, uint64_t uHash)

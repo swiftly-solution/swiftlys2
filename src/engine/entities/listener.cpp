@@ -22,7 +22,7 @@
 #include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <server/players/manager.h>
 

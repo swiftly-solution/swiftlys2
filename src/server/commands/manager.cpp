@@ -22,7 +22,8 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <loggingsystem/loggingsystem.h>
+#include <profiler/profiler.h>
 
 #include <shared/hookresult.h>
 #include <tools/chat.h>
@@ -228,7 +229,7 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
         std::lock_guard lock(m_mtxCommands);
         m_commandNames.erase(commandId);
         m_commands.erase(commandName);
-        g_Logger.Warning("Commands", std::format("Cannot register command \"{}\": a command with this name already exists in the engine. Use a different name (e.g. without registerRaw so it gets the \"sw_\" prefix).", commandName));
+        LoggingSystem::GetLoggingSystem().Warning("Commands", std::format("Cannot register command \"{}\": a command with this name already exists in the engine. Use a different name (e.g. without registerRaw so it gets the \"sw_\" prefix).", commandName));
         return 0;
     }
 

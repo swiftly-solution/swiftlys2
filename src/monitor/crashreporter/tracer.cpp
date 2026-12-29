@@ -21,12 +21,10 @@
 #include <core/interfaces/interfaces.h>
 #include <environment/environment.h>
 #include <filesystem/filesystem.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 
 #include <core/managed/host/strconv.h>
-
-ITracer* g_pTracer = nullptr;
 
 void InitializeTraceAPI(const std::filesystem::path& corePath)
 {
@@ -46,6 +44,6 @@ void InitializeTraceAPI(const std::filesystem::path& corePath)
     GetTracerFn getTracerFunc = (GetTracerFn)get_export(lib, "GetTracer");
     if (getTracerFunc)
     {
-        g_pTracer = getTracerFunc();
+        Profiler::SetTracer(getTracerFunc());
     }
 }

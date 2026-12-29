@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include "allocator.h"
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <cstring>
 
 #include <public/tier0/memdbgon.h>

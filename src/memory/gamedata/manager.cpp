@@ -19,9 +19,10 @@
 #include "internal.h"
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <core/entrypoint.h>
 
@@ -49,7 +50,7 @@ void ForEachGameDataEntry(const std::string& game, const std::string& suffix, co
                 callback(key, value);
         }
         catch (const nlohmann::json::exception& e) {
-            g_Logger.Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", Filesystem::ToUtf8(file), e.what()));
+            LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", Filesystem::ToUtf8(file), e.what()));
         }
     }
 }

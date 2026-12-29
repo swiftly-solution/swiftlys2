@@ -23,8 +23,8 @@
 
 #include <core/interfaces/interfaces.h>
 #include <shared/hookresult.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>

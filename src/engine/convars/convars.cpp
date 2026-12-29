@@ -20,10 +20,11 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <network/netmessages/netmessages.h>
 #include <public/engine2/serversideclient.h>
 #include <public/tier0/recipientfilter.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <optional>
 #include <vector>
@@ -108,7 +109,7 @@ void CConvarManager::Initialize()
             unlockedConvars++;
         }
 
-        g_Logger.Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
+        LoggingSystem::GetLoggingSystem().Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
     }
 
     if (g_Configuration.GetValueOr("core.Unlocker.ConCommands", false))
@@ -125,7 +126,7 @@ void CConvarManager::Initialize()
             unlockedCommands++;
         }
 
-        g_Logger.Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
+        LoggingSystem::GetLoggingSystem().Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
     }
 }
 

@@ -19,7 +19,7 @@
 #include "function.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 FunctionHook::FunctionHook(void* callback, std::string signatureName)
     : m_sName(signatureName), m_bManaged(true)

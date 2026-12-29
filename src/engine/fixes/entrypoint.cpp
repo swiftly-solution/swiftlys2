@@ -19,7 +19,7 @@
 #include "entrypoint.h"
 #include "filesystem.h"
 
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 FileSystemFix g_FileSystemFix;
 

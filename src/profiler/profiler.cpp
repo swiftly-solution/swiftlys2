@@ -17,7 +17,19 @@
  ************************************************************************************************/
 
 #include "profiler.h"
-#include <core/interfaces/interfaces.h>
+#include <api/tracer/tracer.h>
+
+static ITracer* s_pTracer = nullptr;
+
+void Profiler::SetTracer(ITracer* tracer)
+{
+    s_pTracer = tracer;
+}
+
+ITracer* Profiler::GetTracer()
+{
+    return s_pTracer;
+}
 
 ProfilerScope::ProfilerScope(const char* name, std::source_location location) : m_name(name ? name : location.function_name())
 {
@@ -26,11 +38,11 @@ ProfilerScope::ProfilerScope(const char* name, std::source_location location) : 
 
 void ProfilerScope::Resume()
 {
-    if (m_active || !g_pTracer)
+    if (m_active || !s_pTracer)
         return;
 
     m_active = true;
-    g_pTracer->CustomBegin(m_name, "SwiftlyS2-Core");
+    s_pTracer->CustomBegin(m_name, "SwiftlyS2-Core");
 }
 
 void ProfilerScope::Pause()
@@ -38,7 +50,7 @@ void ProfilerScope::Pause()
     if (!m_active)
         return;
 
-    g_pTracer->CustomEnd(m_name);
+    s_pTracer->CustomEnd(m_name);
     m_active = false;
 }
 

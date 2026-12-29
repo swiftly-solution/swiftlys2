@@ -20,7 +20,7 @@
 
 #include <core/interfaces/interfaces.h>
 #include <extension/extension.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <scripting/engine/events.h>
 #include <server/players/manager.h>
 

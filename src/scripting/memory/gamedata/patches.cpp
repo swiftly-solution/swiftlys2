@@ -18,7 +18,7 @@
 
 #include <scripting/scripting.h>
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 void Bridge_GameData_Patches_Apply(const char* name)
 {

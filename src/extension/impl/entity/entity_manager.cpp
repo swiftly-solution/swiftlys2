@@ -19,7 +19,7 @@
 #include "entity_manager.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <public/entity2/entityidentity.h>
 #include <public/entity2/entityinstance.h>

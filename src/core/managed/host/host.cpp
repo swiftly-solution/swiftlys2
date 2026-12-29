@@ -3,7 +3,7 @@
 #include "strconv.h"
 
 #include <filesystem/filesystem.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <filesystem>
 #include <cstdio>

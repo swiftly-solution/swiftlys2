@@ -20,7 +20,7 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <utils/bitvec.h>
 
 #include <core/entrypoint.h>

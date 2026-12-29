@@ -20,7 +20,7 @@
 
 #include <engine/gameevents/gameevents.h>
 #include <server/players/manager.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <public/entity2/entityhandle.h>
 

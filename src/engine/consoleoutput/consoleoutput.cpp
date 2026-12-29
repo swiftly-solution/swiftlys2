@@ -22,12 +22,13 @@
 #include <core/entrypoint.h>
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <pcre2.h>
 #include <format>
 
 #include <shared/jsonc.h>
 #include <filesystem/filesystem.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <cstring>
 #include <utility>
@@ -244,8 +245,8 @@ void CConsoleOutput::ReloadFilterConfiguration()
 
         pcre2_code* code = pcre2_compile(reinterpret_cast<PCRE2_SPTR8>(value.get<std::string>().c_str()), PCRE2_ZERO_TERMINATED, 0, &errorcode, &erroffset, nullptr);
         if (!code) {
-            g_Logger.Error("Console Filter", std::format("The regex for \"{}\" is not valid.\n", key));
-            g_Logger.Error("Console Filter", std::format("Failed to compile at offset {}.\n", erroffset));
+            LoggingSystem::GetLoggingSystem().Error("Console Filter", std::format("The regex for \"{}\" is not valid.\n", key));
+            LoggingSystem::GetLoggingSystem().Error("Console Filter", std::format("Failed to compile at offset {}.\n", erroffset));
             continue;
         }
 
@@ -253,7 +254,7 @@ void CConsoleOutput::ReloadFilterConfiguration()
 
         pcre2_match_data* matchData = pcre2_match_data_create_from_pattern(code, nullptr);
         if (!matchData) {
-            g_Logger.Error("Console Filter", std::format("Failed to create match data for \"{}\".\n", key));
+            LoggingSystem::GetLoggingSystem().Error("Console Filter", std::format("Failed to create match data for \"{}\".\n", key));
             pcre2_code_free(code);
             continue;
         }

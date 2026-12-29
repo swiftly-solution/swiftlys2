@@ -26,8 +26,8 @@
 #include <filesystem/filesystem.h>
 #include <memory/hooks/manager.h>
 #include <scripting/scripting.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 #include <tools/string.h>
 
 #include <core/managed/host/host.h>
@@ -40,7 +40,7 @@
 #include <memory/hooks/vfunction.h>
 
 #include <monitor/consolelogger/consolelogger.h>
-#include <monitor/logger/logger.h>
+#include <loggingsystem/loggingsystem.h>
 
 #include <monitor/crashreporter/tracer.h>
 #include <public/engine2/igameeventsystem.h>
@@ -106,16 +106,16 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     const char* logLevel = CommandLine()->ParmValue(CUtlStringToken("-sw_loglevel"));
     if (logLevel)
-        Logger::SetMinLevel(logLevel);
+        LoggingSystem::SetMinLevel(logLevel);
 
     const char* hideLogInConsole = CommandLine()->ParmValue(CUtlStringToken("-sw_hide_logs_in_console"));
 
     if (GetCurrentGame() == "unknown")
     {
         if (g_pGameEngine)
-            g_Logger.Error("Entrypoint", std::format("Unknown game detected. App ID: {}", g_pGameEngine->GetAppID()));
+            LoggingSystem::GetLoggingSystem().Error("Entrypoint", std::format("Unknown game detected. App ID: {}", g_pGameEngine->GetAppID()));
         else
-            g_Logger.Error("Entrypoint", "Unknown game detected. No engine interface available.");
+            LoggingSystem::GetLoggingSystem().Error("Entrypoint", "Unknown game detected. No engine interface available.");
 
         return false;
     }
@@ -123,7 +123,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_Configuration.InitializeExamples();
     if (!g_Configuration.Load())
     {
-        g_Logger.Error("Entrypoint", "Couldn't load the core configuration.");
+        LoggingSystem::GetLoggingSystem().Error("Entrypoint", "Couldn't load the core configuration.");
         return false;
     }
 
@@ -144,22 +144,22 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
         if (g_GameDataManager.GetPatches().Exists(patch))
         {
             g_GameDataManager.GetPatches().Apply(patch);
-            g_Logger.Info("Patching", std::format("Applied patch: {}\n", patch));
+            LoggingSystem::GetLoggingSystem().Info("Patching", std::format("Applied patch: {}\n", patch));
         }
         else
         {
-            g_Logger.Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
+            LoggingSystem::GetLoggingSystem().Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
         }
     }
 
     if (g_GameDataManager.GetPatches().Exists("SetSchemaHammerUniqueId"))
     {
         g_GameDataManager.GetPatches().Apply("SetSchemaHammerUniqueId");
-        g_Logger.Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
+        LoggingSystem::GetLoggingSystem().Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
     }
     else
     {
-        g_Logger.Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
+        LoggingSystem::GetLoggingSystem().Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
     }
 
     g_HooksManager.Initialize();
@@ -176,7 +176,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     if (!InitGameSystem())
     {
-        g_Logger.Error("Game System", "Couldn't initialize the Game System.\n");
+        LoggingSystem::GetLoggingSystem().Error("Game System", "Couldn't initialize the Game System.\n");
         return false;
     }
 

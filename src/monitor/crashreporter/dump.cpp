@@ -18,7 +18,7 @@
 
 #include "internal.h"
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <core/entrypoint.h>
 #include <format>
 #include <nlohmann/json.hpp>
@@ -88,14 +88,14 @@ void PrintManagedFrames(nlohmann::json& managed_entry, std::vector<Event>& frame
         if (frame.nameId == 0)
             continue;
 
-        std::string function_name = g_pTracer->GetString(frame.nameId);
+        std::string function_name = Profiler::GetTracer()->GetString(frame.nameId);
         if (function_name.empty())
             continue;
 
         managed_entry.push_back({
             {"index", managed_entry.size()},
             {"function_name", function_name},
-            {"source", g_pTracer->GetString(frame.sourceId)},
+            {"source", Profiler::GetTracer()->GetString(frame.sourceId)},
             {"address", std::format("0x{:016X}", frame.b)},
             {"timestamp", frame.timestampNs},
         });
@@ -104,14 +104,14 @@ void PrintManagedFrames(nlohmann::json& managed_entry, std::vector<Event>& frame
 
 void PrintManaged(std::map<uint32_t, std::vector<Event>>& managedFrames, nlohmann::json& managedArray)
 {
-    if (!g_pTracer)
+    if (!Profiler::GetTracer())
         return;
 
     for (auto& [thread_id, frames] : managedFrames)
     {
         managedArray.push_back({
             {"thread_id", thread_id},
-            {"thread_name", g_pTracer->GetThreadName(thread_id)},
+            {"thread_name", Profiler::GetTracer()->GetThreadName(thread_id)},
             {"frames", nlohmann::json::array()},
         });
 

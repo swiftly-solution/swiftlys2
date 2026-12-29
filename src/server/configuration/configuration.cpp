@@ -19,9 +19,10 @@
 #include "configuration.h"
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <tools/string.h>
 
 
@@ -150,7 +151,7 @@ struct CoreConfig
             if (node[i].is_string())
                 items.push_back(node[i].get<std::string>());
             else
-                g_Logger.Error("Configuration", std::format("The field \"{}[{}]\" is not a string in core.jsonc.", key, i));
+                LoggingSystem::GetLoggingSystem().Error("Configuration", std::format("The field \"{}[{}]\" is not a string in core.jsonc.", key, i));
         }
 
         std::string joined;
@@ -256,7 +257,7 @@ bool Configuration::Load()
     }
     catch (json::parse_error& e)
     {
-        g_Logger.Error("Configuration", std::format("Failed to parse the core configuration ('{}').\nError: {}.\n", Filesystem::ToUtf8(path), e.what()));
+        LoggingSystem::GetLoggingSystem().Error("Configuration", std::format("Failed to parse the core configuration ('{}').\nError: {}.\n", Filesystem::ToUtf8(path), e.what()));
     }
 
     m_bLoaded = true;

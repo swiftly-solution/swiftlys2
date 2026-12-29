@@ -27,8 +27,9 @@
 #include <vector>
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <public/networksystem/networkvar.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <public/entity2/entityclass.h>
 
@@ -66,7 +67,7 @@ void CSDKSchema::Load()
 {
     PROFILE_FUNCTION();
 
-    g_Logger.Info("SDK", "Loading SDK classes and network var vtables...\n");
+    LoggingSystem::GetLoggingSystem().Info("SDK", "Loading SDK classes and network var vtables...\n");
 
     m_fields.clear();
     m_vtableOffsets.clear();
@@ -101,8 +102,8 @@ void CSDKSchema::Load()
         }
     }
 
-    g_Logger.Info("SDK", std::format("Finished loading {} SDK classes ({} fields).\n", classCount, m_fields.size()));
-    g_Logger.Info("SDK", std::format("Loaded {} network var fields.\n", m_networkVarCount));
+    LoggingSystem::GetLoggingSystem().Info("SDK", std::format("Finished loading {} SDK classes ({} fields).\n", classCount, m_fields.size()));
+    LoggingSystem::GetLoggingSystem().Info("SDK", std::format("Loaded {} network var fields.\n", m_networkVarCount));
 
     g_pGameSchemaSystem->PrintSchemaStats("");
 }

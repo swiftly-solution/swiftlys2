@@ -19,7 +19,8 @@
 #include <memory/hooks/function.h>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <loggingsystem/loggingsystem.h>
+#include <profiler/profiler.h>
 #include <tools/string.h>
 
 #include <format>
@@ -50,7 +51,7 @@ void __fastcall PreloadDLLHook(HMODULE hModule)
             Strings::ToLower(normalized);
             if (normalized.contains("\\bin\\managed\\") || normalized.contains("\\resources\\exports\\"))
             {
-                g_Logger.Info("PreloadDLL", std::format("Skipping DLL: {}\n", modulePath));
+                LoggingSystem::GetLoggingSystem().Info("PreloadDLL", std::format("Skipping DLL: {}\n", modulePath));
                 return;
             }
         }

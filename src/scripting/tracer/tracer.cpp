@@ -19,8 +19,8 @@
 #include <core/interfaces/interfaces.h>
 #include <filesystem/filesystem.h>
 #include <scripting/scripting.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 
 
 #include <cstdio>
@@ -30,47 +30,47 @@ void Bridge_Tracer_StartProfiling()
 {
     PROFILE_FUNCTION();
 
-    if (g_pTracer)
-        g_pTracer->StartProfiling();
+    if (Profiler::GetTracer())
+        Profiler::GetTracer()->StartProfiling();
 }
 
 void Bridge_Tracer_StopProfiling()
 {
     PROFILE_FUNCTION();
 
-    if (g_pTracer)
-        g_pTracer->StopProfiling();
+    if (Profiler::GetTracer())
+        Profiler::GetTracer()->StopProfiling();
 }
 
 void Bridge_Tracer_CustomBegin(char* name, char* source)
 {
     PROFILE_FUNCTION();
 
-    if (g_pTracer)
-        g_pTracer->CustomBegin(name, source);
+    if (Profiler::GetTracer())
+        Profiler::GetTracer()->CustomBegin(name, source);
 }
 
 void Bridge_Tracer_CustomEnd(char* name)
 {
     PROFILE_FUNCTION();
 
-    if (g_pTracer)
-        g_pTracer->CustomEnd(name);
+    if (Profiler::GetTracer())
+        Profiler::GetTracer()->CustomEnd(name);
 }
 
 void Bridge_Tracer_SetObjectTracking(bool value)
 {
     PROFILE_FUNCTION();
 
-    if (g_pTracer)
-        g_pTracer->SetObjectTracking(value);
+    if (Profiler::GetTracer())
+        Profiler::GetTracer()->SetObjectTracking(value);
 }
 
 uint8_t Bridge_Tracer_IsObjectTracking()
 {
     PROFILE_FUNCTION();
 
-    return g_pTracer && g_pTracer->IsObjectTracking() ? 1 : 0;
+    return Profiler::GetTracer() && Profiler::GetTracer()->IsObjectTracking() ? 1 : 0;
 }
 
 static bool WriteProfileBlock(const void* data, size_t size, void* context)
@@ -80,7 +80,7 @@ static bool WriteProfileBlock(const void* data, size_t size, void* context)
 
 static bool SaveProfileToFile(const char* path)
 {
-    if (!g_pTracer || !path || !*path)
+    if (!Profiler::GetTracer() || !path || !*path)
         return false;
 
     const auto fullPath = Filesystem::GetFilesystem().GetAbsolutePath(Filesystem::FromUtf8(path));
@@ -88,7 +88,7 @@ static bool SaveProfileToFile(const char* path)
     if (!file)
         return false;
 
-    const bool written = g_pTracer->WriteProfile(WriteProfileBlock, file);
+    const bool written = Profiler::GetTracer()->WriteProfile(WriteProfileBlock, file);
     return std::fclose(file) == 0 && written;
 }
 

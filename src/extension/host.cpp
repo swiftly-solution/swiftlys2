@@ -23,9 +23,10 @@
 
 #include <format>
 
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <core/managed/host/dynlib.h>
 #include <filesystem/filesystem.h>
 #include <extension/impl/event/event_manager.h>
@@ -169,7 +170,7 @@ bool CExtensionHost::LoadExtensionFromPath(const std::string& id, const std::str
     const auto module_path = std::filesystem::canonical(Filesystem::FromUtf8(path), error);
     if (error || !std::filesystem::is_regular_file(module_path, error))
     {
-        g_Logger.Error("Extension", std::format("Extension path does not exist: {}\n", path));
+        LoggingSystem::GetLoggingSystem().Error("Extension", std::format("Extension path does not exist: {}\n", path));
         return false;
     }
 
@@ -179,21 +180,21 @@ bool CExtensionHost::LoadExtensionFromPath(const std::string& id, const std::str
     });
     if (it != extensions_.end())
     {
-        g_Logger.Warning("Extension", std::format("Extension is already loaded: {}\n", id));
+        LoggingSystem::GetLoggingSystem().Warning("Extension", std::format("Extension is already loaded: {}\n", id));
         return false;
     }
 
     void* lib = load_library(module_path.c_str());
     if (!lib)
     {
-        g_Logger.Error("Extension", std::format("Failed to load extension: {}\n", path));
+        LoggingSystem::GetLoggingSystem().Error("Extension", std::format("Failed to load extension: {}\n", path));
         return false;
     }
 
     sw_extension_init_fn init_fn = (sw_extension_init_fn)get_export(lib, "sw_extension_init");
     if (!init_fn)
     {
-        g_Logger.Error("Extension", std::format("Extension missing entry function sw_extension_init: {}\n", path));
+        LoggingSystem::GetLoggingSystem().Error("Extension", std::format("Extension missing entry function sw_extension_init: {}\n", path));
         unload_library(lib);
         return false;
     }
@@ -207,13 +208,13 @@ bool CExtensionHost::LoadExtensionFromPath(const std::string& id, const std::str
     ext->FinishInitialization();
     if (status != SW_OK)
     {
-        g_Logger.Error("Extension", std::format("Extension initialization failed with status {}: {}\n", status, path));
+        LoggingSystem::GetLoggingSystem().Error("Extension", std::format("Extension initialization failed with status {}: {}\n", status, path));
         return false;
     }
 
     if (!ext->IsInitialized())
     {
-        g_Logger.Warning("Extension", std::format("Extension is not properly initialized: {}\n", path));
+        LoggingSystem::GetLoggingSystem().Warning("Extension", std::format("Extension is not properly initialized: {}\n", path));
     }
 
     extensions_.push_back(std::move(ext));
@@ -229,14 +230,14 @@ bool CExtensionHost::UnloadExtension(const std::string& id)
 
     if (g_ExtensionEvent.IsInAsyncDispatch())
     {
-        g_Logger.Error("Extension", std::format("Cannot synchronously unload extension '{}' from inside an async event callback.\n", id));
+        LoggingSystem::GetLoggingSystem().Error("Extension", std::format("Cannot synchronously unload extension '{}' from inside an async event callback.\n", id));
         return false;
     }
 
     const auto it = std::find_if(extensions_.begin(), extensions_.end(), [&](const auto& ext) { return ext->GetId() == id; });
     if (it == extensions_.end())
     {
-        g_Logger.Warning("Extension", std::format("Extension is not loaded: {}\n", id));
+        LoggingSystem::GetLoggingSystem().Warning("Extension", std::format("Extension is not loaded: {}\n", id));
         return false;
     }
 

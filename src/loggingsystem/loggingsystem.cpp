@@ -16,14 +16,12 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "logger.h"
+#include "loggingsystem.h"
 
-#include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
+#include <public/tier0/messages.h>
 #include <tools/string.h>
 #include <tools/terminal.h>
-
-#include <core/entrypoint.h>
 
 #include <cstdlib>
 #include <format>
@@ -48,7 +46,13 @@ static constexpr std::string_view LogTypeName(LogType type)
 
 static LogType s_minLevel = LogType::INFO;
 
-void Logger::SetMinLevel(std::string_view name)
+LoggingSystem& LoggingSystem::GetLoggingSystem()
+{
+    static LoggingSystem loggingSystem;
+    return loggingSystem;
+}
+
+void LoggingSystem::SetMinLevel(std::string_view name)
 {
     PROFILE_FUNCTION();
 
@@ -65,14 +69,14 @@ void Logger::SetMinLevel(std::string_view name)
     }
 }
 
-bool Logger::ShouldLog(LogType type)
+bool LoggingSystem::ShouldLog(LogType type)
 {
     PROFILE_FUNCTION();
 
     return type != LogType::NONE && type >= s_minLevel;
 }
 
-void Logger::Log(LogType type, const std::string& message)
+void LoggingSystem::Log(LogType type, const std::string& message)
 {
     PROFILE_FUNCTION();
 
@@ -81,10 +85,10 @@ void Logger::Log(LogType type, const std::string& message)
     const auto name = LogTypeName(type);
     auto output = std::format("{} [{}{}[/]] {}", PREFIX, Terminal::GetTerminalStringColor(name), name, message);
     Terminal::ProcessColors(output);
-    g_SwiftlyCore.SendConsoleMessage(output);
+    Msg("%s", output.c_str());
 }
 
-void Logger::Log(LogType type, const std::string& category, const std::string& message)
+void LoggingSystem::Log(LogType type, const std::string& category, const std::string& message)
 {
     PROFILE_FUNCTION();
 

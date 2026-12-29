@@ -19,7 +19,7 @@
 #include "init.h"
 
 #include <api/extension/sw_extension.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 InitContextImpl* from_self(const sw_init_context* self)
 {

@@ -16,17 +16,13 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_utils_macros_plat_h
-#define src_utils_macros_plat_h
-
-#include <cstdint>
+#ifndef src_platform_platform_h
+#define src_platform_platform_h
 
 #ifdef _WIN32
 #define WIN_LINUX(win,linux) win
 #else
 #define WIN_LINUX(win,linux) linux
 #endif
-
-void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int iPatchSize);
 
 #endif

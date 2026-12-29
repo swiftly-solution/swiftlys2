@@ -23,8 +23,8 @@
 #include <engine/consoleoutput/consoleoutput.h>
 #include <filesystem/filesystem.h>
 #include <server/configuration/configuration.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 #include <tools/terminal.h>
 
 

@@ -1,6 +1,6 @@
 #include "dynlib.h"
 
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #ifdef _WIN32
 void* load_library(const char_t* path)

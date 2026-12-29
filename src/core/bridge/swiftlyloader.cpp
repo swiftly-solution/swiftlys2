@@ -21,7 +21,7 @@
 #include <core/dll/extern.h>
 #include <filesystem/filesystem.h>
 #include <public/tier0/platform.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <s2binlib/s2binlib.h>
 
 S2BinLib004* g_pS2BinLib;

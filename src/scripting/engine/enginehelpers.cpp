@@ -20,7 +20,7 @@
 #include <filesystem/filesystem.h>
 #include <tools/string.h>
 #include <tools/terminal.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <mutex>
 
 #include <core/entrypoint.h>

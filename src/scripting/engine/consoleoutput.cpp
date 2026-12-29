@@ -19,7 +19,7 @@
 #include <core/interfaces/interfaces.h>
 #include <scripting/scripting.h>
 
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 using ConsoleListenerCallback = void (*)(const char*);
 

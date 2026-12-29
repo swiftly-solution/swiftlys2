@@ -18,7 +18,7 @@
 
 #include <scripting/scripting.h>
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <nlohmann/json.hpp>
 

@@ -19,7 +19,7 @@
 #include "memory_impl_00001.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <core/entrypoint.h>
 #include <limits>
 

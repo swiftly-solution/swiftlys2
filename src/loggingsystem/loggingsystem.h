@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_monitor_logger_logger_h
-#define src_monitor_logger_logger_h
+#ifndef _src_loggingsystem_loggingsystem_h
+#define _src_loggingsystem_loggingsystem_h
 
 #include <string>
 #include <string_view>
@@ -33,9 +33,11 @@ enum class LogType
     NONE
 };
 
-class Logger
+class LoggingSystem
 {
 public:
+    static LoggingSystem& GetLoggingSystem();
+
     void Log(LogType type, const std::string& message);
     void Log(LogType type, const std::string& category, const std::string& message);
 

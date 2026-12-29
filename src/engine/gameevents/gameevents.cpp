@@ -20,10 +20,11 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 
 #include <hasher/fnv1a.h>
 #include <shared/hookresult.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <public/tier0/keyvalues.h>
 
@@ -359,7 +360,7 @@ void CEventManager::AddEngineListener(const std::string& event_name)
     if (!g_gameEventManager->FindListener(this, event_name.c_str()))
         g_gameEventManager->AddListener(this, event_name.c_str(), true);
 
-    g_Logger.Debug("Game Events", std::format("Registered listener for event '{}'.\n", event_name));
+    LoggingSystem::GetLoggingSystem().Debug("Game Events", std::format("Registered listener for event '{}'.\n", event_name));
     if (!bInitializedEvents)
     {
         bInitializedEvents = true;

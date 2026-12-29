@@ -21,7 +21,7 @@
 
 #include <core/interfaces/interfaces.h>
 #include <memory/virtual/call.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <atomic>
 

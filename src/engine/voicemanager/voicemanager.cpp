@@ -20,7 +20,7 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <server/players/manager.h>
 
 #include <cstdio>

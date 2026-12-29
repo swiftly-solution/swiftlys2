@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
 int Bridge_PlayerManager_GetPlayerCount()

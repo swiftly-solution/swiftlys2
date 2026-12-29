@@ -19,7 +19,8 @@
 #include "gamesystem.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <loggingsystem/loggingsystem.h>
+#include <profiler/profiler.h>
 #include <public/game/igamesystemfactory.h>
 
 bool InitGameSystem()
@@ -28,7 +29,7 @@ bool InitGameSystem()
 
     void* ptr = g_GameDataManager.GetSignatures().Fetch("IGameSystem::InitAllSystems->pFirst");
     if (!ptr) {
-        g_Logger.Error("Game System", "Couldn't find signature for 'IGameSystem::InitAllSystems->pFirst'!\n");
+        LoggingSystem::GetLoggingSystem().Error("Game System", "Couldn't find signature for 'IGameSystem::InitAllSystems->pFirst'!\n");
         return false;
     }
 

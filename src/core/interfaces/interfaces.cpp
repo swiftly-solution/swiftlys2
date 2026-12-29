@@ -19,7 +19,6 @@
 #include <core/interfaces/interfaces.h>
 #include <core/entrypoint.h>
 
-Logger g_Logger;
 MemoryAllocator g_MemoryAllocator;
 CrashReporter g_CrashReporter;
 HooksManager g_HooksManager;

@@ -22,9 +22,10 @@
 #endif
 
 #include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 #include <tools/random.h>
 
 #include <core/entrypoint.h>
@@ -47,7 +48,7 @@ void CrashReporter::Init()
     {
         if (!filesystem.CreateDir(dumps))
         {
-            g_Logger.Error("Crash Listener", "Couldn't create dumps folder.\n");
+            LoggingSystem::GetLoggingSystem().Error("Crash Listener", "Couldn't create dumps folder.\n");
             return;
         }
     }
@@ -56,7 +57,7 @@ void CrashReporter::Init()
     {
         if (!filesystem.CreateDir(dumps / "crashreport"))
         {
-            g_Logger.Error("Crash Listener", "Couldn't create dumps crashreport folder.\n");
+            LoggingSystem::GetLoggingSystem().Error("Crash Listener", "Couldn't create dumps crashreport folder.\n");
             return;
         }
     }
@@ -65,7 +66,7 @@ void CrashReporter::Init()
     {
         if (!filesystem.CreateDir(dumps / "prevention"))
         {
-            g_Logger.Error("Crash Listener", "Couldn't create dumps prevention folder.\n");
+            LoggingSystem::GetLoggingSystem().Error("Crash Listener", "Couldn't create dumps prevention folder.\n");
             return;
         }
     }
@@ -107,7 +108,7 @@ void CrashReporter::Init()
         if (dmpRelPath.empty())
             continue;
 
-        g_Logger.Info("Crash Reporter", std::format("Recovering crashinfo.json for: {}\n", Filesystem::ToUtf8(dir)));
+        LoggingSystem::GetLoggingSystem().Info("Crash Reporter", std::format("Recovering crashinfo.json for: {}\n", Filesystem::ToUtf8(dir)));
         ParseAndWriteCrashInfo(filesystem.GetAbsolutePath(dmpRelPath), dir / "crashinfo.json");
     }
 
@@ -118,7 +119,7 @@ void CrashReporter::Init()
 
     if (!filesystem.CreateDir(g_relativeDumpPath))
     {
-        g_Logger.Error("Crash Listener", "Couldn't create dump directory.\n");
+        LoggingSystem::GetLoggingSystem().Error("Crash Listener", "Couldn't create dump directory.\n");
         return;
     }
 
@@ -147,9 +148,9 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
 {
     PROFILE_FUNCTION();
 
-    g_Logger.Warning("Crash Prevention", "A crash has been prevented by Swiftly Core and the details will be listed below:\n");
-    g_Logger.Warning("Crash Prevention", std::format("Category: {}\n", category));
-    g_Logger.Warning("Crash Prevention", std::format("Message: {}\n", reason));
+    LoggingSystem::GetLoggingSystem().Warning("Crash Prevention", "A crash has been prevented by Swiftly Core and the details will be listed below:\n");
+    LoggingSystem::GetLoggingSystem().Warning("Crash Prevention", std::format("Category: {}\n", category));
+    LoggingSystem::GetLoggingSystem().Warning("Crash Prevention", std::format("Message: {}\n", reason));
 
     std::string incidentId;
     Random::CreateUUID(incidentId);
@@ -160,7 +161,7 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
     }
 
     Filesystem::GetFilesystem().Append(file_path, std::format("================================\nCategory: {}\nDetails: {}", category, reason), false);
-    g_Logger.Warning("Crash Prevention", std::format("A log file has been created at: {}\n", Filesystem::ToUtf8(file_path)));
+    LoggingSystem::GetLoggingSystem().Warning("Crash Prevention", std::format("A log file has been created at: {}\n", Filesystem::ToUtf8(file_path)));
 }
 
 #ifndef _WIN32

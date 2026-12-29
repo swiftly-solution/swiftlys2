@@ -18,7 +18,7 @@
 
 #include <scripting/scripting.h>
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 void* Bridge_Memory_Alloc(uint64_t size)
 {

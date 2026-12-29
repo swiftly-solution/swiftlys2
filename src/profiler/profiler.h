@@ -16,10 +16,19 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_shared_profiler_h
-#define src_api_shared_profiler_h
+#ifndef src_profiler_profiler_h
+#define src_profiler_profiler_h
 
 #include <source_location>
+
+class ITracer;
+
+class Profiler
+{
+public:
+    static void SetTracer(ITracer* tracer);
+    static ITracer* GetTracer();
+};
 
 class ProfilerScope
 {
