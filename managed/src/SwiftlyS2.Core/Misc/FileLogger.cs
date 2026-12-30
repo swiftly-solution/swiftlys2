@@ -9,16 +9,18 @@ internal static class FileLogger
     private static readonly ConcurrentQueue<(string Source, string Line)> _queue = new();
     private static readonly Dictionary<string, StreamWriter> _pluginStreams = new();
     private static Lock _lock = new();
-    private static bool _enabled = true;
+    private static int _accepting;
+    private static int _disposed;
     private static Thread? _flushThread;
-    private static volatile bool _running = false;
+    private static ManualResetEventSlim? _stopEvent;
     private static string _logDirectory = string.Empty;
     private static DateTime _currentDate;
 
+    internal static bool IsEnabled => Volatile.Read(ref _accepting) != 0;
+
     public static void Initialize( string basePath )
     {
-        _enabled = GlobalState.ManagedLogEnabled;
-        if (!_enabled)
+        if (!GlobalState.ManagedLogEnabled)
             return;
 
         var intervalMs = GlobalState.ManagedLogIntervalMs;
@@ -30,12 +32,15 @@ internal static class FileLogger
         _currentDate = DateTime.Now;
         _fileStream = OpenWriter(CoreSource, _currentDate);
 
-        _running = true;
+        var stopEvent = new ManualResetEventSlim(false);
+        _stopEvent = stopEvent;
+        _ = Interlocked.Exchange(ref _disposed, 0);
+        Volatile.Write(ref _accepting, 1);
+
         _flushThread = new Thread(() =>
         {
-            while (_running)
+            while (!stopEvent.Wait(intervalMs))
             {
-                Thread.Sleep(intervalMs);
                 RollDateIfNeeded();
                 Flush();
             }
@@ -48,13 +53,14 @@ internal static class FileLogger
 
     private static void RollDateIfNeeded()
     {
+        if (_fileStream == null) return;
         var now = DateTime.Now;
         if (now.Date == _currentDate.Date) return;
         lock (_lock)
         {
-            if (now.Date == _currentDate.Date) return;
-            _fileStream?.Flush();
-            _fileStream?.Dispose();
+            if (_fileStream == null || now.Date == _currentDate.Date) return;
+            _fileStream.Flush();
+            _fileStream.Dispose();
             ClosePluginStreams();
             _currentDate = now;
             _fileStream = OpenWriter(CoreSource, now);
@@ -63,13 +69,13 @@ internal static class FileLogger
 
     public static void Log( string source, string message )
     {
-        if (!_enabled) return;
+        if (Volatile.Read(ref _accepting) == 0) return;
         _queue.Enqueue((source, message));
     }
 
     public static void LogException( string source, Exception exception, string message )
     {
-        if (!_enabled) return;
+        if (Volatile.Read(ref _accepting) == 0) return;
         _queue.Enqueue((source, message));
         _queue.Enqueue((source, exception.Message));
         _queue.Enqueue((source, exception.StackTrace ?? string.Empty));
@@ -80,6 +86,7 @@ internal static class FileLogger
         if (_fileStream == null || _queue.IsEmpty) return;
         lock (_lock)
         {
+            if (_fileStream == null) return;
             while (_queue.TryDequeue(out var entry))
                 GetWriter(entry.Source).WriteLine(entry.Line);
             _fileStream.Flush();
@@ -112,13 +119,33 @@ internal static class FileLogger
 
     public static void Dispose()
     {
-        _running = false;
-        Flush();
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+            return;
+
+        _ = Interlocked.Exchange(ref _accepting, 0);
+        _stopEvent?.Set();
+
+        var thread = _flushThread;
+        if (thread != null && thread != Thread.CurrentThread)
+        {
+            thread.Join();
+        }
+
+        if (_fileStream != null)
+        {
+            RollDateIfNeeded();
+            Flush();
+        }
+
         lock (_lock)
         {
             _fileStream?.Dispose();
             _fileStream = null;
             ClosePluginStreams();
         }
+
+        _stopEvent?.Dispose();
+        _stopEvent = null;
+        _flushThread = null;
     }
 }

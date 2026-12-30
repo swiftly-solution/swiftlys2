@@ -41,5 +41,6 @@ struct GlobalState
 extern GlobalState g_GlobalState;
 
 [[nodiscard]] bool InitializeDotNetAPI(void* scripting_table, int scripting_table_size);
+void ShutdownDotNetAPI();
 
 #endif
