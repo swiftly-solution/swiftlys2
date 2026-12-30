@@ -200,14 +200,72 @@ internal sealed class MenuRuntime(
 
     private bool BodyWantsRedraw( MenuInstance instance, MenuSession session, DateTime now )
     {
+        if (session.PageComponents is not { } pageComponents)
+        {
+            return AllBodyWantsRedraw(instance, session, now);
+        }
+
+        if (RegionWantsRedraw(pageComponents, session, now))
+        {
+            return true;
+        }
+
+        if (instance.HasBodyRowSources)
+        {
+            var body = instance.BodyComponents;
+            var context = instance.RowContext(session);
+            for (var i = 0; i < body.Length; i++)
+            {
+                if (body[i] is IMenuRowSource rowSource)
+                {
+                    try
+                    {
+                        // Poll GetRows so lazy row sources (e.g. PlayerListComponent) can refresh and call session.Invalidate().
+                        _ = rowSource.GetRows(session, context);
+                    }
+                    catch (Exception ex)
+                    {
+                        logger.LogError(ex, "Menu row source '{ComponentId}' threw while reporting redraw.", body[i].Id);
+                    }
+
+                    if (session.IsDirty)
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private bool AllBodyWantsRedraw( MenuInstance instance, MenuSession session, DateTime now )
+    {
         var body = instance.BodyComponents;
+        MenuRowContext? context = null;
+
         for (var i = 0; i < body.Length; i++)
         {
-            var wants = body[i] is IMenuRowSource rowSource
-                ? RegionWantsRedraw(instance.RowsOf(rowSource, session), session, now)
-                : ComponentWantsRedraw(body[i], session, now);
+            if (body[i] is IMenuRowSource rowSource)
+            {
+                context ??= instance.RowContext(session);
+                IReadOnlyList<IMenuComponent> rows;
+                try
+                {
+                    rows = rowSource.GetRows(session, context.Value);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Menu row source '{ComponentId}' threw while reporting redraw.", body[i].Id);
+                    continue;
+                }
 
-            if (wants)
+                if (session.IsDirty || RegionWantsRedraw(rows, session, now))
+                {
+                    return true;
+                }
+            }
+            else if (ComponentWantsRedraw(body[i], session, now))
             {
                 return true;
             }
@@ -264,6 +322,7 @@ internal sealed class MenuRuntime(
         }
         catch (Exception ex)
         {
+            session.PageComponents = null;
             logger.LogError(ex, "Failed to compose menu '{MenuId}' for player {PlayerId}.", session.Instance.Id, session.Player.PlayerID);
         }
     }

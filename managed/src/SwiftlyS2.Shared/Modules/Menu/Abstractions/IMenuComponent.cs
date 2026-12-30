@@ -74,8 +74,10 @@ public interface IMenuComponent
     /// <param name="now">The current time.</param>
     /// <returns><see langword="true"/> to redraw on this tick.</returns>
     /// <remarks>
-    /// Asked once per tick for every visible component of an otherwise clean session, so keep the
-    /// check cheap. Animated text and live values are what this exists for.
+    /// Queried on clean ticks for visible components in the header, footer, and current body page
+    /// (stopping early once a redraw is requested), so keep the check cheap. Animated text and live
+    /// values are what this exists for; off-page body components are not queried until they enter
+    /// the active page.
     /// </remarks>
     public bool NeedsRedraw( IMenuSession session, DateTime now ) => false;
 
