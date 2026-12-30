@@ -235,6 +235,8 @@ bool SwiftlyCore::Unload()
 {
     PROFILE_FUNCTION();
 
+    ShutdownDotNetAPI();
+
     g_ExtensionHost.UnloadExtensions();
     g_ExtensionEvent.Shutdown();
     ShutdownCoreEvents();

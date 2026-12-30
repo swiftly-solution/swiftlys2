@@ -20,4 +20,17 @@ internal class Entrypoint
             AnsiConsole.WriteException(e);
         }
     }
+
+    [UnmanagedCallersOnly]
+    public static void Stop()
+    {
+        try
+        {
+            Bootstrap.Stop();
+        }
+        catch
+        {
+            // Never allow managed exceptions to escape an [UnmanagedCallersOnly] native unload callback.
+        }
+    }
 }

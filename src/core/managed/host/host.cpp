@@ -5,6 +5,7 @@
 #include <filesystem/filesystem.h>
 #include <profiler/profiler.h>
 
+#include <atomic>
 #include <filesystem>
 #include <cstdio>
 
@@ -83,27 +84,57 @@ bool InitializeHostFXR(const std::filesystem::path& origin_path)
     return true;
 }
 
+using custom_loader_fn = void(CORECLR_DELEGATE_CALLTYPE*)(void*, int, const GlobalState*);
+using custom_shutdown_fn = void(CORECLR_DELEGATE_CALLTYPE*)();
+
+static custom_loader_fn s_customLoader = nullptr;
+static custom_shutdown_fn s_customShutdown = nullptr;
+static std::atomic<bool> s_shutdownCalled{ false };
+
 bool InitializeDotNetAPI(void* scripting_table, int scripting_table_size)
 {
     PROFILE_FUNCTION();
 
-    using custom_loader_fn = void(CORECLR_DELEGATE_CALLTYPE*)(void*, int, const GlobalState*);
-    static custom_loader_fn custom_loader = nullptr;
-
-    if (custom_loader)
+    if (s_customLoader)
         return true;
 
     const auto dllPath = s_originPath / "bin" / "managed" / "SwiftlyS2.CS2.dll";
-    const int returnCode = s_loadAssemblyAndGetFunctionPointer(dllPath.c_str(), STR("SwiftlyS2.Entrypoint, SwiftlyS2.CS2"), STR("Start"), UNMANAGEDCALLERSONLY_METHOD, nullptr, reinterpret_cast<void**>(&custom_loader));
-    if (returnCode != 0 || !custom_loader)
+    custom_loader_fn loader = nullptr;
+    int returnCode = s_loadAssemblyAndGetFunctionPointer(dllPath.c_str(), STR("SwiftlyS2.Entrypoint, SwiftlyS2.CS2"), STR("Start"), UNMANAGEDCALLERSONLY_METHOD, nullptr, reinterpret_cast<void**>(&loader));
+    if (returnCode != 0 || !loader)
     {
-        std::fprintf(stderr, "[Swiftly] Error: Failed to load .NET assembly (code: %d)\n", returnCode);
+        std::fprintf(stderr, "[Swiftly] Error: Failed to load .NET assembly Start entrypoint (code: %d)\n", returnCode);
         return false;
     }
 
+    custom_shutdown_fn shutdown = nullptr;
+    returnCode = s_loadAssemblyAndGetFunctionPointer(dllPath.c_str(), STR("SwiftlyS2.Entrypoint, SwiftlyS2.CS2"), STR("Stop"), UNMANAGEDCALLERSONLY_METHOD, nullptr, reinterpret_cast<void**>(&shutdown));
+    if (returnCode != 0 || !shutdown)
+    {
+        std::fprintf(stderr, "[Swiftly] Error: Failed to load .NET assembly Stop entrypoint (code: %d)\n", returnCode);
+        return false;
+    }
+
+    s_customLoader = loader;
+    s_customShutdown = shutdown;
+    s_shutdownCalled.store(false, std::memory_order_release);
+
     g_GlobalState.size = sizeof(g_GlobalState);
     g_GlobalState.rootPath = s_originPathUtf8.c_str();
-    custom_loader(scripting_table, scripting_table_size, &g_GlobalState);
+    s_customLoader(scripting_table, scripting_table_size, &g_GlobalState);
 
     return true;
+}
+
+void ShutdownDotNetAPI()
+{
+    PROFILE_FUNCTION();
+
+    if (!s_customShutdown)
+        return;
+
+    if (s_shutdownCalled.exchange(true, std::memory_order_acq_rel))
+        return;
+
+    s_customShutdown();
 }

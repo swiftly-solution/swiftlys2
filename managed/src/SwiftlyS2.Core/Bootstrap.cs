@@ -20,6 +20,9 @@ internal static class Bootstrap
 {
     // how tf i forgot services can be collected hahahahahahahhaahhahaa FUCK
     private static IHost? sw2Host;
+    private static ConsoleRedirector? _redirector;
+    private static TextWriter? _syncedWriter;
+    private static int _stopped;
 
     public static void Start( IntPtr nativeTable, int nativeTableSize )
     {
@@ -47,11 +50,16 @@ internal static class Bootstrap
         FileLogger.Initialize(GlobalState.LogPath);
 
         var redirector = new ConsoleRedirector();
-        Console.SetOut(redirector);
-        Console.SetError(redirector);
+        var syncedWriter = TextWriter.Synchronized(redirector);
+        _redirector = redirector;
+        _syncedWriter = syncedWriter;
+        _ = Interlocked.Exchange(ref _stopped, 0);
+        Console.SetOut(syncedWriter);
+        Console.SetError(syncedWriter);
         AnsiConsole.Console = AnsiConsole.Create(new AnsiConsoleSettings {
-            Out = new AnsiConsoleOutput(redirector)
+            Out = new AnsiConsoleOutput(syncedWriter)
         });
+        SwiftlyLogger.Initialize(syncedWriter, AnsiConsole.Profile.Capabilities);
 
         AnsiConsole.Write(new FigletText("SwiftlyS2").LeftJustified().Color(Color.LightSteelBlue1));
 
@@ -84,5 +92,21 @@ internal static class Bootstrap
             .Build();
 
         sw2Host.Start();
+    }
+
+    public static void Stop()
+    {
+        if (Interlocked.Exchange(ref _stopped, 1) != 0)
+            return;
+
+        SwiftlyLogger.Shutdown();
+        if (_syncedWriter is { } syncedWriter)
+        {
+            lock (syncedWriter)
+            {
+                _redirector?.CloseRedirector();
+            }
+        }
+        FileLogger.Dispose();
     }
 }
