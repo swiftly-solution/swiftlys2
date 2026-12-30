@@ -17,7 +17,8 @@
  ************************************************************************************************/
 
 #include "event_impl_00001.h"
-#include "event_manager.h"
+#include <events/event_manager.h>
+#include <extension/extension.h>
 
 #include <core/interfaces/interfaces.h>
 #include <memory/virtual/call.h>
@@ -48,7 +49,7 @@ static sw_status register_listener(
     }
 
     const sw_event_listener handle = g_ExtensionEvent.Register(
-        from_self(self)->extension_,
+        from_self(self)->extension_->GetEventOwner(),
         kind,
         kAbiVersion00001,
         reinterpret_cast<void*>(callback),
@@ -82,7 +83,7 @@ static sw_status unregister(
         return SW_E_INVALID_ARG;
     }
 
-    if (!g_ExtensionEvent.Unregister(from_self(self)->extension_, listener))
+    if (!g_ExtensionEvent.Unregister(from_self(self)->extension_->GetEventOwner(), listener))
     {
         return SW_E_INVALID_ARG;
     }

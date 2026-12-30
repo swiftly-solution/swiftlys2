@@ -18,18 +18,13 @@
 
 #include "event_manager.h"
 
-#include <core/interfaces/interfaces.h>
-#include <extension/extension.h>
 #include <profiler/profiler.h>
 #include <events/events.h>
-#include <server/players/manager.h>
 
 #include <algorithm>
 #include <limits>
 #include <new>
 #include <thread>
-
-extern std::thread::id g_mainThreadId;
 
 ExtensionEventManager g_ExtensionEvent;
 
@@ -186,19 +181,19 @@ void ExtensionEventManager::Shutdown()
 
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)] != 0)
     {
-        g_ConvarManager.RemoveGlobalChangeListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)]);
+        m_Hooks.removeConVarValueChanged(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)]);
     }
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)] != 0)
     {
-        g_ConvarManager.RemoveConvarCreatedListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)]);
+        m_Hooks.removeConVarCreated(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)]);
     }
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)] != 0)
     {
-        g_ConvarManager.RemoveConCommandCreatedListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)]);
+        m_Hooks.removeConCommandCreated(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)]);
     }
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)] != 0)
     {
-        CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
+        m_Hooks.removeConsoleOutput(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
     }
 
     for (size_t async_idx = 0; async_idx < kAsyncEventCount; ++async_idx)
@@ -211,7 +206,7 @@ void ExtensionEventManager::Shutdown()
 }
 
 sw_event_listener ExtensionEventManager::Register(
-    Extension* owner,
+    EventOwner* owner,
     ExtensionEventKind kind,
     uint8_t abi_version,
     void* callback,
@@ -226,7 +221,7 @@ sw_event_listener ExtensionEventManager::Register(
     }
 
     std::lock_guard<std::mutex> lock(m_Mutex);
-    if (owner->event_registration_closed_)
+    if (owner->registration_closed)
     {
         return SW_INVALID_LISTENER;
     }
@@ -269,7 +264,7 @@ sw_event_listener ExtensionEventManager::Register(
         kind == ExtensionEventKind::ClientKeyStateChanged &&
         std::atomic_ref(g_pOnClientKeyStateChangedCallback).load(std::memory_order_acquire) == nullptr)
     {
-        g_PlayerManager.RequestButtonSync();
+        m_Hooks.requestButtonSync();
     }
 
     RebuildChannelLocked(kind);
@@ -281,7 +276,7 @@ sw_event_listener ExtensionEventManager::Register(
     return (static_cast<uint64_t>(gen) << 32) | static_cast<uint64_t>(slot_idx + 1);
 }
 
-bool ExtensionEventManager::Unregister(Extension* owner, sw_event_listener handle)
+bool ExtensionEventManager::Unregister(EventOwner* owner, sw_event_listener handle)
 {
     PROFILE_FUNCTION();
 
@@ -369,7 +364,7 @@ bool ExtensionEventManager::Unregister(Extension* owner, sw_event_listener handl
     return true;
 }
 
-void ExtensionEventManager::PurgeExtension(Extension* owner)
+void ExtensionEventManager::PurgeExtension(EventOwner* owner)
 {
     PROFILE_FUNCTION();
 
@@ -382,7 +377,7 @@ void ExtensionEventManager::PurgeExtension(Extension* owner)
     {
         std::lock_guard<std::mutex> lock(m_Mutex);
         // In-flight callbacks can still try to register while we wait for them below.
-        owner->event_registration_closed_ = true;
+        owner->registration_closed = true;
 
         std::array<bool, kTotalExtensionEventCount> dirty_channels{};
         for (uint32_t slot_idx = 0; slot_idx < static_cast<uint32_t>(m_Slots.size()); ++slot_idx)
@@ -530,7 +525,7 @@ void ExtensionEventManager::RetireGameSnapshotLocked(ListenerSnapshot* old_snaps
         return;
     }
 
-    if (std::this_thread::get_id() == g_mainThreadId && GameDispatchScope::s_Depth == 0)
+    if (std::this_thread::get_id() == m_MainThread && GameDispatchScope::s_Depth == 0)
     {
         ListenerSnapshot::Destroy(old_snapshot);
         return;
@@ -608,28 +603,28 @@ void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
     switch (kind)
     {
         case ExtensionEventKind::ConVarValueChanged:
-            m_EngineListenerIds[async_idx] = g_ConvarManager.AddGlobalChangeListener(
+            m_EngineListenerIds[async_idx] = m_Hooks.addConVarValueChanged(
                 [](const char* name, int slot, const char* new_val, const char* old_val) {
                     g_ExtensionEvent.DispatchConVarValueChanged(name, slot, new_val, old_val);
                 }
             );
             break;
         case ExtensionEventKind::ConVarCreated:
-            m_EngineListenerIds[async_idx] = g_ConvarManager.AddConvarCreatedListener(
+            m_EngineListenerIds[async_idx] = m_Hooks.addConVarCreated(
                 [](const char* name) {
                     g_ExtensionEvent.DispatchConVarCreated(name);
                 }
             );
             break;
         case ExtensionEventKind::ConCommandCreated:
-            m_EngineListenerIds[async_idx] = g_ConvarManager.AddConCommandCreatedListener(
+            m_EngineListenerIds[async_idx] = m_Hooks.addConCommandCreated(
                 [](const char* name) {
                     g_ExtensionEvent.DispatchConCommandCreated(name);
                 }
             );
             break;
         case ExtensionEventKind::ConsoleOutput:
-            m_EngineListenerIds[async_idx] = CConsoleOutput::GetConsoleOutput().AddConsoleListener(
+            m_EngineListenerIds[async_idx] = m_Hooks.addConsoleOutput(
                 [](const std::string& message) {
                     g_ExtensionEvent.DispatchConsoleOutput(message.c_str());
                 }
@@ -658,16 +653,16 @@ void ExtensionEventManager::OnLastListenerLocked(ExtensionEventKind kind)
     switch (kind)
     {
         case ExtensionEventKind::ConVarValueChanged:
-            g_ConvarManager.RemoveGlobalChangeListener(id);
+            m_Hooks.removeConVarValueChanged(id);
             break;
         case ExtensionEventKind::ConVarCreated:
-            g_ConvarManager.RemoveConvarCreatedListener(id);
+            m_Hooks.removeConVarCreated(id);
             break;
         case ExtensionEventKind::ConCommandCreated:
-            g_ConvarManager.RemoveConCommandCreatedListener(id);
+            m_Hooks.removeConCommandCreated(id);
             break;
         case ExtensionEventKind::ConsoleOutput:
-            CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(id);
+            m_Hooks.removeConsoleOutput(id);
             break;
         default:
             break;
@@ -800,4 +795,14 @@ void ExtensionEventManager::DispatchConsoleOutput(const char* message)
             }
         }
     }
+}
+
+void ExtensionEventManager::SetHooks(ExtensionEventHooks hooks)
+{
+    m_Hooks = std::move(hooks);
+}
+
+void ExtensionEventManager::SetMainThread(std::thread::id mainThread)
+{
+    m_MainThread = mainThread;
 }

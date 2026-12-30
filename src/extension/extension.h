@@ -22,6 +22,7 @@
 #include <memory>
 #include <string>
 #include <api/extension/sw_extension.h>
+#include <events/event_owner.h>
 
 struct SwCoreImpl00001;
 struct SwCoreImpl00002;
@@ -54,9 +55,9 @@ public:
     const std::string& GetVersion() const { return version_; }
     const std::string& GetAuthor() const { return author_; }
     const std::string& GetDescription() const { return description_; }
+    EventOwner* GetEventOwner() { return &event_owner_; }
 private:
-    friend class ExtensionEventManager;
-    bool event_registration_closed_ = false; // Guarded by ExtensionEventManager::m_Mutex.
+    EventOwner event_owner_;
     bool initialized_;
     std::string id_;
     std::string path_;

@@ -21,7 +21,7 @@
 #include <core/interfaces/interfaces.h>
 #include <profiler/profiler.h>
 #include <extension/impl/entity/entity_manager.h>
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>
 #include <events/events.h>

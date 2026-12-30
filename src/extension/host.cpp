@@ -29,7 +29,7 @@
 #include <loggingsystem/loggingsystem.h>
 #include <platform/dynlib.h>
 #include <filesystem/filesystem.h>
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 #include "extension.h"
 #include "init.h"
 

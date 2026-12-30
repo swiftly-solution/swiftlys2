@@ -21,7 +21,6 @@
 
 CEntSystem g_EntSystem;
 CConvarManager g_ConvarManager;
-CEventManager g_GameEventManager;
 CScriptingAPI g_ScriptingAPI;
 CPlayerManager g_PlayerManager;
 CVoiceManager g_VoiceManager;

@@ -18,6 +18,7 @@
 
 #include "entrypoint.h"
 #include <console/colors.h>
+#include <gameevents/gameevents.h>
 #include <platform/dynlib.h>
 #include "managed/host/strconv.h"
 
@@ -39,7 +40,7 @@
 #include <engine/coreevents/coreevents.h>
 #include <engine/fixes/entrypoint.h>
 #include <gamesystem/gamesystem.h>
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 
 #include <memory/hooks/vfunction.h>
 
@@ -71,6 +72,19 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
 
     auto& context = Context::GetContext();
     g_mainThreadId = std::this_thread::get_id();
+
+    g_ExtensionEvent.SetMainThread(g_mainThreadId);
+    g_ExtensionEvent.SetHooks({
+        .addConVarValueChanged = [](std::function<void(const char*, int, const char*, const char*)> callback) { return g_ConvarManager.AddGlobalChangeListener(std::move(callback)); },
+        .removeConVarValueChanged = [](uint64_t id) { g_ConvarManager.RemoveGlobalChangeListener(id); },
+        .addConVarCreated = [](std::function<void(const char*)> callback) { return g_ConvarManager.AddConvarCreatedListener(std::move(callback)); },
+        .removeConVarCreated = [](uint64_t id) { g_ConvarManager.RemoveConvarCreatedListener(id); },
+        .addConCommandCreated = [](std::function<void(const char*)> callback) { return g_ConvarManager.AddConCommandCreatedListener(std::move(callback)); },
+        .removeConCommandCreated = [](uint64_t id) { g_ConvarManager.RemoveConCommandCreatedListener(id); },
+        .addConsoleOutput = [](std::function<void(const std::string&)> callback) { return CConsoleOutput::GetConsoleOutput().AddConsoleListener(std::move(callback)); },
+        .removeConsoleOutput = [](uint64_t id) { CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(id); },
+        .requestButtonSync = [] { g_PlayerManager.RequestButtonSync(); },
+    });
     m_iKind = kind;
 
     SetupConsoleColors();
@@ -166,7 +180,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
 
     g_ConvarManager.Initialize();
 
-    g_GameEventManager.Initialize();
+    CEventManager::GetEventManager().Initialize();
 
     if (!InitGameSystem())
     {

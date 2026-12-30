@@ -19,7 +19,7 @@
 #include "gameevents.h"
 #include <memory/hooks/vfunction.h>
 
-#include <core/interfaces/interfaces.h>
+#include <memory/gamedata/manager.h>
 #include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 
@@ -29,7 +29,7 @@
 
 #include <public/tier0/keyvalues.h>
 
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 #include <public/engine2/gamesessionconfiguration.h>
 #include <events/events.h>
 
@@ -107,7 +107,7 @@ static bool FireEventHook(IGameEventManager2* _this, IGameEvent* event, bool bDo
     }
 
     const uint32_t event_hash = hash_32_fnv1a_const(event->GetName());
-    const uint32_t flags = g_GameEventManager.GetEventFlags(event_hash);
+    const uint32_t flags = CEventManager::GetEventManager().GetEventFlags(event_hash);
     if (flags == 0) [[likely]]
     {
         PROFILE_PAUSE();
@@ -152,7 +152,7 @@ static void StartupServerEventHook(void* _this, const GameSessionConfiguration_t
     reinterpret_cast<decltype(&StartupServerEventHook)>(g_StartupServerEventHook.GetOriginal())(_this, config, a, b);
 
     PROFILE_FUNCTION();
-    g_GameEventManager.OnServerStartup();
+    CEventManager::GetEventManager().OnServerStartup();
 }
 
 void CEventManager::OnServerStartup()
@@ -448,4 +448,10 @@ const char* CEventManager::GetGameEventKeyName(uint32_t hash) const noexcept
     }
 
     return "";
+}
+
+CEventManager& CEventManager::GetEventManager()
+{
+    static CEventManager manager;
+    return manager;
 }

@@ -16,24 +16,26 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_extension_impl_event_event_manager_h
-#define src_extension_impl_event_event_manager_h
+#ifndef _src_events_event_manager_h
+#define _src_events_event_manager_h
 
 #include <api/extension/sw_extension.h>
+#include <events/event_owner.h>
 
 #include <array>
 #include <atomic>
 #include <cstddef>
+#include <functional>
 #include <cstdint>
 #include <deque>
 #include <memory>
 #include <mutex>
 #include <shared_mutex>
+#include <string>
+#include <thread>
 #include <vector>
 
 #include <ankerl/unordered_dense.h>
-
-class Extension;
 
 enum class ExtensionEventKind : uint8_t
 {
@@ -99,6 +101,21 @@ struct alignas(8) ListenerSnapshot
     static void Destroy(ListenerSnapshot* snapshot) noexcept;
 };
 
+// What the engine provides to the event manager. Core sets it at startup, so this module
+// doesn't depend on the convar or console managers or on the player manager.
+struct ExtensionEventHooks
+{
+    std::function<uint64_t(std::function<void(const char*, int, const char*, const char*)>)> addConVarValueChanged;
+    std::function<void(uint64_t)> removeConVarValueChanged;
+    std::function<uint64_t(std::function<void(const char*)>)> addConVarCreated;
+    std::function<void(uint64_t)> removeConVarCreated;
+    std::function<uint64_t(std::function<void(const char*)>)> addConCommandCreated;
+    std::function<void(uint64_t)> removeConCommandCreated;
+    std::function<uint64_t(std::function<void(const std::string&)>)> addConsoleOutput;
+    std::function<void(uint64_t)> removeConsoleOutput;
+    std::function<void()> requestButtonSync;
+};
+
 class ExtensionEventManager
 {
 public:
@@ -108,16 +125,19 @@ public:
     ExtensionEventManager(const ExtensionEventManager&) = delete;
     ExtensionEventManager& operator=(const ExtensionEventManager&) = delete;
 
+    void SetHooks(ExtensionEventHooks hooks);
+    void SetMainThread(std::thread::id mainThread);
+
     sw_event_listener Register(
-        Extension* owner,
+        EventOwner* owner,
         ExtensionEventKind kind,
         uint8_t abi_version,
         void* callback,
         void* user_data
     );
 
-    bool Unregister(Extension* owner, sw_event_listener handle);
-    void PurgeExtension(Extension* owner);
+    bool Unregister(EventOwner* owner, sw_event_listener handle);
+    void PurgeExtension(EventOwner* owner);
     bool IsInAsyncDispatch() const noexcept;
     void Shutdown();
 
@@ -226,7 +246,7 @@ private:
     {
         std::atomic<uint32_t> active_gen{0};
         uint32_t next_gen = 1;
-        Extension* owner = nullptr;
+        EventOwner* owner = nullptr;
         ExtensionEventKind kind = ExtensionEventKind::Tick;
         uint8_t abi_version = 1;
         void* fn = nullptr;
@@ -293,8 +313,10 @@ private:
 
     std::array<std::atomic<uint32_t>, kAsyncEventCount> m_AsyncCounts{};
     std::array<uint64_t, kAsyncEventCount> m_EngineListenerIds{};
+    ExtensionEventHooks m_Hooks;
+    std::thread::id m_MainThread;
     std::array<std::shared_mutex, kAsyncEventCount> m_AsyncDispatchMutexes{};
-    ankerl::unordered_dense::map<Extension*, PendingAsyncBarrierState> m_PendingAsyncBarriers;
+    ankerl::unordered_dense::map<EventOwner*, PendingAsyncBarrierState> m_PendingAsyncBarriers;
 };
 
 extern ExtensionEventManager g_ExtensionEvent;

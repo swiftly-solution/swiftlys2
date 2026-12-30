@@ -25,7 +25,6 @@
 #include <console/consoleoutput.h>
 #include <engine/convars/convars.h>
 #include <engine/entities/entitysystem.h>
-#include <engine/gameevents/gameevents.h>
 #include <engine/voicemanager/voicemanager.h>
 
 #include <memory/allocator/allocator.h>
@@ -63,7 +62,6 @@
 
 extern CEntSystem g_EntSystem;
 extern CConvarManager g_ConvarManager;
-extern CEventManager g_GameEventManager;
 extern CScriptingAPI g_ScriptingAPI;
 extern CPlayerManager g_PlayerManager;
 extern CVoiceManager g_VoiceManager;

@@ -31,7 +31,7 @@
 #include <context/context.h>
 #include <profiler/profiler.h>
 #include <extension/impl/entity/entity_manager.h>
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 #include <events/events.h>
 
 class ISource2WorldSession;

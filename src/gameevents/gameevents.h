@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_engine_gameevents_gameevents_h
-#define src_engine_gameevents_gameevents_h
+#ifndef _src_gameevents_gameevents_h
+#define _src_gameevents_gameevents_h
 
 #include <ankerl/unordered_dense.h>
 
@@ -44,6 +44,8 @@ using GameEventFireHandler = std::function<int(IGameEvent*, bool&, uint32_t)>;
 class CEventManager : public IGameEventListener2
 {
 public:
+    static CEventManager& GetEventManager();
+
     static constexpr uint32_t kEventHookPre = 1u << 0;
     static constexpr uint32_t kEventHookPost = 1u << 1;
     static constexpr uint32_t kEventHookDirect = 1u << 2;
@@ -118,6 +120,5 @@ private:
     std::vector<std::unique_ptr<EventKeyName>> m_eventKeyNameEntries;
 };
 
-extern CEventManager g_GameEventManager;
 
 #endif

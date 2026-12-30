@@ -27,7 +27,7 @@
 
 #include <engine/coreevents/coreevents.h>
 #include <engine/entities/listener.h>
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 
 #include <public/tier0/recipientfilter.h>
 #include <public/entity2/entitynetworkable.h>

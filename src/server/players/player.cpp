@@ -19,6 +19,7 @@
 #include "player.h"
 
 #include <core/interfaces/interfaces.h>
+#include <gameevents/gameevents.h>
 #include <context/context.h>
 #include <hasher/schema.h>
 #include <public/tier0/recipientfilter.h>
@@ -33,7 +34,7 @@
 
 #include "gameevents.pb.h"
 #include "usermessages.pb.h"
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 #include <netmessages/netmessages.h>
 #include <public/engine2/networkgameserverbase.h>
 #include <public/engine2/serversideclient.h>
@@ -190,7 +191,7 @@ void CPlayer::EnsureCenterMessageEvent()
 
     if (!m_pCenterMessageEvent)
     {
-        if (auto* gem = g_GameEventManager.GetGameEventManager())
+        if (auto* gem = CEventManager::GetEventManager().GetGameEventManager())
         {
             m_pCenterMessageEvent = gem->CreateEvent("show_survival_respawn_status", true);
         }
@@ -285,7 +286,7 @@ void CPlayer::Shutdown()
 
     if (m_pCenterMessageEvent)
     {
-        if (auto* gem = g_GameEventManager.GetGameEventManager())
+        if (auto* gem = CEventManager::GetEventManager().GetGameEventManager())
         {
             gem->FreeEvent(m_pCenterMessageEvent);
         }
@@ -690,7 +691,7 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
 
     {
         ScopedBypassPostEventAbstractHook bypass;
-        g_GameEventManager.GetGameEventManager()->SerializeEvent(event, data);
+        CEventManager::GetEventManager().GetGameEventManager()->SerializeEvent(event, data);
         Context::GetContext().GetGameEventSystem()->PostEventAbstract(-1, false, &filter, msg, data, 0);
     }
 
