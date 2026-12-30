@@ -16,28 +16,9 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "gamesystem.h"
+#ifndef _src_gamesystem_gamesystem_h
+#define _src_gamesystem_gamesystem_h
 
-#include <core/interfaces/interfaces.h>
-#include <loggingsystem/loggingsystem.h>
-#include <profiler/profiler.h>
-#include <public/game/igamesystemfactory.h>
+bool InitGameSystem();
 
-bool InitGameSystem()
-{
-    PROFILE_FUNCTION();
-
-    void* ptr = GameDataManager::GetGameDataManager().GetSignatures().Fetch("IGameSystem::InitAllSystems->pFirst");
-    if (!ptr) {
-        LoggingSystem::GetLoggingSystem().Error("Game System", "Couldn't find signature for 'IGameSystem::InitAllSystems->pFirst'!\n");
-        return false;
-    }
-
-    auto address = reinterpret_cast<uintptr_t>(ptr) + 3;
-    const auto offset = *reinterpret_cast<const int32_t*>(address);
-    address += 4;
-
-    CBaseGameSystemFactory::SetFirstPtr(reinterpret_cast<CBaseGameSystemFactory**>(address + static_cast<intptr_t>(offset)));
-
-    return true;
-}
+#endif

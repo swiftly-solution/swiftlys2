@@ -21,7 +21,7 @@
 #include "cstrike15_usermessages.pb.h"
 #include "gameevents.pb.h"
 
-#include <core/interfaces/interfaces.h>
+#include <memory/gamedata/manager.h>
 #include <shared/hookresult.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
@@ -58,6 +58,7 @@ ScopedBypassPostEventAbstractHook::~ScopedBypassPostEventAbstractHook() noexcept
 static std::function<int(uint64_t*, int, void*)> g_fnServerMessageSendHandler;
 static std::function<int(int, int, void*)> g_fnClientMessageSendHandler;
 static std::function<int(int, int, void*)> g_fnServerMessageInternalSendHandler;
+static std::function<void(int, CBitVector<8192>&)> g_fnListenEventsHandler;
 
 static bool FilterMessage(void* client, CNetMessage* cMsg, INetChannel* netchan);
 static void PostEventAbstractHook(void* _this, CSplitScreenSlot nSlot, bool bLocalOnly, int nClientCount, const uint64* clients,
@@ -74,7 +75,7 @@ static int DispatchClientUserMessage(int playerid, int messageid, const std::str
 {
     PROFILE_FUNCTION();
 
-    if (!g_NetMessages.IsMessageRegistered(NetMessageHook_Client, messageid)) return 0;
+    if (!CNetMessages::GetNetMessages().IsMessageRegistered(NetMessageHook_Client, messageid)) return 0;
 
     T innerMessage;
     if (!innerMessage.ParseFromString(payload)) return 0;
@@ -108,10 +109,10 @@ static bool SendNetMessage(CServerSideClient* client, CNetMessage* pData, NetCha
 {
     PROFILE_FUNCTION();
 
-    if (g_NetMessages.HasAnyHooks(NetMessageHook_ServerInternal) && client && pData && g_fnServerMessageInternalSendHandler) [[unlikely]]
+    if (CNetMessages::GetNetMessages().HasAnyHooks(NetMessageHook_ServerInternal) && client && pData && g_fnServerMessageInternalSendHandler) [[unlikely]]
     {
         int msgid = pData->GetNetMessage()->m_MessageId;
-        if (g_NetMessages.IsMessageRegistered(NetMessageHook_ServerInternal, msgid))
+        if (CNetMessages::GetNetMessages().IsMessageRegistered(NetMessageHook_ServerInternal, msgid))
         {
             auto playerid = client->GetPlayerSlot().Get();
 
@@ -148,15 +149,15 @@ static bool FilterMessage(void* client, CNetMessage* cMsg, INetChannel* netchan)
             for (int i = 0; i < eventArrayBits->size(); i++)
                 eventIDs.SetDWord(i, eventArrayBits->Get(i));
 
-            if (auto* player = g_PlayerManager.GetPlayer(playerid))
-                player->SetListeningGameEvents(eventIDs);
+            if (g_fnListenEventsHandler)
+                g_fnListenEventsHandler(playerid, eventIDs);
         }
 
-        if (g_NetMessages.HasAnyHooks(NetMessageHook_Client) && g_fnClientMessageSendHandler)
+        if (CNetMessages::GetNetMessages().HasAnyHooks(NetMessageHook_Client) && g_fnClientMessageSendHandler)
         {
             bool stopOriginal = false;
 
-            if (g_NetMessages.IsMessageRegistered(NetMessageHook_Client, msgid))
+            if (CNetMessages::GetNetMessages().IsMessageRegistered(NetMessageHook_Client, msgid))
             {
                 const int playerid = *reinterpret_cast<const int*>(reinterpret_cast<uintptr_t>(client) + s_PlayerSlotOffset);
                 auto res = g_fnClientMessageSendHandler(playerid, msgid, cMsg);
@@ -189,10 +190,10 @@ static void PostEventAbstractHook(void* _this, CSplitScreenSlot nSlot, bool bLoc
 {
     PROFILE_FUNCTION();
 
-    if (!IsPostEventAbstractHookBypassed() && g_NetMessages.HasAnyHooks(NetMessageHook_Server) && clients && pEvent && pData && g_fnServerMessageSendHandler) [[unlikely]]
+    if (!IsPostEventAbstractHookBypassed() && CNetMessages::GetNetMessages().HasAnyHooks(NetMessageHook_Server) && clients && pEvent && pData && g_fnServerMessageSendHandler) [[unlikely]]
     {
         int msgid = pEvent->m_MessageId;
-        if (g_NetMessages.IsMessageRegistered(NetMessageHook_Server, msgid))
+        if (CNetMessages::GetNetMessages().IsMessageRegistered(NetMessageHook_Server, msgid))
         {
             auto playermask = reinterpret_cast<uint64_t*>(const_cast<uint64*>(clients));
             auto msg = const_cast<CNetMessage*>(pData);
@@ -257,4 +258,15 @@ void CNetMessages::SetServerMessageInternalSendHandler(std::function<int(int, in
     PROFILE_FUNCTION();
 
     g_fnServerMessageInternalSendHandler = std::move(handler);
+}
+
+CNetMessages& CNetMessages::GetNetMessages()
+{
+    static CNetMessages netMessages;
+    return netMessages;
+}
+
+void CNetMessages::SetListenEventsHandler(std::function<void(int, CBitVector<8192>&)> handler)
+{
+    g_fnListenEventsHandler = std::move(handler);
 }

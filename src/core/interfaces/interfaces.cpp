@@ -26,5 +26,4 @@ CScriptingAPI g_ScriptingAPI;
 CPlayerManager g_PlayerManager;
 CVoiceManager g_VoiceManager;
 CServerCommands g_ServerCommands;
-CNetMessages g_NetMessages;
 CExtensionHost g_ExtensionHost;

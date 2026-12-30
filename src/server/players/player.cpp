@@ -34,7 +34,7 @@
 #include "gameevents.pb.h"
 #include "usermessages.pb.h"
 #include <extension/impl/event/event_manager.h>
-#include <network/netmessages/netmessages.h>
+#include <netmessages/netmessages.h>
 #include <public/engine2/networkgameserverbase.h>
 #include <public/engine2/serversideclient.h>
 #include <events/events.h>

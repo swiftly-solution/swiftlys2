@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_network_netmessages_netmessages_h
-#define src_network_netmessages_netmessages_h
+#ifndef _src_netmessages_netmessages_h
+#define _src_netmessages_netmessages_h
 
 #include <atomic>
 #include <cstdint>
@@ -25,6 +25,7 @@
 
  // ofc you need to stay here
 #include <public/engine2/igameeventsystem.h>
+#include <utils/bitvec.h>
 
 enum NetMessageHookType : int
 {
@@ -37,12 +38,16 @@ enum NetMessageHookType : int
 class CNetMessages
 {
 public:
+    static CNetMessages& GetNetMessages();
+
     void RegisterMessageHook(NetMessageHookType type, int messageid);
     void UnregisterMessageHook(NetMessageHookType type, int messageid);
 
     void SetServerMessageSendHandler(std::function<int(uint64_t*, int, void*)> handler);
     void SetClientMessageSendHandler(std::function<int(int, int, void*)> handler);
     void SetServerMessageInternalSendHandler(std::function<int(int, int, void*)> handler);
+    // Receives the events a client listens to, so the owning player can store them
+    void SetListenEventsHandler(std::function<void(int, CBitVector<8192>&)> handler);
 
     [[nodiscard]] bool HasAnyHooks(NetMessageHookType type) const noexcept
     {
@@ -63,8 +68,6 @@ private:
     std::atomic<uint64_t> m_registeredMessages[NetMessageHook_Count][(MESSAGE_COUNT + 63) / 64]{};
     std::atomic<uint32_t> m_activeHookCounts[NetMessageHook_Count]{};
 };
-
-extern CNetMessages g_NetMessages;
 
 [[nodiscard]] bool IsPostEventAbstractHookBypassed() noexcept;
 

@@ -23,7 +23,7 @@
 #include <configuration/configuration.h>
 #include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
-#include <network/netmessages/netmessages.h>
+#include <netmessages/netmessages.h>
 #include <public/engine2/serversideclient.h>
 #include <public/tier0/recipientfilter.h>
 #include <profiler/profiler.h>

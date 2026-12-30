@@ -33,7 +33,6 @@
 #include <memory/hooks/manager.h>
 
 
-#include <network/netmessages/netmessages.h>
 #include <scripting/scripting.h>
 #include <api/tracer/tracer.h>
 
@@ -69,7 +68,6 @@ extern CScriptingAPI g_ScriptingAPI;
 extern CPlayerManager g_PlayerManager;
 extern CVoiceManager g_VoiceManager;
 extern CServerCommands g_ServerCommands;
-extern CNetMessages g_NetMessages;
 extern CExtensionHost g_ExtensionHost;
 
 

@@ -23,6 +23,7 @@
 
 #include <context/context.h>
 #include <core/interfaces/interfaces.h>
+#include <netmessages/netmessages.h>
 #include <crashreporter/crashreporter.h>
 #include <configuration/configuration.h>
 #include <extension/host.h>
@@ -37,7 +38,7 @@
 
 #include <engine/coreevents/coreevents.h>
 #include <engine/fixes/entrypoint.h>
-#include <engine/gamesystem/gamesystem.h>
+#include <gamesystem/gamesystem.h>
 #include <extension/impl/event/event_manager.h>
 
 #include <memory/hooks/vfunction.h>
@@ -148,6 +149,12 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
     {
         LoggingSystem::GetLoggingSystem().Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
     }
+
+    CNetMessages::GetNetMessages().SetListenEventsHandler([](int playerid, CBitVector<8192>& eventIDs)
+    {
+        if (auto* player = g_PlayerManager.GetPlayer(playerid))
+            player->SetListeningGameEvents(eventIDs);
+    });
 
     HooksManager::GetHooksManager().Initialize();
 
