@@ -241,10 +241,9 @@ internal sealed class MenuInstance : IMenu
 
     internal IMenuComponent[] BodyComponents => regions[(int)MenuRegion.Body];
 
-    internal IReadOnlyList<IMenuComponent> RowsOf( IMenuRowSource rowSource, IMenuSession session )
-        => rowSource.GetRows(session, RowContext(session));
+    internal bool HasBodyRowSources => hasBodyRowSources;
 
-    private MenuRowContext RowContext( IMenuSession session )
+    internal MenuRowContext RowContext( IMenuSession session )
         => new() { Translate = GlobalLocalization.For(session.Player), Players = players };
 
     private static bool ContainsRowSource( IMenuComponent[] components )
