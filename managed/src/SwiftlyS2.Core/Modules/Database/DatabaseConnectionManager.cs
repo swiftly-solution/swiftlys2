@@ -51,7 +51,7 @@ internal class DatabaseConnectionManager
         return connections.TryGetValue(connectionName, out var conn) ? conn : default;
     }
 
-    private static DatabaseConnectionInfo? ParseObject( IConfigurationSection section )
+    private DatabaseConnectionInfo? ParseObject( IConfigurationSection section )
     {
         if (!section.GetChildren().Any())
         {
@@ -61,6 +61,8 @@ internal class DatabaseConnectionManager
         var driver = section["driver"] ?? "mysql";
         var host = section["host"] ?? "localhost";
         var database = section["database"] ?? "";
+        if (driver == "sqlite" && database.Length > 0)
+            database = ResolveSqlitePath(database);
         var user = section["user"] ?? "";
         var pass = section["pass"] ?? "";
         var timeout = uint.TryParse(section["timeout"], out var t) ? t : 0u;
@@ -78,8 +80,7 @@ internal class DatabaseConnectionManager
             .ToFrozenDictionary(option => option.Key, option => option.Value!, StringComparer.OrdinalIgnoreCase);
     }
 
-    private static ushort GetDefaultPort( string driver ) => driver switch
-    {
+    private static ushort GetDefaultPort( string driver ) => driver switch {
         "mysql" or "mariadb" => 3306,
         "postgresql" or "postgres" => 5432,
         _ => 0
