@@ -24,21 +24,21 @@ void Bridge_GameData_Patches_Apply(const char* name)
 {
     PROFILE_FUNCTION();
 
-    g_GameDataManager.GetPatches().Apply(name);
+    GameDataManager::GetGameDataManager().GetPatches().Apply(name);
 }
 
 void Bridge_GameData_Patches_Revert(const char* name)
 {
     PROFILE_FUNCTION();
 
-    g_GameDataManager.GetPatches().Revert(name);
+    GameDataManager::GetGameDataManager().GetPatches().Revert(name);
 }
 
 bool Bridge_GameData_Patches_Exists(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_GameDataManager.GetPatches().Exists(name);
+    return GameDataManager::GetGameDataManager().GetPatches().Exists(name);
 }
 
 DEFINE_NATIVE("Patches.Apply", Bridge_GameData_Patches_Apply);

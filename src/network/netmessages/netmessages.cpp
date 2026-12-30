@@ -134,7 +134,7 @@ static bool FilterMessage(void* client, CNetMessage* cMsg, INetChannel* netchan)
         static int s_PlayerSlotOffset = -999999;
         if (s_PlayerSlotOffset == -999999) [[unlikely]]
         {
-            s_PlayerSlotOffset = static_cast<int>(g_GameDataManager.GetOffsets().Fetch("CServerSideClientBase::m_nClientSlot")) - WIN_LINUX(8, 48);
+            s_PlayerSlotOffset = static_cast<int>(GameDataManager::GetGameDataManager().GetOffsets().Fetch("CServerSideClientBase::m_nClientSlot")) - WIN_LINUX(8, 48);
         }
 
         const int msgid = cMsg->GetNetMessage()->m_MessageId;

@@ -24,6 +24,8 @@
 class MemoryAllocator
 {
 public:
+    static MemoryAllocator& GetMemoryAllocator();
+
     void* Alloc(uint64_t size);
 
     void Free(void* ptr);

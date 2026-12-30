@@ -38,7 +38,7 @@ sw_status get_schema_offset(
     if (!self || !class_name || !field_name || !offset_out)
         return SW_E_INVALID_ARG;
 
-    int32_t offset = g_SDKSchema.GetOffset(class_name, field_name);
+    int32_t offset = CSDKSchema::GetSDKSchema().GetOffset(class_name, field_name);
     if (offset == -1)
         return SW_E_INVALID_ARG;
 
@@ -59,10 +59,10 @@ sw_status set_state_changed(
         return SW_E_INVALID_ARG;
 
     uint64_t field_hash = SchemaFieldHash(class_name, field_name);
-    if (g_SDKSchema.GetOffset(field_hash) == -1)
+    if (CSDKSchema::GetSDKSchema().GetOffset(field_hash) == -1)
         return SW_E_INVALID_ARG;
 
-    g_SDKSchema.SetStateChanged(object, field_hash);
+    CSDKSchema::GetSDKSchema().SetStateChanged(object, field_hash);
     return SW_OK;
 }
 

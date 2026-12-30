@@ -50,7 +50,7 @@
                 "Journal Mode": "Wal",
                 "Foreign Keys": true,
                 "Cache Size": 4000,
-                "Default Timeout": 30
+                "Busy Timeout": 30000
             }
         }
     }

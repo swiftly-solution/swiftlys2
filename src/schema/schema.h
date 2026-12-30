@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_sdk_schema_h
-#define src_sdk_schema_h
+#ifndef _src_schema_schema_h
+#define _src_schema_schema_h
 
 #include <memory/virtual/call.h>
 
@@ -38,16 +38,20 @@ struct SchemaField
     bool m_bHasVtable = false;
 };
 
+class CEntitySystem;
+
 class CSDKSchema
 {
 public:
+    static CSDKSchema& GetSDKSchema();
+
     void SetStateChanged(void* pEntity, uint64_t uHash);
     void SetStateChanged(void* pEntity, uint32_t offset, int32_t chainerOffset, int stateChangedOffset, bool hasVTable, bool isStruct);
 
     int32_t GetOffset(const char* sClassName, const char* sMemberName);
     int32_t GetOffset(uint64_t uHash);
 
-    void* GetDatamapFunction(const char* className, const char* functionName);
+    void* GetDatamapFunction(CEntitySystem* entitySystem, const char* className, const char* functionName);
 
     void Load();
 

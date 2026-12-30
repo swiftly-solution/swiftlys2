@@ -31,7 +31,7 @@
 
 #include <extension/impl/event/event_manager.h>
 #include <public/engine2/gamesessionconfiguration.h>
-#include <scripting/engine/events.h>
+#include <events/events.h>
 
 #include <format>
 #include <utility>
@@ -47,7 +47,7 @@ static IGameEventManager2* ResolveGameEventManager()
 {
     PROFILE_FUNCTION();
 
-    auto address = reinterpret_cast<uintptr_t>(g_GameDataManager.GetSignatures().Fetch("CSource2Server::g_GameEventManager"));
+    auto address = reinterpret_cast<uintptr_t>(GameDataManager::GetGameDataManager().GetSignatures().Fetch("CSource2Server::g_GameEventManager"));
     if (!address)
         return nullptr;
 

@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include "entrypoint.h"
-#include "console/colors.h"
+#include <console/colors.h>
 #include <platform/dynlib.h>
 #include "managed/host/strconv.h"
 
@@ -42,7 +42,7 @@
 
 #include <memory/hooks/vfunction.h>
 
-#include <monitor/consolelogger/consolelogger.h>
+#include <console/consolelogger.h>
 #include <loggingsystem/loggingsystem.h>
 
 #include <crashreporter/tracer.h>
@@ -54,7 +54,7 @@
 #include <public/tier0/keyvalues.h>
 #include <public/tier0/utlstringtoken.h>
 
-#include <scripting/engine/events.h>
+#include <events/events.h>
 
 #include <format>
 #include <mutex>
@@ -118,19 +118,19 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
     if (profilerLevel >= 0)
         InitializeTraceAPI(context.GetCorePath());
 
-    g_GameDataManager.GetOffsets().Load(context.GetCurrentGame());
-    g_GameDataManager.GetSignatures().Load(context.GetCurrentGame());
-    g_GameDataManager.GetPatches().Load(context.GetCurrentGame());
+    GameDataManager::GetGameDataManager().GetOffsets().Load(context.GetCurrentGame());
+    GameDataManager::GetGameDataManager().GetSignatures().Load(context.GetCurrentGame());
+    GameDataManager::GetGameDataManager().GetPatches().Load(context.GetCurrentGame());
 
-    g_SDKSchema.Load();
+    CSDKSchema::GetSDKSchema().Load();
 
     std::set<std::string> patches;
     Strings::ExplodeToSet(Configuration::GetConfiguration().GetValueOr<std::string>("core.PatchesToPerform", ""), " ", patches);
     for (const auto& patch : patches)
     {
-        if (g_GameDataManager.GetPatches().Exists(patch))
+        if (GameDataManager::GetGameDataManager().GetPatches().Exists(patch))
         {
-            g_GameDataManager.GetPatches().Apply(patch);
+            GameDataManager::GetGameDataManager().GetPatches().Apply(patch);
             LoggingSystem::GetLoggingSystem().Info("Patching", std::format("Applied patch: {}\n", patch));
         }
         else
@@ -139,9 +139,9 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
         }
     }
 
-    if (g_GameDataManager.GetPatches().Exists("SetSchemaHammerUniqueId"))
+    if (GameDataManager::GetGameDataManager().GetPatches().Exists("SetSchemaHammerUniqueId"))
     {
-        g_GameDataManager.GetPatches().Apply("SetSchemaHammerUniqueId");
+        GameDataManager::GetGameDataManager().GetPatches().Apply("SetSchemaHammerUniqueId");
         LoggingSystem::GetLoggingSystem().Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
     }
     else
@@ -149,13 +149,13 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
         LoggingSystem::GetLoggingSystem().Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
     }
 
-    g_HooksManager.Initialize();
+    HooksManager::GetHooksManager().Initialize();
 
-    g_ConsoleOutput.Initialize();
-    g_ConsoleLogger.Initialize();
+    CConsoleOutput::GetConsoleOutput().Initialize();
+    ConsoleLogger::GetConsoleLogger().Initialize();
 
     if (Configuration::GetConfiguration().GetValueOr("core.ConsoleFilter", false))
-        g_ConsoleOutput.ToggleFilter();
+        CConsoleOutput::GetConsoleOutput().ToggleFilter();
 
     g_ConvarManager.Initialize();
 
@@ -240,14 +240,14 @@ bool SwiftlyCore::Unload()
     g_ExtensionHost.UnloadExtensions();
     g_ExtensionEvent.Shutdown();
     ShutdownCoreEvents();
-    g_HooksManager.Shutdown();
+    HooksManager::GetHooksManager().Shutdown();
     g_PlayerManager.Shutdown();
     g_EntSystem.Shutdown();
     g_ServerCommands.Shutdown();
     g_ConvarManager.Shutdown();
 
-    g_ConsoleLogger.Shutdown();
-    g_ConsoleOutput.Shutdown();
+    ConsoleLogger::GetConsoleLogger().Shutdown();
+    CConsoleOutput::GetConsoleOutput().Shutdown();
     CrashReporter::GetCrashReporter().Shutdown();
 
     return true;

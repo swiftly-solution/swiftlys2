@@ -135,10 +135,10 @@ void ExtensionEntityManager::EnsureSchemaOffsets() noexcept
         return;
     }
 
-    const int32_t ent_off = g_SDKSchema.GetOffset("CEntityInstance", "m_pEntity");
-    const int32_t name_off = g_SDKSchema.GetOffset("CEntityIdentity", "m_name");
-    const int32_t des_off = g_SDKSchema.GetOffset("CEntityIdentity", "m_designerName");
-    const int32_t flags_off = g_SDKSchema.GetOffset("CEntityIdentity", "m_flags");
+    const int32_t ent_off = CSDKSchema::GetSDKSchema().GetOffset("CEntityInstance", "m_pEntity");
+    const int32_t name_off = CSDKSchema::GetSDKSchema().GetOffset("CEntityIdentity", "m_name");
+    const int32_t des_off = CSDKSchema::GetSDKSchema().GetOffset("CEntityIdentity", "m_designerName");
+    const int32_t flags_off = CSDKSchema::GetSDKSchema().GetOffset("CEntityIdentity", "m_flags");
 
     if (ent_off >= 0 && name_off >= 0 && des_off >= 0 && flags_off >= 0)
     {
@@ -157,7 +157,7 @@ void ExtensionEntityManager::EnsureEngineSignatures() noexcept
         return;
     }
 
-    auto& sigs = g_GameDataManager.GetSignatures();
+    auto& sigs = GameDataManager::GetGameDataManager().GetSignatures();
 
     if (!m_CreateEntityByNameFn && sigs.Exists("UTIL::CreateEntityByName"))
     {
@@ -1219,7 +1219,7 @@ void* ExtensionEntityManager::GetGameRules() noexcept
     EnsureSchemaOffsets();
     if (m_GameRulesOffset == -2)
     {
-        m_GameRulesOffset = g_SDKSchema.GetOffset("CCSGameRulesProxy", "m_pGameRules");
+        m_GameRulesOffset = CSDKSchema::GetSDKSchema().GetOffset("CCSGameRulesProxy", "m_pGameRules");
     }
     if (m_GameRulesOffset < 0)
     {

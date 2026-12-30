@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef _src_scripting_engine_events_h
-#define _src_scripting_engine_events_h
+#ifndef _src_events_events_h
+#define _src_events_events_h
 
 #include <cstdint>
 

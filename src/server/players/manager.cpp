@@ -32,7 +32,7 @@
 #include <public/tier0/recipientfilter.h>
 #include <public/entity2/entitynetworkable.h>
 #include <public/engine2/isource2server.h>
-#include <scripting/engine/events.h>
+#include <events/events.h>
 
 #include <bit>
 

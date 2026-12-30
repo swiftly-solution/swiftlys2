@@ -21,7 +21,7 @@
 #include <core/interfaces/interfaces.h>
 #include <extension/extension.h>
 #include <profiler/profiler.h>
-#include <scripting/engine/events.h>
+#include <events/events.h>
 #include <server/players/manager.h>
 
 #include <algorithm>
@@ -198,7 +198,7 @@ void ExtensionEventManager::Shutdown()
     }
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)] != 0)
     {
-        g_ConsoleOutput.RemoveConsoleListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
+        CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
     }
 
     for (size_t async_idx = 0; async_idx < kAsyncEventCount; ++async_idx)
@@ -629,7 +629,7 @@ void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
             );
             break;
         case ExtensionEventKind::ConsoleOutput:
-            m_EngineListenerIds[async_idx] = g_ConsoleOutput.AddConsoleListener(
+            m_EngineListenerIds[async_idx] = CConsoleOutput::GetConsoleOutput().AddConsoleListener(
                 [](const std::string& message) {
                     g_ExtensionEvent.DispatchConsoleOutput(message.c_str());
                 }
@@ -667,7 +667,7 @@ void ExtensionEventManager::OnLastListenerLocked(ExtensionEventKind kind)
             g_ConvarManager.RemoveConCommandCreatedListener(id);
             break;
         case ExtensionEventKind::ConsoleOutput:
-            g_ConsoleOutput.RemoveConsoleListener(id);
+            CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(id);
             break;
         default:
             break;

@@ -18,7 +18,6 @@
 
 #include "internal.h"
 
-#include <core/interfaces/interfaces.h>
 #include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <filesystem/filesystem.h>
@@ -53,4 +52,10 @@ void ForEachGameDataEntry(const std::string& game, const std::string& suffix, co
             LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", Filesystem::ToUtf8(file), e.what()));
         }
     }
+}
+
+GameDataManager& GameDataManager::GetGameDataManager()
+{
+    static GameDataManager manager;
+    return manager;
 }

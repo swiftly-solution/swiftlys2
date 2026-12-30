@@ -24,14 +24,14 @@ bool Bridge_GameData_Offsets_Exists(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_GameDataManager.GetOffsets().Exists(name);
+    return GameDataManager::GetGameDataManager().GetOffsets().Exists(name);
 }
 
 int Bridge_GameData_Offsets_Fetch(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_GameDataManager.GetOffsets().Fetch(name);
+    return GameDataManager::GetGameDataManager().GetOffsets().Fetch(name);
 }
 
 DEFINE_NATIVE("Offsets.Exists", Bridge_GameData_Offsets_Exists);

@@ -20,7 +20,6 @@
 #include <memory/hooks/function.h>
 
 
-#include <core/interfaces/interfaces.h>
 #include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <pcre2.h>
@@ -35,7 +34,6 @@
 
 using json = nlohmann::json;
 
-extern CConsoleOutput g_ConsoleOutput;
 
 static int CLoggingSystem_LogDirectHook(void* loggingSystem, int channel, int severity, void* data, char const* str, va_list* args);
 FunctionHook g_CLoggingSystem_LogDirect_Hook(reinterpret_cast<void*>(CLoggingSystem_LogDirectHook), "CLoggingSystem::LogDirect");
@@ -44,7 +42,7 @@ static int CLoggingSystem_LogDirectHook(void* loggingSystem, int channel, int se
 {
     PROFILE_FUNCTION();
 
-    if (str && g_ConsoleOutput.ProcessLogMessage(str, args))
+    if (str && CConsoleOutput::GetConsoleOutput().ProcessLogMessage(str, args))
         return 0;
 
     PROFILE_PAUSE();
@@ -94,35 +92,6 @@ struct ConsoleFilter
 CConsoleOutput::CConsoleOutput() = default;
 CConsoleOutput::~CConsoleOutput() = default;
 
-struct ConsoleDispatchScope
-{
-    CConsoleOutput* output;
-    const ConsoleDispatchScope* previous;
-    static inline thread_local const ConsoleDispatchScope* active = nullptr;
-
-    explicit ConsoleDispatchScope(CConsoleOutput* instance) : output(instance), previous(active)
-    {
-        PROFILE_FUNCTION();
-
-        active = this;
-    }
-    ~ConsoleDispatchScope()
-    {
-        PROFILE_FUNCTION();
-
-        active = previous;
-    }
-
-    static bool Contains(const CConsoleOutput* instance)
-    {
-        PROFILE_FUNCTION();
-
-        for (auto scope = active; scope; scope = scope->previous)
-            if (scope->output == instance) return true;
-        return false;
-    }
-};
-
 bool CConsoleOutput::ProcessLogMessage(const char* str, va_list* args)
 {
     PROFILE_FUNCTION();
@@ -164,25 +133,8 @@ SWIFTLY_CONSOLE_NOINLINE bool CConsoleOutput::FilterOrQueueMessage(const char* s
 
     if (filterEnabled && NeedsFiltering(const_cast<char*>(message))) return true;
 
-    bool wakeDispatcher = false;
     if (hasListeners)
-    {
-        std::lock_guard<std::mutex> lock(m_QueueMutex);
-
-        // A listener may have been removed after the fast-path load.
-        if (m_WorkState.load(std::memory_order_relaxed) >= LISTENER_INCREMENT)
-        {
-            wakeDispatcher = m_QueuedMessages.empty();
-            m_QueuedMessages.emplace_back(message);
-            if (wakeDispatcher)
-                m_HasQueuedMessages.store(true, std::memory_order_release);
-        }
-    }
-
-    // One wake-up is enough for a complete batch. Avoid notifying the worker for
-    // every message while producers are already filling a non-empty queue.
-    if (wakeDispatcher)
-        m_HasQueuedMessages.notify_one();
+        m_Messages.Send(message);
 
     return false;
 }
@@ -193,14 +145,24 @@ void CConsoleOutput::DispatchWorker()
 {
     PROFILE_FUNCTION();
 
-    while (m_DispatchRunning.load(std::memory_order_acquire))
+    std::vector<std::string> batch;
+    std::vector<std::function<void(const std::string&)>> listeners;
+
+    while (m_Messages.Receive(batch))
     {
-        m_HasQueuedMessages.wait(false, std::memory_order_acquire);
+        {
+            std::lock_guard<std::mutex> lock(m_ListenersMutex);
+            listeners.reserve(m_Listeners.size());
+            for (const auto& [id, callback] : m_Listeners)
+                listeners.emplace_back(callback);
+        }
 
-        if (!m_DispatchRunning.load(std::memory_order_acquire))
-            break;
+        for (const auto& message : batch)
+            for (const auto& callback : listeners)
+                callback(message);
 
-        DispatchQueuedListeners();
+        // don't keep removed listeners alive until the next batch
+        listeners.clear();
     }
 }
 
@@ -210,7 +172,7 @@ void CConsoleOutput::Initialize()
 
     ReloadFilterConfiguration();
 
-    m_DispatchRunning.store(true, std::memory_order_release);
+    m_Messages.Open();
     m_DispatchThread = std::thread(&CConsoleOutput::DispatchWorker, this);
 }
 
@@ -218,16 +180,10 @@ void CConsoleOutput::Shutdown()
 {
     PROFILE_FUNCTION();
 
-    m_DispatchRunning.store(false, std::memory_order_release);
-    m_HasQueuedMessages.store(true, std::memory_order_release);
-    m_HasQueuedMessages.notify_one();
+    // pending messages are dropped, listeners must not run during shutdown
+    m_Messages.Close(true);
     if (m_DispatchThread.joinable())
         m_DispatchThread.join();
-
-    std::scoped_lock lock(m_DispatchMutex, m_QueueMutex);
-    m_QueuedMessages.clear();
-    m_DispatchedMessages.clear();
-    m_HasQueuedMessages.store(false, std::memory_order_release);
 }
 
 void CConsoleOutput::ReloadFilterConfiguration()
@@ -333,63 +289,16 @@ void CConsoleOutput::RemoveConsoleListener(uint64_t id)
 {
     PROFILE_FUNCTION();
 
-    bool removedLastListener = false;
-    {
-        std::lock_guard<std::mutex> lock(m_ListenersMutex);
-        if (m_Listeners.erase(id) == 0) return;
+    std::lock_guard<std::mutex> lock(m_ListenersMutex);
+    if (m_Listeners.erase(id) == 0) return;
 
-        const uint32_t previousState = m_WorkState.fetch_sub(LISTENER_INCREMENT, std::memory_order_relaxed);
-        removedLastListener = previousState < LISTENER_INCREMENT * 2;
-    }
-
-    if (removedLastListener)
-    {
-        std::lock_guard<std::mutex> lock(m_QueueMutex);
-        if (m_WorkState.load(std::memory_order_relaxed) < LISTENER_INCREMENT)
-            m_QueuedMessages.clear();
-    }
+    // cleared under the listeners lock, so no new listener can be added in between
+    if (m_WorkState.fetch_sub(LISTENER_INCREMENT, std::memory_order_relaxed) < LISTENER_INCREMENT * 2)
+        m_Messages.Clear();
 }
 
-void CConsoleOutput::DispatchQueuedListeners()
+CConsoleOutput& CConsoleOutput::GetConsoleOutput()
 {
-    PROFILE_FUNCTION();
-
-    // The idle dispatcher path is a single atomic load with no mutex acquisition.
-    if (!m_HasQueuedMessages.load(std::memory_order_acquire)) return;
-    if (ConsoleDispatchScope::Contains(this)) return;
-
-    // Only the worker thread dispatches; the mutex keeps batches ordered.
-    std::lock_guard<std::mutex> dispatchLock(m_DispatchMutex);
-    ConsoleDispatchScope scope(this);
-
-    if (!m_HasQueuedMessages.load(std::memory_order_acquire)) return;
-
-    {
-        std::lock_guard<std::mutex> lock(m_QueueMutex);
-        m_QueuedMessages.swap(m_DispatchedMessages);
-        if (m_DispatchedMessages.empty())
-        {
-            m_HasQueuedMessages.store(false, std::memory_order_release);
-            return;
-        }
-    }
-
-    std::vector<std::function<void(const std::string&)>> listeners;
-    {
-        std::lock_guard<std::mutex> lock(m_ListenersMutex);
-        listeners.reserve(m_Listeners.size());
-        for (const auto& [id, callback] : m_Listeners)
-            listeners.emplace_back(callback);
-    }
-
-    for (const auto& message : m_DispatchedMessages)
-        for (const auto& callback : listeners)
-            callback(message);
-
-    // Keep the allocation for the next buffer swap while releasing message payloads now.
-    m_DispatchedMessages.clear();
-
-    // Keep the flag set through callbacks so another thread's flush waits for this batch.
-    std::lock_guard<std::mutex> lock(m_QueueMutex);
-    m_HasQueuedMessages.store(!m_QueuedMessages.empty(), std::memory_order_release);
+    static CConsoleOutput output;
+    return output;
 }

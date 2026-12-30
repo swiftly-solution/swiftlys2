@@ -56,3 +56,9 @@ void MemoryAllocator::Move(void* dest, void* src, uint64_t size)
 
     memmove(dest, src, size);
 }
+
+MemoryAllocator& MemoryAllocator::GetMemoryAllocator()
+{
+    static MemoryAllocator allocator;
+    return allocator;
+}

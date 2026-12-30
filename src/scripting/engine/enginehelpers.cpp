@@ -150,7 +150,7 @@ void Bridge_EngineHelpers_DispatchParticleEffect(const char* particleName, uint 
 {
     PROFILE_FUNCTION();
 
-    auto func = g_GameDataManager.GetSignatures().Fetch("DispatchParticleEffect");
+    auto func = GameDataManager::GetGameDataManager().GetSignatures().Fetch("DispatchParticleEffect");
     CRecipientFilter a;
     *(uint64_t*)(a.GetRecipients().Base()) = filtermask;
     reinterpret_cast<void (*)(const char*, uint, void*, byte, CUtlSymbolLarge, bool, int, CRecipientFilter, byte)>(func)(particleName, attachmentType, entity, attachmentPoint, CUtlSymbolLarge(attachmentName), resetAllParticlesOnEntity, splitScreenSlot, a,

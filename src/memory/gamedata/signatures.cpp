@@ -19,7 +19,6 @@
 #include "signatures.h"
 #include "internal.h"
 
-#include <core/interfaces/interfaces.h>
 #include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <platform/platform.h>

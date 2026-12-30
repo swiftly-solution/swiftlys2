@@ -24,21 +24,21 @@ void Bridge_SDK_Schema_SetStateChanged(void* pEntity, uint64_t uHash)
 {
     PROFILE_FUNCTION();
 
-    g_SDKSchema.SetStateChanged(pEntity, uHash);
+    CSDKSchema::GetSDKSchema().SetStateChanged(pEntity, uHash);
 }
 
 int32_t Bridge_SDK_Schema_GetOffset(uint64_t uHash)
 {
     PROFILE_FUNCTION();
 
-    return g_SDKSchema.GetOffset(uHash);
+    return CSDKSchema::GetSDKSchema().GetOffset(uHash);
 }
 
 void* Bridge_SDK_Schema_GetDatamapFunction(const char* className, const char* functionName)
 {
     PROFILE_FUNCTION();
 
-    return g_SDKSchema.GetDatamapFunction(className, functionName);
+    return CSDKSchema::GetSDKSchema().GetDatamapFunction(g_EntSystem.GetEntitySystem(), className, functionName);
 }
 
 DEFINE_NATIVE("Schema.SetStateChanged", Bridge_SDK_Schema_SetStateChanged);

@@ -19,7 +19,6 @@
 #include "patches.h"
 #include "internal.h"
 
-#include <core/interfaces/interfaces.h>
 #include <loggingsystem/loggingsystem.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>
@@ -77,7 +76,7 @@ void GameDataPatches::Load(const std::string& game)
         auto lin = ReadGameDataField<std::string>(value, "patch", key, "linux");
         if (!signature || !win || !lin) return;
 
-        if (!g_GameDataManager.GetSignatures().Exists(*signature)) {
+        if (!GameDataManager::GetGameDataManager().GetSignatures().Exists(*signature)) {
             LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to parse patch '{}'.\nError: Couldn't find the signature '{}'.\n", key, *signature));
             return;
         }
@@ -107,7 +106,7 @@ void GameDataPatches::Apply(const std::string& name)
     }
 
     auto& patch = it->second;
-    auto* address = static_cast<uint8_t*>(g_GameDataManager.GetSignatures().Fetch(patch.signature));
+    auto* address = static_cast<uint8_t*>(GameDataManager::GetGameDataManager().GetSignatures().Fetch(patch.signature));
     if (!address) {
         LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to apply patch '{}'.\nError: Couldn't find the signature '{}'.\n", name, patch.signature));
         return;
@@ -132,7 +131,7 @@ void GameDataPatches::Revert(const std::string& name)
     }
 
     auto& patch = it->second;
-    void* address = g_GameDataManager.GetSignatures().Fetch(patch.signature);
+    void* address = GameDataManager::GetGameDataManager().GetSignatures().Fetch(patch.signature);
     if (!address) {
         LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to revert patch '{}'.\nError: Couldn't find the signature '{}'.\n", name, patch.signature));
         return;

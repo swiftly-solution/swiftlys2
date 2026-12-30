@@ -18,7 +18,7 @@
 
 #include "vfunction.h"
 
-#include <core/interfaces/interfaces.h>
+#include <memory/gamedata/manager.h>
 #include <context/context.h>
 #include <profiler/profiler.h>
 
@@ -42,7 +42,7 @@ VFunctionHook::VFunctionHook(void* callback, std::string moduleName, std::string
         Context::GetContext().GetS2BinLib()->FindVtable(moduleName.c_str(), vtableName.c_str(), &vtable);
         if (!vtable) return;
 
-        SetHookFunction(vtable, g_GameDataManager.GetOffsets().Fetch(offsetName), callback, true);
+        SetHookFunction(vtable, GameDataManager::GetGameDataManager().GetOffsets().Fetch(offsetName), callback, true);
     };
     RegisterManagedHook(this);
 }
@@ -53,7 +53,7 @@ VFunctionHook::VFunctionHook(void* callback, std::string interfaceName, std::str
     PROFILE_FUNCTION();
 
     m_fnResolve = [this, callback, interfaceName = std::move(interfaceName), offsetName = std::move(offsetName)] {
-        SetHookFunction(Context::GetContext().GetInterface(interfaceName), g_GameDataManager.GetOffsets().Fetch(offsetName), callback, false);
+        SetHookFunction(Context::GetContext().GetInterface(interfaceName), GameDataManager::GetGameDataManager().GetOffsets().Fetch(offsetName), callback, false);
     };
     RegisterManagedHook(this);
 }
@@ -64,7 +64,7 @@ VFunctionHook::VFunctionHook(void* callback, std::function<void*()> instanceReso
     PROFILE_FUNCTION();
 
     m_fnResolve = [this, callback, instanceResolver = std::move(instanceResolver), offsetName = std::move(offsetName)] {
-        SetHookFunction(instanceResolver(), g_GameDataManager.GetOffsets().Fetch(offsetName), callback, false);
+        SetHookFunction(instanceResolver(), GameDataManager::GetGameDataManager().GetOffsets().Fetch(offsetName), callback, false);
     };
     RegisterManagedHook(this);
 }

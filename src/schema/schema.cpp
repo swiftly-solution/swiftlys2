@@ -26,7 +26,7 @@
 #include <format>
 #include <vector>
 
-#include <core/interfaces/interfaces.h>
+#include <public/entity2/entitysystem.h>
 #include <context/context.h>
 #include <loggingsystem/loggingsystem.h>
 #include <public/networksystem/networkvar.h>
@@ -173,11 +173,10 @@ int32_t CSDKSchema::GetOffset(uint64_t uHash)
     return field ? static_cast<int32_t>(field->m_uOffset) : -1;
 }
 
-void* CSDKSchema::GetDatamapFunction(const char* className, const char* functionName)
+void* CSDKSchema::GetDatamapFunction(CEntitySystem* entitySystem, const char* className, const char* functionName)
 {
     PROFILE_FUNCTION();
 
-    auto entitySystem = g_EntSystem.GetEntitySystem();
     if (entitySystem == nullptr)
         return nullptr;
 
@@ -193,4 +192,10 @@ void* CSDKSchema::GetDatamapFunction(const char* className, const char* function
     void* address = nullptr;
     std::memcpy(&address, &func, sizeof(address));
     return address;
+}
+
+CSDKSchema& CSDKSchema::GetSDKSchema()
+{
+    static CSDKSchema schema;
+    return schema;
 }

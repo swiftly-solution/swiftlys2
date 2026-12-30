@@ -24,21 +24,21 @@ void* Bridge_Hooks_AllocateHook()
 {
     PROFILE_FUNCTION();
 
-    return g_HooksManager.CreateFunctionHook();
+    return HooksManager::GetHooksManager().CreateFunctionHook();
 }
 
 void* Bridge_Hooks_AllocateMHook()
 {
     PROFILE_FUNCTION();
 
-    return g_HooksManager.CreateMFunctionHook();
+    return HooksManager::GetHooksManager().CreateMFunctionHook();
 }
 
 void Bridge_Hooks_DeallocateHook(void* hook)
 {
     PROFILE_FUNCTION();
 
-    g_HooksManager.DestroyFunctionHook(static_cast<FunctionHook*>(hook));
+    HooksManager::GetHooksManager().DestroyFunctionHook(static_cast<FunctionHook*>(hook));
 }
 
 void Bridge_Hooks_SetHook(void* hook, void* func, void* callback)

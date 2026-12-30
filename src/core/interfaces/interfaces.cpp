@@ -19,11 +19,7 @@
 #include <core/interfaces/interfaces.h>
 #include <core/entrypoint.h>
 
-MemoryAllocator g_MemoryAllocator;
-HooksManager g_HooksManager;
-GameDataManager g_GameDataManager;
 CEntSystem g_EntSystem;
-CSDKSchema g_SDKSchema;
 CConvarManager g_ConvarManager;
 CEventManager g_GameEventManager;
 CScriptingAPI g_ScriptingAPI;
@@ -31,5 +27,4 @@ CPlayerManager g_PlayerManager;
 CVoiceManager g_VoiceManager;
 CServerCommands g_ServerCommands;
 CNetMessages g_NetMessages;
-CConsoleOutput g_ConsoleOutput;
 CExtensionHost g_ExtensionHost;

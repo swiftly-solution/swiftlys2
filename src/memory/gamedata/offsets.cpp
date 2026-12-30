@@ -19,7 +19,6 @@
 #include "offsets.h"
 #include "internal.h"
 
-#include <core/interfaces/interfaces.h>
 #include <loggingsystem/loggingsystem.h>
 #include <platform/platform.h>
 #include <profiler/profiler.h>

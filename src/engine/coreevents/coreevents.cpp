@@ -24,7 +24,7 @@
 #include <extension/impl/event/event_manager.h>
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>
-#include <scripting/engine/events.h>
+#include <events/events.h>
 
 #include <public/game/igamesystem.h>
 #include <public/steamworks/steam_gameserver.h>

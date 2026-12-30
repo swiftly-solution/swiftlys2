@@ -18,7 +18,6 @@
 
 #include "manager.h"
 
-#include <core/interfaces/interfaces.h>
 #include <loggingsystem/loggingsystem.h>
 #include <profiler/profiler.h>
 
@@ -120,4 +119,10 @@ void HooksManager::Shutdown()
 
     delete g_pManagedHooks;
     g_pManagedHooks = nullptr;
+}
+
+HooksManager& HooksManager::GetHooksManager()
+{
+    static HooksManager manager;
+    return manager;
 }

@@ -18,9 +18,8 @@
 
 #include "consolelogger.h"
 
-#include <core/interfaces/interfaces.h>
 #include <context/context.h>
-#include <engine/consoleoutput/consoleoutput.h>
+#include <console/consoleoutput.h>
 #include <filesystem/filesystem.h>
 #include <configuration/configuration.h>
 #include <crashreporter/crashreporter.h>
@@ -38,7 +37,6 @@
 #include <filesystem>
 #include <vector>
 
-ConsoleLogger g_ConsoleLogger;
 
 namespace fs = std::filesystem;
 
@@ -89,7 +87,7 @@ void ConsoleLogger::Initialize()
     if (!m_enabled)
         return;
 
-    CrashReporter::GetCrashReporter().SetCrashFlushCallback([] { g_ConsoleLogger.FlushQueue(); });
+    CrashReporter::GetCrashReporter().SetCrashFlushCallback([] { ConsoleLogger::GetConsoleLogger().FlushQueue(); });
 
     const int writeIntervalMs = configuration.GetValueOr("core.ConsoleLogger.WriteIntervalMs", m_writeIntervalMs);
     m_writeIntervalMs = (writeIntervalMs > 0) ? writeIntervalMs : 2000;
@@ -130,14 +128,13 @@ void ConsoleLogger::Initialize()
     }
 
     StopWorker();
-    m_running = true;
+    m_done.Open();
     m_thread = std::thread(&ConsoleLogger::WorkerThread, this);
 
-    m_listenerId = g_ConsoleOutput.AddConsoleListener(
+    m_listenerId = CConsoleOutput::GetConsoleOutput().AddConsoleListener(
         [this](const std::string& message)
         {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            m_queue.push(std::format("[{}] {}", GetTimestampString(), message));
+            m_entries.Send(std::format("[{}] {}", GetTimestampString(), message));
         });
 }
 
@@ -150,7 +147,7 @@ void ConsoleLogger::Shutdown()
 
     if (m_listenerId != UINT64_MAX)
     {
-        g_ConsoleOutput.RemoveConsoleListener(m_listenerId);
+        CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(m_listenerId);
         m_listenerId = UINT64_MAX;
     }
 
@@ -169,11 +166,7 @@ void ConsoleLogger::StopWorker()
 {
     PROFILE_FUNCTION();
 
-    {
-        std::lock_guard<std::mutex> lock(m_mutex);
-        m_running = false;
-    }
-    m_cv.notify_all();
+    m_done.Close();
     if (m_thread.joinable())
         m_thread.join();
 }
@@ -192,38 +185,27 @@ void ConsoleLogger::FlushQueue()
     if (targetFile.empty())
         return;
 
-    std::queue<std::string> local;
-    {
-        std::lock_guard<std::mutex> lock(m_mutex);
-        std::swap(local, m_queue);
-    }
-
-    if (local.empty())
-        return;
-
-    WriteEntries(local, targetFile);
+    std::vector<std::string> entries;
+    if (m_entries.TryReceive(entries))
+        WriteEntries(entries, targetFile);
 }
 
 void ConsoleLogger::WorkerThread()
 {
     PROFILE_FUNCTION();
 
-    std::unique_lock<std::mutex> lock(m_mutex);
-    while (m_running)
+    std::vector<std::string> entries;
+    bool done = false;
+
+    while (!done)
     {
-        m_cv.wait_for(lock, std::chrono::milliseconds(m_writeIntervalMs), [this] { return !m_running.load(); });
-
-        std::queue<std::string> local;
-        std::swap(local, m_queue);
-        lock.unlock();
-
-        ProcessBatch(local);
-
-        lock.lock();
+        done = m_done.WaitClosed(std::chrono::milliseconds(m_writeIntervalMs));
+        if (m_entries.TryReceive(entries))
+            ProcessBatch(entries);
     }
 }
 
-void ConsoleLogger::ProcessBatch(std::queue<std::string>& entries)
+void ConsoleLogger::ProcessBatch(std::vector<std::string>& entries)
 {
     PROFILE_FUNCTION();
 
@@ -256,7 +238,7 @@ void ConsoleLogger::ProcessBatch(std::queue<std::string>& entries)
     }
 }
 
-void ConsoleLogger::WriteEntries(std::queue<std::string>& entries, const std::filesystem::path& targetFile)
+void ConsoleLogger::WriteEntries(std::vector<std::string>& entries, const std::filesystem::path& targetFile)
 {
     PROFILE_FUNCTION();
 
@@ -267,16 +249,14 @@ void ConsoleLogger::WriteEntries(std::queue<std::string>& entries, const std::fi
     if (!f)
         return;
 
-    while (!entries.empty())
+    for (auto& entry : entries)
     {
-        std::string entry = std::move(entries.front());
         Terminal::ClearColors(entry);
         Terminal::StripANSIEscapes(entry);
         entry.erase(std::remove(entry.begin(), entry.end(), '\r'), entry.end());
         std::fwrite(entry.c_str(), 1, entry.size(), f);
         if (entry.empty() || entry.back() != '\n')
             std::fputc('\n', f);
-        entries.pop();
     }
 
     std::fflush(f);
@@ -347,4 +327,10 @@ void ConsoleLogger::ApplyTimeIntervalRotation(const std::filesystem::path& dir)
         if (!ec && (now - mtime) > maxAge)
             fs::remove(entry.path(), ec);
     }
+}
+
+ConsoleLogger& ConsoleLogger::GetConsoleLogger()
+{
+    static ConsoleLogger logger;
+    return logger;
 }

@@ -27,7 +27,7 @@ bool InitGameSystem()
 {
     PROFILE_FUNCTION();
 
-    void* ptr = g_GameDataManager.GetSignatures().Fetch("IGameSystem::InitAllSystems->pFirst");
+    void* ptr = GameDataManager::GetGameDataManager().GetSignatures().Fetch("IGameSystem::InitAllSystems->pFirst");
     if (!ptr) {
         LoggingSystem::GetLoggingSystem().Error("Game System", "Couldn't find signature for 'IGameSystem::InitAllSystems->pFirst'!\n");
         return false;

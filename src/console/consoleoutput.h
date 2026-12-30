@@ -19,6 +19,8 @@
 #ifndef src_engine_consoleoutput_consoleoutput_h
 #define src_engine_consoleoutput_consoleoutput_h
 
+#include <tools/channel.h>
+
 #include <atomic>
 #include <cstdarg>
 #include <cstdint>
@@ -35,6 +37,8 @@ struct ConsoleFilter;
 class CConsoleOutput
 {
 public:
+    static CConsoleOutput& GetConsoleOutput();
+
     CConsoleOutput();
     ~CConsoleOutput();
 
@@ -58,7 +62,6 @@ private:
 
     bool FilterOrQueueMessage(const char* str, va_list* args, bool filterEnabled, bool hasListeners);
     void DispatchWorker();
-    void DispatchQueuedListeners();
 
     std::atomic<uint32_t> m_WorkState{ 0 };
     std::atomic<bool> m_SkipNextNewlineOnlyLog{ false };
@@ -71,14 +74,8 @@ private:
     std::map<uint64_t, std::function<void(const std::string&)>> m_Listeners;
     uint64_t m_NextListenerId = 0;
 
-    std::mutex m_QueueMutex;
-    std::mutex m_DispatchMutex;
-    std::vector<std::string> m_QueuedMessages;
-    std::vector<std::string> m_DispatchedMessages;
-    std::atomic<bool> m_HasQueuedMessages{ false };
-
+    Channel<std::string> m_Messages;
     std::thread m_DispatchThread;
-    std::atomic<bool> m_DispatchRunning{ false };
 };
 
 #endif

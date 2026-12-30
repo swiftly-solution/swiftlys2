@@ -28,6 +28,8 @@
 class GameDataManager
 {
 public:
+    static GameDataManager& GetGameDataManager();
+
     [[nodiscard]] GameDataSignatures& GetSignatures() noexcept { return m_signatures; }
     [[nodiscard]] GameDataOffsets& GetOffsets() noexcept { return m_offsets; }
     [[nodiscard]] GameDataPatches& GetPatches() noexcept { return m_patches; }

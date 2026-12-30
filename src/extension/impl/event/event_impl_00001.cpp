@@ -106,9 +106,9 @@ static sw_status add_precache_resource(
     int32_t offset = g_AddResourceOffset.load(std::memory_order_acquire);
     if (offset == -2) [[unlikely]]
     {
-        if (g_GameDataManager.GetOffsets().Exists("CEntityResourceManifest::AddResource"))
+        if (GameDataManager::GetGameDataManager().GetOffsets().Exists("CEntityResourceManifest::AddResource"))
         {
-            offset = static_cast<int32_t>(g_GameDataManager.GetOffsets().Fetch("CEntityResourceManifest::AddResource"));
+            offset = static_cast<int32_t>(GameDataManager::GetGameDataManager().GetOffsets().Fetch("CEntityResourceManifest::AddResource"));
         }
         else
         {

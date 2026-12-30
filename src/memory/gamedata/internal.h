@@ -21,7 +21,6 @@
 
 #include "manager.h"
 
-#include <core/interfaces/interfaces.h>
 #include <loggingsystem/loggingsystem.h>
 
 #include <nlohmann/json.hpp>

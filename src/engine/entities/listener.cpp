@@ -21,7 +21,7 @@
 #include <core/interfaces/interfaces.h>
 #include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
-#include <scripting/engine/events.h>
+#include <events/events.h>
 #include <profiler/profiler.h>
 
 #include <server/players/manager.h>

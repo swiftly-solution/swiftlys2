@@ -19,19 +19,20 @@
 #ifndef src_monitor_consolelogger_consolelogger_h
 #define src_monitor_consolelogger_consolelogger_h
 
-#include <atomic>
-#include <mutex>
+#include <tools/channel.h>
 
-#include <condition_variable>
 #include <cstdint>
 #include <filesystem>
-#include <queue>
 #include <string>
 #include <thread>
+#include <variant>
+#include <vector>
 
 class ConsoleLogger
 {
 public:
+    static ConsoleLogger& GetConsoleLogger();
+
     ~ConsoleLogger();
 
     void Initialize();
@@ -40,18 +41,16 @@ public:
 
 private:
     void        WorkerThread();
-    void        ProcessBatch(std::queue<std::string>& entries);
+    void        ProcessBatch(std::vector<std::string>& entries);
     void        StopWorker();
     std::filesystem::path GetDailyLogPath() const;
     void        ApplyFileCountRotation(const std::filesystem::path& dir);
     void        ApplyTimeIntervalRotation(const std::filesystem::path& dir);
-    void        WriteEntries(std::queue<std::string>& entries, const std::filesystem::path& targetFile);
+    void        WriteEntries(std::vector<std::string>& entries, const std::filesystem::path& targetFile);
 
-    std::queue<std::string>  m_queue;
-    std::mutex               m_mutex;
-    std::condition_variable m_cv;
-    std::thread              m_thread;
-    std::atomic<bool>        m_running{ false };
+    Channel<std::string>    m_entries;
+    Channel<std::monostate> m_done; // never sent to, closing it stops the worker
+    std::thread             m_thread;
 
     uint64_t    m_listenerId = UINT64_MAX;
     bool        m_enabled = false;
@@ -67,6 +66,5 @@ private:
     std::filesystem::path m_currentLogFile;
 };
 
-extern ConsoleLogger g_ConsoleLogger;
 
 #endif

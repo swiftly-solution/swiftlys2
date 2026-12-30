@@ -22,7 +22,7 @@
 #include <core/dll/extern.h>
 #include <string>
 
-#include <engine/consoleoutput/consoleoutput.h>
+#include <console/consoleoutput.h>
 #include <engine/convars/convars.h>
 #include <engine/entities/entitysystem.h>
 #include <engine/gameevents/gameevents.h>
@@ -37,7 +37,7 @@
 #include <scripting/scripting.h>
 #include <api/tracer/tracer.h>
 
-#include <sdk/schema.h>
+#include <schema/schema.h>
 
 #include <server/commands/manager.h>
 #include <server/players/manager.h>
@@ -62,11 +62,7 @@
  * Project Singletons
  */
 
-extern MemoryAllocator g_MemoryAllocator;
-extern HooksManager g_HooksManager;
-extern GameDataManager g_GameDataManager;
 extern CEntSystem g_EntSystem;
-extern CSDKSchema g_SDKSchema;
 extern CConvarManager g_ConvarManager;
 extern CEventManager g_GameEventManager;
 extern CScriptingAPI g_ScriptingAPI;
@@ -74,7 +70,6 @@ extern CPlayerManager g_PlayerManager;
 extern CVoiceManager g_VoiceManager;
 extern CServerCommands g_ServerCommands;
 extern CNetMessages g_NetMessages;
-extern CConsoleOutput g_ConsoleOutput;
 extern CExtensionHost g_ExtensionHost;
 
 

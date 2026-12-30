@@ -37,7 +37,7 @@
 #include <network/netmessages/netmessages.h>
 #include <public/engine2/networkgameserverbase.h>
 #include <public/engine2/serversideclient.h>
-#include <scripting/engine/events.h>
+#include <events/events.h>
 
 #include <algorithm>
 #include <bit>
@@ -79,16 +79,16 @@ static const PlayerSchemaOffsets& GetPlayerOffsets() noexcept
 {
     if (!s_PlayerOffsets.resolved) [[unlikely]]
     {
-        s_PlayerOffsets.teamNum = g_SDKSchema.GetOffset(CBaseEntity_m_iTeamNum);
-        s_PlayerOffsets.playerName = g_SDKSchema.GetOffset(CBasePlayerController_m_iszPlayerName);
-        s_PlayerOffsets.actionTrackingServices = g_SDKSchema.GetOffset(CCSPlayerController_m_pActionTrackingServices);
-        s_PlayerOffsets.matchStats = g_SDKSchema.GetOffset(CCSPlayer_ActionTrackingServices_m_matchStats);
-        s_PlayerOffsets.kills = g_SDKSchema.GetOffset(CSPerRoundStats_t_m_iKills);
-        s_PlayerOffsets.pawn = g_SDKSchema.GetOffset(CBasePlayerController_m_hPawn);
-        s_PlayerOffsets.playerPawn = g_SDKSchema.GetOffset(CCSPlayerController_m_hPlayerPawn);
-        s_PlayerOffsets.movementServices = g_SDKSchema.GetOffset(CBasePlayerPawn_m_pMovementServices);
-        s_PlayerOffsets.buttons = g_SDKSchema.GetOffset(CPlayer_MovementServices_m_nButtons);
-        s_PlayerOffsets.buttonStates = g_SDKSchema.GetOffset(CInButtonState_m_pButtonStates);
+        s_PlayerOffsets.teamNum = CSDKSchema::GetSDKSchema().GetOffset(CBaseEntity_m_iTeamNum);
+        s_PlayerOffsets.playerName = CSDKSchema::GetSDKSchema().GetOffset(CBasePlayerController_m_iszPlayerName);
+        s_PlayerOffsets.actionTrackingServices = CSDKSchema::GetSDKSchema().GetOffset(CCSPlayerController_m_pActionTrackingServices);
+        s_PlayerOffsets.matchStats = CSDKSchema::GetSDKSchema().GetOffset(CCSPlayer_ActionTrackingServices_m_matchStats);
+        s_PlayerOffsets.kills = CSDKSchema::GetSDKSchema().GetOffset(CSPerRoundStats_t_m_iKills);
+        s_PlayerOffsets.pawn = CSDKSchema::GetSDKSchema().GetOffset(CBasePlayerController_m_hPawn);
+        s_PlayerOffsets.playerPawn = CSDKSchema::GetSDKSchema().GetOffset(CCSPlayerController_m_hPlayerPawn);
+        s_PlayerOffsets.movementServices = CSDKSchema::GetSDKSchema().GetOffset(CBasePlayerPawn_m_pMovementServices);
+        s_PlayerOffsets.buttons = CSDKSchema::GetSDKSchema().GetOffset(CPlayer_MovementServices_m_nButtons);
+        s_PlayerOffsets.buttonStates = CSDKSchema::GetSDKSchema().GetOffset(CInButtonState_m_pButtonStates);
         s_PlayerOffsets.resolved = s_PlayerOffsets.pawn >= 0 && s_PlayerOffsets.buttonStates >= 0;
     }
     return s_PlayerOffsets;
