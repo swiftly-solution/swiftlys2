@@ -15,6 +15,7 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
     private int pageOffset;
     private int focusedIndex;
     private IReadOnlyList<IMenuComponent> pageSelectables = [];
+    private volatile IMenuComponent[]? pageComponents;
 
     public IPlayer Player { get; } = player;
 
@@ -42,6 +43,11 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
     public IReadOnlyList<IMenuComponent> PageSelectables {
         get { lock (stateLock) { return pageSelectables; } }
         internal set { lock (stateLock) { pageSelectables = value; } }
+    }
+
+    internal IMenuComponent[]? PageComponents {
+        get => pageComponents;
+        set => pageComponents = value;
     }
 
     public IMenuComponent? FocusedComponent => menu.FocusableAtClamped(this, FocusedIndex);
