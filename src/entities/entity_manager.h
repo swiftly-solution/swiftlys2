@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_extension_impl_entity_entity_manager_h
-#define src_extension_impl_entity_entity_manager_h
+#ifndef _src_entities_entity_manager_h
+#define _src_entities_entity_manager_h
 
 #include <api/extension/sw_extension.h>
 

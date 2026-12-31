@@ -16,34 +16,21 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_engine_voicemanager_voicemanager_h
-#define src_engine_voicemanager_voicemanager_h
+#ifndef _src_entities_listener_h
+#define _src_entities_listener_h
 
-enum ListenOverride
+#include <public/const.h>
+#include <public/game/gameentitysystem.h>
+#include <utils/bitvec.h>
+
+class CEntityListener : public IEntityListener
 {
-    Listen_Default = 0,
-    Listen_Mute,
-    Listen_Hear
+    void OnEntityCreated(CEntityInstance* pEntity) override;
+    void OnEntitySpawned(CEntityInstance* pEntity) override;
+    void OnEntityDeleted(CEntityInstance* pEntity) override;
+    void OnEntityParentChanged(CEntityInstance* pEntity, CEntityInstance* pNewParent) override;
 };
 
-enum VoiceFlagValue
-{
-    Speak_Normal = 0,
-    Speak_Muted = 1 << 0,
-    Speak_All = 1 << 1,
-    Speak_ListenAll = 1 << 2,
-    Speak_Team = 1 << 3,
-    Speak_ListenTeam = 1 << 4,
-};
-
-class CVoiceManager
-{
-public:
-    void SetClientListenOverride(int playerid, int targetid, ListenOverride value);
-    ListenOverride GetClientListenOverride(int playerid, int targetid);
-
-    void SetClientVoiceFlags(int playerid, VoiceFlagValue flags);
-    VoiceFlagValue GetClientVoiceFlags(int playerid);
-};
+extern CEntityListener g_entityListener;
 
 #endif

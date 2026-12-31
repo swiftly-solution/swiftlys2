@@ -16,11 +16,12 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_server_players_player_h
-#define src_server_players_player_h
+#ifndef _src_players_player_h
+#define _src_players_player_h
 
-#include <engine/voicemanager/voicemanager.h>
+#include <players/voicemanager.h>
 #include <utils/bitvec.h>
+#include <entities/blocked_transmit.h>
 
 #include <public/const.h>
 #include <public/game/igameevents.h>
@@ -48,75 +49,8 @@ enum MessageType : uint8_t
     CenterHTML = 100,
 };
 
-extern std::atomic<uint64_t> g_BlockedTransmitPlayerMask;
 extern std::atomic<uint64_t> g_CustomVoicePlayerMask;
 
-struct BlockedTransmitInfo
-{
-    static constexpr int NUM_QWORDS = (MAX_EDICTS + 63) >> 6;
-
-    CBitVector<MAX_EDICTS> blockedTransmitBits;
-    CBitVector<NUM_QWORDS> activeQWords;
-    std::mutex mutex;
-    std::atomic<int> blockedCount{0};
-    int ownerSlot = -1;
-
-    void Block(int entityidx)
-    {
-        if (entityidx < 0 || entityidx >= MAX_EDICTS)
-            return;
-        if (blockedTransmitBits.IsBitSet(entityidx))
-            return;
-        blockedTransmitBits.Set(entityidx);
-        activeQWords.Set(entityidx >> 6);
-        const int prev = blockedCount.fetch_add(1, std::memory_order_release);
-        if (prev == 0 && static_cast<uint32_t>(ownerSlot) < 64u)
-        {
-            g_BlockedTransmitPlayerMask.fetch_or(1ULL << ownerSlot, std::memory_order_release);
-        }
-    }
-
-    void Unblock(int entityidx)
-    {
-        if (entityidx < 0 || entityidx >= MAX_EDICTS)
-            return;
-        if (!blockedTransmitBits.IsBitSet(entityidx))
-            return;
-        blockedTransmitBits.Clear(entityidx);
-        const int qword = entityidx >> 6;
-        if (blockedTransmitBits.GetQWordUnchecked(qword) == 0ULL)
-        {
-            activeQWords.Clear(qword);
-        }
-        const int prev = blockedCount.fetch_sub(1, std::memory_order_release);
-        if (prev == 1 && static_cast<uint32_t>(ownerSlot) < 64u)
-        {
-            g_BlockedTransmitPlayerMask.fetch_and(~(1ULL << ownerSlot), std::memory_order_release);
-        }
-    }
-
-    void UnblockAll()
-    {
-        activeQWords.ForEachSetBit([this](int qword) { blockedTransmitBits.ClearQWordUnchecked(qword); });
-        activeQWords.ClearAll();
-        blockedCount.store(0, std::memory_order_release);
-        if (static_cast<uint32_t>(ownerSlot) < 64u)
-        {
-            g_BlockedTransmitPlayerMask.fetch_and(~(1ULL << ownerSlot), std::memory_order_release);
-        }
-    }
-
-    void Filter(CBitVector<MAX_EDICTS>& transmit, CBitVector<MAX_EDICTS>& nonTransmit) const noexcept
-    {
-        activeQWords.ForEachSetBit(
-            [&](int qword)
-            {
-                const uint64_t blocked = blockedTransmitBits.GetQWordUnchecked(qword);
-                nonTransmit.OrQWordUnchecked(qword, transmit.GetQWordUnchecked(qword) & blocked);
-                transmit.MaskOutQWordUnchecked(qword, blocked);
-            });
-    }
-};
 
 void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& message, std::optional<int> team);
 void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask);

@@ -19,10 +19,7 @@
 #include <core/interfaces/interfaces.h>
 #include <core/entrypoint.h>
 
-CEntSystem g_EntSystem;
 CConvarManager g_ConvarManager;
 CScriptingAPI g_ScriptingAPI;
-CPlayerManager g_PlayerManager;
-CVoiceManager g_VoiceManager;
 CServerCommands g_ServerCommands;
 CExtensionHost g_ExtensionHost;

@@ -17,6 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
+#include <entities/entitysystem.h>
 #include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
@@ -38,7 +39,7 @@ void* Bridge_SDK_Schema_GetDatamapFunction(const char* className, const char* fu
 {
     PROFILE_FUNCTION();
 
-    return CSDKSchema::GetSDKSchema().GetDatamapFunction(g_EntSystem.GetEntitySystem(), className, functionName);
+    return CSDKSchema::GetSDKSchema().GetDatamapFunction(CEntSystem::GetEntSystem().GetEntitySystem(), className, functionName);
 }
 
 DEFINE_NATIVE("Schema.SetStateChanged", Bridge_SDK_Schema_SetStateChanged);

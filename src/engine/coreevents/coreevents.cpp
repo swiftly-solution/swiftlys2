@@ -17,10 +17,11 @@
  ************************************************************************************************/
 
 #include "coreevents.h"
+#include <players/manager.h>
 
 #include <core/interfaces/interfaces.h>
 #include <profiler/profiler.h>
-#include <extension/impl/entity/entity_manager.h>
+#include <entities/entity_manager.h>
 #include <events/event_manager.h>
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>
@@ -72,10 +73,10 @@ void CSteamAuthListener::OnValidateAuthTicket(ValidateAuthTicketResponse_t* resp
     const bool authorized = (response->m_eAuthSessionResponse == k_EAuthSessionResponseOK);
     const int32_t auth_code = static_cast<int32_t>(response->m_eAuthSessionResponse);
 
-    const int cap = g_PlayerManager.GetPlayerCap();
+    const int cap = CPlayerManager::GetPlayerManager().GetPlayerCap();
     for (int i = 0; i < cap; ++i)
     {
-        auto* player = g_PlayerManager.GetPlayer(i);
+        auto* player = CPlayerManager::GetPlayerManager().GetPlayer(i);
         if (player && player->GetUnauthorizedSteamID() == steam_id)
         {
             NotifyPlayerSteamAuth(i, steam_id, authorized, auth_code);
@@ -306,7 +307,7 @@ void NotifyPlayerSteamAuth(int playerid, uint64_t steam_id, bool authorized, int
 {
     PROFILE_FUNCTION();
 
-    auto* player = g_PlayerManager.GetPlayer(playerid);
+    auto* player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
     {
         return;

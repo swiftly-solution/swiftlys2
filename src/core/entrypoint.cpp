@@ -17,6 +17,10 @@
  ************************************************************************************************/
 
 #include "entrypoint.h"
+#include <entities/blocked_transmit.h>
+#include <entities/player_hooks.h>
+#include <entities/entitysystem.h>
+#include <players/manager.h>
 #include <console/colors.h>
 #include <gameevents/gameevents.h>
 #include <platform/dynlib.h>
@@ -83,7 +87,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
         .removeConCommandCreated = [](uint64_t id) { g_ConvarManager.RemoveConCommandCreatedListener(id); },
         .addConsoleOutput = [](std::function<void(const std::string&)> callback) { return CConsoleOutput::GetConsoleOutput().AddConsoleListener(std::move(callback)); },
         .removeConsoleOutput = [](uint64_t id) { CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(id); },
-        .requestButtonSync = [] { g_PlayerManager.RequestButtonSync(); },
+        .requestButtonSync = [] { CPlayerManager::GetPlayerManager().RequestButtonSync(); },
     });
     m_iKind = kind;
 
@@ -166,9 +170,17 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
 
     CNetMessages::GetNetMessages().SetListenEventsHandler([](int playerid, CBitVector<8192>& eventIDs)
     {
-        if (auto* player = g_PlayerManager.GetPlayer(playerid))
+        if (auto* player = CPlayerManager::GetPlayerManager().GetPlayer(playerid))
             player->SetListeningGameEvents(eventIDs);
     });
+
+    GetEntityPlayerHooks().findBlockedTransmitInfo = [](int slot) -> BlockedTransmitInfo*
+    {
+        auto* player = CPlayerManager::GetPlayerManager().GetPlayer(slot);
+        return player ? &player->GetBlockedTransmittingBits() : nullptr;
+    };
+    GetEntityPlayerHooks().getPlayerCap = [] { return CPlayerManager::GetPlayerManager().GetPlayerCap(); };
+    GetEntityPlayerHooks().cleanupStaleFakePlayers = [] { CPlayerManager::GetPlayerManager().CleanupStaleFakePlayers(); };
 
     HooksManager::GetHooksManager().Initialize();
 
@@ -188,7 +200,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind)
         return false;
     }
 
-    g_PlayerManager.Initialize();
+    CPlayerManager::GetPlayerManager().Initialize();
 
     StartFixes();
 
@@ -262,8 +274,8 @@ bool SwiftlyCore::Unload()
     g_ExtensionEvent.Shutdown();
     ShutdownCoreEvents();
     HooksManager::GetHooksManager().Shutdown();
-    g_PlayerManager.Shutdown();
-    g_EntSystem.Shutdown();
+    CPlayerManager::GetPlayerManager().Shutdown();
+    CEntSystem::GetEntSystem().Shutdown();
     g_ServerCommands.Shutdown();
     g_ConvarManager.Shutdown();
 

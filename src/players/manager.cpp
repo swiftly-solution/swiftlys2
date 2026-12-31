@@ -16,17 +16,21 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <loggingsystem/loggingsystem.h>
+#include <filesystem/filesystem.h>
+#include <memory/gamedata/manager.h>
+#include <schema/schema.h>
+#include <gameevents/gameevents.h>
+
 #include "manager.h"
 #include <memory/hooks/vfunction.h>
 
-#include <core/interfaces/interfaces.h>
 #include <crashreporter/crashreporter.h>
 #include <context/context.h>
 #include <profiler/profiler.h>
 #include <utils/bitvec.h>
 
 #include <engine/coreevents/coreevents.h>
-#include <engine/entities/listener.h>
 #include <events/event_manager.h>
 
 #include <public/tier0/recipientfilter.h>
@@ -36,7 +40,6 @@
 
 #include <bit>
 
-std::atomic<uint64_t> g_BlockedTransmitPlayerMask{0};
 std::atomic<uint64_t> g_CustomVoicePlayerMask{0};
 
 void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last);
@@ -148,7 +151,7 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
 
     if(type == ClientPutInServerType_t::CLIENT_PUT_IN_SERVER_HLTV)
     {
-        auto player = g_PlayerManager.GetPlayer(slot.Get());
+        auto player = CPlayerManager::GetPlayerManager().GetPlayer(slot.Get());
         if(player)
         {
             CBitVector<8192> filledBitVector;
@@ -198,7 +201,7 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
         if (static_cast<uint32_t>(slot) >= MAX_PLAYERS || ((blockedPlayers >> slot) & 1ULL) == 0)
             continue;
 
-        auto* player = g_PlayerManager.GetPlayer(slot);
+        auto* player = CPlayerManager::GetPlayerManager().GetPlayer(slot);
         if (!player)
             continue;
 
@@ -242,19 +245,19 @@ void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last)
         g_ExtensionEvent.HasListeners(ExtensionEventKind::ClientKeyStateChanged) ||
         (std::atomic_ref(g_pOnClientKeyStateChangedCallback).load(std::memory_order_acquire) != nullptr);
 
-    if (g_PlayerManager.ConsumeButtonSyncRequest()) [[unlikely]]
+    if (CPlayerManager::GetPlayerManager().ConsumeButtonSyncRequest()) [[unlikely]]
     {
-        g_PlayerManager.SyncAllPlayerButtons();
+        CPlayerManager::GetPlayerManager().SyncAllPlayerButtons();
     }
 
-    uint64_t activeMask = g_PlayerManager.GetActiveMask();
+    uint64_t activeMask = CPlayerManager::GetPlayerManager().GetActiveMask();
     if (activeMask != 0)
     {
         while (activeMask != 0)
         {
             const int slot = std::countr_zero(activeMask);
             activeMask &= (activeMask - 1ULL);
-            if (auto* player = g_PlayerManager.GetPlayer(slot))
+            if (auto* player = CPlayerManager::GetPlayerManager().GetPlayer(slot))
             {
                 player->Think(hasKeyStateListeners);
             }
@@ -303,7 +306,7 @@ bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint6
     PROFILE_FUNCTION();
 
     auto playerid = slot.Get();
-    auto player = g_PlayerManager.RegisterPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().RegisterPlayer(playerid);
     if (!player)
     {
         return false;
@@ -312,7 +315,7 @@ bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint6
 
     if (!EvaluateClientConnect(playerid, xuid, pszName, pszNetworkID))
     {
-        g_PlayerManager.UnregisterPlayer(playerid);
+        CPlayerManager::GetPlayerManager().UnregisterPlayer(playerid);
         return false;
     }
 
@@ -329,7 +332,7 @@ void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, u
 
     if (bFakePlayer)
     {
-        auto player = g_PlayerManager.RegisterPlayer(playerid);
+        auto player = CPlayerManager::GetPlayerManager().RegisterPlayer(playerid);
         if (player)
         {
             player->SetFakeClient(true);
@@ -337,7 +340,7 @@ void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, u
             if (!EvaluateClientConnect(playerid, 0, pszName, pszNetworkID))
             {
                 player->Kick("Connection rejected by plugin.", 0);
-                g_PlayerManager.UnregisterPlayer(playerid);
+                CPlayerManager::GetPlayerManager().UnregisterPlayer(playerid);
                 return;
             }
         }
@@ -390,7 +393,7 @@ void ClientDisconnectHook(void* _this, CPlayerSlot slot, int reason, const char*
     if (g_pOnClientDisconnectCallback)
         g_pOnClientDisconnectCallback(playerid, reason);
 
-    g_PlayerManager.UnregisterPlayer(playerid);
+    CPlayerManager::GetPlayerManager().UnregisterPlayer(playerid);
 }
 
 void ClientVoiceHook(void* _this, CPlayerSlot slot)
@@ -506,4 +509,10 @@ void CPlayerManager::SendMsg(MessageType type, const std::string& message, int d
 
     CBroadcastRecipientFilter filter;
     PostTextMsg(&filter, type, message, 0);
+}
+
+CPlayerManager& CPlayerManager::GetPlayerManager()
+{
+    static CPlayerManager manager;
+    return manager;
 }

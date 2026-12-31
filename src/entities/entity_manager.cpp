@@ -16,9 +16,19 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <context/context.h>
+#include <loggingsystem/loggingsystem.h>
+#include <filesystem/filesystem.h>
+#include <memory/gamedata/manager.h>
+#include <memory/hooks/vfunction.h>
+#include <schema/schema.h>
+#include <events/event_manager.h>
+#include <events/events.h>
+#include <gameevents/gameevents.h>
+
 #include "entity_manager.h"
 
-#include <core/interfaces/interfaces.h>
+#include <entities/player_hooks.h>
 #include <profiler/profiler.h>
 
 #include <public/entity2/entityidentity.h>
@@ -1394,7 +1404,7 @@ sw_status ExtensionEntityManager::SetTransmitState(
     }
 
     const bool should_block = !transmitting;
-    const int32_t cap = g_PlayerManager.GetPlayerCap();
+    const int32_t cap = GetEntityPlayerHooks().getPlayerCap();
 
     if (player_id == SW_ALL_PLAYERS)
     {
@@ -1404,12 +1414,12 @@ sw_status ExtensionEntityManager::SetTransmitState(
             {
                 continue;
             }
-            auto* player = g_PlayerManager.GetPlayer(i);
-            if (!player)
+            auto* blocked = GetEntityPlayerHooks().findBlockedTransmitInfo(i);
+            if (!blocked)
             {
                 continue;
             }
-            auto& bv = player->GetBlockedTransmittingBits();
+            auto& bv = *blocked;
             if (!should_block && bv.blockedCount.load(std::memory_order_acquire) == 0)
             {
                 continue;
@@ -1432,8 +1442,8 @@ sw_status ExtensionEntityManager::SetTransmitState(
         return SW_E_INVALID_ARG;
     }
 
-    auto* player = g_PlayerManager.GetPlayer(player_id);
-    if (!player)
+    auto* blocked = GetEntityPlayerHooks().findBlockedTransmitInfo(player_id);
+    if (!blocked)
     {
         return SW_E_INVALID_ARG;
     }
@@ -1443,7 +1453,7 @@ sw_status ExtensionEntityManager::SetTransmitState(
         return SW_OK;
     }
 
-    auto& bv = player->GetBlockedTransmittingBits();
+    auto& bv = *blocked;
     if (!should_block && bv.blockedCount.load(std::memory_order_acquire) == 0)
     {
         return SW_OK;
@@ -1484,13 +1494,13 @@ sw_status ExtensionEntityManager::IsTransmitting(
         return SW_E_INVALID_OPERATION;
     }
 
-    if (player_id < 0 || player_id >= g_PlayerManager.GetPlayerCap())
+    if (player_id < 0 || player_id >= GetEntityPlayerHooks().getPlayerCap())
     {
         return SW_E_INVALID_ARG;
     }
 
-    auto* player = g_PlayerManager.GetPlayer(player_id);
-    if (!player)
+    auto* blocked = GetEntityPlayerHooks().findBlockedTransmitInfo(player_id);
+    if (!blocked)
     {
         return SW_E_INVALID_ARG;
     }
@@ -1501,7 +1511,7 @@ sw_status ExtensionEntityManager::IsTransmitting(
         return SW_OK;
     }
 
-    auto& bv = player->GetBlockedTransmittingBits();
+    auto& bv = *blocked;
     if (bv.blockedCount.load(std::memory_order_acquire) == 0)
     {
         *transmitting_out = 1;

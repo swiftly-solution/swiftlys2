@@ -16,15 +16,22 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <context/context.h>
+#include <loggingsystem/loggingsystem.h>
+#include <filesystem/filesystem.h>
+#include <memory/gamedata/manager.h>
+#include <memory/hooks/vfunction.h>
+#include <schema/schema.h>
+#include <gameevents/gameevents.h>
+
 #include "listener.h"
 
-#include <core/interfaces/interfaces.h>
-#include <extension/impl/entity/entity_manager.h>
+#include <entities/player_hooks.h>
+#include <entities/entity_manager.h>
 #include <events/event_manager.h>
 #include <events/events.h>
 #include <profiler/profiler.h>
 
-#include <server/players/manager.h>
 
 #include <bit>
 #include <mutex>
@@ -98,11 +105,11 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
             const int slot = std::countr_zero(blockedPlayers);
             blockedPlayers &= (blockedPlayers - 1ULL);
 
-            auto* player = g_PlayerManager.GetPlayer(slot);
-            if (!player)
+            auto* blocked = GetEntityPlayerHooks().findBlockedTransmitInfo(slot);
+            if (!blocked)
                 continue;
 
-            auto& transmittingBits = player->GetBlockedTransmittingBits();
+            auto& transmittingBits = *blocked;
             if (transmittingBits.blockedCount.load(std::memory_order_acquire) == 0)
                 continue;
 

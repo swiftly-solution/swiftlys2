@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_server_players_manager_h
-#define src_server_players_manager_h
+#ifndef _src_players_manager_h
+#define _src_players_manager_h
 
 #include "player.h"
 
@@ -34,6 +34,8 @@
 class CPlayerManager
 {
 public:
+    static CPlayerManager& GetPlayerManager();
+
     void Initialize();
     void Shutdown();
 
@@ -84,6 +86,5 @@ private:
     std::atomic<bool> m_bNeedsButtonSync{false};
 };
 
-extern CPlayerManager g_PlayerManager;
 
 #endif

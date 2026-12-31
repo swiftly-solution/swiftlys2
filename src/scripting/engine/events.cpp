@@ -20,7 +20,7 @@
 #include <core/interfaces/interfaces.h>
 #include <profiler/profiler.h>
 #include <events/events.h>
-#include <server/players/manager.h>
+#include <players/manager.h>
 
 #include <atomic>
 
@@ -61,7 +61,7 @@ void Bridge_Events_RegisterOnClientKeyStateChangedCallback(void* callback)
     const bool wasNull = (cbRef.load(std::memory_order_acquire) == nullptr);
     if (wasNull && newCb != nullptr)
     {
-        g_PlayerManager.RequestButtonSync();
+        CPlayerManager::GetPlayerManager().RequestButtonSync();
     }
     cbRef.store(newCb, std::memory_order_release);
 }

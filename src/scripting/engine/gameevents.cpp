@@ -19,7 +19,7 @@
 #include <core/interfaces/interfaces.h>
 
 #include <gameevents/gameevents.h>
-#include <server/players/manager.h>
+#include <players/manager.h>
 #include <profiler/profiler.h>
 
 #include <public/entity2/entityhandle.h>
@@ -291,7 +291,7 @@ void Bridge_GameEvents_FireEventToClient(void* event, int playerid)
 
     if (!event)
         return;
-    auto* player = g_PlayerManager.GetPlayer(playerid);
+    auto* player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return;
     auto* gameEvent = static_cast<IGameEvent*>(event);
@@ -309,7 +309,7 @@ void Bridge_GameEvents_FireEventToClients(void* event, uint64_t playerMask)
 
     auto* gameEvent = static_cast<IGameEvent*>(event);
     const int eventId = gameEvent->GetID();
-    uint64_t remaining = playerMask & g_PlayerManager.GetActiveMask();
+    uint64_t remaining = playerMask & CPlayerManager::GetPlayerManager().GetActiveMask();
     uint64_t listeningMask = 0;
 
     while (remaining != 0)
@@ -317,7 +317,7 @@ void Bridge_GameEvents_FireEventToClients(void* event, uint64_t playerMask)
         const int slot = static_cast<int>(std::countr_zero(remaining));
         remaining &= (remaining - 1);
 
-        if (auto* player = g_PlayerManager.GetPlayer(slot))
+        if (auto* player = CPlayerManager::GetPlayerManager().GetPlayer(slot))
         {
             if (player->IsListeningGameEvent(eventId))
             {
@@ -336,7 +336,7 @@ bool Bridge_GameEvents_IsPlayerListeningToEventName(int playerid, const char* ev
 {
     PROFILE_FUNCTION();
 
-    auto* player = g_PlayerManager.GetPlayer(playerid);
+    auto* player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return false;
 

@@ -16,9 +16,16 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <players/manager.h>
+#include <loggingsystem/loggingsystem.h>
+#include <filesystem/filesystem.h>
+#include <memory/gamedata/manager.h>
+#include <memory/hooks/vfunction.h>
+#include <schema/schema.h>
+
 #include "player.h"
 
-#include <core/interfaces/interfaces.h>
+#include <entities/entitysystem.h>
 #include <gameevents/gameevents.h>
 #include <context/context.h>
 #include <hasher/schema.h>
@@ -331,7 +338,7 @@ void* CPlayer::GetController()
 {
     PROFILE_FUNCTION();
 
-    auto entitySystem = g_EntSystem.GetEntitySystem();
+    auto entitySystem = CEntSystem::GetEntSystem().GetEntitySystem();
     if (!entitySystem)
         return nullptr;
 

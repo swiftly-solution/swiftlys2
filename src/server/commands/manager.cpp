@@ -17,6 +17,7 @@
  ************************************************************************************************/
 
 #include "manager.h"
+#include <players/manager.h>
 
 #include <memory>
 #include <memory/hooks/vfunction.h>
@@ -107,7 +108,7 @@ int CServerCommands::HandleCommand(int playerid, const std::string& text, bool d
 {
     PROFILE_FUNCTION();
 
-    if (text.empty() || !g_PlayerManager.GetPlayer(playerid))
+    if (text.empty() || !CPlayerManager::GetPlayerManager().GetPlayer(playerid))
     {
         return -1;
     }
@@ -429,7 +430,7 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
         const bool isTeamSay = IsAsciiCaseInsensitiveEqual(arg0, "say_team");
         if (isTeamSay || IsAsciiCaseInsensitiveEqual(arg0, "say"))
         {
-            if (!g_PlayerManager.GetPlayer(playerid))
+            if (!CPlayerManager::GetPlayerManager().GetPlayer(playerid))
             {
                 return;
             }

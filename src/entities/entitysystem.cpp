@@ -16,6 +16,12 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <loggingsystem/loggingsystem.h>
+#include <filesystem/filesystem.h>
+#include <memory/gamedata/manager.h>
+#include <schema/schema.h>
+#include <gameevents/gameevents.h>
+
 #include "entitysystem.h"
 #include <memory/hooks/vfunction.h>
 
@@ -27,10 +33,10 @@
 
 #include "listener.h"
 
-#include <core/interfaces/interfaces.h>
+#include <entities/player_hooks.h>
 #include <context/context.h>
 #include <profiler/profiler.h>
-#include <extension/impl/entity/entity_manager.h>
+#include <entities/entity_manager.h>
 #include <events/event_manager.h>
 #include <events/events.h>
 
@@ -69,7 +75,7 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
 
-    g_PlayerManager.CleanupStaleFakePlayers();
+    GetEntityPlayerHooks().cleanupStaleFakePlayers();
     g_ExtensionEntity.SyncFromEntitySystem(g_pGameEntitySystem);
 
     g_ExtensionEvent.DispatchGameVoid(
@@ -91,4 +97,10 @@ CEntitySystem* CEntSystem::GetEntitySystem()
     PROFILE_FUNCTION();
 
     return g_pGameEntitySystem;
+}
+
+CEntSystem& CEntSystem::GetEntSystem()
+{
+    static CEntSystem system;
+    return system;
 }

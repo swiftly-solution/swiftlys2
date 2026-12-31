@@ -17,6 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
+#include <players/manager.h>
 #include <context/context.h>
 #include <profiler/profiler.h>
 #include <scripting/scripting.h>
@@ -27,7 +28,7 @@ void Bridge_Player_SendMessage(int playerid, int kind, const char* message, int 
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return;
 
@@ -38,7 +39,7 @@ char* Bridge_Player_GetIPAddress(int* size, int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return Bridge_CopyString("", size);
 
@@ -51,7 +52,7 @@ void Bridge_Player_Kick(int playerid, const char* reason, int gamereason)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return;
 
@@ -65,7 +66,7 @@ void Bridge_Player_ShouldBlockTransmitEntity(int playerid, int entityidx, bool s
     if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
     if (playerid + 1 == entityidx) return;
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player) return;
 
     auto& bv = player->GetBlockedTransmittingBits();
@@ -84,7 +85,7 @@ bool Bridge_Player_IsTransmitEntityBlocked(int playerid, int entityidx)
     if (entityidx < 0 || entityidx >= MAX_EDICTS) return false;
     if (playerid + 1 == entityidx) return false;
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player) return false;
 
     auto& bv = player->GetBlockedTransmittingBits();
@@ -98,7 +99,7 @@ void Bridge_Player_ClearTransmitEntityBlocked(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return;
 
@@ -114,7 +115,7 @@ void Bridge_Player_SetCenterMenuRender(int playerid, const char* text)
     if (!text)
         return;
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return;
 
@@ -125,7 +126,7 @@ void Bridge_Player_ClearCenterMenuRender(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayerSlot(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayerSlot(playerid);
     if (!player)
         return;
 
@@ -136,7 +137,7 @@ bool Bridge_Player_HasMenuShown(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return false;
 
@@ -150,7 +151,7 @@ void Bridge_Player_ExecuteCommand(int playerid, const char* command)
     if (!command)
         return;
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return;
 
@@ -181,7 +182,7 @@ char* Bridge_Player_GetClientConvarValue(int* size, int playerid, const char* co
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return Bridge_CopyString("", size);
 
@@ -195,7 +196,7 @@ void* Bridge_Player_GetServerSideClient(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = CPlayerManager::GetPlayerManager().GetPlayer(playerid);
     if (!player)
         return nullptr;
 

@@ -24,7 +24,7 @@
 #include <public/tier0/platform.h>
 #include <public/steamworks/isteamclient.h>
 #include <public/steamworks/isteamgameserver.h>
-#include <server/players/manager.h>
+#include <players/manager.h>
 
 #include <bit>
 
@@ -45,7 +45,7 @@ static void GameFrame(void* _this, bool simulate, bool first, bool last)
     if (curtime < nextUpdate) [[likely]] return;
     nextUpdate = curtime + UPDATE_INTERVAL_SECONDS;
 
-    uint64_t activeMask = g_PlayerManager.GetActiveMask();
+    uint64_t activeMask = CPlayerManager::GetPlayerManager().GetActiveMask();
     if (activeMask == 0) return;
 
     auto steamGameServer = SteamGameServer();
@@ -59,7 +59,7 @@ static void GameFrame(void* _this, bool simulate, bool first, bool last)
         auto steamid = Context::GetContext().GetGameEngine()->GetClientSteamID(i);
         if (!steamid) continue;
 
-        auto* player = g_PlayerManager.GetPlayer(i);
+        auto* player = CPlayerManager::GetPlayerManager().GetPlayer(i);
         if (!player || !player->GetController()) continue;
 
         steamGameServer->BUpdateUserData(*steamid, player->GetName(), player->GetKills());

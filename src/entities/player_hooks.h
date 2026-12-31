@@ -16,21 +16,28 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_engine_entities_listener_h
-#define src_engine_entities_listener_h
+#ifndef _src_entities_player_hooks_h
+#define _src_entities_player_hooks_h
 
-#include <public/const.h>
-#include <public/game/gameentitysystem.h>
-#include <utils/bitvec.h>
+#include <entities/blocked_transmit.h>
 
-class CEntityListener : public IEntityListener
+#include <cstdint>
+#include <functional>
+
+// Entities reach players only through these hooks, which core sets at startup. The entities
+// module doesn't depend on the player manager.
+struct EntityPlayerHooks
 {
-    void OnEntityCreated(CEntityInstance* pEntity) override;
-    void OnEntitySpawned(CEntityInstance* pEntity) override;
-    void OnEntityDeleted(CEntityInstance* pEntity) override;
-    void OnEntityParentChanged(CEntityInstance* pEntity, CEntityInstance* pNewParent) override;
+    // Blocked-transmit state of the player in a slot, or null when no player is connected there
+    std::function<BlockedTransmitInfo*(int slot)> findBlockedTransmitInfo;
+    std::function<int32_t()> getPlayerCap;
+    std::function<void()> cleanupStaleFakePlayers;
 };
 
-extern CEntityListener g_entityListener;
+inline EntityPlayerHooks& GetEntityPlayerHooks()
+{
+    static EntityPlayerHooks hooks;
+    return hooks;
+}
 
 #endif

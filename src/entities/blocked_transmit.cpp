@@ -16,16 +16,6 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_engine_entities_entitysystem_h
-#define src_engine_entities_entitysystem_h
+#include <entities/blocked_transmit.h>
 
-#include <public/entity2/entitysystem.h>
-
-class CEntSystem
-{
-public:
-    void Shutdown();
-    [[nodiscard]] CEntitySystem* GetEntitySystem();
-};
-
-#endif
+std::atomic<uint64_t> g_BlockedTransmitPlayerMask{0};

@@ -24,8 +24,6 @@
 
 #include <console/consoleoutput.h>
 #include <engine/convars/convars.h>
-#include <engine/entities/entitysystem.h>
-#include <engine/voicemanager/voicemanager.h>
 
 #include <memory/allocator/allocator.h>
 #include <memory/gamedata/manager.h>
@@ -38,7 +36,6 @@
 #include <schema/schema.h>
 
 #include <server/commands/manager.h>
-#include <server/players/manager.h>
 
 #include <extension/host.h>
 
@@ -55,16 +52,17 @@
 #include <public/tier0/icvar.h>
 
 #include <s2binlib/s2binlib.h>
+// Headers only, kept so existing includers still get the player and entity types they relied on.
+#include <entities/entitysystem.h>
+#include <players/voicemanager.h>
+#include <players/manager.h>
 
 /**
  * Project Singletons
  */
 
-extern CEntSystem g_EntSystem;
 extern CConvarManager g_ConvarManager;
 extern CScriptingAPI g_ScriptingAPI;
-extern CPlayerManager g_PlayerManager;
-extern CVoiceManager g_VoiceManager;
 extern CServerCommands g_ServerCommands;
 extern CExtensionHost g_ExtensionHost;
 

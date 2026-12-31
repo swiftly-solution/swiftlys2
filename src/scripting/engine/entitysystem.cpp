@@ -17,6 +17,7 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
+#include <entities/entitysystem.h>
 #include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
@@ -24,7 +25,7 @@ void* Bridge_EntitySystem_GetEntitySystem()
 {
     PROFILE_FUNCTION();
 
-    return g_EntSystem.GetEntitySystem();
+    return CEntSystem::GetEntSystem().GetEntitySystem();
 }
 
 bool Bridge_EntitySystem_IsValid()
