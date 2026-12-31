@@ -17,15 +17,20 @@
  ************************************************************************************************/
 
 #include "manager.h"
+#include <players/manager.h>
 
 #include <memory>
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <configuration/configuration.h>
+#include <context/context.h>
+#include <loggingsystem/loggingsystem.h>
+#include <profiler/profiler.h>
 
 #include <shared/hookresult.h>
-#include <shared/string.h>
+#include <tools/chat.h>
+#include <tools/string.h>
 
 #include <algorithm>
 #include <cstdlib>
@@ -61,7 +66,8 @@ static std::vector<std::string> ParsePrefixes(const std::string& value)
 {
     PROFILE_FUNCTION();
 
-    auto prefixes = explodeToSet(value, " ");
+    std::set<std::string> prefixes;
+    Strings::ExplodeToSet(value, " ", prefixes);
     prefixes.erase("");
     return { prefixes.begin(), prefixes.end() };
 }
@@ -73,8 +79,8 @@ void CServerCommands::LoadPrefixes()
     if (m_prefixesLoaded) return;
     m_prefixesLoaded = true;
 
-    m_commandPrefixes = ParsePrefixes(std::get<std::string>(g_Configuration.GetValue("core.CommandPrefixes")));
-    m_silentCommandPrefixes = ParsePrefixes(std::get<std::string>(g_Configuration.GetValue("core.CommandSilentPrefixes")));
+    m_commandPrefixes = ParsePrefixes(Configuration::GetConfiguration().GetValueOr<std::string>("core.CommandPrefixes", "!"));
+    m_silentCommandPrefixes = ParsePrefixes(Configuration::GetConfiguration().GetValueOr<std::string>("core.CommandSilentPrefixes", "/"));
 }
 
 bool CServerCommands::ResolveCommandName(std::string& commandName)
@@ -102,7 +108,7 @@ int CServerCommands::HandleCommand(int playerid, const std::string& text, bool d
 {
     PROFILE_FUNCTION();
 
-    if (text.empty() || !g_PlayerManager.GetPlayer(playerid))
+    if (text.empty() || !CPlayerManager::GetPlayerManager().GetPlayer(playerid))
     {
         return -1;
     }
@@ -122,14 +128,18 @@ int CServerCommands::HandleCommand(int playerid, const std::string& text, bool d
         return 0;
     }
 
-    std::vector<std::string> args = TokenizeCommand(text);
+    // args are views into this copy
+    std::string command = text;
+    std::vector<std::string_view> args;
+    Chat::TokenizeCommand(command, args);
     if (args.empty())
     {
         return 0;
     }
 
     const std::string_view firstToken = args[0];
-    std::string originalCommandName = str_tolower(firstToken.substr((std::min)(selectedPrefix->size(), firstToken.size())));
+    std::string originalCommandName(firstToken.substr((std::min)(selectedPrefix->size(), firstToken.size())));
+    Strings::ToLower(originalCommandName);
     std::string commandName = originalCommandName;
     args.erase(args.begin());
 
@@ -151,13 +161,16 @@ void CServerCommands::HandleRegisteredCommand(int playerid, const char* commandL
 {
     PROFILE_FUNCTION();
 
-    std::vector<std::string> args = TokenizeCommand(commandLine);
+    std::string command = commandLine;
+    std::vector<std::string_view> args;
+    Chat::TokenizeCommand(command, args);
     if (args.empty() || !m_commandHandler)
     {
         return;
     }
 
-    std::string originalCommandName = str_tolower(args[0]);
+    std::string originalCommandName(args[0]);
+    Strings::ToLower(originalCommandName);
     std::string commandName = originalCommandName;
     args.erase(args.begin());
 
@@ -196,7 +209,7 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
 {
     PROFILE_FUNCTION();
 
-    commandName = str_tolower(commandName);
+    Strings::ToLower(commandName);
 
     uint64_t commandId;
     {
@@ -213,13 +226,13 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
         m_commandNames.emplace(commandId, commandName);
     }
 
-    ConCommandRef existing = g_pGameCvar ? g_pGameCvar->FindConCommand(commandName.c_str(), true) : ConCommandRef();
+    ConCommandRef existing = Context::GetContext().GetCvar() ? Context::GetContext().GetCvar()->FindConCommand(commandName.c_str(), true) : ConCommandRef();
     if (existing.IsValidRef() && !existing.IsFlagSet(CVarFlags::LINKED_CONCOMMAND))
     {
         std::lock_guard lock(m_mtxCommands);
         m_commandNames.erase(commandId);
         m_commands.erase(commandName);
-        g_Logger.Warning("Commands", std::format("Cannot register command \"{}\": a command with this name already exists in the engine. Use a different name (e.g. without registerRaw so it gets the \"sw_\" prefix).", commandName));
+        LoggingSystem::GetLoggingSystem().Warning("Commands", std::format("Cannot register command \"{}\": a command with this name already exists in the engine. Use a different name (e.g. without registerRaw so it gets the \"sw_\" prefix).", commandName));
         return 0;
     }
 
@@ -297,7 +310,7 @@ bool CServerCommands::IsCommandRegistered(std::string commandName)
 {
     PROFILE_FUNCTION();
 
-    commandName = str_tolower(commandName);
+    Strings::ToLower(commandName);
 
     std::shared_lock lock(m_mtxCommands);
     return ResolveCommandName(commandName);
@@ -311,7 +324,7 @@ uint64_t CServerCommands::RegisterAlias(std::string aliasCommand, std::string co
     {
         std::shared_lock lock(m_mtxCommands);
 
-        commandName = str_tolower(commandName);
+        Strings::ToLower(commandName);
         if (!ResolveCommandName(commandName))
         {
             return 0;
@@ -417,7 +430,7 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
         const bool isTeamSay = IsAsciiCaseInsensitiveEqual(arg0, "say_team");
         if (isTeamSay || IsAsciiCaseInsensitiveEqual(arg0, "say"))
         {
-            if (!g_PlayerManager.GetPlayer(playerid))
+            if (!CPlayerManager::GetPlayerManager().GetPlayer(playerid))
             {
                 return;
             }

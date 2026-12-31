@@ -18,32 +18,11 @@
 
 #include <scripting/scripting.h>
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
-#include <scripting/engine/events.h>
-#include <server/players/manager.h>
+#include <profiler/profiler.h>
+#include <events/events.h>
+#include <players/manager.h>
 
 #include <atomic>
-
-DEFINE_EVENT(g_pOnGameTickCallback, void, bool, bool, bool) = nullptr;
-DEFINE_EVENT(g_pOnClientConnectCallback, bool, int, uint64_t, uint8_t) = nullptr;
-DEFINE_EVENT(g_pOnClientConnectionEstablishedCallback, void, int) = nullptr;
-DEFINE_EVENT(g_pOnClientDisconnectCallback, void, int, int) = nullptr;
-DEFINE_EVENT(g_pOnClientKeyStateChangedCallback, void, int, uint32_t, bool) = nullptr;
-DEFINE_EVENT(g_pOnClientPutInServerCallback, void, int, int) = nullptr;
-DEFINE_EVENT(g_pOnClientVoiceCallback, void, int) = nullptr;
-DEFINE_EVENT(g_pOnClientSettingsChangedCallback, void, int) = nullptr;
-DEFINE_EVENT(g_pOnClientSteamAuthorizeCallback, void, int, bool) = nullptr;
-DEFINE_EVENT(g_pOnEntityCreatedCallback, void, void*) = nullptr;
-DEFINE_EVENT(g_pOnEntityDeletedCallback, void, void*) = nullptr;
-DEFINE_EVENT(g_pOnEntityParentChangedCallback, void, void*, void*) = nullptr;
-DEFINE_EVENT(g_pOnEntitySpawnedCallback, void, void*) = nullptr;
-DEFINE_EVENT(g_pOnPreworldUpdateCallback, void, bool) = nullptr;
-DEFINE_EVENT(g_pOnStartupServerCallback, void) = nullptr;
-DEFINE_EVENT(g_pOnMapLoadCallback, void, const char*, const char*) = nullptr;
-DEFINE_EVENT(g_pOnMapUnloadCallback, void, const char*) = nullptr;
-DEFINE_EVENT(g_pOnSteamAPIActivatedCallback, void) = nullptr;
-DEFINE_EVENT(g_pOnPrecacheResourceCallback, void, void*) = nullptr;
-DEFINE_EVENT(g_pOnCommandExecuteCallback, int32_t, void*, int32_t) = nullptr;
 
 void Bridge_Events_RegisterOnGameTickCallback(void* callback)
 {
@@ -82,7 +61,7 @@ void Bridge_Events_RegisterOnClientKeyStateChangedCallback(void* callback)
     const bool wasNull = (cbRef.load(std::memory_order_acquire) == nullptr);
     if (wasNull && newCb != nullptr)
     {
-        g_PlayerManager.RequestButtonSync();
+        CPlayerManager::GetPlayerManager().RequestButtonSync();
     }
     cbRef.store(newCb, std::memory_order_release);
 }

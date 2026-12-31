@@ -12,6 +12,7 @@ internal class CCSUsrMsg_VoteSetupImpl : NetMessage<CCSUsrMsg_VoteSetup>, CCSUsr
     {
     }
 
+    private IProtobufRepeatedFieldValueType<string>? _PotentialIssues;
     public IProtobufRepeatedFieldValueType<string> PotentialIssues
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* potential_issues */); }
+    { get => _PotentialIssues ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* potential_issues */); }
 }

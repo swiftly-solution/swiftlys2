@@ -22,28 +22,20 @@
 #include <core/dll/extern.h>
 #include <string>
 
-#include <engine/consoleoutput/consoleoutput.h>
+#include <console/consoleoutput.h>
 #include <engine/convars/convars.h>
-#include <engine/entities/entitysystem.h>
-#include <engine/gameevents/gameevents.h>
-#include <engine/voicemanager/voicemanager.h>
 
 #include <memory/allocator/allocator.h>
 #include <memory/gamedata/manager.h>
 #include <memory/hooks/manager.h>
 
-#include <monitor/crashreporter/crashreporter.h>
-#include <monitor/logger/logger.h>
 
-#include <network/netmessages/netmessages.h>
 #include <scripting/scripting.h>
 #include <api/tracer/tracer.h>
 
-#include <sdk/schema.h>
+#include <schema/schema.h>
 
 #include <server/commands/manager.h>
-#include <server/configuration/configuration.h>
-#include <server/players/manager.h>
 
 #include <extension/host.h>
 
@@ -60,45 +52,19 @@
 #include <public/tier0/icvar.h>
 
 #include <s2binlib/s2binlib.h>
+// Headers only, kept so existing includers still get the player and entity types they relied on.
+#include <entities/entitysystem.h>
+#include <players/voicemanager.h>
+#include <players/manager.h>
 
 /**
  * Project Singletons
  */
 
-extern Logger g_Logger;
-extern MemoryAllocator g_MemoryAllocator;
-extern CrashReporter g_CrashReporter;
-extern HooksManager g_HooksManager;
-extern GameDataManager g_GameDataManager;
-extern Configuration g_Configuration;
-extern CEntSystem g_EntSystem;
-extern CSDKSchema g_SDKSchema;
 extern CConvarManager g_ConvarManager;
-extern CEventManager g_GameEventManager;
 extern CScriptingAPI g_ScriptingAPI;
-extern CPlayerManager g_PlayerManager;
-extern CVoiceManager g_VoiceManager;
 extern CServerCommands g_ServerCommands;
-extern CNetMessages g_NetMessages;
-extern CConsoleOutput g_ConsoleOutput;
 extern CExtensionHost g_ExtensionHost;
-extern ITracer* g_pTracer;
-extern S2BinLib004* g_pS2BinLib;
-extern std::string g_sGameFolder;
 
-/**
- * Game Interfaces
- */
-
-extern IFileSystem* g_pGameFileSystem;
-extern IVEngineServer2* g_pGameEngine;
-extern IGameEventSystem* g_pGameEventSystem;
-extern INetworkMessages* g_pGameNetworkMessages;
-extern INetworkSystem* g_pGameNetworkSystem;
-extern INetworkServerService* g_pGameNetworkServerService;
-extern ICvar* g_pGameCvar;
-extern CSchemaSystem* g_pGameSchemaSystem;
-extern INetworkStringTableContainer* g_pGameNetworkStringTableContainer;
-extern CGameResourceService* g_pGameResources;
 
 #endif

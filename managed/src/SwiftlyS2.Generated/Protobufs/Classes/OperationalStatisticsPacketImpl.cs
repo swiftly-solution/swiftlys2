@@ -16,6 +16,7 @@ internal class OperationalStatisticsPacketImpl : TypedProtobuf<OperationalStatis
     { get => Accessor.GetInt32(1 /* packetid */); set => Accessor.SetInt32(1 /* packetid */, value); }
     public int Mstimestamp
     { get => Accessor.GetInt32(2 /* mstimestamp */); set => Accessor.SetInt32(2 /* mstimestamp */, value); }
+    private IProtobufRepeatedFieldSubMessageType<OperationalStatisticElement>? _Values;
     public IProtobufRepeatedFieldSubMessageType<OperationalStatisticElement> Values
-    { get => new ProtobufRepeatedFieldSubMessageType<OperationalStatisticElement>(Accessor, 3 /* values */); }
+    { get => _Values ??= new ProtobufRepeatedFieldSubMessageType<OperationalStatisticElement>(Accessor, 3 /* values */); }
 }

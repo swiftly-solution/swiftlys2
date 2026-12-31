@@ -12,6 +12,7 @@ internal class CMsgGCCStrike15_GotvSyncPacketImpl : TypedProtobuf<CMsgGCCStrike1
     {
     }
 
+    private CEngineGotvSyncPacketImpl? _Data;
     public CEngineGotvSyncPacket Data
-    { get => new CEngineGotvSyncPacketImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
+    { get { var instance = _Data ??= new CEngineGotvSyncPacketImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* data */)); return instance; } }
 }

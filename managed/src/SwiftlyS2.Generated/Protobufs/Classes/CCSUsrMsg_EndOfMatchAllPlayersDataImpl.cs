@@ -12,8 +12,9 @@ internal class CCSUsrMsg_EndOfMatchAllPlayersDataImpl : NetMessage<CCSUsrMsg_End
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_EndOfMatchAllPlayersData_PlayerData>? _Allplayerdata;
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_EndOfMatchAllPlayersData_PlayerData> Allplayerdata
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_EndOfMatchAllPlayersData_PlayerData>(Accessor, 1 /* allplayerdata */); }
+    { get => _Allplayerdata ??= new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_EndOfMatchAllPlayersData_PlayerData>(Accessor, 1 /* allplayerdata */); }
     public int Scene
     { get => Accessor.GetInt32(2 /* scene */); set => Accessor.SetInt32(2 /* scene */, value); }
 }

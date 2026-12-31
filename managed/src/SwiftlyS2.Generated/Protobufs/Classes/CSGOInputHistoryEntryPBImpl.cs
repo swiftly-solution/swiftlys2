@@ -22,14 +22,18 @@ internal class CSGOInputHistoryEntryPBImpl : TypedProtobuf<CSGOInputHistoryEntry
     { get => Accessor.GetInt32(6 /* player_tick_count */); set => Accessor.SetInt32(6 /* player_tick_count */, value); }
     public float PlayerTickFraction
     { get => Accessor.GetFloat(7 /* player_tick_fraction */); set => Accessor.SetFloat(7 /* player_tick_fraction */, value); }
+    private CSGOInterpolationInfoPB_CLImpl? _ClInterp;
     public CSGOInterpolationInfoPB_CL ClInterp
-    { get => new CSGOInterpolationInfoPB_CLImpl(NativeNetMessages.GetNestedMessage(Address, 12 /* cl_interp */), false); }
+    { get { var instance = _ClInterp ??= new CSGOInterpolationInfoPB_CLImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 12 /* cl_interp */)); return instance; } }
+    private CSGOInterpolationInfoPBImpl? _SvInterp0;
     public CSGOInterpolationInfoPB SvInterp0
-    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, 13 /* sv_interp0 */), false); }
+    { get { var instance = _SvInterp0 ??= new CSGOInterpolationInfoPBImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 13 /* sv_interp0 */)); return instance; } }
+    private CSGOInterpolationInfoPBImpl? _SvInterp1;
     public CSGOInterpolationInfoPB SvInterp1
-    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, 14 /* sv_interp1 */), false); }
+    { get { var instance = _SvInterp1 ??= new CSGOInterpolationInfoPBImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 14 /* sv_interp1 */)); return instance; } }
+    private CSGOInterpolationInfoPBImpl? _PlayerInterp;
     public CSGOInterpolationInfoPB PlayerInterp
-    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, 15 /* player_interp */), false); }
+    { get { var instance = _PlayerInterp ??= new CSGOInterpolationInfoPBImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 15 /* player_interp */)); return instance; } }
     public int FrameNumber
     { get => Accessor.GetInt32(64 /* frame_number */); set => Accessor.SetInt32(64 /* frame_number */, value); }
     public int TargetEntIndex

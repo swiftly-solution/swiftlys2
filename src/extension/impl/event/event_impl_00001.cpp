@@ -17,11 +17,12 @@
  ************************************************************************************************/
 
 #include "event_impl_00001.h"
-#include "event_manager.h"
+#include <events/event_manager.h>
+#include <extension/extension.h>
 
 #include <core/interfaces/interfaces.h>
 #include <memory/virtual/call.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <atomic>
 
@@ -48,7 +49,7 @@ static sw_status register_listener(
     }
 
     const sw_event_listener handle = g_ExtensionEvent.Register(
-        from_self(self)->extension_,
+        from_self(self)->extension_->GetEventOwner(),
         kind,
         kAbiVersion00001,
         reinterpret_cast<void*>(callback),
@@ -82,7 +83,7 @@ static sw_status unregister(
         return SW_E_INVALID_ARG;
     }
 
-    if (!g_ExtensionEvent.Unregister(from_self(self)->extension_, listener))
+    if (!g_ExtensionEvent.Unregister(from_self(self)->extension_->GetEventOwner(), listener))
     {
         return SW_E_INVALID_ARG;
     }
@@ -106,9 +107,9 @@ static sw_status add_precache_resource(
     int32_t offset = g_AddResourceOffset.load(std::memory_order_acquire);
     if (offset == -2) [[unlikely]]
     {
-        if (g_GameDataManager.GetOffsets().Exists("CEntityResourceManifest::AddResource"))
+        if (GameDataManager::GetGameDataManager().GetOffsets().Exists("CEntityResourceManifest::AddResource"))
         {
-            offset = static_cast<int32_t>(g_GameDataManager.GetOffsets().Fetch("CEntityResourceManifest::AddResource"));
+            offset = static_cast<int32_t>(GameDataManager::GetGameDataManager().GetOffsets().Fetch("CEntityResourceManifest::AddResource"));
         }
         else
         {

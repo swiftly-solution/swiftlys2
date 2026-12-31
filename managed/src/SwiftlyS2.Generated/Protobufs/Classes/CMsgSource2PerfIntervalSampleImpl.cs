@@ -22,6 +22,7 @@ internal class CMsgSource2PerfIntervalSampleImpl : TypedProtobuf<CMsgSource2Perf
     { get => Accessor.GetInt32(4 /* frame_count */); set => Accessor.SetInt32(4 /* frame_count */, value); }
     public float FrameTimeTotalMs
     { get => Accessor.GetFloat(5 /* frame_time_total_ms */); set => Accessor.SetFloat(5 /* frame_time_total_ms */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag>? _Tags;
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag> Tags
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag>(Accessor, 6 /* tags */); }
+    { get => _Tags ??= new ProtobufRepeatedFieldSubMessageType<CMsgSource2PerfIntervalSample_Tag>(Accessor, 6 /* tags */); }
 }

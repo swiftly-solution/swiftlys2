@@ -21,6 +21,7 @@
 
 #include "extension.h"
 
+#include <filesystem>
 #include <memory>
 #include <string>
 #include <vector>
@@ -41,7 +42,7 @@ class CExtensionHost
 {
 public:
     ~CExtensionHost();
-    void LoadExtensions(std::string origin_path);
+    void LoadExtensions(const std::filesystem::path& origin_path);
     void UnloadExtensions();
     bool LoadExtension(const std::string& id);
     bool LoadExtensionFromPath(const std::string& path);
@@ -56,7 +57,7 @@ private:
     bool LoadExtensionFromPath(const std::string& id, const std::string& path, bool hotreloaded);
     void NotifyAllExtensionsLoaded();
 
-    std::string extensions_folder_;
+    std::filesystem::path extensions_folder_;
     std::vector<std::unique_ptr<Extension>> extensions_;
     std::unordered_map<std::string, void*> shared_pointers_;
     bool updating_extensions_ = false;

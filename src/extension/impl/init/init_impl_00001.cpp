@@ -18,7 +18,7 @@
 
 #include "init_impl_00001.h"
 #include <extension/extension.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 namespace
 {

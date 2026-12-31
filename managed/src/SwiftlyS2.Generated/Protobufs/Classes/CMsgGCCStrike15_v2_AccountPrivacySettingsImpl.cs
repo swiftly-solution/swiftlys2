@@ -12,6 +12,7 @@ internal class CMsgGCCStrike15_v2_AccountPrivacySettingsImpl : TypedProtobuf<CMs
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting>? _Settings;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting> Settings
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting>(Accessor, 1 /* settings */); }
+    { get => _Settings ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting>(Accessor, 1 /* settings */); }
 }

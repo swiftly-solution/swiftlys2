@@ -12,8 +12,9 @@ internal class CMsgTEBeamRingImpl : NetMessage<CMsgTEBeamRing>, CMsgTEBeamRing
     {
     }
 
+    private CMsgTEBaseBeamImpl? _Base;
     public CMsgTEBaseBeam Base
-    { get => new CMsgTEBaseBeamImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* base */), false); }
+    { get { var instance = _Base ??= new CMsgTEBaseBeamImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* base */)); return instance; } }
     public uint Startentity
     { get => Accessor.GetUInt32(2 /* startentity */); set => Accessor.SetUInt32(2 /* startentity */, value); }
     public uint Endentity

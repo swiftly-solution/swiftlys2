@@ -12,6 +12,7 @@ internal class CMsgGCCStrike15_v2_ClientPartyWarningImpl : TypedProtobuf<CMsgGCC
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPartyWarning_Entry>? _Entries;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPartyWarning_Entry> Entries
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPartyWarning_Entry>(Accessor, 1 /* entries */); }
+    { get => _Entries ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_ClientPartyWarning_Entry>(Accessor, 1 /* entries */); }
 }

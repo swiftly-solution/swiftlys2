@@ -21,7 +21,7 @@
 
 #include "manager.h"
 
-#include <core/interfaces/interfaces.h>
+#include <loggingsystem/loggingsystem.h>
 
 #include <nlohmann/json.hpp>
 
@@ -44,7 +44,7 @@ template <typename T>
         valid = valid && it->is_number_integer();
 
     if (!valid) {
-        g_Logger.Error("GameData", std::format("Failed to parse {} '{}'.\nError: Field '{}.{}' is missing or has the wrong type.\n", kind, key, key, field));
+        LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to parse {} '{}'.\nError: Field '{}.{}' is missing or has the wrong type.\n", kind, key, key, field));
         return std::nullopt;
     }
     return it->template get<T>();

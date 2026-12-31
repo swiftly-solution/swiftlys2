@@ -19,31 +19,7 @@
 #include <core/interfaces/interfaces.h>
 #include <core/entrypoint.h>
 
-Logger g_Logger;
-MemoryAllocator g_MemoryAllocator;
-CrashReporter g_CrashReporter;
-HooksManager g_HooksManager;
-GameDataManager g_GameDataManager;
-Configuration g_Configuration;
-CEntSystem g_EntSystem;
-CSDKSchema g_SDKSchema;
 CConvarManager g_ConvarManager;
-CEventManager g_GameEventManager;
 CScriptingAPI g_ScriptingAPI;
-CPlayerManager g_PlayerManager;
-CVoiceManager g_VoiceManager;
 CServerCommands g_ServerCommands;
-CNetMessages g_NetMessages;
-CConsoleOutput g_ConsoleOutput;
 CExtensionHost g_ExtensionHost;
-
-IFileSystem* g_pGameFileSystem = nullptr;
-IVEngineServer2* g_pGameEngine = nullptr;
-IGameEventSystem* g_pGameEventSystem = nullptr;
-INetworkMessages* g_pGameNetworkMessages = nullptr;
-INetworkSystem* g_pGameNetworkSystem = nullptr;
-INetworkServerService* g_pGameNetworkServerService = nullptr;
-ICvar* g_pGameCvar = nullptr;
-CSchemaSystem* g_pGameSchemaSystem = nullptr;
-INetworkStringTableContainer* g_pGameNetworkStringTableContainer = nullptr;
-CGameResourceService* g_pGameResources = nullptr;

@@ -18,6 +18,7 @@ internal class CCSUsrMsg_RadioTextImpl : NetMessage<CCSUsrMsg_RadioText>, CCSUsr
     { get => Accessor.GetInt32(2 /* client */); set => Accessor.SetInt32(2 /* client */, value); }
     public string MsgName
     { get => Accessor.GetString(3 /* msg_name */); set => Accessor.SetString(3 /* msg_name */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _Params;
     public IProtobufRepeatedFieldValueType<string> Params
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 4 /* params */); }
+    { get => _Params ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 4 /* params */); }
 }

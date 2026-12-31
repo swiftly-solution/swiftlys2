@@ -14,6 +14,7 @@ internal class OperationalStatisticElementImpl : TypedProtobuf<OperationalStatis
 
     public uint Idkey
     { get => Accessor.GetUInt32(1 /* idkey */); set => Accessor.SetUInt32(1 /* idkey */, value); }
+    private IProtobufRepeatedFieldValueType<int>? _Values;
     public IProtobufRepeatedFieldValueType<int> Values
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 2 /* values */); }
+    { get => _Values ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 2 /* values */); }
 }

@@ -36,7 +36,7 @@ target("swiftlys2")
 
         "src/core/managed/host",
         "src/core/managed/libs/dotnet",
-        "src/monitor/crashreporter",
+        "src/crashreporter",
 
         breakpad_path,
     })

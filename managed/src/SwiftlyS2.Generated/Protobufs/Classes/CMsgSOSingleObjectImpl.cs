@@ -18,6 +18,7 @@ internal class CMsgSOSingleObjectImpl : TypedProtobuf<CMsgSOSingleObject>, CMsgS
     { get => Accessor.GetBytes(3 /* object_data */); set => Accessor.SetBytes(3 /* object_data */, value); }
     public ulong Version
     { get => Accessor.GetUInt64(4 /* version */); set => Accessor.SetUInt64(4 /* version */, value); }
+    private CMsgSOIDOwnerImpl? _OwnerSoid;
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* owner_soid */), false); }
+    { get { var instance = _OwnerSoid ??= new CMsgSOIDOwnerImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* owner_soid */)); return instance; } }
 }

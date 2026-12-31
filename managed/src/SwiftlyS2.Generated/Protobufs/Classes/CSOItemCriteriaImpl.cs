@@ -26,8 +26,9 @@ internal class CSOItemCriteriaImpl : TypedProtobuf<CSOItemCriteria>, CSOItemCrit
     { get => Accessor.GetUInt32(6 /* initial_quantity */); set => Accessor.SetUInt32(6 /* initial_quantity */, value); }
     public bool IgnoreEnabledFlag
     { get => Accessor.GetBool(8 /* ignore_enabled_flag */); set => Accessor.SetBool(8 /* ignore_enabled_flag */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition>? _Conditions;
     public IProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition> Conditions
-    { get => new ProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition>(Accessor, 9 /* conditions */); }
+    { get => _Conditions ??= new ProtobufRepeatedFieldSubMessageType<CSOItemCriteriaCondition>(Accessor, 9 /* conditions */); }
     public int ItemRarity
     { get => Accessor.GetInt32(10 /* item_rarity */); set => Accessor.SetInt32(10 /* item_rarity */, value); }
     public bool ItemRaritySet

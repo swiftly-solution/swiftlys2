@@ -22,8 +22,9 @@ internal class CQuest_PublisherAddCommunityItemsToPlayer_RequestImpl : TypedProt
     { get => Accessor.GetUInt32(4 /* match_item_class */); set => Accessor.SetUInt32(4 /* match_item_class */, value); }
     public string PrefixItemName
     { get => Accessor.GetString(5 /* prefix_item_name */); set => Accessor.SetString(5 /* prefix_item_name */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute>? _Attributes;
     public IProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute> Attributes
-    { get => new ProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute>(Accessor, 6 /* attributes */); }
+    { get => _Attributes ??= new ProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute>(Accessor, 6 /* attributes */); }
     public string Note
     { get => Accessor.GetString(7 /* note */); set => Accessor.SetString(7 /* note */, value); }
 }

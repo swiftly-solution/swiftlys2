@@ -12,8 +12,9 @@ internal class CMsgTEBeamPointsImpl : NetMessage<CMsgTEBeamPoints>, CMsgTEBeamPo
     {
     }
 
+    private CMsgTEBaseBeamImpl? _Base;
     public CMsgTEBaseBeam Base
-    { get => new CMsgTEBaseBeamImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* base */), false); }
+    { get { var instance = _Base ??= new CMsgTEBaseBeamImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* base */)); return instance; } }
     public Vector Start
     { get => Accessor.GetVector(2 /* start */); set => Accessor.SetVector(2 /* start */, value); }
     public Vector End

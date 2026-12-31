@@ -30,22 +30,30 @@ internal class CDataGCCStrike15_v2_TournamentMatchDraftImpl : TypedProtobuf<CDat
     { get => Accessor.GetInt32(8 /* team_id_veto1 */); set => Accessor.SetInt32(8 /* team_id_veto1 */, value); }
     public int TeamIdPickn
     { get => Accessor.GetInt32(9 /* team_id_pickn */); set => Accessor.SetInt32(9 /* team_id_pickn */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentMatchDraft_Entry>? _Drafts;
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentMatchDraft_Entry> Drafts
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentMatchDraft_Entry>(Accessor, 10 /* drafts */); }
+    { get => _Drafts ??= new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentMatchDraft_Entry>(Accessor, 10 /* drafts */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteMapid0;
     public IProtobufRepeatedFieldValueType<int> VoteMapid0
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 11 /* vote_mapid_0 */); }
+    { get => _VoteMapid0 ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 11 /* vote_mapid_0 */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteMapid1;
     public IProtobufRepeatedFieldValueType<int> VoteMapid1
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 12 /* vote_mapid_1 */); }
+    { get => _VoteMapid1 ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 12 /* vote_mapid_1 */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteMapid2;
     public IProtobufRepeatedFieldValueType<int> VoteMapid2
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 13 /* vote_mapid_2 */); }
+    { get => _VoteMapid2 ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 13 /* vote_mapid_2 */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteMapid3;
     public IProtobufRepeatedFieldValueType<int> VoteMapid3
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 14 /* vote_mapid_3 */); }
+    { get => _VoteMapid3 ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 14 /* vote_mapid_3 */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteMapid4;
     public IProtobufRepeatedFieldValueType<int> VoteMapid4
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 15 /* vote_mapid_4 */); }
+    { get => _VoteMapid4 ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 15 /* vote_mapid_4 */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteMapid5;
     public IProtobufRepeatedFieldValueType<int> VoteMapid5
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 16 /* vote_mapid_5 */); }
+    { get => _VoteMapid5 ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 16 /* vote_mapid_5 */); }
+    private IProtobufRepeatedFieldValueType<int>? _VoteStartingSide;
     public IProtobufRepeatedFieldValueType<int> VoteStartingSide
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 17 /* vote_starting_side */); }
+    { get => _VoteStartingSide ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 17 /* vote_starting_side */); }
     public int VotePhase
     { get => Accessor.GetInt32(18 /* vote_phase */); set => Accessor.SetInt32(18 /* vote_phase */, value); }
     public float VotePhaseStart

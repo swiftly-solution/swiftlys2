@@ -241,13 +241,43 @@ public struct CUtlVector<T> : IEnumerable<T>
     public int Count => _size;
     public int Capacity => _memory.Count;
 
-    public IEnumerator<T> GetEnumerator()
-    {
-        for (var i = 0; i < _size; i++)
-        {
-            yield return this[i];
-        }
-    }
+    public Enumerator GetEnumerator() => new(this);
+
+    IEnumerator<T> IEnumerable<T>.GetEnumerator() => GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    public struct Enumerator : IEnumerator<T>
+    {
+        private CUtlVector<T> _vector;
+        private int _index;
+        private T _current;
+
+        internal Enumerator( CUtlVector<T> vector )
+        {
+            _vector = vector;
+            _index = 0;
+            _current = default!;
+        }
+
+        public readonly T Current => _current;
+
+        readonly object? IEnumerator.Current => _current;
+
+        public bool MoveNext()
+        {
+            if (_index >= _vector._size) return false;
+
+            _current = _vector[_index++];
+            return true;
+        }
+
+        public void Reset()
+        {
+            _index = 0;
+            _current = default!;
+        }
+
+        public readonly void Dispose() { }
+    }
 }

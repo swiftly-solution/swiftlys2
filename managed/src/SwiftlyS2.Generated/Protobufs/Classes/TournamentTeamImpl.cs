@@ -20,6 +20,7 @@ internal class TournamentTeamImpl : TypedProtobuf<TournamentTeam>, TournamentTea
     { get => Accessor.GetString(3 /* team_flag */); set => Accessor.SetString(3 /* team_flag */, value); }
     public string TeamName
     { get => Accessor.GetString(4 /* team_name */); set => Accessor.SetString(4 /* team_name */, value); }
+    private IProtobufRepeatedFieldSubMessageType<TournamentPlayer>? _Players;
     public IProtobufRepeatedFieldSubMessageType<TournamentPlayer> Players
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentPlayer>(Accessor, 5 /* players */); }
+    { get => _Players ??= new ProtobufRepeatedFieldSubMessageType<TournamentPlayer>(Accessor, 5 /* players */); }
 }

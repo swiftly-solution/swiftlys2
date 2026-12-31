@@ -14,8 +14,10 @@ internal class CSOVolatileItemOfferImpl : TypedProtobuf<CSOVolatileItemOffer>, C
 
     public uint Defidx
     { get => Accessor.GetUInt32(1 /* defidx */); set => Accessor.SetUInt32(1 /* defidx */, value); }
+    private IProtobufRepeatedFieldValueType<ulong>? _FauxItemid;
     public IProtobufRepeatedFieldValueType<ulong> FauxItemid
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* faux_itemid */); }
+    { get => _FauxItemid ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* faux_itemid */); }
+    private IProtobufRepeatedFieldValueType<uint>? _GenerationTime;
     public IProtobufRepeatedFieldValueType<uint> GenerationTime
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 3 /* generation_time */); }
+    { get => _GenerationTime ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 3 /* generation_time */); }
 }

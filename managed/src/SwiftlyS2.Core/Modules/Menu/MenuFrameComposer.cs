@@ -25,7 +25,6 @@ internal sealed class MenuFrameComposer( MenuRendererRegistry renderers, MenuLay
             var focused = FindFocused(scratch, session.FocusedIndex, out var totalFocusables);
 
             var page = ResolvePage(scratch, focused, menu.ItemsPerPage, layout.MaxVisibleLines, session.PageOffset);
-            session.PageOffset = page.Offset;
 
             var bodyNodes = new List<MenuNode>(page.Count);
             var selectables = new List<IMenuComponent>(Math.Min(page.Count, totalFocusables));
@@ -47,8 +46,6 @@ internal sealed class MenuFrameComposer( MenuRendererRegistry renderers, MenuLay
                 bodyNodes.Add(MenuLineNode.Of(new MenuSelectionNode(isFocused, numbered ? selectables.Count : 0), node));
             }
 
-            session.PageSelectables = selectables;
-
             if (focused?.GetHint(session, translate) is { Length: > 0 } hint)
             {
                 footer.Add(new MenuTextNode(hint, MenuTextStyle.Default.WithSize(MenuTextSize.Small)));
@@ -60,6 +57,11 @@ internal sealed class MenuFrameComposer( MenuRendererRegistry renderers, MenuLay
             {
                 footer.Add(hints);
             }
+
+            var pageComponents = ReuseOrBuildPageComponents(session.PageComponents, scratch, page.Offset, page.Count);
+            session.PageOffset = page.Offset;
+            session.PageSelectables = selectables;
+            session.PageComponents = pageComponents;
 
             return new MenuFrame {
                 Header = header,
@@ -77,6 +79,44 @@ internal sealed class MenuFrameComposer( MenuRendererRegistry renderers, MenuLay
                 Volatile.Write(ref componentScratch, scratch);
             }
         }
+    }
+
+    private static IMenuComponent[] ReuseOrBuildPageComponents(
+        IMenuComponent[]? existing,
+        List<IMenuComponent> visibleBody,
+        int offset,
+        int count )
+    {
+        if (count == 0)
+        {
+            return [];
+        }
+
+        if (existing is not null && existing.Length == count)
+        {
+            var same = true;
+            for (var i = 0; i < count; i++)
+            {
+                if (!ReferenceEquals(existing[i], visibleBody[offset + i]))
+                {
+                    same = false;
+                    break;
+                }
+            }
+
+            if (same)
+            {
+                return existing;
+            }
+        }
+
+        var snapshot = new IMenuComponent[count];
+        for (var i = 0; i < count; i++)
+        {
+            snapshot[i] = visibleBody[offset + i];
+        }
+
+        return snapshot;
     }
 
     private static IMenuComponent? FindFocused( List<IMenuComponent> body, int focusedIndex, out int totalFocusables )

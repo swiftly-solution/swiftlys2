@@ -16,8 +16,9 @@ internal class CUserMessage_UserSentBugBugImpl : TypedProtobuf<CUserMessage_User
     { get => Accessor.GetString(1 /* command_line */); set => Accessor.SetString(1 /* command_line */, value); }
     public string AutoexecCfg
     { get => Accessor.GetString(2 /* autoexec_cfg */); set => Accessor.SetString(2 /* autoexec_cfg */, value); }
+    private CMsgSource2SystemSpecsImpl? _SystemSpecs;
     public CMsgSource2SystemSpecs SystemSpecs
-    { get => new CMsgSource2SystemSpecsImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* system_specs */), false); }
+    { get { var instance = _SystemSpecs ??= new CMsgSource2SystemSpecsImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* system_specs */)); return instance; } }
     public uint BuildId
     { get => Accessor.GetUInt32(4 /* build_id */); set => Accessor.SetUInt32(4 /* build_id */, value); }
     public int Osversion

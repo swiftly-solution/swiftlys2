@@ -17,15 +17,15 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <context/context.h>
+#include <profiler/profiler.h>
 #include <scripting/scripting.h>
-#include <core/entrypoint.h>
 
 void* Bridge_MemoryHelpers_FetchInterfaceByName(const char* iface_name)
 {
     PROFILE_FUNCTION();
 
-    return g_SwiftlyCore.GetInterface(iface_name);
+    return Context::GetContext().GetInterface(iface_name);
 }
 
 DEFINE_NATIVE("MemoryHelpers.FetchInterfaceByName", Bridge_MemoryHelpers_FetchInterfaceByName);

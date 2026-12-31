@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include "allocator.h"
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <cstring>
 
 #include <public/tier0/memdbgon.h>
@@ -55,4 +55,10 @@ void MemoryAllocator::Move(void* dest, void* src, uint64_t size)
     PROFILE_FUNCTION();
 
     memmove(dest, src, size);
+}
+
+MemoryAllocator& MemoryAllocator::GetMemoryAllocator()
+{
+    static MemoryAllocator allocator;
+    return allocator;
 }

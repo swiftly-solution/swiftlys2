@@ -16,6 +16,7 @@ internal class ProtoFlattenedSerializer_tImpl : TypedProtobuf<ProtoFlattenedSeri
     { get => Accessor.GetInt32(1 /* serializer_name_sym */); set => Accessor.SetInt32(1 /* serializer_name_sym */, value); }
     public int SerializerVersion
     { get => Accessor.GetInt32(2 /* serializer_version */); set => Accessor.SetInt32(2 /* serializer_version */, value); }
+    private IProtobufRepeatedFieldValueType<int>? _FieldsIndex;
     public IProtobufRepeatedFieldValueType<int> FieldsIndex
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 3 /* fields_index */); }
+    { get => _FieldsIndex ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 3 /* fields_index */); }
 }

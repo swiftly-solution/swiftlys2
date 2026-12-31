@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include "entity_impl_00001.h"
-#include "entity_manager.h"
+#include <entities/entity_manager.h>
 
 static sw_status iter_init(
     const sw_entity_00001* self,

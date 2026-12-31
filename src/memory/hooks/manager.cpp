@@ -18,8 +18,8 @@
 
 #include "manager.h"
 
-#include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <loggingsystem/loggingsystem.h>
+#include <profiler/profiler.h>
 
 #include <format>
 #include <vector>
@@ -101,7 +101,7 @@ void HooksManager::Initialize()
     for (auto* hook : *g_pManagedHooks)
     {
         if (!hook->Install())
-            g_Logger.Warning("Hooks", std::format("Couldn't install the hook '{}'.\n", hook->GetName()));
+            LoggingSystem::GetLoggingSystem().Warning("Hooks", std::format("Couldn't install the hook '{}'.\n", hook->GetName()));
     }
 }
 
@@ -119,4 +119,10 @@ void HooksManager::Shutdown()
 
     delete g_pManagedHooks;
     g_pManagedHooks = nullptr;
+}
+
+HooksManager& HooksManager::GetHooksManager()
+{
+    static HooksManager manager;
+    return manager;
 }

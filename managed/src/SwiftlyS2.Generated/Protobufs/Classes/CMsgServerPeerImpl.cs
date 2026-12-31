@@ -16,8 +16,9 @@ internal class CMsgServerPeerImpl : TypedProtobuf<CMsgServerPeer>, CMsgServerPee
     { get => Accessor.GetInt32(1 /* player_slot */); set => Accessor.SetInt32(1 /* player_slot */, value); }
     public ulong Steamid
     { get => Accessor.GetUInt64(2 /* steamid */); set => Accessor.SetUInt64(2 /* steamid */, value); }
+    private CMsgIPCAddressImpl? _Ipc;
     public CMsgIPCAddress Ipc
-    { get => new CMsgIPCAddressImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* ipc */), false); }
+    { get { var instance = _Ipc ??= new CMsgIPCAddressImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* ipc */)); return instance; } }
     public bool TheyHearYou
     { get => Accessor.GetBool(4 /* they_hear_you */); set => Accessor.SetBool(4 /* they_hear_you */, value); }
     public bool YouHearThem

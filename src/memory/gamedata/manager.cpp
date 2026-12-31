@@ -18,12 +18,12 @@
 
 #include "internal.h"
 
-#include <core/interfaces/interfaces.h>
-#include <shared/files.h>
+#include <context/context.h>
+#include <loggingsystem/loggingsystem.h>
+#include <filesystem/filesystem.h>
 #include <shared/jsonc.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
-#include <core/entrypoint.h>
 
 #include <format>
 
@@ -32,7 +32,7 @@ void* FindSignature(const std::string& library, const std::string& pattern)
     PROFILE_FUNCTION();
 
     void* result = nullptr;
-    g_pS2BinLib->PatternScan(library.c_str(), pattern.c_str(), &result);
+    Context::GetContext().GetS2BinLib()->PatternScan(library.c_str(), pattern.c_str(), &result);
     return result;
 }
 
@@ -40,16 +40,22 @@ void ForEachGameDataEntry(const std::string& game, const std::string& suffix, co
 {
     PROFILE_FUNCTION();
 
-    for (const auto& file : Files::FetchFileNames(g_SwiftlyCore.GetCorePath() + "gamedata/" + game)) {
-        if (!file.ends_with(suffix)) continue;
+    for (const auto& file : Filesystem::GetFilesystem().FetchFileNames(Context::GetContext().GetCorePath() / "gamedata" / game)) {
+        if (!Filesystem::ToUtf8(file).ends_with(suffix)) continue;
 
         try {
-            auto entries = parseJsonc(Files::Read(file));
+            auto entries = parseJsonc(Filesystem::GetFilesystem().Read(file));
             for (auto& [key, value] : entries.items())
                 callback(key, value);
         }
         catch (const nlohmann::json::exception& e) {
-            g_Logger.Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", file, e.what()));
+            LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", Filesystem::ToUtf8(file), e.what()));
         }
     }
+}
+
+GameDataManager& GameDataManager::GetGameDataManager()
+{
+    static GameDataManager manager;
+    return manager;
 }

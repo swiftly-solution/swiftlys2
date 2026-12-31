@@ -24,12 +24,14 @@ internal class C2S_CONNECT_MessageImpl : TypedProtobuf<C2S_CONNECT_Message>, C2S
     { get => Accessor.GetBool(5 /* low_violence */); set => Accessor.SetBool(5 /* low_violence */, value); }
     public byte[] EncryptedPassword
     { get => Accessor.GetBytes(6 /* encrypted_password */); set => Accessor.SetBytes(6 /* encrypted_password */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect>? _Splitplayers;
     public IProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect> Splitplayers
-    { get => new ProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect>(Accessor, 7 /* splitplayers */); }
+    { get => _Splitplayers ??= new ProtobufRepeatedFieldSubMessageType<CCLCMsg_SplitPlayerConnect>(Accessor, 7 /* splitplayers */); }
     public byte[] AuthSteam
     { get => Accessor.GetBytes(8 /* auth_steam */); set => Accessor.SetBytes(8 /* auth_steam */, value); }
     public string ChallengeContext
     { get => Accessor.GetString(9 /* challenge_context */); set => Accessor.SetString(9 /* challenge_context */, value); }
+    private C2S_CONNECT_SameProcessCheckImpl? _LocalhostSameProcessCheck;
     public C2S_CONNECT_SameProcessCheck LocalhostSameProcessCheck
-    { get => new C2S_CONNECT_SameProcessCheckImpl(NativeNetMessages.GetNestedMessage(Address, 10 /* localhost_same_process_check */), false); }
+    { get { var instance = _LocalhostSameProcessCheck ??= new C2S_CONNECT_SameProcessCheckImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 10 /* localhost_same_process_check */)); return instance; } }
 }

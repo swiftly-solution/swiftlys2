@@ -18,6 +18,7 @@ internal class CMsgGCStorePurchaseInitResponseImpl : TypedProtobuf<CMsgGCStorePu
     { get => Accessor.GetUInt64(2 /* txn_id */); set => Accessor.SetUInt64(2 /* txn_id */, value); }
     public string Url
     { get => Accessor.GetString(3 /* url */); set => Accessor.SetString(3 /* url */, value); }
+    private IProtobufRepeatedFieldValueType<ulong>? _ItemIds;
     public IProtobufRepeatedFieldValueType<ulong> ItemIds
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 4 /* item_ids */); }
+    { get => _ItemIds ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 4 /* item_ids */); }
 }

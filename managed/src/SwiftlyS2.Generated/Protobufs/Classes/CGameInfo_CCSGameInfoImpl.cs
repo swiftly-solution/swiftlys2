@@ -12,6 +12,7 @@ internal class CGameInfo_CCSGameInfoImpl : TypedProtobuf<CGameInfo_CCSGameInfo>,
     {
     }
 
+    private IProtobufRepeatedFieldValueType<int>? _RoundStartTicks;
     public IProtobufRepeatedFieldValueType<int> RoundStartTicks
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 1 /* round_start_ticks */); }
+    { get => _RoundStartTicks ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 1 /* round_start_ticks */); }
 }

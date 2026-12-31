@@ -16,6 +16,7 @@ internal class CEntityMessageFixAngleImpl : TypedProtobuf<CEntityMessageFixAngle
     { get => Accessor.GetBool(1 /* relative */); set => Accessor.SetBool(1 /* relative */, value); }
     public QAngle Angle
     { get => Accessor.GetQAngle(2 /* angle */); set => Accessor.SetQAngle(2 /* angle */, value); }
+    private CEntityMsgImpl? _EntityMsg;
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* entity_msg */), false); }
+    { get { var instance = _EntityMsg ??= new CEntityMsgImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* entity_msg */)); return instance; } }
 }

@@ -96,7 +96,8 @@ internal sealed class MenuInstance : IMenu
     {
         Track(component);
 
-        Replace(region, current => {
+        Replace(region, current =>
+        {
             var list = current.ToList();
             list.Insert(Math.Clamp(index, 0, list.Count), component);
             return [.. list];
@@ -240,10 +241,9 @@ internal sealed class MenuInstance : IMenu
 
     internal IMenuComponent[] BodyComponents => regions[(int)MenuRegion.Body];
 
-    internal IReadOnlyList<IMenuComponent> RowsOf( IMenuRowSource rowSource, IMenuSession session )
-        => rowSource.GetRows(session, RowContext(session));
+    internal bool HasBodyRowSources => hasBodyRowSources;
 
-    private MenuRowContext RowContext( IMenuSession session )
+    internal MenuRowContext RowContext( IMenuSession session )
         => new() { Translate = GlobalLocalization.For(session.Player), Players = players };
 
     private static bool ContainsRowSource( IMenuComponent[] components )
@@ -370,19 +370,25 @@ internal sealed class MenuInstance : IMenu
         return count;
     }
 
-    internal IMenuComponent? FocusableAt( IMenuSession session, int index )
+    internal IMenuComponent? FocusableAtClamped( IMenuSession session, int index )
     {
         var position = 0;
+        IMenuComponent? found = null;
 
         foreach (var component in Snapshot(MenuRegion.Body, session))
         {
-            if (component.IsFocusable && component.IsVisible(session) && position++ == index)
+            if (component.IsFocusable && component.IsVisible(session))
             {
-                return component;
+                found = component;
+
+                if (position++ >= index)
+                {
+                    break;
+                }
             }
         }
 
-        return null;
+        return found;
     }
 
     internal int IndexOfFocusable( IMenuSession session, IMenuComponent target )

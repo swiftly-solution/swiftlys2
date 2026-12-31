@@ -12,6 +12,7 @@ internal class CMsgSOCacheUnsubscribedImpl : TypedProtobuf<CMsgSOCacheUnsubscrib
     {
     }
 
+    private CMsgSOIDOwnerImpl? _OwnerSoid;
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* owner_soid */), false); }
+    { get { var instance = _OwnerSoid ??= new CMsgSOIDOwnerImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* owner_soid */)); return instance; } }
 }

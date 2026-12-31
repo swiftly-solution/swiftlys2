@@ -14,8 +14,9 @@ internal class CCommunity_GetGamePersonalDataEntries_ResponseImpl : TypedProtobu
 
     public uint Gceresult
     { get => Accessor.GetUInt32(1 /* gceresult */); set => Accessor.SetUInt32(1 /* gceresult */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _Entries;
     public IProtobufRepeatedFieldValueType<string> Entries
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* entries */); }
+    { get => _Entries ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* entries */); }
     public string ContinueToken
     { get => Accessor.GetString(3 /* continue_token */); set => Accessor.SetString(3 /* continue_token */, value); }
     public string ContinueText

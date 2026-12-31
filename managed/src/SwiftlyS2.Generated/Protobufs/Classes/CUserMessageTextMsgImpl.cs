@@ -14,6 +14,7 @@ internal class CUserMessageTextMsgImpl : NetMessage<CUserMessageTextMsg>, CUserM
 
     public uint Dest
     { get => Accessor.GetUInt32(1 /* dest */); set => Accessor.SetUInt32(1 /* dest */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _Param;
     public IProtobufRepeatedFieldValueType<string> Param
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* param */); }
+    { get => _Param ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* param */); }
 }

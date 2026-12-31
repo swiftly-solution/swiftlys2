@@ -14,8 +14,9 @@ internal class CUserMessage_PlayResponseConditionalImpl : NetMessage<CUserMessag
 
     public int EntIndex
     { get => Accessor.GetInt32(1 /* ent_index */); set => Accessor.SetInt32(1 /* ent_index */, value); }
+    private IProtobufRepeatedFieldValueType<int>? _PlayerSlots;
     public IProtobufRepeatedFieldValueType<int> PlayerSlots
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 2 /* player_slots */); }
+    { get => _PlayerSlots ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 2 /* player_slots */); }
     public string Response
     { get => Accessor.GetString(3 /* response */); set => Accessor.SetString(3 /* response */, value); }
     public Vector EntOrigin

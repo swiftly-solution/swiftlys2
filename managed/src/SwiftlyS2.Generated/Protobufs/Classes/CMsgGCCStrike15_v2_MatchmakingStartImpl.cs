@@ -12,16 +12,18 @@ internal class CMsgGCCStrike15_v2_MatchmakingStartImpl : TypedProtobuf<CMsgGCCSt
     {
     }
 
+    private IProtobufRepeatedFieldValueType<uint>? _AccountIds;
     public IProtobufRepeatedFieldValueType<uint> AccountIds
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* account_ids */); }
+    { get => _AccountIds ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* account_ids */); }
     public uint GameType
     { get => Accessor.GetUInt32(2 /* game_type */); set => Accessor.SetUInt32(2 /* game_type */, value); }
     public string TicketData
     { get => Accessor.GetString(3 /* ticket_data */); set => Accessor.SetString(3 /* ticket_data */, value); }
     public uint ClientVersion
     { get => Accessor.GetUInt32(4 /* client_version */); set => Accessor.SetUInt32(4 /* client_version */, value); }
+    private TournamentMatchSetupImpl? _TournamentMatch;
     public TournamentMatchSetup TournamentMatch
-    { get => new TournamentMatchSetupImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* tournament_match */), false); }
+    { get { var instance = _TournamentMatch ??= new TournamentMatchSetupImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 5 /* tournament_match */)); return instance; } }
     public bool PrimeOnly
     { get => Accessor.GetBool(6 /* prime_only */); set => Accessor.SetBool(6 /* prime_only */, value); }
     public uint TvControl

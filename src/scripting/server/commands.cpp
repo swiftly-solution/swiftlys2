@@ -17,10 +17,10 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
-#include <shared/string.h>
+#include <tools/string.h>
 
 typedef void (*CommandCallback)(const char*, int, const char*, const char*, const char*, uint8_t);
 typedef int (*ClientCommandCallback)(int, const char*);
@@ -38,9 +38,10 @@ void Bridge_Commands_SetCommandHandler(CommandCallback callback)
     PROFILE_FUNCTION();
 
     g_ServerCommands.SetCommandHandler(
-        [callback](const std::string& commandName, int playerid, const std::vector<std::string>& args, const std::string& originalCommandName, const std::string& selectedPrefix, bool isSilentCommand) -> void
+        [callback](const std::string& commandName, int playerid, const std::vector<std::string_view>& args, const std::string& originalCommandName, const std::string& selectedPrefix, bool isSilentCommand) -> void
         {
-            std::string imploded_args = implode(args, "\x01");
+            std::string imploded_args;
+            Strings::Implode(args, "\x01", imploded_args);
 
             callback(commandName.c_str(), playerid, imploded_args.c_str(), originalCommandName.c_str(), selectedPrefix.c_str(), isSilentCommand ? 1 : 0);
         });

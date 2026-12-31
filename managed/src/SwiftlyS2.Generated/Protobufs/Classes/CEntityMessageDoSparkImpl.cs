@@ -26,6 +26,7 @@ internal class CEntityMessageDoSparkImpl : TypedProtobuf<CEntityMessageDoSpark>,
     { get => Accessor.GetFloat(6 /* thick */); set => Accessor.SetFloat(6 /* thick */, value); }
     public float Duration
     { get => Accessor.GetFloat(7 /* duration */); set => Accessor.SetFloat(7 /* duration */, value); }
+    private CEntityMsgImpl? _EntityMsg;
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 8 /* entity_msg */), false); }
+    { get { var instance = _EntityMsg ??= new CEntityMsgImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 8 /* entity_msg */)); return instance; } }
 }

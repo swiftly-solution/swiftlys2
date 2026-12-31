@@ -12,6 +12,7 @@ internal class CSVCMsg_UserCommandsImpl : TypedProtobuf<CSVCMsg_UserCommands>, C
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgServerUserCmd>? _Commands;
     public IProtobufRepeatedFieldSubMessageType<CMsgServerUserCmd> Commands
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgServerUserCmd>(Accessor, 1 /* commands */); }
+    { get => _Commands ??= new ProtobufRepeatedFieldSubMessageType<CMsgServerUserCmd>(Accessor, 1 /* commands */); }
 }

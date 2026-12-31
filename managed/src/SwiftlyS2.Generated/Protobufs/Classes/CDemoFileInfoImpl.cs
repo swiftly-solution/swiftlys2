@@ -18,6 +18,7 @@ internal class CDemoFileInfoImpl : TypedProtobuf<CDemoFileInfo>, CDemoFileInfo
     { get => Accessor.GetInt32(2 /* playback_ticks */); set => Accessor.SetInt32(2 /* playback_ticks */, value); }
     public int PlaybackFrames
     { get => Accessor.GetInt32(3 /* playback_frames */); set => Accessor.SetInt32(3 /* playback_frames */, value); }
+    private CGameInfoImpl? _GameInfo;
     public CGameInfo GameInfo
-    { get => new CGameInfoImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* game_info */), false); }
+    { get { var instance = _GameInfo ??= new CGameInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* game_info */)); return instance; } }
 }

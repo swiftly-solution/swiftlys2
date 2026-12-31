@@ -14,6 +14,7 @@ internal class CMsgRecurringMissionSchema_MissionTemplateListImpl : TypedProtobu
 
     public uint Period
     { get => Accessor.GetUInt32(1 /* period */); set => Accessor.SetUInt32(1 /* period */, value); }
+    private IProtobufRepeatedFieldValueType<byte[]>? _MissionTemplates;
     public IProtobufRepeatedFieldValueType<byte[]> MissionTemplates
-    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* mission_templates */); }
+    { get => _MissionTemplates ??= new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 2 /* mission_templates */); }
 }

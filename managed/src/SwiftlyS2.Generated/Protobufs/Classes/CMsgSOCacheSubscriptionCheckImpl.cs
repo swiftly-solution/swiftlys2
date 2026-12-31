@@ -14,6 +14,7 @@ internal class CMsgSOCacheSubscriptionCheckImpl : TypedProtobuf<CMsgSOCacheSubsc
 
     public ulong Version
     { get => Accessor.GetUInt64(2 /* version */); set => Accessor.SetUInt64(2 /* version */, value); }
+    private CMsgSOIDOwnerImpl? _OwnerSoid;
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* owner_soid */), false); }
+    { get { var instance = _OwnerSoid ??= new CMsgSOIDOwnerImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 3 /* owner_soid */)); return instance; } }
 }

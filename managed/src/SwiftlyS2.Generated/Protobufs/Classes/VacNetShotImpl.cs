@@ -22,8 +22,10 @@ internal class VacNetShotImpl : TypedProtobuf<VacNetShot>, VacNetShot
     { get => Accessor.GetInt32(4 /* weapon_type */); set => Accessor.SetInt32(4 /* weapon_type */, value); }
     public float DistanceToHurtTarget
     { get => Accessor.GetFloat(5 /* distance_to_hurt_target */); set => Accessor.SetFloat(5 /* distance_to_hurt_target */, value); }
+    private IProtobufRepeatedFieldValueType<float>? _DeltaYawWindow;
     public IProtobufRepeatedFieldValueType<float> DeltaYawWindow
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 6 /* delta_yaw_window */); }
+    { get => _DeltaYawWindow ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 6 /* delta_yaw_window */); }
+    private IProtobufRepeatedFieldValueType<float>? _DeltaPitchWindow;
     public IProtobufRepeatedFieldValueType<float> DeltaPitchWindow
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 7 /* delta_pitch_window */); }
+    { get => _DeltaPitchWindow ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 7 /* delta_pitch_window */); }
 }

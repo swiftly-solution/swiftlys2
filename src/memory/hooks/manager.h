@@ -26,6 +26,8 @@
 class HooksManager
 {
 public:
+    static HooksManager& GetHooksManager();
+
     void Initialize();
     void Shutdown();
 

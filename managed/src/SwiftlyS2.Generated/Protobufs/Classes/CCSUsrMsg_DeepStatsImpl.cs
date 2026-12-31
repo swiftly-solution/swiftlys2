@@ -12,6 +12,7 @@ internal class CCSUsrMsg_DeepStatsImpl : NetMessage<CCSUsrMsg_DeepStats>, CCSUsr
     {
     }
 
+    private CMsgGCCStrike15_ClientDeepStatsImpl? _Stats;
     public CMsgGCCStrike15_ClientDeepStats Stats
-    { get => new CMsgGCCStrike15_ClientDeepStatsImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* stats */), false); }
+    { get { var instance = _Stats ??= new CMsgGCCStrike15_ClientDeepStatsImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* stats */)); return instance; } }
 }

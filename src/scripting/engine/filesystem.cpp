@@ -18,14 +18,15 @@
 
 #include <scripting/scripting.h>
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <context/context.h>
+#include <profiler/profiler.h>
 
 char* Bridge_FileSystem_GetSearchPath(int* size, char* pathId, int32_t searchPathType, int32_t searchPathsToGet)
 {
     PROFILE_FUNCTION();
 
     CBufferStringGrowable<MAX_PATH> searchPath;
-    g_pGameFileSystem->GetSearchPath(pathId, (GetSearchPathTypes_t)searchPathType, searchPath, searchPathsToGet);
+    Context::GetContext().GetFileSystem()->GetSearchPath(pathId, (GetSearchPathTypes_t)searchPathType, searchPath, searchPathsToGet);
 
     std::string result = searchPath.Get();
     return Bridge_CopyString(result, size);
@@ -35,35 +36,35 @@ bool Bridge_FileSystem_FileExists(char* fileName, char* pathId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->FileExists(fileName, pathId);
+    return Context::GetContext().GetFileSystem()->FileExists(fileName, pathId);
 }
 
 void Bridge_FileSystem_AddSearchPath(char* path, char* pathId, int32_t searchPathAdd, int32_t searchPathPriority)
 {
     PROFILE_FUNCTION();
 
-    g_pGameFileSystem->AddSearchPath(path, pathId, (SearchPathAdd_t)searchPathAdd, (SearchPathPriority_t)searchPathPriority);
+    Context::GetContext().GetFileSystem()->AddSearchPath(path, pathId, (SearchPathAdd_t)searchPathAdd, (SearchPathPriority_t)searchPathPriority);
 }
 
 bool Bridge_FileSystem_RemoveSearchPath(char* path, char* pathId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->RemoveSearchPath(path, pathId);
+    return Context::GetContext().GetFileSystem()->RemoveSearchPath(path, pathId);
 }
 
 bool Bridge_FileSystem_IsDirectory(char* path, char* pathId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->IsDirectory(path, pathId);
+    return Context::GetContext().GetFileSystem()->IsDirectory(path, pathId);
 }
 
 void Bridge_FileSystem_PrintSearchPaths()
 {
     PROFILE_FUNCTION();
 
-    g_pGameFileSystem->PrintSearchPaths();
+    Context::GetContext().GetFileSystem()->PrintSearchPaths();
 }
 
 char* Bridge_FileSystem_ReadFile(int* size, char* fileName, char* pathId)
@@ -72,7 +73,7 @@ char* Bridge_FileSystem_ReadFile(int* size, char* fileName, char* pathId)
 
     CUtlBuffer buf;
 
-    int fileSize = g_pGameFileSystem->Size(fileName, pathId);
+    int fileSize = Context::GetContext().GetFileSystem()->Size(fileName, pathId);
     if (fileSize <= 0)
     {
         return Bridge_CopyString("", size);
@@ -80,7 +81,7 @@ char* Bridge_FileSystem_ReadFile(int* size, char* fileName, char* pathId)
 
     buf.EnsureCapacity(fileSize);
 
-    bool success = g_pGameFileSystem->ReadFile(fileName, pathId, buf, fileSize);
+    bool success = Context::GetContext().GetFileSystem()->ReadFile(fileName, pathId, buf, fileSize);
 
     if (!success)
     {
@@ -98,42 +99,42 @@ bool Bridge_FileSystem_WriteFile(char* fileName, char* pathId, char* inputBuffer
     CUtlBuffer buf;
     buf.Put(inputBuffer, strlen(inputBuffer) + 1);
 
-    return g_pGameFileSystem->WriteFile(fileName, pathId, buf);
+    return Context::GetContext().GetFileSystem()->WriteFile(fileName, pathId, buf);
 }
 
 uint32_t Bridge_FileSystem_GetFileSize(char* fileName, char* pathId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->Size(fileName, pathId);
+    return Context::GetContext().GetFileSystem()->Size(fileName, pathId);
 }
 
 bool Bridge_FileSystem_PrecacheFile(char* fileName, char* pathId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->Precache(fileName, pathId);
+    return Context::GetContext().GetFileSystem()->Precache(fileName, pathId);
 }
 
 bool Bridge_FileSystem_IsFileWritable(char* fileName, char* pathId)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->IsFileWritable(fileName, pathId);
+    return Context::GetContext().GetFileSystem()->IsFileWritable(fileName, pathId);
 }
 
 bool Bridge_FileSystem_SetFileWritable(char* fileName, char* pathId, bool writable)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameFileSystem->SetFileWritable(fileName, writable, pathId);
+    return Context::GetContext().GetFileSystem()->SetFileWritable(fileName, writable, pathId);
 }
 
 void Bridge_FileSystem_FindFileAbsoluteList(void* outVector, const char* wildcard, const char* pathId)
 {
     PROFILE_FUNCTION();
 
-    g_pGameFileSystem->FindFileAbsoluteList(*static_cast<CUtlVector<CUtlString>*>(outVector), wildcard, pathId);
+    Context::GetContext().GetFileSystem()->FindFileAbsoluteList(*static_cast<CUtlVector<CUtlString>*>(outVector), wildcard, pathId);
 }
 
 DEFINE_NATIVE("FileSystem.GetSearchPath", Bridge_FileSystem_GetSearchPath);

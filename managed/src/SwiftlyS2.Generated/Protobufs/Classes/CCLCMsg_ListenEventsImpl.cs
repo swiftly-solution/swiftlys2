@@ -12,6 +12,7 @@ internal class CCLCMsg_ListenEventsImpl : TypedProtobuf<CCLCMsg_ListenEvents>, C
     {
     }
 
+    private IProtobufRepeatedFieldValueType<uint>? _EventMask;
     public IProtobufRepeatedFieldValueType<uint> EventMask
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* event_mask */); }
+    { get => _EventMask ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 1 /* event_mask */); }
 }

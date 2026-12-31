@@ -16,24 +16,30 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <configuration/configuration.h>
+#include <context/context.h>
 #include <core/interfaces/interfaces.h>
-#include <shared/files.h>
-#include <shared/string.h>
-#include <shared/profiler.h>
+#include <filesystem/filesystem.h>
 #include <mutex>
+#include <profiler/profiler.h>
+#include <public/tier0/messages.h>
+#include <tools/string.h>
+#include <tools/terminal.h>
 
-#include <core/entrypoint.h>
+
 #include <scripting/scripting.h>
 
 #include <public/filesystem/filesystem.h>
-#include <public/tier0/platform.h>
-#include <public/tier0/recipientfilter.h>
 #include <public/game/igamesystemfactory.h>
 #include <public/networksystem/inetworksystem.h>
+#include <public/tier0/platform.h>
+#include <public/tier0/recipientfilter.h>
+
 
 #include <format>
 
-struct CBaseGameSystemFactory_t : public IGameSystemFactory {
+struct CBaseGameSystemFactory_t : public IGameSystemFactory
+{
     CBaseGameSystemFactory_t* m_pNext;
     const char* m_pName;
     void** reallocating_ptr;
@@ -43,25 +49,27 @@ bool Bridge_EngineHelpers_IsMapValid(const char* map_name)
 {
     PROFILE_FUNCTION();
 
-    if (!map_name) return false;
+    if (!map_name)
+        return false;
 
     static CBufferStringGrowable<MAX_PATH> s_sWorkingDir;
-    ExecuteOnce(g_pGameFileSystem->GetSearchPath("EXECUTABLE_PATH", GET_SEARCH_PATH_ALL, s_sWorkingDir, 1));
+    ExecuteOnce(Context::GetContext().GetFileSystem()->GetSearchPath("EXECUTABLE_PATH", GET_SEARCH_PATH_ALL, s_sWorkingDir, 1));
 
-    return (
-        g_pGameEngine->IsMapValid(map_name) ||
-        Files::ExistsPath(std::format("{}steamapps/workshop/content/730/{}/{}.vpk", s_sWorkingDir.Get(), map_name, map_name)) ||
-        Files::ExistsPath(std::format("{}steamapps/workshop/content/730/{}/{}_dir.vpk", s_sWorkingDir.Get(), map_name, map_name))
-        );
+    const auto workshop = Filesystem::FromUtf8(s_sWorkingDir.Get()) / "steamapps/workshop/content/730" / Filesystem::FromUtf8(map_name);
+    auto& filesystem = Filesystem::GetFilesystem();
+
+    return (Context::GetContext().GetGameEngine()->IsMapValid(map_name) || filesystem.ExistsPath(workshop / Filesystem::FromUtf8(std::format("{}.vpk", map_name))) ||
+            filesystem.ExistsPath(workshop / Filesystem::FromUtf8(std::format("{}_dir.vpk", map_name))));
 }
 
 void Bridge_EngineHelpers_ExecuteCommand(const char* command)
 {
     PROFILE_FUNCTION();
 
-    if (!command) return;
+    if (!command)
+        return;
 
-    g_pGameEngine->ServerCommand(command);
+    Context::GetContext().GetGameEngine()->ServerCommand(command);
 }
 
 void* Bridge_EngineHelpers_FindGameSystemByName(const char* name)
@@ -73,7 +81,8 @@ void* Bridge_EngineHelpers_FindGameSystemByName(const char* name)
     {
         if (strcmp(pFactoryList->m_pName, name) == 0)
         {
-            if (pFactoryList->IsReallocating()) {
+            if (pFactoryList->IsReallocating())
+            {
                 return *pFactoryList->reallocating_ptr;
             }
             return pFactoryList->GetStaticGameSystem();
@@ -88,38 +97,34 @@ void Bridge_EngineHelpers_SendMessageToConsole(const char* message)
     PROFILE_FUNCTION();
 
     std::string msg(message);
-    g_SwiftlyCore.SendConsoleMessage(TerminalProcessColor(msg));
+    Terminal::ProcessColors(msg);
+    Msg("%s", msg.c_str());
 }
 
 char* Bridge_EngineHelpers_GetMenuSettings(int* size)
 {
     PROFILE_FUNCTION();
 
+    auto& configuration = Configuration::GetConfiguration();
+
+    const std::vector<std::string> settings = {
+        configuration.GetValueOr<std::string>("core.Menu.NavigationPrefix", "➤"),
+        configuration.GetValueOr<std::string>("core.Menu.InputMode", "button"),
+        configuration.GetValueOr<std::string>("core.Menu.Buttons.Use", "e"),
+        configuration.GetValueOr<std::string>("core.Menu.Buttons.Scroll", "shift"),
+        configuration.GetValueOr<std::string>("core.Menu.Buttons.ScrollBack", "f"),
+        configuration.GetValueOr<std::string>("core.Menu.Buttons.Exit", "tab"),
+        configuration.GetValueOr<std::string>("core.Menu.Sound.Use.Name", "Vote.Cast.Yes"),
+        std::to_string(configuration.GetValueOr("core.Menu.Sound.Use.Volume", 0.75)),
+        configuration.GetValueOr<std::string>("core.Menu.Sound.Scroll.Name", "UI.ContractType"),
+        std::to_string(configuration.GetValueOr("core.Menu.Sound.Scroll.Volume", 0.75)),
+        configuration.GetValueOr<std::string>("core.Menu.Sound.Exit.Name", "Vote.Failed"),
+        std::to_string(configuration.GetValueOr("core.Menu.Sound.Exit.Volume", 0.75)),
+        std::to_string(configuration.GetValueOr("core.Menu.ItemsPerPage", 5)),
+    };
+
     std::string s;
-
-    try {
-        std::vector<std::string> settings = {
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.NavigationPrefix")),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.InputMode")),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.Use")),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.Scroll")),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.ScrollBack")),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.Exit")),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Sound.Use.Name")),
-                std::to_string(std::get<double>(g_Configuration.GetValue("core.Menu.Sound.Use.Volume"))),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Sound.Scroll.Name")),
-                std::to_string(std::get<double>(g_Configuration.GetValue("core.Menu.Sound.Scroll.Volume"))),
-                std::get<std::string>(g_Configuration.GetValue("core.Menu.Sound.Exit.Name")),
-                std::to_string(std::get<double>(g_Configuration.GetValue("core.Menu.Sound.Exit.Volume"))),
-                std::to_string(std::get<int>(g_Configuration.GetValue("core.Menu.ItemsPerPage"))),
-        };
-
-        s = implode(settings, "\x01");
-    }
-    catch (std::exception& e)
-    {
-        printf("Exception: %s\n", e.what());
-    }
+    Strings::Implode(settings, "\x01", s);
 
     return Bridge_CopyString(s, size);
 }
@@ -128,14 +133,14 @@ void* Bridge_EngineHelpers_GetGlobalVars()
 {
     PROFILE_FUNCTION();
 
-    return g_pGameEngine->GetServerGlobals();
+    return Context::GetContext().GetGameEngine()->GetServerGlobals();
 }
 
 char* Bridge_EngineHelpers_GetIP(int* size)
 {
     PROFILE_FUNCTION();
 
-    auto& addr = g_pGameNetworkSystem->GetPublicAdr();
+    auto& addr = Context::GetContext().GetNetworkSystem()->GetPublicAdr();
     std::string s = std::format("{}.{}.{}.{}", addr.ip[0], addr.ip[1], addr.ip[2], addr.ip[3]);
 
     return Bridge_CopyString(s, size);
@@ -145,10 +150,11 @@ void Bridge_EngineHelpers_DispatchParticleEffect(const char* particleName, uint 
 {
     PROFILE_FUNCTION();
 
-    auto func = g_GameDataManager.GetSignatures().Fetch("DispatchParticleEffect");
+    auto func = GameDataManager::GetGameDataManager().GetSignatures().Fetch("DispatchParticleEffect");
     CRecipientFilter a;
     *(uint64_t*)(a.GetRecipients().Base()) = filtermask;
-    reinterpret_cast<void(*)(const char*, uint, void*, byte, CUtlSymbolLarge, bool, int, CRecipientFilter, byte)>(func)(particleName, attachmentType, entity, attachmentPoint, CUtlSymbolLarge(attachmentName), resetAllParticlesOnEntity, splitScreenSlot, a, 0);
+    reinterpret_cast<void (*)(const char*, uint, void*, byte, CUtlSymbolLarge, bool, int, CRecipientFilter, byte)>(func)(particleName, attachmentType, entity, attachmentPoint, CUtlSymbolLarge(attachmentName), resetAllParticlesOnEntity, splitScreenSlot, a,
+                                                                                                                         0);
 }
 
 DEFINE_NATIVE("EngineHelpers.GetIP", Bridge_EngineHelpers_GetIP);

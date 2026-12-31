@@ -6,7 +6,10 @@ namespace SwiftlyS2.Shared.Misc;
 internal class ConsoleRedirector : TextWriter
 {
     private readonly TextWriter originalOut;
-    private Atomic<bool> isRedirecting = new(false);
+    private readonly Lock writeLock = new();
+    [ThreadStatic]
+    private static bool isRedirecting;
+    private volatile bool closed;
 
     public ConsoleRedirector()
     {
@@ -15,54 +18,70 @@ internal class ConsoleRedirector : TextWriter
 
     public override Encoding Encoding => originalOut.Encoding;
 
+    public void CloseRedirector()
+    {
+        lock (writeLock)
+        {
+            closed = true;
+        }
+    }
+
     public override void WriteLine( string? value )
     {
-        if (isRedirecting.Value)
+        if (isRedirecting || closed)
             return;
 
-        isRedirecting.Value = true;
         var v = value ?? "(null)";
         if (!v.EndsWith('\n'))
         {
             v += "\n";
         }
 
-        if (v.Length >= 512) // maximum console output length per message
-        {
-            var chunks = v.Chunk(512);
-            foreach (var chunk in chunks)
-            {
-                var chunkStr = new string(chunk);
-                NativeEngineHelpers.SendMessageToConsole(chunkStr);
-            }
-        }
-        else
-        {
-            NativeEngineHelpers.SendMessageToConsole(v);
-        }
-        isRedirecting.Value = false;
+        WriteCore(v);
     }
 
     public override void Write( string? value )
     {
-        if (isRedirecting.Value)
+        if (isRedirecting || closed)
             return;
 
-        isRedirecting.Value = true;
-        var v = value ?? "(null)";
-        if (v.Length >= 512) // maximum console output length per message
+        WriteCore(value ?? "(null)");
+    }
+
+    private void WriteCore( string v )
+    {
+        lock (writeLock)
         {
-            var chunks = v.Chunk(512);
-            foreach (var chunk in chunks)
+            if (closed)
+                return;
+
+            isRedirecting = true;
+            try
             {
-                var chunkStr = new string(chunk);
-                NativeEngineHelpers.SendMessageToConsole(chunkStr);
+                if (v.Length > 512) // maximum console output length per message
+                {
+                    var offset = 0;
+                    while (offset < v.Length)
+                    {
+                        var len = Math.Min(512, v.Length - offset);
+                        if (offset + len < v.Length && len > 1 && char.IsHighSurrogate(v[offset + len - 1]))
+                        {
+                            len--;
+                        }
+
+                        NativeEngineHelpers.SendMessageToConsole(v.Substring(offset, len));
+                        offset += len;
+                    }
+                }
+                else
+                {
+                    NativeEngineHelpers.SendMessageToConsole(v);
+                }
+            }
+            finally
+            {
+                isRedirecting = false;
             }
         }
-        else
-        {
-            NativeEngineHelpers.SendMessageToConsole(v);
-        }
-        isRedirecting.Value = false;
     }
 }

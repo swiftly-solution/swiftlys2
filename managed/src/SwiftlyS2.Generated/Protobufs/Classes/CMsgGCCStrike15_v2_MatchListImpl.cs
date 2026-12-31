@@ -18,10 +18,13 @@ internal class CMsgGCCStrike15_v2_MatchListImpl : TypedProtobuf<CMsgGCCStrike15_
     { get => Accessor.GetUInt32(2 /* accountid */); set => Accessor.SetUInt32(2 /* accountid */, value); }
     public uint Servertime
     { get => Accessor.GetUInt32(3 /* servertime */); set => Accessor.SetUInt32(3 /* servertime */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo>? _Matches;
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo> Matches
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo>(Accessor, 4 /* matches */); }
+    { get => _Matches ??= new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_MatchInfo>(Accessor, 4 /* matches */); }
+    private IProtobufRepeatedFieldSubMessageType<TournamentTeam>? _Streams;
     public IProtobufRepeatedFieldSubMessageType<TournamentTeam> Streams
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 5 /* streams */); }
+    { get => _Streams ??= new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 5 /* streams */); }
+    private CDataGCCStrike15_v2_TournamentInfoImpl? _Tournamentinfo;
     public CDataGCCStrike15_v2_TournamentInfo Tournamentinfo
-    { get => new CDataGCCStrike15_v2_TournamentInfoImpl(NativeNetMessages.GetNestedMessage(Address, 6 /* tournamentinfo */), false); }
+    { get { var instance = _Tournamentinfo ??= new CDataGCCStrike15_v2_TournamentInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 6 /* tournamentinfo */)); return instance; } }
 }

@@ -12,6 +12,7 @@ internal class CUserMessageRequestDiagnosticImpl : NetMessage<CUserMessageReques
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CUserMessageRequestDiagnostic_Diagnostic>? _Diagnostics;
     public IProtobufRepeatedFieldSubMessageType<CUserMessageRequestDiagnostic_Diagnostic> Diagnostics
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessageRequestDiagnostic_Diagnostic>(Accessor, 1 /* diagnostics */); }
+    { get => _Diagnostics ??= new ProtobufRepeatedFieldSubMessageType<CUserMessageRequestDiagnostic_Diagnostic>(Accessor, 1 /* diagnostics */); }
 }

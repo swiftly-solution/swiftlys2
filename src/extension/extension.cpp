@@ -18,17 +18,17 @@
 
 #include "extension.h"
 #include <api/extension/sw_extension.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <extension/impl/core/core_impl_00001.h>
 #include <extension/impl/core/core_impl_00002.h>
 #include <extension/impl/entity/entity_impl_00001.h>
 #include <extension/impl/event/event_impl_00001.h>
-#include <extension/impl/event/event_manager.h>
+#include <events/event_manager.h>
 #include <extension/impl/memory/memory_impl_00001.h>
 #include <extension/impl/schema/schema_impl_00001.h>
 #include <extension/impl/shared/shared_impl_00001.h>
-#include <core/managed/host/dynlib.h>
+#include <platform/dynlib.h>
 
 #include <string_view>
 
@@ -58,7 +58,7 @@ Extension::~Extension()
     FinishInitialization();
     if (unload_callback_)
         unload_callback_(unload_user_data_);
-    g_ExtensionEvent.PurgeExtension(this);
+    g_ExtensionEvent.PurgeExtension(GetEventOwner());
     event_00001_.reset();
     core_00002_.reset();
     core_00001_.reset();

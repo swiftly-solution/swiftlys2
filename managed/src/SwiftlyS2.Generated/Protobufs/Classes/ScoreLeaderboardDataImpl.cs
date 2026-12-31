@@ -16,10 +16,12 @@ internal class ScoreLeaderboardDataImpl : TypedProtobuf<ScoreLeaderboardData>, S
     { get => Accessor.GetUInt64(1 /* quest_id */); set => Accessor.SetUInt64(1 /* quest_id */, value); }
     public uint Score
     { get => Accessor.GetUInt32(2 /* score */); set => Accessor.SetUInt32(2 /* score */, value); }
+    private IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_AccountEntries>? _Accountentries;
     public IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_AccountEntries> Accountentries
-    { get => new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_AccountEntries>(Accessor, 3 /* accountentries */); }
+    { get => _Accountentries ??= new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_AccountEntries>(Accessor, 3 /* accountentries */); }
+    private IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>? _Matchentries;
     public IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry> Matchentries
-    { get => new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>(Accessor, 5 /* matchentries */); }
+    { get => _Matchentries ??= new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>(Accessor, 5 /* matchentries */); }
     public string LeaderboardName
     { get => Accessor.GetString(6 /* leaderboard_name */); set => Accessor.SetString(6 /* leaderboard_name */, value); }
 }

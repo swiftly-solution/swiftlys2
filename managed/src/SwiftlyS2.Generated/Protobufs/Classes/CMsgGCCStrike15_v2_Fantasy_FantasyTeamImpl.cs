@@ -14,6 +14,7 @@ internal class CMsgGCCStrike15_v2_Fantasy_FantasyTeamImpl : TypedProtobuf<CMsgGC
 
     public int Sectionid
     { get => Accessor.GetInt32(1 /* sectionid */); set => Accessor.SetInt32(1 /* sectionid */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasySlot>? _Slots;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasySlot> Slots
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasySlot>(Accessor, 2 /* slots */); }
+    { get => _Slots ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_Fantasy_FantasySlot>(Accessor, 2 /* slots */); }
 }

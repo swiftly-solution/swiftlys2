@@ -18,12 +18,15 @@ internal class PlayerDecalDigitalSignatureImpl : TypedProtobuf<PlayerDecalDigita
     { get => Accessor.GetUInt32(2 /* accountid */); set => Accessor.SetUInt32(2 /* accountid */, value); }
     public uint Rtime
     { get => Accessor.GetUInt32(3 /* rtime */); set => Accessor.SetUInt32(3 /* rtime */, value); }
+    private IProtobufRepeatedFieldValueType<float>? _Endpos;
     public IProtobufRepeatedFieldValueType<float> Endpos
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 4 /* endpos */); }
+    { get => _Endpos ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 4 /* endpos */); }
+    private IProtobufRepeatedFieldValueType<float>? _Startpos;
     public IProtobufRepeatedFieldValueType<float> Startpos
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 5 /* startpos */); }
+    { get => _Startpos ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 5 /* startpos */); }
+    private IProtobufRepeatedFieldValueType<float>? _Left;
     public IProtobufRepeatedFieldValueType<float> Left
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 6 /* left */); }
+    { get => _Left ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 6 /* left */); }
     public uint TxDefidx
     { get => Accessor.GetUInt32(7 /* tx_defidx */); set => Accessor.SetUInt32(7 /* tx_defidx */, value); }
     public int Entindex
@@ -36,8 +39,9 @@ internal class PlayerDecalDigitalSignatureImpl : TypedProtobuf<PlayerDecalDigita
     { get => Accessor.GetUInt32(11 /* equipslot */); set => Accessor.SetUInt32(11 /* equipslot */, value); }
     public uint TraceId
     { get => Accessor.GetUInt32(12 /* trace_id */); set => Accessor.SetUInt32(12 /* trace_id */, value); }
+    private IProtobufRepeatedFieldValueType<float>? _Normal;
     public IProtobufRepeatedFieldValueType<float> Normal
-    { get => new ProtobufRepeatedFieldValueType<float>(Accessor, 13 /* normal */); }
+    { get => _Normal ??= new ProtobufRepeatedFieldValueType<float>(Accessor, 13 /* normal */); }
     public uint TintId
     { get => Accessor.GetUInt32(14 /* tint_id */); set => Accessor.SetUInt32(14 /* tint_id */, value); }
 }

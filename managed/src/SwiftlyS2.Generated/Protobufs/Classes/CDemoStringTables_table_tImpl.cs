@@ -14,10 +14,12 @@ internal class CDemoStringTables_table_tImpl : TypedProtobuf<CDemoStringTables_t
 
     public string TableName
     { get => Accessor.GetString(1 /* table_name */); set => Accessor.SetString(1 /* table_name */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>? _Items;
     public IProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t> Items
-    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, 2 /* items */); }
+    { get => _Items ??= new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, 2 /* items */); }
+    private IProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>? _ItemsClientside;
     public IProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t> ItemsClientside
-    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, 3 /* items_clientside */); }
+    { get => _ItemsClientside ??= new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_items_t>(Accessor, 3 /* items_clientside */); }
     public int TableFlags
     { get => Accessor.GetInt32(4 /* table_flags */); set => Accessor.SetInt32(4 /* table_flags */, value); }
 }

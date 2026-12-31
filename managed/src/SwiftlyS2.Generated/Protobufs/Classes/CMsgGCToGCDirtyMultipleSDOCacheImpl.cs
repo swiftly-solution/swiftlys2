@@ -14,6 +14,7 @@ internal class CMsgGCToGCDirtyMultipleSDOCacheImpl : TypedProtobuf<CMsgGCToGCDir
 
     public uint SdoType
     { get => Accessor.GetUInt32(1 /* sdo_type */); set => Accessor.SetUInt32(1 /* sdo_type */, value); }
+    private IProtobufRepeatedFieldValueType<ulong>? _KeyUint64;
     public IProtobufRepeatedFieldValueType<ulong> KeyUint64
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* key_uint64 */); }
+    { get => _KeyUint64 ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* key_uint64 */); }
 }

@@ -14,6 +14,7 @@ internal class CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLangua
 
     public string Language
     { get => Accessor.GetString(1 /* language */); set => Accessor.SetString(1 /* language */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription>? _Descriptions;
     public IProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription> Descriptions
-    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription>(Accessor, 2 /* descriptions */); }
+    { get => _Descriptions ??= new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_SingleItemDescription>(Accessor, 2 /* descriptions */); }
 }

@@ -1,0 +1,336 @@
+/************************************************************************************************
+ *  SwiftlyS2 is a scripting framework for Source2-based games.
+ *  Copyright (C) 2023-2026 Swiftly Solution SRL via Sava Andrei-Sebastian and it's contributors
+ *
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ************************************************************************************************/
+
+#include "consolelogger.h"
+
+#include <context/context.h>
+#include <console/consoleoutput.h>
+#include <filesystem/filesystem.h>
+#include <configuration/configuration.h>
+#include <crashreporter/crashreporter.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
+#include <tools/terminal.h>
+
+
+#include <format>
+
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <ctime>
+#include <filesystem>
+#include <vector>
+
+
+namespace fs = std::filesystem;
+
+static std::string GetTimestampString()
+{
+    PROFILE_FUNCTION();
+
+    std::time_t now = std::time(nullptr);
+    char buf[32];
+#ifdef _WIN32
+    struct tm tm_info;
+    localtime_s(&tm_info, &now);
+    std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", &tm_info);
+#else
+    struct tm tm_info;
+    localtime_r(&now, &tm_info);
+    std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", &tm_info);
+#endif
+    return buf;
+}
+
+static std::string GetDateString()
+{
+    PROFILE_FUNCTION();
+
+    std::time_t now = std::time(nullptr);
+    char buf[32];
+#ifdef _WIN32
+    struct tm tm_info;
+    localtime_s(&tm_info, &now);
+    std::strftime(buf, sizeof(buf), "%Y-%m-%d_%H-%M-%S", &tm_info);
+#else
+    struct tm tm_info;
+    localtime_r(&now, &tm_info);
+    std::strftime(buf, sizeof(buf), "%Y-%m-%d_%H-%M-%S", &tm_info);
+#endif
+    return buf;
+}
+
+void ConsoleLogger::Initialize()
+{
+    PROFILE_FUNCTION();
+
+    auto& configuration = Configuration::GetConfiguration();
+
+    m_enabled = configuration.GetValueOr("core.ConsoleLogger.Enable", m_enabled);
+
+    if (!m_enabled)
+        return;
+
+    CrashReporter::GetCrashReporter().SetCrashFlushCallback([] { ConsoleLogger::GetConsoleLogger().FlushQueue(); });
+
+    const int writeIntervalMs = configuration.GetValueOr("core.ConsoleLogger.WriteIntervalMs", m_writeIntervalMs);
+    m_writeIntervalMs = (writeIntervalMs > 0) ? writeIntervalMs : 2000;
+
+    m_managedEnabled = configuration.GetValueOr("core.ConsoleLogger.ManagedEnable", m_managedEnabled);
+    m_rotationEnabled = configuration.GetValueOr("core.ConsoleLogger.Rotation.Enable", m_rotationEnabled);
+    m_rotationMode = configuration.GetValueOr("core.ConsoleLogger.Rotation.Mode", m_rotationMode);
+    m_maxFiles = configuration.GetValueOr("core.ConsoleLogger.Rotation.MaximumFiles", m_maxFiles);
+    m_deleteOlderThanHours = configuration.GetValueOr("core.ConsoleLogger.Rotation.DeleteOlderThanHours", m_deleteOlderThanHours);
+
+    const auto logsBase = Filesystem::GetFilesystem().GetAbsolutePath(Context::GetContext().GetCorePath() / "logs");
+    m_logDir = logsBase / "console";
+
+    std::error_code mkdirEc;
+    std::filesystem::create_directories(m_logDir, mkdirEc);
+
+    if (m_managedEnabled)
+    {
+        m_managedLogDir = logsBase / "managed";
+        std::filesystem::create_directories(m_managedLogDir, mkdirEc);
+    }
+
+    m_currentLogFile = GetDailyLogPath();
+    if (m_rotationEnabled)
+    {
+        if (m_rotationMode == "file_count")
+        {
+            ApplyFileCountRotation(m_logDir);
+            if (m_managedEnabled)
+                ApplyFileCountRotation(m_managedLogDir);
+        }
+        else if (m_rotationMode == "time_interval")
+        {
+            ApplyTimeIntervalRotation(m_logDir);
+            if (m_managedEnabled)
+                ApplyTimeIntervalRotation(m_managedLogDir);
+        }
+    }
+
+    StopWorker();
+    m_done.Open();
+    m_thread = std::thread(&ConsoleLogger::WorkerThread, this);
+
+    m_listenerId = CConsoleOutput::GetConsoleOutput().AddConsoleListener(
+        [this](const std::string& message)
+        {
+            m_entries.Send(std::format("[{}] {}", GetTimestampString(), message));
+        });
+}
+
+void ConsoleLogger::Shutdown()
+{
+    PROFILE_FUNCTION();
+
+    if (!m_enabled)
+        return;
+
+    if (m_listenerId != UINT64_MAX)
+    {
+        CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(m_listenerId);
+        m_listenerId = UINT64_MAX;
+    }
+
+    StopWorker();
+    FlushQueue();
+}
+
+ConsoleLogger::~ConsoleLogger()
+{
+    PROFILE_FUNCTION();
+
+    StopWorker();
+}
+
+void ConsoleLogger::StopWorker()
+{
+    PROFILE_FUNCTION();
+
+    m_done.Close();
+    if (m_thread.joinable())
+        m_thread.join();
+}
+
+void ConsoleLogger::FlushQueue()
+{
+    PROFILE_FUNCTION();
+
+    if (!m_enabled)
+        return;
+
+    auto targetFile = m_currentLogFile;
+    if (targetFile.empty())
+        targetFile = GetDailyLogPath();
+
+    if (targetFile.empty())
+        return;
+
+    std::vector<std::string> entries;
+    if (m_entries.TryReceive(entries))
+        WriteEntries(entries, targetFile);
+}
+
+void ConsoleLogger::WorkerThread()
+{
+    PROFILE_FUNCTION();
+
+    std::vector<std::string> entries;
+    bool done = false;
+
+    while (!done)
+    {
+        done = m_done.WaitClosed(std::chrono::milliseconds(m_writeIntervalMs));
+        if (m_entries.TryReceive(entries))
+            ProcessBatch(entries);
+    }
+}
+
+void ConsoleLogger::ProcessBatch(std::vector<std::string>& entries)
+{
+    PROFILE_FUNCTION();
+
+    if (entries.empty())
+        return;
+
+    const auto dayPath = GetDailyLogPath();
+    if (dayPath.filename().string().compare(0, 10, m_currentLogFile.filename().string(), 0, 10) != 0)
+        m_currentLogFile = dayPath;
+
+    if (m_currentLogFile.empty())
+        return;
+
+    WriteEntries(entries, m_currentLogFile);
+
+    if (m_rotationEnabled)
+    {
+        if (m_rotationMode == "file_count")
+        {
+            ApplyFileCountRotation(m_logDir);
+            if (m_managedEnabled)
+                ApplyFileCountRotation(m_managedLogDir);
+        }
+        else if (m_rotationMode == "time_interval")
+        {
+            ApplyTimeIntervalRotation(m_logDir);
+            if (m_managedEnabled)
+                ApplyTimeIntervalRotation(m_managedLogDir);
+        }
+    }
+}
+
+void ConsoleLogger::WriteEntries(std::vector<std::string>& entries, const std::filesystem::path& targetFile)
+{
+    PROFILE_FUNCTION();
+
+    if (targetFile.empty() || entries.empty())
+        return;
+
+    FILE* f = WIN_LINUX(_wfopen(targetFile.c_str(), L"a"), std::fopen(targetFile.c_str(), "a"));
+    if (!f)
+        return;
+
+    for (auto& entry : entries)
+    {
+        Terminal::ClearColors(entry);
+        Terminal::StripANSIEscapes(entry);
+        entry.erase(std::remove(entry.begin(), entry.end(), '\r'), entry.end());
+        std::fwrite(entry.c_str(), 1, entry.size(), f);
+        if (entry.empty() || entry.back() != '\n')
+            std::fputc('\n', f);
+    }
+
+    std::fflush(f);
+    std::fclose(f);
+}
+
+std::filesystem::path ConsoleLogger::GetDailyLogPath() const
+{
+    PROFILE_FUNCTION();
+
+    if (m_logDir.empty())
+        return {};
+    return m_logDir / (GetDateString() + ".log");
+}
+
+void ConsoleLogger::ApplyFileCountRotation(const std::filesystem::path& dir)
+{
+    PROFILE_FUNCTION();
+
+    if (dir.empty() || m_maxFiles <= 0)
+        return;
+
+    std::error_code ec;
+    std::vector<std::pair<fs::file_time_type, fs::path>> files;
+
+    for (const auto& entry : fs::directory_iterator(dir, ec))
+    {
+        if (ec)
+            break;
+        if (!entry.is_regular_file(ec) || ec)
+            continue;
+        if (entry.path().extension() != ".log")
+            continue;
+        auto mtime = entry.last_write_time(ec);
+        if (!ec)
+            files.emplace_back(mtime, entry.path());
+    }
+
+    int excess = static_cast<int>(files.size()) - m_maxFiles;
+    if (excess <= 0)
+        return;
+
+    std::sort(files.begin(), files.end());
+    for (int i = 0; i < excess; ++i)
+        fs::remove(files[i].second, ec);
+}
+
+void ConsoleLogger::ApplyTimeIntervalRotation(const std::filesystem::path& dir)
+{
+    PROFILE_FUNCTION();
+
+    if (dir.empty() || m_deleteOlderThanHours <= 0)
+        return;
+
+    std::error_code ec;
+    auto now = fs::file_time_type::clock::now();
+    auto maxAge = std::chrono::hours(m_deleteOlderThanHours);
+
+    for (const auto& entry : fs::directory_iterator(dir, ec))
+    {
+        if (ec)
+            break;
+        if (!entry.is_regular_file(ec) || ec)
+            continue;
+        if (entry.path().extension() != ".log")
+            continue;
+        auto mtime = entry.last_write_time(ec);
+        if (!ec && (now - mtime) > maxAge)
+            fs::remove(entry.path(), ec);
+    }
+}
+
+ConsoleLogger& ConsoleLogger::GetConsoleLogger()
+{
+    static ConsoleLogger logger;
+    return logger;
+}

@@ -12,10 +12,13 @@ internal class CDataGCCStrike15_v2_TournamentInfoImpl : TypedProtobuf<CDataGCCSt
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection>? _Sections;
     public IProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection> Sections
-    { get => new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection>(Accessor, 1 /* sections */); }
+    { get => _Sections ??= new ProtobufRepeatedFieldSubMessageType<CDataGCCStrike15_v2_TournamentSection>(Accessor, 1 /* sections */); }
+    private TournamentEventImpl? _TournamentEvent;
     public TournamentEvent TournamentEvent
-    { get => new TournamentEventImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* tournament_event */), false); }
+    { get { var instance = _TournamentEvent ??= new TournamentEventImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* tournament_event */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<TournamentTeam>? _TournamentTeams;
     public IProtobufRepeatedFieldSubMessageType<TournamentTeam> TournamentTeams
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 3 /* tournament_teams */); }
+    { get => _TournamentTeams ??= new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 3 /* tournament_teams */); }
 }

@@ -20,6 +20,7 @@ internal class CMsgGCCStrike15_v2_GiftsLeaderboardResponseImpl : TypedProtobuf<C
     { get => Accessor.GetUInt32(3 /* total_gifts_given */); set => Accessor.SetUInt32(3 /* total_gifts_given */, value); }
     public uint TotalGivers
     { get => Accessor.GetUInt32(4 /* total_givers */); set => Accessor.SetUInt32(4 /* total_givers */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_GiftsLeaderboardResponse_GiftLeaderboardEntry>? _Entries;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_GiftsLeaderboardResponse_GiftLeaderboardEntry> Entries
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_GiftsLeaderboardResponse_GiftLeaderboardEntry>(Accessor, 5 /* entries */); }
+    { get => _Entries ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_GiftsLeaderboardResponse_GiftLeaderboardEntry>(Accessor, 5 /* entries */); }
 }

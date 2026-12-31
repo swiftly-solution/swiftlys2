@@ -14,6 +14,7 @@ internal class CCSUsrMsg_ProcessSpottedEntityUpdateImpl : NetMessage<CCSUsrMsg_P
 
     public bool NewUpdate
     { get => Accessor.GetBool(1 /* new_update */); set => Accessor.SetBool(1 /* new_update */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ProcessSpottedEntityUpdate_SpottedEntityUpdate>? _EntityUpdates;
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ProcessSpottedEntityUpdate_SpottedEntityUpdate> EntityUpdates
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ProcessSpottedEntityUpdate_SpottedEntityUpdate>(Accessor, 2 /* entity_updates */); }
+    { get => _EntityUpdates ??= new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_ProcessSpottedEntityUpdate_SpottedEntityUpdate>(Accessor, 2 /* entity_updates */); }
 }

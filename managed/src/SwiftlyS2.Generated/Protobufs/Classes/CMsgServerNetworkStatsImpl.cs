@@ -34,8 +34,9 @@ internal class CMsgServerNetworkStatsImpl : TypedProtobuf<CMsgServerNetworkStats
     { get => Accessor.GetInt32(11 /* num_tv_relays */); set => Accessor.SetInt32(11 /* num_tv_relays */, value); }
     public float Fps
     { get => Accessor.GetFloat(12 /* fps */); set => Accessor.SetFloat(12 /* fps */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Port>? _Ports;
     public IProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Port> Ports
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Port>(Accessor, 17 /* ports */); }
+    { get => _Ports ??= new ProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Port>(Accessor, 17 /* ports */); }
     public float AvgPingMs
     { get => Accessor.GetFloat(18 /* avg_ping_ms */); set => Accessor.SetFloat(18 /* avg_ping_ms */, value); }
     public float AvgEngineLatencyOut
@@ -60,6 +61,7 @@ internal class CMsgServerNetworkStatsImpl : TypedProtobuf<CMsgServerNetworkStats
     { get => Accessor.GetUInt64(28 /* total_data_out */); set => Accessor.SetUInt64(28 /* total_data_out */, value); }
     public ulong TotalPacketsOut
     { get => Accessor.GetUInt64(29 /* total_packets_out */); set => Accessor.SetUInt64(29 /* total_packets_out */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Player>? _Players;
     public IProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Player> Players
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Player>(Accessor, 30 /* players */); }
+    { get => _Players ??= new ProtobufRepeatedFieldSubMessageType<CMsgServerNetworkStats_Player>(Accessor, 30 /* players */); }
 }

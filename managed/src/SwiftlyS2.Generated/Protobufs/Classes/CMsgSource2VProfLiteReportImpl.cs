@@ -12,10 +12,12 @@ internal class CMsgSource2VProfLiteReportImpl : TypedProtobuf<CMsgSource2VProfLi
     {
     }
 
+    private CMsgSource2VProfLiteReportItemImpl? _Total;
     public CMsgSource2VProfLiteReportItem Total
-    { get => new CMsgSource2VProfLiteReportItemImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* total */), false); }
+    { get { var instance = _Total ??= new CMsgSource2VProfLiteReportItemImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* total */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem>? _Items;
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem> Items
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem>(Accessor, 2 /* items */); }
+    { get => _Items ??= new ProtobufRepeatedFieldSubMessageType<CMsgSource2VProfLiteReportItem>(Accessor, 2 /* items */); }
     public uint DiscardedFrames
     { get => Accessor.GetUInt32(3 /* discarded_frames */); set => Accessor.SetUInt32(3 /* discarded_frames */, value); }
 }

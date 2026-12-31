@@ -19,8 +19,8 @@
 #include "memory_impl_00001.h"
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
-#include <core/entrypoint.h>
+#include <context/context.h>
+#include <profiler/profiler.h>
 #include <limits>
 
 namespace
@@ -37,7 +37,7 @@ sw_status alloc(
     if (!self || !pointer_out)
         return SW_E_INVALID_ARG;
 
-    *pointer_out = g_MemoryAllocator.Alloc(size);
+    *pointer_out = MemoryAllocator::GetMemoryAllocator().Alloc(size);
     if (!*pointer_out)
         return SW_E_FAILED;
     return SW_OK;
@@ -53,7 +53,7 @@ sw_status free(
     if (!self)
         return SW_E_INVALID_ARG;
 
-    g_MemoryAllocator.Free(pointer);
+    MemoryAllocator::GetMemoryAllocator().Free(pointer);
     return SW_OK;
 }
 
@@ -69,7 +69,7 @@ sw_status resize(
     if (!self || !pointer_out)
         return SW_E_INVALID_ARG;
 
-    *pointer_out = g_MemoryAllocator.Resize(pointer, new_size);
+    *pointer_out = MemoryAllocator::GetMemoryAllocator().Resize(pointer, new_size);
     return SW_OK;
 }
 
@@ -89,7 +89,7 @@ sw_status hook_address(
     *handle_out = nullptr;
     *original_out = nullptr;
 
-    auto hook = g_HooksManager.CreateFunctionHook();
+    auto hook = HooksManager::GetHooksManager().CreateFunctionHook();
     if (!hook)
         return SW_E_FAILED;
     hook->SetHookFunction(address, hook_callback);
@@ -97,7 +97,7 @@ sw_status hook_address(
     void* original = hook->GetOriginal();
     if (!original)
     {
-        g_HooksManager.DestroyFunctionHook(hook);
+        HooksManager::GetHooksManager().DestroyFunctionHook(hook);
         return SW_E_FAILED;
     }
 
@@ -121,7 +121,7 @@ sw_status unhook_address(
     FunctionHook* hook = reinterpret_cast<FunctionHook*>(const_cast<sw_hook_handle>(handle));
 
     hook->Disable();
-    g_HooksManager.DestroyFunctionHook(hook);
+    HooksManager::GetHooksManager().DestroyFunctionHook(hook);
     return SW_OK;
 }
 
@@ -142,7 +142,7 @@ sw_status hook_vtable(
     *handle_out = nullptr;
     *original_out = nullptr;
 
-    VFunctionHook* hook = g_HooksManager.CreateVFunctionHook();
+    VFunctionHook* hook = HooksManager::GetHooksManager().CreateVFunctionHook();
     if (!hook)
         return SW_E_FAILED;
     hook->SetHookFunction(vtable, offset, hook_callback, true);
@@ -150,7 +150,7 @@ sw_status hook_vtable(
     void* original = hook->GetOriginal();
     if (!original)
     {
-        g_HooksManager.DestroyVFunctionHook(hook);
+        HooksManager::GetHooksManager().DestroyVFunctionHook(hook);
         return SW_E_FAILED;
     }
 
@@ -174,7 +174,7 @@ sw_status unhook_vtable(
     VFunctionHook* hook = reinterpret_cast<VFunctionHook*>(const_cast<sw_hook_handle>(handle));
 
     hook->Disable();
-    g_HooksManager.DestroyVFunctionHook(hook);
+    HooksManager::GetHooksManager().DestroyVFunctionHook(hook);
     return SW_OK;
 }
 
@@ -189,10 +189,10 @@ sw_status gamedata_resolve_signature(
     if (!self || !name || !address_out)
         return SW_E_INVALID_ARG;
 
-    if (!g_GameDataManager.GetSignatures().Exists(name))
+    if (!GameDataManager::GetGameDataManager().GetSignatures().Exists(name))
         return SW_E_INVALID_ARG;
 
-    void* result = g_GameDataManager.GetSignatures().Fetch(name);
+    void* result = GameDataManager::GetGameDataManager().GetSignatures().Fetch(name);
     *address_out = result;
     if (!result)
         return SW_E_FAILED;
@@ -211,10 +211,10 @@ sw_status gamedata_get_offset(
     if (!self || !name || !offset_out)
         return SW_E_INVALID_ARG;
 
-    if (!g_GameDataManager.GetOffsets().Exists(name))
+    if (!GameDataManager::GetGameDataManager().GetOffsets().Exists(name))
         return SW_E_INVALID_ARG;
 
-    uint32_t result = g_GameDataManager.GetOffsets().Fetch(name);
+    uint32_t result = GameDataManager::GetGameDataManager().GetOffsets().Fetch(name);
     *offset_out = result;
 
     return SW_OK;
@@ -232,7 +232,7 @@ sw_status resolve_signature(
     if (!self || !library || !pattern || !address_out)
         return SW_E_INVALID_ARG;
 
-    auto err = g_pS2BinLib->PatternScan(library, pattern, address_out);
+    auto err = Context::GetContext().GetS2BinLib()->PatternScan(library, pattern, address_out);
     if (err)
         return SW_E_FAILED;
     if (!*address_out)
@@ -253,7 +253,7 @@ sw_status find_vtable(
     if (!self || !library || !vtable || !address_out)
         return SW_E_INVALID_ARG;
 
-    auto err = g_pS2BinLib->FindVtable(library, vtable, address_out);
+    auto err = Context::GetContext().GetS2BinLib()->FindVtable(library, vtable, address_out);
 
     if (err)
         return SW_E_FAILED;
@@ -274,7 +274,7 @@ sw_status get_valve_interface(
     if (!self || !interface_name || !interface_out)
         return SW_E_INVALID_ARG;
 
-    *interface_out = g_SwiftlyCore.GetInterface(interface_name);
+    *interface_out = Context::GetContext().GetInterface(interface_name);
     if (!*interface_out)
         return SW_E_FAILED;
 

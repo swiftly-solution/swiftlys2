@@ -14,10 +14,13 @@ internal class CPreMatchInfoDataImpl : TypedProtobuf<CPreMatchInfoData>, CPreMat
 
     public int PredictionsPct
     { get => Accessor.GetInt32(1 /* predictions_pct */); set => Accessor.SetInt32(1 /* predictions_pct */, value); }
+    private CDataGCCStrike15_v2_TournamentMatchDraftImpl? _Draft;
     public CDataGCCStrike15_v2_TournamentMatchDraft Draft
-    { get => new CDataGCCStrike15_v2_TournamentMatchDraftImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* draft */), false); }
+    { get { var instance = _Draft ??= new CDataGCCStrike15_v2_TournamentMatchDraftImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* draft */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats>? _Stats;
     public IProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats> Stats
-    { get => new ProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats>(Accessor, 5 /* stats */); }
+    { get => _Stats ??= new ProtobufRepeatedFieldSubMessageType<CPreMatchInfoData_TeamStats>(Accessor, 5 /* stats */); }
+    private IProtobufRepeatedFieldValueType<int>? _Wins;
     public IProtobufRepeatedFieldValueType<int> Wins
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 6 /* wins */); }
+    { get => _Wins ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 6 /* wins */); }
 }

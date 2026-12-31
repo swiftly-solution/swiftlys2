@@ -24,12 +24,15 @@ internal class CUserMessage_Inventory_ResponseImpl : TypedProtobuf<CUserMessage_
     { get => Accessor.GetInt32(7 /* client_timestamp */); set => Accessor.SetInt32(7 /* client_timestamp */, value); }
     public int Platform
     { get => Accessor.GetInt32(8 /* platform */); set => Accessor.SetInt32(8 /* platform */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>? _Inventories;
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail> Inventories
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>(Accessor, 9 /* inventories */); }
+    { get => _Inventories ??= new ProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>(Accessor, 9 /* inventories */); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>? _Inventories2;
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail> Inventories2
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>(Accessor, 10 /* inventories2 */); }
+    { get => _Inventories2 ??= new ProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>(Accessor, 10 /* inventories2 */); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>? _Inventories3;
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail> Inventories3
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>(Accessor, 14 /* inventories3 */); }
+    { get => _Inventories3 ??= new ProtobufRepeatedFieldSubMessageType<CUserMessage_Inventory_Response_InventoryDetail>(Accessor, 14 /* inventories3 */); }
     public int InvType
     { get => Accessor.GetInt32(11 /* inv_type */); set => Accessor.SetInt32(11 /* inv_type */, value); }
     public int BuildVersion

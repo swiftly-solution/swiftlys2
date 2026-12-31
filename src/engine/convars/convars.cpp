@@ -20,10 +20,13 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
-#include <network/netmessages/netmessages.h>
+#include <configuration/configuration.h>
+#include <context/context.h>
+#include <loggingsystem/loggingsystem.h>
+#include <netmessages/netmessages.h>
 #include <public/engine2/serversideclient.h>
 #include <public/tier0/recipientfilter.h>
-#include <shared/profiler.h>
+#include <profiler/profiler.h>
 
 #include <optional>
 #include <vector>
@@ -95,7 +98,7 @@ void CConvarManager::Initialize()
         m_bShuttingDown = false;
     }
 
-    if (g_Configuration.GetValueOr("core.Unlocker.Convars", false))
+    if (Configuration::GetConfiguration().GetValueOr("core.Unlocker.Convars", false))
     {
         int unlockedConvars = 0;
 
@@ -108,14 +111,14 @@ void CConvarManager::Initialize()
             unlockedConvars++;
         }
 
-        g_Logger.Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
+        LoggingSystem::GetLoggingSystem().Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
     }
 
-    if (g_Configuration.GetValueOr("core.Unlocker.ConCommands", false))
+    if (Configuration::GetConfiguration().GetValueOr("core.Unlocker.ConCommands", false))
     {
         int unlockedCommands = 0;
 
-        ConCommandData* data = g_pGameCvar->GetConCommandData(ConCommandRef());
+        ConCommandData* data = Context::GetContext().GetCvar()->GetConCommandData(ConCommandRef());
         for (ConCommandRef ref = ConCommandRef((uint16)0); ref.GetRawData() != data; ref = ConCommandRef(ref.GetAccessIndex() + 1))
         {
             if (!ref.IsFlagSet(CONVAR_FLAGS_TO_REMOVE))
@@ -125,7 +128,7 @@ void CConvarManager::Initialize()
             unlockedCommands++;
         }
 
-        g_Logger.Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
+        LoggingSystem::GetLoggingSystem().Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
     }
 }
 
@@ -156,7 +159,7 @@ void CConvarManager::QueryClientConvar(int playerid, const std::string& cvar_nam
     auto* netmsg = m_pGetCvarNetMsg.load(std::memory_order_acquire);
     if (!netmsg) [[unlikely]]
     {
-        netmsg = g_pGameNetworkMessages->FindNetworkMessagePartial("GetCvarValue");
+        netmsg = Context::GetContext().GetNetworkMessages()->FindNetworkMessagePartial("GetCvarValue");
         if (!netmsg)
             return;
         m_pGetCvarNetMsg.store(netmsg, std::memory_order_release);
@@ -169,7 +172,7 @@ void CConvarManager::QueryClientConvar(int playerid, const std::string& cvar_nam
     {
         ScopedBypassPostEventAbstractHook bypass;
         CSingleUserRecipientFilter filter(playerid);
-        g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
+        Context::GetContext().GetGameEventSystem()->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
     }
 
     delete msg;
@@ -185,7 +188,7 @@ void CConvarManager::ReplicateConvar(const char* cvar_name, const char* value, u
     auto* netmsg = m_pSetConVarNetMsg.load(std::memory_order_acquire);
     if (!netmsg) [[unlikely]]
     {
-        netmsg = g_pGameNetworkMessages->FindNetworkMessageById(net_SetConVar);
+        netmsg = Context::GetContext().GetNetworkMessages()->FindNetworkMessageById(net_SetConVar);
         if (!netmsg)
             return;
         m_pSetConVarNetMsg.store(netmsg, std::memory_order_release);
@@ -216,7 +219,7 @@ void CConvarManager::ReplicateConvar(const char* cvar_name, const char* value, u
 
     {
         ScopedBypassPostEventAbstractHook bypass;
-        g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
+        Context::GetContext().GetGameEventSystem()->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
     }
 
     if (acquiredReusable)
@@ -494,9 +497,9 @@ void CConvarManager::UpdateChangeCallback()
             const bool install = !m_bShuttingDown && !m_changeListeners.empty();
             lock.unlock();
             if (install)
-                g_pGameCvar->InstallGlobalChangeCallback(ChangedConvarCallback);
+                Context::GetContext().GetCvar()->InstallGlobalChangeCallback(ChangedConvarCallback);
             else
-                g_pGameCvar->RemoveGlobalChangeCallback(ChangedConvarCallback);
+                Context::GetContext().GetCvar()->RemoveGlobalChangeCallback(ChangedConvarCallback);
             lock.lock();
             m_bChangeCallbackInstalled = install;
         }
@@ -528,9 +531,9 @@ void CConvarManager::UpdateCreationListener()
             const bool install = !m_bShuttingDown && (!m_convarCreatedListeners.empty() || !m_conCommandCreatedListeners.empty());
             lock.unlock();
             if (install)
-                g_pGameCvar->RegisterCreationListeners(this);
+                Context::GetContext().GetCvar()->RegisterCreationListeners(this);
             else
-                g_pGameCvar->RemoveCreationListeners(this);
+                Context::GetContext().GetCvar()->RemoveCreationListeners(this);
             lock.lock();
             m_bCreationListenerInstalled = install;
         }

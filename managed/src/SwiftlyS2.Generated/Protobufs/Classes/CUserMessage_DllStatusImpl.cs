@@ -24,8 +24,10 @@ internal class CUserMessage_DllStatusImpl : TypedProtobuf<CUserMessage_DllStatus
     { get => Accessor.GetInt32(5 /* osversion */); set => Accessor.SetInt32(5 /* osversion */, value); }
     public ulong ClientTime
     { get => Accessor.GetUInt64(6 /* client_time */); set => Accessor.SetUInt64(6 /* client_time */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic>? _Diagnostics;
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic> Diagnostics
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic>(Accessor, 7 /* diagnostics */); }
+    { get => _Diagnostics ??= new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CVDiagnostic>(Accessor, 7 /* diagnostics */); }
+    private IProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule>? _Modules;
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule> Modules
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule>(Accessor, 8 /* modules */); }
+    { get => _Modules ??= new ProtobufRepeatedFieldSubMessageType<CUserMessage_DllStatus_CModule>(Accessor, 8 /* modules */); }
 }

@@ -12,8 +12,9 @@ internal class CSource2Metrics_RecordPlayStats_NotificationImpl : TypedProtobuf<
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList>? _RecordTypes;
     public IProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList> RecordTypes
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList>(Accessor, 1 /* record_types */); }
+    { get => _RecordTypes ??= new ProtobufRepeatedFieldSubMessageType<CMsgSource2PlayStatsPackedRecordList>(Accessor, 1 /* record_types */); }
     public uint Appid
     { get => Accessor.GetUInt32(2 /* appid */); set => Accessor.SetUInt32(2 /* appid */, value); }
 }

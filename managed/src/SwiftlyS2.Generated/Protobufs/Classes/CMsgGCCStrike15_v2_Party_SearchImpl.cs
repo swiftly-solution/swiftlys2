@@ -18,8 +18,9 @@ internal class CMsgGCCStrike15_v2_Party_SearchImpl : TypedProtobuf<CMsgGCCStrike
     { get => Accessor.GetUInt32(2 /* apr */); set => Accessor.SetUInt32(2 /* apr */, value); }
     public uint Ark
     { get => Accessor.GetUInt32(3 /* ark */); set => Accessor.SetUInt32(3 /* ark */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _Grps;
     public IProtobufRepeatedFieldValueType<uint> Grps
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 4 /* grps */); }
+    { get => _Grps ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 4 /* grps */); }
     public uint Launcher
     { get => Accessor.GetUInt32(5 /* launcher */); set => Accessor.SetUInt32(5 /* launcher */, value); }
     public uint GameType

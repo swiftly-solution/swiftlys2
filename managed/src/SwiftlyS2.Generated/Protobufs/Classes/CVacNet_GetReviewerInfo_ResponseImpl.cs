@@ -12,6 +12,7 @@ internal class CVacNet_GetReviewerInfo_ResponseImpl : TypedProtobuf<CVacNet_GetR
     {
     }
 
+    private CVacnetReviewerInfoImpl? _ReviewerInfo;
     public CVacnetReviewerInfo ReviewerInfo
-    { get => new CVacnetReviewerInfoImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* reviewer_info */), false); }
+    { get { var instance = _ReviewerInfo ??= new CVacnetReviewerInfoImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* reviewer_info */)); return instance; } }
 }

@@ -18,8 +18,8 @@
 
 #include "function.h"
 
-#include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <memory/gamedata/manager.h>
+#include <profiler/profiler.h>
 
 FunctionHook::FunctionHook(void* callback, std::string signatureName)
     : m_sName(signatureName), m_bManaged(true)
@@ -27,7 +27,7 @@ FunctionHook::FunctionHook(void* callback, std::string signatureName)
     PROFILE_FUNCTION();
 
     m_fnResolve = [this, callback, signatureName = std::move(signatureName)] {
-        SetHookFunction(g_GameDataManager.GetSignatures().Fetch(signatureName), callback);
+        SetHookFunction(GameDataManager::GetGameDataManager().GetSignatures().Fetch(signatureName), callback);
     };
     RegisterManagedHook(this);
 }

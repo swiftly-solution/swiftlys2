@@ -14,8 +14,10 @@ internal class CMsgGCCStrike15_ClientDeepStatsImpl : TypedProtobuf<CMsgGCCStrike
 
     public uint AccountId
     { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
+    private CMsgGCCStrike15_ClientDeepStats_DeepStatsRangeImpl? _Range;
     public CMsgGCCStrike15_ClientDeepStats_DeepStatsRange Range
-    { get => new CMsgGCCStrike15_ClientDeepStats_DeepStatsRangeImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* range */), false); }
+    { get { var instance = _Range ??= new CMsgGCCStrike15_ClientDeepStats_DeepStatsRangeImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* range */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_ClientDeepStats_DeepStatsMatch>? _Matches;
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_ClientDeepStats_DeepStatsMatch> Matches
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_ClientDeepStats_DeepStatsMatch>(Accessor, 3 /* matches */); }
+    { get => _Matches ??= new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_ClientDeepStats_DeepStatsMatch>(Accessor, 3 /* matches */); }
 }

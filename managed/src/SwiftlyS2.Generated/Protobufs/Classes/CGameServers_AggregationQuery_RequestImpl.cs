@@ -14,6 +14,7 @@ internal class CGameServers_AggregationQuery_RequestImpl : TypedProtobuf<CGameSe
 
     public string Filter
     { get => Accessor.GetString(1 /* filter */); set => Accessor.SetString(1 /* filter */, value); }
+    private IProtobufRepeatedFieldValueType<string>? _GroupFields;
     public IProtobufRepeatedFieldValueType<string> GroupFields
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 3 /* group_fields */); }
+    { get => _GroupFields ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 3 /* group_fields */); }
 }

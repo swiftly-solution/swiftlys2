@@ -14,6 +14,7 @@ internal class CSVCMsg_SoundsImpl : NetMessage<CSVCMsg_Sounds>, CSVCMsg_Sounds
 
     public bool ReliableSound
     { get => Accessor.GetBool(1 /* reliable_sound */); set => Accessor.SetBool(1 /* reliable_sound */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSVCMsg_Sounds_sounddata_t>? _Sounds;
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_Sounds_sounddata_t> Sounds
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_Sounds_sounddata_t>(Accessor, 2 /* sounds */); }
+    { get => _Sounds ??= new ProtobufRepeatedFieldSubMessageType<CSVCMsg_Sounds_sounddata_t>(Accessor, 2 /* sounds */); }
 }

@@ -12,6 +12,7 @@ internal class CWorkshop_GetContributors_ResponseImpl : TypedProtobuf<CWorkshop_
     {
     }
 
+    private IProtobufRepeatedFieldValueType<ulong>? _Contributors;
     public IProtobufRepeatedFieldValueType<ulong> Contributors
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 1 /* contributors */); }
+    { get => _Contributors ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 1 /* contributors */); }
 }

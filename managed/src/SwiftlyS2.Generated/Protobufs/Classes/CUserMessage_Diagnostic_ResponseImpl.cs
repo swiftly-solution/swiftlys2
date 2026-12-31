@@ -12,8 +12,9 @@ internal class CUserMessage_Diagnostic_ResponseImpl : TypedProtobuf<CUserMessage
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CUserMessage_Diagnostic_Response_Diagnostic>? _Diagnostics;
     public IProtobufRepeatedFieldSubMessageType<CUserMessage_Diagnostic_Response_Diagnostic> Diagnostics
-    { get => new ProtobufRepeatedFieldSubMessageType<CUserMessage_Diagnostic_Response_Diagnostic>(Accessor, 1 /* diagnostics */); }
+    { get => _Diagnostics ??= new ProtobufRepeatedFieldSubMessageType<CUserMessage_Diagnostic_Response_Diagnostic>(Accessor, 1 /* diagnostics */); }
     public int BuildVersion
     { get => Accessor.GetInt32(2 /* build_version */); set => Accessor.SetInt32(2 /* build_version */, value); }
     public int Instance

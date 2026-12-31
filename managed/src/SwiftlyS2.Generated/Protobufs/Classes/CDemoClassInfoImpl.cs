@@ -12,6 +12,7 @@ internal class CDemoClassInfoImpl : TypedProtobuf<CDemoClassInfo>, CDemoClassInf
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<CDemoClassInfo_class_t>? _Classes;
     public IProtobufRepeatedFieldSubMessageType<CDemoClassInfo_class_t> Classes
-    { get => new ProtobufRepeatedFieldSubMessageType<CDemoClassInfo_class_t>(Accessor, 1 /* classes */); }
+    { get => _Classes ??= new ProtobufRepeatedFieldSubMessageType<CDemoClassInfo_class_t>(Accessor, 1 /* classes */); }
 }

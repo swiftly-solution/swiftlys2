@@ -17,7 +17,9 @@
  ************************************************************************************************/
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
+#include <netmessages/netmessages.h>
+#include <context/context.h>
+#include <profiler/profiler.h>
 #include <scripting/scripting.h>
 
 #include <public/engine2/igameeventsystem.h>
@@ -51,13 +53,13 @@ static INetworkMessageInternal* FindNetworkMessageByIdCached(int msgid)
         if (cached) [[likely]]
             return cached;
 
-        auto* resolved = g_pGameNetworkMessages->FindNetworkMessageById(msgid);
+        auto* resolved = Context::GetContext().GetNetworkMessages()->FindNetworkMessageById(msgid);
         if (resolved)
             s_NetMsgCache[msgid].store(resolved, std::memory_order_release);
         return resolved;
     }
 
-    return g_pGameNetworkMessages->FindNetworkMessageById(msgid);
+    return Context::GetContext().GetNetworkMessages()->FindNetworkMessageById(msgid);
 }
 
 static const google::protobuf::FieldDescriptor* FindFieldDescriptorCached(const google::protobuf::Descriptor* desc, const char* fieldName)
@@ -668,28 +670,28 @@ void Bridge_NetMessages_SendMessageToPlayers(void* pmsg, int msgid, uint64_t pla
     // each having 4 bytes, to a single base with 8 bytes
     *(uint64_t*)(recipients.Base()) = playermask;
 
-    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
+    Context::GetContext().GetGameEventSystem()->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
 }
 
 void Bridge_NetMessages_RegisterMessageHook(int hookType, int messageid)
 {
     PROFILE_FUNCTION();
 
-    g_NetMessages.RegisterMessageHook((NetMessageHookType)hookType, messageid);
+    CNetMessages::GetNetMessages().RegisterMessageHook((NetMessageHookType)hookType, messageid);
 }
 
 void Bridge_NetMessages_UnregisterMessageHook(int hookType, int messageid)
 {
     PROFILE_FUNCTION();
 
-    g_NetMessages.UnregisterMessageHook((NetMessageHookType)hookType, messageid);
+    CNetMessages::GetNetMessages().UnregisterMessageHook((NetMessageHookType)hookType, messageid);
 }
 
 void Bridge_NetMessages_SetNetMessageServerHook(ServerNetMessageCallback callback_ptr)
 {
     PROFILE_FUNCTION();
 
-    g_NetMessages.SetServerMessageSendHandler([callback_ptr](uint64_t* clients, int messageid, void* msg) {
+    CNetMessages::GetNetMessages().SetServerMessageSendHandler([callback_ptr](uint64_t* clients, int messageid, void* msg) {
         return callback_ptr(clients, messageid, msg);
         });
 }
@@ -698,7 +700,7 @@ void Bridge_NetMessages_SetNetMessageClientHook(NetMessageCallback callback_ptr)
 {
     PROFILE_FUNCTION();
 
-    g_NetMessages.SetClientMessageSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
+    CNetMessages::GetNetMessages().SetClientMessageSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
         return callback_ptr(playerid, messageid, msg);
         });
 }
@@ -707,7 +709,7 @@ void Bridge_NetMessages_SetNetMessageServerHookInternal(NetMessageCallback callb
 {
     PROFILE_FUNCTION();
 
-    g_NetMessages.SetServerMessageInternalSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
+    CNetMessages::GetNetMessages().SetServerMessageInternalSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
         return callback_ptr(playerid, messageid, msg);
         });
 }

@@ -12,12 +12,16 @@ internal class CSVCMsg_FlattenedSerializerImpl : NetMessage<CSVCMsg_FlattenedSer
     {
     }
 
+    private IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t>? _Serializers;
     public IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t> Serializers
-    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t>(Accessor, 1 /* serializers */); }
+    { get => _Serializers ??= new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializer_t>(Accessor, 1 /* serializers */); }
+    private IProtobufRepeatedFieldValueType<string>? _Symbols;
     public IProtobufRepeatedFieldValueType<string> Symbols
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* symbols */); }
+    { get => _Symbols ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* symbols */); }
+    private IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t>? _Fields;
     public IProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t> Fields
-    { get => new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t>(Accessor, 3 /* fields */); }
+    { get => _Fields ??= new ProtobufRepeatedFieldSubMessageType<ProtoFlattenedSerializerField_t>(Accessor, 3 /* fields */); }
+    private ProtoCoordSizeParams_tImpl? _CoordSizeParams;
     public ProtoCoordSizeParams_t CoordSizeParams
-    { get => new ProtoCoordSizeParams_tImpl(NativeNetMessages.GetNestedMessage(Address, 4 /* coord_size_params */), false); }
+    { get { var instance = _CoordSizeParams ??= new ProtoCoordSizeParams_tImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 4 /* coord_size_params */)); return instance; } }
 }

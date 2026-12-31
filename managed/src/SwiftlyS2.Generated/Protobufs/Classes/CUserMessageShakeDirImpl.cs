@@ -12,8 +12,9 @@ internal class CUserMessageShakeDirImpl : NetMessage<CUserMessageShakeDir>, CUse
     {
     }
 
+    private CUserMessageShakeImpl? _Shake;
     public CUserMessageShake Shake
-    { get => new CUserMessageShakeImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* shake */), false); }
+    { get { var instance = _Shake ??= new CUserMessageShakeImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* shake */)); return instance; } }
     public Vector Direction
     { get => Accessor.GetVector(2 /* direction */); set => Accessor.SetVector(2 /* direction */, value); }
 }

@@ -14,6 +14,7 @@ internal class CMsgGCStorePurchaseFinalizeResponseImpl : TypedProtobuf<CMsgGCSto
 
     public uint Result
     { get => Accessor.GetUInt32(1 /* result */); set => Accessor.SetUInt32(1 /* result */, value); }
+    private IProtobufRepeatedFieldValueType<ulong>? _ItemIds;
     public IProtobufRepeatedFieldValueType<ulong> ItemIds
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* item_ids */); }
+    { get => _ItemIds ??= new ProtobufRepeatedFieldValueType<ulong>(Accessor, 2 /* item_ids */); }
 }

@@ -1,0 +1,5 @@
+# xmake emits /std:c++23, which clang-cl ignores (falls back to C++14).
+# /std:c++23preview is the spelling clang-cl accepts for C++23.
+CompileFlags:
+  Remove: [/std:c++23]
+  Add: [/std:c++23preview]

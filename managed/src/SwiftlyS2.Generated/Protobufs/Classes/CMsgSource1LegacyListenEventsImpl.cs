@@ -14,6 +14,7 @@ internal class CMsgSource1LegacyListenEventsImpl : NetMessage<CMsgSource1LegacyL
 
     public int Playerslot
     { get => Accessor.GetInt32(1 /* playerslot */); set => Accessor.SetInt32(1 /* playerslot */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _Eventarraybits;
     public IProtobufRepeatedFieldValueType<uint> Eventarraybits
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* eventarraybits */); }
+    { get => _Eventarraybits ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* eventarraybits */); }
 }

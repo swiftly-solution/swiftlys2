@@ -12,10 +12,12 @@ internal class CSGOUserCmdPBImpl : TypedProtobuf<CSGOUserCmdPB>, CSGOUserCmdPB
     {
     }
 
+    private CBaseUserCmdPBImpl? _Base;
     public CBaseUserCmdPB Base
-    { get => new CBaseUserCmdPBImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* base */), false); }
+    { get { var instance = _Base ??= new CBaseUserCmdPBImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* base */)); return instance; } }
+    private IProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB>? _InputHistory;
     public IProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB> InputHistory
-    { get => new ProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB>(Accessor, 2 /* input_history */); }
+    { get => _InputHistory ??= new ProtobufRepeatedFieldSubMessageType<CSGOInputHistoryEntryPB>(Accessor, 2 /* input_history */); }
     public int Attack1StartHistoryIndex
     { get => Accessor.GetInt32(6 /* attack1_start_history_index */); set => Accessor.SetInt32(6 /* attack1_start_history_index */, value); }
     public int Attack2StartHistoryIndex

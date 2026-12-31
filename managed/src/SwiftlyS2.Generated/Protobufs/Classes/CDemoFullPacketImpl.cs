@@ -12,8 +12,10 @@ internal class CDemoFullPacketImpl : TypedProtobuf<CDemoFullPacket>, CDemoFullPa
     {
     }
 
+    private CDemoStringTablesImpl? _StringTable;
     public CDemoStringTables StringTable
-    { get => new CDemoStringTablesImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* string_table */), false); }
+    { get { var instance = _StringTable ??= new CDemoStringTablesImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* string_table */)); return instance; } }
+    private CDemoPacketImpl? _Packet;
     public CDemoPacket Packet
-    { get => new CDemoPacketImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* packet */), false); }
+    { get { var instance = _Packet ??= new CDemoPacketImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 2 /* packet */)); return instance; } }
 }

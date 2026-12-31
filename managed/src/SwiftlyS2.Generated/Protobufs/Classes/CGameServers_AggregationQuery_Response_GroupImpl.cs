@@ -12,8 +12,9 @@ internal class CGameServers_AggregationQuery_Response_GroupImpl : TypedProtobuf<
     {
     }
 
+    private IProtobufRepeatedFieldValueType<string>? _GroupValues;
     public IProtobufRepeatedFieldValueType<string> GroupValues
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* group_values */); }
+    { get => _GroupValues ??= new ProtobufRepeatedFieldValueType<string>(Accessor, 1 /* group_values */); }
     public uint ServersEmpty
     { get => Accessor.GetUInt32(2 /* servers_empty */); set => Accessor.SetUInt32(2 /* servers_empty */, value); }
     public uint ServersFull

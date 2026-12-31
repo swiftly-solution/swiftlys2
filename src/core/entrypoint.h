@@ -22,10 +22,7 @@
 #include <public/steamworks/isteamugc.h>
 #include <public/steamworks/steam_api_common.h>
 
-#include <string>
-#include <string_view>
-
-using CreateIFaceFn = void* (*)(const char* name, int* returnCode);
+#include <filesystem>
 
 enum class BridgeKind_t
 {
@@ -36,29 +33,11 @@ class SwiftlyCore
 {
 private:
     BridgeKind_t m_iKind = BridgeKind_t::SwiftlyLoader;
-    std::string m_sCorePath;
-    std::string m_sLogPath;
-    int m_iMaxClients = -1;
+    std::filesystem::path m_sLogPath;
 
 public:
-    [[nodiscard]] bool Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFaceFn engineFactory);
+    [[nodiscard]] bool Load(BridgeKind_t kind);
     bool Unload();
-
-    [[nodiscard]] void* GetInterface(const std::string& iface_name);
-
-    template <class T>
-    [[nodiscard]] T* GetInterfaceAs(const std::string& iface_name)
-    {
-        return static_cast<T*>(GetInterface(iface_name));
-    }
-
-    void SendConsoleMessage(const std::string& message);
-
-    [[nodiscard]] std::string GetCurrentGame();
-    [[nodiscard]] int GetMaxGameClients();
-
-    [[nodiscard]] std::string& GetCorePath();
-    [[nodiscard]] std::string GetVersion();
 };
 
 extern SwiftlyCore g_SwiftlyCore;

@@ -12,8 +12,9 @@ internal class CSVCMsg_VoiceDataImpl : NetMessage<CSVCMsg_VoiceData>, CSVCMsg_Vo
     {
     }
 
+    private CMsgVoiceAudioImpl? _Audio;
     public CMsgVoiceAudio Audio
-    { get => new CMsgVoiceAudioImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* audio */), false); }
+    { get { var instance = _Audio ??= new CMsgVoiceAudioImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* audio */)); return instance; } }
     public int ClientDeprecated
     { get => Accessor.GetInt32(2 /* client_deprecated */); set => Accessor.SetInt32(2 /* client_deprecated */, value); }
     public bool Proximity

@@ -12,6 +12,7 @@ internal class CEntityMessagePlayJingleImpl : TypedProtobuf<CEntityMessagePlayJi
     {
     }
 
+    private CEntityMsgImpl? _EntityMsg;
     public CEntityMsg EntityMsg
-    { get => new CEntityMsgImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* entity_msg */), false); }
+    { get { var instance = _EntityMsg ??= new CEntityMsgImpl(0, false); instance.DangerouslySetAddress(NativeNetMessages.GetNestedMessage(Address, 1 /* entity_msg */)); return instance; } }
 }

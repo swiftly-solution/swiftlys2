@@ -19,9 +19,10 @@
 #include "signatures.h"
 #include "internal.h"
 
-#include <core/interfaces/interfaces.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
+#include <context/context.h>
+#include <loggingsystem/loggingsystem.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
 
 #include <algorithm>
 #include <array>
@@ -113,12 +114,12 @@ static void* SearchFunction(const std::string& key, const std::string& library, 
         const auto& searches = reader.Read(value);
 
         void* address = nullptr;
-        if (g_pS2BinLib->FindFuncBySearch(library.c_str(), searches.data(), searches.size(), &address) == -5)
-            g_Logger.Error("GameData", std::format("The search of signature '{}' matches several functions.\n", key));
+        if (Context::GetContext().GetS2BinLib()->FindFuncBySearch(library.c_str(), searches.data(), searches.size(), &address) == -5)
+            LoggingSystem::GetLoggingSystem().Error("GameData", std::format("The search of signature '{}' matches several functions.\n", key));
         return address;
     }
     catch (const std::exception& e) {
-        g_Logger.Error("GameData", std::format("Failed to parse the search of signature '{}'.\nError: {}.\n", key, e.what()));
+        LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Failed to parse the search of signature '{}'.\nError: {}.\n", key, e.what()));
         return nullptr;
     }
 }
@@ -140,23 +141,23 @@ void GameDataSignatures::Load(const std::string& game)
         const std::string signature = WIN_LINUX(win, lin).value_or("");
 
         void* address = nullptr;
-        if (signature.starts_with('@') && !signature.contains(' ')) g_pS2BinLib->FindSymbol(lib->c_str(), signature.c_str() + 1, &address);
+        if (signature.starts_with('@') && !signature.contains(' ')) Context::GetContext().GetS2BinLib()->FindSymbol(lib->c_str(), signature.c_str() + 1, &address);
         else if (!signature.empty()) address = FindSignature(*lib, signature);
 
         if (!address && hasSearch) {
             address = SearchFunction(key, *lib, *search);
-            if (address && !signature.empty()) g_Logger.Warning("GameData", std::format("The pattern of signature '{}' is outdated, it was found by its search.\n", key));
+            if (address && !signature.empty()) LoggingSystem::GetLoggingSystem().Warning("GameData", std::format("The pattern of signature '{}' is outdated, it was found by its search.\n", key));
         }
 
         if (!address) {
-            g_Logger.Error("GameData", std::format("Couldn't find signature '{}'. (lib='{}')\n", key, *lib));
+            LoggingSystem::GetLoggingSystem().Error("GameData", std::format("Couldn't find signature '{}'. (lib='{}')\n", key, *lib));
             return;
         }
 
         m_mSignatures.emplace(key, address);
     });
 
-    g_Logger.Info("GameData", std::format("Loaded {} signatures.\n", m_mSignatures.size()));
+    LoggingSystem::GetLoggingSystem().Info("GameData", std::format("Loaded {} signatures.\n", m_mSignatures.size()));
 }
 
 void* GameDataSignatures::Fetch(const std::string& name)

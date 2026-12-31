@@ -26,8 +26,9 @@ internal class CMsgVoiceAudioImpl : TypedProtobuf<CMsgVoiceAudio>, CMsgVoiceAudi
     { get => Accessor.GetUInt32(6 /* uncompressed_sample_offset */); set => Accessor.SetUInt32(6 /* uncompressed_sample_offset */, value); }
     public uint NumPackets
     { get => Accessor.GetUInt32(7 /* num_packets */); set => Accessor.SetUInt32(7 /* num_packets */, value); }
+    private IProtobufRepeatedFieldValueType<uint>? _PacketOffsets;
     public IProtobufRepeatedFieldValueType<uint> PacketOffsets
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 8 /* packet_offsets */); }
+    { get => _PacketOffsets ??= new ProtobufRepeatedFieldValueType<uint>(Accessor, 8 /* packet_offsets */); }
     public float VoiceLevel
     { get => Accessor.GetFloat(9 /* voice_level */); set => Accessor.SetFloat(9 /* voice_level */, value); }
 }

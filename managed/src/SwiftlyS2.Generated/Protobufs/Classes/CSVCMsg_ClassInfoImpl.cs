@@ -14,6 +14,7 @@ internal class CSVCMsg_ClassInfoImpl : NetMessage<CSVCMsg_ClassInfo>, CSVCMsg_Cl
 
     public bool CreateOnClient
     { get => Accessor.GetBool(1 /* create_on_client */); set => Accessor.SetBool(1 /* create_on_client */, value); }
+    private IProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t>? _Classes;
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t> Classes
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t>(Accessor, 2 /* classes */); }
+    { get => _Classes ??= new ProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t>(Accessor, 2 /* classes */); }
 }

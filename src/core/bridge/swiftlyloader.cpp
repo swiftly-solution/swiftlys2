@@ -16,22 +16,22 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
+#include <context/context.h>
 #include <core/entrypoint.h>
 
 #include <core/dll/extern.h>
-#include <shared/profiler.h>
+#include <filesystem/filesystem.h>
+#include <public/tier0/platform.h>
+#include <profiler/profiler.h>
 #include <s2binlib/s2binlib.h>
-
-S2BinLib004* g_pS2BinLib;
-std::string g_sGameFolder;
 
 SW_API bool StartCore(CreateIFaceFn serverFactory, CreateIFaceFn engineFactory, S2BinLib004* s2BinLib, const char* gameFolder)
 {
     PROFILE_FUNCTION();
 
-    g_sGameFolder = gameFolder;
-    g_pS2BinLib = s2BinLib;
-    return g_SwiftlyCore.Load(BridgeKind_t::SwiftlyLoader, serverFactory, engineFactory);
+    Filesystem::GetFilesystem().SetBasePath(Filesystem::FromUtf8(Plat_GetGameDirectory()) / Filesystem::FromUtf8(gameFolder));
+    Context::GetContext().Initialize(serverFactory, engineFactory, s2BinLib, gameFolder);
+    return g_SwiftlyCore.Load(BridgeKind_t::SwiftlyLoader);
 }
 
 SW_API bool StopCore()

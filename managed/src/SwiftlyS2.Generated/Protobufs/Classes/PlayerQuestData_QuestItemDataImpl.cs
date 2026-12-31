@@ -18,10 +18,12 @@ internal class PlayerQuestData_QuestItemDataImpl : TypedProtobuf<PlayerQuestData
     { get => Accessor.GetInt32(2 /* quest_normal_points_earned */); set => Accessor.SetInt32(2 /* quest_normal_points_earned */, value); }
     public int QuestBonusPointsEarned
     { get => Accessor.GetInt32(3 /* quest_bonus_points_earned */); set => Accessor.SetInt32(3 /* quest_bonus_points_earned */, value); }
+    private IProtobufRepeatedFieldValueType<int>? _QuestNormalPointsRequired;
     public IProtobufRepeatedFieldValueType<int> QuestNormalPointsRequired
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 4 /* quest_normal_points_required */); }
+    { get => _QuestNormalPointsRequired ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 4 /* quest_normal_points_required */); }
+    private IProtobufRepeatedFieldValueType<int>? _QuestRewardXp;
     public IProtobufRepeatedFieldValueType<int> QuestRewardXp
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 5 /* quest_reward_xp */); }
+    { get => _QuestRewardXp ??= new ProtobufRepeatedFieldValueType<int>(Accessor, 5 /* quest_reward_xp */); }
     public int QuestPeriod
     { get => Accessor.GetInt32(6 /* quest_period */); set => Accessor.SetInt32(6 /* quest_period */, value); }
     public QuestType QuestType

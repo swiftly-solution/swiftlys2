@@ -10,7 +10,7 @@ namespace SwiftlyS2.Core.Menus.OptionsBase.Helpers;
 internal sealed partial class TextStyleProcessor : IDisposable
 {
     private readonly ConcurrentDictionary<string, int> scrollOffsets = new();
-    private readonly ConcurrentDictionary<string, string> staticStyleCache = new();
+    private readonly ConcurrentDictionary<(string, MenuOptionTextStyle, float), string> staticStyleCache = new();
 
     private volatile bool disposed;
 
@@ -59,8 +59,7 @@ internal sealed partial class TextStyleProcessor : IDisposable
 
         if (textStyle == MenuOptionTextStyle.TruncateEnd || textStyle == MenuOptionTextStyle.TruncateBothEnds)
         {
-            // Cache static styles (TruncateEnd and TruncateBothEnds)
-            var cacheKey = $"{text}_{textStyle}_{maxWidth}";
+            var cacheKey = (text, textStyle, maxWidth);
             if (staticStyleCache.TryGetValue(cacheKey, out var cachedStyledText))
             {
                 return (cachedStyledText, -1);

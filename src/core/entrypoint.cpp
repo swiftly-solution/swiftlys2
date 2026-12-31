@@ -17,31 +17,41 @@
  ************************************************************************************************/
 
 #include "entrypoint.h"
-#include "console/colors.h"
-#include "managed/host/dynlib.h"
+#include <entities/blocked_transmit.h>
+#include <entities/player_hooks.h>
+#include <entities/entitysystem.h>
+#include <players/manager.h>
+#include <console/colors.h>
+#include <gameevents/gameevents.h>
+#include <platform/dynlib.h>
 #include "managed/host/strconv.h"
 
+#include <context/context.h>
 #include <core/interfaces/interfaces.h>
+#include <netmessages/netmessages.h>
+#include <crashreporter/crashreporter.h>
+#include <configuration/configuration.h>
 #include <extension/host.h>
+#include <filesystem/filesystem.h>
 #include <memory/hooks/manager.h>
 #include <scripting/scripting.h>
-#include <shared/plat.h>
-#include <shared/profiler.h>
-#include <shared/string.h>
+#include <platform/platform.h>
+#include <profiler/profiler.h>
+#include <tools/string.h>
 
 #include <core/managed/host/host.h>
 
 #include <engine/coreevents/coreevents.h>
 #include <engine/fixes/entrypoint.h>
-#include <engine/gamesystem/gamesystem.h>
-#include <extension/impl/event/event_manager.h>
+#include <gamesystem/gamesystem.h>
+#include <events/event_manager.h>
 
 #include <memory/hooks/vfunction.h>
 
-#include <monitor/consolelogger/consolelogger.h>
-#include <monitor/logger/logger.h>
+#include <console/consolelogger.h>
+#include <loggingsystem/loggingsystem.h>
 
-#include <monitor/crashreporter/tracer.h>
+#include <crashreporter/tracer.h>
 #include <public/engine2/igameeventsystem.h>
 #include <public/engine2/ivengineserver2.h>
 #include <public/tier0/convar.h>
@@ -50,7 +60,7 @@
 #include <public/tier0/keyvalues.h>
 #include <public/tier0/utlstringtoken.h>
 
-#include <scripting/engine/events.h>
+#include <events/events.h>
 
 #include <format>
 #include <mutex>
@@ -60,173 +70,156 @@ SwiftlyCore g_SwiftlyCore;
 GlobalState g_GlobalState{};
 std::thread::id g_mainThreadId;
 
-static CreateIFaceFn g_pServerFactory = nullptr;
-static CreateIFaceFn g_pEngineFactory = nullptr;
-
-static constexpr std::string_view kPathSeparator = WIN_LINUX("\\", "/");
-static constexpr std::string_view kDefaultCorePath = WIN_LINUX("addons\\swiftlys2", "addons/swiftlys2");
-
-static std::string NormalizeRelativePath(std::string path)
-{
-    path = replace(std::move(path), WIN_LINUX("/", "\\"), kPathSeparator);
-    while (path.size() > 1 && path.ends_with(kPathSeparator))
-        path.pop_back();
-
-    return path;
-}
-
-static void EnsureTrailingSeparator(std::string& path)
-{
-    if (!path.ends_with(kPathSeparator))
-        path += kPathSeparator;
-}
-
-[[nodiscard]] static std::string GameRelativePath(const std::string& relative)
-{
-    return std::format("{}/{}/{}", Plat_GetGameDirectory(), g_sGameFolder, relative);
-}
-
-bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFaceFn engineFactory)
+bool SwiftlyCore::Load(BridgeKind_t kind)
 {
     PROFILE_FUNCTION();
 
-    g_pServerFactory = serverFactory;
-    g_pEngineFactory = engineFactory;
+    auto& context = Context::GetContext();
     g_mainThreadId = std::this_thread::get_id();
+
+    g_ExtensionEvent.SetMainThread(g_mainThreadId);
+    g_ExtensionEvent.SetHooks({
+        .addConVarValueChanged = [](std::function<void(const char*, int, const char*, const char*)> callback) { return g_ConvarManager.AddGlobalChangeListener(std::move(callback)); },
+        .removeConVarValueChanged = [](uint64_t id) { g_ConvarManager.RemoveGlobalChangeListener(id); },
+        .addConVarCreated = [](std::function<void(const char*)> callback) { return g_ConvarManager.AddConvarCreatedListener(std::move(callback)); },
+        .removeConVarCreated = [](uint64_t id) { g_ConvarManager.RemoveConvarCreatedListener(id); },
+        .addConCommandCreated = [](std::function<void(const char*)> callback) { return g_ConvarManager.AddConCommandCreatedListener(std::move(callback)); },
+        .removeConCommandCreated = [](uint64_t id) { g_ConvarManager.RemoveConCommandCreatedListener(id); },
+        .addConsoleOutput = [](std::function<void(const std::string&)> callback) { return CConsoleOutput::GetConsoleOutput().AddConsoleListener(std::move(callback)); },
+        .removeConsoleOutput = [](uint64_t id) { CConsoleOutput::GetConsoleOutput().RemoveConsoleListener(id); },
+        .requestButtonSync = [] { CPlayerManager::GetPlayerManager().RequestButtonSync(); },
+    });
     m_iKind = kind;
 
     SetupConsoleColors();
 
-    const char* rawCorePath = CommandLine()->ParmValue(CUtlStringToken("-sw_path"), nullptr);
-    const std::string normalizedCorePath = NormalizeRelativePath(
-        (rawCorePath && *rawCorePath) ? rawCorePath : kDefaultCorePath.data());
-    m_sCorePath = normalizedCorePath;
-    EnsureTrailingSeparator(m_sCorePath);
-
     const char* customLogPath = CommandLine()->ParmValue(CUtlStringToken("-sw_logpath"), nullptr);
-    if (customLogPath && *customLogPath)
-        m_sLogPath = NormalizeRelativePath(customLogPath);
-    else
-        m_sLogPath = std::format("{}{}logs", normalizedCorePath, kPathSeparator);
-    EnsureTrailingSeparator(m_sLogPath);
+    m_sLogPath = (customLogPath && *customLogPath) ? Filesystem::ToDirectoryPath(customLogPath) : context.GetCorePath() / "logs" / "";
 
-    g_CrashReporter.Init();
+    CrashReporter::GetCrashReporter().Init();
 
-    g_pGameFileSystem = GetInterfaceAs<IFileSystem>(FILESYSTEM_INTERFACE_VERSION);
-    g_pGameEngine = GetInterfaceAs<IVEngineServer2>(INTERFACEVERSION_VENGINESERVER);
-    g_pGameEventSystem = GetInterfaceAs<IGameEventSystem>(GAMEEVENTSYSTEM_INTERFACE_VERSION);
-    g_pGameNetworkMessages = GetInterfaceAs<INetworkMessages>(NETWORKMESSAGES_INTERFACE_VERSION);
-    g_pGameNetworkSystem = GetInterfaceAs<INetworkSystem>(NETWORKSYSTEM_INTERFACE_VERSION);
-    g_pGameNetworkServerService = GetInterfaceAs<INetworkServerService>(NETWORKSERVERSERVICE_INTERFACE_VERSION);
-    g_pGameCvar = GetInterfaceAs<ICvar>(CVAR_INTERFACE_VERSION);
-    g_pGameSchemaSystem = GetInterfaceAs<CSchemaSystem>(SCHEMASYSTEM_INTERFACE_VERSION);
-    g_pGameNetworkStringTableContainer = GetInterfaceAs<INetworkStringTableContainer>(SOURCE2ENGINETOSERVERSTRINGTABLE_INTERFACE_VERSION);
-    g_pGameResources = GetInterfaceAs<CGameResourceService>(GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
+    context.LoadInterfaces();
 
 #ifdef _WIN32
-    const std::wstring libServerPath = StringWide(GameRelativePath("bin/win64/server.dll"));
-    const std::wstring libEnginePath = StringWide(std::format("{}\\bin\\win64\\engine2.dll", Plat_GetGameDirectory()));
-    g_pS2BinLib->SetModuleBaseFromPointer("server", load_library(libServerPath.c_str()));
-    g_pS2BinLib->SetModuleBaseFromPointer("engine2", load_library(libEnginePath.c_str()));
+    const auto libServerPath = Filesystem::GetFilesystem().GetAbsolutePath("bin/win64/server.dll");
+    const auto libEnginePath = (Filesystem::FromUtf8(Plat_GetGameDirectory()) / "bin" / "win64" / "engine2.dll").make_preferred();
+    context.GetS2BinLib()->SetModuleBaseFromPointer("server", load_library(libServerPath.c_str()));
+    context.GetS2BinLib()->SetModuleBaseFromPointer("engine2", load_library(libEnginePath.c_str()));
 #endif
 
-    SetGlobalCvarObject(g_pGameCvar);
+    SetGlobalCvarObject(context.GetCvar());
     ConVar_Register(CVarFlags::RELEASE | CVarFlags::SERVER_CAN_EXECUTE | CVarFlags::CLIENT_CAN_EXECUTE | CVarFlags::GAMEDLL, nullptr, nullptr);
 
     const char* logLevel = CommandLine()->ParmValue(CUtlStringToken("-sw_loglevel"));
     if (logLevel)
-        Logger::SetMinLevel(logLevel);
+        LoggingSystem::SetMinLevel(logLevel);
 
     const char* hideLogInConsole = CommandLine()->ParmValue(CUtlStringToken("-sw_hide_logs_in_console"));
 
-    if (GetCurrentGame() == "unknown")
+    if (context.GetCurrentGame() == "unknown")
     {
-        if (g_pGameEngine)
-            g_Logger.Error("Entrypoint", std::format("Unknown game detected. App ID: {}", g_pGameEngine->GetAppID()));
+        if (context.GetGameEngine())
+            LoggingSystem::GetLoggingSystem().Error("Entrypoint", std::format("Unknown game detected. App ID: {}", context.GetGameEngine()->GetAppID()));
         else
-            g_Logger.Error("Entrypoint", "Unknown game detected. No engine interface available.");
+            LoggingSystem::GetLoggingSystem().Error("Entrypoint", "Unknown game detected. No engine interface available.");
 
         return false;
     }
 
-    g_Configuration.InitializeExamples();
-    if (!g_Configuration.Load())
+    Configuration::GetConfiguration().InitializeExamples();
+    if (!Configuration::GetConfiguration().Load())
     {
-        g_Logger.Error("Entrypoint", "Couldn't load the core configuration.");
+        LoggingSystem::GetLoggingSystem().Error("Entrypoint", "Couldn't load the core configuration.");
         return false;
     }
 
-    const int profilerLevel = g_Configuration.GetValueOr<int>("core.ProfilerLevel", 0);
+    const int profilerLevel = Configuration::GetConfiguration().GetValueOr<int>("core.ProfilerLevel", 0);
     if (profilerLevel >= 0)
-        InitializeTraceAPI(GetCorePath());
+        InitializeTraceAPI(context.GetCorePath());
 
-    g_GameDataManager.GetOffsets().Load(GetCurrentGame());
-    g_GameDataManager.GetSignatures().Load(GetCurrentGame());
-    g_GameDataManager.GetPatches().Load(GetCurrentGame());
+    GameDataManager::GetGameDataManager().GetOffsets().Load(context.GetCurrentGame());
+    GameDataManager::GetGameDataManager().GetSignatures().Load(context.GetCurrentGame());
+    GameDataManager::GetGameDataManager().GetPatches().Load(context.GetCurrentGame());
 
-    g_SDKSchema.Load();
+    CSDKSchema::GetSDKSchema().Load();
 
-    auto patches = explodeToSet(g_Configuration.GetValueOr<std::string>("core.PatchesToPerform", ""), " ");
+    std::set<std::string> patches;
+    Strings::ExplodeToSet(Configuration::GetConfiguration().GetValueOr<std::string>("core.PatchesToPerform", ""), " ", patches);
     for (const auto& patch : patches)
     {
-        if (g_GameDataManager.GetPatches().Exists(patch))
+        if (GameDataManager::GetGameDataManager().GetPatches().Exists(patch))
         {
-            g_GameDataManager.GetPatches().Apply(patch);
-            g_Logger.Info("Patching", std::format("Applied patch: {}\n", patch));
+            GameDataManager::GetGameDataManager().GetPatches().Apply(patch);
+            LoggingSystem::GetLoggingSystem().Info("Patching", std::format("Applied patch: {}\n", patch));
         }
         else
         {
-            g_Logger.Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
+            LoggingSystem::GetLoggingSystem().Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
         }
     }
 
-    if (g_GameDataManager.GetPatches().Exists("SetSchemaHammerUniqueId"))
+    if (GameDataManager::GetGameDataManager().GetPatches().Exists("SetSchemaHammerUniqueId"))
     {
-        g_GameDataManager.GetPatches().Apply("SetSchemaHammerUniqueId");
-        g_Logger.Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
+        GameDataManager::GetGameDataManager().GetPatches().Apply("SetSchemaHammerUniqueId");
+        LoggingSystem::GetLoggingSystem().Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
     }
     else
     {
-        g_Logger.Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
+        LoggingSystem::GetLoggingSystem().Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
     }
 
-    g_HooksManager.Initialize();
+    CNetMessages::GetNetMessages().SetListenEventsHandler([](int playerid, CBitVector<8192>& eventIDs)
+    {
+        if (auto* player = CPlayerManager::GetPlayerManager().GetPlayer(playerid))
+            player->SetListeningGameEvents(eventIDs);
+    });
 
-    g_ConsoleOutput.Initialize();
-    g_ConsoleLogger.Initialize();
+    GetEntityPlayerHooks().findBlockedTransmitInfo = [](int slot) -> BlockedTransmitInfo*
+    {
+        auto* player = CPlayerManager::GetPlayerManager().GetPlayer(slot);
+        return player ? &player->GetBlockedTransmittingBits() : nullptr;
+    };
+    GetEntityPlayerHooks().getPlayerCap = [] { return CPlayerManager::GetPlayerManager().GetPlayerCap(); };
+    GetEntityPlayerHooks().cleanupStaleFakePlayers = [] { CPlayerManager::GetPlayerManager().CleanupStaleFakePlayers(); };
 
-    if (g_Configuration.GetValueOr("core.ConsoleFilter", false))
-        g_ConsoleOutput.ToggleFilter();
+    HooksManager::GetHooksManager().Initialize();
+
+    CConsoleOutput::GetConsoleOutput().Initialize();
+    ConsoleLogger::GetConsoleLogger().Initialize();
+
+    if (Configuration::GetConfiguration().GetValueOr("core.ConsoleFilter", false))
+        CConsoleOutput::GetConsoleOutput().ToggleFilter();
 
     g_ConvarManager.Initialize();
 
-    g_GameEventManager.Initialize();
+    CEventManager::GetEventManager().Initialize();
 
     if (!InitGameSystem())
     {
-        g_Logger.Error("Game System", "Couldn't initialize the Game System.\n");
+        LoggingSystem::GetLoggingSystem().Error("Game System", "Couldn't initialize the Game System.\n");
         return false;
     }
 
-    g_PlayerManager.Initialize();
+    CPlayerManager::GetPlayerManager().Initialize();
 
     StartFixes();
 
-    const std::string coreRoot = GameRelativePath(m_sCorePath);
+    const auto coreRoot = Filesystem::GetFilesystem().GetAbsolutePath(context.GetCorePath());
     g_ExtensionHost.LoadExtensions(coreRoot);
 
     if (!InitializeHostFXR(coreRoot))
     {
-        g_CrashReporter.ReportPreventionIncident("Managed", std::format("Couldn't initialize the .NET runtime. Make sure you installed `swiftlys2-{}-{}-with-runtimes.zip`.", WIN_LINUX("windows", "linux"), GetVersion()));
+        CrashReporter::GetCrashReporter().ReportPreventionIncident("Managed", std::format("Couldn't initialize the .NET runtime. Make sure you installed `swiftlys2-{}-{}-with-runtimes.zip`.", WIN_LINUX("windows", "linux"), context.GetVersion()));
         return true;
     }
 
-    bool managedLogEnabled = g_Configuration.GetValueOr("core.ConsoleLogger.ManagedEnable", true);
-    int managedLogInterval = g_Configuration.GetValueOr<int>("core.ConsoleLogger.WriteIntervalMs", 2000);
+    bool managedLogEnabled = Configuration::GetConfiguration().GetValueOr("core.ConsoleLogger.ManagedEnable", true);
+    int managedLogInterval = Configuration::GetConfiguration().GetValueOr<int>("core.ConsoleLogger.WriteIntervalMs", 2000);
 
-    const std::string hide = hideLogInConsole ? str_toupper(hideLogInConsole) : "";
+    std::string hide = hideLogInConsole ? hideLogInConsole : "";
+    Strings::ToUpper(hide);
     static std::string s_logPath;
-    s_logPath = GameRelativePath(m_sLogPath);
+    s_logPath = Filesystem::ToUtf8(Filesystem::GetFilesystem().GetAbsolutePath(m_sLogPath));
 
     g_GlobalState.logPath = s_logPath.c_str();
     g_GlobalState.logLevel = logLevel;
@@ -236,25 +229,27 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     static std::string s_pluginLoadOrder;
     static std::string s_serverLanguage;
-    s_pluginLoadOrder = g_Configuration.GetValueOr<std::string>("core.PluginLoadOrder", "");
-    s_serverLanguage = g_Configuration.GetValueOr<std::string>("core.Language", "en");
+    s_pluginLoadOrder = Configuration::GetConfiguration().GetValueOr<std::string>("core.PluginLoadOrder", "");
+    s_serverLanguage = Configuration::GetConfiguration().GetValueOr<std::string>("core.Language", "en");
 
     g_GlobalState.profilerLevel = profilerLevel;
-    g_GlobalState.pluginManualLoadState = g_Configuration.GetValueOr<bool>("core.ManualLoadPlugins", false);
+    g_GlobalState.pluginManualLoadState = Configuration::GetConfiguration().GetValueOr<bool>("core.ManualLoadPlugins", false);
     g_GlobalState.pluginLoadOrder = s_pluginLoadOrder.c_str();
     g_GlobalState.serverLanguage = s_serverLanguage.c_str();
-    g_GlobalState.followingServerGuidelines = g_Configuration.GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", str_toupper(GetCurrentGame())).c_str(), true);
-    g_GlobalState.usePlayerLanguage = g_Configuration.GetValueOr<bool>("core.UsePlayerLanguage", true);
-    g_GlobalState.useAutoHotReload = g_Configuration.GetValueOr<bool>("core.AutoHotReload", true);
-    g_GlobalState.steamAuthMode = g_Configuration.GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
-    g_GlobalState.s2BinLib = g_pS2BinLib;
+    std::string game = context.GetCurrentGame();
+    Strings::ToUpper(game);
+    g_GlobalState.followingServerGuidelines = Configuration::GetConfiguration().GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", game).c_str(), true);
+    g_GlobalState.usePlayerLanguage = Configuration::GetConfiguration().GetValueOr<bool>("core.UsePlayerLanguage", true);
+    g_GlobalState.useAutoHotReload = Configuration::GetConfiguration().GetValueOr<bool>("core.AutoHotReload", true);
+    g_GlobalState.steamAuthMode = Configuration::GetConfiguration().GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
+    g_GlobalState.s2BinLib = context.GetS2BinLib();
 
     static std::string s_gameDirectoryPath;
     static std::string s_currentGame;
     static std::string s_nativeVersion;
     s_gameDirectoryPath = Plat_GetGameDirectory();
-    s_currentGame = GetCurrentGame();
-    s_nativeVersion = GetVersion();
+    s_currentGame = context.GetCurrentGame();
+    s_nativeVersion = context.GetVersion();
 
     g_GlobalState.gameDirectoryPath = s_gameDirectoryPath.c_str();
     g_GlobalState.currentGame = s_currentGame.c_str();
@@ -262,7 +257,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     if (!InitializeDotNetAPI(g_ScriptingAPI.GetNativeFunctions(), g_ScriptingAPI.GetNativeFunctionsCount()))
     {
-        g_CrashReporter.ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");
+        CrashReporter::GetCrashReporter().ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");
         return true;
     }
 
@@ -273,72 +268,20 @@ bool SwiftlyCore::Unload()
 {
     PROFILE_FUNCTION();
 
+    ShutdownDotNetAPI();
+
     g_ExtensionHost.UnloadExtensions();
     g_ExtensionEvent.Shutdown();
     ShutdownCoreEvents();
-    g_HooksManager.Shutdown();
-    g_PlayerManager.Shutdown();
-    g_EntSystem.Shutdown();
+    HooksManager::GetHooksManager().Shutdown();
+    CPlayerManager::GetPlayerManager().Shutdown();
+    CEntSystem::GetEntSystem().Shutdown();
     g_ServerCommands.Shutdown();
     g_ConvarManager.Shutdown();
 
-    g_ConsoleLogger.Shutdown();
-    g_ConsoleOutput.Shutdown();
-    g_CrashReporter.Shutdown();
+    ConsoleLogger::GetConsoleLogger().Shutdown();
+    CConsoleOutput::GetConsoleOutput().Shutdown();
+    CrashReporter::GetCrashReporter().Shutdown();
 
     return true;
-}
-
-void* SwiftlyCore::GetInterface(const std::string& interface_name)
-{
-    PROFILE_FUNCTION();
-
-    int returnCode = 0;
-
-    if (void* iface = g_pServerFactory(interface_name.c_str(), &returnCode))
-        return iface;
-
-    return g_pEngineFactory(interface_name.c_str(), &returnCode);
-}
-
-void SwiftlyCore::SendConsoleMessage(const std::string& message)
-{
-    PROFILE_FUNCTION();
-
-    Msg("%s", message.c_str());
-}
-
-std::string SwiftlyCore::GetCurrentGame()
-{
-    PROFILE_FUNCTION();
-
-    return g_sGameFolder == "csgo" ? "cs2" : "unknown";
-}
-
-int SwiftlyCore::GetMaxGameClients()
-{
-    PROFILE_FUNCTION();
-
-    if (m_iMaxClients == -1 && g_sGameFolder == "csgo")
-        m_iMaxClients = 64;
-
-    return m_iMaxClients;
-}
-
-std::string& SwiftlyCore::GetCorePath()
-{
-    PROFILE_FUNCTION();
-
-    return m_sCorePath;
-}
-
-std::string SwiftlyCore::GetVersion()
-{
-    PROFILE_FUNCTION();
-
-#ifndef SWIFTLY_VERSION
-    return "Local";
-#else
-    return SWIFTLY_VERSION;
-#endif
 }
